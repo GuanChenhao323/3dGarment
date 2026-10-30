@@ -197,10 +197,12 @@ def prompt_messages(record: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def evaluate_generations(records: Sequence[Dict[str, Any]], outputs: Sequence[str],
-                         check_grammar: bool = True) -> Dict[str, Any]:
+                         check_grammar: bool = True, types: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     """Constraint P/R/F1 and validity of generated texts against the records' targets (pure python).
 
-    For `geo2con` records the record's geometry_text is used to resolve references on both sides."""
+    For `geo2con` records the record's geometry_text is used to resolve references on both sides. `types`
+    restricts the scored constraint types (e.g. `data.target_type_set(cfg["data_build"])`, D-005); None scores
+    all ten."""
     from .grammar_check import check
     from .metrics import aggregate_pr, constraint_pr
     from .schema import is_rejected, text_to_pattern
@@ -217,7 +219,7 @@ def evaluate_generations(records: Sequence[Dict[str, Any]], outputs: Sequence[st
             n_clean += 1
         if check_grammar and check(out, target="constraints" if geo else "full")[0]:
             n_gram += 1
-        per.append(constraint_pr(g_pr, g_gt))
+        per.append(constraint_pr(g_pr, g_gt) if types is None else constraint_pr(g_pr, g_gt, types=types))
     n = max(len(per), 1)
     agg = aggregate_pr(per)
     return {"n": len(per), "reject_rate": n_rej / n, "grammar_ok_rate": n_gram / n if check_grammar else None,
@@ -371,6 +373,8 @@ def make_eval_callback(cfg: Dict[str, Any], processor, val_records: List[Dict[st
     every = int(ev.get("every_steps", 0) or 0)
     subset = val_records[: int(ev.get("n_generate", 64))]
     out_dir = Path(cfg["train"]["output_dir"])
+    from .data import target_type_set
+    eval_types = target_type_set(cfg.get("data_build"))   # score the same types the targets contain (D-005)
 
     class ConstraintPRCallback(TrainerCallback):
         def on_step_end(self, args, state, control, model=None, **kw):
@@ -384,7 +388,7 @@ def make_eval_callback(cfg: Dict[str, Any], processor, val_records: List[Dict[st
                 tgt = "constraints" if all(r.get("target_format") == "constraints" for r in subset) else "full"
                 lp = xgrammar_logits_processor(processor.tokenizer, model, tgt)
             outs = generate_texts(model, processor, subset, int(ev["max_new_tokens"]), logits_processor=lp)
-            res = evaluate_generations(subset, outs)
+            res = evaluate_generations(subset, outs, types=eval_types)
             res["step"] = state.global_step
             out_dir.mkdir(parents=True, exist_ok=True)
             with open(out_dir / "constraint_eval.jsonl", "a", encoding="utf-8") as fh:

@@ -15,6 +15,15 @@ Tasks (mixture weights in cfg["tasks"]):
     edit        SGSL source + instruction -> full SGSL of the edited garment
 Full targets use compact mirror mode with probability cfg["compact_mirror_prob"]; the prompt states the mode.
 
+Target types (D-005): constraints are serialised into targets only for `target_type_set(cfg)`, i.e.
+cfg["target_types"] (None = all ten) minus cfg["exclude_types"] (default grain and fold, which stay compile-time
+`configured` until the vocabulary freeze). The grammar / schema still accept all ten types.
+
+Perturbed geo2con input (D-002): with cfg["perturb_geometry"]["enabled"] the geo2con INPUT geometry (never the
+target) gets seam-length errors in the style of `core.synth.inject_seam_error` on a random subset of stitches
+plus bounded vertex noise, seeded per sample from (seed, sample id); see `perturb_pattern`. Every row carries
+`meta.perturb_geometry` (null when off) and `meta.target_types`.
+
 Split hygiene (CONVENTIONS §6): the shard split is kept, missing splits are assigned by a hash of the design
 id; a design seen in several splits is moved to the most restrictive one (test > val > train); a body id seen
 in test/val is removed from the less restrictive splits (bodies listed in cfg["body_split_exempt"], e.g. a
@@ -32,8 +41,9 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 
-from ..core.constraints import ConstraintGraph
+from ..core.constraints import ALL_TYPES, ConstraintGraph
 from ..core.pattern import Pattern
+from ..core.synth import inject_seam_error
 from .schema import constraints_text, estimate_tokens, geometry_text, pattern_to_text
 
 SPLITS = ("train", "val", "test")
@@ -63,6 +73,17 @@ DEFAULT_CFG: Dict[str, Any] = {
     "include_roles": True,
     "include_placement": True,
     "system_prompt": SYSTEM_PROMPT,
+    "target_types": None,               # None = all ten types (ALL_TYPES); otherwise the allowed list
+    "exclude_types": ["grain", "fold"],  # D-005: not targets before the vocabulary freeze (compile-time configured)
+    "perturb_geometry": {               # D-002: perturbed geo2con input geometry (targets unchanged)
+        "enabled": False,
+        "seam_err_mm": [2.0, 10.0],     # |delta| ~ U[lo, hi], random sign, random side (a | b)
+        "p_stitch": 0.5,                # each stitch gets a seam error with this probability
+        "min_stitches": 1,              # at least this many stitches get one (if the pattern has stitches)
+        "vertex_noise_mm": 3.0,         # per-coordinate noise bound in mm
+        "noise": "uniform",             # uniform: U[-b, b]; gaussian: N(0, (b/2)^2) clipped to [-b, b]
+        "seed": 0,
+    },
 }
 
 
@@ -264,6 +285,105 @@ def check_split_hygiene(recs: Iterable[Dict[str, Any]], body_exempt: Iterable[st
 
 
 # =============================================================================================
+# target types (D-005) and perturbed input geometry (D-002)
+# =============================================================================================
+def target_type_set(cfg: Optional[Dict[str, Any]] = None) -> Tuple[str, ...]:
+    """Constraint types serialised into training targets: cfg["target_types"] (None = ALL_TYPES) minus
+    cfg["exclude_types"], in ALL_TYPES order. Pass it as `types=` to `metrics.constraint_pr` to score the same set."""
+    c = _merge_cfg(cfg)
+    allowed = set(c.get("target_types") or ALL_TYPES)
+    excluded = set(c.get("exclude_types") or ())
+    unknown = (allowed | excluded) - set(ALL_TYPES)
+    if unknown:
+        raise ValueError(f"unknown constraint types {sorted(unknown)}")
+    return tuple(t for t in ALL_TYPES if t in allowed and t not in excluded)
+
+
+def filter_graph(graph: ConstraintGraph, types: Iterable[str]) -> ConstraintGraph:
+    """Copy of `graph` with only the constraints of `types` (quantities and meta kept; same object if unchanged)."""
+    keep = set(types)
+    if all(c.type in keep for c in graph.constraints):
+        return graph
+    return ConstraintGraph([c for c in graph.constraints if c.type in keep], dict(graph.quantities),
+                           dict(graph.meta))
+
+
+def sample_seed(seed: int, sample_id: str) -> int:
+    """Deterministic per-sample seed from the config seed and the sample id."""
+    return int(hashlib.sha1(f"{int(seed)}:{sample_id}".encode("utf-8")).hexdigest()[:15], 16)
+
+
+def perturb_cfg(cfg: Any) -> Dict[str, Any]:
+    """Normalise cfg["perturb_geometry"] (bool, None or partial dict) against the defaults."""
+    out = dict(DEFAULT_CFG["perturb_geometry"])
+    if isinstance(cfg, bool):
+        out["enabled"] = cfg
+    elif isinstance(cfg, dict):
+        out.update(cfg)
+    elif cfg is not None:
+        raise TypeError(f"perturb_geometry must be a bool or a dict, got {type(cfg).__name__}")
+    lo, hi = (float(v) for v in out["seam_err_mm"])
+    if not 0 <= lo <= hi:
+        raise ValueError(f"seam_err_mm must be [lo, hi] with 0 <= lo <= hi, got {out['seam_err_mm']}")
+    if out["noise"] not in ("uniform", "gaussian"):
+        raise ValueError(f"noise must be uniform | gaussian, got {out['noise']}")
+    out["seam_err_mm"] = [lo, hi]
+    out["enabled"] = bool(out["enabled"])
+    return out
+
+
+def perturb_pattern(pattern: Pattern, cfg: Any, sample_id: str) -> Tuple[Pattern, Dict[str, Any]]:
+    """Perturbed copy of `pattern` (the input is not modified) and the perturbation record (JSON-able).
+
+    1. Seam-length errors (`core.synth.inject_seam_error`): each stitch with probability `p_stitch` (at least
+       `min_stitches`) has the end vertex of one side (a or b, random) moved along its chord by
+       delta = +-U[seam_err_mm], so that side gets about |delta| longer or shorter.
+    2. Vertex noise: every vertex and every Bezier control point moves by an independent per-coordinate offset
+       bounded by `vertex_noise_mm` (uniform, or clipped gaussian with sigma = bound / 2).
+    Topology, stitches and vertex / edge indices are unchanged, so targets built from the clean pattern stay valid.
+    The same (cfg seed, sample_id) always gives the same perturbation.
+    """
+    pc = perturb_cfg(cfg)
+    seed = sample_seed(pc["seed"], sample_id)
+    rng = np.random.default_rng(seed)
+    q = pattern.copy()
+    n_st = len(q.stitches)
+    lo, hi = pc["seam_err_mm"]
+    pick = [k for k in range(n_st) if rng.random() < float(pc["p_stitch"])]
+    need = min(int(pc["min_stitches"]), n_st) - len(pick)
+    if need > 0:
+        rest = [k for k in range(n_st) if k not in pick]
+        pick = sorted(pick + [int(k) for k in rng.choice(rest, size=need, replace=False)])
+    errors = []
+    for k in pick:
+        delta = float(rng.uniform(lo, hi)) * (1.0 if rng.random() < 0.5 else -1.0)
+        side = "a" if rng.random() < 0.5 else "b"
+        q = inject_seam_error(q, k, delta, side)
+        errors.append({"stitch": k, "delta_mm": round(delta, 3), "side": side})
+    bound = float(pc["vertex_noise_mm"])
+
+    def noise(shape) -> np.ndarray:
+        if bound <= 0:
+            return np.zeros(shape)
+        if pc["noise"] == "gaussian":
+            return np.clip(rng.normal(0.0, bound / 2.0, size=shape), -bound, bound)
+        return rng.uniform(-bound, bound, size=shape)
+
+    for name in sorted(q.panels):
+        pan = q.panels[name]
+        pan.vertices = pan.vertices + noise(pan.vertices.shape)
+        pan.sync_edges()
+        for e in pan.edges:
+            for i in range(1, len(e.pts) - 1):   # Bezier control points (lines and arcs have none)
+                e.pts[i] = e.pts[i] + noise(2)
+    q.meta.pop("injected", None)
+    rec = {"enabled": True, "seed": int(pc["seed"]), "sample_seed": seed, "seam_err_mm": [lo, hi],
+           "p_stitch": float(pc["p_stitch"]), "min_stitches": int(pc["min_stitches"]),
+           "vertex_noise_mm": bound, "noise": pc["noise"], "seam_errors": errors}
+    return q, rec
+
+
+# =============================================================================================
 # builder
 # =============================================================================================
 def _merge_cfg(cfg: Optional[Dict[str, Any]]) -> Dict[str, Any]:
@@ -286,6 +406,8 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                     cfg: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Build chat-format SFT JSONL files per split. Returns the stats dict (also written to <out>.stats.json)."""
     cfg = _merge_cfg(cfg)
+    cfg["perturb_geometry"] = pert = perturb_cfg(cfg.get("perturb_geometry"))
+    ttypes = target_type_set(cfg)
     rng = np.random.default_rng(int(cfg["seed"]))
     raw, bad = read_shards(shards_dir)
     recs, hyg = enforce_split_hygiene(raw, cfg["split_ratios"], cfg["body_split_exempt"])
@@ -294,7 +416,8 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
     stats: Dict[str, Any] = {"n_shard_records": len(raw), "shard_errors": bad, "hygiene": hyg,
                              "dropped": {"load_error": 0, "no_image": 0, "too_long": 0, "no_task": 0,
                                          "edit_cross_split": 0, "edit_missing": 0},
-                             "counts": {s: {} for s in SPLITS}, "cfg": cfg}
+                             "counts": {s: {} for s in SPLITS}, "cfg": cfg, "target_types": list(ttypes),
+                             "excluded_target_constraints": {}, "perturbed_samples": 0}
     garments: Dict[str, Dict[str, Any]] = {}
     for r in recs:
         try:
@@ -308,7 +431,12 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
             stats["dropped"]["no_image"] += 1
             continue
         cap = caps.get(str(r["id"])) or caps.get(str(r["design_id"])) or []
-        garments[str(r["id"])] = {"rec": r, "pattern": pat, "graph": gr, "images": imgs, "captions": cap}
+        ex = stats["excluded_target_constraints"]
+        for c in gr.constraints:
+            if c.type not in ttypes:
+                ex[c.type] = ex.get(c.type, 0) + 1
+        garments[str(r["id"])] = {"rec": r, "pattern": pat, "graph": filter_graph(gr, ttypes), "images": imgs,
+                                  "captions": cap}
         if cfg["limit"] and len(garments) >= int(cfg["limit"]):
             break
 
@@ -355,9 +483,14 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                 compact = bool(rng.random() < float(cfg["compact_mirror_prob"])) and bool(gr.by_type("mirror"))
                 kw = {"include_roles": cfg["include_roles"], "include_placement": cfg["include_placement"]}
                 sample = {"id": f"{gid}:{task}", "garment_id": gid, "design_id": r["design_id"],
-                          "body_id": r.get("body_id", ""), "split": r["split"], "task": task}
+                          "body_id": r.get("body_id", ""), "split": r["split"], "task": task,
+                          "meta": {"target_types": list(ttypes), "perturb_geometry": None}}
                 if task == "geo2con":
-                    geo = geometry_text(pat, gr, **kw)
+                    geo_pat = pat
+                    if pert["enabled"]:   # input geometry only; the target below uses the clean pattern
+                        geo_pat, sample["meta"]["perturb_geometry"] = perturb_pattern(pat, pert, sample["id"])
+                        stats["perturbed_samples"] += 1
+                    geo = geometry_text(geo_pat, gr, **kw)
                     target = constraints_text(pat, gr, **kw)
                     use_img = img if cfg["geo2con_with_image"] else None
                     sample.update({"target_format": "constraints", "geometry_text": geo, "compact_mirror": False,
@@ -394,6 +527,7 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                           "source_id": str(e["source_id"]), "design_id": tr["design_id"],
                           "body_id": tr.get("body_id", ""), "split": tr["split"], "task": "edit",
                           "target_format": "full", "compact_mirror": compact, "images": [],
+                          "meta": {"target_types": list(ttypes), "perturb_geometry": None},
                           "messages": build_messages("edit", source_text=src_text, instruction=e["instruction"],
                                                      compact=compact, target=target, system=cfg["system_prompt"])}
                 write(sample, target)

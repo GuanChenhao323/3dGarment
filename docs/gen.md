@@ -9,6 +9,7 @@ roughly and states the rules. The solver owns the numbers.
 from sewable.gen.schema import CONSTRAINT_TOKENS, pattern_to_text, text_to_pattern, json_schema, grammar_ebnf
 from sewable.gen.schema import geometry_text, constraints_text, token_stats, mirror_panel, is_rejected
 from sewable.gen.data import build_sft_jsonl, dry_run, build_messages, enforce_split_hygiene
+from sewable.gen.data import target_type_set, filter_graph, perturb_pattern                    # D-005, D-002
 from sewable.gen.train import main, load_config, assistant_label_mask, evaluate_generations   # torch lazy
 from sewable.gen.infer import generate, generate_many, postprocess, InferConfig               # torch/vllm lazy
 from sewable.gen.metrics import constraint_pr, aggregate_pr, geometry_delta
@@ -129,23 +130,27 @@ The output is rejected only when no panel or no stitch survives. A rejection add
 
 The table uses `estimate_tokens`, a Qwen-BPE model in which every digit is one token, a letter run costs
 ⌈len/5⌉ and a punctuation run costs ⌈len/2⌉. The estimate is about ±25 % and must be calibrated with the real
-tokenizer (checklist item 4). The numbers are means over 25 synthetic garments per family:
+tokenizer (checklist item 4). Training targets leave out `grain` and `fold` (D-005, §5), so the target columns
+are measured without them; the value with all ten types is in brackets. The numbers are means over 25 synthetic
+garments per family:
 
 | family | panels | full | compact | constraints only | geometry only |
 |---|---|---|---|---|---|
-| gathered skirt | 2 | 314 | 314 | 100 | 215 |
-| dart skirt | 2 | 483 | 483 | 167 | 317 |
-| half bodice + sleeve | 3 | 804 | 804 | 293 | 512 |
-| full bodice, 3 mirror pairs | 6 | 1514 | 1104 (−27 %) | 443 | 1072 |
+| gathered skirt | 2 | 294 (314) | 294 | 80 (100) | 215 |
+| dart skirt | 2 | 435 (483) | 435 | 119 (167) | 317 |
+| half bodice + sleeve | 3 | 751 (804) | 751 | 240 (293) | 512 |
+| full bodice, 3 mirror pairs | 6 | 1428 (1514) | 1018 (−29 %) | 357 (443) | 1072 |
 
 The measured costs per element are about 22 tokens per edge (including vertex, edge token and role), about 125
 per panel, about 18 per stitch and about 18 per constraint. Extrapolating to GarmentCodeData averages
-(PatternGSL statistics: 11 panels, 6.9 edges per panel, 31.7 stitches) with about 57 constraints per garment
-(32 seam relations, 4 mirrors, 11 grains, 6 dimensions, 4 others) gives:
-- **full SGSL ≈ 3.3K tokens per garment.** About 1.7K is panels, 0.56K stitches and 1.0K constraints. GCD panel
-  names are longer than the synthetic ones, so plan for 3.3–4.5K.
-- **compact mirror ≈ 2.6K tokens.**
-- the largest GCD garments (about 37 panels) come to about 11K. `data.max_length = 16384` and
+(PatternGSL statistics: 11 panels, 6.9 edges per panel, 31.7 stitches) with about 46 target constraints per
+garment (32 seam relations, 4 mirrors, 6 dimensions, 4 others; the ~11 grains of the earlier estimate, one per
+panel, and any folds are not targets until the vocabulary freeze, D-005) gives:
+- **full SGSL ≈ 3.1K tokens per garment.** About 1.7K is panels, 0.56K stitches and 0.83K constraints. GCD panel
+  names are longer than the synthetic ones, so plan for 3.1–4.3K. If grain and fold are re-admitted after the
+  freeze, add about 0.2K for 11 grains plus about 18 tokens per fold.
+- **compact mirror ≈ 2.4K tokens.**
+- the largest GCD garments (about 37 panels) come to about 10K. `data.max_length = 16384` and
   `max_target_tokens = 14000` cover this, and longer targets are dropped and counted.
 - For reference: PatternGSL uses about 10K tokens per garment (it samples curve points), and AIpparel uses
   about 250 (regression heads, no constraints).
@@ -156,6 +161,23 @@ per panel, about 18 per stitch and about 18 per constraint. Extrapolating to Gar
 optional edit pairs.
 - **Task mixture:** img2pat 0.35, txt2pat 0.15, imgtxt2pat 0.2, geo2con 0.2, edit 0.1.
 - Compact mirror is used with probability 0.5, and the prompt states the mode.
+- **Target types (D-005).** Targets contain only `target_type_set(cfg)`: `target_types` (null = all ten) minus
+  `exclude_types` (default `[grain, fold]`). Grain and fold stay compile-time `configured` until the vocabulary
+  freeze; the grammar, JSON schema and decoder still accept all ten types. `<out>.stats.json` reports
+  `target_types` and `excluded_target_constraints` (counts per dropped type), and every row carries
+  `meta.target_types`. Score with the same set: `constraint_pr(pred, gt, types=target_type_set(cfg))`; the
+  training callback (`evaluate_generations(..., types=)`) does this from the config's `data_build` section.
+- **Perturbed geo2con input (D-002).** `perturb_geometry: {enabled, seam_err_mm: [2, 10], p_stitch: 0.5,
+  min_stitches: 1, vertex_noise_mm: 3, noise: uniform|gaussian, seed: 0}` (default off; CLI
+  `--perturb-geometry`, `--perturb-seam-err LO HI`, `--perturb-vertex-noise`, `--perturb-p-stitch`,
+  `--perturb-noise`, `--perturb-seed`). `perturb_pattern` perturbs only the geo2con **input** geometry: each
+  stitch with probability `p_stitch` (at least `min_stitches`) gets a seam-length error of ±U[2, 10] mm on a
+  random side (`core.synth.inject_seam_error`), then every vertex and Bezier control point gets per-coordinate
+  noise within ±3 mm (uniform, or gaussian σ = 1.5 mm clipped). The seed is `sha1(seed:sample id)`, so a rebuild
+  is identical. The target is built from the clean pattern; indices and topology are unchanged. Each row records
+  the parameters and the applied errors in `meta.perturb_geometry` (null when off). On the synthetic families the
+  perturbed input has a maximum seam residual (`solver.residuals`) above 3 mm in most garments, so ease and
+  gather can no longer be read off length ratios.
 - **Split hygiene** follows §6. The shard split is kept. A design that appears in several splits is moved to the
   most restrictive one. Bodies that appear in test or val are removed from the less restrictive splits (shared
   default bodies are exempt). Edit pairs that cross splits are dropped. A final audit of the written files must
@@ -176,8 +198,8 @@ optional edit pairs.
   full fine-tuning.
 
 **Budget** on 8×H100 80GB. These are estimates; replace them with measured throughput after the first 100 steps.
-- **Tokens per sample:** about 768 (image) + 250 (prompt) + 3.3K (target), plus geometry or source input for
-  geo2con and edit. That averages about 5.1K.
+- **Tokens per sample:** about 768 (image) + 250 (prompt) + 3.1K (target), plus geometry or source input for
+  geo2con and edit. That averages about 5K (the budget below keeps the earlier 5.1K, which included grain).
 - **Tokens per run:** 115K garments × 2 epochs × 5.1K ≈ **1.2B tokens**.
 - **8B LoRA:** about 6·N·T ≈ 5.8e19 FLOP. At about 35 % MFU (≈ 2.8 PFLOP/s on 8 GPUs) that is about 6 h, or
   **6–8 h** with vision-encoder and attention overhead.
@@ -199,6 +221,9 @@ state the constraint graph when it sees the garment and its geometry?
 - **Evaluation:** decode the 500 garments with vLLM and the constraint grammar, then compute
   `aggregate_pr([constraint_pr(pred, gt) ...])` with the default tolerances (ease ±0.02, gather ±0.10,
   dimension ±10 mm or ±5 %, notch ±0.05, grain ±5°).
+- **Targets** exclude grain and fold (D-005), so score with `types=target_type_set(cfg["data_build"])`.
+  The perturbed condition (D-002) rebuilds the data with `perturb_geometry.enabled: true` into a separate output
+  and retrains once; GO is judged on the clean condition.
 - **GO criterion: overall constraint recall ≥ 0.80.** Report it together with precision and with per-type
   recall for `seam_equal`, `ease`, `gather`, `mirror`, `dart`, `dimension`, plus the grammar and reject rates.
   - Stitches are part of the input, so a trivial predictor that labels every stitch `seam_equal`
@@ -220,6 +245,8 @@ state the constraint graph when it sees the garment and its geometry?
 - `grain`: angle within tolerance.
 
 Further behaviour:
+- `types` restricts the scored types (default all ten). Pass `data.target_type_set(cfg)` so the score covers the
+  same types as the training targets (D-005).
 - `panel_map` maps predicted panel names to ground-truth names, for example from `geometry_delta`.
 - Predictions with provenance `derived` or `configured` never count (§8.2).
 - `solvable` is a placeholder. It is filled by `sewable.solver.solve` (late import) when
@@ -235,7 +262,7 @@ vertex RMS in mm at the best cyclic shift. When the vertex counts differ it resa
 0.1 mm under `sewable.solver.residuals`. The dry run writes shards, matplotlib panel renders, captions and edit
 pairs, and it deliberately injects two split violations that the builder must repair.
 `scripts/infer.py --replay raw.txt` post-processes saved generations through the same path as live inference,
-including the solver. Tests: `tests/test_gen_*.py` (42 tests; torch, transformers, vllm and xgrammar are not
+including the solver. Tests: `tests/test_gen_*.py` (57 tests; torch, transformers, vllm and xgrammar are not
 needed).
 
 ## 9. What must be done on the server

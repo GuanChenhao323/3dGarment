@@ -60,6 +60,8 @@ data_build:                   # read by scripts/build_sft_data.py
   geo2con_with_image: true
   max_target_tokens: 14000
   body_split_exempt: ["", default, mean, mean_all, neutral]
+  exclude_types: [grain, fold]  # D-005: not targets before the vocabulary freeze (compile-time configured)
+  perturb_geometry: {enabled: false}  # D-002: set true for the perturbed-geometry geo2con input curriculum
 infer:                        # read by scripts/infer.py --config
   backend: vllm
   model_id: Qwen/Qwen3-VL-8B-Instruct

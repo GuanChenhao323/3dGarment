@@ -56,6 +56,24 @@ data_build:
   require_image: true
   limit: 10000
   max_target_tokens: 4000
+  # D-005: grain / fold are not training targets before the vocabulary freeze (they stay compile-time
+  # `configured`); the grammar still accepts them. target_types: null = all ten types.
+  target_types: null
+  exclude_types: [grain, fold]
+  # D-002 perturbed condition: seam-length errors (core.synth.inject_seam_error style) on a random subset of
+  # stitches + bounded vertex noise on the geo2con INPUT geometry only; targets unchanged; seeded per sample
+  # from (seed, sample id); parameters recorded in each row's meta.perturb_geometry. GO is judged on the clean
+  # condition (enabled: false). For the perturbed retrain set enabled: true (or pass --perturb-geometry) and
+  # write to a separate output, e.g. --out data/e0_perturbed/sft.jsonl with data.train/val pointed there and
+  # train.output_dir: runs/e0_pilot_qwen3vl_4b_perturbed.
+  perturb_geometry:
+    enabled: false
+    seam_err_mm: [2, 10]
+    p_stitch: 0.5
+    min_stitches: 1
+    vertex_noise_mm: 3
+    noise: uniform            # uniform U[-3, 3] per coordinate | gaussian sigma 1.5 clipped to +-3
+    seed: 0
 infer:
   backend: vllm
   model_id: Qwen/Qwen3-VL-4B-Instruct
