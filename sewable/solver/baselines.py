@@ -53,12 +53,17 @@ def _finish(orig: Pattern, p: Pattern, graph: ConstraintGraph, cfg: SolverConfig
     moved = _moved(orig, p)
     converged = mh < cfg.tol_mm
     reason = "converged" if converged else "max_iter"
-    if converged and max(moved.values(), default=0.0) > cfg.max_move_mm:
+    max_moved = max(moved.values(), default=0.0)
+    if converged and cfg.move_budget == "report":
+        if max_moved > cfg.abort_move_mm:
+            converged, reason = False, "diverged"
+    elif converged and max_moved > cfg.max_move_mm:
         converged, reason = False, "moved_too_much"
-    failing = [cid for cid, r in res.items() if abs(r) >= cfg.tol_mm] if not converged and reason != "moved_too_much" else []
-    log.append({"event": "done", "solver": name, "reason": reason, "max_hard": mh})
+    failing = [cid for cid, r in res.items() if abs(r) >= cfg.tol_mm] if not converged and reason == "max_iter" else []
+    exceeded = max_moved > cfg.max_move_mm
+    log.append({"event": "done", "solver": name, "reason": reason, "max_hard": mh, "exceeded_move_budget": exceeded})
     return SolveResult(p, converged, iters, float(mh), res, failing, moved, log, reason, float(ms),
-                       time.perf_counter() - t0, f"{SOLVER_VERSION}+{name}")
+                       time.perf_counter() - t0, f"{SOLVER_VERSION}+{name}", exceeded_move_budget=exceeded)
 
 
 # ------------------------------------------------------------------------------------------------

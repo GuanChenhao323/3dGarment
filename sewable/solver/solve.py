@@ -7,8 +7,10 @@ solve(pattern, graph, cfg) -> SolveResult
     3. cfg.local_first: dependency-neighbourhood passes (neighbourhood.py), then a global pass if anything is
        still violated; otherwise a global pass directly.
     4. Report: residual per constraint, per-panel displacement, convergence reason. A converged solve whose
-       largest point displacement exceeds cfg.max_move_mm is returned with converged=False,
-       reason='moved_too_much'.
+       largest point displacement exceeds cfg.max_move_mm is flagged `exceeded_move_budget`; with
+       cfg.move_budget='fail' (default) it is returned with converged=False, reason='moved_too_much', with
+       'report' (generated patterns, D-006) it stays converged unless the move exceeds cfg.abort_move_mm
+       (converged=False, reason='diverged').
     5. Failure: a minimal unsolvable subset is isolated (deletion filter over the constraints around the failing
        ones, ranked by residual) and reported in `unsolvable`; the returned pattern is the solve of the graph
        without that subset, so every other relation still holds. Relations that are met only by collapsing an
@@ -162,7 +164,12 @@ def _run(pattern: Pattern, graph: ConstraintGraph, cfg: SolverConfig, _diagnose:
         failing = _constraints_on_edges(graph, degen)
     if converged:
         reason = "converged"
-        if max(moved.values(), default=0.0) > cfg.max_move_mm:
+        max_moved = max(moved.values(), default=0.0)
+        if cfg.move_budget == "report":
+            # D-006: the budget is only reported; abort_move_mm stays the divergence guard
+            if max_moved > cfg.abort_move_mm:
+                converged, reason = False, "diverged"
+        elif max_moved > cfg.max_move_mm:
             converged, reason = False, "moved_too_much"
     elif reason != "moved_too_much":
         failing = failing or [cid for cid, r in res.items() if is_hard(prob.by_id[cid]) and abs(r) >= cfg.tol_mm]
@@ -187,9 +194,11 @@ def _run(pattern: Pattern, graph: ConstraintGraph, cfg: SolverConfig, _diagnose:
     degen = _degenerate_edges(out_pattern, cfg.min_edge_mm, prob.orig)
     if degen:
         log.append({"event": "degenerate_edges", "edges": degen})
-    log.append({"event": "done", "reason": reason, "max_hard": mh, "max_soft": ms})
+    exceeded = max(moved.values(), default=0.0) > cfg.max_move_mm
+    log.append({"event": "done", "reason": reason, "max_hard": mh, "max_soft": ms,
+                "move_budget": cfg.move_budget, "exceeded_move_budget": exceeded})
     return SolveResult(out_pattern, converged, iterations, float(mh), res, unsolvable, moved, log, reason,
-                       float(ms), time.perf_counter() - t0, SOLVER_VERSION, None, diagnostics)
+                       float(ms), time.perf_counter() - t0, SOLVER_VERSION, None, diagnostics, exceeded)
 
 
 # ------------------------------------------------------------------------------------------------

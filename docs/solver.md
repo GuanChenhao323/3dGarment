@@ -1,6 +1,7 @@
 # R3 solver — constraint projection and editing
 
-Package `sewable/solver` (agent S). Version: `sewable.solver.SOLVER_VERSION` (`solver-1.0.1`; 1.0.1 makes soft rows part of step acceptance and convergence), written into every
+Package `sewable/solver` (agent S). Version: `sewable.solver.SOLVER_VERSION` (`solver-1.1.0`; 1.0.1 makes soft rows part of step acceptance and convergence; 1.1.0 adds
+`move_budget = 'fail' | 'report'`, `SolveResult.exceeded_move_budget` and the report-mode `diverged` guard, D-006), written into every
 `SolveResult.version`. Supersedes the week-0 projection Π in `sewable/_prototype/repair.py` (same minimum-norm
 step; now driven by the constraint graph instead of stitch types, with mirror elimination, dimension/dart/tangent
 rows, an active set for ease, a dependency neighbourhood, unsolvable-set reports and editing operators).
@@ -18,19 +19,24 @@ from sewable.solver.baselines import solve_independent_rules, solve_global_lsq  
 from sewable.solver.benchmark import make_edit_benchmark, run_benchmark
 from sewable.solver.variables import VarIndex, make_mirrored_panel
 from sewable.solver.fixtures import bodice_case, bodice_ease_case, skirt_case, mirror_case, dart_case, tangent_case
+from sewable.solver import accepted, displacement_stats, REJECT_REASONS   # D-006 acceptance, E1 displacement
+accepted(result) -> bool
+displacement_stats(result, original=None) -> {median_mm, p95_mm, max_mm, mean_mm, n}
 ```
 
 `SolveResult`: `pattern` (solved copy; the input is never modified), `converged`, `iterations`,
 `max_residual_mm` (largest hard residual), `residuals` (every solver constraint, including mirrors), `unsolvable`
 (constraint ids), `moved_mm` (per panel: largest displacement of any vertex or control point), `log` (setup,
 per-iteration records, neighbourhood rings, diagnosis, done), `reason`
-(`converged | moved_too_much | unsolvable | degenerate | max_iter | stalled | diverged`), `max_soft_residual_mm`,
-`runtime_s`, `version`, `graph` (the edited graph, set by `apply_edit`), `diagnostics`.
+(`converged | moved_too_much | unsolvable | degenerate | max_iter | stalled | diverged | no_free_variables`),
+`max_soft_residual_mm`, `runtime_s`, `version`, `graph` (the edited graph, set by `apply_edit`), `diagnostics`,
+`exceeded_move_budget` (largest point move > `max_move_mm`, set in both budget modes; also in `summary()` and the
+`done` log record).
 
 `SolverConfig` (defaults): `tol_mm = RESIDUAL_TOL_MM = 0.1`, `polish_tol_mm = 1e-4`, `max_iter = 100`,
 `panel_weights = {}` (larger = moves less), `freeze = []` (panel names or `(panel, vertex)`),
 `max_step_mm = 2` (step cap per point per iteration), `max_move_mm = 5` (total displacement budget),
-`abort_move_mm = 100`, `local_first = True`, `eliminate_mirror = True`, `soft_compliance = 1`,
+`move_budget = 'fail'` (`'fail' | 'report'`, see below), `abort_move_mm = 100` (divergence guard), `local_first = True`, `eliminate_mirror = True`, `soft_compliance = 1`,
 `tangent_ref_mm = 100`, `min_edge_mm = 1`, `diagnose = True`, `diagnose_max_constraints = 40`.
 
 ## Variables
@@ -102,6 +108,20 @@ hard rows stops at its least-squares compromise; `max_soft_residual_mm` reports 
 Relations met only by collapsing an edge below `min_edge_mm` (e.g. `seam_equal` + `gather` on one pair of short
 edges) are a failure (`degenerate`), not a solution.
 
+**Move budget (D-006).** `max_move_mm` is a failure criterion only with `move_budget='fail'` (default: GT patterns,
+E2/E3 editing). With `move_budget='report'` (generated patterns) a converged solve over `max_move_mm` stays
+`converged=True, reason='converged'` and is only flagged `exceeded_move_budget`; `abort_move_mm` remains the
+divergence guard in both modes (the iteration stops at that total move, and a report-mode solve that converged
+beyond it is returned as `converged=False, reason='diverged'`). The solved geometry is identical in both modes
+(the local rings still prefer solutions within `max_move_mm`); only the verdict differs. B1/B2 honour the switch.
+`accepted(result)` = `converged` and `reason ∉ REJECT_REASONS = {degenerate, unsolvable, diverged, max_iter,
+stalled, no_free_variables}` (a `moved_too_much` result is not converged, so not accepted either).
+`displacement_stats(result)` gives median / p95 / max / mean of `moved_mm` over panels, or with
+`original=<solver input>` over every vertex and control point, for the E1 fidelity axis. Measured
+(`tests/test_solver_accept.py`, `perturb_pattern` σ = 0.5…20 mm, 6 seeds, four synthetic garments): GT
+displacement 0 and accepted; under `'report'` acceptance 100 % at every σ while the per-slot p95 rises
+≈ 0.3 → 35 mm; under `'fail'` acceptance falls to ≈ 0 by σ = 10–20 mm.
+
 Fixed points: with consistent constraints every row goes to zero (quadratic convergence of Gauss–Newton). With
 soft rows that conflict with hard ones the fixed points are weighted least-squares stationary points with weight
 ≈ 1/μ for hard and 1/A for soft rows, so soft dimensions give way (hard rows stay ≈ 1e-5 mm). Harvest emits its
@@ -125,7 +145,7 @@ not the global minimum-norm one (e.g. 1.39 mm vs 1.23 mm largest move in one eas
 
 ## Unsolvable sets (`solve.find_unsolvable`)
 
-After a failure (`max_iter`, `stalled`, `diverged`, `degenerate`): candidate set = failing constraints + every
+After a failure (`max_iter`, `stalled`, `diverged` while hard rows are unmet, `degenerate`): candidate set = failing constraints + every
 constraint sharing a variable with them (whole component if that ring alone is solvable). A deletion filter tries
 to drop candidates in order of increasing |residual| at the failed state; a constraint is dropped when the rest
 stays unsolvable (trial = global solve of the subset, no move budget, must converge without diverging or

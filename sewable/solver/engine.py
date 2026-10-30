@@ -26,7 +26,12 @@ from ..core.pattern import Pattern
 from .constraints import Row, constraint_rows, constraint_slots, is_hard, report_residual
 from .variables import VarIndex
 
-SOLVER_VERSION = "solver-1.0.1"   # 1.0.1: soft rows part of step acceptance and convergence
+SOLVER_VERSION = "solver-1.1.0"   # 1.0.1: soft rows part of step acceptance and convergence
+                                  # 1.1.0: move_budget 'report' (D-006), exceeded_move_budget, report-mode 'diverged'
+
+MOVE_BUDGET_MODES = ("fail", "report")
+# reasons that reject a solve under D-006 (generated patterns); 'moved_too_much' only occurs with move_budget='fail'
+REJECT_REASONS = frozenset({"degenerate", "unsolvable", "diverged", "max_iter", "stalled", "no_free_variables"})
 
 
 @dataclass
@@ -40,8 +45,10 @@ class SolverConfig:
     panel_weights: Dict[str, float] = field(default_factory=dict)   # larger = moves less
     freeze: List[Any] = field(default_factory=list)                 # panel names or (panel, vertex)
     max_step_mm: float = 2.0                 # step cap: largest point move per iteration
-    max_move_mm: float = 5.0                 # largest total point move before reporting 'moved_too_much'
-    abort_move_mm: float = 100.0             # stop iterating (reason 'diverged') beyond this total point move
+    max_move_mm: float = 5.0                 # displacement budget: 'moved_too_much' (fail) or a flag (report)
+    move_budget: str = "fail"                # 'fail': over max_move_mm is a failure (GT, E2/E3 editing);
+                                             # 'report': only flagged (exceeded_move_budget), generated patterns (D-006)
+    abort_move_mm: float = 100.0             # divergence guard: stop iterating (reason 'diverged') beyond this move
     local_first: bool = True                 # dependency neighbourhood first (neighbourhood.py)
     eliminate_mirror: bool = True            # False: mirror as explicit linear rows (for comparison/tests)
     soft_compliance: float = 1.0             # compliance of soft dimension rows (divided by constraint weight)
@@ -51,6 +58,10 @@ class SolverConfig:
     min_edge_mm: float = 1.0                 # edges shorter than this after solving are reported as degenerate
     diagnose: bool = True                    # isolate a minimal unsolvable subset after failure
     diagnose_max_constraints: int = 40
+
+    def __post_init__(self):
+        if self.move_budget not in MOVE_BUDGET_MODES:
+            raise ValueError(f"move_budget must be one of {MOVE_BUDGET_MODES}, got {self.move_budget!r}")
 
     def replace(self, **kw) -> "SolverConfig":
         d = dict(self.__dict__)
@@ -75,15 +86,18 @@ class SolveResult:
     unsolvable: List[str]
     moved_mm: Dict[str, float]               # per panel: largest point displacement (vertices and control points)
     log: List[Dict[str, Any]]
-    reason: str = "converged"                # converged | moved_too_much | unsolvable | max_iter | diverged | stalled
+    reason: str = "converged"                # converged | moved_too_much | unsolvable | degenerate | max_iter | diverged
+                                             # | stalled | no_free_variables (see accepted())
     max_soft_residual_mm: float = 0.0
     runtime_s: float = 0.0
     version: str = SOLVER_VERSION
     graph: Optional[ConstraintGraph] = None  # set by edit operators (the edited graph)
     diagnostics: Dict[str, Any] = field(default_factory=dict)
+    exceeded_move_budget: bool = False       # largest point move > cfg.max_move_mm (set in both move_budget modes)
 
     def summary(self) -> Dict[str, Any]:
         return {"converged": self.converged, "reason": self.reason, "iterations": self.iterations,
+                "exceeded_move_budget": self.exceeded_move_budget,
                 "max_residual_mm": self.max_residual_mm, "max_soft_residual_mm": self.max_soft_residual_mm,
                 "unsolvable": list(self.unsolvable), "max_moved_mm": max(self.moved_mm.values(), default=0.0),
                 "runtime_s": self.runtime_s, "version": self.version}
