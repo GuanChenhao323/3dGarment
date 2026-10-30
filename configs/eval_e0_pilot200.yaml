@@ -1,0 +1,22 @@
+# E0 on the 200-garment harvest pilot (scripts/make_pilot_subset.py --batch garments_5000_0 --n-per-body 100 --seed 0).
+# Harvest gate, type x provenance table and sleeve-cap residuals on the pilot; GT seam census on the same 200 garments.
+# Pilot predictions and free-form arms do not exist yet -> those gates stay 'unknown' (never no-go).
+# Run: PYTHONPATH=~/GarmentCode python scripts/eval_e0.py --config configs/eval_e0_pilot200.yaml
+out_dir: /home/nvme04/guanchenhao/sim_outputs/e0_pilot200
+synthetic: false
+harvest:
+  n: 200
+  consistency_tol_mm: 0.5
+  source: {dir: /home/nvme04/guanchenhao/sim_outputs/harvest_pilot200, loader: ours, limit: 200}
+pilot: {}
+# GT census reads the harvested pattern + graph pairs so declared gathers/eases are judged by their intent
+gt: {dir: /home/nvme04/guanchenhao/sim_outputs/harvest_pilot200, loader: ours, limit: 200}
+arms: []
+gates:
+  harvest_seam_coverage: 0.90
+  pilot_recall: 0.80
+  pilot_macro_recall: 0.60
+  pilot_macro_types: [ease, gather, mirror, dart, dimension]
+  pilot_perturbed_weak: 0.40
+  freeform_plain_gt3_min: 0.10
+  gt_plain_gt3_max: 0.02
