@@ -16,6 +16,7 @@ import importlib
 import json
 import math
 import random
+import re
 import time
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence, Tuple, Union
@@ -27,8 +28,8 @@ from sewable.core import ConstraintGraph, Pattern, load_garmentcode, seam_relati
 from . import report as rep
 from .baselines import baseline_graph, get_loader
 from .metrics import chamfer_3d, evaluate_pair
-from .sewability import (aggregate_spr, census_summary, intent_transfer, run_sewcheck, seam_relation_residuals,
-                         seam_rows, spr_from_report, t2_from_report, t2_proxy)
+from .sewability import (aggregate_spr, census_summary, intent_transfer, relation_residual, run_sewcheck,
+                         seam_relation_residuals, seam_rows, spr_from_report, t2_from_report, t2_proxy)
 from .stats import (SSR_DEFINITIONS, association, cross_simulator_matrix, logit_irls, mcnemar, test_retest,
                     threshold_sweep, wilson_ci, write_prereg, bootstrap_ci)
 
@@ -258,11 +259,19 @@ E0_DEFAULTS = {
     "gt": {"limit": 5000},
     "pilot": {},
     "arms": [],
-    # D-001: coverage gate on harvested relations only; D-002: micro + five-type macro recall double gate
+    # D-007: GT solved with its harvested graph (move_budget='report'); reported only, never a gate or ground truth
+    "gt_projected": {"enabled": True, "limit": 2000},
+    # D-001: coverage gate on harvested relations only; D-002: micro + five-type macro recall double gate;
+    # D-007: relative census gate (free-form >= min AND >= ratio x GT declared-intent fail fraction, GT n >= gt_min_patterns)
     "gates": {"harvest_seam_coverage": 0.90, "pilot_recall": 0.80, "pilot_macro_recall": 0.60,
               "pilot_macro_types": ["ease", "gather", "mirror", "dart", "dimension"], "pilot_perturbed_weak": 0.40,
-              "freeform_plain_gt3_min": 0.10, "gt_plain_gt3_max": 0.02},
+              "freeform_plain_gt3_min": 0.10, "freeform_vs_gt_ratio": 3.0, "gt_min_patterns": 2000,
+              "gt_plain_gt3_max": 0.02,
+              # D-007 point 4, harvest freeze criteria (non-gating block `harvest_freeze` in gates.json)
+              "freeze_family_b_mm": 5.0, "freeze_family_b_max": 0.01, "freeze_coincidence_min": 0.95,
+              "freeze_warn_tols_mm": [0.5, 3.0], "freeze_warn_tol_mm": 0.5},
 }
+SEAM_TYPES = ("seam_equal", "ease", "gather")
 
 SLEEVE_WORDS = ("sleeve",)
 SLEEVE_EXCLUDE = ("cuff",)
@@ -278,11 +287,14 @@ def _is_sleeve_cap(s) -> bool:
     return sl[0] != sl[1]
 
 
-def _constraint_stats(items: List[Dict[str, Any]], tol: float, consistency_fn=None) -> Dict[str, Any]:
+def _constraint_stats(items: List[Dict[str, Any]], tol: float, consistency_fn=None,
+                      freeze: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
     """Harvest statistics for E0. Coverage is reported twice (D-001): ``seam_coverage_harvested`` (the gate value: the
     stitch's seam relation has provenance 'harvested') and ``seam_coverage_any`` (any provenance; 1.0 by construction
     when the harvest fills uncovered stitches with derived seam_equal). Also a type x provenance count table and the
-    signed sleeve-cap / armhole length differences (D-005, harvest server checklist item 7)."""
+    signed sleeve-cap / armhole length differences (D-005, harvest server checklist item 7). ``freeze_criteria``
+    holds the D-007 harvest-correctness criteria (:func:`_freeze_criteria`, ``freeze`` = the E0 gates); its
+    per-family residual table is returned as ``family_rows``."""
     counts: Dict[str, int] = {}
     by_prov: Dict[str, Dict[str, int]] = {}
     n_st = n_cov = n_cov_h = n_cons = n_eval = 0
@@ -330,11 +342,134 @@ def _constraint_stats(items: List[Dict[str, Any]], tol: float, consistency_fn=No
         per.append({"id": it["id"], "n_stitches": len(p.stitches), "covered": cov, "covered_harvested": cov_h,
                     "consistent": ok, "max_residual_mm": mx, **{f"n_{t}": k for t, k in g.summary().items()}})
     cov_any = n_cov / n_st if n_st else float("nan")
+    cov_h_all = n_cov_h / n_st if n_st else float("nan")
+    fz, family_rows = _freeze_criteria(items, tol, cov_h_all, {**E0_DEFAULTS["gates"], **(freeze or {})})
     return {"n_patterns": n_eval, "type_counts": counts, "type_provenance_counts": by_prov,
             "type_mean_per_pattern": {t: k / n_eval for t, k in counts.items()} if n_eval else {},
-            "seam_coverage_harvested": n_cov_h / n_st if n_st else float("nan"),
+            "seam_coverage_harvested": cov_h_all,
             "seam_coverage_any": cov_any, "seam_coverage": cov_any, "n_stitches": n_st,
-            "self_consistency_rate": n_cons / n_eval if n_eval else float("nan"), "rows": per, "sleeve_rows": sleeve}
+            "self_consistency_rate": n_cons / n_eval if n_eval else float("nan"), "freeze_criteria": fz,
+            "rows": per, "sleeve_rows": sleeve, "family_rows": family_rows}
+
+
+def _panel_family(name: Any) -> str:
+    """Panel-name family: digits and left_/right_ prefixes removed (`right_sleeve_f` -> `sleeve_f`)."""
+    n = re.sub(r"(?:^|(?<=_))(?:left|right)_", "", str(name).lower())
+    n = re.sub(r"\d+", "", n)
+    return re.sub(r"_+", "_", n).strip("_") or str(name)
+
+
+def _design_family(meta: Any) -> Dict[str, Any]:
+    """GarmentCode design family: `meta['design']['meta'][k]['v']` for k in upper / wb / bottom, None when absent."""
+    dm = (meta or {}).get("design") if isinstance(meta, Mapping) else None
+    dm = dm.get("meta") if isinstance(dm, Mapping) else None
+    out: Dict[str, Any] = {}
+    for k in ("upper", "wb", "bottom"):
+        v = dm.get(k) if isinstance(dm, Mapping) else None
+        out[k] = v.get("v") if isinstance(v, Mapping) else v
+    return out
+
+
+def _reinstantiation(p: Pattern, g: ConstraintGraph) -> Mapping[str, Any]:
+    """`meta.reinstantiation` of the graph, else of the pattern ({} when the harvest did not record it)."""
+    r = (getattr(g, "meta", None) or {}).get("reinstantiation") or (p.meta or {}).get("reinstantiation")
+    return r if isinstance(r, Mapping) else {}
+
+
+def _pr(inter: int, n_pred: int, n_true: int) -> Tuple[float, float]:
+    return (inter / n_pred if n_pred else float("nan")), (inter / n_true if n_true else float("nan"))
+
+
+def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
+                     G: Mapping[str, Any]) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    """D-007 point 4, harvest correctness for the freeze (reported, never an E0 gate):
+
+    (a) harvested seam coverage >= ``harvest_seam_coverage``; (b) family-B share = fraction of seam relations
+    (seam_equal | ease | gather) with residual > ``freeze_family_b_mm`` on the stored geometry, < ``freeze_family_b_max``;
+    (c) on garments with ``meta.reinstantiation.match`` true, the seam relations with residual > ``tol`` (S_res)
+    coincide with those whose ``meta.program_mismatch_mm`` (pygarment's own projected interface length difference)
+    exceeds ``warn_tol`` in absolute value (S_warn): precision |S_res & S_warn| / |S_warn| and recall
+    |S_res & S_warn| / |S_res| >= ``freeze_coincidence_min``, reported for every ``freeze_warn_tols_mm`` (and for the
+    harvest's own ``meta.program_warning`` flag), judged at ``freeze_warn_tol_mm``. Relations without
+    ``program_mismatch_mm`` are left out of (c) and counted (``n_without_program_info``). The per-type ``tol`` pass
+    rate and the per-family table of residuals > ``tol`` (family A, ``family_a_table.csv``) are reported alongside."""
+    b_mm = float(G["freeze_family_b_mm"])
+    warn_tols = [float(w) for w in (G.get("freeze_warn_tols_mm") or [0.5, 3.0])]
+    warn_main = float(G.get("freeze_warn_tol_mm", warn_tols[0]))
+    if warn_main not in warn_tols:
+        warn_tols.append(warn_main)
+    n_rel = n_b = n_matched = n_noinfo = 0
+    per_type: Dict[str, List[int]] = {}
+    coinc: List[Tuple[bool, float, bool]] = []     # (in S_res, |program mismatch|, program_warning), matched garments
+    fam: Dict[Tuple, Dict[str, Any]] = {}
+    for it in items:
+        p, g = it["pattern"], it["graph"]
+        if p is None or g is None:
+            continue
+        matched = bool(_reinstantiation(p, g).get("match"))
+        n_matched += matched
+        dfam = _design_family(p.meta)
+        for c in g.constraints:
+            if c.type not in SEAM_TYPES:
+                continue
+            r = relation_residual(p, c)
+            n_rel += 1
+            n_b += r > b_mm
+            pt = per_type.setdefault(c.type, [0, 0])
+            pt[0] += 1
+            pt[1] += r <= tol
+            pf = "|".join(sorted({_panel_family(c.args["a"][0]), _panel_family(c.args["b"][0])}))
+            fr = fam.setdefault((dfam["upper"], dfam["wb"], dfam["bottom"], pf), {"n": 0, "res": []})
+            fr["n"] += 1
+            if r > tol:
+                fr["res"].append(r)
+            if matched:
+                mm = (c.meta or {}).get("program_mismatch_mm")
+                if mm is None:
+                    n_noinfo += 1
+                else:
+                    mm = abs(float(mm))
+                    coinc.append((r > tol, mm, bool((c.meta or {}).get("program_warning", mm > 3.0))))
+    n_res = sum(1 for x in coinc if x[0])
+    by_tol: Dict[str, Dict[str, Any]] = {}
+    for w in warn_tols:
+        n_warn = sum(1 for x in coinc if x[1] > w)
+        both = sum(1 for x in coinc if x[0] and x[1] > w)
+        prec, rec = _pr(both, n_warn, n_res)
+        by_tol[f"{w:g}"] = {"warn_tol_mm": w, "n_res": n_res, "n_warn": n_warn, "n_both": both, "precision": prec, "recall": rec}
+    n_warn = sum(1 for x in coinc if x[2])
+    both = sum(1 for x in coinc if x[0] and x[2])
+    prec, rec = _pr(both, n_warn, n_res)
+    by_tol["program_warning"] = {"warn_tol_mm": "meta.program_warning", "n_res": n_res, "n_warn": n_warn,
+                                 "n_both": both, "precision": prec, "recall": rec}
+    b_share = n_b / n_rel if n_rel else float("nan")
+    main = by_tol[f"{warn_main:g}"]
+    cmin = float(G["freeze_coincidence_min"])
+
+    def crit(values: Sequence[float], ok: bool) -> str:
+        return "unknown" if not all(np.isfinite(v) for v in values) else ("met" if ok else "not-met")
+
+    ca = {"value": coverage, "threshold": G["harvest_seam_coverage"],
+          "status": crit([coverage], coverage >= G["harvest_seam_coverage"])}
+    cb = {"value": b_share, "threshold": G["freeze_family_b_max"], "residual_gt_mm": b_mm, "n_relations": n_rel,
+          "n_family_b": n_b, "status": crit([b_share], b_share < G["freeze_family_b_max"])}
+    cc = {"precision": main["precision"], "recall": main["recall"], "threshold": cmin, "warn_tol_mm": warn_main,
+          "res_tol_mm": tol, "n_matched_garments": n_matched, "n_relations_with_program_info": len(coinc),
+          "n_without_program_info": n_noinfo, "by_warn_tol": by_tol,
+          "status": crit([main["precision"], main["recall"]], main["precision"] >= cmin and main["recall"] >= cmin)}
+    sts = [ca["status"], cb["status"], cc["status"]]
+    status = "unknown" if "unknown" in sts else ("met" if all(x == "met" for x in sts) else "not-met")
+    rk, bk = f"n_residual_gt_{tol:g}mm", f"n_residual_gt_{b_mm:g}mm"
+    family_rows = [{"upper": k[0], "wb": k[1], "bottom": k[2], "panel_family": k[3], "n_relations": v["n"],
+                    rk: len(v["res"]), bk: sum(1 for x in v["res"] if x > b_mm),
+                    "median_residual_mm": float(np.median(v["res"])) if v["res"] else float("nan"),
+                    "max_residual_mm": float(max(v["res"])) if v["res"] else float("nan")}
+                   for k, v in sorted(fam.items(), key=lambda kv: (-len(kv[1]["res"]), str(kv[0])))]
+    return {"status": status, "gating": False, "decision": "D-007 point 4", "coverage_harvested": ca,
+            "family_b_share": cb, "warning_coincidence": cc,
+            "per_type_pass_rate": {t: {"n": v[0], f"pass_{tol:g}mm": v[1] / v[0] if v[0] else float("nan")}
+                                   for t, v in sorted(per_type.items())},
+            "n_family_a_groups": sum(1 for r in family_rows if r[rk])}, family_rows
 
 
 def _synthetic_harvest(n: int, backend: str) -> List[Dict[str, Any]]:
@@ -424,6 +559,71 @@ def _trivial_prediction(p: Pattern) -> ConstraintGraph:
     return seam_relations_from_stitches(q, provenance="predicted")
 
 
+def _rows_for_item(rows: List[Dict[str, Any]], sid: str) -> List[Dict[str, Any]]:
+    """E0 census rows keyed by the sample id: `pattern.name` is the design id, so the default-body and random-body
+    garments of one design would collapse into one pattern. The design id is kept in the `design` column."""
+    for r in rows:
+        r["design"], r["pattern"] = r.get("pattern"), sid
+    return rows
+
+
+def _gt_projected(run: _Run, gt_items: List[Dict[str, Any]], pc: Mapping[str, Any]) -> Tuple[Optional[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """D-007 GT-projected arm (reported only, never ground truth, never a gate): every GT item with a (harvested)
+    graph is solved with `SolverConfig(move_budget='report')`; per pattern: acceptance (`solver.accepted`), the seam
+    census of the projected pattern under the same rules (fail fraction, expected 0) and
+    `displacement_stats(result, original=pattern)`. Returns (summary or None, per-pattern rows, census rows)."""
+    if not pc.get("enabled", True):
+        run.msg("gt_projected: disabled in config")
+        return None, [], []
+    todo = [it for it in gt_items if it["pattern"] is not None and it["graph"] is not None][: int(pc.get("limit") or 10 ** 9)]
+    if not todo:
+        run.msg("gt_projected: no GT item carries a harvested graph; arm skipped")
+        return None, [], []
+    solver = run.late("sewable.solver")
+    if solver is None:
+        run.msg("gt_projected: sewable.solver unavailable; arm skipped")
+        return None, [], []
+    scfg = solver.SolverConfig(move_budget="report")
+    per: List[Dict[str, Any]] = []
+    crows: List[Dict[str, Any]] = []
+    for it in todo:
+        sid, p, g = str(it["id"]), it["pattern"], it["graph"]
+        t0 = time.time()
+        try:
+            res = solver.solve(p, g, scfg)
+        except Exception as e:  # noqa: BLE001 - a solver crash on one pattern is an outcome, not a batch abort
+            per.append({"id": sid, "accepted": False, "reason": f"error {e.__class__.__name__}: {e}"})
+            continue
+        ok = bool(solver.accepted(res))
+        d = solver.displacement_stats(res, original=p)
+        rows = _rows_for_item(seam_rows(res.pattern, g, "gt_projected"), sid)
+        for r in rows:
+            r["accepted"] = ok
+        crows += rows
+        dc = [r for r in rows if r.get("intent_source") == "declared"]
+        per.append({"id": sid, "accepted": ok, "reason": res.reason, "converged": bool(res.converged),
+                    "exceeded_move_budget": bool(getattr(res, "exceeded_move_budget", False)), "n_seams": len(rows),
+                    "n_fail": sum(r["status"] == "fail" for r in rows), "n_declared": len(dc),
+                    "n_fail_declared": sum(r["status"] == "fail" for r in dc),
+                    **{f"disp_{k}": v for k, v in d.items()}, "runtime_s": round(time.time() - t0, 4)})
+    solved = [r for r in per if "disp_n" in r]
+    acc = [r for r in per if r["accepted"]]
+    disp = [r for r in solved if r["disp_n"]]
+    summ = census_summary(crows)
+    summ.update({"report_only": True, "freeform": False, "decision": "D-007 point 3", "n": len(per),
+                 "n_solver_error": len(per) - len(solved), "n_accepted": len(acc),
+                 "acceptance_rate": len(acc) / len(per) if per else float("nan"),
+                 "frac_fail_all": float(np.mean([r["status"] == "fail" for r in crows])) if crows else float("nan"),
+                 "frac_fail_declared_accepted": (lambda dc: float(np.mean([r["status"] == "fail" for r in dc])) if dc else float("nan"))(
+                     [r for r in crows if r["accepted"] and r.get("intent_source") == "declared"]),
+                 "displacement": {"median_of_median_mm": float(np.median([r["disp_median_mm"] for r in disp])) if disp else float("nan"),
+                                  "p95_of_p95_mm": float(np.percentile([r["disp_p95_mm"] for r in disp], 95)) if disp else float("nan"),
+                                  "max_mm": float(max(r["disp_max_mm"] for r in disp)) if disp else float("nan"),
+                                  "n_patterns": len(disp)},
+                 "reasons": {k: sum(1 for r in per if r["reason"] == k) for k in sorted({r["reason"] for r in per})}})
+    return summ, per, crows
+
+
 def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     """E0 (weeks 1–2, go/no-go): harvest coverage + self-consistency, constraint-prediction pilot P/R, seam census
     on ground truth and on free-form generators' outputs; evaluates the three go criteria."""
@@ -448,8 +648,9 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
             harvest_items = _harvest_designs(run, harvest_design, c["harvest"])
         else:
             run.msg("harvest: neither harvest.source (shards) nor harvest.designs_dir + sewable.harvest available; skipped")
-    cstats = _constraint_stats(harvest_items, tol, cons_fn)
+    cstats = _constraint_stats(harvest_items, tol, cons_fn, c["gates"])
     rep.write_csv(run.out / "harvest_per_pattern.csv", cstats.pop("rows"))
+    rep.write_csv(run.out / "family_a_table.csv", cstats.pop("family_rows"))
     sleeve_rows = cstats.pop("sleeve_rows")
     rep.write_csv(run.out / "sleeve_cap_residuals.csv", sleeve_rows)
     cstats["sleeve_cap"] = _sleeve_summary(sleeve_rows, run.out / "sleeve_cap_residuals.png")
@@ -501,9 +702,13 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     gt_items = list(iter_patterns(gt_src, run)) if gt_src else []
     if not gt_items:
         run.msg("census: no ground-truth source")
-    rows = [r for it in gt_items if it["pattern"] is not None for r in seam_rows(it["pattern"], it["graph"], "ground_truth")]
+    rows = [r for it in gt_items if it["pattern"] is not None
+            for r in _rows_for_item(seam_rows(it["pattern"], it["graph"], "ground_truth"), str(it["id"]))]
     census_rows += rows
     summaries["ground_truth"] = census_summary(rows)
+    if gt_items and not np.isfinite(summaries["ground_truth"].get("frac_fail_declared", float("nan"))):
+        run.msg("census: no GT seam carries declared intent (spec_dir GT has no graph); D-007 needs the harvested "
+                "pattern + graph pairs as GT source, census gate unknown")
     arms = [] if c.get("synthetic") else list(c.get("arms") or [])
     # D-003: free-form outputs borrow the declared intent of the matched GT seam. GT with declared intent = harvested
     # graphs (by sample id, else design id), else GT items that carry a graph.
@@ -516,9 +721,9 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     def transferred_rows(pred: Pattern, sid: str, name: str) -> List[Dict[str, Any]]:
         ref = gt_lookup.get(sid) or gt_lookup.get(sid.split("__")[0])
         if ref is None:   # no GT counterpart: every seam stays unverifiable (intent_missing)
-            return seam_rows(pred, baseline_graph(pred), name)
+            return _rows_for_item(seam_rows(pred, baseline_graph(pred), name), sid)
         g, _info = intent_transfer(pred, ref[0], ref[1])
-        return seam_rows(pred, g, name)
+        return _rows_for_item(seam_rows(pred, g, name), sid)
 
     if c.get("synthetic"):
         from .fixtures import perturb_pattern
@@ -543,6 +748,12 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
         summaries[arm["name"]] = census_summary(rows)
         summaries[arm["name"]]["freeform"] = bool(arm.get("freeform", True))
         summaries[arm["name"]]["n_parse_fail"] = sum(1 for it in items if it["pattern"] is None)
+    # D-007 point 3: GT-projected arm (report only; kept out of every gate)
+    proj, proj_rows, proj_census = _gt_projected(run, gt_items, c.get("gt_projected") or {})
+    if proj is not None:
+        census_rows += proj_census
+        summaries["gt_projected"] = proj
+        rep.write_csv(run.out / "gt_projected.csv", proj_rows)
     rep.write_csv(run.out / "seam_census.csv", census_rows)
     rep.write_json(run.out / "census_summary.json", summaries)
 
@@ -569,21 +780,43 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
                              "trivial_floor_recall": ((pilot or {}).get("trivial_floor") or {}).get("recall"),
                              "perturbed_macro_recall": prc, "perturbed_weak_threshold": G["pilot_perturbed_weak"],
                              "status": st}
-    gt3 = summaries["ground_truth"].get("frac_plain_gt_3mm", float("nan"))
-    # D-003: free-form value = fail fraction among seams whose intent was transferred from the matched GT seam;
-    # the plain-for-all fraction, the unverifiable share and the 1.08-1.10 lower bound are reported next to it
+    # D-007: relative census gate. Free-form value = D-003 number 2 (fail fraction among seams whose intent was
+    # transferred from the matched GT seam); GT value = fail fraction among GT seams judged by their declared
+    # (harvested) intent, same CONVENTIONS §4 rule. The absolute GT plain > 3 mm limit is reported, never a no-go.
+    gsum = summaries["ground_truth"]
+    gt3 = gsum.get("frac_plain_gt_3mm", float("nan"))
+    gt_fail = gsum.get("frac_fail_declared", float("nan"))
+    gt_n = int(gsum.get("n_patterns", 0))
     ff = {k: v.get("frac_fail_transferred", float("nan")) for k, v in summaries.items() if v.get("freeform")}
-    ff_ok = [v for v in ff.values() if np.isfinite(v)]
-    if not np.isfinite(gt3) or not ff_ok:
-        st = "unknown"
+    ff_ok = {k: v for k, v in ff.items() if np.isfinite(v)}
+    ratio, ff_min, n_min = float(G["freeform_vs_gt_ratio"]), float(G["freeform_plain_gt3_min"]), int(G["gt_min_patterns"])
+    passing = sorted(k for k, v in ff_ok.items() if np.isfinite(gt_fail) and v >= ff_min and v >= ratio * gt_fail)
+    note = ""
+    if gt_n < n_min:
+        st, note = "unknown", f"GT census has {gt_n} patterns < gt_min_patterns {n_min}: gate not judged (D-007)"
+    elif not np.isfinite(gt_fail):
+        st, note = "unknown", "no GT seam with declared intent: GT fail fraction undefined"
+    elif not ff_ok:
+        st, note = "unknown", "no free-form arm with a transferred-intent value"
     else:
-        st = "go" if (gt3 < G["gt_plain_gt3_max"] and max(ff_ok) >= G["freeform_plain_gt3_min"]) else "no-go"
-    gates["seam_census"] = {"gt_frac_plain_gt3": gt3, "freeform_frac_fail_transferred": ff, "status": st,
+        st = "go" if passing else "no-go"
+    if note:
+        run.msg(f"seam_census gate: {note}")
+    gates["seam_census"] = {"value": max(ff_ok.values()) if ff_ok else float("nan"), "status": st, "note": note,
+                            "gt_frac_fail_declared": gt_fail, "gt_n_patterns": gt_n, "gt_min_patterns": n_min,
+                            "freeform_frac_fail_transferred": ff, "freeform_min": ff_min, "freeform_vs_gt_ratio": ratio,
+                            "required_freeform_value": max(ff_min, ratio * gt_fail) if np.isfinite(gt_fail) else float("nan"),
+                            "passing_arms": passing,
+                            "gt_frac_plain_gt3": gt3, "gt_plain_gt3_reported": G["gt_plain_gt3_max"],
+                            "gt_exceeds_reported_max": bool(np.isfinite(gt3) and gt3 >= G["gt_plain_gt3_max"]),
                             "freeform_frac_plain_gt3_all_plain": {k: v.get("frac_plain_gt_3mm") for k, v in summaries.items() if v.get("freeform")},
                             "freeform_frac_unverifiable": {k: v.get("frac_unverifiable") for k, v in summaries.items() if v.get("freeform")},
                             "freeform_frac_unexplainable": {k: v.get("frac_unexplainable") for k, v in summaries.items() if v.get("freeform")},
-                            "rule": f"some free-form arm: transferred-intent fail fraction >= {G['freeform_plain_gt3_min']}; GT plain > 3 mm < {G['gt_plain_gt3_max']} (D-003, D-004)"}
-    sts = [g["status"] for g in gates.values()]
+                            "rule": (f"GO when some free-form arm's transferred-intent fail fraction >= {ff_min:g} AND >= "
+                                     f"{ratio:g} x the GT fail fraction among seams judged by declared intent (CONVENTIONS §4: "
+                                     f"plain > 3 mm, ease / gather out of range), on >= {n_min} GT patterns (else unknown); "
+                                     f"GT plain > 3 mm vs {G['gt_plain_gt3_max']:g} reported only, never a no-go (D-003, D-004, D-007)")}
+    sts = [g["status"] for g in gates.values() if g.get("gating", True)]
     if "no-go" in sts:
         overall = "no-go"
     elif all(s in ("go", "weak-go") for s in sts):
@@ -591,10 +824,12 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     else:
         overall = "incomplete"
     gates["overall"] = overall
+    # D-007 point 4: harvest-correctness criteria for the freeze, reported next to the gates, never gating
+    gates["harvest_freeze"] = cstats["freeze_criteria"]
     rep.write_json(run.out / "gates.json", gates)
 
     csum_rows = [{"source": k, **{kk: v.get(kk) for kk in ("n_patterns", "n_seams", "n_plain", "frac_plain_gt_1mm",
-                                                           "frac_plain_gt_3mm", "frac_fail_transferred", "frac_unverifiable", "frac_unexplainable", "dL_median_mm", "dL_p95_mm", "dL_max_mm",
+                                                           "frac_plain_gt_3mm", "frac_fail_declared", "frac_fail_transferred", "frac_unverifiable", "frac_unexplainable", "dL_median_mm", "dL_p95_mm", "dL_max_mm",
                                                            "frac_intent_missing")}} for k, v in summaries.items()]
     gate_rows = [{"gate": k, "status": v["status"], "value": v.get("value", v.get("gt_frac_plain_gt3")),
                   "threshold": v.get("threshold", v.get("rule"))} for k, v in gates.items() if isinstance(v, dict)]
@@ -602,8 +837,11 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
         ("Gates", gate_rows), ("Overall", f"**{overall}**" + (" (synthetic smoke test, not a decision)" if c.get("synthetic") else "")),
         ("Harvest constraint statistics", {k: v for k, v in cstats.items()}),
         ("Pilot constraint prediction", pilot or "not run"),
-        ("Seam census (plain seams |ΔL|)", csum_rows)],
-        {"gates": gates, "constraint_stats": cstats, "census": summaries, "pilot": pilot})
+        ("Seam census (plain seams |ΔL|)", csum_rows),
+        ("GT-projected arm (report only, D-007)", {k: v for k, v in (proj or {}).items()
+                                                    if k in ("n", "n_accepted", "acceptance_rate", "frac_fail_declared",
+                                                             "frac_fail_all", "displacement", "reasons")} or "not run")],
+        {"gates": gates, "constraint_stats": cstats, "census": summaries, "pilot": pilot, "gt_projected": proj})
 
 
 def _harvest_designs(run: _Run, harvest_design, hc: Mapping[str, Any]) -> List[Dict[str, Any]]:

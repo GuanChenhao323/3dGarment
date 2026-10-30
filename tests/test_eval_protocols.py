@@ -22,10 +22,11 @@ class _Tmp(unittest.TestCase):
 
 class E0SpikeTest(_Tmp):
     def test_synthetic_end_to_end(self):
-        r = P.run_e0_spike({"synthetic": True, "out_dir": str(self.d / "e0"), "harvest": {"n": 9}, "gt": {"n": 9}})
+        r = P.run_e0_spike({"synthetic": True, "out_dir": str(self.d / "e0"), "harvest": {"n": 9}, "gt": {"n": 9},
+                            "gates": {"gt_min_patterns": 9}})
         out = Path(r["out_dir"])
         for f in ("seam_census.csv", "census_summary.json", "constraint_stats.json", "gates.json", "summary.md",
-                  "harvest_per_pattern.csv"):
+                  "harvest_per_pattern.csv", "family_a_table.csv", "gt_projected.csv"):
             self.assertTrue((out / f).exists(), f)
         cs = r["constraint_stats"]
         self.assertEqual(cs["seam_coverage"], 1.0)
@@ -58,9 +59,10 @@ class E0SpikeTest(_Tmp):
         hdir.mkdir()
         p.save(hdir / "s1.pattern.json")
         seam_relations_from_stitches(p, provenance="harvested").save(hdir / "s1.constraints.json")
+        # D-007: the census GT is the stored geometry with harvested intent (pattern + graph pairs)
         r = P.run_e0_spike({"out_dir": str(self.d / "e0"), "harvest": {"source": {"dir": str(hdir), "loader": "ours"}},
                             "pilot": {"pred": {"dir": str(hdir), "loader": "ours"}, "gt": {"dir": str(hdir), "loader": "ours"}},
-                            "gt": {"spec_dir": str(gt_dir)},
+                            "gt": {"dir": str(hdir), "loader": "ours"}, "gates": {"gt_min_patterns": 1},
                             "arms": [{"name": "aipparel", "dir": str(arm_dir), "loader": "aipparel"},
                                      {"name": "missing", "dir": str(self.d / "nope"), "loader": "sewformer"}]})
         self.assertEqual(r["pilot"]["recall"], 1.0)

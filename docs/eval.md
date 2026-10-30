@@ -21,7 +21,7 @@ row; SPR is then not computed).
 
 | | what | inputs (server) | outputs | needs |
 |---|---|---|---|---|
-| **E0** spike, weeks 1–2 | harvest 200 GCD samples: per-type counts, seam coverage, 0.5 mm self-consistency; Qwen3-VL-4B pilot (10k images) constraint P/R; seam census on 5,000 GT and 500 outputs each of AIpparel, SewingLDM, SewFormer, geometry-only base | harvest output dir, pilot predictions, GCD spec tree, baseline output dirs | `constraint_stats.json`, `pilot_pr.csv`, `seam_census.csv`, `census_summary.json`, `gates.json` | harvest (or its output), gen pilot predictions |
+| **E0** spike, weeks 1–2 | harvest 200 GCD samples: per-type counts, seam coverage, 0.5 mm self-consistency; Qwen3-VL-4B pilot (10k images) constraint P/R; seam census on 5,000 GT and 500 outputs each of AIpparel, SewingLDM, SewFormer, geometry-only base | harvest output dir, pilot predictions, GCD spec tree, baseline output dirs | `constraint_stats.json`, `pilot_pr.csv`, `seam_census.csv`, `census_summary.json`, `gates.json`, `gt_projected.csv`, `family_a_table.csv` | harvest (or its output), gen pilot predictions |
 | **E1** main comparison | arms: ChatGarment; AIpparel, SewingLDM, SewFormer, base (geometry only); base + projection repair; ours; ± compact mirror. Axes: fidelity (Hungarian 2D IoU/CD, stitch F1, 3D Chamfer after draping), sewability (SPR, T2, CAD seam-length check n ≥ 600/arm), coverage. Primary endpoint: paired exact McNemar on T2 pass, ours vs base, n = 2,000 | test shards, per-arm prediction dirs, draped vertices, coverage JSON | `per_sample.csv`, `arms.csv`, `primary_mcnemar.json`, `pareto.png`, `strata_*.csv` | check (else proxy); pipeline output for 3D Chamfer |
 | **E2** editing | 50 edits on 20 harvested GT designs via `solver.edit.apply_edit`; success = all constraints preserved (≤ 0.1 mm, converged, no unsolvable set) ∧ SPR; geometric change; runtime; vs regeneration (ChatGarment, AIpparel editing prompts) | shards, precomputed regeneration outputs | `edits.csv`, `regeneration.csv` | solver, check |
 | **E3** solver | B0 unmodified, B1 iterated independent rules, B2 global optimisation, B3 dependency-neighbourhood solver; matched budgets; joint pass, introduced defects, deviation, runtime, unsolvable-set rate | shards (+ injected seam defects 2/5/10 mm) | `solver_runs.csv`, `solver_summary.csv` | solver |
@@ -29,8 +29,30 @@ row; SPR is then not computed).
 | **E5** verifier validity + physical sewing | 3 pattern makers × ≥ 150 stratified patterns (defect localisation, P/R/κ per check); 4 designs × {base, ours}, identical compile profile, 8 knife-cut garments, 2 tailors × 4 garments in randomised order, ≥ 150 seams coded by a third person; mixed-effects logistic regression (garment random intercepts) | designs' patterns (optional) | `randomisation.csv`, `blinding_key_SEALED.json`, `blinding_log.csv`, `crf_seams.csv`, `seam_predictions_SEALED.csv`, `expert_form.csv`, `expert_key_SEALED.json`, `codebook.md`, `analyse_e5.py` | physical study |
 
 **E0 go criteria** (`configs/eval_e0.yaml: gates`): harvested constraints cover ≥ 90 % of seams; pilot constraint
-recall ≥ 0.8; some free-form generator shows ≥ 10 % of plain seams beyond 3 mm while ground truth shows < 2 %. A
-criterion without data is `unknown` (overall `incomplete`), never `no-go`.
+recall ≥ 0.8; **relative seam census (D-007)**: some free-form arm's transferred-intent fail fraction
+(`frac_fail_transferred`, D-003) is ≥ `freeform_plain_gt3_min` (0.10) **and** ≥ `freeform_vs_gt_ratio` (3.0) × the
+GT fail fraction at the same CONVENTIONS §4 rule among GT seams judged by their declared (harvested) intent
+(`census_summary.frac_fail_declared`). With fewer than `gt_min_patterns` (2,000) GT patterns the census gate is
+`unknown` (the 200-garment pilot reports `unknown`); a spec-tree GT without graphs has no declared intent and is
+`unknown` too. GT plain > 3 mm against `gt_plain_gt3_max` (0.02) is still reported (`gt_plain_gt3_reported`,
+`gt_exceeds_reported_max`) but is a finding about GCD, never a no-go. Census rows and `n_patterns` are keyed by the
+sample id (the design id stays in column `design`), so default- and random-body garments of one design count
+separately. A criterion without data is `unknown` (overall `incomplete`), never `no-go`; the rule text is in
+`gates.json`.
+
+**E0 reported-only blocks (D-007).** *GT-projected arm* (`gt_projected: {enabled, limit: 2000}`, also run in
+`--synthetic`): every GT item with a harvested graph is solved with `SolverConfig(move_budget='report')`;
+`gt_projected.csv` per pattern, and under `census_summary.json["gt_projected"]` / `result.json`: n, acceptance rate
+(`solver.accepted`), fail fraction of the projected seams under the same census rules (expected 0) and the
+`displacement_stats(result, original=pattern)` distribution (median of per-pattern medians, p95 of per-pattern p95,
+max). Never ground truth, never a gate. *Harvest freeze* (`constraint_stats.json["freeze_criteria"]`, non-gating block
+`harvest_freeze` in `gates.json`): (a) harvested coverage ≥ 0.90; (b) family-B share = seam relations with residual
+> `freeze_family_b_mm` (5 mm) on stored geometry, < 1 %; (c) on `meta.reinstantiation.match` garments, seam relations
+with residual > 0.5 mm vs those with |`meta.program_mismatch_mm`| > warn_tol (reported for `freeze_warn_tols_mm`
+[0.5, 3.0] and for `meta.program_warning`, judged at `freeze_warn_tol_mm`): precision and recall ≥ 0.95; relations
+without program info are counted in `n_without_program_info`. The per-type 0.5 mm pass rate and `family_a_table.csv`
+(design `upper / wb / bottom` × seam panel family: relations, count > 0.5 mm and > 5 mm, median residual) are
+reported alongside.
 
 **E5 design.** Each tailor sews every design once and two garments per arm; arms alternate across designs and are
 swapped between tailors; order per tailor randomised with a recorded seed. Garments carry opaque codes. The predicted

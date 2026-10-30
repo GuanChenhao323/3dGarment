@@ -28,7 +28,7 @@ from sewable.core import Constraint, ConstraintGraph, Pattern, EASE_STRICT, GATH
 
 __all__ = ["PLAIN_PASS_MM", "PLAIN_FAIL_MM", "seam_rows", "seam_census", "census_summary", "t2_proxy",
            "intent_transfer", "transfer_census_summary",
-           "seam_relation_residuals", "report_items", "level_status", "spr_from_report", "t2_from_report",
+           "relation_residual", "seam_relation_residuals", "report_items", "level_status", "spr_from_report", "t2_from_report",
            "aggregate_spr", "run_sewcheck"]
 
 PLAIN_PASS_MM = 1.0   # CONVENTIONS §4: plain |ΔL| <= 1 mm pass
@@ -157,10 +157,13 @@ def transfer_census_summary(rows: Sequence[Mapping[str, Any]]) -> Dict[str, Any]
       whose CONVENTIONS §4 status under the borrowed relation is ``fail``. NaN when no seam was matched.
     * ``frac_unexplainable``: share of seams with 1.08 < long/short < 1.10 (beyond loose ease, short of a gather),
       a lower bound no declared intent can explain. Reported only; it never sets intent (CONVENTIONS §3).
+    * ``frac_fail_declared`` (D-007 GT comparison number): among ``declared`` seams, the share whose CONVENTIONS §4
+      status under the declared relation is ``fail`` (plain > 3 mm, ease / gather out of range). NaN without any.
     """
     n = len(rows)
     src = [r.get("intent_source") for r in rows]
     tr = [r for r in rows if r.get("intent_source") == "gt_match"]
+    dc = [r for r in rows if r.get("intent_source") == "declared"]
     ratio = np.array([r.get("ratio", np.nan) for r in rows], dtype=float)
     fin = ratio[np.isfinite(ratio)]
     return {
@@ -168,6 +171,7 @@ def transfer_census_summary(rows: Sequence[Mapping[str, Any]]) -> Dict[str, Any]
         "frac_unverifiable": src.count("unmatched") / n if n else float("nan"),
         "frac_fail_transferred": float(np.mean([r.get("status") == "fail" for r in tr])) if tr else float("nan"),
         "frac_warn_transferred": float(np.mean([r.get("status") == "warn" for r in tr])) if tr else float("nan"),
+        "frac_fail_declared": float(np.mean([r.get("status") == "fail" for r in dc])) if dc else float("nan"),
         "frac_unexplainable": float(np.mean((fin > EASE_LOOSE) & (fin < GATHER_MIN))) if fin.size else float("nan"),
     }
 
@@ -260,27 +264,32 @@ def t2_proxy(pattern: Pattern, graph: Optional[ConstraintGraph] = None) -> bool:
     return not any(r["status"] == "fail" for r in seam_rows(pattern, graph))
 
 
+def relation_residual(pattern: Pattern, c: Constraint) -> Optional[float]:
+    """Residual (mm) of one seam relation (seam_equal | ease | gather) or dart on ``pattern``; None for other types,
+    inf for a dangling reference. ease: violation of len(long) <= (1 + r_max) len(short) and len(long) >= len(short)."""
+    try:
+        if c.type in ("seam_equal", "ease", "gather"):
+            La, Lb = pattern.edge(c.args["a"]).length(), pattern.edge(c.args["b"]).length()
+            if c.type == "seam_equal":
+                return float(abs(La - Lb))
+            if c.type == "gather":
+                return float(abs(La - float(c.args["r"]) * Lb))
+            return float(max(0.0, La - (1 + float(c.args["r_max"])) * Lb, Lb - La))
+        if c.type == "dart":
+            return float(abs(pattern.edge(c.args["leg1"]).length() - pattern.edge(c.args["leg2"]).length()))
+    except (KeyError, IndexError):
+        return float("inf")
+    return None
+
+
 def seam_relation_residuals(pattern: Pattern, graph: ConstraintGraph) -> Dict[str, float]:
-    """Residual (mm) of every seam relation (seam_equal | ease | gather) and dart; fallback when the solver's
-    ``residuals`` is unavailable. ease: violation of len(long) <= (1 + r_max) len(short) and len(long) >= len(short)."""
+    """Residual (mm) of every seam relation (seam_equal | ease | gather) and dart (:func:`relation_residual`);
+    fallback when the solver's ``residuals`` is unavailable."""
     out: Dict[str, float] = {}
     for c in graph.constraints:
-        try:
-            if c.type in ("seam_equal", "ease", "gather"):
-                La, Lb = pattern.edge(c.args["a"]).length(), pattern.edge(c.args["b"]).length()
-                if c.type == "seam_equal":
-                    r = abs(La - Lb)
-                elif c.type == "gather":
-                    r = abs(La - float(c.args["r"]) * Lb)
-                else:
-                    r = max(0.0, La - (1 + float(c.args["r_max"])) * Lb, Lb - La)
-            elif c.type == "dart":
-                r = abs(pattern.edge(c.args["leg1"]).length() - pattern.edge(c.args["leg2"]).length())
-            else:
-                continue
-        except (KeyError, IndexError):
-            r = float("inf")
-        out[c.id or f"c:{len(out)}"] = float(r)
+        r = relation_residual(pattern, c)
+        if r is not None:
+            out[c.id or f"c:{len(out)}"] = r
     return out
 
 

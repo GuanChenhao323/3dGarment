@@ -16,8 +16,10 @@ pilot:                          # Qwen3-VL-4B constraint pilot (10k images), pre
   perturbed_pred: {dir: /home/nvme04/guanchenhao/sim_outputs/pilot4b/perturbed/pred, loader: ours}
   gt: {dir: /home/nvme04/guanchenhao/sim_outputs/harvest_pilot_eval, loader: ours}
 
-# seam census on 5,000 ground-truth patterns (read in place from the shared copy)
-gt: {spec_dir: /home/nvme04/datasets/garment/garmentcode-v2/data, limit: 5000}
+# seam census on 5,000 ground-truth patterns (read in place from the shared copy). D-007: GT is the stored geometry
+# with HARVESTED intent; a spec_dir GT has no graph, so its declared-intent fail fraction is undefined and the
+# census gate stays 'unknown' until this points at the harvested pattern + graph pairs ({dir: ..., loader: ours}).
+gt: {dir: /home/nvme04/guanchenhao/sim_outputs/harvest_pilot2000, loader: ours, limit: 5000}
 
 # D-004: one free-form arm with a finite value decides the gate; priority AIpparel > SewFormer > SewingLDM.
 # None of the three has weights or released outputs on the server yet (docs/data_audit.md §Baselines).
@@ -33,5 +35,16 @@ gates:
   pilot_macro_recall: 0.60      # ... AND macro recall over these five types (each listed in gates.json)
   pilot_macro_types: [ease, gather, mirror, dart, dimension]
   pilot_perturbed_weak: 0.40    # perturbed-geometry macro recall below this -> weak go (perturbed curriculum for 8B)
-  freeform_plain_gt3_min: 0.10  # D-003: some free-form arm, fail fraction after GT intent transfer
-  gt_plain_gt3_max: 0.02        # ground truth: < 2 % of plain seams beyond 3 mm
+  freeform_plain_gt3_min: 0.10  # D-003/D-007: some free-form arm, fail fraction after GT intent transfer, at least this ...
+  freeform_vs_gt_ratio: 3.0     # ... AND at least this x the GT fail fraction by declared intent (D-007 relative gate)
+  gt_min_patterns: 2000         # D-007: fewer GT patterns in the census -> census gate 'unknown', never go / no-go
+  gt_plain_gt3_max: 0.02        # GT plain > 3 mm: reported (gt_exceeds_reported_max), a finding about GCD, not a no-go
+  # D-007 point 4: harvest freeze criteria, reported as the non-gating block `harvest_freeze` in gates.json
+  freeze_family_b_mm: 5.0       # family B = seam relations with residual > 5 mm on stored geometry ...
+  freeze_family_b_max: 0.01     # ... share must stay below 1 %
+  freeze_coincidence_min: 0.95  # matched garments: residual > 0.5 mm vs |program_mismatch_mm| > warn_tol, precision and recall
+  freeze_warn_tols_mm: [0.5, 3.0]
+  freeze_warn_tol_mm: 0.5       # warn_tol the criterion is judged at (all of freeze_warn_tols_mm are reported)
+
+# D-007 point 3: GT solved with its harvested graph (move_budget='report'); reported only, never a gate or ground truth
+gt_projected: {enabled: true, limit: 2000}
