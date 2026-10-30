@@ -118,6 +118,9 @@ TARGETS: Dict[str, Dict[str, Any]] = {
         "rule_int1": "int1", "rule_int2": "int2",
         "int_edges": "edges", "int_panels": "panel", "int_ruffle": "ruffle",
         "pattern_spec": "spec",
+        "int_projecting_lengths": "projecting_lengths",
+        # VERIFY: Interface.projecting_lengths() -> per-edge length / ruffle coeff (file units). StitchingRule.__init__
+        # compares the two sums and (verbose only) warns above PROGRAM_WARN_TOL_MM; we recompute it per rule.
         # VERIFY: Interface.ruffle is either a number, a per-edge list, or (pygarment 2.x) a list of
         # {'coeff': r, 'sec': [start, end]} sections over the interface edges.
     },
@@ -127,6 +130,11 @@ TARGETS: Dict[str, Dict[str, Any]] = {
 MIRROR_NAME_PAIRS: List[Tuple[str, str]] = [("left", "right"), ("Left", "Right"), ("l_", "r_"), ("_l", "_r")]
 # emit dimension constraints only when the coordinate expression depends on a body measurement
 DIMENSION_REQUIRE_BODY = True
+# a recorded dimension whose final program edge length differs by more than this is stale (not emitted)
+DIMENSION_STALE_TOL_MM = 0.05
+# pygarment StitchingRule warns when the projected interface lengths differ by more than 0.3 file units (3 mm);
+# the harvest records the signed difference per rule so residuals can be checked against the program's own warning
+PROGRAM_WARN_TOL_MM = 3.0
 # ruffle ratios within this of 1 are plain seams
 RUFFLE_EPS = 1e-6
 
@@ -319,9 +327,38 @@ def walk_path(root: Any, dotted: str) -> Tuple[Any, str, Any]:
     return owner, name, obj
 
 
+# Older GarmentCode checkouts (before the pygarment rename, e.g. 78243a8 of 2024-02-14, the last commit before
+# GCD v2 batch generation) ship a flat `pypattern` package and `assets/body_measurments`. Selected with the
+# environment variable SEWABLE_PYGARMENT_LAYOUT so that harvest worker processes inherit it.
+LEGACY_LAYOUTS: Dict[str, Dict[str, Any]] = {
+    "pypattern-2024": {"module": "pypattern", "strip": "garmentcode.",
+                       "paths": {"body_class": "assets.body_measurments.body_params.BodyParameters"}},
+}
+
+
+def _layout() -> Optional[Dict[str, Any]]:
+    import os
+    name = os.environ.get("SEWABLE_PYGARMENT_LAYOUT")
+    if not name:
+        return None
+    if name not in LEGACY_LAYOUTS:
+        raise HarvestUnavailable(f"unknown SEWABLE_PYGARMENT_LAYOUT {name!r} (known: {sorted(LEGACY_LAYOUTS)})")
+    return LEGACY_LAYOUTS[name]
+
+
+def target_path(key: str) -> str:
+    path = TARGETS[key]["path"]
+    lay = _layout()
+    if lay:
+        path = lay["paths"].get(key, path)
+        if path.startswith(lay["strip"]):
+            path = path[len(lay["strip"]):]
+    return path
+
+
 def resolve_target(pyg: Any, key: str) -> Any:
     """Value of TARGETS[key] for the given pygarment root (FakePygarment in tests)."""
-    spec = TARGETS[key]
+    spec = dict(TARGETS[key], path=target_path(key))
     try:
         return walk_path(pyg, spec["path"])[2]
     except (AttributeError, ImportError) as exc:
@@ -336,6 +373,12 @@ def resolve_target(pyg: Any, key: str) -> Any:
 
 
 def import_pygarment():
+    lay = _layout()
+    if lay:
+        try:
+            return importlib.import_module(lay["module"])
+        except ImportError as exc:  # pragma: no cover - depends on the environment
+            raise HarvestUnavailable(f"legacy layout module {lay['module']} not importable") from exc
     try:
         import pygarment  # type: ignore
     except ImportError as exc:  # pragma: no cover - depends on the environment
@@ -365,7 +408,7 @@ def install_hooks(recorder: "HarvestRecorder", pygarment_module: Any = None, *, 
         if key.startswith("_") or spec.get("kind") not in HOOK_KINDS:
             continue
         try:
-            owner, name, _ = walk_path(pyg, spec["path"])
+            owner, name, _ = walk_path(pyg, target_path(key))
         except (AttributeError, ImportError) as exc:
             report[key] = f"missing: {exc}"
             if strict or spec.get("required"):
@@ -601,6 +644,52 @@ def final_edge_index(pattern, panel: str, spec_index: int) -> int:
     return spec_to_final_edge_maps(pattern)[panel][int(spec_index)]
 
 
+def tree_panels(root: Any, max_depth: int = 64) -> List[Any]:
+    """Panels reachable from an assembled garment object: Component.subs and component-valued attributes, the
+    same traversal as pygarment `Component._get_subcomponents`. Needed because programs deep-copy panels
+    (`copy.deepcopy`, `distribute`, mirrored halves): copies never run `Panel.__init__`, so the panel_init registry
+    misses them (pilot: 186 'stitched edge not found' events on GodetSkirt / SkirtManyPanels, 32 mirrors without
+    twin)."""
+    A = TARGETS["_attrs"]
+    out: List[Any] = []
+    seen: set = set()
+
+    def is_component(v: Any) -> bool:
+        return hasattr(v, "assembly") and hasattr(v, A["panel_name"]) and not isinstance(v, type)
+
+    def visit(obj: Any, depth: int) -> None:
+        if id(obj) in seen or depth > max_depth:
+            return
+        seen.add(id(obj))
+        if not hasattr(obj, "subs") and hasattr(obj, A["panel_edges"]):   # Panel: a leaf with an edge sequence
+            out.append(obj)
+            return
+        kids = list(getattr(obj, "subs", None) or [])
+        try:
+            attrs = list(vars(obj).values())
+        except TypeError:
+            attrs = []
+        kids += [v for v in attrs if is_component(v)]
+        for k in kids:
+            if is_component(k):
+                visit(k, depth + 1)
+
+    visit(root, 0)
+    return out
+
+
+def _program_mismatch(i1: Any, i2: Any, scale: float) -> Optional[float]:
+    """Signed difference (mm) of the two interfaces' projected lengths (sum of edge length / ruffle coefficient),
+    the quantity pygarment's StitchingRule checks. None when the interface does not expose it (stub)."""
+    A = TARGETS["_attrs"]
+    try:
+        l1 = float(sum(getattr(i1, A["int_projecting_lengths"])()))
+        l2 = float(sum(getattr(i2, A["int_projecting_lengths"])()))
+    except Exception:  # noqa: BLE001 - optional diagnostic, never fatal
+        return None
+    return (l1 - l2) * scale
+
+
 class EdgeResolver:
     """Translate pygarment edge objects to (panel_name, final_edge_index) of the CCW Pattern.
 
@@ -620,6 +709,8 @@ class EdgeResolver:
             if name not in spec_panels:
                 continue
             if name in self.panel_objs and self.panel_objs[name] is not panel:
+                # expected when a registered original was deep-copied under the same name: the assembled-tree
+                # panel comes last and wins (see tree_panels)
                 self.problems.append(f"two panel objects named {name}; keeping the last registered")
             self.panel_objs[name] = panel
         for name, panel in self.panel_objs.items():
@@ -630,6 +721,8 @@ class EdgeResolver:
             for i, e in enumerate(edges):
                 self.obj_map[id(e)] = (name, i)
         self.maps = spec_to_final_edge_maps(pattern)
+        props = spec.get("properties", pat.get("properties", {})) or {}
+        self.scale = 1000.0 / float(props.get("units_in_meter", 100))
         self.spec_stitches = set()
         for sj in pat.get("stitches", []):
             if len(sj) == 2:
@@ -711,13 +804,15 @@ class HarvestRecorder:
 
     # ---- finalize ----------------------------------------------------------------------------
     def finalize(self, spec: Dict[str, Any], pattern, *, fill_uncovered: bool = True,
-                 set_stitch_intent: bool = True) -> ConstraintGraph:
-        """Resolve recorded events against the assembled spec and the CCW-normalised Pattern."""
+                 set_stitch_intent: bool = True, tree: Optional[Sequence[Any]] = None) -> ConstraintGraph:
+        """Resolve recorded events against the assembled spec and the CCW-normalised Pattern. `tree`: panels of the
+        assembled garment (`tree_panels(garment)`); they take precedence over the Panel.__init__ registry, which
+        misses deep-copied panels."""
         self.constraints, self.unresolved, self.dropped = [], [], []
         self._n = self._nd = 0
         props = spec.get("properties", (spec.get("pattern") or {}).get("properties", {})) or {}
         scale = 1000.0 / float(props.get("units_in_meter", 100))
-        res = EdgeResolver(self.panels, spec, pattern)
+        res = EdgeResolver(list(self.panels) + list(tree or []), spec, pattern)
         stitch_index = {frozenset({tuple(s.a), tuple(s.b)}): k for k, s in enumerate(pattern.stitches)}
 
         seams = self._seam_candidates(res, stitch_index)
@@ -820,12 +915,17 @@ class HarvestRecorder:
             pairing, pairs = "aligned", aligned
             if not in_spec(aligned) and in_spec(rev):
                 pairing, pairs = "reversed", rev
+            mismatch = _program_mismatch(i1, i2, res.scale)
             for i, j in pairs:
                 a, b = res.to_final(s1[i]), res.to_final(s2[j])
                 ratio = r1[i] / r2[j] if float(r2[j]) != 0 else r1[i]
                 lin = dict(ev["lineage"])
                 lin["design_params"] = sorted(set(lin["design_params"]) | {p for (k_, p) in _terms_of(r1[i], r2[j]) if k_ == "design"})
-                meta: Dict[str, Any] = {"pairing": pairing}
+                meta: Dict[str, Any] = {"pairing": pairing, "rule_seq": ev["seq"]}
+                if mismatch is not None:
+                    # pygarment pairs edges by projected-length FRACTION, so an interface mismatch scales every pair
+                    meta["program_mismatch_mm"] = mismatch
+                    meta["program_warning"] = abs(mismatch) > PROGRAM_WARN_TOL_MM
                 if not (ok1 and ok2):
                     meta["ruffle_unparsed"] = True
                 key = frozenset({a, b})
@@ -978,6 +1078,17 @@ class HarvestRecorder:
                 continue
             qname = f"len:{ref[0]}:{ref[1]}"
             if qname in quantities:
+                continue
+            # the edge object survives but the program may still move its vertices (extend / projection / ruffle):
+            # a dimension is a program relation only if it holds on the FINAL program edge (pilot: 28 of 667
+            # dimensions were stale, up to 158 mm)
+            try:
+                final_len = float(ev["edge"].length()) * scale
+            except Exception:  # noqa: BLE001 - stub edges without length()
+                final_len = None
+            if final_len is not None and abs(final_len - float(ev["value"]) * scale) > DIMENSION_STALE_TOL_MM:
+                self._unresolved(ev, f"edge length changed after construction ({float(ev['value']) * scale:.1f} -> "
+                                     f"{final_len:.1f} mm)")
                 continue
             quantities[qname] = Quantity(qname, "edge_length", [ref])
             expr_mm = f"{scale:g} * ({ev['expr']})" if scale != 1.0 else ev["expr"]

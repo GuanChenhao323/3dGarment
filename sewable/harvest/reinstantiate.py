@@ -29,10 +29,15 @@ from ..core.constraints import GATHER_MIN, ConstraintGraph, seam_relations_from_
 from ..core.pattern import Pattern, load_garmentcode
 from . import HARVEST_VERSION
 from .consistency import check_consistency
-from .hooks import (HarvestRecorder, HarvestUnavailable, TARGETS, import_pygarment, install_hooks, resolve_target,
+from .hooks import (PROGRAM_WARN_TOL_MM, TARGETS, HarvestRecorder, HarvestUnavailable, import_pygarment, install_hooks,
+                    resolve_target, tree_panels,
                     track_design, uninstall_hooks)
 
 SPEC_GLOB = "*_specification.json"
+# D-009 separating test on the 200-garment pilot: garments whose re-run moved vertices (topology equal) had
+# 15.6 % of mirror relations above 0.5 mm on the stored geometry vs 1.9 % on matched garments (gather 37 % vs 30 %),
+# so their labels are not trusted: they are quarantined like topology changes.
+QUARANTINE_VERTEX_DEV = True
 DESIGN_GLOBS = ("*design_params*.yaml", "design_params.yaml", "*design*.yaml")
 BODY_GLOBS = ("*body_measurements*.yaml", "body_measurements.yaml", "*body*.yaml")
 NEUTRAL_BODY_DIRS = ("default_body",)
@@ -109,6 +114,7 @@ def harvest_design(design_params: Dict[str, Any], body: Any, *, pygarment: Any =
         garment = factory(name, body_obj, track_design(design))
         pat_obj = garment.assembly()
         spec = getattr(pat_obj, TARGETS["_attrs"]["pattern_spec"], pat_obj)
+        tree = tree_panels(garment)
     finally:
         uninstall_hooks()
         if tmp:
@@ -118,7 +124,7 @@ def harvest_design(design_params: Dict[str, Any], body: Any, *, pygarment: Any =
                 pass
     spec = _plain(spec)
     pattern = load_garmentcode(spec, name=name)
-    graph = rec.finalize(spec, pattern, fill_uncovered=fill_uncovered)
+    graph = rec.finalize(spec, pattern, fill_uncovered=fill_uncovered, tree=tree)
     pattern.meta["design"] = _plain(design)
     pattern.meta["harvest"] = {"harvest_version": HARVEST_VERSION, "mode": "hooks", "backend": backend}
     graph.meta["name"] = name
@@ -240,19 +246,43 @@ def garment_files(gdir: Path) -> Dict[str, Optional[Path]]:
 
 
 def _compare(ref: Pattern, got: Pattern) -> Dict[str, Any]:
+    """Re-run vs stored spec. `match`: same panels and stitches and every vertex within 0.5 mm. `topology_equal`:
+    same panel names, edge counts, CW/CCW reversal and stitch set, i.e. edge identities line up even if vertices
+    moved (D-009: such garments keep their harvested labels on the stored geometry)."""
     out: Dict[str, Any] = {"panels_match": set(ref.panels) == set(got.panels),
                            "n_stitches": [len(ref.stitches), len(got.stitches)]}
-    dev = 0.0
+    devs: List[float] = []
     for name in set(ref.panels) & set(got.panels):
         a, b = ref.panels[name].vertices, got.panels[name].vertices
         if a.shape != b.shape:
             out.setdefault("vertex_count_mismatch", []).append(name)
             continue
-        dev = max(dev, float(np.abs(a - b).max()) if len(a) else 0.0)
+        if len(a):
+            devs.extend(np.linalg.norm(a - b, axis=1).tolist())
+    dev = max(devs) if devs else 0.0
     out["max_vertex_dev_mm"] = dev
+    out["vertex_dev_p95_mm"] = float(np.percentile(devs, 95)) if devs else 0.0
     out["match"] = bool(out["panels_match"] and len(ref.stitches) == len(got.stitches)
                         and "vertex_count_mismatch" not in out and dev < 0.5)
+    stitches = lambda p: {frozenset({tuple(s.a), tuple(s.b)}) for s in p.stitches}
+    out["topology_equal"] = bool(
+        out["panels_match"] and "vertex_count_mismatch" not in out
+        and all(ref.panels[n].n_edges() == got.panels[n].n_edges()
+                and bool(ref.panels[n].meta.get("reversed")) == bool(got.panels[n].meta.get("reversed")) for n in ref.panels)
+        and stitches(ref) == stitches(got))
     return out
+
+
+def _onto_stored(stored: Pattern, got: Pattern) -> Pattern:
+    """Copy program intent (stitch type / intent_source / meta) from the re-run onto the stored pattern; edge refs are
+    identical because the topology is equal. The harvested graph then refers to the stored geometry."""
+    by_key = {frozenset({tuple(s.a), tuple(s.b)}): s for s in got.stitches}
+    for s in stored.stitches:
+        g = by_key[frozenset({tuple(s.a), tuple(s.b)})]
+        s.type, s.intent_source = g.type, g.intent_source
+        s.meta.update(g.meta)
+    stored.meta.update({k: v for k, v in got.meta.items() if k not in stored.meta})
+    return stored
 
 
 def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: float = 0.5) -> Dict[str, Any]:
@@ -276,7 +306,15 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
             body_arg = body if bname == "fake" or files["body"] is None else files["body"]
             pattern, graph = harvest_design(design, body_arg, pygarment=pyg, name=design_id)
             rec["mode"] = "hooks"
-            rec["reinstantiation"] = _compare(stored, pattern)
+            cmp_ = rec["reinstantiation"] = _compare(stored, pattern)
+            if cmp_["topology_equal"]:
+                # D-009: labels are topological; evaluate and ship them on the STORED geometry
+                pattern = _onto_stored(stored, pattern)
+                if QUARANTINE_VERTEX_DEV and not cmp_["match"]:
+                    rec["quarantined"] = "re-instantiated vertices differ from the stored spec (D-009 separating test)"
+            else:
+                # panel / edge / stitch structure differs: edge refs may be misaligned -> quarantine (not in shards)
+                rec["quarantined"] = "re-instantiated topology differs from the stored spec"
         except Exception as exc:  # fall back, but say why
             rec["hooks_error"] = f"{type(exc).__name__}: {exc}"
             rec["hooks_traceback"] = traceback.format_exc(limit=5)
@@ -290,6 +328,13 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
         meta.update({"harvest_version": HARVEST_VERSION, "design_id": design_id, "body_id": body_id,
                      "harvest_mode": rec["mode"]})
     pattern.meta["body"] = body
+    if rec.get("reinstantiation"):
+        r_ = rec["reinstantiation"]
+        pattern.meta["reinstantiation"] = graph.meta["reinstantiation"] = {
+            "match": r_["match"], "topology_equal": r_["topology_equal"], "vertex_dev_p95_mm": r_["vertex_dev_p95_mm"],
+            "max_vertex_dev_mm": r_["max_vertex_dev_mm"]}
+    if rec.get("quarantined"):
+        pattern.meta["quarantined"] = graph.meta["quarantined"] = rec["quarantined"]
     rec["consistency"] = check_consistency(pattern, graph, tol_mm=tol_mm)
     rec["pattern"], rec["graph"] = pattern, graph
     rec["seconds"] = round(time.time() - t0, 4)
@@ -298,11 +343,25 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
 
 def _summary_line(rec: Dict[str, Any], paths: Dict[str, str]) -> Dict[str, Any]:
     c = rec.get("consistency", {})
-    return {"id": rec["id"], "design_id": rec["design_id"], "body_id": rec["body_id"], "mode": rec.get("mode"),
+    return {"id": rec["id"], "design_id": rec["design_id"], "body_id": rec["body_id"], "dir": rec.get("dir"),
+            "mode": rec.get("mode"),
             "backend": rec.get("backend"), "counts": rec["graph"].summary() if rec.get("graph") else {},
             "all_pass": c.get("all_pass"), "coverage": c.get("coverage"), "max_residual_mm": c.get("max_residual_mm"),
             "reinstantiation": rec.get("reinstantiation"), "hooks_error": rec.get("hooks_error"),
+            "quarantined": rec.get("quarantined"), "program_warnings": _program_warnings(rec.get("graph")),
             "seconds": rec.get("seconds"), **paths}
+
+
+def _program_warnings(graph: Optional[ConstraintGraph]) -> Optional[Dict[str, Any]]:
+    """Stitching rules whose projected interface lengths differ beyond pygarment's warning tolerance (D-007)."""
+    if graph is None:
+        return None
+    rules: Dict[Any, float] = {}
+    for c in graph.constraints:
+        if "program_mismatch_mm" in c.meta:
+            rules[c.meta.get("rule_seq")] = float(c.meta["program_mismatch_mm"])
+    warned = {k: v for k, v in rules.items() if abs(v) > PROGRAM_WARN_TOL_MM}
+    return {"n_rules": len(rules), "n_warned": len(warned), "max_abs_mm": max((abs(v) for v in rules.values()), default=0.0)}
 
 
 def _job(args) -> Dict[str, Any]:
@@ -355,6 +414,7 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
     modes: Dict[str, int] = {}
     counts: Dict[str, int] = {}
     n_pass = 0
+    quarantined: List[Dict[str, Any]] = []
     t0 = time.time()
     with open(out / "harvest_index.jsonl", "w") as idx:
         for line in iter_harvest(spec_dir, out, workers, pygarment=pygarment, tol_mm=tol_mm):
@@ -366,11 +426,14 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
                 n_err += 1
                 continue
             modes[line["mode"]] = modes.get(line["mode"], 0) + 1
+            if line.get("quarantined"):
+                quarantined.append({"id": line["id"], "reason": line["quarantined"]})
             n_pass += bool(line["all_pass"])
             for k, v in line["counts"].items():
                 counts[k] = counts.get(k, 0) + v
     summary = {"harvest_version": HARVEST_VERSION, "spec_dir": str(spec_dir), "n_garments": n, "n_errors": n_err,
                "modes": modes, "constraint_counts": counts, "consistency_pass": n_pass,
+               "quarantined": quarantined,
                "seconds": round(time.time() - t0, 2), "workers": workers}
     (out / "harvest_summary.json").write_text(json.dumps(summary, indent=1))
     return summary
