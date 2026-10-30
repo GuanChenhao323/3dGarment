@@ -26,7 +26,8 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple, Union
 import numpy as np
 
 from ..core.constraints import GATHER_MIN, ConstraintGraph, seam_relations_from_stitches
-from ..core.pattern import Pattern, load_garmentcode
+from ..core.pattern import (EXTENT_TAIL_MIN_MM, Pattern, UnitError, batch_median_extent, is_extent_tail, load_garmentcode,
+                            median_extent)
 from . import HARVEST_VERSION
 from .consistency import check_consistency
 from .hooks import (PROGRAM_WARN_TOL_MM, TARGETS, HarvestRecorder, HarvestUnavailable, import_pygarment, install_hooks,
@@ -467,6 +468,8 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
                            "body_id": body_id, "batch": batch, "body_folder": body_folder, "dir": str(gdir),
                            "backend": bname}
     stored = load_garmentcode(files["spec"], name=design_id)
+    rec["median_extent_mm"] = round(median_extent(stored.panels), 2)
+    rec["extent_tail"] = is_extent_tail(rec["median_extent_mm"])   # D-019 point 3: kept, flagged
     pattern = graph = None
     if pyg is not None and design:
         try:
@@ -503,6 +506,9 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
             "max_vertex_dev_mm": r_["max_vertex_dev_mm"], "panel_dev_mm": r_.get("panel_dev_mm", {})}
     if rec.get("quarantined"):
         pattern.meta["quarantined"] = graph.meta["quarantined"] = rec["quarantined"]
+    pattern.meta["median_extent_mm"] = rec["median_extent_mm"]
+    if rec["extent_tail"]:
+        pattern.meta["extent_tail"] = graph.meta["extent_tail"] = True
     apply_label_noise_filter(pattern, graph)
     rec["consistency"] = check_consistency(pattern, graph, tol_mm=tol_mm)
     rec["pattern"], rec["graph"] = pattern, graph
@@ -530,6 +536,7 @@ def _summary_line(rec: Dict[str, Any], paths: Dict[str, str]) -> Dict[str, Any]:
             "all_pass": c.get("all_pass"), "coverage": c.get("coverage"), "max_residual_mm": c.get("max_residual_mm"),
             "reinstantiation": rec.get("reinstantiation"), "hooks_error": rec.get("hooks_error"),
             "quarantined": rec.get("quarantined"), "program_warnings": _program_warnings(rec.get("graph")),
+            "median_extent_mm": rec.get("median_extent_mm"), "extent_tail": rec.get("extent_tail"),
             "n_dropped_mirror_inexact": len((rec["graph"].meta or {}).get("dropped_mirror_inexact", [])) if rec.get("graph") else 0,
             "n_intent_uncertain": (rec["graph"].meta or {}).get("n_intent_uncertain", 0) if rec.get("graph") else 0,
             "seconds": rec.get("seconds"), **paths}
@@ -724,6 +731,7 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
                 counts[k] = counts.get(k, 0) + v
     all_lines = [json.loads(l) for l in (out / "harvest_index.jsonl").read_text().splitlines() if l.strip()]
     tests = _quarantine_from_tests(out, all_lines, quarantined)
+    units = batch_unit_check(all_lines)
     summary = {"harvest_version": HARVEST_VERSION, "spec_dir": str(spec_dir), "n_garments": n, "n_errors": n_err,
                **tests,
                "modes": modes, "constraint_counts": counts, "consistency_pass": n_pass,
@@ -734,9 +742,43 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
                                                 for r in ("re-instantiated topology", "re-instantiated vertices")}}
                                          for f, n in sorted(fam_all.items(), key=lambda kv: str(kv[0]))},
                "dropped_mirror_inexact_by_family": {str(f): v for f, v in sorted(fam_mirror.items(), key=lambda kv: str(kv[0]))},
+               "batch_unit_check": units, "extent_tail": extent_tail_summary(all_lines),
                "seconds": round(time.time() - t0, 2), "workers": workers}
     (out / "harvest_summary.json").write_text(json.dumps(summary, indent=1))
+    failed = {b: r for b, r in units.items() if r["status"] == "fail"}
+    if failed:   # D-019 point 2: the whole input directory is rejected (summary written first so the value is visible)
+        raise UnitError(f"batch unit check failed for {sorted(failed)}: "
+                        + "; ".join(f"{b} median {r['median_of_medians_mm']} mm" for b, r in sorted(failed.items()))
+                        + f" outside {next(iter(failed.values()))['bounds_mm']} mm (x10 / x25.4 units_in_meter?)")
     return summary
+
+
+def batch_unit_check(lines: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """D-019 point 2, per input directory (GCD batch; garments without a batch are grouped under their parent dir):
+    median over garments of the per-garment median panel extent, with bounds and status."""
+    groups: Dict[str, List[float]] = {}
+    for d in lines:
+        if "error" in d or d.get("median_extent_mm") is None:
+            continue
+        key = d.get("batch") or str(Path(d.get("dir") or ".").parent)
+        groups.setdefault(key, []).append(float(d["median_extent_mm"]))
+    return {k: batch_median_extent(v) for k, v in sorted(groups.items())}
+
+
+def extent_tail_summary(lines: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """D-019 point 3: garments outside the D-018 median band, by family (for the type-bias check)."""
+    ok = [d for d in lines if "error" not in d and d.get("median_extent_mm") is not None]
+    tail = [d for d in ok if d.get("extent_tail")]
+    fam_all: Dict[str, int] = {}
+    fam_tail: Dict[str, int] = {}
+    for d in ok:
+        fam_all[str(d.get("family"))] = fam_all.get(str(d.get("family")), 0) + 1
+    for d in tail:
+        fam_tail[str(d.get("family"))] = fam_tail.get(str(d.get("family")), 0) + 1
+    return {"n": len(tail), "n_garments": len(ok), "share": len(tail) / len(ok) if ok else float("nan"),
+            "n_low": sum(1 for d in tail if d["median_extent_mm"] < EXTENT_TAIL_MIN_MM), "by_family": {
+                f: {"n_tail": n, "n_garments": fam_all[f]} for f, n in sorted(fam_tail.items(), key=lambda kv: -kv[1])},
+            "ids": [d["id"] for d in tail]}
 
 
 def reflag_directory(out_dir: Union[str, Path]) -> Dict[str, Any]:

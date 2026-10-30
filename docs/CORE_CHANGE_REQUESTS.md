@@ -164,3 +164,14 @@ Tests: `tests/test_unit_bounds.py` — a bodice plus a 3,200 mm tier loads (core
 `units_in_meter` on a `eval.fixtures.to_gcd_spec` bodice raise in `load_garmentcode` and `load_any`; ×10 raises
 specifically through the median check (~4,200 mm panels pass per panel); scaled gslm-lite vertices (×10, ×25.4,
 ×0.1) and mislabelled PatternGSL units (×10, ×25.4) raise in `normalise`. Existing unit tests unchanged and green.
+
+### CR-002 amendment (D-019, 2026-10-30) — APPLIED, no interface change
+The garment-median bound rejected 39 real garments of GCD batches 0–2 (medians 74–100 mm and 1,528–1,716 mm), so
+`MIN_MEDIAN_EXTENT_MM` / `MAX_MEDIAN_EXTENT_MM` become 40 / 3000 mm and are documented as a sanity bound, not a unit
+detector. New helpers in `sewable/core/pattern.py`: `median_extent(panels)`, `is_extent_tail(median)` (outside the old
+100–1500 mm band), `batch_median_extent(medians)` and `check_batch_median_extent(medians, context)` (median of garment
+medians per input directory in `BATCH_MEDIAN_MIN_MM`–`BATCH_MEDIAN_MAX_MM` = 200–1000 mm, else `UnitError`). The
+harvest records `median_extent_mm` / `extent_tail` per garment, writes `batch_unit_check` and `extent_tail` into
+`harvest_summary.json` and raises `UnitError` after writing the summary when a batch fails; `run_e0_spike` applies the
+same check to its harvest and ground-truth sources (`batch_unit_check.json`). Tests: `tests/test_unit_bounds.py`
+(×10 and ×25.4 directories whose garments all pass the per-garment bounds are rejected at batch level).

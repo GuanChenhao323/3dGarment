@@ -16,7 +16,7 @@ import json
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Union, Any
+from typing import Dict, List, Optional, Sequence, Tuple, Union, Any
 
 import numpy as np
 
@@ -28,14 +28,22 @@ STITCH_TYPES = ("plain", "ease", "gather", "unknown")
 # default seam allowance by role, mm (industry defaults; configurable, NOT ground truth)
 DEFAULT_SA_MM = {"seam": 10.0, "hem": 30.0, "opening": 6.0, "fold": 0.0, "dart_leg": 0.0, "unknown": 10.0}
 
-# unit plausibility (CONVENTIONS §1, D-018). Extent = max bbox side of a panel, mm.
+# unit plausibility (CONVENTIONS §1, D-018, D-019). Extent = max bbox side of a panel, mm.
 # Per panel: [MIN_EXTENT_MM, MAX_EXTENT_MM]; 5000 because gathered tiers reach 3,164 mm (rand_BC8PYBM7KO).
-# Per garment: median panel extent in [MIN_MEDIAN_EXTENT_MM, MAX_MEDIAN_EXTENT_MM]; catches x10 / x25.4 mistakes
-# that the per-panel bound lets through (a 300 mm panel at x10 is 3000 mm).
+# Per garment: median panel extent in [MIN_MEDIAN_EXTENT_MM, MAX_MEDIAN_EXTENT_MM]. This is a sanity bound for gross
+# corruption, NOT a unit detector: real garment medians span 74-1716 mm (a factor of 23), so a x10 / /10 garment can
+# land inside any bound that admits the real data (D-019).
+# Per batch (one input directory, i.e. one `units_in_meter` source): the median over garments of the per-garment
+# median must lie in [BATCH_MEDIAN_MIN_MM, BATCH_MEDIAN_MAX_MM]; x10 lands >= 2000, /10 <= 100, x25.4 >= 5000.
+# Garments outside the D-018 band [EXTENT_TAIL_MIN_MM, EXTENT_TAIL_MAX_MM] are kept and flagged `extent_tail`.
 MIN_EXTENT_MM = 20.0
 MAX_EXTENT_MM = 5000.0
-MIN_MEDIAN_EXTENT_MM = 100.0
-MAX_MEDIAN_EXTENT_MM = 1500.0
+MIN_MEDIAN_EXTENT_MM = 40.0
+MAX_MEDIAN_EXTENT_MM = 3000.0
+BATCH_MEDIAN_MIN_MM = 200.0
+BATCH_MEDIAN_MAX_MM = 1000.0
+EXTENT_TAIL_MIN_MM = 100.0
+EXTENT_TAIL_MAX_MM = 1500.0
 
 
 class UnitError(ValueError):
@@ -46,16 +54,48 @@ class FormatError(ValueError):
     pass
 
 
-def check_median_extent(panels: Dict[str, "Panel"], context: str = "") -> float:
-    """Garment-level unit check (D-018): median panel extent (max bbox side, mm) must lie in
-    [MIN_MEDIAN_EXTENT_MM, MAX_MEDIAN_EXTENT_MM], else UnitError. Returns the median."""
+def median_extent(panels: Dict[str, "Panel"]) -> float:
+    """Median panel extent (max bbox side, mm) of a garment; nan without panels."""
     if not panels:
         return float("nan")
-    med = float(np.median([max(p.bbox()) for p in panels.values()]))
-    if med < MIN_MEDIAN_EXTENT_MM or med > MAX_MEDIAN_EXTENT_MM:
+    return float(np.median([max(p.bbox()) for p in panels.values()]))
+
+
+def is_extent_tail(median_mm: float) -> bool:
+    """D-019 point 3: garment median outside the D-018 band (kept, flagged for reporting)."""
+    return bool(np.isfinite(median_mm)) and not (EXTENT_TAIL_MIN_MM <= median_mm <= EXTENT_TAIL_MAX_MM)
+
+
+def check_median_extent(panels: Dict[str, "Panel"], context: str = "") -> float:
+    """Garment-level sanity bound (D-018, widened by D-019): median panel extent (max bbox side, mm) must lie in
+    [MIN_MEDIAN_EXTENT_MM, MAX_MEDIAN_EXTENT_MM], else UnitError. Catches gross corruption only; unit mistakes are
+    detected per batch (`check_batch_median_extent`). Returns the median."""
+    med = median_extent(panels)
+    if np.isfinite(med) and (med < MIN_MEDIAN_EXTENT_MM or med > MAX_MEDIAN_EXTENT_MM):
         raise UnitError(f"{context + ': ' if context else ''}median panel extent {med:.1f} mm outside "
-                        f"[{MIN_MEDIAN_EXTENT_MM}, {MAX_MEDIAN_EXTENT_MM}] mm (unit mistake, e.g. x10 or x25.4?)")
+                        f"[{MIN_MEDIAN_EXTENT_MM}, {MAX_MEDIAN_EXTENT_MM}] mm (corrupt geometry?)")
     return med
+
+
+def batch_median_extent(garment_medians: Sequence[float]) -> Dict[str, Any]:
+    """D-019 point 2: median over garments of the per-garment median extent, with the batch bounds and a status
+    ('ok' | 'fail' | 'empty')."""
+    v = [float(m) for m in garment_medians if m is not None and np.isfinite(float(m))]
+    med = float(np.median(v)) if v else float("nan")
+    ok = bool(v) and BATCH_MEDIAN_MIN_MM <= med <= BATCH_MEDIAN_MAX_MM
+    return {"median_of_medians_mm": round(med, 2) if v else med, "n_garments": len(v),
+            "bounds_mm": [BATCH_MEDIAN_MIN_MM, BATCH_MEDIAN_MAX_MM], "status": "ok" if ok else ("fail" if v else "empty")}
+
+
+def check_batch_median_extent(garment_medians: Sequence[float], context: str = "") -> Dict[str, Any]:
+    """Batch-level unit check (D-019): UnitError when the median of per-garment median extents of one input directory
+    lies outside [BATCH_MEDIAN_MIN_MM, BATCH_MEDIAN_MAX_MM] (x10 >= 2000 mm, /10 <= 100 mm, x25.4 >= 5000 mm)."""
+    res = batch_median_extent(garment_medians)
+    if res["status"] == "fail":
+        raise UnitError(f"{context + ': ' if context else ''}median of garment median extents "
+                        f"{res['median_of_medians_mm']:.1f} mm over {res['n_garments']} garments outside "
+                        f"[{BATCH_MEDIAN_MIN_MM}, {BATCH_MEDIAN_MAX_MM}] mm (batch unit mistake, e.g. x10 or x25.4?)")
+    return res
 
 
 @dataclass

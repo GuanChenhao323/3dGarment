@@ -24,6 +24,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Mapping, Optional, Seque
 import numpy as np
 
 from sewable.core import Constraint, ConstraintGraph, Pattern, load_garmentcode, seam_relations_from_stitches
+from sewable.core.pattern import UnitError, batch_median_extent, is_extent_tail, median_extent
 
 from . import report as rep
 from .baselines import baseline_graph, get_loader
@@ -554,6 +555,26 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
             "n_family_a_groups": sum(1 for r in family_rows if r[rk])}, family_rows
 
 
+def batch_unit_check(items: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """D-019 point 2 for E0 inputs: per input directory (the pattern's GCD `meta.batch`, else '-'), the median over
+    garments of the per-garment median panel extent, with bounds, status and the D-019 point 3 tail count."""
+    groups: Dict[str, List[float]] = {}
+    for it in items:
+        p = it.get("pattern")
+        if p is None or not p.panels:
+            continue
+        groups.setdefault(str((p.meta or {}).get("batch") or "-"), []).append(median_extent(p.panels))
+    return {k: {**batch_median_extent(v), "n_extent_tail": sum(map(is_extent_tail, v))} for k, v in sorted(groups.items())}
+
+
+def _raise_on_unit_failure(checks: Mapping[str, Mapping[str, Any]], what: str) -> None:
+    failed = {b: r for b, r in checks.items() if r["status"] == "fail"}
+    if failed:
+        raise UnitError(f"E0 {what}: batch unit check failed for {sorted(failed)} ("
+                        + "; ".join(f"{b} median {r['median_of_medians_mm']} mm" for b, r in sorted(failed.items()))
+                        + f", bounds {next(iter(failed.values()))['bounds_mm']} mm; D-019)")
+
+
 def _synthetic_harvest(n: int, backend: str) -> List[Dict[str, Any]]:
     """Synthetic harvest stand-ins for the smoke test. 'stitch': stitch-derived graphs (legacy stand-in);
     'none': the no-pygarment fallback (provenance 'derived'; D-001 check: harvested coverage 0);
@@ -730,7 +751,11 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
             harvest_items = _harvest_designs(run, harvest_design, c["harvest"])
         else:
             run.msg("harvest: neither harvest.source (shards) nor harvest.designs_dir + sewable.harvest available; skipped")
+    units = {"harvest": batch_unit_check(harvest_items)} if not c.get("synthetic") else {}
+    if units:
+        _raise_on_unit_failure(units["harvest"], "harvest source")
     cstats = _constraint_stats(harvest_items, tol, cons_fn, c["gates"])
+    cstats["batch_unit_check"] = units.get("harvest")
     rep.write_csv(run.out / "harvest_per_pattern.csv", cstats.pop("rows"))
     rep.write_csv(run.out / "family_a_table.csv", cstats.pop("family_rows"))
     sleeve_rows = cstats.pop("sleeve_rows")
@@ -784,6 +809,9 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     gt_items = list(iter_patterns(gt_src, run)) if gt_src else []
     if not gt_items:
         run.msg("census: no ground-truth source")
+    elif not c.get("synthetic"):
+        units["ground_truth"] = batch_unit_check(gt_items)
+        _raise_on_unit_failure(units["ground_truth"], "ground-truth source")
     rows = [r for it in gt_items if it["pattern"] is not None
             for r in _rows_for_item(seam_rows(it["pattern"], it["graph"], "ground_truth"), str(it["id"]))]
     census_rows += rows
@@ -911,6 +939,7 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     # D-007 point 4: harvest-correctness criteria for the freeze, reported next to the gates, never gating
     gates["harvest_freeze"] = cstats["freeze_criteria"]
     rep.write_json(run.out / "gates.json", gates)
+    rep.write_json(run.out / "batch_unit_check.json", units)
 
     csum_rows = [{"source": k, **{kk: v.get(kk) for kk in ("n_patterns", "n_seams", "n_plain", "frac_plain_gt_1mm",
                                                            "frac_plain_gt_3mm", "frac_fail_declared", "frac_fail_transferred", "frac_unverifiable", "frac_unexplainable", "dL_median_mm", "dL_p95_mm", "dL_max_mm",

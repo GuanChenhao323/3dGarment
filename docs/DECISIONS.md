@@ -472,3 +472,44 @@ and one correction of the freeze criteria follow.
   `docs/pipeline.md` D1 (same check in `normalise`).
 - **Verification**: the garment loads; the 2,000-garment GT census becomes 2,000/2,000; unit tests for ×10 and ×25.4
   on a synthetic garment still raise.
+
+## Supervisor review of the batch 0–2 harvest (2026-10-30, 20,075 garments)
+- Numbers: 39 errors (0.19 %) and 643 quarantined (3.2 %, pilot was 58/2,000 = 2.9 %) are consistent with the
+  2,000-garment pilot. All 39 errors are the D-018 garment-median check, so the harvest itself produced no new
+  failure family.
+- Misalignment test (D-015): the vertex-deviation group fails 0.4–0.6 pp more often than the matched group in every
+  batch (3.93 vs 3.34, 3.78 vs 3.43, 4.01 vs 3.55). The effect is small and does not justify garment-level
+  quarantine, so D-015 stands, but it has the same sign three times out of three and must be written up as "small,
+  consistent excess", not "negative". The status report lists which relation types carry the excess.
+
+## D-019 Garment-median extent is a sanity bound, not a unit detector; unit detection moves to batch level
+- **Date**: 2026-10-30. Answers the D-018 question: the median bound 100–1,500 mm rejects 39 real garments,
+  25 with a median panel extent of 74–100 mm (many small panels) and 14 with 1,528–1,716 mm (long garments).
+- **Problem**: the observed range of per-garment medians, 74–1,716 mm, spans a factor of 23. No per-garment bound can
+  therefore separate a ×10 or ÷10 mistake from a real garment: a 74 mm garment read ×10 lands at 740 mm, a 1,700 mm
+  garment read ÷10 lands at 170 mm, both inside any bound that admits the real data. The claim that a ×10 mistake
+  always lands at ≥ 3,000 or ≤ 30 mm holds only for garments whose true median is above 300 mm, which is not the
+  tail that triggered this question. The realistic unit failure is not per garment anyway: `units_in_meter` is a
+  per-file field, so a mistake hits every garment of a source directory at once.
+- **Options**: (a) widen the per-garment bound to 40–3,000 mm and keep calling it a unit check; (b) option (a) plus a
+  batch-level check on the median of per-garment medians per input directory; (c) drop the garment-median check.
+- **Decision**: option (b).
+  1. `MIN_MEDIAN_EXTENT_MM = 40`, `MAX_MEDIAN_EXTENT_MM = 3000`. The docstring and CONVENTIONS §1 state that this
+     is a sanity bound that catches gross corruption, not a unit detector.
+  2. Harvest and `eval_e0` add a batch-level unit check: for each input directory (GCD batch) the median over
+     garments of the per-garment median extent must lie in 200–1,000 mm, otherwise the whole directory is
+     rejected with `UnitError`. The observed value is printed in the harvest summary. Expected value from the pilot
+     is to be reported; a directory read ×10 lands at ≥ 2,000 mm, ÷10 at ≤ 100 mm, ×25.4 at ≥ 5,000 mm, all outside.
+  3. Garments whose median lies outside the old 100–1,500 mm band are not rejected but carry an `extent_tail`
+     flag in the harvest record, so the tail (expected about 0.2 %) can be reported and checked for type bias.
+  4. The 39 directories are re-harvested and merged into the shards. If the 20k LoRA pilot has already started on
+     shards without them, it continues, and the status report says so; the next shard rebuild includes them.
+  5. Spot check for the report: list the panel extents of rand_07JYAR0G1P (79 mm) and rand_SUL9CEVVJM (1,712 mm)
+     against pygarment's own panel objects, one line each, to confirm the medians are real and not a loader artefact.
+- **Affected**: `sewable/core/pattern.py` (constants, docstring; CR-002 amendment, no interface change),
+  `sewable/harvest` (batch-level check, `extent_tail` flag), `scripts/eval_e0.py` summary, CONVENTIONS §1,
+  `docs/pipeline.md` D1 (same bounds in `normalise`).
+- **Verification**: the 39 garments load; batches 0–2 pass the batch-level check with the observed value in the
+  summary; a synthetic directory read ×10 and one read ×25.4 raise `UnitError` at batch level; unit tests for the
+  per-garment ×10 and ×25.4 cases are rewritten against the new bounds (a 300 mm synthetic garment ×10 = 3,000 mm
+  is now exactly at the bound, so the test garment must have a median ≥ 400 mm).

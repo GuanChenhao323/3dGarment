@@ -23,10 +23,11 @@ Test fixtures: `pipeline/fixtures.py` (`tank_top`, `square_sheet`).
 
 - **Units.** Same bounds as `core.load_garmentcode` (D-018, constants in `sewable/core/pattern.py`, read at call
   time): each panel extent (max bbox side) must lie in `MIN_EXTENT_MM`–`MAX_EXTENT_MM` = 20–5000 mm, and the
-  garment's median panel extent in `MIN_MEDIAN_EXTENT_MM`–`MAX_MEDIAN_EXTENT_MM` = 100–1500 mm
+  garment's median panel extent in `MIN_MEDIAN_EXTENT_MM`–`MAX_MEDIAN_EXTENT_MM` = 40–3000 mm
   (`core.pattern.check_median_extent`), else `UnitError`. The per-panel bound catches ×1000 mistakes and admits
-  gathered tiers up to 5 m; the median catches ×10 and ×25.4 (a 300 mm panel at ×10 is 3000 mm and passes any
-  per-panel bound).
+  gathered tiers up to 5 m; the garment median is a sanity bound for gross corruption only (D-019: real medians span
+  74–1716 mm, so no per-garment bound separates ×10 from real data). Unit mistakes are caught per input directory by
+  `core.pattern.check_batch_median_extent` (harvest summary `batch_unit_check`, E0 `batch_unit_check.json`).
 - **Orientation.** CW loops are reversed, stitch edge indices remapped, and `flip` toggled when exactly one side of
   a stitch was reversed (unless the flip came from 3D placement, which is then re-derived).
 - **References.** Every stitch must reference an existing panel edge (`FormatError` otherwise).

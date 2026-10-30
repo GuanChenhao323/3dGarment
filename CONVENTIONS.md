@@ -6,7 +6,8 @@ into `sewable/core`.
 
 ## 1. Units and frames
 - The internal unit is **mm**. GarmentCode / GarmentCodeData JSON is in cm (`properties.units_in_meter == 100`), multiply by 10 on load. PatternGSL normalised coordinates are de-normalised on load. ASTM export writes `Units: METRIC`, mm with two decimals.
-- Loaders assert panel extents: bounding box between 20 mm and 5000 mm per panel, and a garment median panel extent between 100 mm and 1500 mm, otherwise `UnitError` (catches x10 and x25.4 mistakes; D-018, CR-002: a real SkirtLevels tier is 3.2 m wide, and a 300 mm panel at x10 passes any per-panel bound).
+- Loaders assert panel extents: bounding box between 20 mm and 5000 mm per panel (D-018, CR-002: a real SkirtLevels tier is 3.2 m wide), and a garment median panel extent between 40 mm and 3000 mm, otherwise `UnitError`. The garment bound is a sanity bound for gross corruption, not a unit detector: real garment medians span 74–1716 mm, so a x10 garment can land inside it (D-019).
+- Unit mistakes are detected per batch (one input directory, i.e. one `units_in_meter` source): the median over garments of the per-garment median extent must lie in 200–1000 mm, otherwise the harvest and E0 reject the whole directory with `UnitError` (x10 lands at ≥ 2000 mm, /10 at ≤ 100 mm, x25.4 at ≥ 5000 mm). Garments outside the old 100–1500 mm band are kept and flagged `extent_tail` (D-019).
 - 2D panel frame: x right, y up, panels drawn upright, +y is the grain direction unless a `grain` constraint says otherwise.
 - 3D placement (`translation`, `rotation` as extrinsic XYZ Euler degrees, pygarment convention) is kept verbatim in `Panel.placement`, takes no part in 2D checks, and is written to DXF layer 15 as annotation text for round trips.
 
