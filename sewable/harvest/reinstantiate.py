@@ -852,7 +852,7 @@ def reflag_directory(out_dir: Union[str, Path]) -> Dict[str, Any]:
         n_drop += len(g.constraints) - len(keep)
         g.constraints[:] = keep
         n_unc += apply_label_noise_filter(p, g)
-        if (d.get("reinstantiation") or {}).get("topology_equal") and d.get("quarantined", "").startswith("re-instantiated vertices"):
+        if (d.get("reinstantiation") or {}).get("topology_equal") and (d.get("quarantined") or "").startswith("re-instantiated vertices"):
             d["quarantined"] = None                              # vertex-only re-runs are judged by the group test
             p.meta.pop("quarantined", None)
             g.meta.pop("quarantined", None)

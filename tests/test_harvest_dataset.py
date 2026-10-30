@@ -7,7 +7,7 @@ from pathlib import Path
 from sewable.core import ConstraintGraph, Pattern
 from sewable.harvest import HARVEST_VERSION
 from sewable.harvest.dataset import assign_split, build_shards, check_split_hygiene
-from sewable.harvest.reinstantiate import find_garment_dirs, harvest_directory, harvest_garment_dir
+from sewable.harvest.reinstantiate import find_garment_dirs, harvest_directory, harvest_garment_dir, reflag_directory
 from sewable.harvest.stub import write_fake_gcd
 
 
@@ -45,6 +45,17 @@ class DatasetTest(unittest.TestCase):
         self.assertEqual(g.validate_against(p), [])
         self.assertEqual(g.meta["harvest_version"], HARVEST_VERSION)
         self.assertEqual(p.meta["harvest_version"], HARVEST_VERSION)
+
+    def test_reflag_is_idempotent_on_a_fresh_harvest(self):
+        # index lines carry quarantined: null; reflag must re-apply the D-020 filter without changing counts
+        out = self.tmp / "harvest_reflag"
+        harvest_directory(self.gcd, out, workers=1, pygarment="fake")
+        before = [json.loads(l) for l in (out / "harvest_index.jsonl").read_text().splitlines()]
+        r = reflag_directory(out)
+        after = [json.loads(l) for l in (out / "harvest_index.jsonl").read_text().splitlines()]
+        self.assertEqual(r["n_intent_uncertain"], sum(d["n_intent_uncertain"] for d in before))
+        self.assertEqual([d["counts"] for d in after], [d["counts"] for d in before])
+        self.assertEqual(ConstraintGraph.load(after[0]["constraints_path"]).meta["label_filter"], "D-020")
 
     def test_fallback_without_pygarment(self):
         out = self.tmp / "harvest_none"
