@@ -102,3 +102,105 @@ Line numbers refer to `main` at 62055fb (2026-10-30).
 - **Verification**: on harvested GT the displacement is ~0. On synthetic perturbations the acceptance rate does
   not fall with sigma while displacement p95 rises; the two curves separate.
 - **Status**: implemented in the solver; E1 wiring follows the E1 pre-registration.
+
+---
+
+# Review of status report 2026-10-30 (supervisor, same day)
+
+Numbers are credible (n, seed, config, commit present; loader verified against pygarment objects at 0.002 mm).
+No iron rule is touched by the implementations of D-001..D-006 (`accept.py`, `intent_transfer`, gates checked).
+Two findings go beyond E0 and must be preserved for the paper: (i) GCD ground truth itself satisfies its own
+declared seam relations only to about 1–2 mm (family A), (ii) the official GCD v2 split leaks 612 design ids
+between training and test. Decisions on Q1–Q4 follow. Open points to answer in the next report: why the GT census
+counts 196 patterns out of 200; the per-family breakdown of the 6 % uncovered stitches.
+
+## D-007 Ground-truth mismatch (family A): gate on stored geometry, census gate becomes relative, GT-projected arm reported separately
+- **Date**: 2026-10-30. Answers Q1.
+- **Problem**: 12.0 % of GT plain seams differ by > 1 mm and 4.9 % by > 3 mm on the 200-garment pilot; part is
+  harvest error (family B, 20–380 mm, multi-section ruffles / composite projections) and part is the stored GCD
+  geometry itself (family A, 0.5–2.5 mm; pygarment `StitchingRule` only warns). An absolute GT gate (< 2 %) may fail
+  on data truth rather than on anything we control, and the 0.5 mm self-consistency check can no longer separate
+  harvest errors from data truth.
+- **Options**: (a) gate unchanged, A counted as is; (b) gate on the subset where declared relations hold (selection
+  bias); (c) project GT through the solver and use the projected GT as truth.
+- **Decision**:
+  1. Ground truth stays the **stored geometry with harvested intent** (a). Never replace GT by a solver-projected
+     version for fidelity or for training targets (c is rejected as truth; the generator draws roughly anyway).
+  2. The **census gate becomes relative**: GO when some free-form arm's transferred-intent fail fraction (D-003
+     number 2) is >= 0.10 **and** at least 3× the GT fail fraction at the same threshold, both measured after the
+     family-B fix on >= 2,000 GT patterns. `gt_plain_gt3_max = 0.02` is still reported; if GT exceeds it after the
+     B fix, that is a finding about GCD, not a no-go.
+  3. A **GT-projected arm** (c) is added as a reported arm only: solve every GT pattern with its harvested graph
+     (`move_budget='report'`), report fail fraction after projection (expected 0) and the displacement distribution
+     (median / p95 / max of `displacement_stats`). This is the direct demonstration of sewable by construction on
+     real data and the measure of how far GCD is from it. It is never used as ground truth.
+  4. **Harvest correctness** is no longer judged by the 0.5 mm all-pass rate. Criteria for the 20 Nov freeze:
+     harvested coverage >= 0.90; family-B share (relations with residual > 5 mm) < 1 % after the fix; and on the
+     re-instantiation-matched garments the set of seams with residual > 0.5 mm coincides with the interfaces for
+     which pygarment emitted its own length-mismatch warning during the re-run (precision and recall of that
+     coincidence >= 0.95). The 0.5 mm rate per type stays a reported number.
+  5. Family A is written up as an observation with a per-garment-family table (FittedShirt side seams, waistband,
+     cuffs ...) and the sentence that the program only warns; the released dataset ships stored geometry, harvested
+     constraints and the per-constraint residual, with the projected geometry as an optional derived artefact.
+- **Rationale**: the census gate's logic is that free-form generators add seam mismatch beyond what their training
+  data contains; a relative gate measures exactly that whatever GCD's own noise is. Option b hides the finding.
+  Option c as truth is circular; as a separate arm it is the method's first real-data result.
+- **Affected**: `sewable/eval/protocols.py` (census gate rule, GT-projected arm), `sewable/harvest` (record
+  pygarment warnings per interface in `harvest_index.jsonl`), `docs/eval.md`, `docs/harvest.md`, `reports/e0_spike.md`.
+- **Verification**: GT-projected arm fail fraction 0 and displacement median at the family-A scale (about 1 mm);
+  warning-coincidence >= 0.95 on the matched garments; relative gate recomputed on >= 2,000 GT patterns.
+
+## D-008 Data split: official split de-leaked, random bodies follow their design
+- **Date**: 2026-10-30. Answers Q2.
+- **Decision**: option (b). Remove the 612 cross-split design ids from **both** training and test (they are
+  contaminated for every published model trained on the official split, so they cannot serve as test for E1 either),
+  keep the remaining official training / validation / test assignment, and put `random_body/<id>` in the split of
+  its design. Body hygiene is reported (random bodies are per-garment measurement hashes, so body overlap should be
+  0 by construction; the shared default body is exempt per CONVENTIONS §6). Option (a) stays available as a
+  sensitivity split for one ablation if time allows, never as the main split.
+- **Rationale**: E1 compares against released checkpoints trained on the official training split; any other test set
+  risks their training data leaking into our test. The de-leaked official split is the only one that is both
+  CONVENTIONS-§6-clean and comparable. The leak itself is reported in the paper's data section.
+- **Affected**: `sewable/harvest/dataset.py` (`split_cfg.mode = official_deleaked`, leak list written to
+  `splits.json.removed`), `docs/data_audit.md`, `configs/harvest.yaml`.
+- **Verification**: `check_split_hygiene` reports design and body overlap 0; the removed list has exactly the 612
+  ids; counts per split documented.
+
+## D-009 Re-instantiation mismatch: keep topology-preserving garments with a flag, quarantine topology changes, cap the commit hunt at half a day
+- **Date**: 2026-10-30. Answers Q3.
+- **Decision**: the 49 garments whose re-run differs only in vertex positions (p95 6.5 mm) are **kept**: constraint
+  labels are topological (edge identity resolved after assembly) and are evaluated on the stored geometry, so a
+  shifted vertex does not change which edges are related. They carry `meta.reinstantiation = {match: false,
+  vertex_dev_p95_mm}`. The 7 garments whose panel or edge counts differ are **quarantined** (excluded from shards,
+  listed in `harvest_summary.json.quarantined`) because edge indices may be misaligned. Separating test before the
+  full harvest: on the 49, the per-type residual distribution on stored geometry must not be worse than on the 144
+  matched garments; if it is, labels are misaligned and the 49 join the quarantine. Spend at most half a day looking
+  for the GarmentCode commit that generated GCD v2 (dataset README / `dataset_properties_*.yaml` / ETH archive);
+  if found and the 200-garment match rate rises above 95 %, use it for the full harvest, otherwise stay on d449629.
+  Option (b) is rejected (28 % loss, likely biased toward complex families).
+- **Affected**: `sewable/harvest/reinstantiate.py`, `dataset.py`, `docs/harvest.md`.
+- **Verification**: residual distributions of the 49 vs the 144 reported side by side; quarantine list and counts in
+  the next report.
+
+## D-010 Baselines for the E0 census: the lead downloads AIpparel; an internal geometry-only arm is trained regardless
+- **Date**: 2026-10-30. Answers Q4.
+- **Decision**: AIpparel first (public weights, GCD-MM inputs already on the server), then SewFormer, then
+  SewingLDM; downloads are the project lead's action under the shared-disk rule and are requested in the user-facing
+  summary. Independently of that, the **geometry-only base arm** (`base_geometry_only` in `configs/eval_e0.yaml`,
+  a 4B LoRA trained on the same 10k pilot data with geometry targets only, no constraint tokens) is trained next
+  to the D-002 pilot runs. If no external baseline output exists by 6 Nov, the E0 census gate is judged on this arm
+  (it is a free-form generator by construction) and the external baselines move to E1 as planned in D-004.
+- **Rationale**: the gate question is whether free-form generation without constraints produces seam mismatch; our
+  own base arm answers it without external weights and is needed for E1 anyway (it is the "base" arm of the
+  pre-registered McNemar).
+- **Affected**: `configs/sft_qwen3vl_4b_pilot.yaml` (a `geometry_only` variant), `configs/eval_e0.yaml`.
+- **Verification**: base arm outputs pass through `intent_transfer` like any baseline; D-003's three numbers reported.
+
+## Priorities to 13 Nov (supervisor)
+1. Family-B fix, rerun on the 200 and then on a 2,000-garment pilot (GT census at n >= 2,000 for the relative gate).
+2. ML dependencies, SFT data on the 2,000 (or more) harvested garments, three 4B LoRA runs: clean geo2con,
+   perturbed geo2con, geometry-only base. Report D-002 double gate, trivial floor, D-010 arm.
+3. Full harvest (about 500 core-hours) in the background once family B is fixed and D-008/D-009 are in `dataset.py`.
+4. The server XPBD tolerance failure (strain p95 0.1026) is logged for the pipeline owner; the tolerance is not
+   loosened silently.
+Next status report Friday 6 Nov.
