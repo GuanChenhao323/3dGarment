@@ -1,6 +1,6 @@
 # 提示词一：Opus 执行者（代码撰写 + 服务器实验，可多开 agent）
 
-> 用法：在 Claude Code 中连上服务器，打开仓库 `GuanChenhao323/3dGarment`，把下面整段作为第一条消息发给 Opus。它是"核心执行者"，可以再开多个 Opus 子 agent 并行写代码和跑实验。另有一个 Fable 对话负责监督与方法修正（见 `docs/PROMPTS/fable_supervisor.md`），Opus 每完成一个阶段都要按下文第 7 节的格式产出一份状态报告，供人复制给 Fable。
+> 用法：在 Claude Code 中连上服务器，克隆并打开仓库 https://github.com/GuanChenhao323/3dGarment（当前 main 分支 290 个单元测试全绿），把下面整段作为第一条消息发给 Opus。它是"核心执行者"，可以再开多个 Opus 子 agent 并行写代码和跑实验。另有一个 Fable 对话负责监督与方法修正（见 `docs/PROMPTS/fable_supervisor.md`），Opus 每完成一个阶段都要按下文第 7 节的格式产出一份状态报告，供人复制给 Fable。
 
 ---
 
