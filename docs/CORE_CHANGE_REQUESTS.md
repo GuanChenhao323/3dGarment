@@ -99,3 +99,19 @@ C-4. **Fine edge roles.** The allowance profile is keyed by fine roles (neckline
    shared with the next edge (e.g. side seam and armhole), so two seam relations break. Request: say so in the
    docstring, or add an option that moves an interior point / inserts a vertex so exactly one seam changes.
    *Workaround:* eval tests expect 2/5 broken seams on the bodice.
+
+## From agent P (pipeline), 2026-10-30
+
+1. **Arc-length parametrisation on `Edge`.** Seam vertex correspondence needs points at equal arc-length
+   fractions on both sides of a stitch. Request: `Edge.point_at_length_fraction(fr: np.ndarray) -> (N,2)` (exact
+   for lines and arcs, quadrature + inversion for Béziers; `Arc.point` is also scalar-only today). *Workaround:*
+   `pipeline.mesh.points_at_fractions` inverts a dense (0.25 mm) chord-length table.
+
+2. **Keep the CCW flip toggle consistent across loaders.** `load_garmentcode` marks `meta['reversed_one_side']`
+   but leaves `flip=True` (default) when one side of a stitch is reversed and no placement exists;
+   `Pattern.from_json` does not normalise orientation at all. Request: one shared `normalise_orientation(pattern)`
+   in core that reverses CW loops, remaps stitch edge indices and toggles `flip` when exactly one side was reversed
+   (unless `flip_source == 'placement'`). *Workaround:* `pipeline.parse.normalise` does this for every format.
+
+3. **Public Euler helper.** `pipeline.place` uses the private `core.pattern._euler_xyz_matrix` to place full
+   panels (vectorised). Request: export it (e.g. `core.placement_matrix(rotation_deg)`). *Workaround:* private import.

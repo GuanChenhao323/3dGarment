@@ -1,0 +1,63 @@
+# XPBD drape configuration (sewable.pipeline.xpbd.XPBDConfig). Units: SI inside the solver, mm where named *_mm.
+# Load with XPBDConfig.from_yaml("configs/xpbd_default.yaml", fabric="denim", frame_cap=1200).
+xpbd:
+  fabric: cotton
+  # time stepping (PatternGSL / GCD protocol: 60 fps, 10 substeps)
+  fps: 60
+  substeps: 10
+  iterations: 1
+  solver: jacobi            # jacobi (both backends) | gauss_seidel (graph-coloured, numpy only)
+  relaxation: 1.0
+  # sewing: compliance ramped log-linearly over sew_ramp_frames, closing speed clamped during the ramp
+  sew_compliance: 1.0e-7
+  sew_compliance_start: 1.0e-2
+  sew_ramp_frames: 40
+  sew_max_step_mm: 3.0
+  # gravity is off while the seams close, then ramped in
+  gravity: [0.0, -9.81, 0.0]
+  zero_gravity_frames: 40
+  gravity_ramp_frames: 20
+  damping: 2.0              # 1/s
+  max_speed: 5.0            # m/s
+  # collisions
+  collision_margin_mm: 2.0
+  self_collision: true
+  self_thickness_mm: 3.0
+  self_collision_every: 1
+  # static equilibrium (GarmentCodeData): < 1.5 % of vertices move > 0.3 mm per frame
+  static_fraction: 0.015
+  static_move_mm: 0.3
+  static_consecutive: 3
+  frame_cap: 2400
+  time_cap_s: 300
+  stop_at_static: true
+  record_every: 10
+  seed: 0
+  backend: auto             # auto | numpy | warp
+
+# Material presets: order-of-magnitude values (docs/pipeline.md §4), not measurements of a specific fabric.
+#   stretch_compliance = 1 / Y   (Y membrane stiffness, N/m)
+#   shear_compliance   = 1 / Ys  (diagonal spring stiffness, N/m)
+#   bend_compliance    = 1 / B   (B bending rigidity, N m; Kawabata B [gf cm^2/cm] x 9.8e-5)
+fabrics:
+  cotton:
+    density_kg_m2: 0.15
+    stretch_compliance: 5.0e-5     # Y = 2e4 N/m
+    shear_compliance: 1.0e-2       # Ys = 1e2 N/m
+    bend_compliance: 1.0e+5        # B = 1e-5 N m (~0.1 gf cm^2/cm, shirting)
+    friction_static: 0.5
+    friction_kinetic: 0.35
+  denim:
+    density_kg_m2: 0.35
+    stretch_compliance: 2.0e-5     # Y = 5e4 N/m
+    shear_compliance: 3.333e-3     # Ys = 3e2 N/m
+    bend_compliance: 2.0e+4        # B = 5e-5 N m
+    friction_static: 0.6
+    friction_kinetic: 0.45
+  silk:                            # silk-like: light, drapey
+    density_kg_m2: 0.06
+    stretch_compliance: 1.0e-4     # Y = 1e4 N/m
+    shear_compliance: 3.333e-2     # Ys = 3e1 N/m
+    bend_compliance: 1.0e+6        # B = 1e-6 N m
+    friction_static: 0.3
+    friction_kinetic: 0.2
