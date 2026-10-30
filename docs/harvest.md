@@ -182,17 +182,28 @@ Verified on `garments_5000_0` (100 default + 100 random body, `scripts/make_pilo
   `Component._get_subcomponents`); tree panels win over the registry. Harvested coverage 0.940 -> 1.000.
 * **Stored geometry**: labels are copied onto the stored spec when the re-run has the same topology (panel names,
   edge counts, CW/CCW reversal, stitch set) and evaluated there; before 0.2.0 the re-run geometry was kept.
-* **Quarantine (D-009)**: topology changes (7/200) and vertex-deviation re-runs (49/200) are quarantined
-  (`harvest_summary.json.quarantined`, `meta.quarantined`, excluded from shards). The separating test failed for
-  the vertex-deviation group (mirror relations > 0.5 mm 15.6 % vs 1.9 %), see `QUARANTINE_VERTEX_DEV`. The
-  deviations sit in sleeves and adjacent torso panels (curve-projection optimisation) and are identical with
-  GarmentCode 78243a8 and d449629, so they are not GarmentCode code drift (numerical library versions are the
-  remaining suspect).
-* **Program mismatch**: each seam relation records `meta.program_mismatch_mm` / `program_warning`, the difference of
-  the two interfaces' projected lengths that pygarment's `StitchingRule` compares (it only warns, verbose, above
-  3 mm). pygarment pairs edges by projected-length fraction, so an interface mismatch scales every pair; SkirtLevels
-  tiers reach -709 mm in the program itself. On matched garments 2 of 3,793 seam relations exceed 5 mm without a
-  program mismatch > 3 mm.
+* **Quarantine (D-009, D-011, D-014, D-015)**: only re-runs whose topology differs from the stored spec are
+  quarantined (7/200). Re-runs that only moved vertices (49/200, sleeves and adjacent torso panels: curve-projection
+  optimisation; identical with GarmentCode 78243a8 and d449629) are kept with `meta.reinstantiation = {match: false,
+  vertex_dev_p95_mm, panel_dev_mm}`. Their per-type p95 against matched garments is a diagnostic
+  (`harvest_summary.json.vertex_dev_test`); `misalignment_test` checks that their uncertain relations sit on relations
+  incident to deviating panels (pilot: 3.7 % uncertain between non-deviating panels vs 4.1 % in matched garments, so
+  no `label_misaligned` quarantine).
+* **Output keys (D-012)**: sample id / file stem `<batch>__<body_folder>__<design_id>` (symlinks resolved); index
+  fields `batch`, `body_folder`, `design_id`, `body_id`, `dir`, `family`; an existing file is an error unless
+  `--overwrite`.
+* **Program mismatch (D-013, D-014)**: each seam relation records `meta.program_mismatch_mm`, the difference of the
+  two interfaces' projected lengths that pygarment's `StitchingRule` compares (it only warns, verbose, above 3 mm).
+  pygarment pairs edges by projected-length fraction, so the pair ratio is (r1/r2)·l1/l2. When |l1 − l2| > 3 mm the
+  harvest looks for a design parameter in the lineage of the panels on either side (their own reads, their ancestor
+  components below the garment root, the rule's ruffle) that equals l1/l2 or its inverse within 0.5 %; if found the
+  relation uses that declared value (`declared_via: program_geometry`, `program_factor_expr`, e.g.
+  `1 / design.levels-skirt.level_ruffle`); otherwise `meta.program_factor_unexplained`. `intent_uncertain` (label-noise
+  filter, dropped from training targets, still checked by SewCheck) is set only when such a relation's pair residual
+  on the stored geometry exceeds 3 mm. A measured ratio never sets a relation type by itself.
+* **Mirrors (D-014)**: a harvested mirror that does not hold on the program's own re-run geometry (> 0.5 mm; the
+  program mirrors, then projects each sleeve cap separately) is removed (`graph.meta.dropped_mirror_inexact`, counts per
+  family in the summary). `scripts/harvest_gcd.py reflag` re-applies these rules to an existing harvest.
 * **Stale dimensions**: a dimension is emitted only if it still holds on the final program edge
   (`DIMENSION_STALE_TOL_MM`); 28 of 667 were stale (edge extended/projected after construction).
 * **Fallback**: a declared ruffle below 1.10 is ease (as in the hook path); integer design parameters are not
