@@ -26,3 +26,66 @@ Requests against the frozen `sewable/core` package. Each one names the workaroun
    a vertex map. Request: allow `args['vertex_map']` (b-index -> a-index) as an optional field. Harvest can fill it
    from program order once agreed. *Workaround:* none needed for harvest, because consistency uses nearest
    neighbours.
+
+## From agent C (check / compile), 2026-10-30
+
+C-1. **`synth.bodice_with_sleeves()` is not sewable with its default parameters.** `_quad_with_length` falls back
+   to a straight line when the requested length is shorter than the chord. With the defaults the sleeve cap chord
+   (259.9 mm) is longer than the armhole (208.6 mm), so both armhole stitches differ by 51 mm and the "clean"
+   fixture fails T2. Request: derive the sleeve width / cap height from the armhole length (or assert that every
+   stitched pair has the declared ratio after construction). *Workaround:* tests use
+   `body_w=150, shoulder_x=130, neck_x=60` (`tests/fixtures_check_compile.py`), for which all seams match.
+
+C-2. **`seam_relations_from_stitches` should put the long side first for `ease`** (same issue as H-2 for
+   `gather`). In `bodice_with_sleeves(ease>0)` the eased sleeve cap is `stitch.b`, so the derived `ease` relation
+   declares the short side as `a`. *Workaround:* T2 reports `ease_orientation` (warn) and evaluates the magnitude
+   with the sides swapped; the test fixture orients ease/gather relations itself.
+
+C-3. **`synth.inject_spike` with its default push (60 mm) does not produce a spike** (< 20 deg) on any vertex of the
+   synthetic garments; the smallest angle reached is ~77 deg. Request: document a push that does (300 mm on
+   `front` vertex 3 gives 10.3 deg), or make the injector target an angle. *Workaround:* tests pass `push_mm=300`.
+
+C-4. **Fine edge roles.** The allowance profile is keyed by fine roles (neckline, armhole, shoulder, side, hem, ...)
+   but `Panel.roles` only has the coarse set (seam/hem/opening/fold/dart_leg/unknown), so shoulder and side seams
+   get 10 mm instead of 13 mm. Request: a documented `Panel.meta['edge_roles']` (list, one fine role per edge) plus
+   `meta['edge_roles_provenance']`, filled by harvest from pygarment interface names. *Workaround:* the compiler
+   already reads `meta['edge_roles']` and `CompileProfile.role_overrides` when present.
+
+## From agent S (solver), 2026-10-30
+
+1. **`synth.bodice_with_sleeves` is not sewable as built.** `_quad_with_length` returns a straight edge whose
+   length is the chord when the requested length is below the chord. With the defaults the sleeve-cap halves have
+   chord ≈ 260 mm against armholes of ≈ 208 mm, so the armhole seams are off by ≈ 51 mm (and the eased variant's
+   ratio is ≈ 1.25, outside every ease bound). Request: size the cap from the armhole lengths (e.g. choose the cap
+   height / sleeve width so that the chord is below the target, or raise when the target is unreachable).
+   *Workaround:* `sewable.solver.fixtures` pre-solves the raw fixture once against its full graph and tests start
+   from that.
+
+2. **`ConstraintGraph.to_json()` / `Constraint.to_json()` return `meta` by reference**, so
+   `ConstraintGraph.from_json(g.to_json())` is not a deep copy: editing `meta` of the "copy" edits the original.
+   Request: deep-copy `meta` in `to_json` (or add `ConstraintGraph.copy()`). *Workaround:* the solver copies through
+   `json.loads(json.dumps(g.to_json()))`.
+
+3. **Re harvest request 5 (`mirror.args['vertex_map']`):** supported by the solver now (optional, b vertex index ->
+   a vertex index, JSON string keys accepted); without it the correspondence is found by geometry. Please list it
+   as an optional `mirror` arg in CONVENTIONS §8.1 together with `expr` for `dimension`.
+
+4. **`Quantity` refs for `panel_width` / `panel_height` are not specified.** The solver accepts `[panel]` (vertex
+   extent, argmax/argmin, curve bulges ignored) and `[panel, i, j]` (`|X_j - X_i|` along the axis, smooth).
+   Request: document both forms in the `Quantity` docstring.
+
+## From agent G (gen), 2026-10-30
+
+1. **`core.synth.bodice_with_sleeves` is not sewable by construction for its default parameters.**
+   `_quad_with_length(S, E, target)` returns a straight line when `target <= chord`, and the sleeve cap chord
+   (~260 mm for the defaults) is longer than the armhole (208.6 mm). So the armhole stitches pair 208.6 mm with
+   259.9 mm edges, with or without `ease`. Any T2 check or solver test that relies on the module docstring's claim
+   fails on this fixture. Request: derive the sleeve width / cap height from the armhole length (e.g. cap chord
+   ≈ 0.85 × armhole) or raise when `target < chord`. *Workaround:* `sewable.gen.synth_data._consistent_sleeve`
+   rebuilds the sleeve (same vertex/edge indexing) with cap halves exactly `armhole × (1 + ease)` long and a
+   horizontal common tangent at the cap top, so `tangent(sleeve, 3)` also holds.
+
+2. **Mirror correspondence convention (supports agent H #5).** `sewable.gen.schema.mirror_panel` defines the
+   canonical mirror image of a closed CCW loop: reflect, then reverse, so b-edge `j` ↔ a-edge `n-1-j` and b-vertex
+   `j` = reflected end of a-edge `n-1-j` (arcs keep radius, large_arc and centre side). Compact-mirror text and the
+   synthetic fixtures use it. Request: adopt it as the default `vertex_map` when `mirror.args` carries none.
