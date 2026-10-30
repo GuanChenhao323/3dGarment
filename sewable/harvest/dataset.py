@@ -4,6 +4,9 @@
 
 Writes into out_dir:
     shards/<split>-<k:05d>.jsonl   one garment per line {"id", "design_id", "body_id", "pattern", "constraints", "split"}
+    probe/body_heldout-<k:05d>.jsonl  D-016 body-held-out probe (official mode), same line format. Kept out of shards/
+                                   on purpose: readers that glob shards/*.jsonl (sewable.gen.data) re-split unknown
+                                   split names by hash, which would leak the probe's val/test designs into training.
     splits.json                    design ids / body ids per split, dropped / removed / duplicate / quarantined
                                    samples, leak check, config
     stats.json                     per-split counts, per-type constraint counts (by provenance), consistency, coverage
@@ -14,12 +17,18 @@ Split modes (`split_cfg.mode`):
                        shared by every design and cannot be split). A sample whose design split and body split
                        disagree is dropped (`body_policy: drop`, default), so no design and no non-shared body
                        appears in two splits.
-    official_deleaked  D-008, the main split. The GCD v2 official split file (`official_split`; it lists
+    official_deleaked  D-008 + D-016, the main split. The GCD v2 official split file (`official_split`; it lists
                        default_body paths only) assigns designs. A design id listed in more than one split is removed
                        from all of them (`splits.json.removed`). A design id listed twice in one split (duplicated
                        batches) keeps its first path in sorted order (`splits.json.duplicates`), and only garments
-                       from that batch are sharded. `random_body/<id>` follows its design. Random bodies are
-                       per-garment measurement hashes, so body overlap is reported (`overlap`), not enforced.
+                       from that batch are sharded. D-016 body rule: random bodies are shared across designs (archive
+                       ids `body_<NNNNN>`, or `b<sha1>` hashes in old harvests), so val and test hold default_body
+                       garments only. A random_body garment of a training design, or of a design absent from the file,
+                       goes to train; one of a val/test design is dropped (`random_body_of_eval_design`). Body-held-out
+                       probe: a random body is held out when sha1(seed:body_id) < `body_heldout_frac`; its garments
+                       never enter train, those of val/test designs form the `body_heldout` split, those of train
+                       designs are dropped (`body_heldout_train_design`). Default-body garments absent from the file
+                       are listed in `not_in_official_split` and not sharded.
 Both modes exclude D-009 quarantined garments (string `quarantined` in pattern/graph meta or on the index line, or
 an id in `<harvested_dir>/harvest_summary.json.quarantined`); they are listed in `splits.json.quarantined`.
 Garments with `reinstantiation.match == False` but no quarantine are kept, their meta carried as-is.
@@ -38,13 +47,15 @@ from .reinstantiate import (NEUTRAL_BODY_DIRS, NEUTRAL_BODY_ID, _unwrap, body_id
                             iter_harvest)
 
 SPLITS = ("train", "val", "test")
+PROBE_SPLIT = "body_heldout"        # D-016 body-held-out probe (official mode)
 OFFICIAL_SPLIT_NAMES = {"training": "train", "validation": "val", "test": "test"}
 BODY_DIRS = ("default_body", "random_body")
 DEFAULT_SPLIT_CFG: Dict[str, Any] = {
     "mode": "hash",                 # hash | official_deleaked (D-008, the main split)
     "official_split": None,         # GarmentCodeData_v2_official_train_valid_test_data_split.json (official mode)
     "fractions": {"train": 0.9, "val": 0.05, "test": 0.05},
-    "seed": 0,
+    "seed": 0,                      # hash mode: split hash; official mode: body-held-out hash (D-016)
+    "body_heldout_frac": 0.05,      # official mode: fraction of random body ids held out for the D-016 probe
     "shard_size": 2000,
     "shared_bodies": [NEUTRAL_BODY_ID],
     "body_policy": "drop",          # drop | design_only (design_only leaks bodies; for debugging only). hash mode only
@@ -77,24 +88,49 @@ def sample_split(design_id: str, body_id: str, cfg: Dict[str, Any]) -> Optional[
     return ds if bs == ds else None
 
 
-def check_split_hygiene(samples: Iterable[Dict[str, Any]], shared_bodies: Iterable[str] = (NEUTRAL_BODY_ID,)) -> List[str]:
-    """Problems if any design id, or any non-shared body id, appears in more than one split."""
+def body_is_heldout(body_id: str, frac: float, seed: int = 0) -> bool:
+    """D-016 probe membership, a function of the body id alone: sha1(seed:body_id) -> [0, 1) below `frac`."""
+    return int(hashlib.sha1(f"{seed}:{body_id}".encode()).hexdigest()[:13], 16) / float(16 ** 13) < float(frac)
+
+
+def _leaks(splits: set) -> bool:
+    """An id leaks when it is in two of train/val/test, or in train and the probe (the probe shares its designs with
+    val/test by construction, D-016)."""
+    main = splits & set(SPLITS)
+    return len(main) > 1 or ("train" in main and bool(splits - set(SPLITS)))
+
+
+def check_split_hygiene(samples: Iterable[Dict[str, Any]], shared_bodies: Iterable[str] = (NEUTRAL_BODY_ID,),
+                        eval_designs: Optional[Iterable[str]] = None, neutral_eval: bool = False) -> List[str]:
+    """Problems if any design id, or any non-shared body id, appears in more than one of train/val/test, or in train
+    and the body_heldout probe. D-016 extras: `eval_designs` (val/test design ids of the split file) flags every
+    non-shared-body (random_body) garment of such a design in train, even when no val/test garment of the design was
+    kept; `neutral_eval` flags val/test garments with a non-shared body."""
     shared = set(shared_bodies)
-    seen_d: Dict[str, str] = {}
-    seen_b: Dict[str, str] = {}
+    ev = set(eval_designs or ())
+    d_sp: Dict[str, set] = {}
+    b_sp: Dict[str, set] = {}
     problems: List[str] = []
     for s in samples:
-        sp = s["split"]
-        d, b = s["design_id"], s["body_id"]
-        if seen_d.setdefault(d, sp) != sp:
-            problems.append(f"design {d} in {seen_d[d]} and {sp}")
-        if b not in shared and seen_b.setdefault(b, sp) != sp:
-            problems.append(f"body {b} in {seen_b[b]} and {sp}")
+        sp, d, b = s["split"], s["design_id"], s["body_id"]
+        d_sp.setdefault(d, set()).add(sp)
+        if b not in shared:
+            b_sp.setdefault(b, set()).add(sp)
+            if sp == "train" and d in ev:
+                problems.append(f"random-body garment {s.get('id', d)} of eval design {d} in train")
+            if neutral_eval and sp in ("val", "test"):
+                problems.append(f"non-shared body {b} in {sp} ({s.get('id', d)})")
+    order = SPLITS + (PROBE_SPLIT,)
+    for kind, seen in (("design", d_sp), ("body", b_sp)):
+        for k, sps in seen.items():
+            if _leaks(sps):
+                problems.append(f"{kind} {k} in " + " and ".join([x for x in order if x in sps] + sorted(sps - set(order))))
     return sorted(set(problems))
 
 
 def split_overlap(samples: Iterable[Dict[str, Any]], shared_bodies: Iterable[str] = (NEUTRAL_BODY_ID,)) -> Dict[str, int]:
-    """Number of design ids, and of non-shared body ids, found in more than one split (D-008 verification: both 0)."""
+    """Number of design ids, and of non-shared body ids, found in more than one of train/val/test or in train and the
+    body_heldout probe (D-008/D-016 verification: both 0)."""
     shared = set(shared_bodies)
     d_sp: Dict[str, set] = {}
     b_sp: Dict[str, set] = {}
@@ -102,8 +138,8 @@ def split_overlap(samples: Iterable[Dict[str, Any]], shared_bodies: Iterable[str
         d_sp.setdefault(s["design_id"], set()).add(s["split"])
         if s["body_id"] not in shared:
             b_sp.setdefault(s["body_id"], set()).add(s["split"])
-    return {"design_overlap": sum(len(v) > 1 for v in d_sp.values()),
-            "body_overlap": sum(len(v) > 1 for v in b_sp.values())}
+    return {"design_overlap": sum(_leaks(v) for v in d_sp.values()),
+            "body_overlap": sum(_leaks(v) for v in b_sp.values())}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -192,18 +228,21 @@ def _iter_from_index(harvested_dir: Path) -> Iterable[Dict[str, Any]]:
 
 
 class _ShardWriter:
-    def __init__(self, root: Path, shard_size: int):
+    def __init__(self, root: Path, shard_size: int, roots: Optional[Dict[str, Path]] = None):
         self.root, self.size = root, max(1, int(shard_size))
+        self.roots = roots or {}            # split -> folder other than root (the D-016 probe)
         self.files: Dict[str, Any] = {}
         self.count: Dict[str, int] = {s: 0 for s in SPLITS}
         self.paths: List[str] = []
 
     def write(self, split: str, obj: Dict[str, Any]) -> None:
-        k = self.count[split]
+        k = self.count.setdefault(split, 0)
         if k % self.size == 0:
             if split in self.files:
                 self.files[split].close()
-            p = self.root / f"{split}-{k // self.size:05d}.jsonl"
+            root = self.roots.get(split, self.root)
+            root.mkdir(parents=True, exist_ok=True)
+            p = root / f"{split}-{k // self.size:05d}.jsonl"
             self.files[split] = open(p, "w")
             self.paths.append(str(p))
         self.files[split].write(json.dumps(obj, separators=(",", ":"), default=str) + "\n")
@@ -235,7 +274,12 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
     else:
         source = iter_harvest(spec_dir, None, int(cfg["workers"]), pygarment=cfg["pygarment"], tol_mm=float(cfg["tol_mm"]))
 
-    writer = _ShardWriter(out / "shards", cfg["shard_size"])
+    writer = _ShardWriter(out / "shards", cfg["shard_size"], {PROBE_SPLIT: out / "probe"})
+    shared = set(cfg["shared_bodies"])
+    ho_frac, ho_seed = float(cfg["body_heldout_frac"] or 0.0), cfg["seed"]
+    heldout_bodies: set = set()             # D-016: held-out random body ids met (membership is per body id only)
+    random_bodies: set = set()
+    n_random_unlisted = 0                   # random_body garments of designs absent from the file, sent to train
     kept: List[Dict[str, Any]] = []
     dropped: List[Dict[str, Any]] = []
     errors: List[Dict[str, Any]] = []
@@ -249,7 +293,8 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
     removed_ids = {r["design_id"] for r in official["removed"]} if official else set()
     counts: Dict[str, int] = {}
     counts_prov: Dict[str, Dict[str, int]] = {}
-    counts_split: Dict[str, Dict[str, int]] = {s: {} for s in SPLITS}
+    out_splits = SPLITS + ((PROBE_SPLIT,) if official is not None else ())
+    counts_split: Dict[str, Dict[str, int]] = {s: {} for s in out_splits}
     modes: Dict[str, int] = {}
     n_pass = 0
     cov_sum = cov_h_sum = 0.0
@@ -267,13 +312,19 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
                 continue
             if official is not None:
                 did = line["design_id"]
+                folder = line.get("body_folder") or ("default_body" if line["body_id"] in shared else "random_body")
+                is_random = folder == "random_body" and line["body_id"] not in shared
                 if did in removed_ids:
                     skipped["removed"] += 1
                     continue
                 if did not in official["assign"]:
-                    not_official.append({**ident, "dir": line.get("dir")})
-                    continue
-                kept_batch, split = official["assign"][did]
+                    if not is_random:
+                        not_official.append({**ident, "dir": line.get("dir")})
+                        continue
+                    kept_batch, split = None, "train"       # D-016: unlisted random-body designs train only
+                    n_random_unlisted += 1
+                else:
+                    kept_batch, split = official["assign"][did]
                 if line.get("batch"):          # D-012 index fields
                     batches = [line["batch"]]
                 elif line.get("dir"):
@@ -284,10 +335,23 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
                     batches = [batch_and_design(d)[0] for d in dir_map.get(line["id"], [])]
                     skipped["dir_recovered"] += 1
                     skipped["dir_ambiguous"] += len(batches) > 1
-                if kept_batch not in batches or line["id"] in sharded_ids:
+                if (kept_batch is not None and kept_batch not in batches) or line["id"] in sharded_ids:
                     skipped["duplicate_batch"] += 1     # same design id in a duplicated batch that lost the tie
                     continue
                 sharded_ids.add(line["id"])
+                if is_random:                           # D-016 body rule and body-held-out probe
+                    random_bodies.add(line["body_id"])
+                    held = body_is_heldout(line["body_id"], ho_frac, ho_seed)
+                    if held:
+                        heldout_bodies.add(line["body_id"])
+                    if split != "train":
+                        if not held:
+                            dropped.append({**ident, "reason": "random_body_of_eval_design", "design_split": split})
+                            continue
+                        split = PROBE_SPLIT
+                    elif held:
+                        dropped.append({**ident, "reason": "body_heldout_train_design"})
+                        continue
             else:
                 split = sample_split(line["design_id"], line["body_id"], cfg)
             if split is None:
@@ -319,23 +383,35 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
     finally:
         writer.close()
 
-    leaks = check_split_hygiene(kept, cfg["shared_bodies"])
+    eval_designs = {d for d, (_, sp) in official["assign"].items() if sp != "train"} if official else None
+    leaks = check_split_hygiene(kept, cfg["shared_bodies"], eval_designs, neutral_eval=official is not None)
     overlap = split_overlap(kept, cfg["shared_bodies"])
     by_split = {s: {"designs": sorted({k["design_id"] for k in kept if k["split"] == s}),
                     "bodies": sorted({k["body_id"] for k in kept if k["split"] == s}),
-                    "n_samples": sum(k["split"] == s for k in kept)} for s in SPLITS}
+                    "n_samples": sum(k["split"] == s for k in kept)} for s in out_splits}
+    n_by_rule = {r: sum(d["reason"] == r for d in dropped)
+                 for r in ("random_body_of_eval_design", "body_heldout_train_design")}
+    body_heldout_doc = None
     if official is None:
         rule = "design split = hash(design id); non-shared body split = hash(body id); conflicts dropped"
     else:
         rule = ("official GCD v2 split minus design ids listed in several splits (D-008); an id listed twice in one "
-                "split keeps its first path in sorted order; random_body follows its design")
+                "split keeps its first path in sorted order; D-016: val/test default_body only, random_body of a train "
+                "or unlisted design -> train, of a val/test design -> dropped; random bodies with "
+                "sha1(seed:body_id) < body_heldout_frac never train, their val/test-design garments form body_heldout")
+        body_heldout_doc = {"frac": ho_frac, "seed": ho_seed, "n_random_bodies": len(random_bodies),
+                            "n_heldout_bodies": len(heldout_bodies), "heldout_bodies": sorted(heldout_bodies),
+                            "n_samples": by_split[PROBE_SPLIT]["n_samples"],
+                            "n_probe_bodies": len(by_split[PROBE_SPLIT]["bodies"])}
     splits_doc = {"harvest_version": HARVEST_VERSION, "mode": mode,
                   "config": {k: v for k, v in cfg.items() if k != "pygarment"},
                   "rule": rule, "shared_bodies": cfg["shared_bodies"], "splits": by_split, "dropped": dropped,
                   "quarantined": quarantined, "leak_check": leaks, "overlap": overlap}
     if official is not None:
         splits_doc.update({"official_listed": official["n_listed"], "removed": official["removed"],
-                           "duplicates": official["duplicates"], "not_in_official_split": not_official})
+                           "duplicates": official["duplicates"], "not_in_official_split": not_official,
+                           "n_random_body_not_in_official_to_train": n_random_unlisted,
+                           "n_dropped_by_rule": n_by_rule, "body_heldout": body_heldout_doc})
     (out / "splits.json").write_text(json.dumps(splits_doc, indent=1))
 
     n = len(kept)
@@ -349,8 +425,12 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
              "n_not_in_official_split": len(not_official),
              "n_dir_recovered": skipped["dir_recovered"], "n_dir_ambiguous": skipped["dir_ambiguous"],
              "official_listed": official["n_listed"] if official else None,
-             "per_split": {s: by_split[s]["n_samples"] for s in SPLITS},
-             "per_split_designs": {s: len(by_split[s]["designs"]) for s in SPLITS},
+             "n_random_body_not_in_official_to_train": n_random_unlisted,
+             "n_dropped_by_rule": n_by_rule if official else {},
+             "body_heldout": body_heldout_doc,
+             "per_split": {s: by_split[s]["n_samples"] for s in out_splits},
+             "per_split_designs": {s: len(by_split[s]["designs"]) for s in out_splits},
+             "per_split_bodies": {s: len(by_split[s]["bodies"]) for s in out_splits},
              "n_designs": len({k["design_id"] for k in kept}), "n_bodies": len({k["body_id"] for k in kept}),
              "modes": modes, "constraint_counts": counts, "constraint_counts_by_provenance": counts_prov,
              "constraint_counts_by_split": counts_split,

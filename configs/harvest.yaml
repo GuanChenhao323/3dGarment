@@ -12,10 +12,14 @@ consistency:
   tol_mm: 0.5          # per-constraint self-consistency tolerance on stored geometry
 
 split:
-  mode: official_deleaked    # D-008 main split: official GCD v2 split minus cross-split design ids | hash (sha1 of ids)
+  mode: official_deleaked    # D-008/D-016 main split: official GCD v2 split minus cross-split design ids, val/test
+                             # neutral-body only, random bodies train only | hash (sha1 of ids)
   official_split: /home/nvme04/datasets/garment/garmentcode-v2/GarmentCodeData_v2_official_train_valid_test_data_split.json
   fractions: {train: 0.9, val: 0.05, test: 0.05}   # hash mode only
-  seed: 0                    # hash mode only
+  seed: 0                    # hash mode: split hash; official mode: seed of the D-016 body-held-out hash
+  body_heldout_frac: 0.05    # D-016 (official mode): random bodies with sha1(seed:body_id) < frac never train; their
+                             # val/test-design garments form the body_heldout probe (<shards_out>/probe/), their
+                             # train-design garments are dropped. 0 disables the probe
   shard_size: 2000
   shared_bodies: [neutral]   # GCD default_body/ (neutral body) is shared by all designs and exempt from body splitting
   body_policy: drop          # hash mode: drop samples whose random body hashes to a different split than the design

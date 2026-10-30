@@ -6,7 +6,7 @@ into `sewable/core`.
 
 ## 1. Units and frames
 - The internal unit is **mm**. GarmentCode / GarmentCodeData JSON is in cm (`properties.units_in_meter == 100`), multiply by 10 on load. PatternGSL normalised coordinates are de-normalised on load. ASTM export writes `Units: METRIC`, mm with two decimals.
-- Loaders assert panel extents: bounding box between 20 mm and 3000 mm, otherwise `UnitError` (catches x10 and x25.4 mistakes).
+- Loaders assert panel extents: bounding box between 20 mm and 5000 mm per panel, and a garment median panel extent between 100 mm and 1500 mm, otherwise `UnitError` (catches x10 and x25.4 mistakes; D-018, CR-002: a real SkirtLevels tier is 3.2 m wide, and a 300 mm panel at x10 passes any per-panel bound).
 - 2D panel frame: x right, y up, panels drawn upright, +y is the grain direction unless a `grain` constraint says otherwise.
 - 3D placement (`translation`, `rotation` as extrinsic XYZ Euler degrees, pygarment convention) is kept verbatim in `Panel.placement`, takes no part in 2D checks, and is written to DXF layer 15 as annotation text for round trips.
 
@@ -41,6 +41,7 @@ into `sewable/core`.
 
 ## 6. Split hygiene
 - Every sample (golden set, CLO sample, CAD campaign, expert pack, training and evaluation sets) is split by GarmentCodeData design id **and** body id. A test design never enters training in any view or variant.
+- In the GarmentCodeData main split (D-016), validation and test use the neutral body (`default_body`) only; random-body garments enter training only, apart from the small `body_heldout` probe (random-body garments of held-out bodies and validation/test designs), and random-body garments of validation/test designs are dropped, never moved to training.
 
 ## 7. Versions
 - `solver.SOLVER_VERSION`, `harvest.HARVEST_VERSION`, `compile.COMPILE_VERSION` increase with any behavioural change and are written into every output file header. The idempotence test `solve(solve(x)) == solve(x)` must pass.

@@ -86,8 +86,19 @@ from sewable.harvest.stub import FakePygarment, write_fake_gcd, sample_design, s
     them (`splits.json.removed`, entries `{design_id, splits, reason: "cross_split_design_id"}`; 612 ids on the
     real file, from batches 12/13). A design id listed twice in one split keeps the first path in sorted order,
     and the others go to `splits.json.duplicates` (`{design_id, split, path, kept}`). Only garments from the kept
-    batch (`batch_and_design(path)`: the folder above `default_body/` / `random_body/`) are sharded. A
-    `random_body/<id>` garment takes the split of its design id. Garments whose design is not in the file go to
+    batch (`batch_and_design(path)`: the folder above `default_body/` / `random_body/`) are sharded.
+    D-016 body rule (random bodies are shared across designs; body ids are archive ids `body_<NNNNN>`, or
+    `b<sha1>` in old harvests, handled alike): val and test hold `default_body` garments only. A `random_body`
+    garment of a training design, or of a design absent from the file, goes to train; one of a val/test design is
+    dropped (`splits.json.dropped`, reason `random_body_of_eval_design`), never moved to train. Body-held-out
+    probe: a random body is held out when sha1(seed:body_id) < `split_cfg.body_heldout_frac` (default 0.05,
+    `body_is_heldout`, decided per body id); its garments never train, those of val/test designs form the
+    `body_heldout` split written to `probe/body_heldout-<k>.jsonl` (outside `shards/`, so readers globbing
+    `shards/*.jsonl` cannot re-split it into training), those of train designs are dropped
+    (`body_heldout_train_design`). `splits.json.body_heldout` / `stats.body_heldout` give `frac`, `seed`,
+    `n_random_bodies`, `n_heldout_bodies`, `heldout_bodies`, `n_samples`, `n_probe_bodies`;
+    `n_dropped_by_rule` counts both drop reasons and `n_random_body_not_in_official_to_train` the unlisted random
+    bodies sent to train. Default-body garments whose design is not in the file go to
     `splits.json.not_in_official_split`, and garments of removed designs are only counted. When the harvest index
     has no `dir` field, the folders are recovered by walking `spec_dir` (`stats.n_dir_recovered`).
     `n_dir_ambiguous` counts samples whose id exists in several batches; their harvested files collide in
@@ -97,13 +108,16 @@ from sewable.harvest.stub import FakePygarment, write_fake_gcd, sample_design, s
     `splits.json.dropped`.
   In both modes the neutral body (`default_body/`) is shared by all designs and exempt from body hygiene.
   `check_split_hygiene` (`leak_check`) must be `[]`, and `split_overlap` (`overlap`) must be
-  `{design_overlap: 0, body_overlap: 0}`. Random bodies are per-garment measurement hashes, so official-mode body
-  overlap is reported, not enforced.
+  `{design_overlap: 0, body_overlap: 0}`: no design in two of train/val/test, no non-shared body in two of them,
+  and no design or body in both train and `body_heldout`. In official mode `check_split_hygiene` is also given the
+  val/test design ids of the file (`eval_designs`: any random-body garment of one of them in train is a problem)
+  and `neutral_eval=True` (any non-neutral body in val/test is a problem).
   D-009: a garment with a string `quarantined` (index line, pattern meta or graph meta), or whose id is listed in
   `<harvested_dir>/harvest_summary.json.quarantined`, is left out of the shards and listed in
   `splits.json.quarantined` (`{id, design_id, body_id, reason}`). Garments with `reinstantiation.match == false`
   and no quarantine are kept with their meta unchanged.
-  `stats.json` has `mode`, `per_split`, `per_split_designs`, `n_quarantined`, `n_removed_designs`,
+  `stats.json` has `mode`, `per_split` (plus `body_heldout` in official mode), `per_split_designs`,
+  `per_split_bodies`, `n_dropped_by_rule`, `body_heldout`, `n_quarantined`, `n_removed_designs`,
   `n_removed_garments`, `n_duplicates`, `n_duplicate_batch_garments`, `n_not_in_official_split`,
   `official_listed` (entries per split in the file) and `overlap`.
 * `scripts/harvest_gcd.py {harvest, shards, check-targets, demo}` with `configs/harvest.yaml`.

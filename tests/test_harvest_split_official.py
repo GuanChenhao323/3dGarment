@@ -77,7 +77,9 @@ class OfficialSplitTest(unittest.TestCase):
                 p = json.loads(Path(line["pattern_path"]).read_text())
                 p["meta"]["reinstantiation"] = {"match": False, "topology_equal": True, "vertex_dev_p95_mm": 6.5}
                 Path(line["pattern_path"]).write_text(json.dumps(p))
-        cls.cfg = {"mode": "official_deleaked", "official_split": str(cls.split_file), "shard_size": 3}
+        # no body-held-out probe here (hashed bodies); D-016 probe tests: tests/test_harvest_split_d016.py
+        cls.cfg = {"mode": "official_deleaked", "official_split": str(cls.split_file), "shard_size": 3,
+                   "body_heldout_frac": 0.0}
         cls.out = cls.tmp / "shards"
         cls.stats = build_shards(cls.gcd, cls.out, {**cls.cfg, "harvested_dir": str(cls.hdir)})
         cls.splits = json.loads((cls.out / "splits.json").read_text())
@@ -111,15 +113,28 @@ class OfficialSplitTest(unittest.TestCase):
         # the harvest index records each garment's `dir`, so no batch has to be recovered by walking the tree
         self.assertEqual(self.stats["n_dir_recovered"], 0)
 
-    def test_random_bodies_follow_design(self):
-        want = {"rand_AA00001": "train", "rand_DD00005": "train", "rand_MM00007": "train", "rand_BB00003": "val",
-                "rand_CC00004": "test"}
+    def test_random_bodies_train_only(self):
+        # D-016: val/test are default_body only; random bodies of train designs (and of designs absent from the
+        # official file) train, random bodies of val/test designs are dropped
+        want = {"rand_AA00001": "train", "rand_DD00005": "train", "rand_MM00007": "train", "rand_EE00008": "train",
+                "rand_BB00003": "val", "rand_CC00004": "test"}
         for r in self.rows:
             self.assertEqual(r["split"], want[r["design_id"]], r["id"])
-        self.assertEqual({r["design_id"] for r in self.rows if r["body_id"] != "neutral"}, set(want))
-        self.assertEqual(self.stats["per_split"], {"train": 6, "val": 2, "test": 2})
-        self.assertEqual({d["design_id"] for d in self.splits["not_in_official_split"]}, {"rand_EE00008"})
-        self.assertEqual(self.stats["n_not_in_official_split"], 2)
+            if r["split"] != "train":
+                self.assertEqual(r["body_id"], "neutral", r["id"])
+        self.assertEqual({r["design_id"] for r in self.rows if r["body_id"] != "neutral"},
+                         {"rand_AA00001", "rand_DD00005", "rand_MM00007", "rand_EE00008"})
+        self.assertEqual(self.stats["per_split"], {"train": 7, "val": 1, "test": 1, "body_heldout": 0})
+        self.assertEqual({(d["design_id"], d["design_split"]) for d in self.splits["dropped"]
+                          if d["reason"] == "random_body_of_eval_design"},
+                         {("rand_BB00003", "val"), ("rand_CC00004", "test")})
+        self.assertEqual(self.stats["n_dropped_by_rule"],
+                         {"random_body_of_eval_design": 2, "body_heldout_train_design": 0})
+        # only the default-body garment of the unlisted design is listed; its random body went to train
+        self.assertEqual([(d["design_id"], d["body_id"]) for d in self.splits["not_in_official_split"]],
+                         [("rand_EE00008", "neutral")])
+        self.assertEqual(self.stats["n_not_in_official_split"], 1)
+        self.assertEqual(self.stats["n_random_body_not_in_official_to_train"], 1)
 
     def test_quarantine_excluded_and_mismatch_kept(self):
         q = {(d["design_id"], d["body_id"] == "neutral"): d["reason"] for d in self.splits["quarantined"]}
@@ -143,7 +158,9 @@ class OfficialSplitTest(unittest.TestCase):
         # without harvested_dir nothing is quarantined (fake re-runs match), the rest is identical
         stats = build_shards(self.gcd, self.tmp / "shards_direct", {**self.cfg, "pygarment": "fake"})
         self.assertEqual(stats["n_quarantined"], 0)
-        self.assertEqual(stats["per_split"], {"train": 6, "val": 2, "test": 4})
+        self.assertEqual(stats["per_split"], {"train": 7, "val": 1, "test": 2, "body_heldout": 0})
+        self.assertEqual(stats["n_dropped_by_rule"]["random_body_of_eval_design"], 3)   # + QQ random body
+        self.assertEqual(stats["leak_check"], [])
         self.assertEqual(stats["overlap"], {"design_overlap": 0, "body_overlap": 0})
 
     def test_official_mode_needs_file(self):
