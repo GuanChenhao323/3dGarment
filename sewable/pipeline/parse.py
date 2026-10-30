@@ -10,7 +10,8 @@ Supported inputs (dispatch on CONTENT, not only on the extension):
   DXF carries no stitches: ``pattern.meta['stitches'] == 'unknown'`` (missing-information policy: report
   unknown, never invent).
 
-Every loader result goes through :func:`normalise`: unit assertion (panel extent 20–3000 mm, CONVENTIONS §1),
+Every loader result goes through :func:`normalise`: unit assertion (panel extent 20–5000 mm and median
+panel extent 100–1500 mm, bounds shared with ``sewable.core.pattern``; CONVENTIONS §1, D-018),
 CCW normalisation with stitch remapping, reference validation and a provenance record in
 ``pattern.meta['parse']``.
 
@@ -41,9 +42,9 @@ import numpy as np
 from ..core import (Pattern, Panel, Stitch, Line, QuadBezier, CubicBezier, Arc, UnitError, FormatError,
                     load_garmentcode, derive_flips_from_placement)
 from ..core.geometry import rot90, signed_area
+from ..core import pattern as _core_pattern     # unit bounds live there (D-018); read at call time
+from ..core.pattern import check_median_extent
 
-MIN_EXTENT_MM = 20.0
-MAX_EXTENT_MM = 3000.0
 _UNIT_MM = {"mm": 1.0, "cm": 10.0, "m": 1000.0, "in": 25.4, "inch": 25.4}
 
 
@@ -119,14 +120,16 @@ def normalise(pattern: Pattern) -> Dict[str, Any]:
         if len(panel.edges) < 2:
             raise FormatError(f"panel {name}: fewer than 2 edges")
         ext = panel.bbox()
-        if max(ext) < MIN_EXTENT_MM or max(ext) > MAX_EXTENT_MM:
+        lo, hi = _core_pattern.MIN_EXTENT_MM, _core_pattern.MAX_EXTENT_MM
+        if max(ext) < lo or max(ext) > hi:
             raise UnitError(f"panel {name}: extent {tuple(round(e, 2) for e in ext)} mm outside "
-                            f"[{MIN_EXTENT_MM}, {MAX_EXTENT_MM}] mm (unit mistake?)")
+                            f"[{lo}, {hi}] mm (unit mistake?)")
         if not panel.is_loop():
             raise FormatError(f"panel {name}: edges do not form a closed loop")
         if panel.area() < 0:
             remaps[name] = panel.reverse()
             reversed_panels.append(name)
+    check_median_extent(pattern.panels, f"pattern {pattern.name}")
     for k, s in enumerate(pattern.stitches):
         sides = []
         for side in (s.a, s.b):

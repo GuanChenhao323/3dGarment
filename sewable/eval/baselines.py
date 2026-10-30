@@ -44,7 +44,7 @@ __all__ = ["BASELINES", "register_baseline", "get_loader", "load_baseline", "bas
            "PATTERNGSL_ASSUMPTIONS", "ALL_ASSUMPTIONS"]
 
 PathLike = Union[str, Path]
-MIN_EXTENT_MM, MAX_EXTENT_MM = 20.0, 3000.0   # CONVENTIONS §1
+from sewable.core.pattern import MAX_EXTENT_MM, MIN_EXTENT_MM   # CONVENTIONS §1 (D-018: 20-5000 mm)
 
 
 # ==========================================================================================================

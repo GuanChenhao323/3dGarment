@@ -28,6 +28,15 @@ STITCH_TYPES = ("plain", "ease", "gather", "unknown")
 # default seam allowance by role, mm (industry defaults; configurable, NOT ground truth)
 DEFAULT_SA_MM = {"seam": 10.0, "hem": 30.0, "opening": 6.0, "fold": 0.0, "dart_leg": 0.0, "unknown": 10.0}
 
+# unit plausibility (CONVENTIONS §1, D-018). Extent = max bbox side of a panel, mm.
+# Per panel: [MIN_EXTENT_MM, MAX_EXTENT_MM]; 5000 because gathered tiers reach 3,164 mm (rand_BC8PYBM7KO).
+# Per garment: median panel extent in [MIN_MEDIAN_EXTENT_MM, MAX_MEDIAN_EXTENT_MM]; catches x10 / x25.4 mistakes
+# that the per-panel bound lets through (a 300 mm panel at x10 is 3000 mm).
+MIN_EXTENT_MM = 20.0
+MAX_EXTENT_MM = 5000.0
+MIN_MEDIAN_EXTENT_MM = 100.0
+MAX_MEDIAN_EXTENT_MM = 1500.0
+
 
 class UnitError(ValueError):
     pass
@@ -35,6 +44,18 @@ class UnitError(ValueError):
 
 class FormatError(ValueError):
     pass
+
+
+def check_median_extent(panels: Dict[str, "Panel"], context: str = "") -> float:
+    """Garment-level unit check (D-018): median panel extent (max bbox side, mm) must lie in
+    [MIN_MEDIAN_EXTENT_MM, MAX_MEDIAN_EXTENT_MM], else UnitError. Returns the median."""
+    if not panels:
+        return float("nan")
+    med = float(np.median([max(p.bbox()) for p in panels.values()]))
+    if med < MIN_MEDIAN_EXTENT_MM or med > MAX_MEDIAN_EXTENT_MM:
+        raise UnitError(f"{context + ': ' if context else ''}median panel extent {med:.1f} mm outside "
+                        f"[{MIN_MEDIAN_EXTENT_MM}, {MAX_MEDIAN_EXTENT_MM}] mm (unit mistake, e.g. x10 or x25.4?)")
+    return med
 
 
 @dataclass
@@ -321,13 +342,15 @@ def load_garmentcode(src: Union[str, Path, Dict[str, Any]], name: Optional[str] 
                          "rotation": [float(x) for x in pj.get("rotation", [0, 0, 0])]}
         panel = Panel(pname, V, eps, edges, placement, label=str(pj.get("label", "")))
         ext = panel.bbox()
-        if max(ext) < 20.0 or max(ext) > 3000.0:
-            raise UnitError(f"panel {pname}: extent {ext} mm looks wrong (units_in_meter={units_in_meter})")
+        if max(ext) < MIN_EXTENT_MM or max(ext) > MAX_EXTENT_MM:
+            raise UnitError(f"panel {pname}: extent {ext} mm outside [{MIN_EXTENT_MM}, {MAX_EXTENT_MM}] mm, "
+                            f"looks wrong (units_in_meter={units_in_meter})")
         if not panel.is_loop():
             panel.meta["not_a_loop"] = True
         if panel.area() < 0:
             remaps[pname] = panel.reverse()
         panels[pname] = panel
+    check_median_extent(panels, f"{name} (units_in_meter={units_in_meter})")
 
     stitches: List[Stitch] = []
     for sj in pat.get("stitches", []):

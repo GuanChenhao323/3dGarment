@@ -145,3 +145,22 @@ released code. Rotation order was also checked: `_euler_xyz_matrix` = Rz·Ry·Rx
 `pygarment.pattern.rotation.euler_xyz_to_R`, which `meshgen/boxmeshgen.py` uses to place panels for simulation
 (the docstring's mention of scipy `'XYZ'` is inaccurate: pygarment's `Panel` serialises with scipy intrinsic `'XYZ'`
 = Rx·Ry·Rz, so panels with two or more non-zero angles are ambiguous; counted in `docs/data_audit.md`).
+
+## CR-002 (D-018, 2026-10-30): extent bounds — APPLIED
+Pilot UnitError on `rand_BC8PYBM7KO`: `skirt_front_4`, the heavily gathered bottom tier of a SkirtLevels skirt, is
+3,164 mm wide, so the per-panel upper bound of 3,000 mm rejected a valid garment. Raising the bound alone would
+weaken the unit check, and the per-panel bound never caught ×10 on small panels anyway (a 300 mm panel at ×10 is
+3,000 mm and passed).
+Fix in `sewable/core/pattern.py` (module constants, configurable):
+- per panel, extent = max bbox side in `[MIN_EXTENT_MM, MAX_EXTENT_MM]` = [20, 5000] mm (was [20, 3000]);
+- per garment, new `check_median_extent(panels, context)`: median panel extent in
+  `[MIN_MEDIAN_EXTENT_MM, MAX_MEDIAN_EXTENT_MM]` = [100, 1500] mm, else `UnitError` naming the median and the bounds;
+  called in `load_garmentcode` after scaling (message carries `units_in_meter`).
+`pipeline/parse.normalise` uses the same constants (read from `core.pattern` at call time, not duplicated) and the
+same median check, so every D1 format gets it. Not changed: `sewable/check` (`CheckConfig.max_extent_mm` 3000,
+T1/T3 `unit_extent`) and `sewable/eval/baselines.py` (own `MAX_EXTENT_MM` 3000) keep their bounds; aligning them is
+up to their owners.
+Tests: `tests/test_unit_bounds.py` — a bodice plus a 3,200 mm tier loads (core and pipeline); ×10 and ×25.4 via wrong
+`units_in_meter` on a `eval.fixtures.to_gcd_spec` bodice raise in `load_garmentcode` and `load_any`; ×10 raises
+specifically through the median check (~4,200 mm panels pass per panel); scaled gslm-lite vertices (×10, ×25.4,
+×0.1) and mislabelled PatternGSL units (×10, ×25.4) raise in `normalise`. Existing unit tests unchanged and green.

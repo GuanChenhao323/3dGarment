@@ -107,7 +107,7 @@ commercial CAD imports them correctly. The **CAD import campaign** (server / CLO
 ## Known importer pitfalls (from `docs/paper_notes/_landscape_manufacturing.md` §A)
 
 - ASTM vs AAMA must be chosen manually in CLO; the wrong choice silently changes layer semantics.
-- Units header ignored by some importers (×25.4 errors); T1/T3 `unit_extent` catches pieces outside 20–3000 mm.
+- Units header ignored by some importers (×25.4 errors); T1/T3 `unit_extent` catches pieces outside 20–5000 mm (D-018).
 - Notch encoding has three legal forms (layer-8 line, cut-out in the layer-1 boundary, typed POINT on 4/80–83); we
   write POINTs on layer 4 (or 80–83), which some importers drop.
 - Grain line lost in generic DXF or rotated; Y-flip and origin mismatch; open corners, duplicate vertices, micro

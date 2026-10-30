@@ -21,7 +21,7 @@ class CheckConfig:
     min_feature_width_mm: float = 10.0        # sliver warning
     degenerate_ctrl_mm: float = 0.5
     flatten_tol_mm: float = 0.1
-    max_extent_mm: float = 3000.0             # unit plausibility (CONVENTIONS §1)
+    max_extent_mm: float = 5000.0             # unit plausibility (CONVENTIONS §1, D-018: real tiers reach 3.2 m)
     min_extent_mm: float = 20.0
     # ---- T2 seams --------------------------------------------------------------------------------
     plain_pass_mm: float = 1.0
