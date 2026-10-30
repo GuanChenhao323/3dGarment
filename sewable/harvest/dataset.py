@@ -321,12 +321,14 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
                 if did in removed_ids:
                     skipped["removed"] += 1
                     continue
+                split_source = "official"
                 if did not in official["assign"]:
-                    if not is_random:
+                    # D-016 / D-021: designs absent from the official split file train only (default and random body)
+                    kept_batch, split, split_source = None, "train", "unlisted_design"
+                    if is_random:
+                        n_random_unlisted += 1
+                    else:
                         not_official.append({**ident, "dir": line.get("dir")})
-                        continue
-                    kept_batch, split = None, "train"       # D-016: unlisted random-body designs train only
-                    n_random_unlisted += 1
                 else:
                     kept_batch, split = official["assign"][did]
                 if line.get("batch"):          # D-012 index fields
@@ -358,6 +360,7 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
                         continue
             else:
                 split = sample_split(line["design_id"], line["body_id"], cfg)
+                split_source = "hash"
             if split is None:
                 dropped.append({**ident, "reason": "body split conflicts with design split"})
                 continue
@@ -366,7 +369,8 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
                 continue
             g = line["_graph"]
             writer.write(split, {"id": line["id"], "design_id": line["design_id"], "body_id": line["body_id"],
-                                 "pattern": line["_pattern"], "constraints": g, "split": split})
+                                 "pattern": line["_pattern"], "constraints": g, "split": split,
+                                 "split_source": split_source})
             kept.append({**ident, "split": split})
             modes[line.get("mode", "unknown")] = modes.get(line.get("mode", "unknown"), 0) + 1
             for c in g["constraints"]:
@@ -401,7 +405,8 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
     else:
         rule = ("official GCD v2 split minus design ids listed in several splits (D-008); an id listed twice in one "
                 "split keeps its first path in sorted order; D-016: val/test default_body only, random_body of a train "
-                "or unlisted design -> train, of a val/test design -> dropped; random bodies with "
+                "or unlisted design -> train, of a val/test design -> dropped; D-021: default_body of an unlisted design "
+                "-> train (split_source unlisted_design); random bodies with "
                 "sha1(seed:body_id) < body_heldout_frac never train, their val/test-design garments form body_heldout")
         body_heldout_doc = {"frac": ho_frac, "seed": ho_seed, "n_random_bodies": len(random_bodies),
                             "n_heldout_bodies": len(heldout_bodies), "heldout_bodies": sorted(heldout_bodies),

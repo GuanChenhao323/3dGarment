@@ -378,17 +378,19 @@ def _reinstantiation(p: Pattern, g: ConstraintGraph) -> Mapping[str, Any]:
     return r if isinstance(r, Mapping) else {}
 
 
-TAXONOMY = ("ok", "A", "A_body", "A_drift", "B1", "B_unresolved", "B2", "B2_legacy")
+TAXONOMY = ("ok", "A", "A_body", "A_drift", "B1", "program_mismatch_unexplained", "B_unresolved", "B2", "B2_legacy")
 
 
 EDGE_DRIFT_TOL_MM = 0.5
 
 
 def _taxon(c: Constraint, r: float, tol: float, a_max: float = 3.0) -> str:
-    """Residual taxonomy of one seam relation on the stored geometry (D-013, D-017 revised). B1: the program's
-    proportional factor is resolved through design-parameter lineage (`meta.declared_via`); B_unresolved: the
-    declaration is not credible on the stored geometry and nothing explains it (`meta.intent_uncertain`, not a training
-    target); B2: residual > a_max although the program's own interfaces agree (|program_mismatch_mm| <= 3) AND both edges
+    """Residual taxonomy of one seam relation on the stored geometry (D-013, D-017 revised, D-020). B1: the program's
+    proportional factor is resolved through design-parameter lineage (`meta.declared_via`);
+    program_mismatch_unexplained: the declaration does not fit, the program's own interfaces mismatch > 3 mm and no
+    lineage declares the factor (a property of GCD); B_unresolved: the declaration does not fit and nothing explains
+    it (`meta.intent_uncertain`, cause 'residual'; freeze criterion (iv)); uncertain relations whose cause is
+    stored-run drift count as A_drift; B2: residual > a_max although the program's own interfaces agree (|program_mismatch_mm| <= 3) AND both edges
     kept their length in the re-run (`meta.edge_drift_mm` <= 0.5) - a label error; A_drift: residual > tol on an edge
     whose stored length drifted from the re-run (stored-run drift); A_body: residual > tol on an interface the program
     itself mismatches without a declared factor (body-derived construction imprecision); A: other residuals up to
@@ -396,8 +398,10 @@ def _taxon(c: Constraint, r: float, tol: float, a_max: float = 3.0) -> str:
     m = c.meta or {}
     if m.get("declared_via") == "program_geometry":
         return "B1"
+    if m.get("program_mismatch_unexplained"):
+        return "program_mismatch_unexplained"
     if m.get("intent_uncertain"):
-        return "B_unresolved"
+        return "A_drift" if m.get("uncertain_cause") == "stored_run_drift" else "B_unresolved"
     if r <= tol:
         return "ok"
     drift = m.get("edge_drift_mm")
@@ -549,7 +553,7 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
                          "b1_frac_residual_le_tol": (float(np.mean(np.asarray(b1_residual) <= tol))
                                                      if b1_residual else float("nan")),
                          "mirror_asymmetry": {"n_mirror": n_mirror, "n_gt_tol": mirror_asym},
-                         "rule": _taxon.__doc__.split("(D-013, D-017 revised).")[1].strip()},
+                         "rule": _taxon.__doc__.split("(D-013, D-017 revised, D-020).")[1].strip()},
             "per_type_pass_rate": {t: {"n": v[0], f"pass_{tol:g}mm": v[1] / v[0] if v[0] else float("nan")}
                                    for t, v in sorted(per_type.items())},
             "n_family_a_groups": sum(1 for r in family_rows if r[rk])}, family_rows

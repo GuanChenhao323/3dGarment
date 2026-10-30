@@ -362,43 +362,76 @@ def drop_inexact_mirrors(program_pattern: Pattern, graph: ConstraintGraph) -> in
     return len(dropped)
 
 
-def declaration_credible(pattern: Pattern, c: Any, ease_loose: Optional[float] = None,
-                         gather_warn: Optional[float] = None) -> Optional[bool]:
-    """D-017: is the declared seam relation still a credible reading of the stored geometry? None for non-seam types
-    or unresolvable edges. Thresholds default to the SewCheck §4 constants (loose ease band, gather warn tolerance)."""
-    if c.type not in ("seam_equal", "ease", "gather"):
+# D-020 credibility test of a declaration on the stored geometry: ratio band around the DECLARED factor r, or an
+# absolute residual within pygarment's own interface warning tolerance; either suffices
+CREDIBLE_BAND = {"seam_equal": 0.08, "ease": 0.05, "gather": 0.05}
+CREDIBLE_ABS_MM = 3.0
+EDGE_DRIFT_TOL_MM = 0.5          # stored vs re-run arc length of an edge (D-017 revised B2)
+
+
+def declared_factor(c: Any) -> Optional[float]:
+    """The factor a seam relation declares (never measured): seam_equal 1, ease 1 + r_max (long side `a`), gather r."""
+    if c.type == "seam_equal":
+        return 1.0
+    if c.type == "ease":
+        return 1.0 + float(c.args["r_max"])
+    if c.type == "gather":
+        return float(c.args["r"])
+    return None
+
+
+def declaration_credible(pattern: Pattern, c: Any, band: Optional[float] = None,
+                         abs_mm: float = CREDIBLE_ABS_MM) -> Optional[bool]:
+    """D-020: does the declared seam relation fit the stored geometry? With r the declared factor
+    (`declared_factor`), credible when |la/lb - r| <= band (seam_equal: max/min - 1 <= 0.08, ease and gather 0.05)
+    or |la - r lb| <= 3 mm. r is never taken from the geometry (rule 1). None for non-seam types or unresolvable
+    edges."""
+    r = declared_factor(c)
+    if r is None:
         return None
-    if ease_loose is None or gather_warn is None:
-        from ..check.config import CheckConfig
-        cfg = CheckConfig()
-        ease_loose = cfg.ease_loose_ratio if ease_loose is None else ease_loose
-        gather_warn = cfg.gather_ratio_warn if gather_warn is None else gather_warn
     try:
         la, lb = pattern.edge(tuple(c.args["a"])).length(), pattern.edge(tuple(c.args["b"])).length()
     except (KeyError, IndexError):
         return None
     if min(la, lb) <= 0:
         return False
-    if c.type == "gather":
-        return abs(la / lb - float(c.args["r"])) <= gather_warn + 1e-12
-    return max(la, lb) / min(la, lb) <= 1.0 + ease_loose + 1e-12
+    if abs(la - r * lb) <= abs_mm + 1e-9:
+        return True
+    w = CREDIBLE_BAND[c.type] if band is None else band
+    if c.type == "seam_equal":
+        return max(la, lb) / min(la, lb) - 1.0 <= w + 1e-12
+    return abs(la / lb - r) <= w + 1e-12
 
 
 def apply_label_noise_filter(pattern: Pattern, graph: ConstraintGraph) -> int:
-    """D-017: set / clear `meta.intent_uncertain` from `declaration_credible` on `pattern` (the stored geometry);
-    relations whose factor the program declares through lineage (`meta.declared_via`) are never flagged.
-    Idempotent, so existing harvests can be re-flagged. Returns the count."""
-    n = 0
+    """D-017 / D-020: classify every seam declaration that does not fit the stored geometry (`declaration_credible`
+    False); relations whose factor the program declares through lineage (`meta.declared_via`) are never flagged.
+    - `meta.program_mismatch_unexplained`: the program's own interfaces mismatch > 3 mm and no design parameter
+      declares the factor (`meta.program_factor_unexplained`) - a property of GCD, kept with its declared intent,
+      reported in the census, not a training target unless `include_program_mismatch_unexplained`;
+    - `meta.intent_uncertain` with `meta.uncertain_cause` 'stored_run_drift' (an edge's stored length differs from the
+      re-run by > 0.5 mm; family A) or 'residual' (the D-020 freeze criterion (iv) count).
+    Idempotent, so existing harvests can be re-flagged. Returns the number of intent_uncertain relations."""
+    n = n_pmu = 0
     for c in graph.constraints:
-        c.meta.pop("intent_uncertain", None)
+        for k in ("intent_uncertain", "uncertain_cause", "program_mismatch_unexplained"):
+            c.meta.pop(k, None)
         if c.meta.get("declared_via"):
             continue
-        ok = declaration_credible(pattern, c)
-        if ok is False:
-            c.meta["intent_uncertain"] = True
-            n += 1
+        if declaration_credible(pattern, c) is not False:
+            continue
+        drift = c.meta.get("edge_drift_mm")
+        if c.meta.get("program_factor_unexplained"):
+            c.meta["program_mismatch_unexplained"] = True
+            n_pmu += 1
+            continue
+        c.meta["intent_uncertain"] = True
+        c.meta["uncertain_cause"] = ("stored_run_drift" if drift is not None and float(drift) > EDGE_DRIFT_TOL_MM
+                                     else "residual")
+        n += 1
     graph.meta["n_intent_uncertain"] = n
-    graph.meta["label_filter"] = "D-017"
+    graph.meta["n_program_mismatch_unexplained"] = n_pmu
+    graph.meta["label_filter"] = "D-020"
     return n
 
 
@@ -539,6 +572,8 @@ def _summary_line(rec: Dict[str, Any], paths: Dict[str, str]) -> Dict[str, Any]:
             "median_extent_mm": rec.get("median_extent_mm"), "extent_tail": rec.get("extent_tail"),
             "n_dropped_mirror_inexact": len((rec["graph"].meta or {}).get("dropped_mirror_inexact", [])) if rec.get("graph") else 0,
             "n_intent_uncertain": (rec["graph"].meta or {}).get("n_intent_uncertain", 0) if rec.get("graph") else 0,
+            "n_program_mismatch_unexplained": ((rec["graph"].meta or {}).get("n_program_mismatch_unexplained", 0)
+                                               if rec.get("graph") else 0),
             "seconds": rec.get("seconds"), **paths}
 
 
@@ -810,8 +845,9 @@ def reflag_directory(out_dir: Union[str, Path]) -> Dict[str, Any]:
                     {"id": c.id, "panel_a": c.args.get("panel_a"), "panel_b": c.args.get("panel_b"),
                      "program_residual_mm": c.meta.get("mirror_program_residual_mm")})
                 continue
-            if c.meta.get("intent_uncertain") and "program_factor_unexplained" not in c.meta:
-                c.meta["program_factor_unexplained"] = True        # harvest 0.2.0 used intent_uncertain for this
+            if (g.meta.get("label_filter") is None and c.meta.get("intent_uncertain")
+                    and "program_factor_unexplained" not in c.meta):
+                c.meta["program_factor_unexplained"] = True        # harvest 0.2.0 before D-017 used intent_uncertain for this
             keep.append(c)
         n_drop += len(g.constraints) - len(keep)
         g.constraints[:] = keep
@@ -824,6 +860,7 @@ def reflag_directory(out_dir: Union[str, Path]) -> Dict[str, Any]:
         p.save(d["pattern_path"])
         d["n_dropped_mirror_inexact"] = len(g.meta.get("dropped_mirror_inexact", []))
         d["n_intent_uncertain"] = g.meta.get("n_intent_uncertain", 0)
+        d["n_program_mismatch_unexplained"] = g.meta.get("n_program_mismatch_unexplained", 0)
         d["counts"] = g.summary()
     (out / "harvest_index.jsonl").write_text("".join(json.dumps(d, default=str) + "\n" for d in lines))
     summ_path = out / "harvest_summary.json"
@@ -831,7 +868,10 @@ def reflag_directory(out_dir: Union[str, Path]) -> Dict[str, Any]:
     quarantined = [{"id": d["id"], "reason": d["quarantined"], "family": d.get("family")} for d in lines if d.get("quarantined")]
     tests = _quarantine_from_tests(out, lines, quarantined)
     summ.update({"quarantined": quarantined, **tests,
-                 "reflagged": {"rule": "D-014/D-015", "n_dropped_mirror_inexact": n_drop, "n_intent_uncertain": n_unc}})
+                 "reflagged": {"rule": "D-014/D-015/D-020", "n_dropped_mirror_inexact": n_drop,
+                               "n_intent_uncertain": n_unc,
+                               "n_program_mismatch_unexplained": sum(d.get("n_program_mismatch_unexplained", 0)
+                                                                     for d in lines if "error" not in d)}})
     summ_path.write_text(json.dumps(summ, indent=1, default=str))
     return summ["reflagged"] | {"n_quarantined": len(quarantined),
                                 "misaligned": tests["misalignment_test"]["misaligned"]}

@@ -42,7 +42,7 @@ into `sewable/core`.
 
 ## 6. Split hygiene
 - Every sample (golden set, CLO sample, CAD campaign, expert pack, training and evaluation sets) is split by GarmentCodeData design id **and** body id. A test design never enters training in any view or variant.
-- In the GarmentCodeData main split (D-016), validation and test use the neutral body (`default_body`) only; random-body garments enter training only, apart from the small `body_heldout` probe (random-body garments of held-out bodies and validation/test designs), and random-body garments of validation/test designs are dropped, never moved to training.
+- In the GarmentCodeData main split (D-016), validation and test use the neutral body (`default_body`) only; random-body garments enter training only, apart from the small `body_heldout` probe (random-body garments of held-out bodies and validation/test designs), and random-body garments of validation/test designs are dropped, never moved to training. Designs absent from the official split file go to training only, default and random body alike (`split_source: unlisted_design`, D-021).
 
 ## 7. Versions
 - `solver.SOLVER_VERSION`, `harvest.HARVEST_VERSION`, `compile.COMPILE_VERSION` increase with any behavioural change and are written into every output file header. The idempotence test `solve(solve(x)) == solve(x)` must pass.

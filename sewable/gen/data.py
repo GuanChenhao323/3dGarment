@@ -72,6 +72,8 @@ DEFAULT_CFG: Dict[str, Any] = {
     # D-010 geometry-only base arm: full-target tasks (img2pat, ...) emit panels + stitches without the constraint
     # list ("geometry_only"); the stitches still carry no intent, exactly like a free-form generator
     "target_format": "full",
+    "include_program_mismatch_unexplained": False,   # D-020: GCD relations the program itself sews mismatched
+                                                     # (declared intent kept); the 20 Nov ablation decides
     "limit": None,                      # max TRAIN garments (seeded random subset, after hygiene), e.g. 10000 for
                                         # the E0 pilot; val / test are never truncated
     "max_target_tokens": 16000,         # estimated tokens; longer targets are dropped (reported)
@@ -326,12 +328,14 @@ def target_type_set(cfg: Optional[Dict[str, Any]] = None) -> Tuple[str, ...]:
     return tuple(t for t in ALL_TYPES if t in allowed and t not in excluded)
 
 
-def filter_graph(graph: ConstraintGraph, types: Iterable[str], drop_uncertain: bool = True) -> ConstraintGraph:
+def filter_graph(graph: ConstraintGraph, types: Iterable[str], drop_uncertain: bool = True,
+                 include_program_mismatch_unexplained: bool = False) -> ConstraintGraph:
     """Copy of `graph` with only the constraints of `types` (quantities and meta kept; same object if unchanged).
     D-013: relations flagged `meta.intent_uncertain` (the program sews proportionally but no design parameter declares
     the factor) are not training targets either; SewCheck still evaluates them as declared."""
     keep = set(types)
-    ok = lambda c: c.type in keep and not (drop_uncertain and c.meta.get("intent_uncertain"))
+    ok = lambda c: (c.type in keep and not (drop_uncertain and c.meta.get("intent_uncertain"))
+                    and (include_program_mismatch_unexplained or not c.meta.get("program_mismatch_unexplained")))
     if all(ok(c) for c in graph.constraints):
         return graph
     return ConstraintGraph([c for c in graph.constraints if ok(c)], dict(graph.quantities), dict(graph.meta))
@@ -471,8 +475,12 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
             elif c.meta.get("intent_uncertain"):
                 ex["intent_uncertain"] = ex.get("intent_uncertain", 0) + 1
                 stats["intent_uncertain_by_type"][c.type] = stats["intent_uncertain_by_type"].get(c.type, 0) + 1
+            elif c.meta.get("program_mismatch_unexplained") and not cfg["include_program_mismatch_unexplained"]:
+                ex["program_mismatch_unexplained"] = ex.get("program_mismatch_unexplained", 0) + 1
         stats["n_target_constraints_before_filter"] += sum(1 for c in gr.constraints if c.type in ttypes)
-        garments[str(r["id"])] = {"rec": r, "pattern": pat, "graph": filter_graph(gr, ttypes), "images": imgs,
+        garments[str(r["id"])] = {"rec": r, "pattern": pat, "images": imgs,
+                                  "graph": filter_graph(gr, ttypes, include_program_mismatch_unexplained=bool(
+                                      cfg["include_program_mismatch_unexplained"])),
                                   "captions": cap}
     train_ids = [k for k, g in garments.items() if g["rec"].get("split") == "train"]
     if cfg["limit"] and len(train_ids) > int(cfg["limit"]):

@@ -124,7 +124,8 @@ class OfficialSplitTest(unittest.TestCase):
                 self.assertEqual(r["body_id"], "neutral", r["id"])
         self.assertEqual({r["design_id"] for r in self.rows if r["body_id"] != "neutral"},
                          {"rand_AA00001", "rand_DD00005", "rand_MM00007", "rand_EE00008"})
-        self.assertEqual(self.stats["per_split"], {"train": 7, "val": 1, "test": 1, "body_heldout": 0})
+        # 8 = 7 + the default-body garment of the unlisted design EE00008 (D-021)
+        self.assertEqual(self.stats["per_split"], {"train": 8, "val": 1, "test": 1, "body_heldout": 0})
         self.assertEqual({(d["design_id"], d["design_split"]) for d in self.splits["dropped"]
                           if d["reason"] == "random_body_of_eval_design"},
                          {("rand_BB00003", "val"), ("rand_CC00004", "test")})
@@ -158,7 +159,7 @@ class OfficialSplitTest(unittest.TestCase):
         # without harvested_dir nothing is quarantined (fake re-runs match), the rest is identical
         stats = build_shards(self.gcd, self.tmp / "shards_direct", {**self.cfg, "pygarment": "fake"})
         self.assertEqual(stats["n_quarantined"], 0)
-        self.assertEqual(stats["per_split"], {"train": 7, "val": 1, "test": 2, "body_heldout": 0})
+        self.assertEqual(stats["per_split"], {"train": 8, "val": 1, "test": 2, "body_heldout": 0})
         self.assertEqual(stats["n_dropped_by_rule"]["random_body_of_eval_design"], 3)   # + QQ random body
         self.assertEqual(stats["leak_check"], [])
         self.assertEqual(stats["overlap"], {"design_overlap": 0, "body_overlap": 0})

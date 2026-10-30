@@ -71,7 +71,7 @@ class DatasetTest(unittest.TestCase):
         for f in sorted((out / "shards").glob("*.jsonl")):
             for raw in f.read_text().splitlines():
                 row = json.loads(raw)
-                self.assertEqual(set(row), {"id", "design_id", "body_id", "pattern", "constraints", "split"})
+                self.assertEqual(set(row), {"id", "design_id", "body_id", "pattern", "constraints", "split", "split_source"})
                 self.assertTrue(f.name.startswith(row["split"]))
                 p, g = Pattern.from_json(row["pattern"]), ConstraintGraph.from_json(row["constraints"])
                 self.assertEqual(g.validate_against(p), [])

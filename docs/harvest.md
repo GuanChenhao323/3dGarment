@@ -212,9 +212,16 @@ Verified on `garments_5000_0` (100 default + 100 random body, `scripts/make_pilo
   harvest looks for a design parameter in the lineage of the panels on either side (their own reads, their ancestor
   components below the garment root, the rule's ruffle) that equals l1/l2 or its inverse within 0.5 %; if found the
   relation uses that declared value (`declared_via: program_geometry`, `program_factor_expr`, e.g.
-  `1 / design.levels-skirt.level_ruffle`); otherwise `meta.program_factor_unexplained`. `intent_uncertain` (label-noise
-  filter, dropped from training targets, still checked by SewCheck) is set only when such a relation's pair residual
-  on the stored geometry exceeds 3 mm. A measured ratio never sets a relation type by itself.
+  `1 / design.levels-skirt.level_ruffle`); otherwise `meta.program_factor_unexplained`. A measured ratio never sets
+  a relation type by itself.
+* **Declaration fit on the stored geometry (D-017, D-020)**: with r the DECLARED factor (seam_equal 1, ease
+  1 + r_max, gather r), a declaration is credible when |la/lb − r| is inside the band (seam_equal max/min − 1 ≤ 0.08,
+  ease and gather ±0.05) or |la − r·lb| ≤ 3 mm. A declaration that does not fit becomes
+  `program_mismatch_unexplained` when the program itself mismatches without lineage (a property of GCD: declared
+  intent kept, GT fail in the census, not a training target unless `data_build.include_program_mismatch_unexplained`),
+  else `intent_uncertain` with `uncertain_cause` `stored_run_drift` (edge drift > 0.5 mm, family A) or `residual`
+  (freeze criterion (iv), < 1 % of seam relations). Uncertain relations leave the training targets and stay in
+  SewCheck. The filter is idempotent; `scripts/harvest_gcd.py reflag` re-applies it.
 * **Mirrors (D-014)**: a harvested mirror that does not hold on the program's own re-run geometry (> 0.5 mm; the
   program mirrors, then projects each sleeve cap separately) is removed (`graph.meta.dropped_mirror_inexact`, counts per
   family in the summary). `scripts/harvest_gcd.py reflag` re-applies these rules to an existing harvest.

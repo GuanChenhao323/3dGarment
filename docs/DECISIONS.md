@@ -477,10 +477,12 @@ and one correction of the freeze criteria follow.
 - Numbers: 39 errors (0.19 %) and 643 quarantined (3.2 %, pilot was 58/2,000 = 2.9 %) are consistent with the
   2,000-garment pilot. All 39 errors are the D-018 garment-median check, so the harvest itself produced no new
   failure family.
-- Misalignment test (D-015): the vertex-deviation group fails 0.4–0.6 pp more often than the matched group in every
-  batch (3.93 vs 3.34, 3.78 vs 3.43, 4.01 vs 3.55). The effect is small and does not justify garment-level
-  quarantine, so D-015 stands, but it has the same sign three times out of three and must be written up as "small,
-  consistent excess", not "negative". The status report lists which relation types carry the excess.
+- Misalignment test (D-015), corrected 2026-10-30 (the report's pairs were unlabelled and read the wrong way round):
+  the first figure of each pair is the MATCHED group, the second the vertex-deviation group, so the deviation group
+  fails 0.35–0.6 pp LESS often in every batch (3.34 vs 3.93, 3.43 vs 3.78, 3.55 vs 4.01). There is no excess,
+  "negative" is accurate, and D-015 holds. By type the deviation group is lower for seam_equal in all batches
+  (1.97/2.29, 2.10/2.36, 1.88/2.31), lower or equal for gather, equal for ease in batches 0 and 1; the one exception
+  is ease in batch 2 (13.6 vs 10.0 %, 361/2,661 vs 1,086/10,856), which the status report lists by garment family.
 
 ## D-019 Garment-median extent is a sanity bound, not a unit detector; unit detection moves to batch level
 - **Date**: 2026-10-30. Answers the D-018 question: the median bound 100–1,500 mm rejects 39 real garments,
@@ -533,3 +535,56 @@ and one correction of the freeze criteria follow.
   4. Misalignment excess by relation type, as already planned.
 - Iron rules: uncertain relations are excluded from training targets only and are still checked by SewCheck, so rule
   1 holds; the geometry-only base arm (D-010) trains on the same split.
+
+## D-020 Credibility filter tests the declared factor, with an absolute tolerance; program mismatches without lineage become their own category and are never relabelled from measured ratios
+- **Date**: 2026-10-30. Answers the 20k uncertain breakdown: 26,632 of 583,145 seam relations (4.57 %) carry
+  `intent_uncertain`, against the D-017 (iv) target of < 1 %. By cause: 14,440 (2.48 pp) program interfaces that
+  mismatch by > 3 mm with no design-parameter lineage; 4,401 (0.75 pp) stored-run drift, 3,980 of them gathers;
+  7,791 (1.34 pp) residual where the program agrees and the edges kept their length.
+- **Root cause of the residual, verified by the executor on batch 0**: a filter gap, not label noise.
+  `declaration_credible` tests ease and seam_equal with a fixed band around 1 (long/short ≤ 1.08) and only gather
+  against its declared factor. Ease declared at 1.085–1.094 with a stored ratio of 1.081–1.098 therefore fails
+  although the declaration fits (1,103 cases, skirt or pants to waistband). Tiny edges (btorso|ftorso, median 3.5 mm;
+  sleeve_b|ftorso, 6 mm) fail the ratio test with |ΔL| ≤ 3 mm (1,204 seam_equal, 272 gather).
+- **Options**: (a) credible when |la − r·lb| ≤ 3 mm against the declared factor r, pygarment's own warning
+  tolerance; (b) credible when the measured ratio lies within the band around the DECLARED factor; (c) both, either
+  suffices.
+- **Decision part 1**: option (c). For seam_equal r = 1, for ease and gather r is the declared factor. The band is
+  the existing one per type (seam_equal 0.08 as D-017 fixed it for body-derived side seams, ease and gather
+  ±0.05 around r, the D-017 gather tolerance). The absolute test is |la − r·lb| ≤ 3 mm. This tests whether the
+  declaration fits the geometry; it never chooses r from the geometry, so rule 1 holds. Expected effect: the 1.34 pp
+  residual goes to about zero.
+- **Decision part 2, the 2.48 pp program mismatches without lineage**: they leave the `uncertain` bucket and become
+  a named taxonomy category `program_mismatch_unexplained` (residual > 3 mm, re-run program mismatches by > 3 mm
+  on its own interface objects, no lineage). They are a property of GarmentCodeData, not of our harvest: the program
+  sews unequal edges without declaring a factor. They are reported as such in the GT census (they are GT fails),
+  stay in SewCheck, and are excluded from training targets for the E0 pilot runs already running. The proposal to
+  carry them as ease or gather with r equal to the projected ratio is rejected: that reads intent off a measured
+  length ratio, which is exactly what rule 1 forbids, and a reviewer would see it. The admissible alternative is to
+  carry them with the intent the program declared (seam_equal, or the declared ruffle) and let the solver project
+  the geometry, which is the method's own story. Whether the generator trains on them is decided at the 20 Nov
+  vocabulary freeze from one ablation (targets with and without this category, constraint P/R on val); the
+  dataset config gets a switch `include_program_mismatch_unexplained`, default false until then.
+- **Decision part 3, freeze criterion (iv) restated**: "uncertain (residual after D-020 part 1) < 1 % of seam
+  relations". `program_mismatch_unexplained` and `drift` are reported as their own rows with no threshold; drift
+  stays under family A in the paper table.
+- **Affected**: `sewable/harvest/reinstantiate.py` (`declaration_credible`, taxonomy labels), `docs/harvest.md`,
+  `configs/harvest.yaml` (switch), the 2,000 recount and the 20k uncertain table.
+- **Verification**: re-flag the 20k harvest (idempotent filter) and report uncertain by cause again; residual < 1 %;
+  the batch-0 examples (ease 1.089 at 1.085, btorso|ftorso 3.5 mm edges) pass; a declared ease 1.09 on edges
+  measuring 1.20 still fails; unit tests for both tests and the category label.
+
+## D-021 Default-body garments of designs absent from the official split file go to train
+- **Date**: 2026-10-30. From the 20k accounting: 1,462 garments were dropped because their design id is in neither
+  official list, while unlisted random-body designs already go to train (D-016).
+- **Decision**: unlisted default-body designs are assigned to train as well, flagged `split_source: unlisted_design`,
+  never to val or test. Leakage is impossible by construction because the official test list does not contain them,
+  and val is carved from the official train list only. The executor reports why they are unlisted (one line, e.g.
+  designs the GCD authors filtered after simulation) and their count by garment family, so the paper can state it.
+- **Affected**: `sewable/harvest/dataset.py` (`not_official` branch), `docs/harvest.md`, shard manifest.
+- **Verification**: shard count rises by about 1,462 minus any quarantined overlap; leak_check still empty; design and
+  body overlap still 0.
+
+- Open question for the report, no decision yet: 431 random-body garments of a held-out body were dropped while the
+  probe split holds 52. State the rule that separates the two (presumably the probe keeps only held-out-body
+  garments whose design is in train, so that body is the only novelty), and whether the 431 could instead be kept.

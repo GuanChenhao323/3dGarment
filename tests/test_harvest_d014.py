@@ -3,7 +3,7 @@ import unittest
 
 from sewable.core import Constraint, ConstraintGraph, seam_relations_from_stitches
 from sewable.core.synth import bodice_with_sleeves, inject_seam_error
-from sewable.harvest.reinstantiate import apply_label_noise_filter, drop_inexact_mirrors
+from sewable.harvest.reinstantiate import apply_label_noise_filter, declaration_credible, drop_inexact_mirrors
 
 
 class LabelNoiseFilterTest(unittest.TestCase):
@@ -27,6 +27,53 @@ class LabelNoiseFilterTest(unittest.TestCase):
         q = inject_seam_error(self.p, self.k, 4.0)                 # a 4 mm plain fail is still a credible "plain"
         self.assertEqual(apply_label_noise_filter(q, self.g), 0)
         self.assertEqual(apply_label_noise_filter(q, self.g), 0)
+
+    def test_d020_absolute_test_rescues_short_edges(self):
+        # a 2 mm error is > 8 % of a 20 mm edge but within pygarment's 3 mm tolerance: credible (D-020)
+        c = self.g.constraints[0]
+        la = self.p.edge(tuple(c.args["a"])).length()
+        q = inject_seam_error(self.p, self.k, 2.0)
+        self.assertTrue(declaration_credible(q, c))
+        self.assertTrue(declaration_credible(q, c, abs_mm=0.0) or 2.0 / la <= 0.08)
+
+    def test_d020_band_is_around_declared_factor(self):
+        # the band is centred on the DECLARED factor: an ease declared at the geometry's own ratio fits, the same pair
+        # declared 0.2 higher does not (absolute test disabled so only the band decides)
+        c = self.g.constraints[0]
+        a, b = c.args["a"], c.args["b"]
+        la, lb = self.p.edge(tuple(a)).length(), self.p.edge(tuple(b)).length()
+        if la < lb:
+            a, b, la, lb = b, a, lb, la
+        fit = Constraint("ease", {"a": a, "b": b, "r_max": la / lb - 1.0 + 0.03}, "harvested")
+        off = Constraint("ease", {"a": a, "b": b, "r_max": la / lb - 1.0 + 0.2}, "harvested")
+        self.assertTrue(declaration_credible(self.p, fit, abs_mm=0.0))
+        self.assertFalse(declaration_credible(self.p, off, abs_mm=0.0))
+
+    def test_d020_program_mismatch_category(self):
+        la = self.p.edge(tuple(self.g.constraints[0].args["a"])).length()
+        q = inject_seam_error(self.p, self.k, 0.2 * la)
+        self.g.constraints[0].meta["program_factor_unexplained"] = True
+        n = apply_label_noise_filter(q, self.g)
+        m = self.g.constraints[0].meta
+        self.assertTrue(m.get("program_mismatch_unexplained"))
+        self.assertFalse(m.get("intent_uncertain"))
+        self.assertEqual(self.g.meta["n_program_mismatch_unexplained"], 1)
+        self.assertEqual(n, self.g.meta["n_intent_uncertain"])
+
+    def test_d020_drift_cause(self):
+        la = self.p.edge(tuple(self.g.constraints[0].args["a"])).length()
+        q = inject_seam_error(self.p, self.k, 0.2 * la)
+        self.g.constraints[0].meta["edge_drift_mm"] = 4.0
+        apply_label_noise_filter(q, self.g)
+        self.assertEqual(self.g.constraints[0].meta.get("uncertain_cause"), "stored_run_drift")
+
+    def test_d020_dataset_switch(self):
+        from sewable.gen.data import filter_graph
+        self.g.constraints[0].meta["program_mismatch_unexplained"] = True
+        types = {c.type for c in self.g.constraints}
+        n = len(self.g.constraints)
+        self.assertEqual(len(filter_graph(self.g, types).constraints), n - 1)          # default: not a target
+        self.assertEqual(len(filter_graph(self.g, types, include_program_mismatch_unexplained=True).constraints), n)
 
     def test_lineage_explained_never_flagged(self):
         la = self.p.edge(tuple(self.g.constraints[0].args["a"])).length()

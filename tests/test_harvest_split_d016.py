@@ -102,6 +102,10 @@ class D016SplitTest(unittest.TestCase):
         self.assertEqual([d["design_id"] for d in self.splits["not_in_official_split"]],
                          ["rand_UN00006", "rand_UN00007"])
         self.assertTrue(all(d["body_id"] == "neutral" for d in self.splits["not_in_official_split"]))
+        # D-021: the listed unlisted default-body garments are trained on, flagged by split_source, never evaluated
+        self.assertEqual({sp for sp, _ in self.where(self.rows, "rand_UN00006")}, {"train"})
+        self.assertEqual({r["split_source"] for r in self.rows if r["design_id"].startswith("rand_UN")},
+                         {"unlisted_design"})
 
     def test_random_bodies_of_eval_designs_dropped(self):
         drop = {d["design_id"]: d for d in self.splits["dropped"] if d["reason"] == "random_body_of_eval_design"}
@@ -134,7 +138,8 @@ class D016SplitTest(unittest.TestCase):
 
     def test_counts(self):
         n_hashed_train = 0 if body_is_heldout(self.hashed, 0.05, 0) else 1
-        self.assertEqual(self.stats["per_split"], {"train": 4 + 3 + n_hashed_train, "val": 2, "test": 2,
+        # + 2: D-021 sends the default-body garments of the unlisted designs UN00006 / UN00007 to train
+        self.assertEqual(self.stats["per_split"], {"train": 4 + 3 + n_hashed_train + 2, "val": 2, "test": 2,
                                                    "body_heldout": 2})
         self.assertEqual(self.stats["n_dropped_by_rule"],
                          {"random_body_of_eval_design": 2, "body_heldout_train_design": 3 - n_hashed_train})
@@ -163,7 +168,7 @@ class D016SplitTest(unittest.TestCase):
         self.assertEqual(st["per_split"]["body_heldout"], 0)
         self.assertEqual(st["body_heldout"]["n_heldout_bodies"], 0)
         self.assertEqual(st["n_dropped_by_rule"], {"random_body_of_eval_design": 4, "body_heldout_train_design": 0})
-        self.assertEqual(st["per_split"]["train"], 4 + 6)
+        self.assertEqual(st["per_split"]["train"], 4 + 6 + 2)              # + 2 unlisted default-body (D-021)
         self.assertEqual(st["leak_check"], [])
 
     def test_hygiene_zero_overlap(self):
