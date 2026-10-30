@@ -39,12 +39,12 @@ gates:
   freeform_vs_gt_ratio: 3.0     # ... AND at least this x the GT fail fraction by declared intent (D-007 relative gate)
   gt_min_patterns: 2000         # D-007: fewer GT patterns in the census -> census gate 'unknown', never go / no-go
   gt_plain_gt3_max: 0.02        # GT plain > 3 mm: reported (gt_exceeds_reported_max), a finding about GCD, not a no-go
-  # D-007 point 4: harvest freeze criteria, reported as the non-gating block `harvest_freeze` in gates.json
-  freeze_family_b_mm: 5.0       # family B = seam relations with residual > 5 mm on stored geometry ...
-  freeze_family_b_max: 0.01     # ... share must stay below 1 %
-  freeze_coincidence_min: 0.95  # matched garments: residual > 0.5 mm vs |program_mismatch_mm| > warn_tol, precision and recall
-  freeze_warn_tols_mm: [0.5, 3.0]
-  freeze_warn_tol_mm: 0.5       # warn_tol the criterion is judged at (all of freeze_warn_tols_mm are reported)
+  # D-017 point 3: harvest freeze criteria, reported as the non-gating block `harvest_freeze` in gates.json
+  freeze_family_b_mm: 5.0       # share of seam relations above this is reported (earlier criterion)
+  freeze_b2_max: 0.005          # B2 (label errors: residual > 3 mm, program interfaces agree, edges did not drift)
+  freeze_coincidence_min: 0.95  # per rule on matched garments: our interface residual > 3 mm vs pygarment's warning
+  freeze_interface_warn_mm: 3.0
+  freeze_uncertain_max: 0.01    # intent_uncertain share of seam relations (D-017 credibility band)
 
 # D-007 point 3: GT solved with its harvested graph (move_budget='report'); reported only, never a gate or ground truth
 gt_projected: {enabled: true, limit: 2000}

@@ -3,38 +3,37 @@ import unittest
 
 from sewable.core import Constraint, ConstraintGraph, seam_relations_from_stitches
 from sewable.core.synth import bodice_with_sleeves, inject_seam_error
-from sewable.harvest.reinstantiate import UNCERTAIN_PAIR_MM, apply_label_noise_filter, drop_inexact_mirrors
+from sewable.harvest.reinstantiate import apply_label_noise_filter, drop_inexact_mirrors
 
 
 class LabelNoiseFilterTest(unittest.TestCase):
+    """D-017: a declaration stays a training target while it is a credible reading of the stored geometry."""
+
     def setUp(self):
         self.p = bodice_with_sleeves()
         self.g = seam_relations_from_stitches(self.p, provenance="harvested")
-        for c in self.g.constraints:
-            c.meta["program_factor_unexplained"] = True
+        self.k = self.g.constraints[0].meta["stitch"]
 
-    def test_only_pairs_beyond_fail_level_become_uncertain(self):
-        k = self.g.constraints[0].meta["stitch"]
-        q = inject_seam_error(self.p, k, UNCERTAIN_PAIR_MM + 3.0)
+    def test_outside_loose_band_becomes_uncertain_type_unchanged(self):
+        la = self.p.edge(tuple(self.g.constraints[0].args["a"])).length()
+        q = inject_seam_error(self.p, self.k, 0.2 * la)            # ~20 % > 8 % loose ease band
         n = apply_label_noise_filter(q, self.g)
-        flagged = [c for c in self.g.constraints if c.meta.get("intent_uncertain")]
         self.assertGreaterEqual(n, 1)
-        self.assertIn(self.g.constraints[0], flagged)
-        self.assertEqual(len(flagged), n)
-        for c in self.g.constraints:                     # the type is never changed by the filter
+        self.assertTrue(self.g.constraints[0].meta.get("intent_uncertain"))
+        for c in self.g.constraints:                               # the type is never changed by the filter
             self.assertEqual(c.type, "seam_equal")
 
-    def test_small_error_keeps_target_and_is_idempotent(self):
-        k = self.g.constraints[0].meta["stitch"]
-        q = inject_seam_error(self.p, k, 1.5)            # family A: 0.5-3 mm stays a training target
+    def test_inside_band_keeps_target_and_is_idempotent(self):
+        q = inject_seam_error(self.p, self.k, 4.0)                 # a 4 mm plain fail is still a credible "plain"
         self.assertEqual(apply_label_noise_filter(q, self.g), 0)
         self.assertEqual(apply_label_noise_filter(q, self.g), 0)
 
-    def test_unexplained_flag_required(self):
-        for c in self.g.constraints:
-            c.meta.pop("program_factor_unexplained")
-        q = inject_seam_error(self.p, self.g.constraints[0].meta["stitch"], 10.0)
-        self.assertEqual(apply_label_noise_filter(q, self.g), 0)
+    def test_lineage_explained_never_flagged(self):
+        la = self.p.edge(tuple(self.g.constraints[0].args["a"])).length()
+        self.g.constraints[0].meta["declared_via"] = "program_geometry"
+        q = inject_seam_error(self.p, self.k, 0.2 * la)
+        apply_label_noise_filter(q, self.g)
+        self.assertFalse(self.g.constraints[0].meta.get("intent_uncertain"))
 
 
 class InexactMirrorTest(unittest.TestCase):

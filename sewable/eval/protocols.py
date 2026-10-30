@@ -268,8 +268,9 @@ E0_DEFAULTS = {
               "freeform_plain_gt3_min": 0.10, "freeform_vs_gt_ratio": 3.0, "gt_min_patterns": 2000,
               "gt_plain_gt3_max": 0.02,
               # D-007 point 4, harvest freeze criteria (non-gating block `harvest_freeze` in gates.json)
-              "freeze_family_b_mm": 5.0, "freeze_family_b_max": 0.01, "freeze_coincidence_min": 0.95,
-              "freeze_warn_tols_mm": [0.5, 3.0], "freeze_warn_tol_mm": 0.5},
+              # D-017 point 3 freeze criteria (reported, non-gating)
+              "freeze_family_b_mm": 5.0, "freeze_b2_max": 0.005, "freeze_coincidence_min": 0.95,
+              "freeze_interface_warn_mm": 3.0, "freeze_uncertain_max": 0.01},
 }
 SEAM_TYPES = ("seam_equal", "ease", "gather")
 
@@ -376,15 +377,21 @@ def _reinstantiation(p: Pattern, g: ConstraintGraph) -> Mapping[str, Any]:
     return r if isinstance(r, Mapping) else {}
 
 
-TAXONOMY = ("ok", "A", "B1", "B_unresolved", "B2")
+TAXONOMY = ("ok", "A", "A_body", "A_drift", "B1", "B_unresolved", "B2", "B2_legacy")
+
+
+EDGE_DRIFT_TOL_MM = 0.5
 
 
 def _taxon(c: Constraint, r: float, tol: float, a_max: float = 3.0) -> str:
-    """D-013 residual taxonomy of one seam relation on the stored geometry. B1: the program's proportional factor was
-    resolved through design-parameter lineage (`meta.declared_via == 'program_geometry'`); B_unresolved: the program
-    sews proportionally (> 3 mm interface mismatch) but no parameter declares it (`meta.intent_uncertain`, kept as the
-    literal seam_equal, not a training target); A: stored geometry off the declaration by tol..a_max mm; B2: anything
-    above a_max otherwise (a harvest resolution error, expected near zero); ok: within tol."""
+    """Residual taxonomy of one seam relation on the stored geometry (D-013, D-017 revised). B1: the program's
+    proportional factor is resolved through design-parameter lineage (`meta.declared_via`); B_unresolved: the
+    declaration is not credible on the stored geometry and nothing explains it (`meta.intent_uncertain`, not a training
+    target); B2: residual > a_max although the program's own interfaces agree (|program_mismatch_mm| <= 3) AND both edges
+    kept their length in the re-run (`meta.edge_drift_mm` <= 0.5) - a label error; A_drift: residual > tol on an edge
+    whose stored length drifted from the re-run (stored-run drift); A_body: residual > tol on an interface the program
+    itself mismatches without a declared factor (body-derived construction imprecision); A: other residuals up to
+    a_max; B2_legacy: residual > a_max otherwise (the earlier B2 definition, reported for comparison); ok: within tol."""
     m = c.meta or {}
     if m.get("declared_via") == "program_geometry":
         return "B1"
@@ -392,38 +399,65 @@ def _taxon(c: Constraint, r: float, tol: float, a_max: float = 3.0) -> str:
         return "B_unresolved"
     if r <= tol:
         return "ok"
-    return "A" if r <= a_max else "B2"
+    drift = m.get("edge_drift_mm")
+    if drift is not None and float(drift) > EDGE_DRIFT_TOL_MM:
+        return "A_drift"
+    if m.get("program_factor_unexplained"):
+        return "A_body"
+    if r <= a_max:
+        return "A"
+    mm = m.get("program_mismatch_mm")
+    if drift is not None and (mm is None or abs(float(mm)) <= 3.0):
+        return "B2"
+    return "B2_legacy"
 
 
 def _pr(inter: int, n_pred: int, n_true: int) -> Tuple[float, float]:
     return (inter / n_pred if n_pred else float("nan")), (inter / n_true if n_true else float("nan"))
 
 
+def _interface_residual(p: Pattern, rels: List[Constraint]) -> Optional[float]:
+    """Stored-geometry counterpart of pygarment's interface check for one stitching rule: |sum len/coeff on side 1 -
+    sum len/coeff on side 2| (mm). Coefficients are the interface ruffles recorded in `meta.ruffle` (1 when absent);
+    the harvest put the int2 edge first when the declared pair ratio (r1/r2 times any lineage factor) was below 1."""
+    l1 = l2 = 0.0
+    for c in rels:
+        m = c.meta or {}
+        r1, r2 = (m.get("ruffle") or [1.0, 1.0])[:2]
+        rf = float(r1) / float(r2) * float(m.get("program_factor") or 1.0)
+        a_on_1 = not (abs(rf - 1.0) > 1e-6 and rf < 1.0)
+        try:
+            la, lb = p.edge(tuple(c.args["a"])).length(), p.edge(tuple(c.args["b"])).length()
+        except (KeyError, IndexError):
+            return None
+        e1, e2 = (la, lb) if a_on_1 else (lb, la)
+        l1 += e1 / float(r1)
+        l2 += e2 / float(r2)
+    return abs(l1 - l2)
+
+
 def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
                      G: Mapping[str, Any]) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    """D-007 point 4, harvest correctness for the freeze (reported, never an E0 gate):
+    """Harvest correctness for the freeze (D-017 point 3, replacing D-007 point 4; reported, never an E0 gate):
 
-    (a) harvested seam coverage >= ``harvest_seam_coverage``; (b) family-B share = fraction of seam relations
-    (seam_equal | ease | gather) with residual > ``freeze_family_b_mm`` on the stored geometry, < ``freeze_family_b_max``;
-    (c) on garments with ``meta.reinstantiation.match`` true, the seam relations with residual > ``tol`` (S_res)
-    coincide with those whose ``meta.program_mismatch_mm`` (pygarment's own projected interface length difference)
-    exceeds ``warn_tol`` in absolute value (S_warn): precision |S_res & S_warn| / |S_warn| and recall
-    |S_res & S_warn| / |S_res| >= ``freeze_coincidence_min``, reported for every ``freeze_warn_tols_mm`` (and for the
-    harvest's own ``meta.program_warning`` flag), judged at ``freeze_warn_tol_mm``. Relations without
-    ``program_mismatch_mm`` are left out of (c) and counted (``n_without_program_info``). The per-type ``tol`` pass
-    rate and the per-family table of residuals > ``tol`` (family A, ``family_a_table.csv``) are reported alongside."""
+    (1) harvested seam coverage >= ``harvest_seam_coverage``;
+    (2) B2 share < ``freeze_b2_max`` (0.5 %): seam relations with residual > 3 mm although the program's interfaces
+        agree (|program_mismatch_mm| <= 3) and both edges kept their length in the re-run (edge_drift_mm <= 0.5), i.e.
+        label errors (`_taxon`); the earlier "> 5 mm" share and the legacy B2 are reported for comparison;
+    (3) like-for-like warning coincidence on re-instantiation-matched garments, per stitching rule and excluding rules
+        with a B2 relation: our interface residual on the stored geometry > 3 mm (`_interface_residual`) vs pygarment's
+        own warning (|program_mismatch_mm| > 3 mm); precision and recall >= ``freeze_coincidence_min``;
+    (4) intent_uncertain share of seam relations < ``freeze_uncertain_max`` (1 %).
+    Family A (with the A_body / A_drift subclasses) is reported per garment family and seam role, without threshold."""
     b_mm = float(G["freeze_family_b_mm"])
-    warn_tols = [float(w) for w in (G.get("freeze_warn_tols_mm") or [0.5, 3.0])]
-    warn_main = float(G.get("freeze_warn_tol_mm", warn_tols[0]))
-    if warn_main not in warn_tols:
-        warn_tols.append(warn_main)
-    n_rel = n_b = n_matched = n_noinfo = 0
+    warn = float(G.get("freeze_interface_warn_mm", 3.0))
+    n_rel = n_b = n_matched = n_legacy = 0       # n_legacy: D-013 B2 (residual > 3 mm, not B1 / uncertain)
     per_type: Dict[str, List[int]] = {}
-    coinc: List[Tuple[bool, float, bool]] = []     # (in S_res, |program mismatch|, program_warning), matched garments
     fam: Dict[Tuple, Dict[str, Any]] = {}
     taxa: Dict[str, int] = {t: 0 for t in TAXONOMY}
     b1_residual: List[float] = []
     mirror_asym = n_mirror = 0
+    tp = fp = fn = n_rules = n_rules_b2 = n_rules_noinfo = 0
     for it in items:
         p, g = it["pattern"], it["graph"]
         if p is None or g is None:
@@ -431,6 +465,8 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
         matched = bool(_reinstantiation(p, g).get("match"))
         n_matched += matched
         dfam = _design_family(p.meta)
+        rules: Dict[Any, List[Constraint]] = {}
+        b2_rules: set = set()
         for c in g.constraints:
             if c.type == "mirror":    # D-011: mirror residual = stored left/right asymmetry (family A), not a label test
                 rm = relation_residual(p, c)
@@ -454,43 +490,49 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
             fr[f"n_{tx}"] += 1
             if tx == "B1":
                 b1_residual.append(r)
+            n_legacy += r > 3.0 and tx not in ("B1", "B_unresolved")
             if r > tol:
                 fr["res"].append(r)
-            if matched:
-                mm = (c.meta or {}).get("program_mismatch_mm")
-                if mm is None:
-                    n_noinfo += 1
-                else:
-                    mm = abs(float(mm))
-                    coinc.append((r > tol, mm, bool((c.meta or {}).get("program_warning", mm > 3.0))))
-    n_res = sum(1 for x in coinc if x[0])
-    by_tol: Dict[str, Dict[str, Any]] = {}
-    for w in warn_tols:
-        n_warn = sum(1 for x in coinc if x[1] > w)
-        both = sum(1 for x in coinc if x[0] and x[1] > w)
-        prec, rec = _pr(both, n_warn, n_res)
-        by_tol[f"{w:g}"] = {"warn_tol_mm": w, "n_res": n_res, "n_warn": n_warn, "n_both": both, "precision": prec, "recall": rec}
-    n_warn = sum(1 for x in coinc if x[2])
-    both = sum(1 for x in coinc if x[0] and x[2])
-    prec, rec = _pr(both, n_warn, n_res)
-    by_tol["program_warning"] = {"warn_tol_mm": "meta.program_warning", "n_res": n_res, "n_warn": n_warn,
-                                 "n_both": both, "precision": prec, "recall": rec}
-    b_share = n_b / n_rel if n_rel else float("nan")
-    main = by_tol[f"{warn_main:g}"]
+            seq = (c.meta or {}).get("rule_seq")
+            if matched and seq is not None:
+                rules.setdefault(seq, []).append(c)
+                if tx == "B2":
+                    b2_rules.add(seq)
+        for seq, rels in rules.items():
+            if seq in b2_rules:
+                n_rules_b2 += 1
+                continue
+            mm = (rels[0].meta or {}).get("program_mismatch_mm")
+            ir = _interface_residual(p, rels)
+            if mm is None or ir is None:
+                n_rules_noinfo += 1
+                continue
+            n_rules += 1
+            ours, prog = ir > warn, abs(float(mm)) > warn
+            tp += ours and prog
+            fp += prog and not ours
+            fn += ours and not prog
+    prec, rec = _pr(tp, tp + fp, tp + fn)
     cmin = float(G["freeze_coincidence_min"])
+    share = lambda k: taxa[k] / n_rel if n_rel else float("nan")
 
     def crit(values: Sequence[float], ok: bool) -> str:
         return "unknown" if not all(np.isfinite(v) for v in values) else ("met" if ok else "not-met")
 
-    ca = {"value": coverage, "threshold": G["harvest_seam_coverage"],
+    b2, unc = share("B2"), share("B_unresolved")
+    c1 = {"value": coverage, "threshold": G["harvest_seam_coverage"],
           "status": crit([coverage], coverage >= G["harvest_seam_coverage"])}
-    cb = {"value": b_share, "threshold": G["freeze_family_b_max"], "residual_gt_mm": b_mm, "n_relations": n_rel,
-          "n_family_b": n_b, "status": crit([b_share], b_share < G["freeze_family_b_max"])}
-    cc = {"precision": main["precision"], "recall": main["recall"], "threshold": cmin, "warn_tol_mm": warn_main,
-          "res_tol_mm": tol, "n_matched_garments": n_matched, "n_relations_with_program_info": len(coinc),
-          "n_without_program_info": n_noinfo, "by_warn_tol": by_tol,
-          "status": crit([main["precision"], main["recall"]], main["precision"] >= cmin and main["recall"] >= cmin)}
-    sts = [ca["status"], cb["status"], cc["status"]]
+    c2 = {"value": b2, "threshold": G["freeze_b2_max"], "n_b2": taxa["B2"], "n_relations": n_rel,
+          "b2_legacy_share": n_legacy / n_rel if n_rel else float("nan"),
+          "share_residual_gt_mm": {f"{b_mm:g}": n_b / n_rel if n_rel else float("nan")},
+          "status": crit([b2], b2 < G["freeze_b2_max"])}
+    c3 = {"precision": prec, "recall": rec, "threshold": cmin, "interface_warn_mm": warn, "unit": "stitching rule",
+          "n_rules": n_rules, "n_rules_excluded_b2": n_rules_b2, "n_rules_without_info": n_rules_noinfo,
+          "tp": tp, "fp": fp, "fn": fn, "n_matched_garments": n_matched,
+          "status": crit([prec, rec], prec >= cmin and rec >= cmin)}
+    c4 = {"value": unc, "threshold": G["freeze_uncertain_max"], "n_uncertain": taxa["B_unresolved"],
+          "status": crit([unc], unc < G["freeze_uncertain_max"])}
+    sts = [c1["status"], c2["status"], c3["status"], c4["status"]]
     status = "unknown" if "unknown" in sts else ("met" if all(x == "met" for x in sts) else "not-met")
     rk, bk = f"n_residual_gt_{tol:g}mm", f"n_residual_gt_{b_mm:g}mm"
     family_rows = [{"upper": k[0], "wb": k[1], "bottom": k[2], "panel_family": k[3], "n_relations": v["n"],
@@ -499,16 +541,14 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
                     "max_residual_mm": float(max(v["res"])) if v["res"] else float("nan"),
                     **{f"n_{t}": v[f"n_{t}"] for t in TAXONOMY}}
                    for k, v in sorted(fam.items(), key=lambda kv: (-len(kv[1]["res"]), str(kv[0])))]
-    return {"status": status, "gating": False, "decision": "D-007 point 4", "coverage_harvested": ca,
-            "family_b_share": cb, "warning_coincidence": cc,
-            "taxonomy": {"counts": taxa, "n_relations": n_rel,
-                         "shares": {t: (v / n_rel if n_rel else float("nan")) for t, v in taxa.items()},
+    return {"status": status, "gating": False, "decision": "D-017 point 3", "coverage_harvested": c1,
+            "b2_share": c2, "warning_coincidence": c3, "uncertain_share": c4,
+            "taxonomy": {"counts": taxa, "n_relations": n_rel, "shares": {t: share(t) for t in taxa},
                          "b1_residual_p95_mm": float(np.percentile(b1_residual, 95)) if b1_residual else float("nan"),
                          "b1_frac_residual_le_tol": (float(np.mean(np.asarray(b1_residual) <= tol))
                                                      if b1_residual else float("nan")),
                          "mirror_asymmetry": {"n_mirror": n_mirror, "n_gt_tol": mirror_asym},
-                         "rule": "B1 lineage-resolved program factor; B_unresolved intent_uncertain; "
-                                 "A tol < r <= 3 mm; B2 r > 3 mm otherwise (D-013)"},
+                         "rule": _taxon.__doc__.split("(D-013, D-017 revised).")[1].strip()},
             "per_type_pass_rate": {t: {"n": v[0], f"pass_{tol:g}mm": v[1] / v[0] if v[0] else float("nan")}
                                    for t, v in sorted(per_type.items())},
             "n_family_a_groups": sum(1 for r in family_rows if r[rk])}, family_rows

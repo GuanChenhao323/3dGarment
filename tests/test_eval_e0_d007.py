@@ -117,25 +117,28 @@ class FreezeCriteriaTest(unittest.TestCase):
         return {"id": sid, "pattern": q, "graph": g, "meta": {}, "error": None}
 
     def test_warning_coincidence_and_family_table(self):
+        # D-017 point 3: like-for-like coincidence per stitching rule (our stored interface residual > 3 mm vs
+        # pygarment's own warning |program_mismatch_mm| > 3 mm) on re-instantiation-matched garments
         items = [self._item("a", True), self._item("b", False, "Shirt")]   # 'b' is not re-instantiation matched
+        for it in items:
+            for k, c in enumerate(it["graph"].constraints):
+                c.meta["rule_seq"] = k                   # one stitching rule per seam relation
+                c.meta["edge_drift_mm"] = 0.0
         self.assertGreater(relation_residual(items[0]["pattern"], items[0]["graph"].constraints[2]), 0.5)
         cs = P._constraint_stats(items, 0.5)
         fz = cs["freeze_criteria"]
         wc = fz["warning_coincidence"]
         self.assertEqual(wc["n_matched_garments"], 1)
-        self.assertEqual(wc["n_without_program_info"], 1)
-        self.assertEqual(wc["n_relations_with_program_info"], 4)
-        t05, t3 = wc["by_warn_tol"]["0.5"], wc["by_warn_tol"]["3"]
-        self.assertEqual((t05["n_res"], t05["n_warn"], t05["n_both"]), (2, 3, 2))
-        self.assertAlmostEqual(t05["precision"], 2 / 3)
-        self.assertEqual(t05["recall"], 1.0)
-        self.assertEqual((t3["precision"], t3["recall"]), (1.0, 1.0))
-        self.assertEqual(wc["by_warn_tol"]["program_warning"]["precision"], 1.0)
-        self.assertEqual(wc["status"], "not-met")                # judged at warn_tol 0.5: precision 0.67
-        self.assertEqual(fz["family_b_share"]["n_family_b"], 2)  # one 6.0 mm seam per garment
-        self.assertEqual(fz["family_b_share"]["n_relations"], 10)
+        self.assertEqual(wc["n_rules_without_info"], 1)
+        self.assertEqual(wc["n_rules"], 4)
+        self.assertEqual((wc["tp"], wc["fp"], wc["fn"]), (2, 0, 0))   # the 6 mm and 5 mm seams, warned by the program
+        self.assertEqual((wc["precision"], wc["recall"]), (1.0, 1.0))
+        self.assertEqual(wc["status"], "met")
+        self.assertEqual(fz["b2_share"]["n_b2"], 0)      # the large residuals are program-warned: not label errors
+        self.assertEqual(fz["b2_share"]["share_residual_gt_mm"]["5"], 0.2)
+        self.assertEqual(fz["uncertain_share"]["status"], "met")
         self.assertEqual(fz["coverage_harvested"]["status"], "met")
-        self.assertEqual(fz["status"], "not-met")
+        self.assertEqual(fz["status"], "met")
         self.assertFalse(fz["gating"])
         self.assertAlmostEqual(fz["per_type_pass_rate"]["seam_equal"]["pass_0.5mm"], 0.6)
         fam = {(r["upper"], r["panel_family"]): r for r in cs["family_rows"]}
@@ -144,6 +147,21 @@ class FreezeCriteriaTest(unittest.TestCase):
         self.assertEqual(fam[("Shirt", "front|sleeve")]["median_residual_mm"] > 4.9, True)
         self.assertEqual(P._panel_family("right_sleeve_f2"), "sleeve_f")
         self.assertEqual(P._panel_family("sl_left_cuff_f"), "sl_cuff_f")
+
+    def test_b2_needs_agreeing_program_and_stable_edges(self):
+        it = self._item("a", True)
+        for k, c in enumerate(it["graph"].constraints):
+            c.meta["rule_seq"] = k
+            c.meta["program_mismatch_mm"] = 0.0          # the program's interfaces agree ...
+            c.meta["edge_drift_mm"] = 0.0                # ... and the edges did not drift: residuals are label errors
+        fz = P._constraint_stats([it], 0.5)["freeze_criteria"]
+        self.assertEqual(fz["b2_share"]["n_b2"], 2)
+        self.assertEqual(fz["b2_share"]["status"], "not-met")
+        for c in it["graph"].constraints:
+            c.meta["edge_drift_mm"] = 10.0               # same residuals on drifted edges: stored-run drift (A_drift)
+        fz = P._constraint_stats([it], 0.5)["freeze_criteria"]
+        self.assertEqual(fz["b2_share"]["n_b2"], 0)
+        self.assertEqual(fz["taxonomy"]["counts"]["A_drift"], 2)
 
     def test_freeze_unknown_without_program_info(self):
         it = self._item("a", True)
@@ -187,4 +205,7 @@ class TaxonomyD013Test(unittest.TestCase):
         self.assertEqual(_taxon(mk(intent_uncertain=True), 400.0, 0.5), "B_unresolved")
         self.assertEqual(_taxon(mk(), 0.2, 0.5), "ok")
         self.assertEqual(_taxon(mk(), 1.7, 0.5), "A")
-        self.assertEqual(_taxon(mk(), 12.0, 0.5), "B2")
+        self.assertEqual(_taxon(mk(), 12.0, 0.5), "B2_legacy")                     # no re-run drift info
+        self.assertEqual(_taxon(mk(edge_drift_mm=0.1, program_mismatch_mm=0.0), 12.0, 0.5), "B2")   # label error
+        self.assertEqual(_taxon(mk(edge_drift_mm=20.0, program_mismatch_mm=0.0), 12.0, 0.5), "A_drift")
+        self.assertEqual(_taxon(mk(program_factor_unexplained=True, edge_drift_mm=0.0), 4.0, 0.5), "A_body")

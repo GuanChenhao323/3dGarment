@@ -44,10 +44,11 @@ QUARANTINE_VERTEX_DEV = False
 # is not a rule of the final pattern (the program mirrors, then projects each sleeve cap separately): it is removed
 # from the relation set and logged in graph.meta.dropped_mirror_inexact
 MIRROR_EXACT_TOL_MM = 0.5
-# D-014 label-noise filter on supervision: a relation whose interface factor the program does not declare
-# (meta.program_factor_unexplained) becomes intent_uncertain only if its pair residual on the stored geometry
-# exceeds the CONVENTIONS §4 plain fail level. Its type is never changed; SewCheck still evaluates it as declared.
-UNCERTAIN_PAIR_MM = 3.0
+# D-017 label-noise filter on supervision ("is the declaration still credible on the stored geometry?"), using only
+# CONVENTIONS §4 constants (SewCheck CheckConfig defaults): a declared seam_equal / ease stays a training target while
+# long/short <= 1 + ease_loose_ratio (1.08); a declared gather(r) while |measured r - r| <= gather_ratio_warn (0.05).
+# Outside the band and not explained by program lineage (meta.declared_via) -> intent_uncertain. The type is never
+# changed; SewCheck still evaluates the relation as declared. (Supersedes the D-014 3 mm pair rule.)
 # D-014 separating test for re-runs that only moved vertices: quarantine them only if they are worse than the
 # matched garments by more than this at p95 on any edge-level type
 VERTEX_DEV_TEST_TYPES = ("seam_equal", "ease", "gather", "dart", "dimension")
@@ -360,22 +361,58 @@ def drop_inexact_mirrors(program_pattern: Pattern, graph: ConstraintGraph) -> in
     return len(dropped)
 
 
-def apply_label_noise_filter(pattern: Pattern, graph: ConstraintGraph, pair_mm: float = UNCERTAIN_PAIR_MM) -> int:
-    """D-014: set / clear `meta.intent_uncertain` on relations with `meta.program_factor_unexplained` from their pair
-    residual on `pattern` (the stored geometry). Idempotent, so existing harvests can be re-flagged. Returns the count."""
-    res = {it["id"]: it for it in check_consistency(pattern, graph)["per_constraint"]}
+def declaration_credible(pattern: Pattern, c: Any, ease_loose: Optional[float] = None,
+                         gather_warn: Optional[float] = None) -> Optional[bool]:
+    """D-017: is the declared seam relation still a credible reading of the stored geometry? None for non-seam types
+    or unresolvable edges. Thresholds default to the SewCheck §4 constants (loose ease band, gather warn tolerance)."""
+    if c.type not in ("seam_equal", "ease", "gather"):
+        return None
+    if ease_loose is None or gather_warn is None:
+        from ..check.config import CheckConfig
+        cfg = CheckConfig()
+        ease_loose = cfg.ease_loose_ratio if ease_loose is None else ease_loose
+        gather_warn = cfg.gather_ratio_warn if gather_warn is None else gather_warn
+    try:
+        la, lb = pattern.edge(tuple(c.args["a"])).length(), pattern.edge(tuple(c.args["b"])).length()
+    except (KeyError, IndexError):
+        return None
+    if min(la, lb) <= 0:
+        return False
+    if c.type == "gather":
+        return abs(la / lb - float(c.args["r"])) <= gather_warn + 1e-12
+    return max(la, lb) / min(la, lb) <= 1.0 + ease_loose + 1e-12
+
+
+def apply_label_noise_filter(pattern: Pattern, graph: ConstraintGraph) -> int:
+    """D-017: set / clear `meta.intent_uncertain` from `declaration_credible` on `pattern` (the stored geometry);
+    relations whose factor the program declares through lineage (`meta.declared_via`) are never flagged.
+    Idempotent, so existing harvests can be re-flagged. Returns the count."""
     n = 0
     for c in graph.constraints:
         c.meta.pop("intent_uncertain", None)
-        if not c.meta.get("program_factor_unexplained"):
+        if c.meta.get("declared_via"):
             continue
-        r = res.get(c.id, {}).get("residual_mm")
-        r = float("inf") if r == "inf" else r
-        if isinstance(r, float) and r > pair_mm:
+        ok = declaration_credible(pattern, c)
+        if ok is False:
             c.meta["intent_uncertain"] = True
             n += 1
     graph.meta["n_intent_uncertain"] = n
+    graph.meta["label_filter"] = "D-017"
     return n
+
+
+def record_edge_drift(stored: Pattern, rerun: Pattern, graph: ConstraintGraph) -> None:
+    """D-017 (revised): per seam relation, the larger |stored - re-run| arc length of its two edges
+    (`meta.edge_drift_mm`). A residual is a label error (B2) only when both edges kept their length in the re-run;
+    otherwise it is stored-run drift (family A)."""
+    for c in graph.constraints:
+        if c.type not in ("seam_equal", "ease", "gather"):
+            continue
+        try:
+            d = max(abs(stored.edge(tuple(c.args[k])).length() - rerun.edge(tuple(c.args[k])).length()) for k in ("a", "b"))
+        except (KeyError, IndexError):
+            continue
+        c.meta["edge_drift_mm"] = round(float(d), 4)
 
 
 def _onto_stored(stored: Pattern, got: Pattern) -> Pattern:
@@ -440,6 +477,7 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
             drop_inexact_mirrors(pattern, graph)
             if cmp_["topology_equal"]:
                 # D-009: labels are topological; evaluate and ship them on the STORED geometry
+                record_edge_drift(stored, pattern, graph)
                 pattern = _onto_stored(stored, pattern)
                 # vertex-only deviations are kept here and judged as a group by vertex_dev_separating_test (D-014)
             else:
