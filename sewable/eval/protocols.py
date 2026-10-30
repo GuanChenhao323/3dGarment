@@ -27,8 +27,8 @@ from sewable.core import ConstraintGraph, Pattern, load_garmentcode, seam_relati
 from . import report as rep
 from .baselines import baseline_graph, get_loader
 from .metrics import chamfer_3d, evaluate_pair
-from .sewability import (aggregate_spr, census_summary, run_sewcheck, seam_relation_residuals, seam_rows,
-                         spr_from_report, t2_from_report, t2_proxy)
+from .sewability import (aggregate_spr, census_summary, intent_transfer, run_sewcheck, seam_relation_residuals,
+                         seam_rows, spr_from_report, t2_from_report, t2_proxy)
 from .stats import (SSR_DEFINITIONS, association, cross_simulator_matrix, logit_irls, mcnemar, test_retest,
                     threshold_sweep, wilson_ci, write_prereg, bootstrap_ci)
 
@@ -258,27 +258,66 @@ E0_DEFAULTS = {
     "gt": {"limit": 5000},
     "pilot": {},
     "arms": [],
-    "gates": {"harvest_seam_coverage": 0.90, "pilot_recall": 0.80, "freeform_plain_gt3_min": 0.10, "gt_plain_gt3_max": 0.02},
+    # D-001: coverage gate on harvested relations only; D-002: micro + five-type macro recall double gate
+    "gates": {"harvest_seam_coverage": 0.90, "pilot_recall": 0.80, "pilot_macro_recall": 0.60,
+              "pilot_macro_types": ["ease", "gather", "mirror", "dart", "dimension"], "pilot_perturbed_weak": 0.40,
+              "freeform_plain_gt3_min": 0.10, "gt_plain_gt3_max": 0.02},
 }
+
+SLEEVE_WORDS = ("sleeve",)
+SLEEVE_EXCLUDE = ("cuff",)
+
+
+def _is_sleeve_cap(s) -> bool:
+    """Sleeve cap / armhole seam: exactly one side on a sleeve panel, cuffs excluded. Panel names come from the
+    GarmentCode programs (`right_sleeve_f`, `right_ftorso`, `sl_right_cuff_f`, ...)."""
+    names = [str(s.a[0]).lower(), str(s.b[0]).lower()]
+    if any(x in n for n in names for x in SLEEVE_EXCLUDE):
+        return False
+    sl = [any(w in n for w in SLEEVE_WORDS) for n in names]
+    return sl[0] != sl[1]
 
 
 def _constraint_stats(items: List[Dict[str, Any]], tol: float, consistency_fn=None) -> Dict[str, Any]:
+    """Harvest statistics for E0. Coverage is reported twice (D-001): ``seam_coverage_harvested`` (the gate value: the
+    stitch's seam relation has provenance 'harvested') and ``seam_coverage_any`` (any provenance; 1.0 by construction
+    when the harvest fills uncovered stitches with derived seam_equal). Also a type x provenance count table and the
+    signed sleeve-cap / armhole length differences (D-005, harvest server checklist item 7)."""
     counts: Dict[str, int] = {}
-    n_st = n_cov = n_cons = n_eval = 0
-    per = []
+    by_prov: Dict[str, Dict[str, int]] = {}
+    n_st = n_cov = n_cov_h = n_cons = n_eval = 0
+    per, sleeve = [], []
     for it in items:
         p, g = it["pattern"], it["graph"]
         if p is None or g is None:
             continue
         for t, k in g.summary().items():
             counts[t] = counts.get(t, 0) + k
-        cov = sum(1 for s in p.stitches if g.seam_relation_for_stitch(s.a, s.b) is not None)
+        for c in g.constraints:
+            row = by_prov.setdefault(c.type, {})
+            row[c.provenance] = row.get(c.provenance, 0) + 1
+        cov = cov_h = 0
+        for s in p.stitches:
+            rel = g.seam_relation_for_stitch(s.a, s.b)
+            cov += rel is not None
+            cov_h += rel is not None and rel.provenance == "harvested"
+            if _is_sleeve_cap(s):
+                sl, ot = (s.a, s.b) if "sleeve" in str(s.a[0]).lower() else (s.b, s.a)
+                try:
+                    Ls, Lo = p.edge(sl).length(), p.edge(ot).length()
+                except (KeyError, IndexError):
+                    continue
+                sleeve.append({"id": it["id"], "sleeve_edge": f"{sl[0]}:{sl[1]}", "body_edge": f"{ot[0]}:{ot[1]}",
+                               "dL_sleeve_minus_body_mm": Ls - Lo, "ratio": Ls / Lo if Lo else float("nan"),
+                               "relation": rel.type if rel else None, "provenance": rel.provenance if rel else None})
         n_st += len(p.stitches)
         n_cov += cov
+        n_cov_h += cov_h
         if consistency_fn is not None:
             try:
                 res = consistency_fn(p, g, tol_mm=tol)
-                ok = bool(res.get("pass", res.get("ok", False)))
+                # harvest.consistency returns 'all_pass' (reading only 'pass' / 'ok' scored every garment inconsistent)
+                ok = bool(res.get("all_pass", res.get("pass", res.get("ok", False))))
                 mx = res.get("max_residual_mm")
             except Exception as e:  # noqa: BLE001
                 ok, mx = False, f"error {e!r}"
@@ -288,12 +327,101 @@ def _constraint_stats(items: List[Dict[str, Any]], tol: float, consistency_fn=No
             ok = mx <= tol
         n_eval += 1
         n_cons += ok
-        per.append({"id": it["id"], "n_stitches": len(p.stitches), "covered": cov, "consistent": ok, "max_residual_mm": mx,
-                    **{f"n_{t}": k for t, k in g.summary().items()}})
-    return {"n_patterns": n_eval, "type_counts": counts,
+        per.append({"id": it["id"], "n_stitches": len(p.stitches), "covered": cov, "covered_harvested": cov_h,
+                    "consistent": ok, "max_residual_mm": mx, **{f"n_{t}": k for t, k in g.summary().items()}})
+    cov_any = n_cov / n_st if n_st else float("nan")
+    return {"n_patterns": n_eval, "type_counts": counts, "type_provenance_counts": by_prov,
             "type_mean_per_pattern": {t: k / n_eval for t, k in counts.items()} if n_eval else {},
-            "seam_coverage": n_cov / n_st if n_st else float("nan"), "n_stitches": n_st,
-            "self_consistency_rate": n_cons / n_eval if n_eval else float("nan"), "rows": per}
+            "seam_coverage_harvested": n_cov_h / n_st if n_st else float("nan"),
+            "seam_coverage_any": cov_any, "seam_coverage": cov_any, "n_stitches": n_st,
+            "self_consistency_rate": n_cons / n_eval if n_eval else float("nan"), "rows": per, "sleeve_rows": sleeve}
+
+
+def _synthetic_harvest(n: int, backend: str) -> List[Dict[str, Any]]:
+    """Synthetic harvest stand-ins for the smoke test. 'stitch': stitch-derived graphs (legacy stand-in);
+    'none': the no-pygarment fallback (provenance 'derived'; D-001 check: harvested coverage 0);
+    'fake': FakePygarment hooks (the real harvest code path on the stub)."""
+    if backend == "stitch":
+        return list(iter_patterns({"synthetic": {"n": n, "seed": 0}}))
+    from sewable.harvest.reinstantiate import fallback_graph, harvest_design
+    from sewable.harvest.stub import FakePygarment, sample_body, sample_design
+    rng = np.random.default_rng(0)
+    kinds = ("shirt", "gathered_skirt", "dart_skirt")
+    out = []
+    for i in range(n):
+        design, body = sample_design(kinds[i % len(kinds)], rng), sample_body(rng)
+        p, g = harvest_design(design, body, pygarment=FakePygarment(), name=f"syn{i:03d}")
+        if backend == "none":
+            for s in p.stitches:   # the fallback only sees the stored spec: no program intent on the stitches
+                s.type = "unknown"
+            g = fallback_graph(p, design)
+        out.append({"id": p.name, "pattern": p, "graph": g, "meta": {}, "error": None})
+    return out
+
+
+def _pooled_pr(pairs: List[Tuple[ConstraintGraph, ConstraintGraph]], pr_fn, macro_types: Sequence[str]) -> Dict[str, Any]:
+    """Pool per-sample constraint P/R into micro counts (sum tp / sum n) per type and overall, plus the D-002 macro
+    recall over ``macro_types`` (a type without ground truth is listed as nan and left out of the mean)."""
+    tot: Dict[str, List[float]] = {}
+    per_sample = []
+    for pg, gg in pairs:
+        r = pr_fn(pg, gg)
+        for t, v in (r.get("per_type") or {}).items():
+            acc = tot.setdefault(t, [0.0, 0.0, 0.0])
+            acc[0] += float(v.get("tp", 0))
+            acc[1] += float(v.get("n_pred", 0))
+            acc[2] += float(v.get("n_gt", 0))
+        o = r.get("overall", r) if isinstance(r.get("overall"), Mapping) else r
+        per_sample.append(float(o["recall"]) if o.get("recall") is not None else float("nan"))
+    per_type = {t: {"tp": a[0], "n_pred": a[1], "n_gt": a[2], "precision": a[0] / a[1] if a[1] else float("nan"),
+                    "recall": a[0] / a[2] if a[2] else float("nan")} for t, a in sorted(tot.items())}
+    TP, NP, NG = (sum(a[i] for a in tot.values()) for i in range(3))
+    macro = {t: per_type.get(t, {}).get("recall", float("nan")) for t in macro_types}
+    fin = [v for v in macro.values() if np.isfinite(v)]
+    return {"n": len(pairs), "precision": TP / NP if NP else float("nan"), "recall": TP / NG if NG else float("nan"),
+            "recall_sample_mean": float(np.nanmean(per_sample)) if per_sample else float("nan"),
+            "macro_recall": float(np.mean(fin)) if fin else float("nan"), "macro_recall_per_type": macro,
+            "per_type": per_type}
+
+
+def _sleeve_summary(rows: List[Dict[str, Any]], png: Optional[Path] = None) -> Dict[str, Any]:
+    """Distribution of signed sleeve-cap minus armhole length per seam relation type (D-005). A sleeve cap labelled
+    seam_equal with a systematically positive difference means the program's ease was not harvested."""
+    out: Dict[str, Any] = {"n": len(rows)}
+    by: Dict[str, List[float]] = {}
+    for r in rows:
+        by.setdefault(f"{r['relation']}/{r['provenance']}", []).append(float(r["dL_sleeve_minus_body_mm"]))
+    for k, v in sorted(by.items()):
+        a = np.asarray(v)
+        out[k] = {"n": int(a.size), "median_mm": float(np.median(a)), "p05_mm": float(np.percentile(a, 5)),
+                  "p95_mm": float(np.percentile(a, 95)), "frac_abs_gt_1mm": float(np.mean(np.abs(a) > 1.0)),
+                  "frac_abs_gt_3mm": float(np.mean(np.abs(a) > 3.0))}
+    if png is not None and rows:
+        try:
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(figsize=(6, 3.5))
+            for k, v in sorted(by.items()):
+                ax.hist(v, bins=40, alpha=0.6, label=f"{k} (n={len(v)})")
+            ax.set_xlabel("sleeve-side minus body-side seam length (mm)")
+            ax.set_ylabel("seams")
+            ax.legend(fontsize=7)
+            fig.tight_layout()
+            fig.savefig(png, dpi=120)
+            plt.close(fig)
+        except ImportError:
+            pass
+    return out
+
+
+def _trivial_prediction(p: Pattern) -> ConstraintGraph:
+    """D-002 floor: every stitch labelled seam_equal (declared intent erased first), provenance 'predicted' so that
+    constraint_pr scores it like a model output (derived constraints are excluded from scoring)."""
+    q = p.copy()
+    for s in q.stitches:
+        s.type = "unknown"
+    return seam_relations_from_stitches(q, provenance="predicted")
 
 
 def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
@@ -306,9 +434,10 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     # ---- 1. harvesting --------------------------------------------------------------------------------
     harvest_items: List[Dict[str, Any]] = []
     if c.get("synthetic"):
-        harvest_items = list(iter_patterns({"synthetic": {"n": int(c["harvest"].get("n", 20)), "seed": 0}}, run))
-        run.msg("synthetic mode: harvested graphs are stitch-derived stand-ins (provenance 'harvested'), smoke test only")
-        cons_fn = None
+        sb = str(c["harvest"].get("synthetic_backend", "fake"))
+        harvest_items = _synthetic_harvest(int(c["harvest"].get("n", 20)), sb)
+        run.msg(f"synthetic mode: harvest stand-ins from backend '{sb}', smoke test only")
+        cons_fn = run.late("sewable.harvest.consistency", "check_consistency") if sb != "stitch" else None
     else:
         hsrc = c["harvest"].get("source")
         harvest_design = run.late("sewable.harvest.reinstantiate", "harvest_design") if c["harvest"].get("designs_dir") else None
@@ -321,29 +450,46 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
             run.msg("harvest: neither harvest.source (shards) nor harvest.designs_dir + sewable.harvest available; skipped")
     cstats = _constraint_stats(harvest_items, tol, cons_fn)
     rep.write_csv(run.out / "harvest_per_pattern.csv", cstats.pop("rows"))
+    sleeve_rows = cstats.pop("sleeve_rows")
+    rep.write_csv(run.out / "sleeve_cap_residuals.csv", sleeve_rows)
+    cstats["sleeve_cap"] = _sleeve_summary(sleeve_rows, run.out / "sleeve_cap_residuals.png")
     rep.write_json(run.out / "constraint_stats.json", cstats)
 
     # ---- 2. pilot constraint prediction ---------------------------------------------------------------
     pilot = None
     pc = {} if c.get("synthetic") else (c.get("pilot") or {})
+    macro_types = list(c["gates"].get("pilot_macro_types") or E0_DEFAULTS["gates"]["pilot_macro_types"])
     if pc.get("pred") and pc.get("gt"):
         pr_fn = run.late("sewable.gen.metrics", "constraint_pr") or constraint_pr_fallback
         preds = {it["id"]: it for it in iter_patterns(pc["pred"], run)}
         gts = {it["id"]: it for it in iter_patterns(pc["gt"], run)} if preds else {}
         if not preds:
             run.msg("pilot: no predictions loaded; recall gate unknown (not scored as recall 0)")
-        rows = []
+        gts = {k: g for k, g in gts.items() if g["graph"] is not None}
+        rows, pairs, floor_pairs = [], [], []
         for k, g in gts.items():
-            if g["graph"] is None:
-                continue
             pg = preds.get(k, {}).get("graph") or ConstraintGraph()
+            pairs.append((pg, g["graph"]))
+            if g["pattern"] is not None:
+                floor_pairs.append((_trivial_prediction(g["pattern"]), g["graph"]))
             r = pr_fn(pg, g["graph"])
             r = r.get("overall", r) if isinstance(r.get("overall"), Mapping) else r   # gen.metrics nests micro under 'overall'
             rows.append({"id": k, **{m: float(r[m]) if r.get(m) is not None else float("nan") for m in ("precision", "recall", "f1")}})
         if rows:
-            pilot = {"n": len(rows), "precision": float(np.nanmean([r["precision"] for r in rows])),
-                     "recall": float(np.nanmean([r["recall"] for r in rows])), "f1": float(np.nanmean([r["f1"] for r in rows]))}
+            pilot = _pooled_pr(pairs, pr_fn, macro_types)
+            pilot["trivial_floor"] = _pooled_pr(floor_pairs, pr_fn, macro_types) if floor_pairs else None
             rep.write_csv(run.out / "pilot_pr.csv", rows)
+            rep.write_csv(run.out / "pilot_pr_per_type.csv", [
+                {"condition": cond, "type": t, **v} for cond, res in (("clean", pilot), ("trivial_floor", pilot["trivial_floor"]))
+                if res for t, v in res["per_type"].items()])
+            # D-002 perturbed-geometry condition: same GT, predictions of the LoRA trained/tested on perturbed inputs
+            if pc.get("perturbed_pred"):
+                pp = {it["id"]: it for it in iter_patterns(pc["perturbed_pred"], run)}
+                if pp:
+                    pilot["perturbed"] = _pooled_pr([(pp.get(k, {}).get("graph") or ConstraintGraph(), g["graph"])
+                                                     for k, g in gts.items()], pr_fn, macro_types)
+                else:
+                    run.msg("pilot: perturbed_pred given but empty; perturbed condition not scored")
     else:
         run.msg("pilot: no pilot.pred / pilot.gt predictions given (4B fine-tune runs on the cluster); recall gate unknown")
 
@@ -359,6 +505,21 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     census_rows += rows
     summaries["ground_truth"] = census_summary(rows)
     arms = [] if c.get("synthetic") else list(c.get("arms") or [])
+    # D-003: free-form outputs borrow the declared intent of the matched GT seam. GT with declared intent = harvested
+    # graphs (by sample id, else design id), else GT items that carry a graph.
+    gt_lookup: Dict[str, Tuple[Pattern, ConstraintGraph]] = {}
+    for it in list(gt_items) + list(harvest_items):
+        if it["pattern"] is not None and it["graph"] is not None:
+            gt_lookup[str(it["id"])] = (it["pattern"], it["graph"])
+            gt_lookup.setdefault(str(it["id"]).split("__")[0], (it["pattern"], it["graph"]))
+
+    def transferred_rows(pred: Pattern, sid: str, name: str) -> List[Dict[str, Any]]:
+        ref = gt_lookup.get(sid) or gt_lookup.get(sid.split("__")[0])
+        if ref is None:   # no GT counterpart: every seam stays unverifiable (intent_missing)
+            return seam_rows(pred, baseline_graph(pred), name)
+        g, _info = intent_transfer(pred, ref[0], ref[1])
+        return seam_rows(pred, g, name)
+
     if c.get("synthetic"):
         from .fixtures import perturb_pattern
         for sigma in (1.0, 3.0):
@@ -366,7 +527,9 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
             rows = []
             for i, it in enumerate(gt_items):
                 q = perturb_pattern(it["pattern"], sigma, seed=i)
-                rows += seam_rows(q, baseline_graph(q), name)
+                for s in q.stitches:   # a baseline declares no intent
+                    s.type = "unknown"
+                rows += transferred_rows(q, str(it["id"]), name)
             census_rows += rows
             summaries[name] = census_summary(rows)
             summaries[name]["freeform"] = True
@@ -375,7 +538,7 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
         if not items:
             run.msg(f"census arm {arm['name']}: no outputs found, arm skipped")
             continue
-        rows = [r for it in items if it["pattern"] is not None for r in seam_rows(it["pattern"], it["graph"], arm["name"])]
+        rows = [r for it in items if it["pattern"] is not None for r in transferred_rows(it["pattern"], str(it["id"]), arm["name"])]
         census_rows += rows
         summaries[arm["name"]] = census_summary(rows)
         summaries[arm["name"]]["freeform"] = bool(arm.get("freeform", True))
@@ -386,28 +549,52 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     # ---- 4. gates -------------------------------------------------------------------------------------
     G = c["gates"]
     gates = {}
-    cov = cstats["seam_coverage"]
+    cov = cstats["seam_coverage_harvested"]
     gates["harvest_seam_coverage"] = {"value": cov, "threshold": G["harvest_seam_coverage"],
+                                      "seam_coverage_any": cstats["seam_coverage_any"], "basis": "harvested provenance (D-001)",
                                       "status": "unknown" if not np.isfinite(cov) else ("go" if cov >= G["harvest_seam_coverage"] else "no-go")}
+    # D-002: GO needs micro recall AND five-type macro recall on the clean condition; perturbed macro < weak -> weak go
     rc = pilot["recall"] if pilot else float("nan")
-    gates["pilot_recall"] = {"value": rc, "threshold": G["pilot_recall"],
-                             "status": "unknown" if not np.isfinite(rc) else ("go" if rc >= G["pilot_recall"] else "no-go")}
+    mrc = pilot["macro_recall"] if pilot else float("nan")
+    if not (np.isfinite(rc) and np.isfinite(mrc)):
+        st = "unknown"
+    else:
+        st = "go" if (rc >= G["pilot_recall"] and mrc >= G["pilot_macro_recall"]) else "no-go"
+    prc = (pilot or {}).get("perturbed", {}).get("macro_recall", float("nan"))
+    if st == "go" and np.isfinite(prc) and prc < G["pilot_perturbed_weak"]:
+        st = "weak-go"
+    gates["pilot_recall"] = {"value": rc, "threshold": G["pilot_recall"], "macro_recall": mrc,
+                             "macro_threshold": G["pilot_macro_recall"], "macro_types": macro_types,
+                             "macro_recall_per_type": (pilot or {}).get("macro_recall_per_type"),
+                             "trivial_floor_recall": ((pilot or {}).get("trivial_floor") or {}).get("recall"),
+                             "perturbed_macro_recall": prc, "perturbed_weak_threshold": G["pilot_perturbed_weak"],
+                             "status": st}
     gt3 = summaries["ground_truth"].get("frac_plain_gt_3mm", float("nan"))
-    ff = {k: v.get("frac_plain_gt_3mm", float("nan")) for k, v in summaries.items() if v.get("freeform")}
+    # D-003: free-form value = fail fraction among seams whose intent was transferred from the matched GT seam;
+    # the plain-for-all fraction, the unverifiable share and the 1.08-1.10 lower bound are reported next to it
+    ff = {k: v.get("frac_fail_transferred", float("nan")) for k, v in summaries.items() if v.get("freeform")}
     ff_ok = [v for v in ff.values() if np.isfinite(v)]
     if not np.isfinite(gt3) or not ff_ok:
         st = "unknown"
     else:
         st = "go" if (gt3 < G["gt_plain_gt3_max"] and max(ff_ok) >= G["freeform_plain_gt3_min"]) else "no-go"
-    gates["seam_census"] = {"gt_frac_plain_gt3": gt3, "freeform_frac_plain_gt3": ff, "status": st,
-                            "rule": f"some free-form arm >= {G['freeform_plain_gt3_min']} and GT < {G['gt_plain_gt3_max']}"}
+    gates["seam_census"] = {"gt_frac_plain_gt3": gt3, "freeform_frac_fail_transferred": ff, "status": st,
+                            "freeform_frac_plain_gt3_all_plain": {k: v.get("frac_plain_gt_3mm") for k, v in summaries.items() if v.get("freeform")},
+                            "freeform_frac_unverifiable": {k: v.get("frac_unverifiable") for k, v in summaries.items() if v.get("freeform")},
+                            "freeform_frac_unexplainable": {k: v.get("frac_unexplainable") for k, v in summaries.items() if v.get("freeform")},
+                            "rule": f"some free-form arm: transferred-intent fail fraction >= {G['freeform_plain_gt3_min']}; GT plain > 3 mm < {G['gt_plain_gt3_max']} (D-003, D-004)"}
     sts = [g["status"] for g in gates.values()]
-    overall = "no-go" if "no-go" in sts else ("go" if all(s == "go" for s in sts) else "incomplete")
+    if "no-go" in sts:
+        overall = "no-go"
+    elif all(s in ("go", "weak-go") for s in sts):
+        overall = "weak-go" if "weak-go" in sts else "go"   # weak go: 8B training must use the perturbed curriculum
+    else:
+        overall = "incomplete"
     gates["overall"] = overall
     rep.write_json(run.out / "gates.json", gates)
 
     csum_rows = [{"source": k, **{kk: v.get(kk) for kk in ("n_patterns", "n_seams", "n_plain", "frac_plain_gt_1mm",
-                                                           "frac_plain_gt_3mm", "dL_median_mm", "dL_p95_mm", "dL_max_mm",
+                                                           "frac_plain_gt_3mm", "frac_fail_transferred", "frac_unverifiable", "frac_unexplainable", "dL_median_mm", "dL_p95_mm", "dL_max_mm",
                                                            "frac_intent_missing")}} for k, v in summaries.items()]
     gate_rows = [{"gate": k, "status": v["status"], "value": v.get("value", v.get("gt_frac_plain_gt3")),
                   "threshold": v.get("threshold", v.get("rule"))} for k, v in gates.items() if isinstance(v, dict)]

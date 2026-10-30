@@ -60,7 +60,14 @@ formats).
   **T2 pass** (primary endpoint): no T2 fail, and T2 actually evaluated.
 - **Seam census**: per stitch both sew-line arc lengths, |ΔL|, declared intent (graph relation, else `stitch.type`,
   else `plain` flagged `intent_missing`; never inferred from the measured ratio), status under CONVENTIONS §4;
-  summary = distribution of plain-seam |ΔL|, fractions > 1 mm and > 3 mm.
+  summary = distribution of plain-seam |ΔL|, fractions > 1 mm and > 3 mm. Each row carries `intent_source` =
+  `declared | gt_match | unmatched`. **Free-form baselines (D-003)**: `sewability.intent_transfer` maps each
+  predicted stitch onto a GT stitch with the stitch-F1 matching (Hungarian panels + edges, centroid-aligned
+  Chamfer) and borrows the GT's declared relation (provenance `derived`, `meta.source='gt_match'`; the ease/gather
+  long side follows the edge map, never the measured lengths); unmatched stitches stay `seam_equal` with
+  `intent_missing`. `transfer_census_summary` reports per arm `frac_unverifiable` (no declared intent, no GT match),
+  **`frac_fail_transferred`** (main number: §4 fail share among GT-matched seams; gate `freeform_plain_gt3_min`)
+  and `frac_unexplainable` (share with 1.08 < long/short < 1.10, a lower bound no intent explains; never sets intent).
 
 ## 3. Manufacturability index (`index.py`)
 A layered **diagnostic, not a scalar**: `format` (T0 hard, T3 hard when evaluated, compiled provenance census),

@@ -9,6 +9,14 @@ else from ``stitch.type``; never inferred from the measured ratio, CONVENTIONS �
 CONVENTIONS §4 thresholds. Plain seams (seam_equal, or plain/unknown stitches) are summarised as the distribution
 of |ΔL| and the fractions beyond 1 mm and 3 mm. This is the instrument of the E0 go criterion "free-form
 generators show ≥ 10 % of plain seams beyond 3 mm while ground truth shows < 2 %".
+
+Intent transfer (D-003): free-form baselines declare no intent, so ``baseline_graph`` labels every seam
+``seam_equal`` and an eased sleeve cap would count as a plain failure. :func:`intent_transfer` maps each predicted
+stitch onto a GT stitch with the E1 matching (Hungarian panels + edges on centroid-aligned Chamfer,
+``metrics.match_panels`` / ``metrics.match_edges``, as in stitch F1) and copies the GT's DECLARED relation
+(provenance ``derived``, ``meta.source = 'gt_match'``). The measured ratio never chooses the relation or its
+orientation. Every row carries ``intent_source`` in ``declared | gt_match | unmatched``;
+:func:`transfer_census_summary` gives the three D-003 numbers.
 """
 from __future__ import annotations
 
@@ -16,15 +24,17 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from sewable.core import ConstraintGraph, Pattern, EASE_STRICT, GATHER_MIN
+from sewable.core import Constraint, ConstraintGraph, Pattern, EASE_STRICT, GATHER_MIN, seam_relations_from_stitches
 
 __all__ = ["PLAIN_PASS_MM", "PLAIN_FAIL_MM", "seam_rows", "seam_census", "census_summary", "t2_proxy",
+           "intent_transfer", "transfer_census_summary",
            "seam_relation_residuals", "report_items", "level_status", "spr_from_report", "t2_from_report",
            "aggregate_spr", "run_sewcheck"]
 
 PLAIN_PASS_MM = 1.0   # CONVENTIONS §4: plain |ΔL| <= 1 mm pass
 PLAIN_FAIL_MM = 3.0   # <= 3 mm warn, > 3 mm fail
 EASE_LOOSE = 0.08
+UNDECLARED_PROVENANCE = ("derived", "configured", "unknown")   # filled at export time, not a declaration (§8.2)
 HIST_EDGES_MM = [0.0, 0.1, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 50.0, float("inf")]
 LEVELS = ("T0", "T1", "T2", "T2g", "T3", "T4", "T5")
 
@@ -41,21 +51,44 @@ def _relation_for(graph: Optional[ConstraintGraph], a, b):
         return None
 
 
+def _intent_source(c: Optional[Constraint], stitch: Any) -> str:
+    """'declared' | 'gt_match' | 'unmatched' for one stitch and its seam relation (or None).
+
+    A relation copied by :func:`intent_transfer` is ``gt_match``. A relation flagged ``intent_missing`` or
+    ``source='unmatched'``, and a derived / configured / unknown relation over an undeclared stitch (``baseline_graph``
+    labels such seams seam_equal by default), are ``unmatched``. Without a relation a declared ``stitch.type`` counts."""
+    declared_type = getattr(stitch, "type", "unknown") in ("plain", "ease", "gather")
+    if c is None:
+        return "declared" if declared_type else "unmatched"
+    if c.meta.get("source") == "gt_match":
+        return "gt_match"
+    if c.meta.get("intent_missing") or c.meta.get("source") == "unmatched":
+        return "unmatched"
+    if c.provenance in UNDECLARED_PROVENANCE and not declared_type:
+        return "unmatched"
+    return "declared"
+
+
 def seam_rows(pattern: Pattern, graph: Optional[ConstraintGraph] = None, source: str = "",
               ease_r_max: float = EASE_STRICT) -> List[Dict[str, Any]]:
-    """One row per stitch: lengths, |ΔL|, declared intent and its source, CONVENTIONS §4 status."""
+    """One row per stitch: lengths, |ΔL|, declared intent and its source, CONVENTIONS §4 status.
+
+    ``intent_source`` is ``declared | gt_match | unmatched`` (D-003, :func:`_intent_source`); ``intent_from`` keeps
+    the detailed origin (``graph:<provenance>``, ``stitch:<intent_source>``, ``missing``, ``invalid_ref``)."""
     rows = []
     for k, s in enumerate(pattern.stitches):
         row: Dict[str, Any] = {"source": source, "pattern": pattern.name, "stitch": k,
                                "a": f"{s.a[0]}:{s.a[1]}", "b": f"{s.b[0]}:{s.b[1]}", "same_panel": s.a[0] == s.b[0]}
+        c = _relation_for(graph, s.a, s.b)
+        isrc = _intent_source(c, s)
         try:
             La, Lb = float(pattern.edge(s.a).length()), float(pattern.edge(s.b).length())
         except (KeyError, IndexError) as e:
             row.update({"La_mm": np.nan, "Lb_mm": np.nan, "dL_mm": np.nan, "ratio": np.nan, "intent": "invalid",
-                        "intent_source": "invalid_ref", "status": "fail", "error": repr(e)})
+                        "intent_source": isrc, "intent_from": "invalid_ref", "status": "fail",
+                        "intent_missing": isrc == "unmatched", "error": repr(e)})
             rows.append(row)
             continue
-        c = _relation_for(graph, s.a, s.b)
         if c is not None:
             intent = {"seam_equal": "plain", "ease": "ease", "gather": "gather"}[c.type]
             src = f"graph:{c.provenance}"
@@ -78,9 +111,9 @@ def seam_rows(pattern: Pattern, graph: Optional[ConstraintGraph] = None, source:
         else:  # gather
             status = "pass" if ratio >= GATHER_MIN - 1e-9 else "fail"
             resid = abs(hi - r_decl * lo) if np.isfinite(r_decl) else np.nan
-        row.update({"La_mm": La, "Lb_mm": Lb, "dL_mm": dL, "ratio": ratio, "intent": intent, "intent_source": src,
-                    "declared_r": r_decl, "residual_mm": resid, "status": status,
-                    "intent_missing": src == "missing"})
+        row.update({"La_mm": La, "Lb_mm": Lb, "dL_mm": dL, "ratio": ratio, "intent": intent, "intent_source": isrc,
+                    "intent_from": src, "declared_r": r_decl, "residual_mm": resid, "status": status,
+                    "intent_missing": isrc == "unmatched"})
         rows.append(row)
     return rows
 
@@ -112,7 +145,99 @@ def census_summary(rows: Sequence[Mapping[str, Any]], thresholds: Sequence[float
              for rs in pats.values()]
     out["frac_patterns_any_plain_gt_3mm"] = float(np.mean(np.array(worst) > PLAIN_FAIL_MM)) if worst else float("nan")
     out["frac_patterns_seam_fail"] = float(np.mean([any(r.get("status") == "fail" for r in rs) for rs in pats.values()])) if pats else float("nan")
+    out.update(transfer_census_summary(rows))
     return out
+
+
+def transfer_census_summary(rows: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+    """The three D-003 numbers for one arm's :func:`seam_rows` (graph from :func:`intent_transfer`).
+
+    * ``frac_unverifiable``: share of seams with no declared intent and no matched GT seam (``unmatched``).
+    * ``frac_fail_transferred`` (main number; gate ``freeform_plain_gt3_min``): among ``gt_match`` seams, the share
+      whose CONVENTIONS §4 status under the borrowed relation is ``fail``. NaN when no seam was matched.
+    * ``frac_unexplainable``: share of seams with 1.08 < long/short < 1.10 (beyond loose ease, short of a gather),
+      a lower bound no declared intent can explain. Reported only; it never sets intent (CONVENTIONS §3).
+    """
+    n = len(rows)
+    src = [r.get("intent_source") for r in rows]
+    tr = [r for r in rows if r.get("intent_source") == "gt_match"]
+    ratio = np.array([r.get("ratio", np.nan) for r in rows], dtype=float)
+    fin = ratio[np.isfinite(ratio)]
+    return {
+        "n_declared": src.count("declared"), "n_gt_match": len(tr), "n_unmatched": src.count("unmatched"),
+        "frac_unverifiable": src.count("unmatched") / n if n else float("nan"),
+        "frac_fail_transferred": float(np.mean([r.get("status") == "fail" for r in tr])) if tr else float("nan"),
+        "frac_warn_transferred": float(np.mean([r.get("status") == "warn" for r in tr])) if tr else float("nan"),
+        "frac_unexplainable": float(np.mean((fin > EASE_LOOSE) & (fin < GATHER_MIN))) if fin.size else float("nan"),
+    }
+
+
+def intent_transfer(pred_pattern: Pattern, gt_pattern: Pattern, gt_graph: Optional[ConstraintGraph] = None,
+                    pred_graph: Optional[ConstraintGraph] = None, matching: Optional[Mapping[str, Any]] = None,
+                    align: str = "centroid", panel_max_cost_mm: Optional[float] = None,
+                    edge_max_cost_mm: Optional[float] = None) -> Tuple[ConstraintGraph, Dict[str, Any]]:
+    """Seam relations for ``pred_pattern`` borrowed from the matched GT seams (D-003).
+
+    Panels and edges are matched exactly as for stitch F1 (``metrics.match_panels`` + ``metrics.match_edges``;
+    ``matching`` may be a precomputed ``panel_iou_cd`` result or its ``["matching"]``). A predicted stitch whose two
+    edges map onto the two edges of a GT stitch with a declared relation gets a copy of that relation (type and
+    args, provenance ``derived``, ``meta.source='gt_match'``); for ease / gather the GT's long / gathered side ``a``
+    is carried to the predicted edge it maps from, never chosen by measured length. A relation the method itself
+    declared in ``pred_graph`` is kept (``declared``). Every other stitch gets ``seam_equal`` with
+    ``meta.intent_missing=True``, ``meta.source='unmatched'``. ``gt_graph`` defaults to the GT's stitch-derived graph.
+
+    Returns (graph, info) with info = {n_stitches, n_declared, n_gt_match, n_unmatched, per_stitch, matching}."""
+    from .metrics import match_edges, match_panels
+
+    if gt_graph is None:
+        gt_graph = seam_relations_from_stitches(gt_pattern, provenance="derived")
+    if matching is None:
+        matching = match_panels(pred_pattern, gt_pattern, align=align, max_cost_mm=panel_max_cost_mm)
+    elif "matching" in matching:
+        matching = matching["matching"]
+    emap: Dict[Tuple[str, int], Tuple[str, int]] = {}
+    for pn, gn, _ in matching["pairs"]:
+        for ei, gj in match_edges(pred_pattern.panels[pn], gt_pattern.panels[gn], align, edge_max_cost_mm).items():
+            emap[(pn, ei)] = (gn, gj)
+    gt_stitch = {frozenset([tuple(s.a), tuple(s.b)]): s for s in gt_pattern.stitches}
+
+    g = ConstraintGraph(meta={"source": "intent_transfer", "decision": "D-003", "gt": gt_pattern.name,
+                              "pred": pred_pattern.name})
+    per: List[Dict[str, Any]] = []
+    for k, s in enumerate(pred_pattern.stitches):
+        a, b = tuple(s.a), tuple(s.b)
+        rec: Dict[str, Any] = {"stitch": k, "gt": None, "gt_constraint": None}
+        own = _relation_for(pred_graph, a, b)
+        if own is not None and _intent_source(own, s) == "declared":
+            c = Constraint(own.type, dict(own.args), own.provenance, own.weight, own.soft, own.id,
+                           {**own.meta, "source": "declared", "stitch": k})
+            rec.update(source="declared", type=c.type)
+            g.add(c)
+            per.append(rec)
+            continue
+        ga, gb = emap.get(a), emap.get(b)
+        gc = _relation_for(gt_graph, ga, gb) if ga is not None and gb is not None else None
+        if gc is not None and _intent_source(gc, gt_stitch.get(frozenset([ga, gb]))) != "declared":
+            gc = None   # the GT itself declares no intent here: nothing to borrow
+        if gc is not None:
+            args = dict(gc.args)
+            # side correspondence through the edge map: the pred edge mapped onto the GT's `a` becomes `a`
+            args["a"], args["b"] = (a, b) if tuple(gc.args["a"]) == ga else (b, a)
+            c = Constraint(gc.type, args, "derived", meta={"source": "gt_match", "gt_id": gc.id,
+                                                            "gt_edges": [list(ga), list(gb)], "stitch": k})
+            rec.update(source="gt_match", type=c.type, gt=[list(ga), list(gb)], gt_constraint=gc.id)
+        else:
+            c = Constraint("seam_equal", {"a": a, "b": b}, "derived",
+                           meta={"source": "unmatched", "intent_missing": True, "stitch": k})
+            rec.update(source="unmatched", type="seam_equal",
+                       reason="edge_unmatched" if ga is None or gb is None else "no_declared_gt_seam")
+        c.id = f"d:{k}"
+        g.add(c)
+        per.append(rec)
+    srcs = [r["source"] for r in per]
+    info = {"n_stitches": len(per), "n_declared": srcs.count("declared"), "n_gt_match": srcs.count("gt_match"),
+            "n_unmatched": srcs.count("unmatched"), "per_stitch": per, "matching": matching}
+    return g, info
 
 
 def seam_census(patterns: Iterable[Any], graphs: Optional[Iterable[Optional[ConstraintGraph]]] = None,

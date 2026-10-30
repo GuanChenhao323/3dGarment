@@ -65,8 +65,57 @@ class E0SpikeTest(_Tmp):
                                      {"name": "missing", "dir": str(self.d / "nope"), "loader": "sewformer"}]})
         self.assertEqual(r["pilot"]["recall"], 1.0)
         self.assertEqual(r["census"]["aipparel"]["frac_plain_gt_3mm"], 0.4)   # side seam + armhole share the moved vertex
-        self.assertEqual(r["gates"]["overall"], "go")
+        # D-003: intent transferred from the harvested GT seam; the same two seams fail
+        self.assertEqual(r["census"]["aipparel"]["frac_fail_transferred"], 0.4)
+        self.assertEqual(r["census"]["aipparel"]["frac_unverifiable"], 0.0)
+        self.assertEqual(r["gates"]["seam_census"]["status"], "go")
+        # D-002: this GT has no ease/gather/mirror/dart/dimension, so the macro half of the pilot gate cannot be judged
+        self.assertEqual(r["gates"]["pilot_recall"]["status"], "unknown")
+        self.assertEqual(r["gates"]["overall"], "incomplete")
         self.assertTrue(any("not found" in m for m in r["messages"]))
+
+    def test_d001_coverage_counts_harvested_only(self):
+        r = P.run_e0_spike({"synthetic": True, "out_dir": str(self.d / "e0n"), "harvest": {"n": 6, "synthetic_backend": "none"},
+                            "gt": {"n": 3}})
+        cs = r["constraint_stats"]
+        self.assertEqual(cs["seam_coverage_harvested"], 0.0)
+        self.assertEqual(cs["seam_coverage_any"], 1.0)
+        self.assertEqual(r["gates"]["harvest_seam_coverage"]["status"], "no-go")
+        r = P.run_e0_spike({"synthetic": True, "out_dir": str(self.d / "e0f"), "harvest": {"n": 6, "synthetic_backend": "fake"},
+                            "gt": {"n": 3}})
+        cs = r["constraint_stats"]
+        self.assertGreaterEqual(cs["seam_coverage_harvested"], 0.9)
+        self.assertEqual(set(cs["type_provenance_counts"]["ease"]), {"harvested"})
+        self.assertGreater(cs["sleeve_cap"]["n"], 0)
+        self.assertTrue((Path(r["out_dir"]) / "sleeve_cap_residuals.csv").exists())
+
+    def test_d002_double_gate_trivial_floor_and_perturbed(self):
+        items = P._synthetic_harvest(6, "fake")
+        hdir, weak = self.d / "h", self.d / "weak"
+        hdir.mkdir()
+        weak.mkdir()
+        from sewable.core import ConstraintGraph
+        for it in items:
+            it["pattern"].save(hdir / f"{it['id']}.pattern.json")
+            it["graph"].save(hdir / f"{it['id']}.constraints.json")
+            it["pattern"].save(weak / f"{it['id']}.pattern.json")
+            seams = ConstraintGraph()      # a predictor that only gets the plain seams right
+            for c in it["graph"].constraints:
+                if c.type == "seam_equal":
+                    seams.add(c)
+            seams.save(weak / f"{it['id']}.constraints.json")
+        base = {"harvest": {"source": {"dir": str(hdir), "loader": "ours"}}, "gt": {"spec_dir": str(self.d / "none")}}
+        r = P.run_e0_spike({**base, "out_dir": str(self.d / "a"),
+                            "pilot": {"pred": {"dir": str(hdir)}, "gt": {"dir": str(hdir)}}})
+        g = r["gates"]["pilot_recall"]
+        self.assertEqual(g["status"], "go")
+        self.assertEqual(g["macro_recall"], 1.0)
+        self.assertLess(g["trivial_floor_recall"], g["value"])     # all-seam_equal floor misses ease/gather/mirror/...
+        r = P.run_e0_spike({**base, "out_dir": str(self.d / "b"),
+                            "pilot": {"pred": {"dir": str(hdir)}, "gt": {"dir": str(hdir)}, "perturbed_pred": {"dir": str(weak)}}})
+        self.assertEqual(r["gates"]["pilot_recall"]["status"], "weak-go")
+        r = P.run_e0_spike({**base, "out_dir": str(self.d / "c"), "pilot": {"pred": {"dir": str(weak)}, "gt": {"dir": str(hdir)}}})
+        self.assertEqual(r["gates"]["pilot_recall"]["status"], "no-go")     # micro may pass, five-type macro fails
 
     def test_missing_pilot_predictions_is_unknown_not_nogo(self):
         r = P.run_e0_spike({"out_dir": str(self.d / "e0"), "pilot": {"pred": {"dir": str(self.d / "x")}, "gt": {"dir": str(self.d / "y")}},
