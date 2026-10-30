@@ -210,3 +210,24 @@ class D016SplitTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MultiHarvestDirTest(unittest.TestCase):
+    """build_shards reads several harvest runs (one per batch) as one source."""
+
+    def test_list_equals_single(self):
+        import shutil
+        import tempfile
+        from sewable.harvest.dataset import build_shards
+        from sewable.harvest.reinstantiate import harvest_directory
+        from sewable.harvest.stub import write_fake_gcd
+        tmp = Path(tempfile.mkdtemp(prefix="sewable_multi_"))
+        try:
+            write_fake_gcd(tmp / "gcd", n_designs=6, n_random_bodies=2, seed=0)
+            h = harvest_directory(tmp / "gcd", tmp / "h_all", pygarment="fake")
+            self.assertEqual(h["n_errors"], 0)
+            one = build_shards(tmp / "gcd", tmp / "s1", {"harvested_dir": str(tmp / "h_all")})
+            two = build_shards(tmp / "gcd", tmp / "s2", {"harvested_dir": [str(tmp / "h_all")]})
+            self.assertEqual(one["per_split"], two["per_split"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)

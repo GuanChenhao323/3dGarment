@@ -62,7 +62,7 @@ DEFAULT_SPLIT_CFG: Dict[str, Any] = {
     "pygarment": "auto",            # auto | pygarment | fake | none
     "workers": 1,
     "tol_mm": 0.5,
-    "harvested_dir": None,          # reuse harvest_directory outputs (harvest_index.jsonl) instead of re-harvesting
+    "harvested_dir": None,          # reuse harvest_directory outputs (one dir or a list) instead of re-harvesting
     "require_consistent": False,    # drop garments whose consistency check fails
 }
 
@@ -267,10 +267,14 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
     out = Path(out_dir)
     (out / "shards").mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    hdir = Path(cfg["harvested_dir"]) if cfg["harvested_dir"] else None
-    listed_q = _listed_quarantine(hdir)
-    if hdir is not None:
-        source: Iterable[Dict[str, Any]] = _iter_from_index(hdir)
+    # harvested_dir may list several harvest runs (e.g. one per GCD batch); ids are unique across them (D-012)
+    hd = cfg["harvested_dir"]
+    hdirs = [Path(h) for h in (hd if isinstance(hd, (list, tuple)) else [hd])] if hd else []
+    listed_q: Dict[str, str] = {}
+    for h in hdirs:
+        listed_q.update(_listed_quarantine(h))
+    if hdirs:
+        source: Iterable[Dict[str, Any]] = (line for h in hdirs for line in _iter_from_index(h))
     else:
         source = iter_harvest(spec_dir, None, int(cfg["workers"]), pygarment=cfg["pygarment"], tol_mm=float(cfg["tol_mm"]))
 
