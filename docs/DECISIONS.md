@@ -204,3 +204,81 @@ counts 196 patterns out of 200; the per-family breakdown of the 6 % uncovered st
 4. The server XPBD tolerance failure (strain p95 0.1026) is logged for the pipeline owner; the tolerance is not
    loosened silently.
 Next status report Friday 6 Nov.
+
+---
+
+# Review of the harvest 0.2.0 commits (supervisor, 2026-10-30, after 00b8e26)
+
+D-007..D-010 landed as specified (relative gate, GT-projected arm, de-leaked split, quarantine machinery,
+geometry-only target). Coverage 0.940 -> 1.000 by walking deep-copied panels, and the pre-rename GarmentCode commit
+78243a8 was found within the half-day cap (D-009 done). Three findings in `docs/harvest.md` need rulings before the
+full harvest runs.
+
+## D-011 The 49 vertex-deviation garments are not yet proven mislabelled; quarantine them only on an edge-level test
+- **Date**: 2026-10-30.
+- **Problem**: `harvest.md` reports that the D-009 separating test "failed" because mirror relations > 0.5 mm are
+  15.6 % in the 49 vs 1.9 % in the 144, and all 49 were quarantined (56/200 = 28 % lost, concentrated in sleeved
+  garments). A mirror relation is evaluated on the stored geometry by reflecting panel_a onto panel_b with
+  nearest-neighbour matching, so its residual does not depend on edge-index alignment. A left/right sleeve
+  asymmetry in the stored data (the same non-determinism of the curve-projection optimiser that makes the re-run
+  differ) would give exactly this signal while every edge-level label is correct. Mirror residual is therefore a
+  family-A observation, not a label-misalignment test.
+- **Decision**: (1) Run the separating test on the edge-level types only (`seam_equal`, `ease`, `gather`, `dart`,
+  `dimension`): residual distributions of the 49 vs the 144 per type. If they agree (same median, p95 within
+  0.5 mm), the 49 are **kept** with the D-009 flag and their mirror residuals are counted under family A ("stored
+  left/right asymmetry"). If seam-type residuals are worse, quarantine stays. (2) For the mirror relations > 0.5 mm
+  in the 49, check whether `panel_b == reflect(panel_a)` holds in the **re-run** geometry; if it holds there and
+  not in the stored data, the program declares the mirror and the stored data breaks it (family A); if it fails in
+  the re-run too, the mirror hook captured a non-exact copy and the relation needs `meta.mirror_inexact`. (3) The
+  quarantine is reported stratified by garment family in every harvest summary. The 7 topology-changed garments stay
+  quarantined.
+- **Rationale**: 28 % loss biased toward sleeves is the outcome D-009 rejected as option (b); it is acceptable only
+  if labels are actually wrong, and the test that was run cannot show that.
+- **Affected**: `sewable/harvest/reinstantiate.py` (`QUARANTINE_VERTEX_DEV` gated on the edge-level test),
+  `harvest_summary.json` (per-family quarantine table), `reports/e0_spike.md`.
+- **Verification**: the two per-type tables (49 vs 144) in the 6 Nov report; mirror check (2) counts.
+
+## D-012 Harvest outputs are keyed by batch and body folder, not by design id alone
+- **Date**: 2026-10-30.
+- **Problem**: `harvest.md` notes `n_dir_ambiguous`: a design id that exists in several batches (3,179 ids in
+  batches 12/13) writes the same `<id>.pattern.json` into `harvest_out`, and the content is whichever batch was
+  written last. The de-leaked split removes 612 of them, but the remaining duplicates still collide and the shard
+  builder cannot tell which batch a file came from.
+- **Decision**: output file stem = `<batch>__<body_folder>__<design_id>` (e.g.
+  `garments_5000_12__default_body__<id>`); `harvest_index.jsonl` carries `batch`, `body_folder`, `design_id`,
+  `body_id` as separate fields; `build_shards` uses the batch kept by `load_official_split`. Nothing is overwritten
+  silently; a pre-existing file with the same stem is an error unless `--overwrite`.
+- **Affected**: `sewable/harvest/reinstantiate.py` (`harvest_directory` naming), `dataset.py`, `docs/harvest.md` §API,
+  `configs/harvest.yaml`.
+- **Verification**: `n_dir_ambiguous == 0` after re-harvesting the pilot; a unit test with two batches sharing an id.
+
+## D-013 Program-level interface mismatches: trace the generating design parameter, never relabel by measured ratio
+- **Date**: 2026-10-30.
+- **Problem**: `harvest.md` shows that most family-B residuals are **program mismatches**: pygarment's
+  `StitchingRule` compares the two interfaces' projected lengths, only warns above 3 mm, and pairs edges by
+  length fraction (SkirtLevels tiers reach −709 mm in the program itself). On matched garments only 2 of 3,793
+  seam relations exceed 5 mm without a program mismatch > 3 mm. So family B is not a harvest resolution error but
+  a seam the program sews proportionally without declaring a ruffle: a de facto gather whose ratio lives in design
+  parameters (tier widths), not in the interface. Labelling it `seam_equal` and training on it would teach the
+  generator to declare equality on a 700 mm mismatch, and the solver would then shrink the tier by 700 mm.
+  Setting `gather(r)` from the measured ratio would break iron rule 1.
+- **Decision**: for every seam relation with `|program_mismatch_mm| > 3 mm`: (1) harvest follows the
+  `TrackedFloat` lineage of both interface lengths; if the ratio is explained by design parameters (e.g.
+  `design.levels.*` widths, a declared tier ratio), emit `gather(r = expr)` or `ease(r_max = expr)` with provenance
+  `harvested`, `meta.lineage` naming the parameters and `meta.declared_via = 'program_geometry'` (the relation is
+  declared by the program's construction, not read off the stored geometry); (2) if no parameter lineage explains
+  it, keep `seam_equal` (the program's literal declaration) with `meta.program_mismatch_mm` and
+  `meta.intent_uncertain = True`, and `gen.data` **excludes** such relations from training targets (counted in the
+  SFT stats) while SewCheck still evaluates them as declared; (3) the E0 taxonomy becomes A (stored geometry off
+  the declaration by 0.5–3 mm), B1 (program-declared mismatch > 3 mm, resolved by lineage), B2 (harvest resolution
+  error, now expected near zero), each with counts per family. Relation type is never chosen from the measured or
+  the projected ratio alone.
+- **Rationale**: the thesis is that the rules live in the program; when the program expresses a gather through tier
+  widths instead of a ruffle coefficient, harvesting the width parameters is still harvesting the program. What the
+  program does not express anywhere is not a label, and excluding it from targets is the only move that respects
+  rule 1 without poisoning training.
+- **Affected**: `sewable/harvest/hooks.py` (lineage on interface lengths), `reinstantiate.py`, `sewable/gen/data.py`
+  (target filter), `docs/harvest.md`, `reports/e0_spike.md` (A / B1 / B2 table).
+- **Verification**: SkirtLevels pilot garments get `gather` relations with lineage and residual < 0.5 mm on the stored
+  geometry; the count of `intent_uncertain` relations and their share of training targets in the 6 Nov report;
+  `grep` that no code path sets a relation type from a ratio.
