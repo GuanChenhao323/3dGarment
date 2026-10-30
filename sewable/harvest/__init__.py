@@ -13,6 +13,6 @@ Public API (docs/INTERFACES.md, section "harvest"):
     dataset:       build_shards, assign_split, check_split_hygiene
     stub:          FakePygarment, write_fake_gcd
 """
-HARVEST_VERSION = "0.1.0"
+HARVEST_VERSION = "0.1.1"
 
 __all__ = ["HARVEST_VERSION"]

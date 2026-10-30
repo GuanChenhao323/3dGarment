@@ -25,7 +25,7 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
-from ..core.constraints import ConstraintGraph, seam_relations_from_stitches
+from ..core.constraints import GATHER_MIN, ConstraintGraph, seam_relations_from_stitches
 from ..core.pattern import Pattern, load_garmentcode
 from . import HARVEST_VERSION
 from .consistency import check_consistency
@@ -173,9 +173,15 @@ def fallback_graph(pattern: Pattern, design: Optional[Dict[str, Any]] = None, to
             s.type, s.intent_source = "plain", "program-heuristic"
             continue
         match = [(p, f) for (p, f) in factors if abs(ratio - f) / f <= tol]
-        if match:
+        if match and match[0][1] >= 1.0 + GATHER_MIN - 1e-9:
             s.type, s.intent_source = "gather", "program-heuristic"
             s.meta["ratio"], s.meta["declared_param"] = match[0][1], match[0][0]
+        elif match:
+            # a declared ruffle below the gather minimum is ease, as in the hook path (docs/harvest.md table);
+            # labelling it gather raised ConstraintError and lost 13/200 GCD garments
+            s.type, s.intent_source = "ease", "program-heuristic"
+            s.meta["r_max"], s.meta["declared_param"] = match[0][1] - 1.0, match[0][0]
+            s.meta["ruffle_below_gather_min"] = match[0][1]
         else:
             s.type, s.intent_source = "unknown", "none"
             s.meta["unexplained_ratio"] = ratio
@@ -200,7 +206,8 @@ def fallback_graph(pattern: Pattern, design: Optional[Dict[str, Any]] = None, to
 # ---------------------------------------------------------------------------------------------
 def find_garment_dirs(spec_dir: Union[str, Path]) -> List[Path]:
     out = set()
-    for dirpath, _dirs, files in os.walk(spec_dir):
+    # followlinks: pilot subsets are symlink trees into the read-only shared dataset (scripts/make_pilot_subset.py)
+    for dirpath, _dirs, files in os.walk(spec_dir, followlinks=True):
         if any(f.endswith("_specification.json") for f in files):
             out.add(Path(dirpath))
     return sorted(out)

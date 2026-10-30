@@ -240,7 +240,9 @@ def track_design(design: Any, _path: Tuple[str, ...] = ()) -> Any:
     if isinstance(design, dict):
         if "v" in design and not isinstance(design["v"], dict):
             out = dict(design)
-            if _is_number(design["v"]):
+            # integers are counts / indices in GarmentCode programs (range(n), list indexing): tracking them as a
+            # float subclass raised "'TrackedFloat' object cannot be interpreted as an integer" on 14/200 GCD designs
+            if _is_number(design["v"]) and not isinstance(design["v"], int):
                 out["v"] = TrackedFloat(design["v"], design_expr(_path), {("design", ".".join(_path))})
             return out
         return {k: track_design(v, _path + (str(k),)) for k, v in design.items()}
