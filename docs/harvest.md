@@ -63,7 +63,7 @@ from sewable.harvest.hooks import TARGETS, HarvestRecorder, install_hooks, unins
 from sewable.harvest.reinstantiate import harvest_design, harvest_garment_dir, harvest_directory, iter_harvest, \
     fallback_graph, find_garment_dirs, declared_ruffle_factors
 from sewable.harvest.consistency import check_consistency, residual
-from sewable.harvest.dataset import build_shards, assign_split, sample_split, check_split_hygiene
+from sewable.harvest.dataset import build_shards, assign_split, sample_split, check_split_hygiene, split_overlap, \n    load_official_split, batch_and_design
 from sewable.harvest.stub import FakePygarment, write_fake_gcd, sample_design, sample_body, NEUTRAL_BODY
 ```
 * `harvest_design(design, body, *, pygarment=None, name=..., fill_uncovered=True) -> (Pattern, ConstraintGraph)`.
@@ -77,10 +77,35 @@ from sewable.harvest.stub import FakePygarment, write_fake_gcd, sample_design, s
   `coverage` (stitches with any seam relation), `coverage_harvested`, `structural_problems`
   (`validate_against`), `failed_ids`, `max_residual_mm`.
 * `build_shards(spec_dir, out_dir, split_cfg)` writes `shards/<split>-<k>.jsonl` (lines exactly
-  `{id, design_id, body_id, pattern, constraints, split}`), `splits.json` and `stats.json`. Split rule:
-  design split = sha1(seed:design id), and body split = sha1(seed:body id) for non-shared bodies. A sample
-  whose two splits disagree is dropped and listed in `splits.json.dropped`. The neutral body
-  (`default_body/`) is shared by all designs and exempt. `leak_check` must be `[]`.
+  `{id, design_id, body_id, pattern, constraints, split}`), `splits.json` and `stats.json`. Two split modes
+  (`split_cfg.mode`):
+  * `official_deleaked` (D-008, the main split; `configs/harvest.yaml`). `split_cfg.official_split` is
+    `GarmentCodeData_v2_official_train_valid_test_data_split.json` (`{training, validation, test}` ->
+    train/val/test; it lists `garments_5000_<k>/default_body/<design_id>` paths only).
+    `load_official_split(path)` de-leaks it: a design id listed in more than one split is removed from all of
+    them (`splits.json.removed`, entries `{design_id, splits, reason: "cross_split_design_id"}`; 612 ids on the
+    real file, from batches 12/13). A design id listed twice in one split keeps the first path in sorted order,
+    and the others go to `splits.json.duplicates` (`{design_id, split, path, kept}`). Only garments from the kept
+    batch (`batch_and_design(path)`: the folder above `default_body/` / `random_body/`) are sharded. A
+    `random_body/<id>` garment takes the split of its design id. Garments whose design is not in the file go to
+    `splits.json.not_in_official_split`, and garments of removed designs are only counted. When the harvest index
+    has no `dir` field, the folders are recovered by walking `spec_dir` (`stats.n_dir_recovered`).
+    `n_dir_ambiguous` counts samples whose id exists in several batches; their harvested files collide in
+    `harvest_out` (same `<id>.pattern.json`), so the content is whichever batch was written last.
+  * `hash` (default for API callers and tests): design split = sha1(seed:design id), and body split =
+    sha1(seed:body id) for non-shared bodies. A sample whose two splits disagree is dropped and listed in
+    `splits.json.dropped`.
+  In both modes the neutral body (`default_body/`) is shared by all designs and exempt from body hygiene.
+  `check_split_hygiene` (`leak_check`) must be `[]`, and `split_overlap` (`overlap`) must be
+  `{design_overlap: 0, body_overlap: 0}`. Random bodies are per-garment measurement hashes, so official-mode body
+  overlap is reported, not enforced.
+  D-009: a garment with a string `quarantined` (index line, pattern meta or graph meta), or whose id is listed in
+  `<harvested_dir>/harvest_summary.json.quarantined`, is left out of the shards and listed in
+  `splits.json.quarantined` (`{id, design_id, body_id, reason}`). Garments with `reinstantiation.match == false`
+  and no quarantine are kept with their meta unchanged.
+  `stats.json` has `mode`, `per_split`, `per_split_designs`, `n_quarantined`, `n_removed_designs`,
+  `n_removed_garments`, `n_duplicates`, `n_duplicate_batch_garments`, `n_not_in_official_split`,
+  `official_listed` (entries per split in the file) and `overlap`.
 * `scripts/harvest_gcd.py {harvest, shards, check-targets, demo}` with `configs/harvest.yaml`.
 
 ## What is verified offline (tests/test_harvest_*.py, 27 tests, FakePygarment)

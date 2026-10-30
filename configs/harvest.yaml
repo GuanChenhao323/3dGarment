@@ -1,9 +1,9 @@
-# R1 harvest configuration (sewable.harvest; see docs/harvest.md). Paths are placeholders: edit on the server.
+# R1 harvest configuration (sewable.harvest; see docs/harvest.md). Server paths (nvme04).
 paths:
-  gcd_root: /data/GarmentCodeData_v2            # walked recursively; every folder with *_specification.json is a garment
-  garmentcode_repo: /opt/GarmentCode             # added to sys.path so assets.garment_programs / assets.bodies import
-  harvest_out: /data/sewable/harvest             # <id>.pattern.json, <id>.constraints.json, harvest_index.jsonl
-  shards_out: /data/sewable/shards               # shards/*.jsonl, splits.json, stats.json
+  gcd_root: /home/nvme04/datasets/garment/garmentcode-v2/data      # walked recursively; every folder with *_specification.json is a garment
+  garmentcode_repo: /home/nvme04/guanchenhao/GarmentCode            # added to sys.path so assets.garment_programs / assets.bodies import
+  harvest_out: /home/nvme04/guanchenhao/sim_outputs/harvest_full    # <id>.pattern.json, <id>.constraints.json, harvest_index.jsonl
+  shards_out: /home/nvme04/guanchenhao/sim_outputs/shards_full      # shards/*.jsonl, splits.json, stats.json
 
 backend: auto          # auto (pygarment if importable, else fallback) | pygarment | fake | none (fallback only)
 workers: 32            # processes; ~5 s per garment-core -> ~160 core-hours for 115k garments
@@ -12,10 +12,13 @@ consistency:
   tol_mm: 0.5          # per-constraint self-consistency tolerance on stored geometry
 
 split:
-  fractions: {train: 0.9, val: 0.05, test: 0.05}
-  seed: 0
+  mode: official_deleaked    # D-008 main split: official GCD v2 split minus cross-split design ids | hash (sha1 of ids)
+  official_split: /home/nvme04/datasets/garment/garmentcode-v2/GarmentCodeData_v2_official_train_valid_test_data_split.json
+  fractions: {train: 0.9, val: 0.05, test: 0.05}   # hash mode only
+  seed: 0                    # hash mode only
   shard_size: 2000
   shared_bodies: [neutral]   # GCD default_body/ (neutral body) is shared by all designs and exempt from body splitting
-  body_policy: drop          # drop samples whose random body hashes to a different split than the design
+  body_policy: drop          # hash mode: drop samples whose random body hashes to a different split than the design
   require_consistent: false  # true: drop garments whose consistency check fails (E0 reports them either way)
-  harvested_dir: null        # set to paths.harvest_out to build shards from an earlier `harvest` run
+  harvested_dir: null        # set to paths.harvest_out to build shards from an earlier `harvest` run (D-009 quarantine
+                             # is also read from its harvest_summary.json)
