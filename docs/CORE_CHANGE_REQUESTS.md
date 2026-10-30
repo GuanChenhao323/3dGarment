@@ -126,3 +126,22 @@ C-4. **Fine edge roles.** The allowance profile is keyed by fine roles (neckline
 - The CW→CCW edge remap is available as the return value of `Panel.reverse()`; a public helper is deferred (harvest resolves edges late by identity).
 - Arc-length parametrisation on `Edge`, a shared normaliser and a public Euler helper (agent P) are deferred to the server phase; `pipeline.parse.normalise` and `core.pattern.panel_point_3d` cover current needs.
 - `sewable/_prototype` removed; `sewable/cli.py` wires check / solve / export / pipeline / text / selftest.
+
+## CR-001 (server verification, 2026-10-30): `load_garmentcode` circle arcs — APPLIED
+Opus executor prompt §1 asks to replace the `_arc_from_gc` heuristic with the convention of the installed pygarment.
+Checked against pygarment 2.0.2 (GarmentCode d449629, the generator of GCD v2), `garmentcode/edge.py`
+`CircleEdge.assembly` / `as_radius_flag` and `edge_factory.CircleEdgeFactory.from_points_radius`:
+- the radius is written **absolute in file units** (`_rel_radius() * _straight_len()`); the heuristic read radii
+  >= 0.5 and <= 10 cm as chord-relative (44/1135 arcs in 200 garments, up to 4.68 m length error on skirt hems);
+- `right = control_y < 0` means the arc **bulges** to the right of travel, so for a minor arc the centre is on the
+  left. The loader used `right` as the centre side, mirroring every minor arc about its chord (same length, so seam
+  checks could not see it; midpoints up to 1.7 m off).
+Fix in `sewable/core/pattern.py::_arc_from_gc` (deterministic, no heuristic) and in the GCD test-fixture writer
+(`eval.fixtures._arc_gc`). `scripts/verify_loader.py` compares length **and** midpoint of every edge with
+pygarment's own edge objects: after the fix, max |ΔL| 0.002 mm on 1,135 arcs (quadrature), < 1e-7 mm on 13,417
+lines/Béziers, 200 GCD v2 garments. Other formats' arc readers (AIpparel tokens, SewingLDM, PatternGSL in
+`eval/baselines.py`, `pipeline/parse.py`) keep their own documented assumptions and still need checking against
+released code. Rotation order was also checked: `_euler_xyz_matrix` = Rz·Ry·Rx matches
+`pygarment.pattern.rotation.euler_xyz_to_R`, which `meshgen/boxmeshgen.py` uses to place panels for simulation
+(the docstring's mention of scipy `'XYZ'` is inaccurate: pygarment's `Panel` serialises with scipy intrinsic `'XYZ'`
+= Rx·Ry·Rz, so panels with two or more non-zero angles are ambiguous; counted in `docs/data_audit.md`).

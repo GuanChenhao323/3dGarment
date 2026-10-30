@@ -51,6 +51,13 @@ def _arc_rel(e) -> List[Any]:
     return [float(e.radius) / max(float(np.linalg.norm(e.end - e.start)), 1e-9), bool(e.large_arc), e.center_side == "right"]
 
 
+def _arc_gc(e) -> List[Any]:
+    """pygarment CircleEdge params (verified against GCD v2, see core.pattern._arc_from_gc): absolute radius in cm,
+    large_arc, right = the arc bulges to the right of travel (centre opposite the bulge for a minor arc)."""
+    bulge_right = (e.center_side == "right") if e.large_arc else (e.center_side == "left")
+    return [float(e.radius) / CM, int(bool(e.large_arc)), int(bulge_right)]
+
+
 # ----------------------------------------------------------------------------------------------------------
 def to_gcd_spec(p: Pattern) -> Dict[str, Any]:
     """GarmentCode / GCD ``*_specification.json`` content (cm, relative curvature)."""
@@ -64,7 +71,7 @@ def to_gcd_spec(p: Pattern) -> Dict[str, Any]:
             elif e.kind == "cubic":
                 ej["curvature"] = {"type": "cubic", "params": [abs_to_rel(e.start, e.end, e.pts[1]), abs_to_rel(e.start, e.end, e.pts[2])]}
             elif e.kind == "arc":
-                ej["curvature"] = {"type": "circle", "params": _arc_rel(e)}
+                ej["curvature"] = {"type": "circle", "params": _arc_gc(e)}
             edges.append(ej)
         pj: Dict[str, Any] = {"vertices": (pan.vertices / CM).tolist(), "edges": edges}
         if pan.placement:

@@ -225,22 +225,20 @@ def _rel_to_abs(start: np.ndarray, end: np.ndarray, rel) -> np.ndarray:
 def _arc_from_gc(start: np.ndarray, end: np.ndarray, params, scale: float) -> Arc:
     """pygarment CircleEdge serialisation -> Arc.
 
-    Expected `params` = [radius, large_arc, right]. pygarment stores the radius RELATIVE to the chord
-    length in recent versions; older/other exporters may store an absolute radius in file units.
-    Heuristic: a relative radius is dimensionless and >= 0.5; an absolute radius must be >= chord/2
-    in file units. If both readings are admissible we prefer relative unless the value is > 10 and
-    >= chord/2 (file units), which no relative radius of a garment edge would reach.
-    VERIFY against your pygarment version (pygarment/garmentcode/edge.py CircleEdge.assembly)."""
+    `params` = [radius, large_arc, right] as written by pygarment 2.0.2 `CircleEdge.assembly` /
+    `as_radius_flag` (GarmentCode d449629, the generator of GCD v2):
+    * radius is ABSOLUTE in file units (`_rel_radius() * _straight_len()`), so radius_mm = r * scale;
+    * `right` = `control_y < 0`: the arc's chord-midpoint lies to the RIGHT of travel S->E
+      (`CircleEdgeFactory.from_points_radius` puts the control point at -(r -/+ c)/L when right).
+      For a minor arc the centre is on the opposite side of that bulge, for a major arc on the same side.
+    Verified edge by edge (length and midpoint) against pygarment's own edge objects with
+    scripts/verify_loader.py on 200 GCD v2 garments (docs/data_audit.md). The earlier relative/absolute
+    heuristic and the right == centre-side reading were both wrong (CORE_CHANGE_REQUESTS CR-001)."""
     r, large_arc, right = float(params[0]), bool(params[1]), bool(params[2])
-    chord_file_units = float(np.linalg.norm(end - start)) / scale
-    if r >= 0.5 and not (r > 10.0 and r >= chord_file_units / 2.0):
-        radius_mm = r * float(np.linalg.norm(end - start))
-        src = "relative"
-    else:
-        radius_mm = r * scale
-        src = "absolute"
-    arc = Arc(start, end, radius_mm, large_arc=large_arc, center_side="right" if right else "left")
-    arc.meta_src = src  # type: ignore[attr-defined]
+    bulge = "right" if right else "left"
+    centre = bulge if large_arc else ("left" if right else "right")
+    arc = Arc(start, end, r * scale, large_arc=large_arc, center_side=centre)
+    arc.meta_src = "absolute"  # type: ignore[attr-defined]
     return arc
 
 
