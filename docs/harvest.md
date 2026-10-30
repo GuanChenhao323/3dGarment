@@ -172,6 +172,33 @@ The stub needs about 8 ms per garment, but real programs are far heavier (curve 
 115k garments (×2 fits = default and random body if both are harvested), or 5 h on 32 cores. Shard building
 from `harvested_dir` is I/O-bound (minutes). Measure on the 200-garment pilot and update this estimate.
 
+## Server findings and behaviour since 0.2.0 (200-garment pilot, GarmentCode d449629)
+Verified on `garments_5000_0` (100 default + 100 random body, `scripts/make_pilot_subset.py`, seed 0):
+* **TARGETS**: all 11 resolve on pygarment 2.0.2; no grain/fold semantics exist in GarmentCode (render textures only),
+  so no hooks for them (D-005). The same names resolve on the pre-rename `pypattern` layout via
+  `SEWABLE_PYGARMENT_LAYOUT=pypattern-2024` (GarmentCode 78243a8, 2024-02-14, last commit before the batch-0 seed).
+* **Deep-copied panels** (GodetSkirt inserts, SkirtManyPanels, mirrored halves) never run `Panel.__init__`. The
+  resolver therefore also walks the assembled garment (`hooks.tree_panels`, same traversal as
+  `Component._get_subcomponents`); tree panels win over the registry. Harvested coverage 0.940 -> 1.000.
+* **Stored geometry**: labels are copied onto the stored spec when the re-run has the same topology (panel names,
+  edge counts, CW/CCW reversal, stitch set) and evaluated there; before 0.2.0 the re-run geometry was kept.
+* **Quarantine (D-009)**: topology changes (7/200) and vertex-deviation re-runs (49/200) are quarantined
+  (`harvest_summary.json.quarantined`, `meta.quarantined`, excluded from shards). The separating test failed for
+  the vertex-deviation group (mirror relations > 0.5 mm 15.6 % vs 1.9 %), see `QUARANTINE_VERTEX_DEV`. The
+  deviations sit in sleeves and adjacent torso panels (curve-projection optimisation) and are identical with
+  GarmentCode 78243a8 and d449629, so they are not GarmentCode code drift (numerical library versions are the
+  remaining suspect).
+* **Program mismatch**: each seam relation records `meta.program_mismatch_mm` / `program_warning`, the difference of
+  the two interfaces' projected lengths that pygarment's `StitchingRule` compares (it only warns, verbose, above
+  3 mm). pygarment pairs edges by projected-length fraction, so an interface mismatch scales every pair; SkirtLevels
+  tiers reach -709 mm in the program itself. On matched garments 2 of 3,793 seam relations exceed 5 mm without a
+  program mismatch > 3 mm.
+* **Stale dimensions**: a dimension is emitted only if it still holds on the final program edge
+  (`DIMENSION_STALE_TOL_MM`); 28 of 667 were stale (edge extended/projected after construction).
+* **Fallback**: a declared ruffle below 1.10 is ease (as in the hook path); integer design parameters are not
+  tracked (they are counts / indices).
+* **Runtime**: 7.8 core-seconds per garment on a shared 128-core node (budget was 5).
+
 ## Known limitations
 * Dimensions are only harvested for axis-aligned straight edges built by `from_verts` from tracked values.
   Values that go through numpy before reaching the factory lose tracking. Curved or rotated edges carry no

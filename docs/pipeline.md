@@ -252,3 +252,10 @@ substeps / 2400-frame protocol where the simulator allows it.
 4. Install / build the GarmentCode Warp fork (Sim A) and C-IPC (Sim B); script the exporters for Sec. 8.
 5. Validate the PatternGSL schema assumption on released files (Sec. 1).
 6. Run the 500-garment robustness run and the 50-garment parity set; archive reports (`*.report.json`).
+
+## 11. Open issue for the pipeline owner (logged 2026-10-30, not changed)
+On the server (Python 3.10.6, numpy 2.2.6, warp-lang CPU path) `tests.test_pipeline_xpbd.DrapeTest.
+test_garment_hangs_on_shoulders` fails: front-panel strain p95 = 0.1026 against the asserted < 0.1 (passes on the
+Windows dev machine). The tolerance was **not** loosened (supervisor priority 4); either the XPBD result is
+platform-sensitive near the threshold or the threshold has no margin. Note also: warp-lang >= 1.10 needs a CUDA 13
+driver; the server driver is CUDA 12.2, so warp-lang 1.9.1 is installed (1.18 silently ran on CPU).
