@@ -1,0 +1,63 @@
+# Default compile profile (sewable.compile.CompileProfile). Every value below that ends up in an output file is
+# written with provenance 'configured'. Sources: docs/compile.md. Load with CompileProfile.from_yaml(path).
+compile:
+  # --- seam allowance by edge role, mm (fine roles from panel.meta.edge_roles or role_overrides,
+  #     coarse core roles seam/hem/opening/fold/dart_leg/unknown use the same table)
+  allowance_mm:
+    neckline: 6.0
+    opening: 6.0
+    facing: 6.0
+    seam: 10.0
+    armhole: 10.0
+    waist: 10.0
+    princess: 10.0
+    dart_leg: 10.0
+    unknown: 10.0
+    shoulder: 13.0
+    side: 13.0
+    inseam: 13.0
+    center_back: 13.0
+    hem: 30.0            # must stay inside hem_range_mm
+    fold: 0.0
+  hem_range_mm: [25.0, 40.0]
+  role_overrides: {}     # "panel:edge" -> role, e.g. {"front:1": side}
+  use_pattern_sa: true   # Panel.sa_mm wins when set
+  # --- corners: rule per role pair ('a|b' sorted, or 'role|*'); mitre | intersect | mirror_fold | square
+  corner_rules:
+    "fold|*": intersect
+    "hem|*": mirror_fold
+  corner_default: mitre
+  miter_limit: 2.4       # x max(width) before a mitre is clipped (Seamly2D default)
+  intersect_cap: 10.0
+  # --- notches
+  notch_first_mm: 250.0
+  notch_first_frac_max: 0.4
+  notch_max_spacing_mm: 600.0
+  notch_min_seam_mm: 60.0
+  notch_sym_tol_mm: 15.0
+  notch_shape: slit      # slit | V (width = 2 x depth)
+  notch_depth_mm: 4.0
+  notch_layer: 4         # 4, or typed notch layers 80-83
+  # --- curves and cutter
+  chord_tol_mm: 0.1
+  cutter_spacing_mm: 3.0
+  emit_turn_points: true
+  emit_curve_points: true
+  drill_setback_mm: 10.0
+  # --- symmetry
+  merge_mirrored: false  # true: merge mirror halves that abut the axis into one on-fold piece
+  merge_residual_mm: 1.0
+  # --- output
+  units: METRIC          # METRIC (mm, 2 dp) | ENGLISH (in, 4 dp)
+  rotation_mode: two_way # two_way: 0/180 allowed | one_way: 0 only (nap)
+  default_grain_dir: [0.0, 1.0]
+  grain_length_frac: 0.6
+  style_name: sewable
+  author: sewable
+  sample_size: M
+  grade_rule_table: NONE
+  astm_version: "1.0"
+  material: SHELL
+  tilt: "0"
+  creation_datetime: null   # "YYYY-MM-DD HH:MM:SS" for reproducible files; null = now
+  max_piece_name: 20
