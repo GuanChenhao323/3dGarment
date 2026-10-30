@@ -88,9 +88,12 @@ class DryRunTest(unittest.TestCase):
         out = os.path.join(self.tmp, "e0", "sft.jsonl")
         st = build_sft_jsonl(os.path.join(self.tmp, "shards"), os.path.join(self.tmp, "renders"),
                              os.path.join(self.tmp, "captions.jsonl"), out,
-                             {"tasks": {"geo2con": 1.0}, "require_image": True, "limit": 8,
+                             {"tasks": {"geo2con": 1.0}, "require_image": True, "limit": 3,
                               "split_ratios": {"train": 0.6, "val": 0.2, "test": 0.2}})
-        self.assertLessEqual(st["n_garments"], 8)
+        # the limit caps TRAIN garments only; val / test are never truncated (a prefix limit once emptied val)
+        self.assertEqual(st["train_limited"]["limit"], 3)
+        self.assertLessEqual(len(read_jsonl(st["paths"]["train"])), 3)
+        self.assertGreater(len(read_jsonl(st["paths"]["val"])) + len(read_jsonl(st["paths"]["test"])), 0)
         for s in SPLITS:
             for r in read_jsonl(st["paths"][s]):
                 self.assertEqual(r["task"], "geo2con")

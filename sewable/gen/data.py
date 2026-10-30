@@ -72,7 +72,8 @@ DEFAULT_CFG: Dict[str, Any] = {
     # D-010 geometry-only base arm: full-target tasks (img2pat, ...) emit panels + stitches without the constraint
     # list ("geometry_only"); the stitches still carry no intent, exactly like a free-form generator
     "target_format": "full",
-    "limit": None,                      # max garments (after hygiene), e.g. 10000 for the E0 pilot
+    "limit": None,                      # max TRAIN garments (seeded random subset, after hygiene), e.g. 10000 for
+                                        # the E0 pilot; val / test are never truncated
     "max_target_tokens": 16000,         # estimated tokens; longer targets are dropped (reported)
     "split_ratios": {"train": 0.9, "val": 0.05, "test": 0.05},
     "body_split_exempt": ["", "default", "mean", "mean_all", "neutral"],
@@ -473,8 +474,13 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
         stats["n_target_constraints_before_filter"] += sum(1 for c in gr.constraints if c.type in ttypes)
         garments[str(r["id"])] = {"rec": r, "pattern": pat, "graph": filter_graph(gr, ttypes), "images": imgs,
                                   "captions": cap}
-        if cfg["limit"] and len(garments) >= int(cfg["limit"]):
-            break
+    train_ids = [k for k, g in garments.items() if g["rec"].get("split") == "train"]
+    if cfg["limit"] and len(train_ids) > int(cfg["limit"]):
+        # the shard order is split- and batch-sorted, so a prefix would drop whole splits and batches
+        keep = set(rng.choice(len(train_ids), size=int(cfg["limit"]), replace=False).tolist())
+        drop = {k for i, k in enumerate(train_ids) if i not in keep}
+        garments = {k: g for k, g in garments.items() if k not in drop}
+        stats["train_limited"] = {"limit": int(cfg["limit"]), "n_train_available": len(train_ids)}
 
     weights = {t: float(cfg["tasks"].get(t, 0.0)) for t in TASKS}
     base, paths = _out_paths(out_path)
