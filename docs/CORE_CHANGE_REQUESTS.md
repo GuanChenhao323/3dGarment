@@ -59,12 +59,12 @@ C-4. **Fine edge roles.** The allowance profile is keyed by fine roles (neckline
    ratio is ≈ 1.25, outside every ease bound). Request: size the cap from the armhole lengths (e.g. choose the cap
    height / sleeve width so that the chord is below the target, or raise when the target is unreachable).
    *Workaround:* `sewable.solver.fixtures` pre-solves the raw fixture once against its full graph and tests start
-   from that.
+   from that. **Resolved by the integrator (2026-10-30)**; the pre-solve is now a no-op and kept as a guard.
 
 2. **`ConstraintGraph.to_json()` / `Constraint.to_json()` return `meta` by reference**, so
    `ConstraintGraph.from_json(g.to_json())` is not a deep copy: editing `meta` of the "copy" edits the original.
    Request: deep-copy `meta` in `to_json` (or add `ConstraintGraph.copy()`). *Workaround:* the solver copies through
-   `json.loads(json.dumps(g.to_json()))`.
+   `json.loads(json.dumps(g.to_json()))`. **Resolved by the integrator (2026-10-30)**; the JSON copy is harmless and kept.
 
 3. **Re harvest request 5 (`mirror.args['vertex_map']`):** supported by the solver now (optional, b vertex index ->
    a vertex index, JSON string keys accepted); without it the correspondence is found by geometry. Please list it

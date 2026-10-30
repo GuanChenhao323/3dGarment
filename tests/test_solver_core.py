@@ -271,6 +271,32 @@ class ConfigTest(unittest.TestCase):
         self.assertLess(abs(r.residuals[c.id]), 1e-3)
 
 
+class SoftConvergenceTest(unittest.TestCase):
+    def test_large_soft_change_driven_through_capped_steps(self):
+        # hard rows are already satisfied; only a soft dimension (+15 mm) is unmet. With a 2 mm step cap the solver
+        # must keep iterating on the soft term (not stop when the hard rows are zero after the first step).
+        p, g = bodice_case(dims=False)
+        g.quantities["fh"] = Quantity("fh", "edge_length", [("front", 0)])
+        c = Constraint("dimension", {"quantity": "fh", "value": p.edge(("front", 0)).length() + 15.0}, "harvested",
+                       soft=True)
+        g.add(c)
+        for lf in (True, False):
+            r = solve(p, g, SolverConfig(max_move_mm=20.0, local_first=lf))
+            self.assertTrue(r.converged, r.summary())
+            self.assertLess(r.max_soft_residual_mm, 1e-3)
+            self.assertLess(abs(r.residuals[c.id]), 1e-3)
+            self.assertLess(r.max_residual_mm, RESIDUAL_TOL_MM)
+            self.assertGreaterEqual(r.iterations, 7)          # 15 mm at <= 2 mm per point per step
+
+    def test_unmet_soft_reported_honestly(self):
+        p, g = bodice_case()
+        c = Constraint("dimension", {"quantity": "front_hem", "value": 256.0}, "configured", soft=True)
+        g.add(c)
+        r = solve(p, g)
+        self.assertTrue(r.converged)                          # hard relations hold
+        self.assertAlmostEqual(r.max_soft_residual_mm, 6.0, delta=0.01)
+
+
 class IdempotenceTest(unittest.TestCase):
     def test_solve_of_solve_changes_nothing(self):
         cases = [(bodice_case(), [(0, 5.0), (3, -8.0)]), (bodice_ease_case(), [(2, 9.0)]), (skirt_case(), [(0, 6.0)]),

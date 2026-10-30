@@ -1,6 +1,6 @@
 # R3 solver — constraint projection and editing
 
-Package `sewable/solver` (agent S). Version: `sewable.solver.SOLVER_VERSION` (`solver-1.0.0`), written into every
+Package `sewable/solver` (agent S). Version: `sewable.solver.SOLVER_VERSION` (`solver-1.0.1`; 1.0.1 makes soft rows part of step acceptance and convergence), written into every
 `SolveResult.version`. Supersedes the week-0 projection Π in `sewable/_prototype/repair.py` (same minimum-norm
 step; now driven by the constraint graph instead of stitch types, with mirror elimination, dimension/dart/tangent
 rows, an active set for ease, a dependency neighbourhood, unsolvable-set reports and editing operators).
@@ -87,10 +87,16 @@ Every row is checked against central finite differences in `tests/test_solver_co
 
 `J` = Jacobian of the active rows w.r.t. the moving columns, `W` = diagonal free weights, `A` = compliance
 (0 for hard rows, `soft_compliance / weight` for soft dimensions), `s` = mean diagonal of `J W⁻¹ Jᵀ` (scale-free
-damping). Levenberg control: the step is accepted when the merit `Σ_hard g² + Σ_ineq max(0, g)² + 10⁻⁶ Σ_soft w g²/α`
-decreases (μ ← 0.3 μ), otherwise rejected (μ ← 10 μ, until `mu_max`, then `stalled`). Each step is scaled so no
-point moves more than `max_step_mm`. Iteration stops when every hard row is below `polish_tol_mm` (and soft rows
-are met or stationary), at `max_iter`, or when a point has moved more than `abort_move_mm` (`diverged`).
+damping). Levenberg control with a two-criterion filter: a step is accepted when the merit
+`Σ_hard g² + Σ_ineq max(0, g)² + 10⁻⁶ Σ_soft w g²/α` decreases, **or** when the soft energy `Σ_soft w g²` decreases
+while the largest hard violation stays below `max(previous, hard_slack_frac · tol_mm)` (0.05 mm by default; the
+second-order hard error of a capped soft-driven step, removed again by the next step). Accepted: μ ← 0.3 μ;
+rejected: μ ← 10 μ, until `mu_max`, then `stalled`. Each step is scaled so no point moves more than
+`max_step_mm`. Iteration stops when every hard row is below `polish_tol_mm` **and** the soft rows are met
+(< `polish_tol_mm`) or no longer improving (largest soft residual decreased by < `polish_tol_mm` over the last
+step, or step < `step_tol_mm`), at `max_iter`, or when a point has moved more than `abort_move_mm` (`diverged`).
+So a 15 mm soft change under a 2 mm step cap takes ≥ 8 steps and is met, while a soft row that conflicts with
+hard rows stops at its least-squares compromise; `max_soft_residual_mm` reports what is left either way.
 `converged` means max hard residual < `tol_mm`; a converged solve whose largest point displacement exceeds
 `max_move_mm` is returned with `converged=False, reason='moved_too_much'` (the pattern is still returned).
 Relations met only by collapsing an edge below `min_edge_mm` (e.g. `seam_equal` + `gather` on one pair of short
@@ -158,15 +164,15 @@ are reported directly. Cost: one trial per candidate (0.1–0.25 s on the synthe
 
 Documented cases (tests in `tests/test_solver_baselines.py`):
 * B1 worse — `tangent_case(4°)`: B1 rotates one handle, 5.09 mm move (`moved_too_much`); GN 1.88 mm.
-* B2 slower — `bodice_ease_case`, armhole +8 mm (stitch 2, side a): GN 2 iterations ≈ 4 ms; B2 79 function
-  evaluations ≈ 86 ms (the `max(0, g)` ease penalty is only piecewise smooth).
+* B2 slower — `bodice_ease_case`, armhole +8 mm (stitch 2, side a): GN 2 iterations ≈ 6 ms; B2 84 function
+  evaluations ≈ 110 ms (the `max(0, g)` ease penalty is only piecewise smooth).
 * 50-edit benchmark (bodice, eased bodice, gathered skirt, mirrored bodice; seed 0, 10 edits per family):
 
 | solver | success | mean change | mean of max change | mean / max runtime | own `converged` flag |
 |---|---|---|---|---|---|
-| GN (local first) | 50/50 | 1.40 mm | 6.59 mm | 7.3 / 28 ms | 50/50 |
-| B1 | 50/50 | 1.46 mm | 12.70 mm | 8.2 / 32 ms | 48/50 |
-| B2 | 50/50 | 1.40 mm | 6.56 mm | 10.0 / 73 ms | 50/50 |
+| GN (local first) | 50/50 | 1.46 mm | 6.79 mm | 6.9 / 20 ms | 50/50 |
+| B1 | 50/50 | 1.59 mm | 12.58 mm | 10.0 / 40 ms | 48/50 |
+| B2 | 50/50 | 1.48 mm | 6.58 mm | 21.3 / 240 ms | 50/50 |
 
 Success is checked independently with `residuals()` on the edited graph (all hard relations < 0.1 mm, pinned
 vertex exactly in place). The synthetic set is small and easy; the separation should be re-measured on harvested
@@ -174,14 +180,15 @@ GCD patterns.
 
 ## Measured behaviour (synthetic garments, this machine)
 
-Injected seam errors of ±2…10 mm on every stitch and both sides, `max_move_mm = 20`:
+Injected seam errors of ±2…10 mm on every stitch and both sides, `max_move_mm = 20` (re-measured with the
+sewable-by-construction `bodice_with_sleeves`):
 
 | case | solves | median | p95 | max | iterations (median / max) |
 |---|---|---|---|---|---|
-| bodice + sleeve (8 constraints) | 100 | 4.8 ms | 7.1 ms | 10.4 ms | 2 / 3 |
-| eased bodice (5) | 100 | 4.9 ms | 6.7 ms | 8.8 ms | 1 / 3 |
-| gathered skirt (2) | 20 | 1.0 ms | 1.6 ms | 1.8 ms | 2 / 3 |
-| mirrored bodice (6) | 100 | 6.0 ms | 9.6 ms | 11.3 ms | 2 / 4 |
+| bodice + sleeve (8 constraints) | 100 | 3.9 ms | 6.2 ms | 6.9 ms | 2 / 3 |
+| eased bodice (5) | 100 | 3.2 ms | 4.8 ms | 6.7 ms | 2 / 3 |
+| gathered skirt (2) | 20 | 0.7 ms | 0.8 ms | 0.8 ms | 2 / 3 |
+| mirrored bodice (6) | 100 | 4.4 ms | 5.7 ms | 6.5 ms | 2 / 4 |
 
 All reach < 1e-4 mm. With the default 5 mm budget, a few 8–10 mm errors on the mirrored front are
 `moved_too_much` (the closest solution needs 5.03 mm; B2 finds the same). Scaling with N stacked bodices, one

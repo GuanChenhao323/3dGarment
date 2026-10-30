@@ -26,7 +26,7 @@ from ..core.pattern import Pattern
 from .constraints import Row, constraint_rows, constraint_slots, is_hard, report_residual
 from .variables import VarIndex
 
-SOLVER_VERSION = "solver-1.0.0"
+SOLVER_VERSION = "solver-1.0.1"   # 1.0.1: soft rows part of step acceptance and convergence
 
 
 @dataclass
@@ -45,7 +45,8 @@ class SolverConfig:
     local_first: bool = True                 # dependency neighbourhood first (neighbourhood.py)
     eliminate_mirror: bool = True            # False: mirror as explicit linear rows (for comparison/tests)
     soft_compliance: float = 1.0             # compliance of soft dimension rows (divided by constraint weight)
-    step_tol_mm: float = 1e-7                # stationarity test for soft rows
+    step_tol_mm: float = 1e-7                # stationarity test for soft rows (step size)
+    hard_slack_frac: float = 0.5             # soft-driven steps may leave hard rows up to this * tol_mm (re-polished)
     tangent_ref_mm: float = 100.0            # tangent residual = ref * angle (rad): 0.1 mm <=> 0.057 deg
     min_edge_mm: float = 1.0                 # edges shorter than this after solving are reported as degenerate
     diagnose: bool = True                    # isolate a minimal unsolvable subset after failure
@@ -180,6 +181,24 @@ def max_soft(rows: Sequence[Row]) -> float:
     return max((r.violation() for r in rows if r.kind == "soft"), default=0.0)
 
 
+def soft_energy(rows: Sequence[Row]) -> float:
+    """Weighted soft least-squares energy sum w g^2 (the objective soft rows minimise)."""
+    return sum(r.weight * r.value * r.value for r in rows if r.kind == "soft")
+
+
+def accept_step(rows_old: Sequence[Row], rows_new: Sequence[Row], phi_old: float, phi_new: float,
+                cfg: SolverConfig) -> bool:
+    """Step acceptance with soft rows as a first-class objective (two-criterion filter):
+    accept when the combined merit decreases (hard-dominated), OR when the soft energy decreases while the hard
+    violation stays below max(previous hard violation, hard_slack). The slack absorbs the second-order hard error
+    of a capped soft-driven step; the next Gauss-Newton step removes it again (rows are solved jointly)."""
+    if phi_new < phi_old or phi_new <= 1e-30:
+        return True
+    slack = cfg.hard_slack_frac * cfg.tol_mm
+    return (max_hard(rows_new) <= max(max_hard(rows_old), slack)
+            and soft_energy(rows_new) < soft_energy(rows_old) * (1.0 - 1e-12))
+
+
 def assemble(prob: Problem, rows: Sequence[Row], cols: np.ndarray) -> np.ndarray:
     J = np.zeros((len(rows), prob.vidx.n_free))
     for k, r in enumerate(rows):
@@ -208,12 +227,18 @@ def gauss_newton(prob: Problem, cids: Optional[Sequence[str]] = None, cols: Opti
     phi = merit(rows, cfg)
     mu = cfg.mu0
     last_step = float("inf")
+    soft_progress = float("inf")          # decrease of the largest soft residual over the last accepted step
     winv = prob.winv[cols_arr] if len(cols_arr) else np.zeros(0)
     while True:
         mh, ms = max_hard(rows), max_soft(rows)
         run.max_hard, run.max_soft = mh, ms
         has_soft = any(r.kind == "soft" for r in rows)
-        if mh < cfg.polish_tol_mm and (not has_soft or ms < cfg.polish_tol_mm or last_step < cfg.step_tol_mm):
+        # soft rows are part of convergence: keep iterating while they are unmet and still improving by more than
+        # polish_tol_mm per step (a capped step on a large soft change keeps improving, a soft row in conflict with
+        # hard rows becomes stationary and stops the loop)
+        soft_done = (not has_soft or ms < cfg.polish_tol_mm or last_step < cfg.step_tol_mm
+                     or soft_progress < cfg.polish_tol_mm)
+        if mh < cfg.polish_tol_mm and soft_done:
             run.reason = "converged"
             break
         if run.iterations >= cfg.max_iter:
@@ -248,7 +273,7 @@ def gauss_newton(prob: Problem, cids: Optional[Sequence[str]] = None, cols: Opti
             prob.set_x(x_old + dx)
             new_rows = prob.rows(cids)
             phi_new = merit(new_rows, cfg)
-            if phi_new < phi or phi_new <= 1e-30:
+            if accept_step(rows, new_rows, phi, phi_new, cfg):
                 accepted = True
                 mu = max(mu * 0.3, cfg.mu_min)
                 break
@@ -258,9 +283,11 @@ def gauss_newton(prob: Problem, cids: Optional[Sequence[str]] = None, cols: Opti
                 break
         run.iterations += 1
         if not accepted:
-            run.log.append({"tag": tag, "it": run.iterations, "max_hard": mh, "merit": phi, "mu": mu, "accepted": False})
+            run.log.append({"tag": tag, "it": run.iterations, "max_hard": mh, "max_soft": ms, "merit": phi, "mu": mu,
+                            "accepted": False})
             run.reason = "stalled"
             break
+        soft_progress = ms - max_soft(new_rows) if has_soft else 0.0
         rows, phi, last_step = new_rows, phi_new, smax
         run.log.append({"tag": tag, "it": run.iterations, "max_hard": max_hard(rows), "max_soft": max_soft(rows),
                         "merit": phi, "mu": mu, "step_mm": smax, "n_rows": len(active)})
