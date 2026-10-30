@@ -53,3 +53,32 @@ class InexactMirrorTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BodyArchiveIdTest(unittest.TestCase):
+    """D-016: random-body measurements map exactly onto the GCD body archive ids."""
+
+    def test_exact_match_and_fallback(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        import yaml
+        from sewable.harvest import reinstantiate as R
+        with tempfile.TemporaryDirectory() as d:
+            arch = Path(d) / "measurements"
+            arch.mkdir()
+            for i, w in enumerate((70.12345, 80.5)):
+                (arch / f"{i:05d}.yaml").write_text(yaml.safe_dump({"body": {"waist": w, "height": 170.0}}))
+            old = os.environ.get(R.BODY_ARCHIVE_ENV)
+            os.environ[R.BODY_ARCHIVE_ENV] = str(arch)
+            try:
+                gdir = Path(d) / "garments_5000_0" / "random_body" / "rand_X"
+                body = {"waist": 80.5, "height": 170.0, "_derived": 3.0}
+                self.assertEqual(R.body_id_for(gdir, body), "body_00001")
+                self.assertTrue(R.body_id_for(gdir, {"waist": 99.0, "height": 170.0}).startswith("b"))   # hash fallback
+                self.assertEqual(R.body_id_for(Path(d) / "default_body" / "rand_X", body), R.NEUTRAL_BODY_ID)
+            finally:
+                if old is None:
+                    os.environ.pop(R.BODY_ARCHIVE_ENV)
+                else:
+                    os.environ[R.BODY_ARCHIVE_ENV] = old

@@ -251,13 +251,52 @@ def _first(gdir: Path, globs: Sequence[str], exclude: Sequence[str] = ()) -> Opt
     return None
 
 
+# D-016: random-body measurement yamls carry no id; they are exact copies of the GCD body archive's
+# measurements/<NNNNN>.yaml (all 1,000 pilot random bodies match one archive body at 4 decimals, no collisions).
+# SEWABLE_BODY_ARCHIVE = directory of those yamls (extracted to ~/cache) -> body ids 'body_<NNNNN>'.
+BODY_ARCHIVE_ENV = "SEWABLE_BODY_ARCHIVE"
+BODY_MATCH_DECIMALS = 4
+_BODY_INDEX: Optional[Tuple[str, Tuple[str, ...], Dict[Tuple[float, ...], str]]] = None
+
+
+def _body_archive_index() -> Optional[Tuple[Tuple[str, ...], Dict[Tuple[float, ...], str]]]:
+    global _BODY_INDEX
+    root = os.environ.get(BODY_ARCHIVE_ENV)
+    if not root:
+        return None
+    if _BODY_INDEX is None or _BODY_INDEX[0] != root:
+        import yaml
+        files = sorted(Path(root).glob("*.yaml"))
+        if not files:
+            raise FileNotFoundError(f"{BODY_ARCHIVE_ENV}={root} has no measurement yamls")
+        keys: Tuple[str, ...] = ()
+        idx: Dict[Tuple[float, ...], str] = {}
+        for f in files:
+            b = yaml.safe_load(f.read_text())["body"]
+            keys = keys or tuple(sorted(b))
+            k = tuple(round(float(b[x]), BODY_MATCH_DECIMALS) for x in keys)
+            if k in idx:
+                raise ValueError(f"body archive collision: {f.stem} and {idx[k]}")
+            idx[k] = f.stem
+        _BODY_INDEX = (root, keys, idx)
+    return _BODY_INDEX[1], _BODY_INDEX[2]
+
+
 def body_id_for(gdir: Path, body: Dict[str, Any]) -> str:
-    """'neutral' under default_body/, else an explicit id field, else a hash of the measurements."""
+    """'neutral' under default_body/, else an explicit id field, else the GCD body archive id 'body_<NNNNN>' (when
+    SEWABLE_BODY_ARCHIVE is set, D-016), else a hash of the measurements."""
     if any(part in NEUTRAL_BODY_DIRS for part in gdir.parts):
         return NEUTRAL_BODY_ID
     for k in ("body_id", "id", "name"):
         if isinstance(body.get(k), str):
             return body[k]
+    arch = _body_archive_index()
+    if arch is not None:
+        keys, idx = arch
+        if all(k in body for k in keys):
+            hit = idx.get(tuple(round(float(body[k]), BODY_MATCH_DECIMALS) for k in keys))
+            if hit is not None:
+                return f"body_{hit}"
     items = sorted((k, round(float(v), 3)) for k, v in body.items() if isinstance(v, (int, float)))
     return "b" + hashlib.sha1(json.dumps(items).encode()).hexdigest()[:12]
 
