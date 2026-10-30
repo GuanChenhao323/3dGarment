@@ -38,10 +38,26 @@ SPEC_GLOB = "*_specification.json"
 # garments): seam_equal, dart and dimension agree (same median, p95 within 0.5 mm) but ease (p95 15.8 vs 0.4 mm) and
 # gather (median 0.10 vs 0.00, p95 55.7 vs 8.8 mm) are worse, so the vertex-deviation garments stay quarantined.
 # Mirror residuals are NOT used for this decision (they measure stored left/right asymmetry, family A).
-QUARANTINE_VERTEX_DEV = True
-# a mirror relation whose panels are not reflections of each other within this in the program's OWN output gets
-# meta.mirror_inexact (the hook captured a non-exact copy, e.g. sleeves projected separately on each side)
+# D-015: no garment-level quarantine for vertex-only deviation; the comparison below is reported as a diagnostic
+QUARANTINE_VERTEX_DEV = False
+# D-014: a harvested mirror whose panels are not reflections of each other within this in the program's OWN output
+# is not a rule of the final pattern (the program mirrors, then projects each sleeve cap separately): it is removed
+# from the relation set and logged in graph.meta.dropped_mirror_inexact
 MIRROR_EXACT_TOL_MM = 0.5
+# D-014 label-noise filter on supervision: a relation whose interface factor the program does not declare
+# (meta.program_factor_unexplained) becomes intent_uncertain only if its pair residual on the stored geometry
+# exceeds the CONVENTIONS §4 plain fail level. Its type is never changed; SewCheck still evaluates it as declared.
+UNCERTAIN_PAIR_MM = 3.0
+# D-014 separating test for re-runs that only moved vertices: quarantine them only if they are worse than the
+# matched garments by more than this at p95 on any edge-level type
+VERTEX_DEV_TEST_TYPES = ("seam_equal", "ease", "gather", "dart", "dimension")
+VERTEX_DEV_TEST_P95_MM = 0.5
+# D-015 misalignment test: a panel deviates when its re-run vertices move more than this; uncertain relations of the
+# vertex-deviation garments must concentrate on relations incident to deviating panels. If the uncertain rate among
+# relations between two NON-deviating panels exceeds this multiple of the matched garments' uncertain rate, the
+# garments with such relations are quarantined as label_misaligned.
+PANEL_DEV_MM = 0.5
+MISALIGNED_RATE_FACTOR = 2.0
 DESIGN_GLOBS = ("*design_params*.yaml", "design_params.yaml", "*design*.yaml")
 BODY_GLOBS = ("*body_measurements*.yaml", "body_measurements.yaml", "*body*.yaml")
 NEUTRAL_BODY_DIRS = ("default_body",)
@@ -260,13 +276,18 @@ def _compare(ref: Pattern, got: Pattern) -> Dict[str, Any]:
     out: Dict[str, Any] = {"panels_match": set(ref.panels) == set(got.panels),
                            "n_stitches": [len(ref.stitches), len(got.stitches)]}
     devs: List[float] = []
+    panel_dev: Dict[str, float] = {}
     for name in set(ref.panels) & set(got.panels):
         a, b = ref.panels[name].vertices, got.panels[name].vertices
         if a.shape != b.shape:
             out.setdefault("vertex_count_mismatch", []).append(name)
             continue
         if len(a):
-            devs.extend(np.linalg.norm(a - b, axis=1).tolist())
+            d = np.linalg.norm(a - b, axis=1)
+            devs.extend(d.tolist())
+            if float(d.max()) > PANEL_DEV_MM:
+                panel_dev[name] = round(float(d.max()), 4)
+    out["panel_dev_mm"] = panel_dev            # D-015: panels whose re-run moved (> PANEL_DEV_MM)
     dev = max(devs) if devs else 0.0
     out["max_vertex_dev_mm"] = dev
     out["vertex_dev_p95_mm"] = float(np.percentile(devs, 95)) if devs else 0.0
@@ -281,19 +302,41 @@ def _compare(ref: Pattern, got: Pattern) -> Dict[str, Any]:
     return out
 
 
-def _flag_inexact_mirrors(program_pattern: Pattern, graph: ConstraintGraph) -> None:
-    """D-011 (2): evaluate each mirror relation on the program's own re-run geometry. If it does not hold there, the
-    program never produced an exact reflection and the relation is marked `meta.mirror_inexact`; if it holds there
-    but not on the stored geometry, the stored data broke a declared symmetry (family A)."""
+def drop_inexact_mirrors(program_pattern: Pattern, graph: ConstraintGraph) -> int:
+    """D-011 (2) / D-014: evaluate each mirror relation on the program's own re-run geometry. A mirror that does not
+    hold there is not declared by the program's output and is removed (graph.meta.dropped_mirror_inexact); one that
+    holds there but not on the stored geometry stays (stored data broke a declared symmetry: family A)."""
     res = {it["id"]: it for it in check_consistency(program_pattern, graph, tol_mm=MIRROR_EXACT_TOL_MM)["per_constraint"]}
+    keep, dropped = [], []
     for c in graph.constraints:
-        if c.type != "mirror":
+        r = res.get(c.id, {}).get("residual_mm") if c.type == "mirror" else None
+        r = float("inf") if r == "inf" else r
+        if isinstance(r, float) and r > MIRROR_EXACT_TOL_MM:
+            dropped.append({"id": c.id, "panel_a": c.args.get("panel_a"), "panel_b": c.args.get("panel_b"),
+                            "program_residual_mm": r if r != float("inf") else "inf"})
+        else:
+            keep.append(c)
+    graph.constraints[:] = keep
+    graph.meta.setdefault("dropped_mirror_inexact", []).extend(dropped)
+    return len(dropped)
+
+
+def apply_label_noise_filter(pattern: Pattern, graph: ConstraintGraph, pair_mm: float = UNCERTAIN_PAIR_MM) -> int:
+    """D-014: set / clear `meta.intent_uncertain` on relations with `meta.program_factor_unexplained` from their pair
+    residual on `pattern` (the stored geometry). Idempotent, so existing harvests can be re-flagged. Returns the count."""
+    res = {it["id"]: it for it in check_consistency(pattern, graph)["per_constraint"]}
+    n = 0
+    for c in graph.constraints:
+        c.meta.pop("intent_uncertain", None)
+        if not c.meta.get("program_factor_unexplained"):
             continue
         r = res.get(c.id, {}).get("residual_mm")
         r = float("inf") if r == "inf" else r
-        if isinstance(r, float) and r > MIRROR_EXACT_TOL_MM:
-            c.meta["mirror_inexact"] = True
-            c.meta["mirror_program_residual_mm"] = r if r != float("inf") else "inf"
+        if isinstance(r, float) and r > pair_mm:
+            c.meta["intent_uncertain"] = True
+            n += 1
+    graph.meta["n_intent_uncertain"] = n
+    return n
 
 
 def _onto_stored(stored: Pattern, got: Pattern) -> Pattern:
@@ -355,12 +398,11 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
             pattern, graph = harvest_design(design, body_arg, pygarment=pyg, name=design_id)
             rec["mode"] = "hooks"
             cmp_ = rec["reinstantiation"] = _compare(stored, pattern)
-            _flag_inexact_mirrors(pattern, graph)
+            drop_inexact_mirrors(pattern, graph)
             if cmp_["topology_equal"]:
                 # D-009: labels are topological; evaluate and ship them on the STORED geometry
                 pattern = _onto_stored(stored, pattern)
-                if QUARANTINE_VERTEX_DEV and not cmp_["match"]:
-                    rec["quarantined"] = "re-instantiated vertices differ from the stored spec (D-009 separating test)"
+                # vertex-only deviations are kept here and judged as a group by vertex_dev_separating_test (D-014)
             else:
                 # panel / edge / stitch structure differs: edge refs may be misaligned -> quarantine (not in shards)
                 rec["quarantined"] = "re-instantiated topology differs from the stored spec"
@@ -381,9 +423,10 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
         r_ = rec["reinstantiation"]
         pattern.meta["reinstantiation"] = graph.meta["reinstantiation"] = {
             "match": r_["match"], "topology_equal": r_["topology_equal"], "vertex_dev_p95_mm": r_["vertex_dev_p95_mm"],
-            "max_vertex_dev_mm": r_["max_vertex_dev_mm"]}
+            "max_vertex_dev_mm": r_["max_vertex_dev_mm"], "panel_dev_mm": r_.get("panel_dev_mm", {})}
     if rec.get("quarantined"):
         pattern.meta["quarantined"] = graph.meta["quarantined"] = rec["quarantined"]
+    apply_label_noise_filter(pattern, graph)
     rec["consistency"] = check_consistency(pattern, graph, tol_mm=tol_mm)
     rec["pattern"], rec["graph"] = pattern, graph
     rec["seconds"] = round(time.time() - t0, 4)
@@ -410,6 +453,8 @@ def _summary_line(rec: Dict[str, Any], paths: Dict[str, str]) -> Dict[str, Any]:
             "all_pass": c.get("all_pass"), "coverage": c.get("coverage"), "max_residual_mm": c.get("max_residual_mm"),
             "reinstantiation": rec.get("reinstantiation"), "hooks_error": rec.get("hooks_error"),
             "quarantined": rec.get("quarantined"), "program_warnings": _program_warnings(rec.get("graph")),
+            "n_dropped_mirror_inexact": len((rec["graph"].meta or {}).get("dropped_mirror_inexact", [])) if rec.get("graph") else 0,
+            "n_intent_uncertain": (rec["graph"].meta or {}).get("n_intent_uncertain", 0) if rec.get("graph") else 0,
             "seconds": rec.get("seconds"), **paths}
 
 
@@ -467,6 +512,108 @@ def iter_harvest(spec_dir, out_dir=None, workers: int = 1, *, pygarment: Any = "
             yield line
 
 
+def vertex_dev_separating_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
+    """D-014: compare stored-geometry residuals of garments whose re-run only moved vertices against matched
+    garments, per edge-level type (median, p95). `quarantine` is true when the vertex-deviation group is worse by
+    more than VERTEX_DEV_TEST_P95_MM at p95 on any of VERTEX_DEV_TEST_TYPES."""
+    out = Path(out_dir)
+    groups: Dict[str, Dict[str, List[float]]] = {"matched": {}, "vertex_dev": {}}
+    ids: List[str] = []
+    for line in (out / "harvest_index.jsonl").read_text().splitlines():
+        if not line.strip():
+            continue
+        d = json.loads(line)
+        ri = d.get("reinstantiation") or {}
+        if "error" in d or not ri.get("topology_equal"):
+            continue
+        g = "matched" if ri.get("match") else "vertex_dev"
+        if g == "vertex_dev":
+            ids.append(d["id"])
+        p, gr = Pattern.load(d["pattern_path"]), ConstraintGraph.load(d["constraints_path"])
+        for it in check_consistency(p, gr)["per_constraint"]:
+            if it["type"] in VERTEX_DEV_TEST_TYPES and it.get("residual_mm") is not None:
+                r = it["residual_mm"]
+                groups[g].setdefault(it["type"], []).append(1e9 if r == "inf" else float(r))
+    per_type, worse = {}, []
+    for t in VERTEX_DEV_TEST_TYPES:
+        a, b = groups["matched"].get(t, []), groups["vertex_dev"].get(t, [])
+        if not a or not b:
+            per_type[t] = {"n_matched": len(a), "n_vertex_dev": len(b)}
+            continue
+        pa, pb = float(np.percentile(a, 95)), float(np.percentile(b, 95))
+        per_type[t] = {"n_matched": len(a), "n_vertex_dev": len(b), "median_matched": float(np.median(a)),
+                       "median_vertex_dev": float(np.median(b)), "p95_matched": pa, "p95_vertex_dev": pb}
+        if pb - pa > VERTEX_DEV_TEST_P95_MM:
+            worse.append(t)
+    return {"decision": "D-014", "p95_tol_mm": VERTEX_DEV_TEST_P95_MM, "per_type": per_type, "worse_types": worse,
+            "quarantine": bool(worse) and QUARANTINE_VERTEX_DEV, "n_vertex_dev": len(ids), "vertex_dev_ids": ids}
+
+
+def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
+    """D-015 separating test. For vertex-deviation garments (topology equal, re-run moved), classify every
+    intent_uncertain seam relation by incidence: does it touch a deviating panel (meta.reinstantiation.panel_dev_mm)?
+    Compare the uncertain rate among relations between two non-deviating panels with the matched garments' uncertain
+    rate; above MISALIGNED_RATE_FACTOR x, garments that have such relations are listed for quarantine
+    (label_misaligned). Also counts uncertain relations by garment family and incidence."""
+    out = Path(out_dir)
+    seam = ("seam_equal", "ease", "gather")
+    m_unc = m_all = nd_unc = nd_all = 0
+    flagged: List[str] = []
+    by_family: Dict[str, Dict[str, int]] = {}
+    for line in (out / "harvest_index.jsonl").read_text().splitlines():
+        if not line.strip():
+            continue
+        d = json.loads(line)
+        ri = d.get("reinstantiation") or {}
+        if "error" in d or not ri.get("topology_equal"):
+            continue
+        g = ConstraintGraph.load(d["constraints_path"])
+        dev = set(((g.meta or {}).get("reinstantiation") or {}).get("panel_dev_mm") or ri.get("panel_dev_mm") or {})
+        fam = str(d.get("family"))
+        row = by_family.setdefault(fam, {"uncertain_matched": 0, "uncertain_incident_dev": 0, "uncertain_other_dev": 0})
+        has_other = False
+        for c in g.constraints:
+            if c.type not in seam:
+                continue
+            unc = bool(c.meta.get("intent_uncertain"))
+            if ri.get("match"):
+                m_all += 1
+                m_unc += unc
+                row["uncertain_matched"] += unc
+                continue
+            incident = c.args["a"][0] in dev or c.args["b"][0] in dev
+            if incident:
+                row["uncertain_incident_dev"] += unc
+            else:
+                nd_all += 1
+                nd_unc += unc
+                row["uncertain_other_dev"] += unc
+                has_other |= unc
+        if has_other:
+            flagged.append(d["id"])
+    rate_m = m_unc / m_all if m_all else float("nan")
+    rate_nd = nd_unc / nd_all if nd_all else float("nan")
+    misaligned = bool(np.isfinite(rate_m) and np.isfinite(rate_nd) and rate_nd > MISALIGNED_RATE_FACTOR * max(rate_m, 1e-12))
+    return {"decision": "D-015", "uncertain_rate_matched": rate_m, "uncertain_rate_dev_nonincident": rate_nd,
+            "n_relations_matched": m_all, "n_relations_dev_nonincident": nd_all, "factor": MISALIGNED_RATE_FACTOR,
+            "misaligned": misaligned, "garments_with_nonincident_uncertain": flagged,
+            "quarantine_ids": flagged if misaligned else [], "uncertain_by_family_incidence": by_family}
+
+
+def _quarantine_from_tests(out: Path, lines: List[Dict[str, Any]], quarantined: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Append the vertex-deviation (diagnostic unless QUARANTINE_VERTEX_DEV) and misalignment quarantines."""
+    fam_of = {d.get("id"): d.get("family") for d in lines}
+    test = vertex_dev_separating_test(out)
+    if test["quarantine"]:
+        quarantined += [{"id": i, "reason": "re-instantiated vertices differ; group worse on " + ",".join(test["worse_types"])
+                         + " (D-014 separating test)", "family": fam_of.get(i)} for i in test["vertex_dev_ids"]]
+    mis = misalignment_test(out)
+    quarantined += [{"id": i, "reason": "label_misaligned (D-015)", "family": fam_of.get(i)} for i in mis["quarantine_ids"]]
+    return {"vertex_dev_test": {k: v for k, v in test.items() if k != "vertex_dev_ids"},
+            "misalignment_test": {k: v for k, v in mis.items() if k != "garments_with_nonincident_uncertain"}
+            | {"n_garments_with_nonincident_uncertain": len(mis["garments_with_nonincident_uncertain"])}}
+
+
 def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "auto",
                       tol_mm: float = 0.5, overwrite: bool = False) -> Dict[str, Any]:
     """Harvest every garment folder under `spec_dir`; write `<id>.pattern.json`, `<id>.constraints.json`,
@@ -479,6 +626,7 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
     n_pass = 0
     quarantined: List[Dict[str, Any]] = []
     fam_all: Dict[Any, int] = {}
+    fam_mirror: Dict[Any, int] = {}
     t0 = time.time()
     with open(out / "harvest_index.jsonl", "w") as idx:
         for line in iter_harvest(spec_dir, out, workers, pygarment=pygarment, tol_mm=tol_mm, overwrite=overwrite):
@@ -491,12 +639,16 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
                 continue
             modes[line["mode"]] = modes.get(line["mode"], 0) + 1
             fam_all[line.get("family")] = fam_all.get(line.get("family"), 0) + 1
+            fam_mirror[line.get("family")] = fam_mirror.get(line.get("family"), 0) + int(line.get("n_dropped_mirror_inexact") or 0)
             if line.get("quarantined"):
                 quarantined.append({"id": line["id"], "reason": line["quarantined"], "family": line.get("family")})
             n_pass += bool(line["all_pass"])
             for k, v in line["counts"].items():
                 counts[k] = counts.get(k, 0) + v
+    all_lines = [json.loads(l) for l in (out / "harvest_index.jsonl").read_text().splitlines() if l.strip()]
+    tests = _quarantine_from_tests(out, all_lines, quarantined)
     summary = {"harvest_version": HARVEST_VERSION, "spec_dir": str(spec_dir), "n_garments": n, "n_errors": n_err,
+               **tests,
                "modes": modes, "constraint_counts": counts, "consistency_pass": n_pass,
                "quarantined": quarantined,
                # D-011 (3): quarantine stratified by garment family and reason
@@ -504,6 +656,52 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
                                              **{r: sum(1 for q in quarantined if q["family"] == f and q["reason"].startswith(r))
                                                 for r in ("re-instantiated topology", "re-instantiated vertices")}}
                                          for f, n in sorted(fam_all.items(), key=lambda kv: str(kv[0]))},
+               "dropped_mirror_inexact_by_family": {str(f): v for f, v in sorted(fam_mirror.items(), key=lambda kv: str(kv[0]))},
                "seconds": round(time.time() - t0, 2), "workers": workers}
     (out / "harvest_summary.json").write_text(json.dumps(summary, indent=1))
     return summary
+
+
+def reflag_directory(out_dir: Union[str, Path]) -> Dict[str, Any]:
+    """Re-apply the D-014 rules to an existing harvest (no re-run): drop mirrors already marked inexact on the program
+    geometry (`meta.mirror_inexact` from harvest 0.2.0), re-derive `intent_uncertain` from the stored-geometry pair
+    residual, re-run the vertex-deviation separating test and rewrite the index and summary quarantine lists."""
+    out = Path(out_dir)
+    lines = [json.loads(l) for l in (out / "harvest_index.jsonl").read_text().splitlines() if l.strip()]
+    n_drop = n_unc = 0
+    for d in lines:
+        if "error" in d:
+            continue
+        p, g = Pattern.load(d["pattern_path"]), ConstraintGraph.load(d["constraints_path"])
+        keep = []
+        for c in g.constraints:
+            if c.type == "mirror" and c.meta.get("mirror_inexact"):
+                g.meta.setdefault("dropped_mirror_inexact", []).append(
+                    {"id": c.id, "panel_a": c.args.get("panel_a"), "panel_b": c.args.get("panel_b"),
+                     "program_residual_mm": c.meta.get("mirror_program_residual_mm")})
+                continue
+            if c.meta.get("intent_uncertain") and "program_factor_unexplained" not in c.meta:
+                c.meta["program_factor_unexplained"] = True        # harvest 0.2.0 used intent_uncertain for this
+            keep.append(c)
+        n_drop += len(g.constraints) - len(keep)
+        g.constraints[:] = keep
+        n_unc += apply_label_noise_filter(p, g)
+        if (d.get("reinstantiation") or {}).get("topology_equal") and d.get("quarantined", "").startswith("re-instantiated vertices"):
+            d["quarantined"] = None                              # vertex-only re-runs are judged by the group test
+            p.meta.pop("quarantined", None)
+            g.meta.pop("quarantined", None)
+        g.save(d["constraints_path"])
+        p.save(d["pattern_path"])
+        d["n_dropped_mirror_inexact"] = len(g.meta.get("dropped_mirror_inexact", []))
+        d["n_intent_uncertain"] = g.meta.get("n_intent_uncertain", 0)
+        d["counts"] = g.summary()
+    (out / "harvest_index.jsonl").write_text("".join(json.dumps(d, default=str) + "\n" for d in lines))
+    summ_path = out / "harvest_summary.json"
+    summ = json.loads(summ_path.read_text()) if summ_path.exists() else {}
+    quarantined = [{"id": d["id"], "reason": d["quarantined"], "family": d.get("family")} for d in lines if d.get("quarantined")]
+    tests = _quarantine_from_tests(out, lines, quarantined)
+    summ.update({"quarantined": quarantined, **tests,
+                 "reflagged": {"rule": "D-014/D-015", "n_dropped_mirror_inexact": n_drop, "n_intent_uncertain": n_unc}})
+    summ_path.write_text(json.dumps(summ, indent=1, default=str))
+    return summ["reflagged"] | {"n_quarantined": len(quarantined),
+                                "misaligned": tests["misalignment_test"]["misaligned"]}

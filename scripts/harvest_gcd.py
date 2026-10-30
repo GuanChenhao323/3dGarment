@@ -38,6 +38,12 @@ def cmd_harvest(a):
     print(json.dumps(s, indent=1))
 
 
+def cmd_reflag(a):
+    from sewable.harvest.reinstantiate import reflag_directory
+    cfg = _cfg(a.config)
+    print(json.dumps(reflag_directory(a.out or (cfg.get("paths") or {})["harvest_out"]), indent=1, default=str))
+
+
 def cmd_shards(a):
     from sewable.harvest.dataset import build_shards
     cfg = _cfg(a.config)
@@ -87,7 +93,8 @@ def cmd_demo(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("harvest", cmd_harvest), ("shards", cmd_shards), ("check-targets", cmd_check_targets), ("demo", cmd_demo)):
+    for name, fn in (("harvest", cmd_harvest), ("shards", cmd_shards), ("reflag", cmd_reflag),
+                     ("check-targets", cmd_check_targets), ("demo", cmd_demo)):
         p = sub.add_parser(name)
         p.set_defaults(fn=fn)
         p.add_argument("--config", default=str(ROOT / "configs" / "harvest.yaml"))

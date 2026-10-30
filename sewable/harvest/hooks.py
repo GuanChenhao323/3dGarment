@@ -1044,8 +1044,9 @@ class HarvestRecorder:
                                 program_factor_expr=explained[1], program_factor_measured=factor)
                 elif mismatch is not None and abs(mismatch) > PROGRAM_WARN_TOL_MM:
                     # the program sews proportionally but nothing in its lineage declares the factor: keep the
-                    # literal declaration (never relabel from the measured ratio); gen.data drops it from targets
-                    meta["intent_uncertain"] = True
+                    # literal declaration (never relabel from the measured ratio). Whether the pair is noisy enough
+                    # to leave the training targets is decided on the stored geometry (D-014, reinstantiate)
+                    meta["program_factor_unexplained"] = True
                 if not (ok1 and ok2):
                     meta["ruffle_unparsed"] = True
                 key = frozenset({a, b})

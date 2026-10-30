@@ -282,3 +282,87 @@ full harvest runs.
 - **Verification**: SkirtLevels pilot garments get `gather` relations with lineage and residual < 0.5 mm on the stored
   geometry; the count of `intent_uncertain` relations and their share of training targets in the 6 Nov report;
   `grep` that no code path sets a relation type from a ratio.
+
+---
+
+# Review of the D-011..D-013 implementation (supervisor, 2026-10-30, after 45fe8cf)
+
+D-012 and D-013 landed as specified (345 tests; B1 = 116 relations, 104 of them `design.levels-skirt.level_ruffle`,
+98 % within 0.5 mm on stored geometry; lineage had to include ancestor components, and the FittedShirt 1.0194
+factor shows why numeric matching without lineage is unsafe). Two corrections and one ruling follow.
+
+## D-014 Uncertain-intent threshold is per pair at the T2 fail level; the 49 vertex-deviation garments are kept; inexact program mirrors are not constraints
+- **Date**: 2026-10-30. Answers the executor's threshold question and re-reads the D-011 result.
+- **Problem 1 (threshold)**: D-013 point (2) marked every relation on an interface with `|program_mismatch_mm| > 3 mm`
+  as `intent_uncertain`. On the pilot that is 822 relations, 78 % from interfaces off by only 3–5 mm (waistband to
+  torso, skirt to torso; median 3.36 mm on about 840 mm), and per pair 372 are within 0.5 mm, 208 within 0.5–3 mm,
+  242 above 3 mm. Excluding them would remove most shirt waist and side seams from supervision although their
+  declared intent (plain) is unambiguous.
+- **Decision 1**: option (a). A relation is `intent_uncertain` only when its **per-pair residual on the stored
+  geometry exceeds 3 mm** (the CONVENTIONS §4 plain fail level) **and** no program lineage explains the mismatch.
+  Pairs within 3 mm keep their declared type as training targets and are counted as `ok` (≤ 0.5 mm) or family A
+  (0.5–3 mm). `meta.program_mismatch_mm` stays on every relation for reporting. Framing for the paper: this is a
+  **label-noise filter on supervision**, the relation type is never changed by it, SewCheck still evaluates the
+  declared relation, and the filter's criterion is our own T2 fail threshold applied to the training data. Report
+  the 242 (now `uncertain`) by garment family and seam role in the 6 Nov report; if a family dominates, look for the
+  missing lineage (more B1) before accepting the exclusion. Target before the 20 Nov freeze: uncertain < 1 % of seam
+  relations (now about 4 %). Also list what the 33 B2 (harvest resolution errors) are.
+- **Problem 2 (D-011 reading)**: the executor kept the 49 quarantined because ease and gather distributions
+  "differ". The reported numbers are the other way round: 49 garments ease p95 0.37 mm vs 15.75 mm in the 144,
+  gather p95 8.8 mm vs 55.7 mm. The 49 are not worse on any edge-level type; the difference is composition (fewer
+  gathered garments) and the 144's tails are program mismatches handled by D-013. D-011 said quarantine stays only
+  if seam-type residuals are **worse**.
+- **Decision 2**: the 49 are **kept** with `meta.reinstantiation = {match: false, vertex_dev_p95_mm}` (D-009), only
+  the 7 topology-changed garments stay quarantined. `QUARANTINE_VERTEX_DEV` is set so that the test compares medians
+  and p95 of the 49 against the 144 and quarantines only when the 49 are worse by more than 0.5 mm at p95 on
+  `seam_equal`, `ease`, `gather`, `dart` or `dimension`. The 2,000-garment pilot already running is re-flagged
+  post hoc (the executor confirmed flags can be recomputed from stored meta).
+- **Problem 3 (inexact mirrors)**: the 27 mirror relations > 0.5 mm in the 49 fail in the re-run geometry too:
+  the program mirrors the panel and then projects each side separately (sleeve caps). The final pattern is not
+  declared symmetric by the program; a hard `mirror` constraint would make the solver "repair" ground truth by
+  several millimetres.
+- **Decision 3**: a harvested `mirror` whose residual in the **re-run** geometry exceeds 0.5 mm
+  (`mirror_program_residual_mm`) is **removed from the relation set** (logged in `graph.meta.dropped_mirror_inexact`
+  with the residual and the panels) in every garment, not only the 49; a mirror exact in the re-run but off in the
+  stored data is kept and counted under family A. Compact-mirror mode leaves such panels explicit. The count of
+  dropped mirrors per family goes into the harvest summary and the paper's dataset table.
+- **Rationale**: (1) the intent of D-013 was to keep poisoned labels out of training, not to delete clear plain
+  seams over a 0.4 % construction tolerance; (2) a separating test only justifies exclusion when it shows harm;
+  (3) rules we harvest must be rules the program actually enforces on its output.
+- **Affected**: `sewable/harvest/reinstantiate.py` (`intent_uncertain` criterion, `QUARANTINE_VERTEX_DEV`, mirror
+  drop), `sewable/gen/data.py` (target filter unchanged in mechanism, new criterion), `docs/harvest.md`,
+  `reports/e0_spike.md` taxonomy (ok / A / B1 / uncertain / B2 with the per-pair definition).
+- **Verification**: pilot recount with the new criterion (expected uncertain ≈ 242); 49 garments present in shards
+  with the flag; dropped-mirror count ≈ 27 on the 49 plus the 144's share; 2,000-garment pilot re-flagged before
+  shards are built.
+- **Correction (same day)**: the executor's table had its columns swapped; the 49 are in fact worse (after removing
+  program-mismatch tails: seam_equal p95 1.70 vs 0.88 mm, ease 29.0 vs 0.33 mm, gather 4.12 vs 1.53 mm). Decision 2
+  is **superseded by D-015**. Decisions 1 and 3 stand.
+
+## D-015 Vertex-deviation garments are handled per relation, not quarantined as whole garments
+- **Date**: 2026-10-30. Supersedes D-014 decision 2.
+- **Problem**: with the corrected table the 49 vertex-deviation garments carry worse edge-level residuals on all
+  three seam types, concentrated in `ease` (sleeve caps, where the re-run deviates). Two explanations remain:
+  (i) the stored run's curve-projection optimiser converged elsewhere, so the stored sleeve violates the program's
+  own declared ease by centimetres while every label points at the right edges; (ii) edge labels are misaligned.
+  Topology is identical (panel names, edge counts, stitch set), and the damage is localised to the relation types
+  touching the deviating panels, which fits (i). Quarantining whole garments discards their correct labels
+  (`seam_equal` p95 1.70 mm, dart and dimension clean) and biases the dataset against sleeved garments (28 %).
+- **Decision**: no garment-level quarantine for vertex deviation. These garments stay in the dataset with
+  `meta.reinstantiation = {match: false, vertex_dev_p95_mm}`, and every relation goes through the **same per-pair
+  filter as D-014 decision 1**: residual on stored geometry > 3 mm without lineage → `intent_uncertain`, excluded
+  from training targets, still evaluated by SewCheck. The D-014 p95 comparison (49 vs 144, per type, with and
+  without program-mismatch tails) stays in `harvest_summary.json` as a **diagnostic**, not a trigger. Separating
+  test for (i) vs (ii), on the 200 and again on the 2,000: the `intent_uncertain` relations of the deviation
+  garments must concentrate on relations incident to the deviating panels (sleeves and the panels stitched to them,
+  identified by per-panel vertex deviation). If uncertain relations spread to seams between non-deviating panels,
+  that is misalignment and those garments are quarantined (`reason: label_misaligned`). The 7 topology-changed
+  garments stay quarantined.
+- **Rationale**: one mechanism for one problem. Bad supervision is removed where it is, good supervision is kept,
+  the garment remains usable ground truth for fidelity and for the GT-projected arm, and the uncertain share per
+  family is the honest number for the paper.
+- **Affected**: `sewable/harvest/reinstantiate.py` (`QUARANTINE_VERTEX_DEV` off; per-panel deviation recorded;
+  misalignment test), `harvest_summary.json` (diagnostic table, uncertain-by-incidence counts), `docs/harvest.md`.
+- **Verification**: on the 200, uncertain relations in the 49 listed by incidence (deviating-panel vs other);
+  shards contain the 49; the 2,000-garment pilot reports the same split. Supervisor acknowledges that D-014
+  decision 2 was built on the mislabelled table and should have been checked against the sleeve-deviation finding.
