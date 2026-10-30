@@ -366,3 +366,109 @@ factor shows why numeric matching without lineage is unsafe). Two corrections an
 - **Verification**: on the 200, uncertain relations in the 49 listed by incidence (deviating-panel vs other);
   shards contain the 49; the 2,000-garment pilot reports the same split. Supervisor acknowledges that D-014
   decision 2 was built on the mislabelled table and should have been checked against the sleeve-deviation finding.
+- **Outcome (2,000-garment pilot, same day)**: misalignment test negative (4.47 % vs 4.18 %, trigger 2×); 58
+  quarantined, all topology changes; 692 inexact program mirrors removed; uncertain = 3.3 % of training targets.
+
+## D-016 Random bodies are shared across designs: random-body garments train only, test and validation are neutral-body, plus a small body-held-out probe
+- **Date**: 2026-10-30. Answers the executor's split question; amends the body assumption in D-008.
+- **Problem**: GCD `random_body` garments draw their body from the 5,000-body archive, so one body serves about 11
+  garments at full scale; the pilot shows `body_overlap = 19`. D-008 assumed per-garment bodies. CONVENTIONS §6
+  requires splits by design id **and** body id. Splitting bodies as well (option a) leaves about 5 % of random-body
+  garments in val/test; accepting the overlap (option c) breaks §6.
+- **Decision**: option (b) as the main split, with one addition.
+  1. **Main split**: validation and test contain `default_body` garments only (the neutral body is shared and
+     exempt under §6, so body overlap is 0 by construction). `random_body` garments of a **training** design go to
+     training; `random_body` garments of a validation or test design are **dropped** (never moved to training, that
+     would be a design leak). Random-body designs absent from the official split file go to training only.
+  2. **Body-held-out probe** (secondary, descriptive): map every random-body measurement yaml to its archive id
+     (`00000`–`04999`, exact match on values; replaces the hash as `body_id`), pick 5 % of archive bodies by
+     sha1(seed:body_id) as held out, remove every random-body garment with a held-out body from training, and keep
+     those whose design is in validation or test as the `body_heldout` probe set (expected about 0.25 % of random-body
+     garments, roughly 100–150 at full scale). It is reported in E1 as a body-generalisation probe with Wilson
+     intervals, never as the primary endpoint.
+  3. CONVENTIONS §6 gets one sentence: random-body garments appear in training only, except the body-held-out probe;
+     test and validation are neutral-body, exactly as the official GCD split and every published baseline.
+- **Rationale**: the official split lists `default_body` paths only, so AIpparel, SewingLDM, GarmentX and
+  ChatGarment were all evaluated on neutral-body test garments; (b) is the only option that is §6-clean, keeps all
+  random-body training data for design diversity, and matches the published protocol. The probe answers the body
+  question honestly at the scale the data allows.
+- **Affected**: `sewable/harvest/dataset.py` (`official_deleaked` body rule, `body_heldout` set, archive-id
+  mapping), `docs/data_audit.md` §1 (body-id TODO closed), `CONVENTIONS.md` §6 (one sentence, via this entry),
+  `docs/eval.md` E1 (probe row).
+- **Verification**: `design_overlap = body_overlap = 0` on the main split; probe set size and body count reported;
+  no random-body garment of a val/test design appears in any training shard (explicit check in
+  `check_split_hygiene`).
+
+## Note on the pilot training size (supervisor, 2026-10-30)
+The three 4B runs now training use 1,461 geo2con samples (one batch, half of the random-body garments outside the
+official split). This is a smoke signal, not the gate: the D-002 recall numbers for 13 Nov must come from the
+planned 10k-garment data. Harvest 2–3 further complete batches now (about 20k garments, roughly 2 h on 24 cores),
+rebuild the SFT data, retrain the three pilots. The full harvest (about 500 core-hours) waits for the lead's
+announcement in the server group, which is a user action listed in the user-facing summary. The one garment that
+errored out of 2,000 is to be diagnosed and reported.
+
+---
+
+# Review of the 2,000-garment E0 interim (supervisor, 2026-10-30, after a0940b0)
+
+Body-archive mapping worked (1,000 random bodies hit unique archive ids at 4 decimals), so the D-016 probe is
+feasible. Coverage 1.000. GT declared-intent fail fraction 0.038, so the relative census gate needs a free-form arm
+at >= 0.114. Taxonomy on 61,400 relations: ok 83.4 %, A 10.6 %, B1 1.2 %, uncertain 4.3 %, B2 0.5 %. Two rulings
+and one correction of the freeze criteria follow.
+
+## D-017 Uncertain-intent filter keeps declarations the stored geometry still makes plausible; body-derived imprecision is family A, not ease; freeze criteria restated
+- **Date**: 2026-10-30.
+- **Problem**: 42 % of the 2,531 uncertain relations are shirt front/back side seams whose lengths the program
+  builds from different body measurements, giving a constant mismatch of about 1.9 % (7–8 mm on a 400 mm seam). No
+  design parameter explains it, so D-013/D-014 drop them from supervision. But the declared intent (plain) is the
+  correct tailoring intent for a side seam; the geometry is off by construction imprecision, exactly the situation the
+  method is built for (the VLM draws roughly and declares the rule, the solver owns the numbers). Dropping these
+  teaches the generator nothing about the most common seam in the dataset. The executor's alternative, taking body
+  measurements as lineage and emitting `ease(r_max ≈ 0.019)`, would turn an artefact into a declared intent.
+- **Decision**:
+  1. The filter asks whether the **declared relation is still plausible on the stored geometry**, using the
+     CONVENTIONS §4 bands and no new constants: a declared `seam_equal` or `ease` stays a training target when
+     long/short <= 1 + `EASE_LOOSE` (1.08); a declared `gather(r)` stays when |measured r − r| <= 0.05 (the T2 warn
+     tolerance). Otherwise, and only when no program lineage explains the ratio, the relation is `intent_uncertain`.
+     The relation type is never changed by this step; SewCheck evaluates the declaration as before. Framing: supervision
+     keeps the program's declaration when the stored geometry is within the loose band of that declaration (plausible
+     declaration, imprecise construction) and drops it when the geometry is beyond any plain/ease reading of the
+     declaration and no program parameter explains it.
+  2. Body-measurement-derived mismatches are **family A** ("construction imprecision from body-derived lengths"),
+     reported per family and seam role in the dataset table. They are never emitted as `ease`.
+  3. **Freeze criteria restated** (replace D-007 point 4): (i) harvested coverage >= 0.90 (met, 1.000);
+     (ii) **B2** (harvest resolution error, program mismatch 0 but our residual > 3 mm) < 0.5 % of seam relations,
+     currently 0.5 % and to be fixed (two-sided ruffle sections); (iii) warning coincidence computed at **matched
+     thresholds**: our per-interface residual > 3 mm vs pygarment's own warning (which fires above 3 mm), precision
+     and recall >= 0.95 after excluding B2 (the reported 0.54 precision at 0.5 mm compares unlike thresholds);
+     (iv) uncertain < 1 % of seam relations after point 1 (expected: the 1,066 side seams and most skirt sides and
+     cuff gathers return to supervision). Family-A share is a reported number with no threshold.
+- **Rationale**: the filter exists to keep wrong intents out of training, not to remove correct intents over
+  imprecise geometry; the §4 bands are already the project's definition of what a declaration can tolerate.
+- **Affected**: `sewable/harvest/reinstantiate.py` (filter criterion), `sewable/gen/data.py` (unchanged mechanism),
+  `sewable/eval/protocols.py` (freeze criteria block, matched-threshold coincidence), `docs/harvest.md`,
+  `reports/e0_spike.md`.
+- **Verification**: recount on the 2,000: uncertain < 1 %, the side seams listed under family A; coincidence
+  precision/recall at 3 mm; B2 count after the ruffle-section fix.
+- **Amendment (same day, B2 definition)**: the executor verified on rand_2OPP4EQLWG that the per-edge ruffle
+  ratios equal the program's own pairing ratios to three decimals and that the B2 residuals (23.25 / 20.13 mm) equal
+  the stored-run drift of `wb_front` / `wb_back`. So most B2 is stored-run drift on D-015 garments, not parsing.
+  **B2 is redefined** as a relation with per-pair residual > 3 mm whose program mismatch is <= 3 mm **and** whose
+  two edges have stored and re-run arc lengths agreeing within 0.5 mm each (edge-level, stricter than "no panel
+  deviation": a matched garment can still drift a few millimetres on a long gathered edge). Only then is the label
+  itself wrong. Residuals on edges that drifted between stored and re-run geometry are family A, subclass
+  "stored-run drift", and pass through the D-017 plausibility filter like everything else. Both the old and the new
+  B2 count are reported once; the freeze criterion (ii) uses the new one. The two-sided ruffle-section fix is
+  dropped from the plan unless the new B2 still shows such cases.
+
+## D-018 Loader extent upper bound raised to 5,000 mm
+- **Date**: 2026-10-30. Answers the UnitError question (rand_BC8PYBM7KO, `skirt_front_4` 3,164 mm wide, a heavily
+  gathered bottom tier of a SkirtLevels skirt).
+- **Decision**: option (a), via `docs/CORE_CHANGE_REQUESTS.md`: upper bound 5,000 mm. In addition the loader gets a
+  garment-level sanity check, median panel extent within 100–1,500 mm (configurable), because the per-panel
+  bound alone never caught a ×10 error on a 300 mm panel (3,000 mm passes today); the median check does. Rejecting
+  such garments (b) would systematically remove the widest tiered skirts, which are exactly the gather-rich cases.
+- **Affected**: `sewable/core/pattern.py` (`UnitError` bounds, median check), CONVENTIONS §1 (numbers),
+  `docs/pipeline.md` D1 (same check in `normalise`).
+- **Verification**: the garment loads; the 2,000-garment GT census becomes 2,000/2,000; unit tests for ×10 and ×25.4
+  on a synthetic garment still raise.
