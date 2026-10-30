@@ -76,16 +76,13 @@ C-4. **Fine edge roles.** The allowance profile is keyed by fine roles (neckline
 
 ## From agent G (gen), 2026-10-30
 
-1. **`core.synth.bodice_with_sleeves` is not sewable by construction for its default parameters.**
-   `_quad_with_length(S, E, target)` returns a straight line when `target <= chord`, and the sleeve cap chord
-   (~260 mm for the defaults) is longer than the armhole (208.6 mm). So the armhole stitches pair 208.6 mm with
-   259.9 mm edges, with or without `ease`. Any T2 check or solver test that relies on the module docstring's claim
-   fails on this fixture. Request: derive the sleeve width / cap height from the armhole length (e.g. cap chord
-   ≈ 0.85 × armhole) or raise when `target < chord`. *Workaround:* `sewable.gen.synth_data._consistent_sleeve`
-   rebuilds the sleeve (same vertex/edge indexing) with cap halves exactly `armhole × (1 + ease)` long and a
-   horizontal common tangent at the cap top, so `tangent(sleeve, 3)` also holds.
+1. **Same as C-1 / S-1 (`bodice_with_sleeves` sleeve cap longer than the armhole).** *Workaround in gen:*
+   `sewable.gen.synth_data._consistent_sleeve` rebuilds the sleeve with the same vertex/edge indexing, cap halves
+   exactly `armhole × (1 + ease)` long and a horizontal common tangent at the cap top (so `tangent(sleeve, 3)` holds);
+   all synthetic gen graphs have solver residuals < 0.1 mm.
 
-2. **Mirror correspondence convention (supports agent H #5).** `sewable.gen.schema.mirror_panel` defines the
-   canonical mirror image of a closed CCW loop: reflect, then reverse, so b-edge `j` ↔ a-edge `n-1-j` and b-vertex
-   `j` = reflected end of a-edge `n-1-j` (arcs keep radius, large_arc and centre side). Compact-mirror text and the
-   synthetic fixtures use it. Request: adopt it as the default `vertex_map` when `mirror.args` carries none.
+2. **Mirror correspondence convention (re H-5 / S-3).** `sewable.gen.schema.mirror_panel` defines the canonical
+   mirror image of a closed CCW loop: reflect, then reverse, so b-edge `j` ↔ a-edge `n-1-j` and b-vertex `j` = reflected
+   end of a-edge `n-1-j` (arcs keep radius, large_arc and centre side). When the decoder rebuilds a panel in compact
+   mirror mode it writes the exact `args['vertex_map']` (b -> a) that the solver now accepts. Request: list
+   `vertex_map` as an optional `mirror` arg in CONVENTIONS §8.1.

@@ -1,0 +1,71 @@
+# R2 generator: Qwen3-VL-8B + LoRA SFT on SGSL (image/text -> rough geometry + constraint graph).
+# Launch (8x H100 80GB):
+#   python scripts/build_sft_data.py --shards data/harvest/shards --renders data/gcdmm/renders \
+#       --captions data/gcdmm/captions.jsonl --edits data/gcdmm/edits.jsonl --out data/sft/sft.jsonl \
+#       --config configs/sft_qwen3vl_8b.yaml
+#   accelerate launch --num_processes 8 scripts/train_sft.py --config configs/sft_qwen3vl_8b.yaml
+# Full fine-tune ablation (PatternGSL Tab. 4: 4B LoRA 26.8 mm vs 4B full 13.6 mm 2D Chamfer):
+#   --set lora.enabled=false train.lr=1e-5 train.deepspeed=configs/deepspeed_zero3.json
+# Budget (docs/gen.md §5): ~115K garments x 1 sample x 2 epochs, ~5K tokens/sample -> ~1.2B tokens,
+#   LoRA ~6-8 h, full fine-tune ~10-12 h on 8x H100 (estimates at 30-35 % MFU).
+model:
+  id: Qwen/Qwen3-VL-8B-Instruct
+  dtype: bfloat16
+  attn_implementation: flash_attention_2
+  freeze_vision: true
+  min_pixels: 200704          # 256 * 28 * 28
+  max_pixels: 602112          # 768 * 28 * 28  -> at most 768 visual tokens per image
+lora:
+  enabled: true
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules: '.*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  merge_on_save: false
+data:
+  train: data/sft/sft.train.jsonl
+  val: data/sft/sft.val.jsonl
+  max_length: 16384
+  tasks: null                 # all tasks of the mixture below
+  max_val_samples: 512
+train:
+  output_dir: runs/sft_qwen3vl_8b
+  epochs: 2
+  lr: 1.0e-4
+  warmup_ratio: 0.03
+  lr_scheduler: cosine
+  weight_decay: 0.0
+  per_device_batch: 1
+  grad_accum: 8               # global batch 64 on 8 GPUs
+  gradient_checkpointing: true
+  bf16: true
+  logging_steps: 10
+  save_steps: 500
+  save_total_limit: 3
+  eval_steps: 500
+  seed: 0
+  deepspeed: configs/deepspeed_zero2.json
+  report_to: none
+  dataloader_num_workers: 4
+eval:
+  every_steps: 1000
+  n_generate: 64              # greedy decodes on val for constraint P/R (slow under HF; final eval uses vLLM)
+  max_new_tokens: 12288
+  constrained: false
+data_build:                   # read by scripts/build_sft_data.py
+  seed: 0
+  tasks: {img2pat: 0.35, txt2pat: 0.15, imgtxt2pat: 0.2, geo2con: 0.2, edit: 0.1}
+  samples_per_garment: 1
+  compact_mirror_prob: 0.5
+  geo2con_with_image: true
+  max_target_tokens: 14000
+  body_split_exempt: ["", default, mean, mean_all, neutral]
+infer:                        # read by scripts/infer.py --config
+  backend: vllm
+  model_id: Qwen/Qwen3-VL-8B-Instruct
+  adapter: runs/sft_qwen3vl_8b/final
+  max_new_tokens: 12288
+  constrained: true
+  vllm_guided: grammar
+  solve: true
+  vllm: {tensor_parallel_size: 1, max_model_len: 32768, gpu_memory_utilization: 0.9}
