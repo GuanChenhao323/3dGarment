@@ -493,6 +493,8 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
         nt = estimate_tokens(target)
         if nt > int(cfg["max_target_tokens"]):
             stats["dropped"]["too_long"] += 1
+            tl = stats.setdefault("too_long_by_split", {})
+            tl[sample["split"]] = tl.get(sample["split"], 0) + 1
             return
         target_tokens.append(nt)
         fhs[sample["split"]].write(json.dumps(sample, ensure_ascii=False) + "\n")
