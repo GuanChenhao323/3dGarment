@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sewable"
+version = "0.2.0"
+description = "Constrained-sketch sewing patterns: harvesting, solver, compiler, SewCheck, XPBD pipeline and evaluation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib", "pandas"]
+sim = ["warp-lang>=1.7", "trimesh", "triangle"]
+ml = ["torch", "transformers>=4.45", "peft", "accelerate", "pillow"]
+serve = ["vllm", "xgrammar"]
+cad = ["ezdxf"]
+stats = ["statsmodels"]
+
+[project.scripts]
+sewable = "sewable.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sewable*"]

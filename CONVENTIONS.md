@@ -1,0 +1,80 @@
+# CONVENTIONS.md — the interface contract between work packages (frozen)
+
+Every module, every person and every data conversion follows these rules. Bugs that violate them are the
+whole source of integration pain. Change requests go to `docs/CORE_CHANGE_REQUESTS.md`, never silently
+into `sewable/core`.
+
+## 1. Units and frames
+- The internal unit is **mm**. GarmentCode / GarmentCodeData JSON is in cm (`properties.units_in_meter == 100`), multiply by 10 on load. PatternGSL normalised coordinates are de-normalised on load. ASTM export writes `Units: METRIC`, mm with two decimals.
+- Loaders assert panel extents: bounding box between 20 mm and 3000 mm, otherwise `UnitError` (catches x10 and x25.4 mistakes).
+- 2D panel frame: x right, y up, panels drawn upright, +y is the grain direction unless a `grain` constraint says otherwise.
+- 3D placement (`translation`, `rotation` as extrinsic XYZ Euler degrees, pygarment convention) is kept verbatim in `Panel.placement`, takes no part in 2D checks, and is written to DXF layer 15 as annotation text for round trips.
+
+## 2. Loops and edges
+- A panel outline is a **directed closed loop**. Edge `i` runs from `vertices[endpoints[i][0]]` to `vertices[endpoints[i][1]]` and the end of edge `i` is the start of edge `i+1`.
+- Normalised orientation is **CCW** (signed area > 0). A CW loop is reversed on load (`Panel.meta['reversed'] = True`) and stitch references are remapped.
+- Edge types: `line | quadratic | cubic | arc`. Control points are stored **absolute** in mm. GarmentCode relative control coordinates (`control = S + cx (E - S) + cy rot90(E - S)`) are converted on load.
+- Arcs store `radius` (mm), `large_arc`, `center_side` (`right` means the centre is to the right of travel).
+- Seam allowance is added to the **right of travel**, which is the outside of a CCW loop.
+
+## 3. Stitches
+- `Stitch(a=(panel, edge), b=(panel, edge), flip, type, intent_source, flip_source, meta)`.
+- `flip=False` pairs a.start with b.start, `flip=True` pairs a.start with b.end. GarmentCode JSON has no flip field, so flip is derived from 3D placement when available and defaults to `True` otherwise (`flip_source='default'`).
+- Each edge takes part in at most one stitch (GarmentCode assumption). Multi-stitch edges are represented by several stitches and flagged by T0.
+- **Stitch type is intent, not measurement.** Never infer `type` from a measured length ratio and then use it to exempt a seam from T2. Ground-truth intent comes from the harvested constraint graph, generated intent from the model's declaration. When neither exists the type is `unknown` and T2 evaluates the seam as plain and flags `intent_missing`.
+
+## 4. Tolerances (SewCheck defaults, all configurable, sources in docs/)
+- Closure: coincident vertices within 0.1 mm.
+- Vertex spacing on exported polylines: at least 3 mm (Gerber cutter).
+- Spikes: interior angle below 20° fails, at most 45° is a lift-and-plunge warning.
+- Seam length: plain |ΔL| at most 1 mm pass, at most 3 mm warn, above 3 mm fail. Ease ratio within [0, 3 %] strict or [0, 8 %] loose. Gather at least 10 %.
+- Curve flattening: 0.1 mm chord error first, then decimation to at least 3 mm spacing. `Curve Tolerance` in the DXF header is 0.1.
+- Round trip: DXF read back versus pre-export geometry within 0.5 mm.
+- Solver convergence: every hard residual below `RESIDUAL_TOL_MM = 0.1` mm.
+
+## 5. Report format (SewCheck)
+```json
+{"level": "T2", "check": "seam_length", "status": "fail", "ids": {"stitch": 7, "panels": ["front", "sleeve_r"], "edges": [3, 0]},
+ "value": 4.6, "threshold": 3.0, "unit": "mm", "message": "..."}
+```
+`status` is one of `pass | warn | fail | skip`. Levels are T0–T5 (T2g is reported as level `T2g`). Aggregates are `Report.passed(level)` and `Report.spr()` which is true when T1 and T2 have no `fail`.
+
+## 6. Split hygiene
+- Every sample (golden set, CLO sample, CAD campaign, expert pack, training and evaluation sets) is split by GarmentCodeData design id **and** body id. A test design never enters training in any view or variant.
+
+## 7. Versions
+- `solver.SOLVER_VERSION`, `harvest.HARVEST_VERSION`, `compile.COMPILE_VERSION` increase with any behavioural change and are written into every output file header. The idempotence test `solve(solve(x)) == solve(x)` must pass.
+
+## 8. Constraint graph (new in v2)
+### 8.1 Vocabulary (exactly ten types, `sewable.core.constraints.ALL_TYPES`)
+| type | args | enforced by |
+|---|---|---|
+| `seam_equal` | `a`, `b` (edge refs) | solver, hard |
+| `ease` | `a`, `b`, `r_max` (long side declared as `a`) | solver, inequality `len(a) <= (1 + r_max) len(b)` and `len(a) >= len(b)` |
+| `gather` | `a`, `b`, `r >= 1.10` (gathered side is `a`) | solver, hard `len(a) = r len(b)` |
+| `mirror` | `panel_a`, `panel_b`, `axis = {point, dir}` in panel_a's frame | solver, linear (panel_b's variables are eliminated) |
+| `dart` | `leg1`, `leg2` (edge refs), `apex` (vertex ref) | solver, hard equal length, shared apex |
+| `dimension` | `quantity` (name in `graph.quantities`), `value` (mm) or `expr` (body expression string), `soft` flag on the constraint | solver, soft or hard |
+| `tangent` | `panel`, `vertex` | solver, hard common tangent of the two incident curves |
+| `notch_pair` | `a`, `s`, `b`, `t` (arc-length fractions) | compiler, derived |
+| `grain` | `panel`, `dir` (unit vector in panel frame) | SewCheck, annotation |
+| `fold` | `panel`, `edge` | SewCheck, annotation |
+
+### 8.2 Provenance
+Every constraint and every derived field carries `provenance` in `predicted | harvested | derived | configured | unknown`. A field filled at export time (`derived`, `configured`) is never counted as a correct prediction. Missing information is reported as `unknown`, never silently defaulted.
+
+### 8.3 Structural rules (`ConstraintGraph.validate_against(pattern)`)
+- Every referenced panel, edge and vertex exists.
+- Every stitch carries exactly one seam relation (`seam_equal | ease | gather`). A stitch without one is rejected at the schema level.
+- No edge takes part in two seam relations.
+- Sewing intent is the declared relation type, never a measured ratio (rule 3).
+
+### 8.4 Definitions
+- **Sewable**: every declared seam, dart and symmetry relation of the pattern holds within 0.1 mm.
+- **Assemblable**: sewable and the declared sewing precedences are acyclic (pilot only, one garment family).
+- **SPR** (sewability pass rate): fraction of patterns with no T1 or T2 `fail`.
+
+## 9. Identifiers and files
+- Constraint ids: harvested `h:<n>`, predicted `p:<n>`, derived `d:<n>`, configured `k:<n>`.
+- Pattern files: `*.pattern.json` (format `gslm-lite`), constraint graphs `*.constraints.json` (format `constraint-graph`), SewCheck reports `*.report.json`, DXF `*.dxf`.
+- Dataset shards: JSONL, one garment per line `{"id", "design_id", "body_id", "pattern", "constraints", "split"}`.
