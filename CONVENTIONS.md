@@ -50,11 +50,11 @@ into `sewable/core`.
 | type | args | enforced by |
 |---|---|---|
 | `seam_equal` | `a`, `b` (edge refs) | solver, hard |
-| `ease` | `a`, `b`, `r_max` (long side declared as `a`) | solver, inequality `len(a) <= (1 + r_max) len(b)` and `len(a) >= len(b)` |
+| `ease` | `a`, `b`, `r_max` (long side declared as `a`; `seam_relations_from_stitches` orients by measured length, the TYPE stays the declared one) | solver, inequality `len(a) <= (1 + r_max) len(b)` and `len(a) >= len(b)` |
 | `gather` | `a`, `b`, `r >= 1.10` (gathered side is `a`) | solver, hard `len(a) = r len(b)` |
-| `mirror` | `panel_a`, `panel_b`, `axis = {point, dir}` in panel_a's frame | solver, linear (panel_b's variables are eliminated) |
+| `mirror` | `panel_a`, `panel_b`, `axis = {point, dir}` in panel_a's frame, optional `vertex_map` (panel_b vertex index for each panel_a vertex; default correspondence is `sewable.gen.schema.mirror_panel`: b-edge j ↔ a-edge n-1-j) | solver, linear (panel_b's variables are eliminated) |
 | `dart` | `leg1`, `leg2` (edge refs), `apex` (vertex ref) | solver, hard equal length, shared apex |
-| `dimension` | `quantity` (name in `graph.quantities`), `value` (mm) or `expr` (body expression string), `soft` flag on the constraint | solver, soft or hard |
+| `dimension` | `quantity` (name in `graph.quantities`), `value` (mm), optional `expr` (dotted body/design expression such as `10 * ((body.waist / 4) + design.hem.ease)`, re-evaluated by body edits), `soft` flag on the constraint; quantity kinds `edge_length`, `vertex_distance`, `seam_length`, `panel_width`/`panel_height` (whole panel, or `[panel, i, j]` between two vertices) | solver, soft or hard |
 | `tangent` | `panel`, `vertex` | solver, hard common tangent of the two incident curves |
 | `notch_pair` | `a`, `s`, `b`, `t` (arc-length fractions) | compiler, derived |
 | `grain` | `panel`, `dir` (unit vector in panel frame) | SewCheck, annotation |

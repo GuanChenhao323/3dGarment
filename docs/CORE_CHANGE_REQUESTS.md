@@ -115,3 +115,14 @@ C-4. **Fine edge roles.** The allowance profile is keyed by fine roles (neckline
 
 3. **Public Euler helper.** `pipeline.place` uses the private `core.pattern._euler_xyz_matrix` to place full
    panels (vectorised). Request: export it (e.g. `core.placement_matrix(rotation_deg)`). *Workaround:* private import.
+
+
+## Integrator resolutions (2026-10-30)
+- `core.synth.bodice_with_sleeves` is now sewable by construction for any parameters (sleeve width and cap height derived from the armhole; all five seams 0.0 mm). Tests that pre-solved it keep working.
+- `core.synth.inject_spike` default push raised to 300 mm so the default produces a < 20° spike.
+- `seam_relations_from_stitches` orients `ease` and `gather` relations long-side-first by measured length (orientation only; the relation type is the declared stitch type).
+- `ConstraintGraph.to_json` / `Constraint.to_json` deep-copy `meta`.
+- `vertex_map` on `mirror` and `expr` on `dimension` are documented in CONVENTIONS §8.1 and in `core/constraints.py`.
+- The CW→CCW edge remap is available as the return value of `Panel.reverse()`; a public helper is deferred (harvest resolves edges late by identity).
+- Arc-length parametrisation on `Edge`, a shared normaliser and a public Euler helper (agent P) are deferred to the server phase; `pipeline.parse.normalise` and `core.pattern.panel_point_3d` cover current needs.
+- `sewable/_prototype` removed; `sewable/cli.py` wires check / solve / export / pipeline / text / selftest.

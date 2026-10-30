@@ -72,9 +72,13 @@ def bodice_with_sleeves(ease: float = 0.0, body_w: float = 250.0, side_h: float 
                   {"translation": [0, 0, -100], "rotation": [0, 180, 0]})
     L_af, L_ab = front.edges[2].length(), back.edges[2].length()
     # sleeve: wrist bottom, underarm seams up, cap = two halves meeting at the top centre
-    W = 2.0 * body_w * 0.9  # sleeve width at underarm (bicep)
+    # sleeve width and cap height are derived from the armhole so that each cap half (a quadratic curve) can
+    # reach exactly armhole*(1+ease): the half chord must be shorter than the target length
+    L_min = min(L_af, L_ab) * (1.0 + ease)
+    W = 1.4 * L_min            # sleeve width at underarm (bicep); half width = 0.7 * L_min
+    cap_h = 0.5 * L_min        # chord = L_min * sqrt(0.7^2 + 0.5^2) ~= 0.86 * L_min < L_min
+    wrist_w = min(wrist_w, 0.8 * W)
     xl0, xr0 = (W - wrist_w) / 2.0, (W + wrist_w) / 2.0
-    cap_h = 130.0
     sv = [(xl0, 0), (xr0, 0), (W, sleeve_len), (W / 2.0, sleeve_len + cap_h), (0, sleeve_len)]
     cap_back = lambda S, E: _quad_with_length(S, E, L_ab * (1.0 + ease), bulge_sign=-1.0)   # right half (back)
     cap_front = lambda S, E: _quad_with_length(S, E, L_af * (1.0 + ease), bulge_sign=-1.0)  # left half (front)
@@ -148,7 +152,7 @@ def inject_micro_segment(p: Pattern, panel: str, edge_idx: int, length_mm: float
     return q
 
 
-def inject_spike(p: Pattern, panel: str, vertex_idx: int, push_mm: float = 60.0) -> Pattern:
+def inject_spike(p: Pattern, panel: str, vertex_idx: int, push_mm: float = 300.0) -> Pattern:
     """Pull one vertex outward along the bisector so the interior angle at a neighbour becomes very sharp."""
     q = p.copy()
     pan = q.panels[panel]

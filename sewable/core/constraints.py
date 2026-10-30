@@ -8,9 +8,11 @@ Vocabulary (CONVENTIONS.md §8, proposal Table 2). Exactly these ten types exist
     seam_equal(a, b)                  stitched edges have equal sew-line arc length         solver (hard)
     ease(a, b, r_max)                 len(long) <= (1 + r_max) * len(short), long declared   solver (inequality)
     gather(a, b, r)                   len(long) == r * len(short), r >= 1.10                 solver (hard)
-    mirror(panel_a, panel_b, axis)    panel_b is the reflection of panel_a about `axis`      solver (linear)
+    mirror(panel_a, panel_b, axis[, vertex_map])  panel_b is the reflection of panel_a about `axis`; optional
+                                      vertex_map: list of panel_b vertex index per panel_a vertex   solver (linear)
     dart(leg1, leg2, apex)            dart legs equal length, shared apex vertex             solver (hard)
-    dimension(q, value|expr)          a measurable quantity equals a value / body expression solver (soft|hard)
+    dimension(quantity, value[, expr]) a measurable quantity equals a value (mm); `expr` keeps the body/design
+                                      formula it was derived from (harvest)                 solver (soft|hard)
     tangent(panel, vertex)            adjacent curves meet with a common tangent             solver (hard)
     notch_pair(a, s, b, t)            notches at corresponding arc-length fractions          compile (derived)
     grain(panel, dir)                 grain direction of a panel in its local frame          check (annotation)
@@ -125,7 +127,7 @@ class Constraint:
 
     def to_json(self) -> Dict[str, Any]:
         d = {"type": self.type, "args": _jsonable(self.args), "provenance": self.provenance,
-             "weight": self.weight, "soft": self.soft, "id": self.id, "meta": self.meta}
+             "weight": self.weight, "soft": self.soft, "id": self.id, "meta": json.loads(json.dumps(self.meta, default=str))}
         return d
 
     @staticmethod
@@ -236,7 +238,7 @@ class ConstraintGraph:
         return {"format": "constraint-graph", "version": 1,
                 "constraints": [c.to_json() for c in self.constraints],
                 "quantities": {k: q.to_json() for k, q in self.quantities.items()},
-                "meta": self.meta}
+                "meta": json.loads(json.dumps(self.meta, default=str))}
 
     @staticmethod
     def from_json(d: Dict[str, Any]) -> "ConstraintGraph":
@@ -276,10 +278,21 @@ def seam_relations_from_stitches(pattern, default_type: str = "seam_equal", prov
     for k, s in enumerate(pattern.stitches):
         a, b = tuple(s.a), tuple(s.b)
         if s.type == "ease":
+            # orientation only (which side is declared long): the intent itself is the declared stitch type
+            try:
+                if pattern.edge(a).length() < pattern.edge(b).length():
+                    a, b = b, a
+            except (KeyError, IndexError):
+                pass
             c = Constraint("ease", {"a": a, "b": b, "r_max": float(s.meta.get("r_max", r_max))}, provenance)
         elif s.type == "gather":
             if "ratio" not in s.meta:
                 raise ConstraintError(f"stitch {k} declared gather without meta['ratio']")
+            try:
+                if pattern.edge(a).length() < pattern.edge(b).length():
+                    a, b = b, a
+            except (KeyError, IndexError):
+                pass
             c = Constraint("gather", {"a": a, "b": b, "r": float(s.meta["ratio"])}, provenance)
         else:
             c = Constraint(default_type, {"a": a, "b": b}, provenance)

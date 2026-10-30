@@ -1,0 +1,398 @@
+{
+ "format": "gslm-lite",
+ "version": 1,
+ "units": "mm",
+ "name": "bodice_sleeve_ease3_seamerr4",
+ "panels": {
+  "front": {
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     250.0,
+     0.0
+    ],
+    [
+     250.0,
+     224.0
+    ],
+    [
+     180.0,
+     400.0
+    ],
+    [
+     70.0,
+     420.0
+    ],
+    [
+     0.0,
+     350.0
+    ]
+   ],
+   "edges": [
+    {
+     "type": "line",
+     "endpoints": [
+      0,
+      1
+     ],
+     "role": "hem"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      1,
+      2
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "quadratic",
+     "endpoints": [
+      2,
+      3
+     ],
+     "role": "seam",
+     "ctrl": [
+      [
+       150.4923,
+       284.9137
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      3,
+      4
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "quadratic",
+     "endpoints": [
+      4,
+      5
+     ],
+     "role": "opening",
+     "ctrl": [
+      [
+       56.5493,
+       363.4507
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      5,
+      0
+     ],
+     "role": "fold"
+    }
+   ],
+   "placement": {
+    "translation": [
+     0,
+     0,
+     100
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "label": "",
+   "meta": {}
+  },
+  "back": {
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     250.0,
+     0.0
+    ],
+    [
+     250.0,
+     220.0
+    ],
+    [
+     180.0,
+     400.0
+    ],
+    [
+     70.0,
+     420.0
+    ],
+    [
+     0.0,
+     400.0
+    ]
+   ],
+   "edges": [
+    {
+     "type": "line",
+     "endpoints": [
+      0,
+      1
+     ],
+     "role": "hem"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      1,
+      2
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "quadratic",
+     "endpoints": [
+      2,
+      3
+     ],
+     "role": "seam",
+     "ctrl": [
+      [
+       150.4923,
+       284.9137
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      3,
+      4
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "quadratic",
+     "endpoints": [
+      4,
+      5
+     ],
+     "role": "opening",
+     "ctrl": [
+      [
+       41.157,
+       388.4507
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      5,
+      0
+     ],
+     "role": "fold"
+    }
+   ],
+   "placement": {
+    "translation": [
+     0,
+     0,
+     -100
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   "label": "",
+   "meta": {}
+  },
+  "sleeve": {
+   "vertices": [
+    [
+     40.3881,
+     0.0
+    ],
+    [
+     260.3881,
+     0.0
+    ],
+    [
+     300.7762,
+     300.0
+    ],
+    [
+     150.3881,
+     407.4201
+    ],
+    [
+     0.0,
+     300.0
+    ]
+   ],
+   "edges": [
+    {
+     "type": "line",
+     "endpoints": [
+      0,
+      1
+     ],
+     "role": "hem"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      1,
+      2
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "quadratic",
+     "endpoints": [
+      2,
+      3
+     ],
+     "role": "seam",
+     "ctrl": [
+      [
+       282.2016,
+       432.9772
+      ]
+     ]
+    },
+    {
+     "type": "quadratic",
+     "endpoints": [
+      3,
+      4
+     ],
+     "role": "seam",
+     "ctrl": [
+      [
+       18.5746,
+       432.9772
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      4,
+      0
+     ],
+     "role": "seam"
+    }
+   ],
+   "placement": {
+    "translation": [
+     400.0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     90,
+     0
+    ]
+   },
+   "label": "",
+   "meta": {}
+  }
+ },
+ "stitches": [
+  {
+   "a": [
+    "front",
+    1
+   ],
+   "b": [
+    "back",
+    1
+   ],
+   "flip": false,
+   "type": "plain",
+   "intent_source": "program",
+   "flip_source": "default",
+   "meta": {}
+  },
+  {
+   "a": [
+    "front",
+    3
+   ],
+   "b": [
+    "back",
+    3
+   ],
+   "flip": false,
+   "type": "plain",
+   "intent_source": "program",
+   "flip_source": "default",
+   "meta": {}
+  },
+  {
+   "a": [
+    "front",
+    2
+   ],
+   "b": [
+    "sleeve",
+    3
+   ],
+   "flip": true,
+   "type": "ease",
+   "intent_source": "program",
+   "flip_source": "default",
+   "meta": {}
+  },
+  {
+   "a": [
+    "back",
+    2
+   ],
+   "b": [
+    "sleeve",
+    2
+   ],
+   "flip": true,
+   "type": "ease",
+   "intent_source": "program",
+   "flip_source": "default",
+   "meta": {}
+  },
+  {
+   "a": [
+    "sleeve",
+    1
+   ],
+   "b": [
+    "sleeve",
+    4
+   ],
+   "flip": true,
+   "type": "plain",
+   "intent_source": "program",
+   "flip_source": "default",
+   "meta": {}
+  }
+ ],
+ "meta": {
+  "synthetic": true,
+  "ease": 0.03,
+  "injected": [
+   {
+    "seam_error": {
+     "stitch": 0,
+     "delta_mm": 4.0,
+     "side": "a"
+    }
+   }
+  ]
+ }
+}
