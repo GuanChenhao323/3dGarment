@@ -106,6 +106,9 @@ def harvest_design(design_params: Dict[str, Any], body: Any, *, pygarment: Any =
         raise HarvestUnavailable("harvest_design needs a pygarment backend")
     design = _unwrap(design_params, "design")
     rec = HarvestRecorder()
+    for path, v in _walk(design):
+        if path and isinstance(v, (int, float)) and not isinstance(v, bool):
+            rec.design_values[".".join(path)] = float(v)
     tmp = None
     install_hooks(rec, pyg)
     try:
@@ -285,6 +288,27 @@ def _onto_stored(stored: Pattern, got: Pattern) -> Pattern:
     return stored
 
 
+GCD_BODY_FOLDERS = ("default_body", "random_body")
+
+
+def gcd_location(gdir: Union[str, Path]) -> Tuple[Optional[str], Optional[str]]:
+    """(batch, body_folder) of a GCD garment folder `.../garments_5000_<k>/<body_folder>/<design_id>`; (None, None)
+    outside the GCD layout (synthetic trees)."""
+    parts = Path(gdir).parts
+    for i in range(len(parts) - 2, 0, -1):
+        if parts[i] in GCD_BODY_FOLDERS:
+            return parts[i - 1], parts[i]
+    return None, None
+
+
+def sample_id(design_id: str, body_id: str, batch: Optional[str], body_folder: Optional[str]) -> str:
+    """D-012: `<batch>__<body_folder>__<design_id>` inside the GCD layout (design ids repeat across batches, e.g.
+    3,179 shared by garments_5000_12/13), `<design_id>__<body_id>` elsewhere."""
+    if batch and body_folder:
+        return f"{batch}__{body_folder}__{design_id}"
+    return f"{design_id}__{body_id}"
+
+
 def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: float = 0.5) -> Dict[str, Any]:
     """Harvest one GCD garment folder. Returns {id, design_id, body_id, mode, pattern, graph, consistency, ...}."""
     gdir = Path(gdir)
@@ -297,8 +321,10 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
     body_id = body_id_for(gdir, body)
     pyg, bname = resolve_backend(backend)
     t0 = time.time()
-    rec: Dict[str, Any] = {"id": f"{design_id}__{body_id}", "design_id": design_id, "body_id": body_id,
-                           "dir": str(gdir), "backend": bname}
+    batch, body_folder = gcd_location(gdir)
+    rec: Dict[str, Any] = {"id": sample_id(design_id, body_id, batch, body_folder), "design_id": design_id,
+                           "body_id": body_id, "batch": batch, "body_folder": body_folder, "dir": str(gdir),
+                           "backend": bname}
     stored = load_garmentcode(files["spec"], name=design_id)
     pattern = graph = None
     if pyg is not None and design:
@@ -326,7 +352,7 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
         rec["mode"] = "fallback"
     for meta in (pattern.meta, graph.meta):
         meta.update({"harvest_version": HARVEST_VERSION, "design_id": design_id, "body_id": body_id,
-                     "harvest_mode": rec["mode"]})
+                     "batch": batch, "body_folder": body_folder, "sample_id": rec["id"], "harvest_mode": rec["mode"]})
     pattern.meta["body"] = body
     if rec.get("reinstantiation"):
         r_ = rec["reinstantiation"]
@@ -343,8 +369,8 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
 
 def _summary_line(rec: Dict[str, Any], paths: Dict[str, str]) -> Dict[str, Any]:
     c = rec.get("consistency", {})
-    return {"id": rec["id"], "design_id": rec["design_id"], "body_id": rec["body_id"], "dir": rec.get("dir"),
-            "mode": rec.get("mode"),
+    return {"id": rec["id"], "design_id": rec["design_id"], "body_id": rec["body_id"], "batch": rec.get("batch"),
+            "body_folder": rec.get("body_folder"), "dir": rec.get("dir"), "mode": rec.get("mode"),
             "backend": rec.get("backend"), "counts": rec["graph"].summary() if rec.get("graph") else {},
             "all_pass": c.get("all_pass"), "coverage": c.get("coverage"), "max_residual_mm": c.get("max_residual_mm"),
             "reinstantiation": rec.get("reinstantiation"), "hooks_error": rec.get("hooks_error"),
@@ -365,7 +391,7 @@ def _program_warnings(graph: Optional[ConstraintGraph]) -> Optional[Dict[str, An
 
 
 def _job(args) -> Dict[str, Any]:
-    gdir, backend, out_dir, tol = args
+    gdir, backend, out_dir, tol, overwrite = args
     try:
         rec = harvest_garment_dir(gdir, backend, tol)
     except Exception as exc:
@@ -374,6 +400,8 @@ def _job(args) -> Dict[str, Any]:
     if out_dir is not None:
         p = Path(out_dir) / f"{rec['id']}.pattern.json"
         q = Path(out_dir) / f"{rec['id']}.constraints.json"
+        if not overwrite and (p.exists() or q.exists()):   # D-012: never overwrite another garment's files silently
+            return {"id": rec["id"], "dir": str(gdir), "error": f"output exists: {p.name} (use overwrite)"}
         rec["pattern"].save(p)
         rec["graph"].save(q)
         paths = {"pattern_path": str(p), "constraints_path": str(q)}
@@ -390,22 +418,22 @@ def _backend_name(pygarment: Any) -> str:
 
 
 def iter_harvest(spec_dir, out_dir=None, workers: int = 1, *, pygarment: Any = "auto",
-                 tol_mm: float = 0.5) -> Iterator[Dict[str, Any]]:
+                 tol_mm: float = 0.5, overwrite: bool = False) -> Iterator[Dict[str, Any]]:
     """Yield one summary line per garment folder (with '_pattern' / '_graph' JSON attached)."""
     dirs = find_garment_dirs(spec_dir)
     if workers <= 1 or not isinstance(pygarment, (str, type(None))):
         backend = pygarment if not isinstance(pygarment, str) else pygarment
         for d in dirs:
-            yield _job((d, backend, out_dir, tol_mm))
+            yield _job((d, backend, out_dir, tol_mm, overwrite))
         return
     name = _backend_name(pygarment)
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        for line in ex.map(_job, [(d, name, out_dir, tol_mm) for d in dirs], chunksize=8):
+        for line in ex.map(_job, [(d, name, out_dir, tol_mm, overwrite) for d in dirs], chunksize=8):
             yield line
 
 
 def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "auto",
-                      tol_mm: float = 0.5) -> Dict[str, Any]:
+                      tol_mm: float = 0.5, overwrite: bool = False) -> Dict[str, Any]:
     """Harvest every garment folder under `spec_dir`; write `<id>.pattern.json`, `<id>.constraints.json`,
     `harvest_index.jsonl` and `harvest_summary.json` into `out_dir`."""
     out = Path(out_dir)
@@ -417,7 +445,7 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
     quarantined: List[Dict[str, Any]] = []
     t0 = time.time()
     with open(out / "harvest_index.jsonl", "w") as idx:
-        for line in iter_harvest(spec_dir, out, workers, pygarment=pygarment, tol_mm=tol_mm):
+        for line in iter_harvest(spec_dir, out, workers, pygarment=pygarment, tol_mm=tol_mm, overwrite=overwrite):
             line.pop("_pattern", None)
             line.pop("_graph", None)
             idx.write(json.dumps(line, default=str) + "\n")

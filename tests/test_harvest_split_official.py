@@ -64,7 +64,8 @@ class OfficialSplitTest(unittest.TestCase):
         cls.hdir = cls.tmp / "harvest"
         harvest_directory(cls.gcd, cls.hdir, pygarment="fake")
         summ = json.loads((cls.hdir / "harvest_summary.json").read_text())
-        summ["quarantined"].append({"id": "rand_QQ00006__neutral", "reason": "re-instantiated topology differs"})
+        summ["quarantined"].append({"id": "garments_5000_1__default_body__rand_QQ00006",     # D-012 sample id
+                                    "reason": "re-instantiated topology differs"})
         (cls.hdir / "harvest_summary.json").write_text(json.dumps(summ))
         index = [json.loads(l) for l in (cls.hdir / "harvest_index.jsonl").read_text().splitlines()]
         for line in index:
@@ -168,3 +169,33 @@ class OfficialSplitTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BatchKeyedOutputTest(OfficialSplitTest.__base__):
+    """D-012: a design id shared by two batches yields two distinct harvest outputs, never an overwrite."""
+
+    @classmethod
+    def setUpClass(cls):
+        OfficialSplitTest.setUpClass.__func__(cls)
+
+    @classmethod
+    def tearDownClass(cls):
+        OfficialSplitTest.tearDownClass.__func__(cls)
+
+    def test_shared_id_two_files_and_no_ambiguity(self):
+        lines = [json.loads(l) for l in (self.hdir / "harvest_index.jsonl").read_text().splitlines() if l.strip()]
+        aa = [l for l in lines if l.get("design_id") == "rand_AA00001" and l.get("body_folder") == "default_body"]
+        self.assertEqual({l["batch"] for l in aa}, {"garments_5000_0", "garments_5000_1"})
+        self.assertEqual(len({l["id"] for l in aa}), 2)
+        for l in aa:
+            self.assertTrue(Path(l["pattern_path"]).exists())
+            self.assertTrue(Path(l["pattern_path"]).name.startswith(l["batch"] + "__default_body__"))
+        self.assertEqual(self.stats["n_dir_ambiguous"], 0)
+
+    def test_existing_output_is_an_error_unless_overwrite(self):
+        out = self.tmp / "again"
+        harvest_directory(self.gcd, out, pygarment="fake")
+        s = harvest_directory(self.gcd, out, pygarment="fake")
+        self.assertEqual(s["n_errors"], s["n_garments"])
+        s = harvest_directory(self.gcd, out, pygarment="fake", overwrite=True)
+        self.assertEqual(s["n_errors"], 0)

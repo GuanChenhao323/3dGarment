@@ -274,7 +274,9 @@ def build_shards(spec_dir, out_dir, split_cfg: Optional[Dict[str, Any]] = None) 
                     not_official.append({**ident, "dir": line.get("dir")})
                     continue
                 kept_batch, split = official["assign"][did]
-                if line.get("dir"):
+                if line.get("batch"):          # D-012 index fields
+                    batches = [line["batch"]]
+                elif line.get("dir"):
                     batches = [batch_and_design(line["dir"])[0]]
                 else:   # harvest index without `dir`: recover the folder(s) from the GCD tree
                     if dir_map is None:

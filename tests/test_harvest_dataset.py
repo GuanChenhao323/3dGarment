@@ -28,7 +28,8 @@ class DatasetTest(unittest.TestCase):
         rec = harvest_garment_dir(found[0], "fake")
         self.assertEqual(rec["mode"], "hooks")
         self.assertTrue(rec["reinstantiation"]["match"])
-        self.assertEqual(rec["id"], f"{rec['design_id']}__{rec['body_id']}")
+        # D-012: <batch>__<body_folder>__<design_id> inside the GCD layout
+        self.assertEqual(rec["id"], f"{rec['batch']}__{rec['body_folder']}__{rec['design_id']}")
 
     def test_harvest_directory_writes_files(self):
         out = self.tmp / "harvest"
