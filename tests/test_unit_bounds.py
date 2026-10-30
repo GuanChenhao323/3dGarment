@@ -148,6 +148,14 @@ class BatchUnitCheckTest(unittest.TestCase):
         self.assertEqual(s["n_errors"], 0)
         self.assertGreater(s["batch_unit_check"]["garments_5000_7"]["median_of_medians_mm"], 2000.0)
 
+    def test_selected_subset_records_skip(self):
+        # D-019 review: a tail-selected re-harvest must say that it bypassed the batch check, not pass silently
+        _write_batch(self.tmp / "gcd", [0.18, 0.19, 0.2], 100.0)
+        s = harvest_directory(self.tmp / "gcd", self.tmp / "out", workers=1, pygarment="none", selected_subset=True)
+        self.assertEqual(s["batch_unit_check"], "skipped (selected subset)")
+        self.assertEqual(s["batch_unit_values"]["garments_5000_7"]["status"], "fail")
+        self.assertEqual(s["extent_tail"]["n"], 3)
+
     def test_x25_4_directory_rejected(self):
         # ~60-85 mm garments read as inches (x25.4) land at 1,500-2,200 mm: pass per panel and per garment
         with self.assertRaisesRegex(UnitError, "batch unit check failed"):

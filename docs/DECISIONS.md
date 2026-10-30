@@ -513,3 +513,23 @@ and one correction of the freeze criteria follow.
   summary; a synthetic directory read ×10 and one read ×25.4 raise `UnitError` at batch level; unit tests for the
   per-garment ×10 and ×25.4 cases are rewritten against the new bounds (a 300 mm synthetic garment ×10 = 3,000 mm
   is now exactly at the bound, so the test garment must have a median ≥ 400 mm).
+
+## Supervisor review of the D-019 implementation and the 20k shards (2026-10-30, commits 7d020b1, fa39033)
+- Numbers are credible: batch medians 438.9 / 440.0 / 440.5 mm (p01–p99 about 180–1,090 mm) sit mid-band, the
+  spot checks on rand_07JYAR0G1P and rand_SUL9CEVVJM agree with pygarment's own panels, the 39 tail garments are back
+  with 0 errors. No decision needed; four follow-ups go into the 6 Nov report.
+  1. The 39 were re-harvested as a selected tail directory whose own batch check fails at about 94 mm, and the shards
+     use the index that was written before the `UnitError`. That is correct for a selected set but it is a silent
+     bypass. The harvest gets an explicit `--selected-subset` flag that records `batch_unit_check: skipped
+     (selected subset)` in the summary instead of raising, and the batch check otherwise stays fatal. The tail run
+     is re-labelled that way.
+  2. Accounting line from 20,075 harvested garments to 16,605 shard samples: errors (0 after re-harvest), 643
+     quarantined, the D-016 drop of random-body garments whose design is in val or test, and anything else, each
+     with a count that sums exactly. The same for SFT val 502 vs shard val 509 and test 482 vs 486.
+  3. Uncertain relations are 21,842, about 3.5 % of all target constraints. D-017 (iv) expects uncertain < 1 % of
+     seam relations after the plausibility filter. Report the uncertain share with the seam-relation denominator on
+     the 20k, by relation type and by garment family, next to the 2,000-garment recount. If it is still above 1 %
+     the recount decides whether the remaining cases are label noise or a filter gap, not a silent exclusion.
+  4. Misalignment excess by relation type, as already planned.
+- Iron rules: uncertain relations are excluded from training targets only and are still checked by SewCheck, so rule
+  1 holds; the geometry-only base arm (D-010) trains on the same split.

@@ -34,7 +34,8 @@ def cmd_harvest(a):
     out = a.out or paths["harvest_out"]
     s = harvest_directory(src, out, workers=a.workers or int(cfg.get("workers", 1)),
                           pygarment=a.backend or cfg.get("backend", "auto"),
-                          tol_mm=float(cfg.get("consistency", {}).get("tol_mm", 0.5)), overwrite=a.overwrite)
+                          tol_mm=float(cfg.get("consistency", {}).get("tol_mm", 0.5)), overwrite=a.overwrite,
+                          selected_subset=a.selected_subset)
     print(json.dumps(s, indent=1))
 
 
@@ -104,6 +105,9 @@ def main(argv=None):
         p.add_argument("--limit-dir", default=None, help="harvest only this sub-folder of the GCD tree")
         p.add_argument("--n", type=int, default=9, help="demo: number of synthetic designs")
         p.add_argument("--overwrite", action="store_true", help="harvest: replace existing output files (D-012)")
+        p.add_argument("--selected-subset", action="store_true",
+                       help="harvest: hand-picked garment set; record the D-019 batch unit check as skipped instead "
+                            "of raising (the check stays fatal otherwise)")
     a = ap.parse_args(argv)
     a.fn(a)
 

@@ -233,3 +233,11 @@ Verified on `garments_5000_0` (100 default + 100 random body, `scripts/make_pilo
 * `tangent`, `notch_pair`, `grain` and `fold` are not harvested (notches are derived by the compiler).
 * Mirror constraints carry no vertex correspondence. The consistency check matches vertices and edge
   midpoints by nearest neighbour.
+
+## Batch unit check and selected subsets (D-019)
+`harvest_directory` records every garment's `median_extent_mm` and `extent_tail` (median outside 100–1500 mm, kept)
+and checks, per GCD batch, that the median of garment medians lies in 200–1000 mm (`batch_unit_check`; batches
+0–2 are at 439–441 mm). A failing batch raises `UnitError` after the summary is written. A hand-picked set whose
+median does not represent its batch (the extent-tail re-harvest of the 39 garments D-018 had rejected) is harvested
+with `--selected-subset`: the summary then says `batch_unit_check: "skipped (selected subset)"` and keeps the
+values under `batch_unit_values`. The bypass is never silent.

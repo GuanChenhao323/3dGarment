@@ -638,12 +638,14 @@ def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
     intent_uncertain seam relation by incidence: does it touch a deviating panel (meta.reinstantiation.panel_dev_mm)?
     Compare the uncertain rate among relations between two non-deviating panels with the matched garments' uncertain
     rate; above MISALIGNED_RATE_FACTOR x, garments that have such relations are listed for quarantine
-    (label_misaligned). Also counts uncertain relations by garment family and incidence."""
+    (label_misaligned). Also counts uncertain relations by garment family and incidence, and by relation type
+    for the matched and the deviating-non-incident groups (which types carry an excess)."""
     out = Path(out_dir)
     seam = ("seam_equal", "ease", "gather")
     m_unc = m_all = nd_unc = nd_all = 0
     flagged: List[str] = []
     by_family: Dict[str, Dict[str, int]] = {}
+    by_type: Dict[str, Dict[str, List[int]]] = {t: {"matched": [0, 0], "dev_nonincident": [0, 0]} for t in seam}
     for line in (out / "harvest_index.jsonl").read_text().splitlines():
         if not line.strip():
             continue
@@ -664,6 +666,8 @@ def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
                 m_all += 1
                 m_unc += unc
                 row["uncertain_matched"] += unc
+                by_type[c.type]["matched"][0] += unc
+                by_type[c.type]["matched"][1] += 1
                 continue
             incident = c.args["a"][0] in dev or c.args["b"][0] in dev
             if incident:
@@ -671,6 +675,8 @@ def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
             else:
                 nd_all += 1
                 nd_unc += unc
+                by_type[c.type]["dev_nonincident"][0] += unc
+                by_type[c.type]["dev_nonincident"][1] += 1
                 row["uncertain_other_dev"] += unc
                 has_other |= unc
         if has_other:
@@ -681,7 +687,9 @@ def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
     return {"decision": "D-015", "uncertain_rate_matched": rate_m, "uncertain_rate_dev_nonincident": rate_nd,
             "n_relations_matched": m_all, "n_relations_dev_nonincident": nd_all, "factor": MISALIGNED_RATE_FACTOR,
             "misaligned": misaligned, "garments_with_nonincident_uncertain": flagged,
-            "quarantine_ids": flagged if misaligned else [], "uncertain_by_family_incidence": by_family}
+            "quarantine_ids": flagged if misaligned else [], "uncertain_by_family_incidence": by_family,
+            "uncertain_by_type": {t: {grp: {"n_uncertain": u, "n_relations": n, "rate": u / n if n else float("nan")}
+                                      for grp, (u, n) in v.items()} for t, v in by_type.items()}}
 
 
 def _quarantine_from_tests(out: Path, lines: List[Dict[str, Any]], quarantined: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -699,9 +707,11 @@ def _quarantine_from_tests(out: Path, lines: List[Dict[str, Any]], quarantined: 
 
 
 def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "auto",
-                      tol_mm: float = 0.5, overwrite: bool = False) -> Dict[str, Any]:
+                      tol_mm: float = 0.5, overwrite: bool = False, selected_subset: bool = False) -> Dict[str, Any]:
     """Harvest every garment folder under `spec_dir`; write `<id>.pattern.json`, `<id>.constraints.json`,
-    `harvest_index.jsonl` and `harvest_summary.json` into `out_dir`."""
+    `harvest_index.jsonl` and `harvest_summary.json` into `out_dir`. The D-019 batch unit check is fatal unless
+    `selected_subset` (a hand-picked set, e.g. the extent-tail re-harvest, whose median is not representative of its
+    batch): then the summary records `batch_unit_check: "skipped (selected subset)"` and the values separately."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     n = n_err = 0
@@ -732,6 +742,7 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
     all_lines = [json.loads(l) for l in (out / "harvest_index.jsonl").read_text().splitlines() if l.strip()]
     tests = _quarantine_from_tests(out, all_lines, quarantined)
     units = batch_unit_check(all_lines)
+    check: Any = "skipped (selected subset)" if selected_subset else units
     summary = {"harvest_version": HARVEST_VERSION, "spec_dir": str(spec_dir), "n_garments": n, "n_errors": n_err,
                **tests,
                "modes": modes, "constraint_counts": counts, "consistency_pass": n_pass,
@@ -742,11 +753,11 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
                                                 for r in ("re-instantiated topology", "re-instantiated vertices")}}
                                          for f, n in sorted(fam_all.items(), key=lambda kv: str(kv[0]))},
                "dropped_mirror_inexact_by_family": {str(f): v for f, v in sorted(fam_mirror.items(), key=lambda kv: str(kv[0]))},
-               "batch_unit_check": units, "extent_tail": extent_tail_summary(all_lines),
+               "batch_unit_check": check, "batch_unit_values": units, "extent_tail": extent_tail_summary(all_lines),
                "seconds": round(time.time() - t0, 2), "workers": workers}
     (out / "harvest_summary.json").write_text(json.dumps(summary, indent=1))
     failed = {b: r for b, r in units.items() if r["status"] == "fail"}
-    if failed:   # D-019 point 2: the whole input directory is rejected (summary written first so the value is visible)
+    if failed and not selected_subset:   # D-019 point 2: the whole input directory is rejected (summary written first so the value is visible)
         raise UnitError(f"batch unit check failed for {sorted(failed)}: "
                         + "; ".join(f"{b} median {r['median_of_medians_mm']} mm" for b, r in sorted(failed.items()))
                         + f" outside {next(iter(failed.values()))['bounds_mm']} mm (x10 / x25.4 units_in_meter?)")
