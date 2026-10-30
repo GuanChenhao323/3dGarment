@@ -1,0 +1,94 @@
+{
+ "format": "aipparel-tokens",
+ "name": "tiny",
+ "panels": [
+  {
+   "name": "front",
+   "translation": [
+    -20,
+    100,
+    15
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    {
+     "cmd": "<L>",
+     "end": [
+      40,
+      0
+     ]
+    },
+    {
+     "cmd": "<L>",
+     "end": [
+      40,
+      60
+     ],
+     "tag": "<t1>"
+    },
+    {
+     "cmd": "<Q>",
+     "end": [
+      0,
+      60
+     ],
+     "params": [
+      [
+       0.5,
+       0.1
+      ]
+     ]
+    },
+    {
+     "cmd": "<cL>",
+     "tag": "<t2>"
+    }
+   ]
+  },
+  {
+   "name": "back",
+   "translation": [
+    20,
+    100,
+    -15
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "edges": [
+    {
+     "cmd": "<L>",
+     "end": [
+      0,
+      60
+     ],
+     "tag": "<t1>"
+    },
+    {
+     "cmd": "<L>",
+     "end": [
+      40,
+      60
+     ]
+    },
+    {
+     "cmd": "<L>",
+     "end": [
+      40,
+      0
+     ],
+     "tag": "<t2>"
+    },
+    {
+     "cmd": "<cL>"
+    }
+   ]
+  }
+ ]
+}

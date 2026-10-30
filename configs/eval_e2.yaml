@@ -1,0 +1,10 @@
+# E2 editing study: 50 edits on 20 harvested ground-truth designs (generator-independent).
+out_dir: /data/sewable/results/e2
+patterns: {jsonl: /data/sewable/shards, split: test, limit: 20}
+n_edits: 50
+seed: 0
+tol_mm: 0.1
+edits: null                     # null -> sewable.solver.benchmark.make_edit_benchmark
+regeneration:                   # precomputed edited outputs, one file per edit id
+  chatgarment: {dir: /data/baselines/chatgarment/edits, loader: chatgarment}
+  aipparel: {dir: /data/baselines/aipparel/edits, loader: aipparel}

@@ -1,0 +1,21 @@
+# E4 simulation-success reliability (pre-registered). 1,000 fixed patterns, same bodies and placement.
+out_dir: /data/sewable/results/e4
+diagnostics:                    # one JSONL of per-run diagnostics per seed (format: sewable.eval.stats docstring)
+  simA: [/data/sewable/sim/simA_seed0.jsonl, /data/sewable/sim/simA_seed1.jsonl, /data/sewable/sim/simA_seed2.jsonl]
+  simB: [/data/sewable/sim/simB_seed0.jsonl]       # C-IPC subset; missing ids are None (excluded pairwise)
+  simC: [/data/sewable/sim/simC_seed0.jsonl]       # our XPBD
+reference_definition: ours_xpbd
+definitions: published          # stats.SSR_DEFINITIONS; or a dict of named definitions
+sweep:
+  motion_mm: [0.1, 0.3, 1.0, 3.0]
+  static_frac: [0.005, 0.015, 0.05]
+  frame_cap: [600, 1200, 2400]
+  max_body_collisions: [null, 0, 10]
+sewability: {spr_csv: /data/sewable/results/e4/spr.csv}   # id, spr, worst_dl_mm
+triage: {n: 200, seed: 0}
+prereg:
+  n: 2000
+  alpha: 0.05
+  assumed_p10: 0.15
+  assumed_p01: 0.03
+  e4: {n_patterns: 1000, seeds: 3, triage: 200}

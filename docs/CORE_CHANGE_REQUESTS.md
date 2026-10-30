@@ -86,3 +86,16 @@ C-4. **Fine edge roles.** The allowance profile is keyed by fine roles (neckline
    end of a-edge `n-1-j` (arcs keep radius, large_arc and centre side). When the decoder rebuilds a panel in compact
    mirror mode it writes the exact `args['vertex_map']` (b -> a) that the solver now accepts. Request: list
    `vertex_map` as an optional `mirror` arg in CONVENTIONS §8.1.
+
+## From agent E (eval), 2026-10-30
+
+1. **`synth.bodice_with_sleeves()` with default arguments is not sewable.** The sleeve-cap half chord (259.9 mm)
+   exceeds the armhole length (208.6 mm), so `_quad_with_length` falls back to a straight line and both cap seams
+   mismatch by 51.3 mm. Request: default `body_w`/`shoulder_x`/`neck_x` such that the cap chord is shorter than the
+   armhole (e.g. `body_w=150, shoulder_x=100, neck_x=40`, verified 0.000 mm on all five seams), or make
+   `_quad_with_length` raise when `target_len < chord`. *Workaround:* `sewable.eval.fixtures.clean_bodice` clips
+   `body_w` to [150, 170] mm with `shoulder_x = body_w - 50`.
+2. **Document that `inject_seam_error` affects two seams.** It moves the end vertex of the stitched edge, which is
+   shared with the next edge (e.g. side seam and armhole), so two seam relations break. Request: say so in the
+   docstring, or add an option that moves an interior point / inserts a vertex so exactly one seam changes.
+   *Workaround:* eval tests expect 2/5 broken seams on the bodice.

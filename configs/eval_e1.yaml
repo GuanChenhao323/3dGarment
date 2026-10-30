@@ -1,0 +1,19 @@
+# E1 main comparison: fidelity x sewability x coverage. Paths are placeholders.
+out_dir: /data/sewable/results/e1
+gt: {jsonl: /data/sewable/shards, split: test, limit: 2000}     # n = 2,000 pre-registered test inputs
+
+arms:   # predictions are paired to gt by sample id (file stem); missing / unparsable outputs count as fail
+  - {name: ours, dir: /data/sewable/gen/ours/test, loader: ours}
+  - {name: ours_compact, dir: /data/sewable/gen/ours_compact/test, loader: ours}
+  - {name: base, dir: /data/sewable/gen/base/test, loader: ours}
+  - {name: base_projection_repair, dir: /data/sewable/gen/base_repair/test, loader: ours}
+  - {name: chatgarment, dir: /data/baselines/chatgarment/test, loader: chatgarment}
+  - {name: aipparel, dir: /data/baselines/aipparel/test, loader: aipparel}
+  - {name: sewingldm, dir: /data/baselines/sewingldm/test, loader: sewingldm}
+  - {name: sewformer, dir: /data/baselines/sewformer/test, loader: sewformer}
+
+primary: {treatment: ours, control: base, endpoint: t2}   # paired exact McNemar on T2 pass (pre-registered)
+coverage: {file: /data/sewable/results/coverage/out_of_template.json}   # {arm: {design: {representable, valid}}}
+sim3d: {gt: /data/sewable/sim/gt, ours: /data/sewable/sim/ours, base: /data/sewable/sim/base}   # <id>.npy draped vertices (mm)
+strata: {category_key: category}
+metric_kw: {res_mm: 2.0, sample_mm: 2.0}

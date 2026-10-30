@@ -1,0 +1,28 @@
+# E0 spike (weeks 1-2, go/no-go), proposal §4.8 / docs/eval.md. Paths are placeholders: edit on the server.
+# Run: python scripts/eval_e0.py --config configs/eval_e0.yaml   (add --synthetic for an offline smoke test)
+out_dir: /data/sewable/results/e0
+synthetic: false
+
+harvest:
+  n: 200                        # GCD samples harvested for the spike
+  consistency_tol_mm: 0.5
+  source: {dir: /data/sewable/harvest, loader: ours, limit: 200}   # output of scripts/harvest_gcd.py harvest
+  # designs_dir: /data/GarmentCodeData_v2/...   # alternative: re-instantiate here via sewable.harvest
+
+pilot:                          # Qwen3-VL-4B constraint pilot (10k images), predictions vs harvested graphs
+  pred: {dir: /data/sewable/pilot/pred, loader: ours}
+  gt: {dir: /data/sewable/harvest, loader: ours}
+
+gt: {spec_dir: /data/GarmentCodeData_v2, limit: 5000}   # seam census on 5,000 ground-truth patterns
+
+arms:                           # seam census on 500 outputs each (baseline loaders, docs/eval.md §Baselines)
+  - {name: aipparel, dir: /data/baselines/aipparel/out, loader: aipparel, limit: 500, freeform: true}
+  - {name: sewingldm, dir: /data/baselines/sewingldm/out, loader: sewingldm, limit: 500, freeform: true}
+  - {name: sewformer, dir: /data/baselines/sewformer/out, loader: sewformer, limit: 500, freeform: true}
+  - {name: base_geometry_only, dir: /data/sewable/gen/base/out, loader: ours, limit: 500, freeform: true}
+
+gates:
+  harvest_seam_coverage: 0.90   # harvested constraints cover >= 90 % of seams
+  pilot_recall: 0.80            # constraint recall >= 0.8 in the pilot
+  freeform_plain_gt3_min: 0.10  # free-form generators: >= 10 % of plain seams beyond 3 mm
+  gt_plain_gt3_max: 0.02        # ground truth: < 2 %

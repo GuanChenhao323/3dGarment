@@ -1,0 +1,154 @@
+{
+ "pattern": {
+  "panels": {
+   "front": {
+    "vertices": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      60
+     ],
+     [
+      0,
+      60
+     ]
+    ],
+    "edges": [
+     {
+      "endpoints": [
+       0,
+       1
+      ]
+     },
+     {
+      "endpoints": [
+       1,
+       2
+      ]
+     },
+     {
+      "endpoints": [
+       2,
+       3
+      ],
+      "curvature": {
+       "type": "quadratic",
+       "params": [
+        [
+         0.5,
+         0.1
+        ]
+       ]
+      }
+     },
+     {
+      "endpoints": [
+       3,
+       0
+      ]
+     }
+    ],
+    "translation": [
+     -20,
+     100,
+     15
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ]
+   },
+   "back": {
+    "vertices": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      60
+     ],
+     [
+      40,
+      60
+     ],
+     [
+      40,
+      0
+     ]
+    ],
+    "edges": [
+     {
+      "endpoints": [
+       0,
+       1
+      ]
+     },
+     {
+      "endpoints": [
+       1,
+       2
+      ]
+     },
+     {
+      "endpoints": [
+       2,
+       3
+      ]
+     },
+     {
+      "endpoints": [
+       3,
+       0
+      ]
+     }
+    ],
+    "translation": [
+     20,
+     100,
+     -15
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   }
+  },
+  "stitches": [
+   [
+    {
+     "panel": "front",
+     "edge": 1
+    },
+    {
+     "panel": "back",
+     "edge": 0
+    }
+   ],
+   [
+    {
+     "panel": "front",
+     "edge": 3
+    },
+    {
+     "panel": "back",
+     "edge": 2
+    }
+   ]
+  ]
+ },
+ "properties": {
+  "units_in_meter": 100,
+  "curvature_coords": "relative"
+ },
+ "parameters": {}
+}

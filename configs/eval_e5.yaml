@@ -1,0 +1,13 @@
+# E5 verifier validity and physical sewing study forms (writes forms; outcomes are collected by hand).
+out_dir: /data/sewable/results/e5
+designs: [D1, D2, D3, D4]
+arms: [base, ours]              # geometry-only base vs ours, identical compile profile
+tailors: [TA, TB]
+seed: 2026
+seams_per_garment: 20           # used only when patterns are not given
+patterns: {}                    # {D1: {base: path.pattern.json, ours: path.pattern.json}, ...}
+expert:
+  n_patterns: 150
+  raters: [R1, R2, R3]
+  seed: 7
+  patterns: null                # list of pattern ids (stratified sample); null -> placeholders P001..

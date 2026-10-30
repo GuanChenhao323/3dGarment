@@ -1,0 +1,7 @@
+# E3 solver study: B0 unmodified, B1 iterated independent rules, B2 global optimisation, B3 neighbourhood solver.
+out_dir: /data/sewable/results/e3
+patterns: {jsonl: /data/sewable/shards, split: test, limit: 500}
+methods: [B0, B1, B2, B3]
+defects: {seam_error_mm: [2.0, 5.0, 10.0], per_pattern: 2, seed: 0}
+budget: {}                      # matched budget passed to every method (e.g. {max_iter: 50}); empty = method defaults
+tol_mm: 0.1
