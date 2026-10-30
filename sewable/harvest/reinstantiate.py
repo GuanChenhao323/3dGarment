@@ -30,14 +30,18 @@ from ..core.pattern import Pattern, load_garmentcode
 from . import HARVEST_VERSION
 from .consistency import check_consistency
 from .hooks import (PROGRAM_WARN_TOL_MM, TARGETS, HarvestRecorder, HarvestUnavailable, import_pygarment, install_hooks,
-                    resolve_target, tree_panels,
+                    resolve_target, tree_ancestors, tree_panels,
                     track_design, uninstall_hooks)
 
 SPEC_GLOB = "*_specification.json"
-# D-009 separating test on the 200-garment pilot: garments whose re-run moved vertices (topology equal) had
-# 15.6 % of mirror relations above 0.5 mm on the stored geometry vs 1.9 % on matched garments (gather 37 % vs 30 %),
-# so their labels are not trusted: they are quarantined like topology changes.
+# D-011 edge-level separating test on the 200-garment pilot (stored geometry, 49 vertex-deviation vs 144 matched
+# garments): seam_equal, dart and dimension agree (same median, p95 within 0.5 mm) but ease (p95 15.8 vs 0.4 mm) and
+# gather (median 0.10 vs 0.00, p95 55.7 vs 8.8 mm) are worse, so the vertex-deviation garments stay quarantined.
+# Mirror residuals are NOT used for this decision (they measure stored left/right asymmetry, family A).
 QUARANTINE_VERTEX_DEV = True
+# a mirror relation whose panels are not reflections of each other within this in the program's OWN output gets
+# meta.mirror_inexact (the hook captured a non-exact copy, e.g. sleeves projected separately on each side)
+MIRROR_EXACT_TOL_MM = 0.5
 DESIGN_GLOBS = ("*design_params*.yaml", "design_params.yaml", "*design*.yaml")
 BODY_GLOBS = ("*body_measurements*.yaml", "body_measurements.yaml", "*body*.yaml")
 NEUTRAL_BODY_DIRS = ("default_body",)
@@ -118,6 +122,7 @@ def harvest_design(design_params: Dict[str, Any], body: Any, *, pygarment: Any =
         pat_obj = garment.assembly()
         spec = getattr(pat_obj, TARGETS["_attrs"]["pattern_spec"], pat_obj)
         tree = tree_panels(garment)
+        rec.ancestors = tree_ancestors(garment)
     finally:
         uninstall_hooks()
         if tmp:
@@ -276,6 +281,21 @@ def _compare(ref: Pattern, got: Pattern) -> Dict[str, Any]:
     return out
 
 
+def _flag_inexact_mirrors(program_pattern: Pattern, graph: ConstraintGraph) -> None:
+    """D-011 (2): evaluate each mirror relation on the program's own re-run geometry. If it does not hold there, the
+    program never produced an exact reflection and the relation is marked `meta.mirror_inexact`; if it holds there
+    but not on the stored geometry, the stored data broke a declared symmetry (family A)."""
+    res = {it["id"]: it for it in check_consistency(program_pattern, graph, tol_mm=MIRROR_EXACT_TOL_MM)["per_constraint"]}
+    for c in graph.constraints:
+        if c.type != "mirror":
+            continue
+        r = res.get(c.id, {}).get("residual_mm")
+        r = float("inf") if r == "inf" else r
+        if isinstance(r, float) and r > MIRROR_EXACT_TOL_MM:
+            c.meta["mirror_inexact"] = True
+            c.meta["mirror_program_residual_mm"] = r if r != float("inf") else "inf"
+
+
 def _onto_stored(stored: Pattern, got: Pattern) -> Pattern:
     """Copy program intent (stitch type / intent_source / meta) from the re-run onto the stored pattern; edge refs are
     identical because the topology is equal. The harvested graph then refers to the stored geometry."""
@@ -284,7 +304,9 @@ def _onto_stored(stored: Pattern, got: Pattern) -> Pattern:
         g = by_key[frozenset({tuple(s.a), tuple(s.b)})]
         s.type, s.intent_source = g.type, g.intent_source
         s.meta.update(g.meta)
-    stored.meta.update({k: v for k, v in got.meta.items() if k not in stored.meta})
+    for k, v in got.meta.items():
+        if k in ("design", "harvest") or k not in stored.meta:   # program-side meta always comes from the re-run
+            stored.meta[k] = v
     return stored
 
 
@@ -294,7 +316,7 @@ GCD_BODY_FOLDERS = ("default_body", "random_body")
 def gcd_location(gdir: Union[str, Path]) -> Tuple[Optional[str], Optional[str]]:
     """(batch, body_folder) of a GCD garment folder `.../garments_5000_<k>/<body_folder>/<design_id>`; (None, None)
     outside the GCD layout (synthetic trees)."""
-    parts = Path(gdir).parts
+    parts = Path(gdir).resolve().parts      # pilots are symlink trees: name the real batch
     for i in range(len(parts) - 2, 0, -1):
         if parts[i] in GCD_BODY_FOLDERS:
             return parts[i - 1], parts[i]
@@ -333,6 +355,7 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
             pattern, graph = harvest_design(design, body_arg, pygarment=pyg, name=design_id)
             rec["mode"] = "hooks"
             cmp_ = rec["reinstantiation"] = _compare(stored, pattern)
+            _flag_inexact_mirrors(pattern, graph)
             if cmp_["topology_equal"]:
                 # D-009: labels are topological; evaluate and ship them on the STORED geometry
                 pattern = _onto_stored(stored, pattern)
@@ -367,10 +390,22 @@ def harvest_garment_dir(gdir: Union[str, Path], backend: Any = "auto", tol_mm: f
     return rec
 
 
+def garment_family(design: Any) -> str:
+    """'<upper>/<wb>/<bottom>' from a GarmentCode design's meta block (None parts as '-')."""
+    m = (design or {}).get("meta") if isinstance(design, dict) else None
+    parts = []
+    for k in ("upper", "wb", "bottom"):
+        v = (m or {}).get(k)
+        v = v.get("v") if isinstance(v, dict) else v
+        parts.append(str(v) if v else "-")
+    return "/".join(parts)
+
+
 def _summary_line(rec: Dict[str, Any], paths: Dict[str, str]) -> Dict[str, Any]:
     c = rec.get("consistency", {})
     return {"id": rec["id"], "design_id": rec["design_id"], "body_id": rec["body_id"], "batch": rec.get("batch"),
             "body_folder": rec.get("body_folder"), "dir": rec.get("dir"), "mode": rec.get("mode"),
+            "family": garment_family((rec.get("pattern").meta or {}).get("design") if rec.get("pattern") else None),
             "backend": rec.get("backend"), "counts": rec["graph"].summary() if rec.get("graph") else {},
             "all_pass": c.get("all_pass"), "coverage": c.get("coverage"), "max_residual_mm": c.get("max_residual_mm"),
             "reinstantiation": rec.get("reinstantiation"), "hooks_error": rec.get("hooks_error"),
@@ -443,6 +478,7 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
     counts: Dict[str, int] = {}
     n_pass = 0
     quarantined: List[Dict[str, Any]] = []
+    fam_all: Dict[Any, int] = {}
     t0 = time.time()
     with open(out / "harvest_index.jsonl", "w") as idx:
         for line in iter_harvest(spec_dir, out, workers, pygarment=pygarment, tol_mm=tol_mm, overwrite=overwrite):
@@ -454,14 +490,20 @@ def harvest_directory(spec_dir, out_dir, workers: int = 1, *, pygarment: Any = "
                 n_err += 1
                 continue
             modes[line["mode"]] = modes.get(line["mode"], 0) + 1
+            fam_all[line.get("family")] = fam_all.get(line.get("family"), 0) + 1
             if line.get("quarantined"):
-                quarantined.append({"id": line["id"], "reason": line["quarantined"]})
+                quarantined.append({"id": line["id"], "reason": line["quarantined"], "family": line.get("family")})
             n_pass += bool(line["all_pass"])
             for k, v in line["counts"].items():
                 counts[k] = counts.get(k, 0) + v
     summary = {"harvest_version": HARVEST_VERSION, "spec_dir": str(spec_dir), "n_garments": n, "n_errors": n_err,
                "modes": modes, "constraint_counts": counts, "consistency_pass": n_pass,
                "quarantined": quarantined,
+               # D-011 (3): quarantine stratified by garment family and reason
+               "quarantined_by_family": {f: {"n_garments": n,
+                                             **{r: sum(1 for q in quarantined if q["family"] == f and q["reason"].startswith(r))
+                                                for r in ("re-instantiated topology", "re-instantiated vertices")}}
+                                         for f, n in sorted(fam_all.items(), key=lambda kv: str(kv[0]))},
                "seconds": round(time.time() - t0, 2), "workers": workers}
     (out / "harvest_summary.json").write_text(json.dumps(summary, indent=1))
     return summary

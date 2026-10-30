@@ -718,6 +718,38 @@ def _program_mismatch(i1: Any, i2: Any, scale: float) -> Optional[float]:
     return (l1 - l2) * scale
 
 
+def tree_ancestors(root: Any, max_depth: int = 64) -> Dict[str, List[str]]:
+    """{panel name: names of the components between the garment root (excluded) and the panel}. A program often reads
+    the design / body values that size a panel in the parent component's __init__ (SkirtLevels -> level skirt), so the
+    panel's lineage includes its ancestors; the root is left out because it reads parameters for every part."""
+    A = TARGETS["_attrs"]
+    out: Dict[str, List[str]] = {}
+    seen: set = set()
+
+    def is_component(v: Any) -> bool:
+        return hasattr(v, "assembly") and hasattr(v, A["panel_name"]) and not isinstance(v, type)
+
+    def visit(obj: Any, chain: List[str], depth: int) -> None:
+        if id(obj) in seen or depth > max_depth:
+            return
+        seen.add(id(obj))
+        if not hasattr(obj, "subs") and hasattr(obj, A["panel_edges"]):
+            out.setdefault(str(getattr(obj, A["panel_name"], "")), []).extend(chain)
+            return
+        here = chain + [str(getattr(obj, A["panel_name"], ""))] if depth > 0 else chain
+        kids = list(getattr(obj, "subs", None) or [])
+        try:
+            kids += [v for v in vars(obj).values() if is_component(v)]
+        except TypeError:
+            pass
+        for k in kids:
+            if is_component(k):
+                visit(k, here, depth + 1)
+
+    visit(root, [], 0)
+    return out
+
+
 class EdgeResolver:
     """Translate pygarment edge objects to (panel_name, final_edge_index) of the CCW Pattern.
 
@@ -797,6 +829,7 @@ class HarvestRecorder:
         # design leaf values (path -> value) used to evaluate candidate program factors
         self.component_terms: Dict[str, set] = {}
         self.design_values: Dict[str, float] = {}
+        self.ancestors: Dict[str, List[str]] = {}       # panel name -> ancestor component names (tree_ancestors)
         self._n = 0
         self._nd = 0
 
@@ -827,6 +860,8 @@ class HarvestRecorder:
                     for u, v in ((x, y), (y, x)):
                         if u in n:
                             names.add(n.replace(u, v, 1))
+        for n in list(names):
+            names |= set(self.ancestors.get(n, ()))
         out = set(extra)
         for n in names:
             out |= {p for (k, p) in self.component_terms.get(n, ()) if k == "design"}
