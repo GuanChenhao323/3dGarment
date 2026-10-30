@@ -325,13 +325,15 @@ def target_type_set(cfg: Optional[Dict[str, Any]] = None) -> Tuple[str, ...]:
     return tuple(t for t in ALL_TYPES if t in allowed and t not in excluded)
 
 
-def filter_graph(graph: ConstraintGraph, types: Iterable[str]) -> ConstraintGraph:
-    """Copy of `graph` with only the constraints of `types` (quantities and meta kept; same object if unchanged)."""
+def filter_graph(graph: ConstraintGraph, types: Iterable[str], drop_uncertain: bool = True) -> ConstraintGraph:
+    """Copy of `graph` with only the constraints of `types` (quantities and meta kept; same object if unchanged).
+    D-013: relations flagged `meta.intent_uncertain` (the program sews proportionally but no design parameter declares
+    the factor) are not training targets either; SewCheck still evaluates them as declared."""
     keep = set(types)
-    if all(c.type in keep for c in graph.constraints):
+    ok = lambda c: c.type in keep and not (drop_uncertain and c.meta.get("intent_uncertain"))
+    if all(ok(c) for c in graph.constraints):
         return graph
-    return ConstraintGraph([c for c in graph.constraints if c.type in keep], dict(graph.quantities),
-                           dict(graph.meta))
+    return ConstraintGraph([c for c in graph.constraints if ok(c)], dict(graph.quantities), dict(graph.meta))
 
 
 def sample_seed(seed: int, sample_id: str) -> int:
@@ -446,7 +448,8 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                              "dropped": {"load_error": 0, "no_image": 0, "too_long": 0, "no_task": 0,
                                          "edit_cross_split": 0, "edit_missing": 0},
                              "counts": {s: {} for s in SPLITS}, "cfg": cfg, "target_types": list(ttypes),
-                             "excluded_target_constraints": {}, "perturbed_samples": 0}
+                             "excluded_target_constraints": {}, "perturbed_samples": 0,
+                             "intent_uncertain_by_type": {}, "n_target_constraints_before_filter": 0}
     garments: Dict[str, Dict[str, Any]] = {}
     for r in recs:
         try:
@@ -464,6 +467,10 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
         for c in gr.constraints:
             if c.type not in ttypes:
                 ex[c.type] = ex.get(c.type, 0) + 1
+            elif c.meta.get("intent_uncertain"):
+                ex["intent_uncertain"] = ex.get("intent_uncertain", 0) + 1
+                stats["intent_uncertain_by_type"][c.type] = stats["intent_uncertain_by_type"].get(c.type, 0) + 1
+        stats["n_target_constraints_before_filter"] += sum(1 for c in gr.constraints if c.type in ttypes)
         garments[str(r["id"])] = {"rec": r, "pattern": pat, "graph": filter_graph(gr, ttypes), "images": imgs,
                                   "captions": cap}
         if cfg["limit"] and len(garments) >= int(cfg["limit"]):

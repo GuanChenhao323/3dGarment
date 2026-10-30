@@ -176,3 +176,15 @@ class CensusSampleIdTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TaxonomyD013Test(unittest.TestCase):
+    def test_taxon_classes(self):
+        from sewable.core import Constraint
+        from sewable.eval.protocols import _taxon
+        mk = lambda **m: Constraint("seam_equal", {"a": ("p", 0), "b": ("q", 0)}, "harvested", meta=m)
+        self.assertEqual(_taxon(mk(declared_via="program_geometry"), 0.1, 0.5), "B1")
+        self.assertEqual(_taxon(mk(intent_uncertain=True), 400.0, 0.5), "B_unresolved")
+        self.assertEqual(_taxon(mk(), 0.2, 0.5), "ok")
+        self.assertEqual(_taxon(mk(), 1.7, 0.5), "A")
+        self.assertEqual(_taxon(mk(), 12.0, 0.5), "B2")

@@ -135,6 +135,9 @@ DIMENSION_STALE_TOL_MM = 0.05
 # pygarment StitchingRule warns when the projected interface lengths differ by more than 0.3 file units (3 mm);
 # the harvest records the signed difference per rule so residuals can be checked against the program's own warning
 PROGRAM_WARN_TOL_MM = 3.0
+# D-013: a program interface factor counts as declared when a design parameter in the stitch's lineage equals it
+# (or its inverse) within this relative tolerance
+PROGRAM_FACTOR_TOL = 0.005
 # ruffle ratios within this of 1 are plain seams
 RUFFLE_EPS = 1e-6
 
@@ -465,8 +468,8 @@ def hooks_installed() -> bool:
 # =============================================================================================
 # hook wrappers
 # =============================================================================================
-def _find_emitter() -> Dict[str, Any]:
-    f = sys._getframe(3)
+def _find_emitter(start: int = 3) -> Dict[str, Any]:
+    f = sys._getframe(start)
     depth = 0
     while f is not None and depth < 40:
         if f.f_globals.get("__name__") != __name__:
@@ -497,7 +500,14 @@ def _make_wrapper(key: str, spec: Dict[str, Any], func: Callable) -> Callable:
             val = func(self, item, *args, **kwargs)
             if _ACTIVE is None or not _is_number(val):
                 return val
-            return TrackedFloat(val, body_expr(item), {("body", str(item))})
+            if isinstance(val, TrackedFloat):
+                # programs write derived values into the body (SkirtLevels: body['waist'] = level_ruffle * length):
+                # keep their expression and design terms instead of renaming them body.<item>
+                out = TrackedFloat(val, val.expr, val.terms | {("body", str(item))})
+            else:
+                out = TrackedFloat(val, body_expr(item), {("body", str(item))})
+            _ACTIVE.note_component_terms(_find_emitter(2), out.terms)
+            return out
         body_wrapper.__sewable_hook__ = key
         return body_wrapper
 
@@ -563,6 +573,13 @@ def _post_from_verts(rec, key, spec, args, kwargs, result):
     verts = list(args)
     edges = list(result)
     n = len(verts)
+    coords = []
+    for v in verts:
+        try:
+            coords.extend([v[0], v[1]])
+        except (TypeError, IndexError):
+            pass
+    rec.note_component_terms(_find_emitter(), _terms_of(*coords))
     for k, edge in enumerate(edges):
         if k + 1 > n:
             break
@@ -678,6 +695,17 @@ def tree_panels(root: Any, max_depth: int = 64) -> List[Any]:
     return out
 
 
+def _projected_factor(i1: Any, i2: Any) -> Optional[float]:
+    """l1 / l2 of the two interfaces' projected lengths (None when unavailable)."""
+    A = TARGETS["_attrs"]
+    try:
+        l1 = float(sum(getattr(i1, A["int_projecting_lengths"])()))
+        l2 = float(sum(getattr(i2, A["int_projecting_lengths"])()))
+    except Exception:  # noqa: BLE001
+        return None
+    return l1 / l2 if l2 > 0 else None
+
+
 def _program_mismatch(i1: Any, i2: Any, scale: float) -> Optional[float]:
     """Signed difference (mm) of the two interfaces' projected lengths (sum of edge length / ruffle coefficient),
     the quantity pygarment's StitchingRule checks. None when the interface does not expose it (stub)."""
@@ -765,6 +793,10 @@ class HarvestRecorder:
         self.backend = "unknown"
         self.backend_version = "unknown"
         self.install_report: Dict[str, str] = {}
+        # D-013: design/body terms each emitting component (by name) read while building its geometry, and the
+        # design leaf values (path -> value) used to evaluate candidate program factors
+        self.component_terms: Dict[str, set] = {}
+        self.design_values: Dict[str, float] = {}
         self._n = 0
         self._nd = 0
 
@@ -776,6 +808,44 @@ class HarvestRecorder:
 
     def register_panel(self, panel: Any) -> None:
         self.panels.append(panel)
+
+    def note_component_terms(self, emitter: Dict[str, Any], terms: Iterable[Tuple[str, str]]) -> None:
+        name = emitter.get("component")
+        if name and terms:
+            self.component_terms.setdefault(str(name), set()).update(terms)
+
+    def _interface_params(self, intfs: Sequence[Any], extra: Iterable[str]) -> List[str]:
+        """Design parameters in the lineage of the panels on either side of a stitch (left/right twins included,
+        because mirrored halves are deep copies built under the other side's name), plus the rule's own."""
+        A = TARGETS["_attrs"]
+        names = set()
+        for intf in intfs:
+            for p in list(getattr(intf, A["int_panels"], []) or []):
+                n = str(getattr(p, A["panel_name"], ""))
+                names.add(n)
+                for x, y in MIRROR_NAME_PAIRS:
+                    for u, v in ((x, y), (y, x)):
+                        if u in n:
+                            names.add(n.replace(u, v, 1))
+        out = set(extra)
+        for n in names:
+            out |= {p for (k, p) in self.component_terms.get(n, ()) if k == "design"}
+        return sorted(out)
+
+    def _explain_factor(self, factor: float, params: Sequence[str]) -> Optional[Tuple[float, str, str]]:
+        """D-013: the interface length factor l1/l2 counts as declared by the program only if a design parameter in
+        the stitch's lineage equals it (or its inverse) within PROGRAM_FACTOR_TOL. Returns (declared factor,
+        expression, parameter) or None. The declared value, not the measured factor, enters the relation."""
+        best = None
+        for p in params:
+            v = self.design_values.get(p)
+            if v is None or v <= 0 or abs(v - 1.0) < 1e-9:
+                continue
+            for val, expr in ((v, f"design.{p}"), (1.0 / v, f"1 / design.{p}")):
+                err = abs(factor / val - 1.0)
+                if err <= PROGRAM_FACTOR_TOL and (best is None or err < best[0]):
+                    best = (err, val, expr, p)
+        return None if best is None else best[1:]
 
     def counts(self) -> Dict[str, int]:
         out: Dict[str, int] = {}
@@ -916,6 +986,13 @@ class HarvestRecorder:
             if not in_spec(aligned) and in_spec(rev):
                 pairing, pairs = "reversed", rev
             mismatch = _program_mismatch(i1, i2, res.scale)
+            factor = explained = None
+            if mismatch is not None and abs(mismatch) > PROGRAM_WARN_TOL_MM:
+                # D-013: pygarment pairs edges by projected-length FRACTION, so pair ratio = (r1 / r2) * l1 / l2.
+                # The program declares that factor only if a design parameter in the stitch's lineage equals it.
+                factor = _projected_factor(i1, i2)
+                if factor is not None:
+                    explained = self._explain_factor(factor, self._interface_params((i1, i2), ev["lineage"]["design_params"]))
             for i, j in pairs:
                 a, b = res.to_final(s1[i]), res.to_final(s2[j])
                 ratio = r1[i] / r2[j] if float(r2[j]) != 0 else r1[i]
@@ -923,9 +1000,17 @@ class HarvestRecorder:
                 lin["design_params"] = sorted(set(lin["design_params"]) | {p for (k_, p) in _terms_of(r1[i], r2[j]) if k_ == "design"})
                 meta: Dict[str, Any] = {"pairing": pairing, "rule_seq": ev["seq"]}
                 if mismatch is not None:
-                    # pygarment pairs edges by projected-length FRACTION, so an interface mismatch scales every pair
                     meta["program_mismatch_mm"] = mismatch
                     meta["program_warning"] = abs(mismatch) > PROGRAM_WARN_TOL_MM
+                if explained is not None:
+                    ratio = ratio * explained[0]
+                    lin["design_params"] = sorted(set(lin["design_params"]) | {explained[2]})
+                    meta.update(declared_via="program_geometry", program_factor=explained[0],
+                                program_factor_expr=explained[1], program_factor_measured=factor)
+                elif mismatch is not None and abs(mismatch) > PROGRAM_WARN_TOL_MM:
+                    # the program sews proportionally but nothing in its lineage declares the factor: keep the
+                    # literal declaration (never relabel from the measured ratio); gen.data drops it from targets
+                    meta["intent_uncertain"] = True
                 if not (ok1 and ok2):
                     meta["ruffle_unparsed"] = True
                 key = frozenset({a, b})

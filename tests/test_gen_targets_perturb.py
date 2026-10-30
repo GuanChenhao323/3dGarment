@@ -277,3 +277,18 @@ class GcdIndexImagesTest(unittest.TestCase):
             self.assertTrue(m["rand_A__neutral"][0].endswith("render_front.png"))
             self.assertIn("default_body", m["rand_A__neutral"][0])
             self.assertIn("random_body", m["rand_A__b123"][0])
+
+
+class IntentUncertainTargetTest(unittest.TestCase):
+    """D-013: relations the program declares only literally (no lineage for its proportional factor) are not targets."""
+
+    def test_filter_drops_intent_uncertain(self):
+        from sewable.core import Constraint, ConstraintGraph
+        from sewable.gen.data import filter_graph, target_type_set
+        g = ConstraintGraph()
+        g.add(Constraint("seam_equal", {"a": ("p", 0), "b": ("q", 0)}, "harvested", id="h:0"))
+        g.add(Constraint("seam_equal", {"a": ("p", 1), "b": ("q", 1)}, "harvested", id="h:1",
+                         meta={"intent_uncertain": True, "program_mismatch_mm": 120.0}))
+        f = filter_graph(g, target_type_set())
+        self.assertEqual([c.id for c in f.constraints], ["h:0"])
+        self.assertEqual(len(filter_graph(g, target_type_set(), drop_uncertain=False).constraints), 2)

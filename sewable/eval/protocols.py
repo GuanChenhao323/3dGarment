@@ -23,7 +23,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Mapping, Optional, Seque
 
 import numpy as np
 
-from sewable.core import ConstraintGraph, Pattern, load_garmentcode, seam_relations_from_stitches
+from sewable.core import Constraint, ConstraintGraph, Pattern, load_garmentcode, seam_relations_from_stitches
 
 from . import report as rep
 from .baselines import baseline_graph, get_loader
@@ -376,6 +376,25 @@ def _reinstantiation(p: Pattern, g: ConstraintGraph) -> Mapping[str, Any]:
     return r if isinstance(r, Mapping) else {}
 
 
+TAXONOMY = ("ok", "A", "B1", "B_unresolved", "B2")
+
+
+def _taxon(c: Constraint, r: float, tol: float, a_max: float = 3.0) -> str:
+    """D-013 residual taxonomy of one seam relation on the stored geometry. B1: the program's proportional factor was
+    resolved through design-parameter lineage (`meta.declared_via == 'program_geometry'`); B_unresolved: the program
+    sews proportionally (> 3 mm interface mismatch) but no parameter declares it (`meta.intent_uncertain`, kept as the
+    literal seam_equal, not a training target); A: stored geometry off the declaration by tol..a_max mm; B2: anything
+    above a_max otherwise (a harvest resolution error, expected near zero); ok: within tol."""
+    m = c.meta or {}
+    if m.get("declared_via") == "program_geometry":
+        return "B1"
+    if m.get("intent_uncertain"):
+        return "B_unresolved"
+    if r <= tol:
+        return "ok"
+    return "A" if r <= a_max else "B2"
+
+
 def _pr(inter: int, n_pred: int, n_true: int) -> Tuple[float, float]:
     return (inter / n_pred if n_pred else float("nan")), (inter / n_true if n_true else float("nan"))
 
@@ -402,6 +421,9 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
     per_type: Dict[str, List[int]] = {}
     coinc: List[Tuple[bool, float, bool]] = []     # (in S_res, |program mismatch|, program_warning), matched garments
     fam: Dict[Tuple, Dict[str, Any]] = {}
+    taxa: Dict[str, int] = {t: 0 for t in TAXONOMY}
+    b1_residual: List[float] = []
+    mirror_asym = n_mirror = 0
     for it in items:
         p, g = it["pattern"], it["graph"]
         if p is None or g is None:
@@ -410,6 +432,11 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
         n_matched += matched
         dfam = _design_family(p.meta)
         for c in g.constraints:
+            if c.type == "mirror":    # D-011: mirror residual = stored left/right asymmetry (family A), not a label test
+                rm = relation_residual(p, c)
+                if rm is not None and np.isfinite(rm):
+                    n_mirror += 1
+                    mirror_asym += rm > tol
             if c.type not in SEAM_TYPES:
                 continue
             r = relation_residual(p, c)
@@ -419,8 +446,14 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
             pt[0] += 1
             pt[1] += r <= tol
             pf = "|".join(sorted({_panel_family(c.args["a"][0]), _panel_family(c.args["b"][0])}))
-            fr = fam.setdefault((dfam["upper"], dfam["wb"], dfam["bottom"], pf), {"n": 0, "res": []})
+            fr = fam.setdefault((dfam["upper"], dfam["wb"], dfam["bottom"], pf),
+                                {"n": 0, "res": [], **{f"n_{t}": 0 for t in TAXONOMY}})
             fr["n"] += 1
+            tx = _taxon(c, r, tol)
+            taxa[tx] += 1
+            fr[f"n_{tx}"] += 1
+            if tx == "B1":
+                b1_residual.append(r)
             if r > tol:
                 fr["res"].append(r)
             if matched:
@@ -463,10 +496,19 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
     family_rows = [{"upper": k[0], "wb": k[1], "bottom": k[2], "panel_family": k[3], "n_relations": v["n"],
                     rk: len(v["res"]), bk: sum(1 for x in v["res"] if x > b_mm),
                     "median_residual_mm": float(np.median(v["res"])) if v["res"] else float("nan"),
-                    "max_residual_mm": float(max(v["res"])) if v["res"] else float("nan")}
+                    "max_residual_mm": float(max(v["res"])) if v["res"] else float("nan"),
+                    **{f"n_{t}": v[f"n_{t}"] for t in TAXONOMY}}
                    for k, v in sorted(fam.items(), key=lambda kv: (-len(kv[1]["res"]), str(kv[0])))]
     return {"status": status, "gating": False, "decision": "D-007 point 4", "coverage_harvested": ca,
             "family_b_share": cb, "warning_coincidence": cc,
+            "taxonomy": {"counts": taxa, "n_relations": n_rel,
+                         "shares": {t: (v / n_rel if n_rel else float("nan")) for t, v in taxa.items()},
+                         "b1_residual_p95_mm": float(np.percentile(b1_residual, 95)) if b1_residual else float("nan"),
+                         "b1_frac_residual_le_tol": (float(np.mean(np.asarray(b1_residual) <= tol))
+                                                     if b1_residual else float("nan")),
+                         "mirror_asymmetry": {"n_mirror": n_mirror, "n_gt_tol": mirror_asym},
+                         "rule": "B1 lineage-resolved program factor; B_unresolved intent_uncertain; "
+                                 "A tol < r <= 3 mm; B2 r > 3 mm otherwise (D-013)"},
             "per_type_pass_rate": {t: {"n": v[0], f"pass_{tol:g}mm": v[1] / v[0] if v[0] else float("nan")}
                                    for t, v in sorted(per_type.items())},
             "n_family_a_groups": sum(1 for r in family_rows if r[rk])}, family_rows
@@ -716,10 +758,12 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
     for it in list(gt_items) + list(harvest_items):
         if it["pattern"] is not None and it["graph"] is not None:
             gt_lookup[str(it["id"])] = (it["pattern"], it["graph"])
-            gt_lookup.setdefault(str(it["id"]).split("__")[0], (it["pattern"], it["graph"]))
+            # baseline outputs are named by design id; harvested ids are <batch>__<body_folder>__<design_id> (D-012)
+            did = (it["pattern"].meta or {}).get("design_id") or str(it["id"]).split("__")[0]
+            gt_lookup.setdefault(str(did), (it["pattern"], it["graph"]))
 
     def transferred_rows(pred: Pattern, sid: str, name: str) -> List[Dict[str, Any]]:
-        ref = gt_lookup.get(sid) or gt_lookup.get(sid.split("__")[0])
+        ref = gt_lookup.get(sid) or gt_lookup.get(sid.split("__")[-1]) or gt_lookup.get(sid.split("__")[0])
         if ref is None:   # no GT counterpart: every seam stays unverifiable (intent_missing)
             return _rows_for_item(seam_rows(pred, baseline_graph(pred), name), sid)
         g, _info = intent_transfer(pred, ref[0], ref[1])
