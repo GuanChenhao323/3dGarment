@@ -1,0 +1,32 @@
+{
+ "format": "constraint-graph",
+ "version": 1,
+ "constraints": [
+  {
+   "type": "gather",
+   "args": {
+    "a": [
+     "skirt_f",
+     2
+    ],
+    "b": [
+     "band_f",
+     0
+    ],
+    "r": 1.5
+   },
+   "provenance": "harvested",
+   "weight": 1.0,
+   "soft": false,
+   "id": "c:0",
+   "meta": {
+    "stitch": 0
+   }
+  }
+ ],
+ "quantities": {},
+ "meta": {
+  "source": "stitches",
+  "default_type": "seam_equal"
+ }
+}

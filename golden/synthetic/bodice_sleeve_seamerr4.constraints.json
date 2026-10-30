@@ -1,0 +1,111 @@
+{
+ "format": "constraint-graph",
+ "version": 1,
+ "constraints": [
+  {
+   "type": "seam_equal",
+   "args": {
+    "a": [
+     "front",
+     1
+    ],
+    "b": [
+     "back",
+     1
+    ]
+   },
+   "provenance": "harvested",
+   "weight": 1.0,
+   "soft": false,
+   "id": "c:0",
+   "meta": {
+    "stitch": 0
+   }
+  },
+  {
+   "type": "seam_equal",
+   "args": {
+    "a": [
+     "front",
+     3
+    ],
+    "b": [
+     "back",
+     3
+    ]
+   },
+   "provenance": "harvested",
+   "weight": 1.0,
+   "soft": false,
+   "id": "c:1",
+   "meta": {
+    "stitch": 1
+   }
+  },
+  {
+   "type": "seam_equal",
+   "args": {
+    "a": [
+     "front",
+     2
+    ],
+    "b": [
+     "sleeve",
+     3
+    ]
+   },
+   "provenance": "harvested",
+   "weight": 1.0,
+   "soft": false,
+   "id": "c:2",
+   "meta": {
+    "stitch": 2
+   }
+  },
+  {
+   "type": "seam_equal",
+   "args": {
+    "a": [
+     "back",
+     2
+    ],
+    "b": [
+     "sleeve",
+     2
+    ]
+   },
+   "provenance": "harvested",
+   "weight": 1.0,
+   "soft": false,
+   "id": "c:3",
+   "meta": {
+    "stitch": 3
+   }
+  },
+  {
+   "type": "seam_equal",
+   "args": {
+    "a": [
+     "sleeve",
+     1
+    ],
+    "b": [
+     "sleeve",
+     4
+    ]
+   },
+   "provenance": "harvested",
+   "weight": 1.0,
+   "soft": false,
+   "id": "c:4",
+   "meta": {
+    "stitch": 4
+   }
+  }
+ ],
+ "quantities": {},
+ "meta": {
+  "source": "stitches",
+  "default_type": "seam_equal"
+ }
+}

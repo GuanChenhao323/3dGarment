@@ -101,7 +101,7 @@ def gathered_skirt(waist: float = 350.0, gather_ratio: float = 1.5, length: floa
     skirt = _panel("skirt_f", sv, [hem_arc, None, None, None], ["hem", "seam", "seam", "fold"])
     bv = [(0, 0), (waist, 0), (waist, band_h), (0, band_h)]
     band = _panel("band_f", bv, [None, None, None, None], ["seam", "seam", "fold", "fold"])
-    st = [Stitch(("skirt_f", 2), ("band_f", 0), flip=True, type="gather", intent_source="program")]
+    st = [Stitch(("skirt_f", 2), ("band_f", 0), flip=True, type="gather", intent_source="program", meta={"ratio": float(gather_ratio)})]
     return Pattern("gathered_skirt", {"skirt_f": skirt, "band_f": band}, st, meta={"synthetic": True})
 
 

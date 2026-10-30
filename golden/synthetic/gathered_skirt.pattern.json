@@ -1,0 +1,147 @@
+{
+ "format": "gslm-lite",
+ "version": 1,
+ "units": "mm",
+ "name": "gathered_skirt",
+ "panels": {
+  "skirt_f": {
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     645.0,
+     0.0
+    ],
+    [
+     525.0,
+     600.0
+    ],
+    [
+     0.0,
+     600.0
+    ]
+   ],
+   "edges": [
+    {
+     "type": "arc",
+     "endpoints": [
+      0,
+      1
+     ],
+     "role": "hem",
+     "radius": 902.9999999999999,
+     "large_arc": false,
+     "center_side": "left"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      1,
+      2
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      2,
+      3
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      3,
+      0
+     ],
+     "role": "fold"
+    }
+   ],
+   "placement": {},
+   "label": "",
+   "meta": {}
+  },
+  "band_f": {
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     350.0,
+     0.0
+    ],
+    [
+     350.0,
+     40.0
+    ],
+    [
+     0.0,
+     40.0
+    ]
+   ],
+   "edges": [
+    {
+     "type": "line",
+     "endpoints": [
+      0,
+      1
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      1,
+      2
+     ],
+     "role": "seam"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      2,
+      3
+     ],
+     "role": "fold"
+    },
+    {
+     "type": "line",
+     "endpoints": [
+      3,
+      0
+     ],
+     "role": "fold"
+    }
+   ],
+   "placement": {},
+   "label": "",
+   "meta": {}
+  }
+ },
+ "stitches": [
+  {
+   "a": [
+    "skirt_f",
+    2
+   ],
+   "b": [
+    "band_f",
+    0
+   ],
+   "flip": true,
+   "type": "gather",
+   "intent_source": "program",
+   "flip_source": "default",
+   "meta": {
+    "ratio": 1.5
+   }
+  }
+ ],
+ "meta": {
+  "synthetic": true
+ }
+}

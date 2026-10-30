@@ -19,6 +19,8 @@ class CoreModelTest(unittest.TestCase):
 
     def test_gather_requires_ratio(self):
         q = gathered_skirt()
+        g = seam_relations_from_stitches(q)
+        self.assertEqual(g.by_type("gather")[0].args["r"], 1.5)
         for s in q.stitches:
             if s.type == "gather":
                 s.meta.pop("ratio", None)
