@@ -6,9 +6,9 @@ out_dir: /home/nvme04/guanchenhao/sim_outputs/e0
 synthetic: false
 
 harvest:
-  n: 200                        # GCD samples harvested for the spike (scripts/make_pilot_subset.py, seed 0)
+  n: 2000                       # GCD samples harvested for the spike (scripts/make_pilot_subset.py --n-per-body 1000, seed 0)
   consistency_tol_mm: 0.5
-  source: {dir: /home/nvme04/guanchenhao/sim_outputs/harvest_pilot200, loader: ours, limit: 200}
+  source: {dir: /home/nvme04/guanchenhao/sim_outputs/harvest_pilot2000, loader: ours, limit: 2000}
   # synthetic_backend: fake     # --synthetic only: fake (FakePygarment hooks) | none (fallback, D-001 check) | stitch
 
 pilot:                          # Qwen3-VL-4B constraint pilot (10k images), predictions vs harvested graphs (D-002)
