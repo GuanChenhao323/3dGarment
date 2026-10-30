@@ -38,6 +38,7 @@ def main(argv=None):
     ap.add_argument("--perturb-p-stitch", type=float, help="probability that a stitch gets a seam error")
     ap.add_argument("--perturb-noise", choices=("uniform", "gaussian"))
     ap.add_argument("--perturb-seed", type=int)
+    ap.add_argument("--gcd-index", nargs="+", help="harvest_index.jsonl file(s) with garment `dir`: images from the GCD folders")
     ap.add_argument("--target-types", nargs="+", help="constraint types allowed in targets (default: all ten)")
     ap.add_argument("--exclude-types", nargs="+",
                     help="constraint types dropped from targets (default: grain fold; 'none' keeps all)")
@@ -60,6 +61,8 @@ def main(argv=None):
             pg[key] = val
     if pg:
         cfg["perturb_geometry"] = pg
+    if a.gcd_index:
+        cfg["gcd_index"] = a.gcd_index
     if a.target_types:
         cfg["target_types"] = a.target_types
     if a.exclude_types:

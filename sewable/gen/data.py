@@ -65,6 +65,13 @@ DEFAULT_CFG: Dict[str, Any] = {
     "compact_mirror_prob": 0.5,
     "geo2con_with_image": True,
     "require_image": False,
+    # harvest_index.jsonl (or a list of them) whose lines carry the GCD garment `dir`: images are then taken from
+    # `<dir>/*_render_front.png` (+ back) of that exact garment. GCD stores default- and random-body renders in
+    # folders with the same design-id name, so an index by name cannot tell them apart.
+    "gcd_index": None,
+    # D-010 geometry-only base arm: full-target tasks (img2pat, ...) emit panels + stitches without the constraint
+    # list ("geometry_only"); the stitches still carry no intent, exactly like a free-form generator
+    "target_format": "full",
     "limit": None,                      # max garments (after hygiene), e.g. 10000 for the E0 pilot
     "max_target_tokens": 16000,         # estimated tokens; longer targets are dropped (reported)
     "split_ratios": {"train": 0.9, "val": 0.05, "test": 0.05},
@@ -189,6 +196,25 @@ def index_renders(renders_dir: Optional[str]) -> Dict[str, List[str]]:
             for k in keys:
                 idx.setdefault(k, []).append(path)
     return idx
+
+
+def gcd_images_by_id(index_paths: Any) -> Dict[str, List[str]]:
+    """{sample id: [front render, back render]} from harvest_index.jsonl lines with a `dir` field."""
+    out: Dict[str, List[str]] = {}
+    for path in ([index_paths] if isinstance(index_paths, (str, Path)) else list(index_paths or [])):
+        p = Path(path)
+        if not p.exists():
+            continue
+        for line in p.read_text().splitlines():
+            if not line.strip():
+                continue
+            d = json.loads(line)
+            if not d.get("dir"):
+                continue
+            imgs = sorted(Path(d["dir"]).glob("*_render_front.png")) + sorted(Path(d["dir"]).glob("*_render_back.png"))
+            if imgs:
+                out[str(d["id"])] = [str(x) for x in imgs]
+    return out
 
 
 def read_captions(path: Optional[str]) -> Dict[str, List[str]]:
@@ -407,11 +433,14 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
     """Build chat-format SFT JSONL files per split. Returns the stats dict (also written to <out>.stats.json)."""
     cfg = _merge_cfg(cfg)
     cfg["perturb_geometry"] = pert = perturb_cfg(cfg.get("perturb_geometry"))
+    if cfg["target_format"] not in ("full", "geometry_only"):
+        raise ValueError(f"target_format must be 'full' or 'geometry_only', got {cfg['target_format']!r}")
     ttypes = target_type_set(cfg)
     rng = np.random.default_rng(int(cfg["seed"]))
     raw, bad = read_shards(shards_dir)
     recs, hyg = enforce_split_hygiene(raw, cfg["split_ratios"], cfg["body_split_exempt"])
     renders = index_renders(renders_dir)
+    gcd_imgs = gcd_images_by_id(cfg.get("gcd_index"))
     caps = read_captions(captions_jsonl)
     stats: Dict[str, Any] = {"n_shard_records": len(raw), "shard_errors": bad, "hygiene": hyg,
                              "dropped": {"load_error": 0, "no_image": 0, "too_long": 0, "no_task": 0,
@@ -426,7 +455,7 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
         except Exception:  # noqa: BLE001 - malformed shard entry
             stats["dropped"]["load_error"] += 1
             continue
-        imgs = renders.get(str(r["id"]), [])
+        imgs = gcd_imgs.get(str(r["id"])) or renders.get(str(r["id"]), [])
         if cfg["require_image"] and not imgs:
             stats["dropped"]["no_image"] += 1
             continue
@@ -498,9 +527,13 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                     sample["messages"] = build_messages(task, image=use_img, geometry=geo, target=target,
                                                         system=cfg["system_prompt"])
                 else:
-                    target = pattern_to_text(pat, gr, compact, **kw)
+                    if cfg["target_format"] == "geometry_only":
+                        compact = False   # compact mirror mode needs mirror constraints in the target
+                        target = geometry_text(pat, gr, **kw)
+                    else:
+                        target = pattern_to_text(pat, gr, compact, **kw)
                     use_img = img if task in ("img2pat", "imgtxt2pat") else None
-                    sample.update({"target_format": "full", "compact_mirror": compact,
+                    sample.update({"target_format": cfg["target_format"], "compact_mirror": compact,
                                    "images": [use_img] if use_img else []})
                     sample["messages"] = build_messages(task, image=use_img, caption=cap, compact=compact,
                                                         target=target, system=cfg["system_prompt"])

@@ -163,6 +163,20 @@ class BuilderTest(unittest.TestCase):
                 self.assertEqual(r["meta"]["target_types"], list(target_type_set()))
                 self.assertIsNone(r["meta"]["perturb_geometry"])
 
+    def test_geometry_only_targets_have_stitches_but_no_constraints(self):
+        # D-010 base arm: free-form target (panels + stitches), no constraint list
+        st = build_sft_jsonl(os.path.join(self.tmp, "shards"), None, os.path.join(self.tmp, "captions.jsonl"),
+                             os.path.join(self.tmp, "geo_only", "sft.jsonl"),
+                             {"tasks": {"txt2pat": 1.0}, "target_format": "geometry_only",
+                              "split_ratios": {"train": 0.6, "val": 0.2, "test": 0.2}})
+        rows = {r["id"]: r for s in SPLITS for r in read_jsonl(st["paths"][s])}
+        self.assertTrue(rows)
+        for r in rows.values():
+            self.assertEqual(r["target_format"], "geometry_only")
+            t = json.loads(target_of(r))
+            self.assertTrue(t["stitches"])
+            self.assertFalse(t.get("constraints"))
+
     def test_exclude_none_keeps_grain(self):
         _, rows = self._build("all_types", exclude_types=[])
         self.assertTrue(any("grain" in _types_in(target_of(r), r["geometry_text"]) for r in rows.values()))
@@ -237,3 +251,29 @@ class BuilderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GcdIndexImagesTest(unittest.TestCase):
+    """Images are taken from the exact GCD garment folder named in harvest_index.jsonl (front view first)."""
+
+    def test_front_first_and_body_specific(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from sewable.gen.data import gcd_images_by_id
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            rows = []
+            for kind, sid in (("default_body", "rand_A__neutral"), ("random_body", "rand_A__b123")):
+                g = d / kind / "rand_A"
+                g.mkdir(parents=True)
+                for view in ("back", "front"):
+                    (g / f"rand_A_render_{view}.png").write_bytes(b"x")
+                rows.append({"id": sid, "dir": str(g)})
+            idx = d / "harvest_index.jsonl"
+            idx.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+            m = gcd_images_by_id(str(idx))
+            self.assertEqual(set(m), {"rand_A__neutral", "rand_A__b123"})
+            self.assertTrue(m["rand_A__neutral"][0].endswith("render_front.png"))
+            self.assertIn("default_body", m["rand_A__neutral"][0])
+            self.assertIn("random_body", m["rand_A__b123"][0])
