@@ -26,11 +26,12 @@ import numpy as np
 
 from sewable.core import Constraint, ConstraintGraph, Pattern, EASE_STRICT, GATHER_MIN, seam_relations_from_stitches
 from sewable.check.seamline import seam_line_residual
+from sewable.gen.schema import schema_violations
 
 __all__ = ["PLAIN_PASS_MM", "PLAIN_FAIL_MM", "seam_rows", "seam_census", "census_summary", "t2_proxy",
            "intent_transfer", "transfer_census_summary",
            "relation_residual", "seam_relation_residuals", "report_items", "level_status", "spr_from_report", "t2_from_report",
-           "aggregate_spr", "run_sewcheck"]
+           "aggregate_spr", "run_sewcheck", "schema_rejection", "rejection_census"]
 
 PLAIN_PASS_MM = 1.0   # CONVENTIONS §4: plain |ΔL| <= 1 mm pass
 PLAIN_FAIL_MM = 3.0   # <= 3 mm warn, > 3 mm fail
@@ -267,6 +268,64 @@ def seam_census(patterns: Iterable[Any], graphs: Optional[Iterable[Optional[Cons
     return {"rows": rows, "summary": census_summary(rows, thresholds)}
 
 
+def schema_rejection(pattern: Pattern, graph: Optional[ConstraintGraph]) -> List[str]:
+    """D-026: schema violations that reject a CONSTRAINED prediction before any sewability grading (iron rule 2).
+
+    A stitch without a declared seam relation, or an edge in two seam relations (recorded by the decoder in
+    ``graph.meta['schema_violations']``, since it skips the second relation). Empty list = gradable. Free-form arms
+    declare nothing and get intent by transfer, so this is never applied to them."""
+    g = graph if graph is not None else ConstraintGraph()
+    found = [str(q) for q in (g.meta or {}).get("schema_violations") or []]
+    try:
+        found += schema_violations(g.validate_against(pattern))
+    except Exception as e:  # noqa: BLE001 - a broken reference is itself a schema failure
+        found.append(f"graph validation error {type(e).__name__}: {e}")
+    return list(dict.fromkeys(found))
+
+
+def _violation_kind(q: str) -> str:
+    return "stitch_without_relation" if "has no seam relation" in q else (
+        "edge_in_two_relations" if "seam relation" in q else "invalid_graph")
+
+
+def rejection_census(items: Iterable[Mapping[str, Any]], source: str = "") -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    """D-026 sewability count over constrained predictions (``iter_patterns`` items: pattern, graph).
+
+    Every item stays in the denominator: an unparsed item or a schema rejection is counted as rejected and never
+    graded; the rest are graded by :func:`seam_rows` with their declared relations. ``rejection_rate``,
+    ``graded_pass_rate`` (no seam fails) and ``graded_fail_rate`` share the denominator ``n_patterns`` and sum to 1.
+    Returns (summary, seam rows of the graded patterns)."""
+    n = n_rej = n_pass = 0
+    reasons: Dict[str, int] = {}
+    rows: List[Dict[str, Any]] = []
+    for it in items:
+        n += 1
+        p, g = it.get("pattern"), it.get("graph")
+        v = ["parse failure"] if p is None else schema_rejection(p, g)
+        if v:
+            n_rej += 1
+            for kind in sorted({"parse_failure" if p is None else _violation_kind(q) for q in v}):
+                reasons[kind] = reasons.get(kind, 0) + 1
+            continue
+        r = _rows_with_id(seam_rows(p, g, source), str(it.get("id", p.name)))
+        rows += r
+        n_pass += int(all(x["status"] != "fail" for x in r))
+    d = max(n, 1)
+    n_graded = n - n_rej
+    return ({"n_patterns": n, "n_rejected": n_rej, "n_graded": n_graded, "n_graded_pass": n_pass,
+             "rejection_rate": n_rej / d if n else float("nan"),
+             "graded_pass_rate": n_pass / d if n else float("nan"),
+             "graded_fail_rate": (n_graded - n_pass) / d if n else float("nan"),
+             "rejection_reasons": reasons, "denominator": "n_patterns (all items, rejected included)",
+             "graded_census": census_summary(rows)}, rows)
+
+
+def _rows_with_id(rows: List[Dict[str, Any]], sid: str) -> List[Dict[str, Any]]:
+    for r in rows:   # keyed by sample id, design id kept in `design` (as protocols._rows_for_item)
+        r["design"], r["pattern"] = r.get("pattern"), sid
+    return rows
+
+
 def t2_proxy(pattern: Pattern, graph: Optional[ConstraintGraph] = None) -> bool:
     """Seam-length part of T2 only (no corner continuity, dart or orphan checks). Used when ``sewable.check`` is
     unavailable; always labelled as a proxy in outputs, never reported as SewCheck T2."""
@@ -360,21 +419,30 @@ def t2_from_report(report: Any, t0_fail_counts_as_fail: bool = True) -> bool:
     return level_status(report, "T2") != "fail"
 
 
-def aggregate_spr(reports: Sequence[Any], strata: Optional[Sequence[Any]] = None, alpha: float = 0.05) -> Dict[str, Any]:
-    """SPR, T1 / T2 pass rates (Wilson CI) and failure counts per check over a set of reports, optionally per stratum."""
+def aggregate_spr(reports: Sequence[Any], strata: Optional[Sequence[Any]] = None, alpha: float = 0.05,
+                  rejected: Optional[Sequence[bool]] = None) -> Dict[str, Any]:
+    """SPR, T1 / T2 pass rates (Wilson CI) and failure counts per check over a set of reports, optionally per stratum.
+
+    ``rejected`` (D-026, constrained predictions, :func:`schema_rejection`): a rejected pattern stays in the
+    denominator and never passes SPR or T2; ``rejection_rate`` is reported beside them on the same ``n``."""
     from .stats import wilson_ci
 
-    def agg(reps: Sequence[Any]) -> Dict[str, Any]:
+    rej_all = [bool(x) for x in rejected] if rejected is not None else [False] * len(reports)
+
+    def agg(reps: Sequence[Any], rej: Sequence[bool]) -> Dict[str, Any]:
         n = len(reps)
-        spr = [spr_from_report(r) for r in reps]
+        spr = [spr_from_report(r) and not x for r, x in zip(reps, rej)]
         out: Dict[str, Any] = {"n": n, "n_spr": int(sum(spr)), "spr": float(np.mean(spr)) if n else float("nan")}
+        if rejected is not None:
+            out["n_rejected"] = int(sum(rej))
+            out["rejection_rate"] = float(np.mean(rej)) if n else float("nan")
         out["spr_ci"] = wilson_ci(sum(spr), n, alpha) if n else (float("nan"), float("nan"))
         for lv in LEVELS:
             st = [level_status(r, lv) for r in reps]
             ev = [s for s in st if s != "not_evaluated"]
             out[f"{lv}_evaluated"] = len(ev)
             out[f"{lv}_pass_rate"] = float(np.mean([s != "fail" for s in ev])) if ev else float("nan")
-        t2 = [t2_from_report(r) for r in reps]
+        t2 = [t2_from_report(r) and not x for r, x in zip(reps, rej)]
         out["t2_pass_rate"] = float(np.mean(t2)) if n else float("nan")
         out["t2_ci"] = wilson_ci(sum(t2), n, alpha) if n else (float("nan"), float("nan"))
         checks: Dict[str, int] = {}
@@ -386,12 +454,12 @@ def aggregate_spr(reports: Sequence[Any], strata: Optional[Sequence[Any]] = None
         out["fail_counts"] = dict(sorted(checks.items(), key=lambda kv: -kv[1]))
         return out
 
-    res = {"all": agg(list(reports))}
+    res = {"all": agg(list(reports), rej_all)}
     if strata is not None:
         groups: Dict[Any, List[Any]] = {}
-        for r, s in zip(reports, strata):
-            groups.setdefault(s, []).append(r)
-        res["strata"] = {str(k): agg(v) for k, v in groups.items()}
+        for r, x, s in zip(reports, rej_all, strata):
+            groups.setdefault(s, []).append((r, x))
+        res["strata"] = {str(k): agg([r for r, _ in v], [x for _, x in v]) for k, v in groups.items()}
     return res
 
 

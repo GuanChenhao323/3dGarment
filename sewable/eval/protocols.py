@@ -29,8 +29,8 @@ from sewable.core.pattern import UnitError, batch_median_extent, is_extent_tail,
 from . import report as rep
 from .baselines import baseline_graph, get_loader
 from .metrics import chamfer_3d, evaluate_pair
-from .sewability import (aggregate_spr, census_summary, intent_transfer, relation_residual, run_sewcheck,
-                         seam_relation_residuals, seam_rows, spr_from_report, t2_from_report, t2_proxy)
+from .sewability import (aggregate_spr, census_summary, intent_transfer, rejection_census, relation_residual, run_sewcheck,
+                         schema_rejection, seam_relation_residuals, seam_rows, spr_from_report, t2_from_report, t2_proxy)
 from .stats import (SSR_DEFINITIONS, association, cross_simulator_matrix, logit_irls, mcnemar, test_retest,
                     threshold_sweep, wilson_ci, write_prereg, bootstrap_ci)
 
@@ -677,6 +677,12 @@ def _trivial_prediction(p: Pattern) -> ConstraintGraph:
     return seam_relations_from_stitches(q, provenance="predicted")
 
 
+def _constrained_arm(arm: Mapping[str, Any]) -> bool:
+    """Arm whose outputs declare their own seam relations (our generator): D-026 schema rejection applies. Free-form
+    arms (default) get intent by transfer instead. Config: ``constrained: true``, or ``freeform: false``."""
+    return bool(arm.get("constrained", not arm.get("freeform", True)))
+
+
 def _rows_for_item(rows: List[Dict[str, Any]], sid: str) -> List[Dict[str, Any]]:
     """E0 census rows keyed by the sample id: `pattern.name` is the design id, so the default-body and random-body
     garments of one design would collapse into one pattern. The design id is kept in the `design` column."""
@@ -801,6 +807,8 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
         if rows:
             pilot = _pooled_pr(pairs, pr_fn, macro_types)
             pilot["trivial_floor"] = _pooled_pr(floor_pairs, pr_fn, macro_types) if floor_pairs else None
+            # D-026: schema rejection rate and graded rate of the constrained predictions, one denominator (report only)
+            pilot["schema_rejection"] = rejection_census(list(preds.values()), "pilot_clean")[0]
             rep.write_csv(run.out / "pilot_pr.csv", rows)
             rep.write_csv(run.out / "pilot_pr_per_type.csv", [
                 {"condition": cond, "type": t, **v} for cond, res in (("clean", pilot), ("trivial_floor", pilot["trivial_floor"]))
@@ -811,6 +819,7 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
                 if pp:
                     pilot["perturbed"] = _pooled_pr([(pp.get(k, {}).get("graph") or ConstraintGraph(), g["graph"])
                                                      for k, g in gts.items()], pr_fn, macro_types)
+                    pilot["perturbed"]["schema_rejection"] = rejection_census(list(pp.values()), "pilot_perturbed")[0]
                 else:
                     run.msg("pilot: perturbed_pred given but empty; perturbed condition not scored")
     else:
@@ -870,9 +879,14 @@ def run_e0_spike(cfg: CfgLike = None) -> Dict[str, Any]:
         if not items:
             run.msg(f"census arm {arm['name']}: no outputs found, arm skipped")
             continue
-        rows = [r for it in items if it["pattern"] is not None for r in transferred_rows(it["pattern"], str(it["id"]), arm["name"])]
-        census_rows += rows
-        summaries[arm["name"]] = census_summary(rows)
+        if _constrained_arm(arm):   # D-026: own declarations, schema rejections counted, never graded as plain
+            rsum, rows = rejection_census(items, arm["name"])
+            census_rows += rows
+            summaries[arm["name"]] = {**census_summary(rows), "schema_rejection": {k: v for k, v in rsum.items() if k != "graded_census"}}
+        else:
+            rows = [r for it in items if it["pattern"] is not None for r in transferred_rows(it["pattern"], str(it["id"]), arm["name"])]
+            census_rows += rows
+            summaries[arm["name"]] = census_summary(rows)
         summaries[arm["name"]]["freeform"] = bool(arm.get("freeform", True))
         summaries[arm["name"]]["n_parse_fail"] = sum(1 for it in items if it["pattern"] is None)
     # D-007 point 3: GT-projected arm (report only; kept out of every gate)
@@ -1042,6 +1056,10 @@ def run_e1(cfg: CfgLike = None) -> Dict[str, Any]:
             except Exception as e:  # noqa: BLE001
                 m = {"metric_error": repr(e)}
             chk = _check(run, p, it["graph"])
+            rejected = bool(schema_rejection(p, it["graph"])) if _constrained_arm(arm) else False
+            if rejected:   # D-026: a schema rejection never passes T2 / SPR; it stays in the denominator
+                chk = {**chk, "t2": False, "spr": False}
+            row["schema_rejected"] = rejected
             row.update({"parsed": True, **{k: m.get(k) for k in ("iou_mean", "iou_matched_mean", "cd_mm_mean", "panel_count_acc",
                                                                    "edge_count_acc", "stitch_precision", "stitch_recall", "stitch_f1")},
                         "t2": chk["t2"], "spr": chk["spr"], "sewcheck": chk["sewcheck"],
@@ -1071,6 +1089,7 @@ def run_e1(cfg: CfgLike = None) -> Dict[str, Any]:
                "t2_rate": float(np.mean(t2)) if n else float("nan"),
                "t2_ci": wilson_ci(sum(t2), n) if n else None,
                "spr": float(np.mean([bool(v) for v in sprv])) if sprv else float("nan"),
+               "schema_rejection_rate": float(np.mean([bool(r.get("schema_rejected")) for r in R])),
                "coverage": cov.get(arm, float("nan"))}
         row["sewability"] = row["spr"] if np.isfinite(row["spr"]) else row["t2_rate"]
         arms_tab.append(row)

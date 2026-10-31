@@ -523,6 +523,15 @@ def is_rejected(problems: Iterable[str]) -> bool:
     return any(str(p).startswith("reject:") for p in problems)
 
 
+# D-026 (iron rule 2): one declared seam relation per stitch. A stitch without one, or an edge declared in two seam
+# relations (the decoder skips the second), makes a constrained prediction a schema rejection in sewability counts.
+SCHEMA_VIOLATION_MARKERS = ("has no seam relation", "already in seam relation", "in two seam relations")
+
+
+def schema_violations(problems: Iterable[str]) -> List[str]:
+    return [str(p) for p in problems if any(m in str(p) for m in SCHEMA_VIOLATION_MARKERS)]
+
+
 def _num(x: Any) -> float:
     if isinstance(x, bool):
         return float(x)
@@ -912,6 +921,7 @@ def _text_to_pattern(text, geometry_text, provenance, mirror_placement, pattern,
     # dedupe while preserving order
     seen = set()
     problems[:] = [p for p in problems if not (p in seen or seen.add(p))]
+    graph.meta["schema_violations"] = schema_violations(problems)   # persisted with the graph (D-026)
     return pattern, graph, problems
 
 

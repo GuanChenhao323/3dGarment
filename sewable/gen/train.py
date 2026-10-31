@@ -205,10 +205,10 @@ def evaluate_generations(records: Sequence[Dict[str, Any]], outputs: Sequence[st
     all ten."""
     from .grammar_check import check
     from .metrics import aggregate_pr, constraint_pr
-    from .schema import is_rejected, text_to_pattern
+    from .schema import is_rejected, schema_violations, text_to_pattern
 
     per = []
-    n_rej = n_gram = n_clean = 0
+    n_rej = n_gram = n_clean = n_schema = n_con = 0
     for rec, out in zip(records, outputs):
         geo = rec.get("geometry_text") if rec.get("target_format") == "constraints" else None
         _, g_gt, _ = text_to_pattern(target_of(rec), geometry_text=geo, provenance="harvested")
@@ -217,13 +217,18 @@ def evaluate_generations(records: Sequence[Dict[str, Any]], outputs: Sequence[st
             n_rej += 1
         if not probs:
             n_clean += 1
+        if rec.get("target_format") != "geometry_only":   # D-026: a constrained output with a schema violation
+            n_con += 1
+            n_schema += int(is_rejected(probs) or bool(schema_violations(probs)))
         if check_grammar and check(out, target="constraints" if geo else "full")[0]:
             n_gram += 1
         per.append(constraint_pr(g_pr, g_gt) if types is None else constraint_pr(g_pr, g_gt, types=types))
     n = max(len(per), 1)
     agg = aggregate_pr(per)
     return {"n": len(per), "reject_rate": n_rej / n, "grammar_ok_rate": n_gram / n if check_grammar else None,
-            "clean_parse_rate": n_clean / n, "constraint_precision": agg["overall"]["precision"],
+            "clean_parse_rate": n_clean / n,
+            "schema_rejection_rate": n_schema / n_con if n_con else None,   # D-026, over every constrained record
+            "constraint_precision": agg["overall"]["precision"],
             "constraint_recall": agg["overall"]["recall"], "constraint_f1": agg["overall"]["f1"],
             "per_type": agg["per_type"]}
 

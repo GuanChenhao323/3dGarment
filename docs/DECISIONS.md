@@ -742,3 +742,45 @@ and one correction of the freeze criteria follow.
   combined unit and interval effect and the remaining 73 eases all fail, which is consistent.
 - Naming: the secondary pilot GT is the D-020 target set re-flagged under D-025, so it is called `gt_d025` in the E0
   outputs and the report, not `gt_d020`.
+
+## Supervisor review of the step-250 diagnostics and step-500 evals (2026-10-31, code 5240e7f, worklog 3c6b880 / 5935566)
+- Numbers credible: recall is on all 128 val records, unclean outputs are complete (0 hits of 4,096 tokens, max 2,756),
+  the clean-subset P/R differs from the full set by at most 0.05, so there is no selection effect in the reported
+  recall. Step 500 perturbed: micro R 0.846, macro5 R 0.760, both above the D-002 lines on val; the gate itself is
+  measured on the 486 test garments after training.
+- Gather (R 0.24, unchanged from step 250 to 500) is a ratio failure, not a detection failure: predicted count about
+  equals GT count, 223 / 418 misses are type-correct with |Δr| beyond 0.10, |Δr| p50 0.37, p90 0.73. Ease misses are
+  dominated by a type substitution (59 / 106 clean, 100 / 140 perturbed, type not yet split).
+- Iron rule 2 reminder: the dominant unclean cause (a stitch with no seam relation, 37 and 41 of 128) and "edge
+  already in another relation" are schema violations. They are correctly scored as misses in P/R, but any sewability
+  or census figure computed on constrained predictions must count such a pattern as rejected, reported as a rejection
+  rate beside the graded rate, never graded as if plain. D-026 below fixes this.
+
+## D-026 Constrained predictions with a schema violation are rejected in sewability counts; gather and ease diagnostics before E0
+- **Problem**: the E0 pilot now shows that a third of constrained predictions carry a stitch without a seam relation
+  or an edge in two relations. P/R handles this (misses), but a sewability or census number on these predictions
+  could silently grade the offending stitch as plain, which is exactly what iron rule 2 forbids.
+- **Options**: (a) grade the pattern anyway with the unrelated stitch treated as plain; (b) reject the pattern at
+  schema level and report the rejection rate separately; (c) drop the pattern from the denominator.
+- **Decision**: (b). Wherever a sewability, census or SewCheck figure is computed on model output, a pattern with a
+  stitch lacking a relation or an edge in two seam relations is a schema rejection. The report gives the rejection
+  rate and the graded rate side by side with the same denominator. (a) violates iron rule 2, (c) hides the failure.
+  Constraint P/R is unchanged.
+- **Reason**: the paper's sewability claim rests on every stitch carrying one declared relation; a grading path that
+  tolerates a missing declaration would make the metric unfalsifiable at exactly the place the method is weakest.
+- **Diagnostics before E0, report only, no change to the running pilots or their configs**:
+  1. ease d-category split by predicted type (expected: gather), and for those misses the fraction whose GT length
+     ratio La/Lb lies in [1.10, 1 + r_max], i.e. is geometrically consistent with both declarations. If most are, the
+     confusion is the underdetermination iron rule 1 describes, and the fix is context (panel role, garment family),
+     not more training on geometry.
+  2. gather ratio: scatter or binned table of predicted r against GT r on the 128; sign and size of the error as a
+     function of GT r; whether predicted r collapses onto a few values; how r is serialised in the SFT targets
+     (decimals, format); and the histogram of GT gather r in the training targets (number of distinct values, share of
+     the top ten). If GT r is concentrated on a small set of design-parameter values, a quantised r vocabulary is a
+     candidate for the 20 Nov vocabulary freeze and will be decided there, not now.
+  3. the step-750 and final evals keep the per-type table and the clean-parse rate.
+- **Affected**: `sewable/eval` (schema rejection path for predictions, if not already present), `sewable/gen/train.py`
+  evaluation reporting; CONVENTIONS §4 gains one sentence on rejection versus grading for model output.
+- **Verification**: a predicted pattern with one unrelated stitch counts as rejected and not as a plain pass; the
+  rejection and graded rates share one denominator in the E0 outputs; the two diagnostics appear in the worklog
+  before the E0 numbers are read.
