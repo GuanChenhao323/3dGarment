@@ -343,25 +343,36 @@ def make_collator(processor, max_length: int):
 
 def generate_texts(model, processor, records: Sequence[Dict[str, Any]], max_new_tokens: int,
                    logits_processor=None, batch_size: int = 1) -> List[str]:
-    """Greedy generation for a list of SFT records (prompt = record messages without the assistant turn)."""
+    """Greedy generation for a list of SFT records (prompt = record messages without the assistant turn).
+
+    Prompts are left-padded (a decoder-only model continues from the last position of every row) and the KV cache is
+    forced on: the training model has ``config.use_cache = False`` for gradient checkpointing, and without the cache
+    every new token recomputes the whole prompt + image + prefix, quadratic in the output length."""
     require("torch")
     import torch
     outs: List[str] = []
     model.eval()
-    for i in range(0, len(records), batch_size):
-        chunk = records[i:i + batch_size]
-        texts = [processor.apply_chat_template(prompt_messages(r), tokenize=False, add_generation_prompt=True)
-                 for r in chunk]
-        images = [im for r in chunk for im in _load_images(r)]
-        kw = {"text": texts, "return_tensors": "pt", "padding": True}
-        if images:
-            kw["images"] = images
-        batch = processor(**kw).to(model.device)
-        with torch.no_grad():
-            gen = model.generate(**batch, max_new_tokens=max_new_tokens, do_sample=False,
-                                 logits_processor=logits_processor)
-        new = gen[:, batch["input_ids"].shape[1]:]
-        outs.extend(processor.batch_decode(new, skip_special_tokens=True))
+    tok = getattr(processor, "tokenizer", processor)
+    side = getattr(tok, "padding_side", None)
+    tok.padding_side = "left"
+    try:
+        for i in range(0, len(records), batch_size):
+            chunk = records[i:i + batch_size]
+            texts = [processor.apply_chat_template(prompt_messages(r), tokenize=False, add_generation_prompt=True)
+                     for r in chunk]
+            images = [im for r in chunk for im in _load_images(r)]
+            kw = {"text": texts, "return_tensors": "pt", "padding": True}
+            if images:
+                kw["images"] = images
+            batch = processor(**kw).to(model.device)
+            with torch.no_grad():
+                gen = model.generate(**batch, max_new_tokens=max_new_tokens, do_sample=False, use_cache=True,
+                                     logits_processor=logits_processor)
+            new = gen[:, batch["input_ids"].shape[1]:]
+            outs.extend(processor.batch_decode(new, skip_special_tokens=True))
+    finally:
+        if side is not None:
+            tok.padding_side = side
     return outs
 
 
@@ -387,7 +398,8 @@ def make_eval_callback(cfg: Dict[str, Any], processor, val_records: List[Dict[st
                 from .infer import xgrammar_logits_processor
                 tgt = "constraints" if all(r.get("target_format") == "constraints" for r in subset) else "full"
                 lp = xgrammar_logits_processor(processor.tokenizer, model, tgt)
-            outs = generate_texts(model, processor, subset, int(ev["max_new_tokens"]), logits_processor=lp)
+            outs = generate_texts(model, processor, subset, int(ev["max_new_tokens"]), logits_processor=lp,
+                                  batch_size=int(ev.get("batch_size", 4)))
             res = evaluate_generations(subset, outs, types=eval_types)
             res["step"] = state.global_step
             out_dir.mkdir(parents=True, exist_ok=True)
