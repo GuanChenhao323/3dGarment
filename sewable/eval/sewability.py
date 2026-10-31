@@ -26,7 +26,7 @@ import numpy as np
 
 from sewable.core import Constraint, ConstraintGraph, Pattern, EASE_STRICT, GATHER_MIN, seam_relations_from_stitches
 from sewable.check.seamline import seam_line_residual
-from sewable.gen.schema import schema_violations
+from sewable.gen.schema import GATHER_BELOW_FLOOR, schema_violations
 
 __all__ = ["PLAIN_PASS_MM", "PLAIN_FAIL_MM", "seam_rows", "seam_census", "census_summary", "t2_proxy",
            "intent_transfer", "transfer_census_summary",
@@ -284,8 +284,20 @@ def schema_rejection(pattern: Pattern, graph: Optional[ConstraintGraph]) -> List
 
 
 def _violation_kind(q: str) -> str:
+    if GATHER_BELOW_FLOOR in q:
+        return "gather_below_floor"
     return "stitch_without_relation" if "has no seam relation" in q else (
         "edge_in_two_relations" if "seam relation" in q else "invalid_graph")
+
+
+def _violation_kinds(v: Sequence[str]) -> set:
+    """Rejection reasons of one pattern; a bare stitch explained by a sub-floor gather (D-027) counts only as that."""
+    kinds = {_violation_kind(q) for q in v}
+    stitch = lambda q: q.split(" has no seam relation")[0]
+    below = {stitch(q) for q in v if GATHER_BELOW_FLOOR in q}
+    if below and all(stitch(q) in below for q in v if _violation_kind(q) == "stitch_without_relation"):
+        kinds.discard("stitch_without_relation")
+    return kinds
 
 
 def rejection_census(items: Iterable[Mapping[str, Any]], source: str = "") -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
@@ -304,7 +316,7 @@ def rejection_census(items: Iterable[Mapping[str, Any]], source: str = "") -> Tu
         v = ["parse failure"] if p is None else schema_rejection(p, g)
         if v:
             n_rej += 1
-            for kind in sorted({"parse_failure" if p is None else _violation_kind(q) for q in v}):
+            for kind in sorted({"parse_failure"} if p is None else _violation_kinds(v)):
                 reasons[kind] = reasons.get(kind, 0) + 1
             continue
         r = _rows_with_id(seam_rows(p, g, source), str(it.get("id", p.name)))

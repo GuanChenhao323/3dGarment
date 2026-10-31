@@ -42,7 +42,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from ..core.constraints import (ALL_TYPES, Constraint, ConstraintError, ConstraintGraph, Quantity)
+from ..core.constraints import (ALL_TYPES, GATHER_MIN, Constraint, ConstraintError, ConstraintGraph, Quantity)
 from ..core.geometry import Arc, CubicBezier, Edge, Line, QuadBezier, unit
 from ..core.pattern import ROLES, Panel, Pattern, Stitch
 
@@ -526,6 +526,7 @@ def is_rejected(problems: Iterable[str]) -> bool:
 # D-026 (iron rule 2): one declared seam relation per stitch. A stitch without one, or an edge declared in two seam
 # relations (the decoder skips the second), makes a constrained prediction a schema rejection in sewability counts.
 SCHEMA_VIOLATION_MARKERS = ("has no seam relation", "already in seam relation", "in two seam relations")
+GATHER_BELOW_FLOOR = "declared gather below floor"   # D-027: names the dropped relation behind a D-026 rejection
 
 
 def schema_violations(problems: Iterable[str]) -> List[str]:
@@ -873,11 +874,17 @@ def _text_to_pattern(text, geometry_text, provenance, mirror_placement, pattern,
             problems.append(f"quantity #{k}: {e}; skipped")
     n = 0
     seam_edges: Dict[Tuple[str, int], str] = {}
+    sub_floor: Dict[frozenset, float] = {}
     for k, t in enumerate(raw_cons):
         try:
             c = _decode_constraint(t, R, graph.quantities)
         except (ValueError, TypeError, IndexError, KeyError, ConstraintError) as e:
             problems.append(f"constraint #{k}: {e}; skipped")
+            if isinstance(e, ConstraintError) and isinstance(t, list) and t and t[0] == "gather":
+                try:   # r < 1 + GATHER_MIN: remember the pair so the stitch it leaves bare is named (D-027)
+                    sub_floor[frozenset((R.edge(t[1]), R.edge(t[2])))] = _num(t[3])
+                except (ValueError, TypeError, IndexError, KeyError):
+                    pass
             continue
         if c.type in SEAM_TYPES:
             clash = [e for e in c.edge_refs() if e in seam_edges]
@@ -899,6 +906,10 @@ def _text_to_pattern(text, geometry_text, provenance, mirror_placement, pattern,
     for k, s in enumerate(pattern.stitches):
         rel = graph.seam_relation_for_stitch(s.a, s.b)
         if rel is None:
+            r = sub_floor.get(frozenset((s.a, s.b)))
+            if r is not None:
+                problems.append(f"stitch {k} {s.a}-{s.b} has no seam relation: {GATHER_BELOW_FLOOR} "
+                                f"(r={r:g} < {1 + GATHER_MIN:g}, dropped)")
             continue
         s.type = SEAM_TO_STITCH[rel.type]
         s.intent_source = "declared"

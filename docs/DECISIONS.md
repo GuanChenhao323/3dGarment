@@ -784,3 +784,47 @@ and one correction of the freeze criteria follow.
 - **Verification**: a predicted pattern with one unrelated stitch counts as rejected and not as a plain pass; the
   rejection and graded rates share one denominator in the E0 outputs; the two diagnostics appear in the worklog
   before the E0 numbers are read.
+
+## Supervisor review of the step-500 val diagnostics and the finished pilots (2026-10-31, worklog c2d378e)
+- Numbers credible: the ease substitutions are all gather (31/31, 35/35) on pairs whose GT La/Lb (p50 1.045) lies
+  where GT ease lies and far below GT gather (p10 1.132), so this is a type error of the model, not geometric
+  ambiguity; the ease against seam_equal ambiguity I expected does not occur. Gather r is regressed towards the mean
+  (corr 0.44 / 0.50, signed error −0.18 at r 1.5–1.75, −0.32 at 1.75–2.0, below −0.68 at r ≥ 2) and predicted r is
+  coarser than GT (80 vs 165 distinct values). GT r equals the measured La/Lb within 0.003, which is expected: the
+  program built the geometry from the declared coefficient, so on GCD the factor is recoverable from the geometry.
+- Step 750, val: clean P/R 0.876/0.878, perturbed 0.863/0.862, gather R 0.37–0.40 (up from 0.24 at step 500), ease
+  0.65–0.68, clean parse 0.773 both; geomonly 1/128 unparseable. All three pilots finished three epochs; test
+  inference on 486 garments started 12:35 EDT, E0 expected 18:00–19:00 EDT.
+
+## D-027 Gather r stays a declared, generated quantity; E0 unchanged; r error reported in seam-line mm; sub-floor gathers are D-026 rejections
+- **Problem**: the model recovers the gather type but regresses r. Because GT r equals La/Lb on GCD, the executor asks
+  whether r should be computed from the geometry at decode time (type-only declaration) instead of generated.
+- **Options**: (a) keep r generated, tolerance 0.10 unchanged; (b) declare only the type and set r = La/Lb from the
+  geometry at decode time; (c) keep (a) for E0 and report (b) as a secondary analysis, decide at 20 Nov.
+- **Decision**: (a) for E0 and as the method. (b) is not admissible as a method, not even as a secondary analysis under
+  the name "gather recall": a factor read from the geometry it is later graded against has zero residual by
+  construction, so the gather relation stops constraining anything (the solver has nothing to drive, the census
+  cannot fail a gather on free-form geometry) and the sewability claim becomes unfalsifiable for gathers. It is the
+  magnitude form of what iron rule 1 forbids for the type. What (b) measures legitimately is type recall for gather,
+  and that is reported as such, next to full gather recall, with no r assigned.
+- **E0 is not changed after the fact**: tolerance 0.10 absolute, matching on ordered pairs, as frozen before training.
+- **Report the r error in the paper's unit**: for every type-correct gather prediction, the seam-line residual on the
+  GT geometry, |La / r_pred − Lb| in mm, with the fraction ≤ 3 mm (CONVENTIONS §4) beside the fraction within 0.10 in
+  r. An r error of 0.3 at r = 2 on a 600 mm edge is about 50 mm at the needle, which is why the tolerance is not
+  relaxed and a relative tolerance is not adopted.
+- **Sub-floor gathers**: the model writes gather on pairs with La/Lb about 1.045. A gather with r < 1 + GATHER_MIN is a
+  ConstraintError in core and the decoder drops it; the stitch is then without a relation and the pattern is a D-026
+  rejection. The executor confirms this path on the val predictions and reports the r values written in the ease →
+  gather cases (below or above the floor), and the rejection census counts the "gather below floor" reason
+  separately so it is visible.
+- **For the 20 Nov vocabulary freeze, candidates to be decided there with the ablation already planned**: (i) edge
+  lengths of the two edges given to the model as text in the prompt, so r becomes a short arithmetic step rather than
+  a perceptual estimate (input design, the declaration remains the model's output and is graded independently);
+  (ii) r serialised as a separate token field after the type, so type and magnitude are decoded in two steps;
+  (iii) the quantised r vocabulary, weakly supported by the near-continuous GT histogram. None of these touch E0.
+- **Affected**: `docs/eval.md` and the 6 Nov report (type recall vs full recall for gather, r error in mm, sub-floor
+  reason in the rejection census); no code interface change; `sewable/eval/sewability.py` rejection reasons gain one
+  label if the floor is not already a distinct reason.
+- **Verification**: a gather prediction with r = 1.05 on a val pair yields a rejected pattern with reason "gather below
+  floor", not a graded plain stitch; the 6 Nov table shows gather type recall ≥ full gather recall on every eval; the
+  seam-line mm column exists for gather r error.

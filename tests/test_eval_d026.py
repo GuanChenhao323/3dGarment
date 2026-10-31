@@ -1,5 +1,6 @@
 """D-026: a constrained prediction with a stitch lacking a seam relation (or an edge in two relations) is a schema
 rejection in sewability counts, kept in the denominator and never graded as plain."""
+import json
 import unittest
 
 from sewable.core import ConstraintGraph, seam_relations_from_stitches
@@ -50,6 +51,21 @@ class SchemaRejectionTest(unittest.TestCase):
         self.assertAlmostEqual(s["rejection_rate"] + s["graded_pass_rate"] + s["graded_fail_rate"], 1.0)
         self.assertEqual(s["rejection_reasons"], {"stitch_without_relation": 1, "parse_failure": 1})
         self.assertEqual({r["pattern"] for r in rows}, {"a"})   # the rejected pattern is never graded
+
+    def test_gather_below_floor_is_its_own_reason(self):
+        # D-027: a gather written with r < 1 + GATHER_MIN is dropped by the decoder; the bare stitch is a D-026
+        # rejection reported as gather_below_floor, not folded into stitch_without_relation
+        p = clean_bodice()
+        o = json.loads(pattern_to_text(p, seam_relations_from_stitches(p)))
+        o["constraints"][0] = ["gather"] + o["constraints"][0][1:3] + [1.045]
+        q, g, probs = text_to_pattern(json.dumps(o))
+        self.assertTrue(any("declared gather below floor" in x for x in g.meta["schema_violations"]))
+        s, _ = rejection_census([{"id": "a", "pattern": q, "graph": g}])
+        self.assertEqual(s["rejection_reasons"], {"gather_below_floor": 1})
+        o["constraints"][1] = o["constraints"][1][:1] + []   # a second, unrelated bare stitch keeps both reasons
+        q, g, _ = text_to_pattern(json.dumps(o))
+        s, _ = rejection_census([{"id": "a", "pattern": q, "graph": g}])
+        self.assertEqual(s["rejection_reasons"], {"gather_below_floor": 1, "stitch_without_relation": 1})
 
     def test_aggregate_spr_rejected_never_passes(self):
         ok = [{"level": "T0", "check": "loop", "status": "pass"}, {"level": "T1", "check": "closure", "status": "pass"},
