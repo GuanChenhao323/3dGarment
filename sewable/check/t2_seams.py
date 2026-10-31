@@ -110,9 +110,17 @@ def _gather(rep, rec, La, Lb, cfg):
                 else "declared gather but edges are not gathered")
         return
     diff = abs(ratio - r)
-    st = _grade(diff, cfg.gather_ratio_tol, cfg.gather_ratio_warn)
-    rep.add(L, "gather_ratio", st, {**ids, "r_declared": r}, ratio, r, "ratio",
-            "" if st == "pass" else f"measured gather ratio differs from declared r={r:.3f}")
+    if cfg.gather_policy == "ratio":
+        st = _grade(diff, cfg.gather_ratio_tol, cfg.gather_ratio_warn)
+        rep.add(L, "gather_ratio", st, {**ids, "r_declared": r}, ratio, r, "ratio",
+                "" if st == "pass" else f"measured gather ratio differs from declared r={r:.3f}")
+        return
+    # D-024: the declared gather's residual in mm, graded like a plain seam; the ratio difference is informational
+    resid = abs(La - float(r) * Lb)
+    st = _grade(resid, cfg.plain_pass_mm, cfg.plain_warn_mm)
+    rep.add(L, "gather_ratio", st, {**ids, "r_declared": r, "ratio": ratio, "ratio_diff": diff}, resid,
+            cfg.plain_pass_mm if st == "pass" else cfg.plain_warn_mm, "mm",
+            "" if st == "pass" else f"gathered length differs from r={r:.3f} x the other side by {resid:.1f} mm")
 
 
 # ------------------------------------------------------------------------------------------------

@@ -640,3 +640,50 @@ and one correction of the freeze criteria follow.
 - **Affected**: `sewable/harvest/dataset.py` (`build_shards`, two lines), CONVENTIONS §6 wording, `docs/eval.md`.
 - **Verification**: shards 18,059 + 431 (+ the 11 from D-022) with leak_check empty and overlaps 0; no probe id in
   train.
+
+## Supervisor review of the census reconciliation (2026-10-30)
+- D-022 and D-023 are implemented as ruled; pooled test 70 vs 46.1 expected, ratio 1.52, p = 6.4e-4, deviating rate
+  0.052 %, no trigger; 643 quarantined; shards 18,498 with two probes, leak_check empty. Accepted.
+- The GT census fails (2,322 of 60,843 stitches, 3.82 %) decompose as A_body 1.75 pp, program_mismatch_unexplained
+  1.41 pp, ok 0.48 pp, A_drift 0.10 pp, B1 0.04 pp, B2 0.015 pp, A 0.015 pp, residual 0.01 pp. The 0.48 pp of
+  "ok" fails are a rule mismatch inside our own code, ruled below (D-024).
+
+## D-024 The census grades every stitch against its declared relation in millimetres; the paper's GCD mismatch number is measured on the shipped pattern
+- **Date**: 2026-10-30.
+- **Problem 1**: the census (`sewable/eval/sewability.py`) fails an ease when the measured ratio exceeds the fixed
+  textbook band 0.08 even if the declared r_max allows it or the excess is a fraction of a millimetre, and fails a
+  gather when the ratio is below 1.10 regardless of the declared r, so a gather declared exactly 1.10 and measured
+  1.0999 fails with a 0.05 mm residual. 293 stitches (0.48 pp) whose relation residual is within 0.5 mm therefore
+  count as GT fails. SewCheck T2 already grades ease in millimetres against the declared bound, but grades gather in
+  ratio units (0.05 of r), which on a 300 mm edge is 15 mm and far looser than the plain 3 mm.
+- **Decision 1**: one grading rule for all three intents, in millimetres, on the declared relation. The residual is
+  the relation residual already used by the taxonomy: plain |La − Lb|, ease max(0, La − (1 + r_max) Lb, Lb − La),
+  gather |La − r Lb|. Pass ≤ 0.5 mm, warn ≤ 3 mm, fail > 3 mm, the same thresholds as plain. The census drops the
+  ratio-based ease and gather statuses; SewCheck T2 grades gather by the same millimetre residual and keeps the ratio
+  difference as an informational field (`gather_policy: mm`, default; the old ratio grading stays selectable for
+  comparison). GATHER_MIN 1.10 remains a schema rule on the declaration (a gather below 1.10 is not a valid
+  declaration), not a geometry test, and EASE_LOOSE 0.08 keeps exactly three roles: the T2 declaration warning, the
+  D-020 seam_equal plausibility band and the 1.08–1.10 "unexplainable" statistic. The vocabulary boundary between
+  ease and gather is thereby one constant across harvest, schema and check, confirmed for the 20 Nov freeze.
+  Rule 1 is untouched: the intent and its parameter stay declared; only the pass/fail arithmetic changes.
+- **Consequence**: the GT fail rate on the 2,000 drops to about 3.34 %, the D-003 relative gate for the free-form arm
+  becomes about 10.0 % (3 × GT, floor 0.10), and the same rule applies to every arm. The report states the number
+  before and after once.
+- **Problem 2, the paper number**: "8.0 % of GCD seam relations are sewn with > 3 mm interface mismatch and no
+  declared factor" adds all of A_body (5.38 %) to program_mismatch_unexplained (2.61 %). But only 1.75 of the 5.35 pp
+  A_body relations fail at 3 mm on the stored pattern, while A_body is defined by a program-side mismatch > 3 mm.
+  Those two facts are only compatible if `program_mismatch_mm` is measured on something other than the two edges of
+  the relation (interface sums, multi-section ruffles) or the stored and re-run geometries differ by more than the
+  drift tolerance. The executor states the definition of `program_mismatch_mm` and explains the 3.6 pp gap before any
+  8 % figure is used anywhere.
+- **Decision 2**: the paper measures GCD's own sewability on the shipped pattern, because that is what a user
+  downloads: "x % of GarmentCodeData stitches have a declared relation residual above 3 mm on the published
+  pattern, y pp of which with no declared factor in the program (A_body + program_mismatch_unexplained), z pp of
+  which beyond the plausibility band of their declared intent (program_mismatch_unexplained)". On the 2,000 these are
+  about 3.3 / 3.2 / 1.4; the 20k values go into the report. The program-side mismatch share is a footnote once its
+  definition is clear, never the headline.
+- **Affected**: `sewable/eval/sewability.py` (status rule), `sewable/check/t2_seams.py` and `check/config.py`
+  (gather grading, policy field), `docs/check.md` §4, `docs/eval.md` E0/E3 census text, `reports/e0_spike.md`.
+- **Verification**: the 293 "ok" fails become pass or warn; no stitch changes status in the other direction except
+  gathers whose millimetre residual exceeds 3 mm (count reported); SewCheck unit tests updated for both gather
+  policies; census and taxonomy fail counts agree on the same relations (same residual function).

@@ -101,16 +101,23 @@ def seam_rows(pattern: Pattern, graph: Optional[ConstraintGraph] = None, source:
         dL = abs(La - Lb)
         lo, hi = min(La, Lb), max(La, Lb)
         ratio = hi / lo - 1.0 if lo > 1e-9 else np.inf
-        if intent == "plain":
-            status = "pass" if dL <= PLAIN_PASS_MM else ("warn" if dL <= PLAIN_FAIL_MM else "fail")
+        # D-024: one rule for plain, ease and gather - the declared relation's residual in mm (the taxonomy's
+        # `relation_residual`, declared orientation), pass <= PLAIN_PASS_MM, warn <= PLAIN_FAIL_MM, fail above.
+        # The ratio is informational only (EASE_LOOSE / GATHER_MIN no longer grade a seam).
+        if c is not None:
+            resid = relation_residual(pattern, c)
+        elif intent == "plain":
             resid = dL
         elif intent == "ease":
             rmax = r_decl if np.isfinite(r_decl) else ease_r_max
-            status = "pass" if ratio <= rmax + 1e-9 else ("warn" if ratio <= EASE_LOOSE else "fail")
             resid = max(0.0, hi - (1 + rmax) * lo)
-        else:  # gather
-            status = "pass" if ratio >= GATHER_MIN - 1e-9 else "fail"
+        else:  # gather declared on the stitch: measured on the long side, as declared
             resid = abs(hi - r_decl * lo) if np.isfinite(r_decl) else np.nan
+        if resid is None or not np.isfinite(resid):
+            # gather without a declared ratio: only the schema minimum can be checked (never a pass)
+            status = "warn" if intent == "gather" and ratio >= GATHER_MIN - 1e-9 else "fail"
+        else:
+            status = "pass" if resid <= PLAIN_PASS_MM else ("warn" if resid <= PLAIN_FAIL_MM else "fail")
         row.update({"La_mm": La, "Lb_mm": Lb, "dL_mm": dL, "ratio": ratio, "intent": intent, "intent_source": isrc,
                     "intent_from": src, "declared_r": r_decl, "residual_mm": resid, "status": status,
                     "intent_missing": isrc == "unmatched"})
@@ -157,8 +164,9 @@ def transfer_census_summary(rows: Sequence[Mapping[str, Any]]) -> Dict[str, Any]
       whose CONVENTIONS §4 status under the borrowed relation is ``fail``. NaN when no seam was matched.
     * ``frac_unexplainable``: share of seams with 1.08 < long/short < 1.10 (beyond loose ease, short of a gather),
       a lower bound no declared intent can explain. Reported only; it never sets intent (CONVENTIONS §3).
-    * ``frac_fail_declared`` (D-007 GT comparison number): among ``declared`` seams, the share whose CONVENTIONS §4
-      status under the declared relation is ``fail`` (plain > 3 mm, ease / gather out of range). NaN without any.
+    * ``frac_fail_declared`` (D-007 GT comparison number): among ``declared`` seams, the share whose status under
+      the declared relation is ``fail``: relation residual > 3 mm for plain, ease and gather alike (D-024). NaN
+      without any.
     """
     n = len(rows)
     src = [r.get("intent_source") for r in rows]

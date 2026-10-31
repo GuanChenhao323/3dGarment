@@ -31,7 +31,8 @@ class CheckConfig:
     ease_policy: str = "declared"             # declared: bound = declared r_max | strict | loose
     gather_min_ratio: float = GATHER_MIN      # gather means >= 10 % extra
     gather_ratio_tol: float = 0.02            # |measured r - declared r| pass
-    gather_ratio_warn: float = 0.05           # |measured r - declared r| warn
+    gather_ratio_warn: float = 0.05           # |measured r - declared r| warn (gather_policy 'ratio')
+    gather_policy: str = "mm"                 # D-024: mm = grade |La - r Lb| like plain seams | ratio (old grading)
     dart_leg_pass_mm: float = 1.0
     dart_leg_warn_mm: float = 3.0
     corner_tol_mm: float = 0.5
