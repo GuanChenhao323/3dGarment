@@ -828,3 +828,49 @@ and one correction of the freeze criteria follow.
 - **Verification**: a gather prediction with r = 1.05 on a val pair yields a rejected pattern with reason "gather below
   floor", not a graded plain stitch; the 6 Nov table shows gather type recall ≥ full gather recall on every eval; the
   seam-line mm column exists for gather r error.
+
+## Supervisor review of the E0 results on the test split (2026-10-31, worklog 04ffbbd, outputs e0_pilot_d019 / e0_pilot_d025b)
+- Numbers credible: final adapters, 482 test records (4 dropped at SFT build, to be stated with the reason), primary
+  frozen D-019 targets. Micro R 0.879, macro5 R 0.789 (ease 0.592, gather 0.382, mirror 1.0, dart 1.0, dimension
+  0.973), perturbed micro 0.872 / macro 0.787, trivial floor 0.583, harvest coverage 1.00, freeze criteria met.
+  Secondary D-025 targets after the GT serialisation fix: micro 0.869, macro 0.780. Geometry-only census arm:
+  transferred-intent fail fraction 0.174 over matched seams against the requirement 0.142 (20k GT) or 0.132
+  (3 × 0.044 on the 2,430 census GT patterns, the D-007 definition); unverifiable share 0.306.
+- Iron rules: the secondary GT was first compared as raw harvest graphs (names and rounding never match the
+  serialised targets, dimension recall 0.0); rebuilt through the same serialisation as the predictions. This is an
+  evaluation-pipeline bug, no method change, no DECISIONS entry beyond this line; the executor confirms that the
+  D-025 GT on the 482 garments is a superset of the D-019 GT (adds 108 seam_equal, 66 gather, 82 ease, removes none).
+- Gap to gate: D-002 double gate passed in the perturbed condition with margin (0.872 vs 0.80, 0.787 vs 0.60);
+  D-010 geometry-only arm passes the relative census gate; no external baseline available (D-004 allows one arm).
+  E0 verdict: GO, subject to D-028 below being applied in the report.
+- Root causes separated: the constrained arm's weaknesses are (1) D-026 schema rejection 0.299 clean / 0.268
+  perturbed of patterns, 0.037 / 0.035 of stitches, about four bare stitches per rejected pattern, no gather below
+  floor; (2) gather full recall 0.38 with type recall 0.77, r error p50 9.9 mm at the needle, 0.27 within 3 mm;
+  (3) ease recall 0.59, mostly written as gather. All three are reported, none is a gate.
+
+## D-028 E0 report rules: perturbed-arm census is labelled by the geometry it grades on; the free-form census gate denominator is the matched seams, the unverifiable share is reported with both bounds
+- **Problem 1**: the perturbed arm's census grades the declared relations on the perturbed input geometry (graded
+  pass 0.004, plain > 3 mm 0.573), so it measures the injected noise, not the declarations.
+- **Decision 1**: the E0 census gate is defined on the free-form arm only (D-003, D-007); the perturbed constrained
+  arm's census is not a gate. The report shows (a) the census on the perturbed geometry, labelled as the sewability
+  of the perturbed input pattern as shipped, and beside it (b) the same declared relations graded on the clean GT
+  geometry, labelled as declaration agreement with the design geometry. (b) is the diagnostic of the declarations
+  and is what the gather mm residual (point 4) uses for the perturbed arm. (c), grading after solver projection, is
+  the solver v1 result of 4 Dec and is not computed at E0. Neither (a) nor (b) is called "the census" without its
+  label. P/R is unaffected.
+- **Problem 2**: the geometry-only arm has 30.6 % of seams with no matched GT seam. Counting them as non-failing
+  would give about 0.12, below the requirement.
+- **Decision 2**: D-003 already fixes the denominator: the gate uses number (2), the fail fraction over seams that
+  match a GT seam and carry its declared relation; number (1), the unverifiable share, is reported beside it. An
+  unmatched seam carries no declaration, so under iron rule 1 it cannot be graded and cannot be counted as a pass;
+  counting it as non-failing would be inferring sewability from nothing. The gate stands at 0.174 ≥ 0.142. The
+  report gives, in the same table, the unverifiable share 0.306 and the two bounds on the all-seam fail fraction
+  (all unverifiable pass: about 0.12; all fail: about 0.43), and states that a 30.6 % unmatched share is itself a
+  finding about the free-form arm: a third of its seams do not correspond to any seam of the design.
+- **Accounting required in the report**: why 486 → 482 test records and 482 → 453 geometry-only records (which
+  garments, by what rule at SFT build, whether the drop is length-related and therefore not random); how the 2,430
+  census GT patterns are composed (2,000 sample plus which test garments); one-line definition of the trivial floor.
+- **Affected**: `docs/eval.md` (census labels, bounds), `sewable/eval/protocols.py` (second grading geometry for a
+  constrained arm, if not already a flag), the 6 Nov report.
+- **Verification**: the perturbed arm appears twice with the two labels and identical P/R; the geometry-only row shows
+  fail over matched, unverifiable share and both bounds; the three accountings reconcile to the shard counts.
