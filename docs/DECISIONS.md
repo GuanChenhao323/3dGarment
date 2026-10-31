@@ -727,3 +727,18 @@ and one correction of the freeze criteria follow.
 - **Verification**: a gather with La = 456, Lb = 300, r = 1.5 has residual 4 mm (warn → fail boundary case as
   intended), not 6; plain residuals unchanged; the 33 eases leave program_mismatch_unexplained; census and taxonomy
   still agree relation by relation; unit tests for all three residuals in both orientations.
+
+## Supervisor acceptance of the D-025 recount (2026-10-30, code b1b78ba)
+- Both taxonomy columns sum to 100 % within rounding; x = 2,715 / 60,843 = 4.46 % and 27,384 / 577,273 = 4.74 %
+  reproduce; the D-003 requirements 13.4 % and 14.2 % are 3x. Census and taxonomy agree stitch by stitch (every
+  program_mismatch_unexplained, B2 and residual relation fails, no ok relation fails, plain unchanged at 1,774).
+  All four freeze criteria hold under D-017, D-024 and D-025 on both sets. D-025 is the grading for everything from
+  here on, and the three-state table is kept in the report as the record of how the numbers moved.
+- Final data-line numbers for the 6 Nov report (20k, D-025): ok 83.90 %, A 6.22 %, A_body 5.16 %, A_drift 0.97 %,
+  B1 1.27 %, program_mismatch_unexplained 2.44 %, uncertain 0.030 %, B2 0.023 %; GT stitches with a seam-line
+  residual > 3 mm 4.74 %, of which 4.29 pp with no declared factor and 2.46 pp beyond the plausibility band; free-form
+  census requirement 14.2 %. Pooled misalignment 61 vs 36.3 expected, ratio 1.68, p = 1.2e-4, below the 0.5 % floor.
+- The 33-ease check against D-024 is not required; the drop of 111 program_mismatch_unexplained relations is the
+  combined unit and interval effect and the remaining 73 eases all fail, which is consistent.
+- Naming: the secondary pilot GT is the D-020 target set re-flagged under D-025, so it is called `gt_d025` in the E0
+  outputs and the report, not `gt_d020`.
