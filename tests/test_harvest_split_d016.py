@@ -121,16 +121,20 @@ class D016SplitTest(unittest.TestCase):
     def test_body_heldout_probe(self):
         held = ["body_00013", "body_00026", "body_00153", "body_00155"]
         self.assertEqual({r["body_id"] for r in self.rows if r["split"] == "train"} & set(held), set())
-        self.assertEqual(sorted((r["design_id"], r["body_id"], r["split"]) for r in self.probe),
-                         [("rand_TE00004", "body_00026", "body_heldout"),
-                          ("rand_VA00005", "body_00153", "body_heldout")])
-        drop = sorted(d["design_id"] for d in self.splits["dropped"] if d["reason"] == "body_heldout_train_design")
-        self.assertEqual(drop, ["rand_TR00002", "rand_UN00007"] + (["rand_TR00010"]
+        self.assertEqual(sorted((r["design_id"], r["body_id"], r["split"]) for r in self.probe
+                                if r["split"] == "body_heldout_unseen_design"),
+                         [("rand_TE00004", "body_00026", "body_heldout_unseen_design"),
+                          ("rand_VA00005", "body_00153", "body_heldout_unseen_design")])
+        # D-023: held-out-body garments of train (or unlisted) designs form the seen-design probe, never train
+        seen = sorted(r["design_id"] for r in self.probe if r["split"] == "body_heldout_seen_design")
+        self.assertEqual(seen, ["rand_TR00002", "rand_UN00007"] + (["rand_TR00010"]
                                                                    if body_is_heldout(self.hashed, 0.05, 0) else []))
+        self.assertFalse(any(d["reason"] == "body_heldout_train_design" for d in self.splits["dropped"]))
         bh = self.splits["body_heldout"]
         self.assertEqual(bh["heldout_bodies"], sorted(held + ([self.hashed] if body_is_heldout(self.hashed, 0.05, 0)
                                                                else [])))
         self.assertEqual((bh["frac"], bh["seed"], bh["n_samples"], bh["n_probe_bodies"]), (0.05, 0, 2, 2))
+        self.assertEqual(bh["n_samples_seen_design"], len(seen))
         self.assertEqual(bh["n_random_bodies"], 8)        # body_00026 of the removed design is never reached
         self.assertEqual(self.stats["body_heldout"], bh)
         self.assertTrue(all(Path(p).parent.name == "probe" for p in self.stats["shards"] if "body_heldout" in p))
@@ -140,9 +144,9 @@ class D016SplitTest(unittest.TestCase):
         n_hashed_train = 0 if body_is_heldout(self.hashed, 0.05, 0) else 1
         # + 2: D-021 sends the default-body garments of the unlisted designs UN00006 / UN00007 to train
         self.assertEqual(self.stats["per_split"], {"train": 4 + 3 + n_hashed_train + 2, "val": 2, "test": 2,
-                                                   "body_heldout": 2})
-        self.assertEqual(self.stats["n_dropped_by_rule"],
-                         {"random_body_of_eval_design": 2, "body_heldout_train_design": 3 - n_hashed_train})
+                                                   "body_heldout_unseen_design": 2,
+                                                   "body_heldout_seen_design": 3 - n_hashed_train})
+        self.assertEqual(self.stats["n_dropped_by_rule"], {"random_body_of_eval_design": 2})
         self.assertEqual(self.splits["n_dropped_by_rule"], self.stats["n_dropped_by_rule"])
         self.assertEqual(self.stats["n_removed_garments"], 4)
         self.assertEqual(self.stats["per_split_bodies"]["val"], 1)
@@ -160,14 +164,16 @@ class D016SplitTest(unittest.TestCase):
         (sub / "harvest_index.jsonl").write_text("".join(json.dumps(l) + "\n" for l in keep))
         st = build_shards(self.gcd, self.tmp / "sub_out", {**self.cfg, "harvested_dir": str(sub)})
         self.assertEqual(st["body_heldout"]["heldout_bodies"], ["body_00026"])
-        self.assertEqual(st["per_split"], {"train": 2, "val": 0, "test": 2, "body_heldout": 1})
+        self.assertEqual(st["per_split"], {"train": 2, "val": 0, "test": 2, "body_heldout_unseen_design": 1,
+                                           "body_heldout_seen_design": 0})
         self.assertEqual(st["leak_check"], [])
 
     def test_frac_zero_disables_probe(self):
         st = build_shards(self.gcd, self.tmp / "noprobe", {**self.cfg, "body_heldout_frac": 0.0})
-        self.assertEqual(st["per_split"]["body_heldout"], 0)
+        self.assertEqual(st["per_split"]["body_heldout_unseen_design"], 0)
+        self.assertEqual(st["per_split"]["body_heldout_seen_design"], 0)
         self.assertEqual(st["body_heldout"]["n_heldout_bodies"], 0)
-        self.assertEqual(st["n_dropped_by_rule"], {"random_body_of_eval_design": 4, "body_heldout_train_design": 0})
+        self.assertEqual(st["n_dropped_by_rule"], {"random_body_of_eval_design": 4})
         self.assertEqual(st["per_split"]["train"], 4 + 6 + 2)              # + 2 unlisted default-body (D-021)
         self.assertEqual(st["leak_check"], [])
 
@@ -190,10 +196,15 @@ class D016SplitTest(unittest.TestCase):
         # probe body or probe design in train
         probs = check_split_hygiene(base + [{"id": "y", "design_id": "rand_TR00001", "body_id": "body_00026",
                                              "split": "train"}])
-        self.assertEqual(probs, ["body body_00026 in train and body_heldout"])
+        self.assertEqual(probs, ["body body_00026 in train and body_heldout_unseen_design"])
         probs = check_split_hygiene(base + [{"id": "z", "design_id": "rand_TE00004", "body_id": "neutral",
                                              "split": "train"}])
-        self.assertIn("design rand_TE00004 in train and test and body_heldout", probs)
+        self.assertIn("design rand_TE00004 in train and test and body_heldout_unseen_design", probs)
+        # a seen-design probe body in train is a leak; its design in train is not (D-023)
+        seen_body = next(r["body_id"] for r in self.probe if r["split"] == "body_heldout_seen_design")
+        probs = check_split_hygiene(base + [{"id": "s", "design_id": "rand_TR00001", "body_id": seen_body,
+                                             "split": "train"}])
+        self.assertEqual(probs, [f"body {seen_body} in train and body_heldout_seen_design"])
         self.assertEqual(split_overlap(base + [{"id": "z", "design_id": "rand_TE00004", "body_id": "neutral",
                                                 "split": "train"}])["design_overlap"], 1)
         # a non-neutral body in test

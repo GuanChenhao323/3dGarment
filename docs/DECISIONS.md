@@ -588,3 +588,55 @@ and one correction of the freeze criteria follow.
 - Open question for the report, no decision yet: 431 random-body garments of a held-out body were dropped while the
   probe split holds 52. State the rule that separates the two (presumably the probe keeps only held-out-body
   garments whose design is in train, so that body is the only novelty), and whether the 431 could instead be kept.
+
+## Supervisor review of the D-020 recount (2026-10-30, commits 9531fd0, de8a24c)
+- Numbers check: both taxonomy columns sum to 100 % within rounding; the garment accounting 20,075 − 654 − 931 − 431
+  = 18,059 is exact; the four freeze criteria pass on the 2,000 and on the 20k with wide margin (B2 0.10–0.12 % vs
+  0.5 %, residual uncertain 0.02–0.04 % vs 1 %, warning coincidence P 0.991–0.998, R ≥ 0.9999). The old D-013 B2 of
+  about 4.8 % was almost entirely program mismatch and drift, which confirms the D-017 redefinition.
+- Headline data property for the paper: 2.6 % of GarmentCodeData seam relations are sewn by the program itself with a
+  > 3 mm mismatch and no declared factor, concentrated in pants (7–10 %) and many-panel skirts (13 %). This is the
+  "even programmatic ground truth is not sewable by construction" point, and it must be stated with these numbers.
+- For the report: one line reconciling the GT census (frac_fail_declared 3.82 %, plain > 3 mm 3.87 % on the 2,000)
+  with the taxonomy classes above 3 mm (program_mismatch_unexplained 2.48 % + B2 0.12 % + residual 0.02 % + whatever
+  else), so that the two headline numbers are seen to come from the same relations.
+- Unlisted designs (D-021): 14.6 % of default-body garments are absent from the official lists, rising to 19–42 % for
+  shirt-only and shirt + waistband designs, with complete output folders. The post-simulation filter is a plausible
+  but unconfirmed explanation; the paper states only the fact (training uses GCD garments absent from the official
+  lists, val and test are official-listed neutral-body garments) and the share by family.
+- The three 4B pilots train on D-019 targets, which lack the about 1.3 pp of relations D-020 now accepts. They are
+  not restarted. The E0 pilot recall is scored against the D-019 target definition the models were trained on
+  (frozen SFT data), with the D-020 definition reported as a secondary number.
+- Mirror-asymmetry count reads 0 because `relation_residual` skips mirrors; fixed before the report, as announced.
+
+## D-022 Misalignment test: specific signal, pooled over batches, with a systematic-rate floor
+- **Date**: 2026-10-30. Under the narrower D-020 definition the D-015 test flips in batch 0 only: residual non-fitting
+  declarations 20/45,190 (0.044 %) in deviating garments vs 22/125,573 (0.018 %) in matched ones, ratio 2.5, 11
+  garments quarantined; batches 1 and 2 give ratios 1.7 and 1.0. Pooled 70 observed vs 44.7 expected (Poisson
+  p = 0.0003).
+- **Analysis**: the residual class is the right quantity. It is the only class that means "the declaration fits
+  neither the stored geometry nor any explanation", which is what a constraint attached to the wrong edges looks
+  like. Program mismatch is a property of the program and drift is a property of the re-run, so testing on all
+  non-fitting declarations (executor options b and c) dilutes the signal with a 2.6 % class in which the deviating
+  group is lower, and would mask any real misalignment. The pooled excess is statistically real but it is 70
+  relations in 134,000, every one of them already excluded per relation by D-015 and D-020. The purpose of the test
+  is to detect systematic misalignment that the per-relation filter cannot catch, which would show as a residual
+  rate of whole percents, not 0.04 %.
+- **Decision**: the test runs on the residual class, pooled over all harvested batches, and triggers garment
+  quarantine only when all three hold: ratio ≥ 2, Poisson p < 0.01, and residual rate in the deviating group
+  ≥ 0.5 % of its seam relations. Under this rule nothing triggers now, the 11 garments return, and the report states
+  the pooled excess (70 vs 44.7, p = 0.0003) as a small, significant, fully filtered effect. Per-batch numbers are
+  still printed.
+- **Affected**: `sewable/harvest/reinstantiate.py` (`misalignment_test`, constants), `docs/harvest.md`, shard count.
+- **Verification**: 643 quarantined again on the 20k; a synthetic batch with a 1 % residual rate in deviating
+  garments at ratio 3 triggers; the current data does not.
+
+## D-023 Second body probe: held-out body with a seen design
+- **Date**: 2026-10-30. 431 random-body garments of held-out bodies whose design is in train are currently dropped;
+  the existing probe (52 garments) holds held-out bodies of val/test designs, so it confounds body and design.
+- **Decision**: keep the 431 as `probe/body_heldout_seen_design`, report-only like the first probe, never a gate,
+  never in train. The first probe is renamed `body_heldout_unseen_design` so the two names say what differs. Both
+  are evaluated with the same protocol as test and reported as one table in E2.
+- **Affected**: `sewable/harvest/dataset.py` (`build_shards`, two lines), CONVENTIONS §6 wording, `docs/eval.md`.
+- **Verification**: shards 18,059 + 431 (+ the 11 from D-022) with leak_check empty and overlaps 0; no probe id in
+  train.

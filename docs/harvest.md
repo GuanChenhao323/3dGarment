@@ -248,3 +248,15 @@ and checks, per GCD batch, that the median of garment medians lies in 200–1000
 median does not represent its batch (the extent-tail re-harvest of the 39 garments D-018 had rejected) is harvested
 with `--selected-subset`: the summary then says `batch_unit_check: "skipped (selected subset)"` and keeps the
 values under `batch_unit_values`. The bypass is never silent.
+
+## Misalignment test and body probes (D-022, D-023)
+`misalignment_test` compares, on vertex-deviation garments, the rate of residual-uncertain relations (D-020 cause
+`residual`: fits neither the geometry nor any explanation) between two non-deviating panels with the matched
+garments' rate. Each harvest run reports its own numbers; the quarantine decision is pooled over every harvested
+batch at shard build (`build_shards` with a `harvested_dir` list, `pooled_misalignment_test`) and triggers only when
+the ratio is >= 2, the one-sided Poisson p < 0.01 and the deviating rate >= 0.5 % (`label_misaligned (D-022)`).
+Batches 0–2 pool to 70 relations against 44.7 expected (p = 3e-4, 0.05 % of deviating relations): small, significant
+and fully filtered, no quarantine. Random-body garments of held-out bodies form two report-only probes under
+`probe/`: `body_heldout_unseen_design` (val/test designs) and `body_heldout_seen_design` (train designs; the design
+may be in train, the body never is).
+

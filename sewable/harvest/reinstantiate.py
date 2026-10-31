@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import tempfile
 import time
@@ -59,7 +60,9 @@ VERTEX_DEV_TEST_P95_MM = 0.5
 # relations between two NON-deviating panels exceeds this multiple of the matched garments' uncertain rate, the
 # garments with such relations are quarantined as label_misaligned.
 PANEL_DEV_MM = 0.5
-MISALIGNED_RATE_FACTOR = 2.0
+MISALIGNED_RATE_FACTOR = 2.0       # D-022: pooled over all harvested batches, quarantine only when the ratio is >= this,
+MISALIGNED_P_MAX = 0.01             # the one-sided Poisson p < this,
+MISALIGNED_MIN_RATE = 0.005         # and the deviating group's residual rate >= this (systematic, not filter noise)
 DESIGN_GLOBS = ("*design_params*.yaml", "design_params.yaml", "*design*.yaml")
 BODY_GLOBS = ("*body_measurements*.yaml", "body_measurements.yaml", "*body*.yaml")
 NEUTRAL_BODY_DIRS = ("default_body",)
@@ -668,13 +671,67 @@ def vertex_dev_separating_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
             "quarantine": bool(worse) and QUARANTINE_VERTEX_DEV, "n_vertex_dev": len(ids), "vertex_dev_ids": ids}
 
 
+def poisson_sf(k: int, lam: float) -> float:
+    """P(X >= k) for X ~ Poisson(lam)."""
+    if k <= 0:
+        return 1.0
+    if lam <= 0:
+        return 0.0
+    term = math.exp(-lam)
+    cdf = term
+    for i in range(1, k):
+        term *= lam / i
+        cdf += term
+    return max(0.0, 1.0 - cdf)
+
+
+def misalignment_decision(m_unc: int, m_all: int, nd_unc: int, nd_all: int) -> Dict[str, Any]:
+    """D-022 rule on residual-uncertain counts (matched vs deviating non-incident): misaligned when the rate ratio
+    >= MISALIGNED_RATE_FACTOR, the one-sided Poisson p (observed deviating count against the matched rate) <
+    MISALIGNED_P_MAX and the deviating rate >= MISALIGNED_MIN_RATE."""
+    rate_m = m_unc / m_all if m_all else float("nan")
+    rate_nd = nd_unc / nd_all if nd_all else float("nan")
+    expected = rate_m * nd_all if m_all else float("nan")
+    ratio = rate_nd / rate_m if m_all and nd_all and rate_m > 0 else (float("inf") if nd_unc else float("nan"))
+    p = poisson_sf(nd_unc, expected) if np.isfinite(expected) else float("nan")
+    misaligned = bool(np.isfinite(rate_nd) and np.isfinite(p) and ratio >= MISALIGNED_RATE_FACTOR
+                      and p < MISALIGNED_P_MAX and rate_nd >= MISALIGNED_MIN_RATE)
+    return {"decision": "D-022", "n_uncertain_matched": m_unc, "n_relations_matched": m_all,
+            "n_uncertain_dev_nonincident": nd_unc, "n_relations_dev_nonincident": nd_all,
+            "uncertain_rate_matched": rate_m, "uncertain_rate_dev_nonincident": rate_nd,
+            "expected_dev_nonincident": expected, "ratio": ratio, "poisson_p": p,
+            "thresholds": {"ratio": MISALIGNED_RATE_FACTOR, "p": MISALIGNED_P_MAX, "min_rate": MISALIGNED_MIN_RATE},
+            "misaligned": misaligned}
+
+
+def pooled_misalignment_test(out_dirs: Sequence[Union[str, Path]]) -> Dict[str, Any]:
+    """D-022: the misalignment test pooled over harvest runs (one per GCD batch). Per-batch results are reported;
+    quarantine ids (garments with a residual-uncertain relation between non-deviating panels) only when the pooled
+    decision triggers."""
+    per, flagged = {}, []
+    tot = [0, 0, 0, 0]
+    for d in out_dirs:
+        m = misalignment_test(d)
+        per[str(d)] = {k: m[k] for k in ("n_uncertain_matched", "n_relations_matched", "n_uncertain_dev_nonincident",
+                                         "n_relations_dev_nonincident", "ratio", "poisson_p", "misaligned")}
+        tot = [a + b for a, b in zip(tot, (m["n_uncertain_matched"], m["n_relations_matched"],
+                                           m["n_uncertain_dev_nonincident"], m["n_relations_dev_nonincident"]))]
+        flagged += m["garments_with_nonincident_uncertain"]
+    res = misalignment_decision(*tot)
+    res.update(per_batch=per, n_garments_with_nonincident_uncertain=len(flagged),
+               quarantine_ids=flagged if res["misaligned"] else [])
+    return res
+
+
 def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
     """D-015 separating test. For vertex-deviation garments (topology equal, re-run moved), classify every
     intent_uncertain seam relation by incidence: does it touch a deviating panel (meta.reinstantiation.panel_dev_mm)?
     Compare the uncertain rate among relations between two non-deviating panels with the matched garments' uncertain
     rate; above MISALIGNED_RATE_FACTOR x, garments that have such relations are listed for quarantine
     (label_misaligned). Also counts uncertain relations by garment family and incidence, and by relation type
-    for the matched and the deviating-non-incident groups (which types carry an excess)."""
+    for the matched and the deviating-non-incident groups (which types carry an excess). D-022: the uncertain class
+    is the residual cause only (fits neither the geometry nor any explanation); `misaligned` is this run's own D-022
+    decision, reported; quarantine is decided pooled over all batches (`pooled_misalignment_test`, at shard build)."""
     out = Path(out_dir)
     seam = ("seam_equal", "ease", "gather")
     m_unc = m_all = nd_unc = nd_all = 0
@@ -696,7 +753,7 @@ def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
         for c in g.constraints:
             if c.type not in seam:
                 continue
-            unc = bool(c.meta.get("intent_uncertain"))
+            unc = bool(c.meta.get("intent_uncertain")) and c.meta.get("uncertain_cause", "residual") == "residual"
             if ri.get("match"):
                 m_all += 1
                 m_unc += unc
@@ -716,13 +773,8 @@ def misalignment_test(out_dir: Union[str, Path]) -> Dict[str, Any]:
                 has_other |= unc
         if has_other:
             flagged.append(d["id"])
-    rate_m = m_unc / m_all if m_all else float("nan")
-    rate_nd = nd_unc / nd_all if nd_all else float("nan")
-    misaligned = bool(np.isfinite(rate_m) and np.isfinite(rate_nd) and rate_nd > MISALIGNED_RATE_FACTOR * max(rate_m, 1e-12))
-    return {"decision": "D-015", "uncertain_rate_matched": rate_m, "uncertain_rate_dev_nonincident": rate_nd,
-            "n_relations_matched": m_all, "n_relations_dev_nonincident": nd_all, "factor": MISALIGNED_RATE_FACTOR,
-            "misaligned": misaligned, "garments_with_nonincident_uncertain": flagged,
-            "quarantine_ids": flagged if misaligned else [], "uncertain_by_family_incidence": by_family,
+    dec = misalignment_decision(m_unc, m_all, nd_unc, nd_all)
+    return {**dec, "garments_with_nonincident_uncertain": flagged, "uncertain_by_family_incidence": by_family,
             "uncertain_by_type": {t: {grp: {"n_uncertain": u, "n_relations": n, "rate": u / n if n else float("nan")}
                                       for grp, (u, n) in v.items()} for t, v in by_type.items()}}
 
@@ -734,8 +786,7 @@ def _quarantine_from_tests(out: Path, lines: List[Dict[str, Any]], quarantined: 
     if test["quarantine"]:
         quarantined += [{"id": i, "reason": "re-instantiated vertices differ; group worse on " + ",".join(test["worse_types"])
                          + " (D-014 separating test)", "family": fam_of.get(i)} for i in test["vertex_dev_ids"]]
-    mis = misalignment_test(out)
-    quarantined += [{"id": i, "reason": "label_misaligned (D-015)", "family": fam_of.get(i)} for i in mis["quarantine_ids"]]
+    mis = misalignment_test(out)     # reported per run; D-022 quarantine is pooled at shard build
     return {"vertex_dev_test": {k: v for k, v in test.items() if k != "vertex_dev_ids"},
             "misalignment_test": {k: v for k, v in mis.items() if k != "garments_with_nonincident_uncertain"}
             | {"n_garments_with_nonincident_uncertain": len(mis["garments_with_nonincident_uncertain"])}}

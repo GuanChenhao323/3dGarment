@@ -83,6 +83,34 @@ class LabelNoiseFilterTest(unittest.TestCase):
         self.assertFalse(self.g.constraints[0].meta.get("intent_uncertain"))
 
 
+class MisalignmentDecisionTest(unittest.TestCase):
+    """D-022: quarantine only for a systematic excess (ratio >= 2, Poisson p < 0.01, deviating rate >= 0.5 %)."""
+
+    def test_synthetic_systematic_misalignment_triggers(self):
+        from sewable.harvest.reinstantiate import misalignment_decision
+        # 1 % residual rate in deviating garments at 3x the matched rate
+        d = misalignment_decision(m_unc=33, m_all=10000, nd_unc=100, nd_all=10000)
+        self.assertGreaterEqual(d["ratio"], 2.0)
+        self.assertLess(d["poisson_p"], 0.01)
+        self.assertTrue(d["misaligned"])
+
+    def test_batch0_level_excess_does_not_trigger(self):
+        from sewable.harvest.reinstantiate import misalignment_decision
+        b0 = misalignment_decision(22, 125573, 20, 45190)            # batch 0 after D-020: 2.5x, p small, 0.044 %
+        self.assertGreater(b0["ratio"], 2.0)
+        self.assertLess(b0["poisson_p"], 0.01)
+        self.assertFalse(b0["misaligned"])                           # rate far below 0.5 %
+        pooled = misalignment_decision(123, 368760, 70, 134155)     # pooled b0-b2: 70 vs 44.7 expected
+        self.assertAlmostEqual(pooled["expected_dev_nonincident"], 44.7, delta=0.1)
+        self.assertLess(pooled["poisson_p"], 0.001)
+        self.assertFalse(pooled["misaligned"])
+
+    def test_poisson_sf(self):
+        from sewable.harvest.reinstantiate import poisson_sf
+        self.assertAlmostEqual(poisson_sf(0, 3.0), 1.0)
+        self.assertAlmostEqual(poisson_sf(1, 3.0), 1.0 - 0.049787068, places=6)
+
+
 class InexactMirrorTest(unittest.TestCase):
     def test_mirror_broken_in_program_output_is_dropped(self):
         p = bodice_with_sleeves()
