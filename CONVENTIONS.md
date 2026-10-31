@@ -28,7 +28,7 @@ into `sewable/core`.
 - Closure: coincident vertices within 0.1 mm.
 - Vertex spacing on exported polylines: at least 3 mm (Gerber cutter).
 - Spikes: interior angle below 20° fails, at most 45° is a lift-and-plunge warning.
-- Seam length (D-024): every declared seam relation is graded by its residual in mm, plain |La − Lb|, ease max(0, La − (1 + r_max) Lb, Lb − La), gather |La − r Lb|: at most 1 mm pass, at most 3 mm warn, above 3 mm fail (census and SewCheck T2; `gather_policy: ratio` keeps the old gather grading for comparison). Ratios are reported, not graded. A declared ease bound above 8 % (`ease_loose_ratio`) is a T2 declaration warning; a gather ratio below 1.10 (`GATHER_MIN`) is a schema error on the declaration.
+- Seam length (D-024, D-025): every declared seam relation is graded by its residual on the seam line in mm (the length both sides have once the declared relation is applied), plain |La − Lb|, ease max(0, La / (1 + r_max) − Lb, Lb − La), gather |La / r − Lb| (`sewable.check.seamline`): at most 1 mm pass, at most 3 mm warn, above 3 mm fail (census and SewCheck T2; `gather_policy: ratio` keeps the old gather grading for comparison). Ratios are reported, not graded. A declared ease bound above 8 % (`ease_loose_ratio`) is a T2 declaration warning; a gather ratio below 1.10 (`GATHER_MIN`) is a schema error on the declaration.
 - Curve flattening: 0.1 mm chord error first, then decimation to at least 3 mm spacing. `Curve Tolerance` in the DXF header is 0.1.
 - Round trip: DXF read back versus pre-export geometry within 0.5 mm.
 - Solver convergence: every hard residual below `RESIDUAL_TOL_MM = 0.1` mm.

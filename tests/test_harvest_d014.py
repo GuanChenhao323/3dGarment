@@ -37,17 +37,26 @@ class LabelNoiseFilterTest(unittest.TestCase):
         self.assertTrue(declaration_credible(q, c, abs_mm=0.0) or 2.0 / la <= 0.08)
 
     def test_d020_band_is_around_declared_factor(self):
-        # the band is centred on the DECLARED factor: an ease declared at the geometry's own ratio fits, the same pair
-        # declared 0.2 higher does not (absolute test disabled so only the band decides)
+        # D-025: ease is an interval test, la/lb in [0.95, 1 + r_max + 0.05]; absolute test disabled so only the band
+        # decides. Inside the interval or just above it fits; well above it, or a short side 'a', does not.
         c = self.g.constraints[0]
         a, b = c.args["a"], c.args["b"]
-        la, lb = self.p.edge(tuple(a)).length(), self.p.edge(tuple(b)).length()
+        p = inject_seam_error(self.p, self.k, 0.3 * self.p.edge(tuple(a)).length())   # ~30 % length difference
+        la, lb = p.edge(tuple(a)).length(), p.edge(tuple(b)).length()
         if la < lb:
             a, b, la, lb = b, a, lb, la
-        fit = Constraint("ease", {"a": a, "b": b, "r_max": la / lb - 1.0 + 0.03}, "harvested")
-        off = Constraint("ease", {"a": a, "b": b, "r_max": la / lb - 1.0 + 0.2}, "harvested")
-        self.assertTrue(declaration_credible(self.p, fit, abs_mm=0.0))
-        self.assertFalse(declaration_credible(self.p, off, abs_mm=0.0))
+        q = la / lb - 1.0
+        self.assertGreater(q, 0.25)
+        ease = lambda r_max, x=a, y=b: Constraint("ease", {"a": x, "b": y, "r_max": r_max}, "harvested")
+        self.assertTrue(declaration_credible(p, ease(q + 0.2), abs_mm=0.0))          # inside the interval
+        self.assertTrue(declaration_credible(p, ease(q - 0.03), abs_mm=0.0))         # 3 % above r_max
+        self.assertFalse(declaration_credible(p, ease(q - 0.2), abs_mm=0.0))         # 20 % above r_max
+        self.assertFalse(declaration_credible(p, ease(0.1, b, a), abs_mm=0.0))       # declared long side is short
+        # gather keeps the point test around r
+        self.assertTrue(declaration_credible(p, Constraint("gather", {"a": a, "b": b, "r": la / lb}, "harvested"),
+                                             abs_mm=0.0))
+        self.assertFalse(declaration_credible(p, Constraint("gather", {"a": a, "b": b, "r": la / lb + 0.3},
+                                                            "harvested"), abs_mm=0.0))
 
     def test_d020_program_mismatch_category(self):
         la = self.p.edge(tuple(self.g.constraints[0].args["a"])).length()

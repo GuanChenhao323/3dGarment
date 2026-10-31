@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
 from ..core.constraints import ConstraintGraph, EASE_STRICT
+from .seamline import seam_line_residual
 from ..core.pattern import Pattern, Stitch
 from .config import CheckConfig
 from .report import Report
@@ -83,7 +84,7 @@ def _ease(rep, rec, La, Lb, cfg):
         rep.add(L, "ease_declaration", "warn", ids, r_max, cfg.ease_loose_ratio, "",
                 "declared ease bound exceeds the textbook range")
     ratio = La / max(Lb, 1e-9) - 1.0
-    excess = La - (1.0 + bound) * Lb
+    excess = La / (1.0 + bound) - Lb          # D-025: on the seam line (after easing)
     deficit = Lb - La
     worst = max(excess, deficit, 0.0)
     if worst <= cfg.plain_pass_mm:
@@ -115,12 +116,13 @@ def _gather(rep, rec, La, Lb, cfg):
         rep.add(L, "gather_ratio", st, {**ids, "r_declared": r}, ratio, r, "ratio",
                 "" if st == "pass" else f"measured gather ratio differs from declared r={r:.3f}")
         return
-    # D-024: the declared gather's residual in mm, graded like a plain seam; the ratio difference is informational
-    resid = abs(La - float(r) * Lb)
+    # D-024 / D-025: the declared gather's residual on the seam line (after gathering) in mm, graded like a plain
+    # seam; the ratio difference is informational
+    resid = seam_line_residual("gather", La, Lb, r)
     st = _grade(resid, cfg.plain_pass_mm, cfg.plain_warn_mm)
     rep.add(L, "gather_ratio", st, {**ids, "r_declared": r, "ratio": ratio, "ratio_diff": diff}, resid,
             cfg.plain_pass_mm if st == "pass" else cfg.plain_warn_mm, "mm",
-            "" if st == "pass" else f"gathered length differs from r={r:.3f} x the other side by {resid:.1f} mm")
+            "" if st == "pass" else f"seam line after gathering by r={r:.3f} differs by {resid:.1f} mm")
 
 
 # ------------------------------------------------------------------------------------------------

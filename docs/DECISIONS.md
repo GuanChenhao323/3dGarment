@@ -658,7 +658,7 @@ and one correction of the freeze criteria follow.
   ratio units (0.05 of r), which on a 300 mm edge is 15 mm and far looser than the plain 3 mm.
 - **Decision 1**: one grading rule for all three intents, in millimetres, on the declared relation. The residual is
   the relation residual already used by the taxonomy: plain |La − Lb|, ease max(0, La − (1 + r_max) Lb, Lb − La),
-  gather |La − r Lb|. Pass ≤ 0.5 mm, warn ≤ 3 mm, fail > 3 mm, the same thresholds as plain. The census drops the
+  gather |La − r Lb|. Pass, warn and fail at the plain thresholds of CONVENTIONS §4 (1 mm, 3 mm), not 0.5 mm as first written here. The census drops the
   ratio-based ease and gather statuses; SewCheck T2 grades gather by the same millimetre residual and keeps the ratio
   difference as an informational field (`gather_policy: mm`, default; the old ratio grading stays selectable for
   comparison). GATHER_MIN 1.10 remains a schema rule on the declaration (a gather below 1.10 is not a valid
@@ -687,3 +687,43 @@ and one correction of the freeze criteria follow.
 - **Verification**: the 293 "ok" fails become pass or warn; no stitch changes status in the other direction except
   gathers whose millimetre residual exceeds 3 mm (count reported); SewCheck unit tests updated for both gather
   policies; census and taxonomy fail counts agree on the same relations (same residual function).
+
+## Supervisor review of the D-024 outcome (2026-10-30, commit 19bcaf6)
+- The 1 mm pass threshold is confirmed (CONVENTIONS §4); the 0.5 mm in the first D-024 text was my error and is
+  corrected in place. `frac_fail_declared` depends only on the 3 mm boundary.
+- The GT fail rate on the 2,000 rose from 3.82 % to 4.83 % instead of falling: the 293 false fails left, but 915
+  gathers whose |La − r Lb| exceeds 3 mm now fail, 692 of them program_mismatch_unexplained. Census and taxonomy
+  now agree relation by relation (every B2 and residual relation fails, no ok relation fails).
+- A_body gap explained and accepted: `program_mismatch_mm` is pygarment's interface-level check, the difference of
+  the two interfaces' projected lengths (sum over the rule's edges of length / ruffle coefficient), copied onto every
+  edge pair of the rule. A relation can sit on a mismatching interface while its own pair stays within 3 mm; 2,159 of
+  the 2,161 such A_body relations are in multi-pair rules. Footnote wording as proposed; the 8 % figure is dropped.
+
+## D-025 Seam relations are graded on the sewn seam line; ease is credible as an interval
+- **Date**: 2026-10-30.
+- **Problem 1**: `relation_residual` measures gather as |La − r Lb| in units of the long (gathered) edge. The seam is
+  sewn at the short side after gathering, and pygarment's own check projects each edge by its ruffle coefficient
+  before comparing. A 6 mm excess on a 450 mm edge gathered 1.5× is a 4 mm mismatch at the needle, not 6 mm.
+  Measuring in long-side units inflates gather residuals by the factor r (1.1 to 3) relative to plain seams and to
+  pygarment's 3 mm tolerance, which is the main reason gathers went from 218 to 1,038 fails under D-024.
+- **Decision 1**: every seam relation is graded by its residual on the seam line, the length both sides have once the
+  declared relation is applied: plain |La − Lb|; ease max(0, La / (1 + r_max) − Lb, Lb − La); gather |La / r − Lb|.
+  Thresholds stay 1 mm pass, 3 mm warn, above 3 mm fail. The same function serves the census, the taxonomy and
+  SewCheck T2 (`gather_policy: mm` means this), so D-024's "one rule" now also means one unit. The constraint
+  semantics in core are unchanged (gather is still len(long) = r len(short) and the solver still drives it to 0.1 mm);
+  only the evaluation unit moves to where the seam is sewn. The D-020 absolute test uses the same seam-line residual.
+- **Problem 2**: ease is an interval, len(short) ≤ len(long) ≤ (1 + r_max) len(short), but the D-020 credibility test
+  uses the point r = 1 + r_max, so 33 eases with zero inequality residual are classed program_mismatch_unexplained.
+- **Decision 2**: for ease the credibility test is the interval test: credible when the seam-line inequality residual
+  is ≤ 3 mm, or when La / Lb lies in [1 − 0.05, 1 + r_max + 0.05]. Gather keeps the point test around r, seam_equal
+  the 0.08 band. The 33 move to ok or A_body according to their residual.
+- **Consequences**: taxonomy, freeze criteria, GT fail rate and the D-003 free-form requirement are recomputed once
+  more on the 2,000 and the 20k (minutes, re-flag plus census). The report shows the three states, D-017 rule,
+  D-024 long-side, D-025 seam-line, in one table, then uses D-025 everywhere. The pilot GT definitions (frozen
+  D-019 targets primary, D-020 secondary) are unaffected because they are target sets, not gradings.
+- **Affected**: `sewable/eval/sewability.py` (`relation_residual`, census), `sewable/harvest/reinstantiate.py`
+  (`declaration_credible`, absolute test and ease interval), `sewable/check/t2_seams.py` (gather and ease residual
+  units), CONVENTIONS §4 wording, `docs/check.md`, `docs/eval.md`.
+- **Verification**: a gather with La = 456, Lb = 300, r = 1.5 has residual 4 mm (warn → fail boundary case as
+  intended), not 6; plain residuals unchanged; the 33 eases leave program_mismatch_unexplained; census and taxonomy
+  still agree relation by relation; unit tests for all three residuals in both orientations.

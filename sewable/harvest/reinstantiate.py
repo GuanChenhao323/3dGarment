@@ -27,6 +27,7 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple, Union
 import numpy as np
 
 from ..core.constraints import GATHER_MIN, ConstraintGraph, seam_relations_from_stitches
+from ..check.seamline import seam_line_residual
 from ..core.pattern import (EXTENT_TAIL_MIN_MM, Pattern, UnitError, batch_median_extent, is_extent_tail, load_garmentcode,
                             median_extent)
 from . import HARVEST_VERSION
@@ -385,10 +386,11 @@ def declared_factor(c: Any) -> Optional[float]:
 
 def declaration_credible(pattern: Pattern, c: Any, band: Optional[float] = None,
                          abs_mm: float = CREDIBLE_ABS_MM) -> Optional[bool]:
-    """D-020: does the declared seam relation fit the stored geometry? With r the declared factor
-    (`declared_factor`), credible when |la/lb - r| <= band (seam_equal: max/min - 1 <= 0.08, ease and gather 0.05)
-    or |la - r lb| <= 3 mm. r is never taken from the geometry (rule 1). None for non-seam types or unresolvable
-    edges."""
+    """D-020 / D-025: does the declared seam relation fit the stored geometry? Credible when its seam-line residual
+    (`check.seamline.seam_line_residual`) is <= 3 mm, or the ratio lies in the band around the DECLARED factor:
+    seam_equal max/min - 1 <= 0.08; gather |la/lb - r| <= 0.05 (point test); ease la/lb in the declared interval
+    [1 - 0.05, 1 + r_max + 0.05]. r is never taken from the geometry (rule 1). None for non-seam types or
+    unresolvable edges."""
     r = declared_factor(c)
     if r is None:
         return None
@@ -398,11 +400,14 @@ def declaration_credible(pattern: Pattern, c: Any, band: Optional[float] = None,
         return None
     if min(la, lb) <= 0:
         return False
-    if abs(la - r * lb) <= abs_mm + 1e-9:
+    arg = c.args.get("r") if c.type == "gather" else c.args.get("r_max")
+    if seam_line_residual(c.type, la, lb, arg) <= abs_mm + 1e-9:
         return True
     w = CREDIBLE_BAND[c.type] if band is None else band
     if c.type == "seam_equal":
         return max(la, lb) / min(la, lb) - 1.0 <= w + 1e-12
+    if c.type == "ease":
+        return 1.0 - w - 1e-12 <= la / lb <= r + w + 1e-12
     return abs(la / lb - r) <= w + 1e-12
 
 

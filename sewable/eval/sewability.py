@@ -25,6 +25,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 
 from sewable.core import Constraint, ConstraintGraph, Pattern, EASE_STRICT, GATHER_MIN, seam_relations_from_stitches
+from sewable.check.seamline import seam_line_residual
 
 __all__ = ["PLAIN_PASS_MM", "PLAIN_FAIL_MM", "seam_rows", "seam_census", "census_summary", "t2_proxy",
            "intent_transfer", "transfer_census_summary",
@@ -101,18 +102,18 @@ def seam_rows(pattern: Pattern, graph: Optional[ConstraintGraph] = None, source:
         dL = abs(La - Lb)
         lo, hi = min(La, Lb), max(La, Lb)
         ratio = hi / lo - 1.0 if lo > 1e-9 else np.inf
-        # D-024: one rule for plain, ease and gather - the declared relation's residual in mm (the taxonomy's
-        # `relation_residual`, declared orientation), pass <= PLAIN_PASS_MM, warn <= PLAIN_FAIL_MM, fail above.
-        # The ratio is informational only (EASE_LOOSE / GATHER_MIN no longer grade a seam).
+        # D-024 / D-025: one rule for plain, ease and gather - the declared relation's residual on the SEAM LINE in
+        # mm (the taxonomy's `relation_residual`, declared orientation), pass <= PLAIN_PASS_MM, warn <=
+        # PLAIN_FAIL_MM, fail above. The ratio is informational only (EASE_LOOSE / GATHER_MIN grade nothing).
         if c is not None:
             resid = relation_residual(pattern, c)
         elif intent == "plain":
             resid = dL
         elif intent == "ease":
             rmax = r_decl if np.isfinite(r_decl) else ease_r_max
-            resid = max(0.0, hi - (1 + rmax) * lo)
-        else:  # gather declared on the stitch: measured on the long side, as declared
-            resid = abs(hi - r_decl * lo) if np.isfinite(r_decl) else np.nan
+            resid = seam_line_residual("ease", hi, lo, rmax)
+        else:  # gather declared on the stitch only: the long side is the gathered one
+            resid = seam_line_residual("gather", hi, lo, r_decl) if np.isfinite(r_decl) else np.nan
         if resid is None or not np.isfinite(resid):
             # gather without a declared ratio: only the schema minimum can be checked (never a pass)
             status = "warn" if intent == "gather" and ratio >= GATHER_MIN - 1e-9 else "fail"
@@ -274,15 +275,14 @@ def t2_proxy(pattern: Pattern, graph: Optional[ConstraintGraph] = None) -> bool:
 
 def relation_residual(pattern: Pattern, c: Constraint) -> Optional[float]:
     """Residual (mm) of one seam relation (seam_equal | ease | gather) or dart on ``pattern``; None for other types,
-    inf for a dangling reference. ease: violation of len(long) <= (1 + r_max) len(short) and len(long) >= len(short)."""
+    inf for a dangling reference. Seam relations are measured on the seam line (D-025,
+    `check.seamline.seam_line_residual`): plain |La - Lb|, ease max(0, La / (1 + r_max) - Lb, Lb - La), gather
+    |La / r - Lb|."""
     try:
         if c.type in ("seam_equal", "ease", "gather"):
             La, Lb = pattern.edge(c.args["a"]).length(), pattern.edge(c.args["b"]).length()
-            if c.type == "seam_equal":
-                return float(abs(La - Lb))
-            if c.type == "gather":
-                return float(abs(La - float(c.args["r"]) * Lb))
-            return float(max(0.0, La - (1 + float(c.args["r_max"])) * Lb, Lb - La))
+            r = c.args.get("r") if c.type == "gather" else c.args.get("r_max")
+            return float(seam_line_residual(c.type, La, Lb, r))
         if c.type == "dart":
             return float(abs(pattern.edge(c.args["leg1"]).length() - pattern.edge(c.args["leg2"]).length()))
     except (KeyError, IndexError):
