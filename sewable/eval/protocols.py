@@ -417,6 +417,17 @@ def _taxon(c: Constraint, r: float, tol: float, a_max: float = 3.0) -> str:
     return "B2_legacy"
 
 
+def _mirror_residual(p: Pattern, c: Constraint) -> Optional[float]:
+    """Max deviation (mm) of panel_b from the reflection of panel_a about the declared axis (`compile.geom`); None when
+    a panel is missing (`relation_residual` covers seam relations and darts only)."""
+    from sewable.compile.geom import mirror_residual
+    try:
+        pa, pb = p.panels[c.args["panel_a"]], p.panels[c.args["panel_b"]]
+    except KeyError:
+        return None
+    return float(mirror_residual(pa, pb, c.args["axis"])["max_mm"])
+
+
 def _pr(inter: int, n_pred: int, n_true: int) -> Tuple[float, float]:
     return (inter / n_pred if n_pred else float("nan")), (inter / n_true if n_true else float("nan"))
 
@@ -474,7 +485,7 @@ def _freeze_criteria(items: List[Dict[str, Any]], tol: float, coverage: float,
         b2_rules: set = set()
         for c in g.constraints:
             if c.type == "mirror":    # D-011: mirror residual = stored left/right asymmetry (family A), not a label test
-                rm = relation_residual(p, c)
+                rm = _mirror_residual(p, c)
                 if rm is not None and np.isfinite(rm):
                     n_mirror += 1
                     mirror_asym += rm > tol

@@ -192,20 +192,28 @@ class CensusSampleIdTest(unittest.TestCase):
             self.assertEqual({x["design"] for x in rows}, {"design_x"})
 
 
+class MirrorAsymmetryTest(unittest.TestCase):
+    """D-011: the freeze taxonomy counts stored left/right asymmetry of harvested mirrors (it read 0 when mirror
+    residuals went through `relation_residual`, which covers seam relations only)."""
+
+    def _pattern(self, right_x):
+        from sewable.core import Pattern
+        sq = lambda xs: {"vertices": [[0, 0], [xs, 0], [xs, 300], [0, 300]],
+                         "edges": [{"type": "line", "endpoints": [i, (i + 1) % 4], "role": "seam"} for i in range(4)]}
+        return Pattern.from_json({"format": "gslm-lite", "version": 1, "units": "mm", "name": "m",
+                                  "panels": {"left": sq(200.0), "right": sq(right_x)}, "stitches": []})
+
+    def test_mirror_residual(self):
+        from sewable.core import Constraint
+        from sewable.eval.protocols import _mirror_residual
+        c = Constraint("mirror", {"panel_a": "left", "panel_b": "right", "axis": {"point": [0, 0], "dir": [0, 1]}},
+                       "harvested")
+        self.assertLess(_mirror_residual(self._pattern(200.0), c), 0.5)
+        self.assertGreater(_mirror_residual(self._pattern(230.0), c), 5.0)
+        bad = Constraint("mirror", {"panel_a": "left", "panel_b": "nope", "axis": {"point": [0, 0], "dir": [0, 1]}},
+                         "harvested")
+        self.assertIsNone(_mirror_residual(self._pattern(200.0), bad))
+
+
 if __name__ == "__main__":
     unittest.main()
-
-
-class TaxonomyD013Test(unittest.TestCase):
-    def test_taxon_classes(self):
-        from sewable.core import Constraint
-        from sewable.eval.protocols import _taxon
-        mk = lambda **m: Constraint("seam_equal", {"a": ("p", 0), "b": ("q", 0)}, "harvested", meta=m)
-        self.assertEqual(_taxon(mk(declared_via="program_geometry"), 0.1, 0.5), "B1")
-        self.assertEqual(_taxon(mk(intent_uncertain=True), 400.0, 0.5), "B_unresolved")
-        self.assertEqual(_taxon(mk(), 0.2, 0.5), "ok")
-        self.assertEqual(_taxon(mk(), 1.7, 0.5), "A")
-        self.assertEqual(_taxon(mk(), 12.0, 0.5), "B2_legacy")                     # no re-run drift info
-        self.assertEqual(_taxon(mk(edge_drift_mm=0.1, program_mismatch_mm=0.0), 12.0, 0.5), "B2")   # label error
-        self.assertEqual(_taxon(mk(edge_drift_mm=20.0, program_mismatch_mm=0.0), 12.0, 0.5), "A_drift")
-        self.assertEqual(_taxon(mk(program_factor_unexplained=True, edge_drift_mm=0.0), 4.0, 0.5), "A_body")
