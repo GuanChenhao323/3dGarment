@@ -107,17 +107,29 @@ record's geometry_text, exactly as in predict_sft. Outputs are in `~/sim_outputs
 Run only when the better data arm has a val bare-stitch share above 0.5 % of stitches. (a) runs first: it is
 decode-only on the data-arm adapter and settles directly whether forcing turns omissions into type errors. (b) runs
 only if (a) fails the half-correct-type criterion. Each is graded as declared.
-- **(a) grammar-forced relation (decode only)**:
-  - The single change is a per-record grammar built from the input stitch list. For every stitch k it requires
-    exactly one of seam_equal, ease or gather on that edge pair. It works on the data-arm adapter, so no
-    retraining is needed.
+- **(a) forced completion (decode only; `sewable/gen/force.py`, `scripts/force_complete.py`)**:
+  - The single change is a second, constrained decode after the free one. It works on the data-arm adapter, so no
+    retraining is needed. For every stitch the free output leaves bare, exactly one relation is appended to the end
+    of the constraints list.
+    - The model chooses the type and orientation (which edge is the long side): the five candidates seam_equal,
+      ease a/b, ease b/a, gather a/b and gather b/a are scored by the model's log-probability from one shared
+      prefix.
+    - For ease and gather the model writes the factor greedily. It is never taken from the geometry (D-027).
+  - The free decode is unchanged. P/R on the stitches it covered is therefore identical to the data-arm adapter's,
+    and only the appended relations differ.
+  - Why not a grammar: the canonical target groups the seam relations by type, each group sorted. "Exactly one
+    relation per stitch" is then a partition of the stitch list into three sorted subsequences, which an EBNF can
+    only express with a state per subset of stitches. The decoder accepts relations in any order, so appending
+    reaches the same constraint without xgrammar.
   - Grading: a forced relation is the model's declaration and is graded like any other (iron rule 1). A wrong type
-    is a false positive for the predicted type and a miss for the GT type. The forced relations are also reported
-    as their own row: count, type accuracy, and the share that is seam_equal. This shows whether forcing only turns
-    an omission into a type error.
-  - Dependency: xgrammar is not installed on the server, and `sewable/gen/infer.py` only builds the generic schema
-    grammar. Installing xgrammar (pip through the allowed proxy) and adding the per-record grammar are both needed.
-  - GPU-h: about 5, val generation with grammar overhead.
+    is a false positive for the predicted type and a miss for the GT type. The appended relations are also their
+    own row:
+    - count, and type accuracy against the GT;
+    - the share that is seam_equal;
+    - for appended gathers, the seam-line residual;
+    - stitches left bare because no factor was written, or the free output was not parseable.
+    The half-correct-type criterion applies to this row.
+  - GPU-h: about 2 to 5, one scoring pass per candidate per bare stitch plus a short factor decode.
 - **(b) fixed stitch order (retrain)**:
   - The single change is the serialisation of the target. Today `pattern_to_obj` sorts the constraints by
     constraint token, then by text, so the seam relations appear grouped by type and in no relation to the stitch
@@ -127,7 +139,7 @@ only if (a) fails the half-correct-type criterion. Each is graded as declared.
   - Grading: as declared, the same metrics.
   - GPU-h: about 14.
 - **Pass criterion**: the bare-stitch share on val falls below 0.5 % and the rejection rate below 5 %, with the same
-  no-regression conditions as §2. For (a), additionally, at least half of the forced relations have the GT type.
+  no-regression conditions as §2. For (a), additionally, at least half of the appended relations have the GT type.
   Below that, forcing is converting omissions into errors and is not adopted.
 - **If skipped**: the residual omissions stay as D-026 rejections, which are reported honestly.
 

@@ -13,7 +13,10 @@ view, over the records present in both the raw file and the view (missing ids ar
 - gather type recall, full recall, and the seam-line residual |La / r_pred - Lb| on the GT geometry (p50, share
   <= 3 mm);
 - with a second view: recall on the relations present in this view but not in the first (the carried relations)
-  and the type the prediction declared on their edge pair.
+  and the type the prediction declared on their edge pair;
+- with --forced (D-030 §3(a), `force_complete.py` provenance): the appended relations as their own row (count, type
+  accuracy against the GT relation on the same edge pair, seam_equal share, seam-line residual of appended
+  gathers, stitches left bare and why).
 Per-record counts are kept, so `--compare` can give a paired bootstrap of this arm minus another arm.
 """
 from __future__ import annotations
@@ -37,8 +40,8 @@ def _edge_key(c) -> frozenset:
     return frozenset((tuple(c.args["a"]), tuple(c.args["b"])))
 
 
-def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base: Dict[str, Dict[str, Any]] = None
-               ) -> Dict[str, Any]:
+def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base: Dict[str, Dict[str, Any]] = None,
+               forced: Dict[str, List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     from sewable.check.seamline import seam_line_residual
     from sewable.eval.sewability import _violation_kinds
     from sewable.gen.metrics import constraint_pr
@@ -52,6 +55,7 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
     reasons: Counter = Counter()
     mm: List[float] = []
     carried = {"n": 0, "tp": 0, "pred_type": Counter()}
+    app = {"n": 0, "type_ok": 0, "seam_equal": 0, "not_forced": Counter(), "gt_type": Counter(), "gather_mm": []}
     for rec, text in zip(recs, outs):
         geo = rec["geometry_text"]
         tp_, tg_, _ = text_to_pattern(target_of(rec), geometry_text=geo, provenance="harvested")
@@ -90,6 +94,18 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
                     carried["tp"] += g.id in matched
                     c = pred_by_edge.get(_edge_key(g))
                     carried["pred_type"][f"{g.type}->{c.type if c is not None else 'none'}"] += 1
+        for f in (forced or {}).get(rec["id"], []):
+            if not f.get("forced"):
+                app["not_forced"][f.get("reason", "?")] += 1
+                continue
+            gt = {_edge_key(g): g for g in tg_.constraints if g.type in SEAM}.get(frozenset((tuple(f["a"]), tuple(f["b"]))))
+            app["n"] += 1
+            app["seam_equal"] += f["type"] == "seam_equal"
+            app["type_ok"] += gt is not None and gt.type == f["type"]
+            app["gt_type"][f"{gt.type if gt is not None else 'none'}->{f['type']}"] += 1
+            if f["type"] == "gather":
+                la, lb = float(tp_.edge(tuple(f["a"])).length()), float(tp_.edge(tuple(f["b"])).length())
+                app["gather_mm"].append(seam_line_residual("gather", la, lb, float(f["factor"])))
         per.append(row)
     n_st = sum(r["stitches"] for r in per)
     g_gt = sum(r["gather_gt"] for r in per)
@@ -102,6 +118,13 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
                       "residual_p50_mm": float(np.median(mm)) if mm else None,
                       "le3mm_share": float(np.mean(np.asarray(mm) <= 3.0)) if mm else None},
            "per_record": per}
+    if forced is not None:
+        gm = np.asarray(app["gather_mm"])
+        out["appended"] = {"n": app["n"], "type_accuracy": app["type_ok"] / max(app["n"], 1),
+                           "seam_equal_share": app["seam_equal"] / max(app["n"], 1),
+                           "gt_to_declared": dict(app["gt_type"]), "not_forced": dict(app["not_forced"]),
+                           "gather_n": int(gm.size), "gather_residual_p50_mm": float(np.median(gm)) if gm.size else None,
+                           "gather_le3mm_share": float(np.mean(gm <= 3.0)) if gm.size else None}
     if base is not None:
         out["carried"] = {"n": carried["n"], "recall": carried["tp"] / max(carried["n"], 1),
                           "pred_type": dict(carried["pred_type"])}
@@ -149,6 +172,7 @@ def main(argv=None):
     ap.add_argument("--view", action="append", required=True, help="name=records.jsonl; the first view is the base")
     ap.add_argument("--out", required=True)
     ap.add_argument("--compare", default=None, help="grade.json of another arm: paired bootstrap per view")
+    ap.add_argument("--forced", default=None, help="forced.jsonl from force_complete.py (appended-relation row)")
     a = ap.parse_args(argv)
     from sewable.gen.train import read_jsonl
 
@@ -159,10 +183,16 @@ def main(argv=None):
     views = [v.split("=", 1) for v in a.view]
     base_name, base_path = views[0]
     base = {r["id"]: r for r in read_jsonl(os.path.expanduser(base_path))}
+    forced = None
+    if a.forced:
+        forced = {}
+        for line in open(os.path.expanduser(a.forced)):
+            f = json.loads(line)
+            forced.setdefault(f["id"], []).append(f)
     out: Dict[str, Any] = {"raw": a.raw, "views": {}}
     for name, path in views:
         recs = read_jsonl(os.path.expanduser(path))
-        g = grade_view(raw, recs, None if name == base_name else base)
+        g = grade_view(raw, recs, None if name == base_name else base, forced)
         g["missing"] = sorted(r["id"] for r in recs if r["id"] not in raw)
         g["records"] = path
         out["views"][name] = g
@@ -176,7 +206,7 @@ def main(argv=None):
     for n, v in out["views"].items():
         print(n, json.dumps({k: v[k] for k in ("n", "precision", "recall", "schema_rejection_rate", "bare_share",
                                                 "per_type_recall", "rejection_reasons", "gather") if k in v}
-                            | ({"carried": v["carried"]} if "carried" in v else {}), default=str))
+                            | {k: v[k] for k in ("carried", "appended") if k in v}, default=str))
     if a.compare:
         for n in out["compare"]:
             if n != "against":
