@@ -1,0 +1,188 @@
+#!/usr/bin/env python
+"""Grade one arm's val generations for the 20 Nov ablation (docs/ablation_plan_20nov.md, D-029, D-030).
+
+    python scripts/ablation_grade.py --raw ~/sim_outputs/abl/control_s0/raw.jsonl \
+        --view a=~/sim_outputs/sft/clean/sft.val.jsonl --view b=~/sim_outputs/sft/f3ii/sft.val.jsonl \
+        --out ~/sim_outputs/abl/control_s0/grade.json [--compare ~/sim_outputs/abl/control_s1/grade.json]
+
+Every view is a set of target records keyed by record id. View (a) is the frozen D-019 val targets. View (b) is the
+complete targets, with the excluded relations carried as declared. All grading is as declared (iron rule 1). Per
+view, over the records present in both the raw file and the view (missing ids are listed):
+- constraint P/R and per-type recall (`train.evaluate_generations` on the D-005 types);
+- D-026 schema rejection rate with reasons, and the bare-stitch share per stitch;
+- gather type recall, full recall, and the seam-line residual |La / r_pred - Lb| on the GT geometry (p50, share
+  <= 3 mm);
+- with a second view: recall on the relations present in this view but not in the first (the carried relations)
+  and the type the prediction declared on their edge pair.
+Per-record counts are kept, so `--compare` can give a paired bootstrap of this arm minus another arm.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections import Counter
+from typing import Any, Dict, List
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+SEAM = ("seam_equal", "ease", "gather")
+TYPES = ("seam_equal", "ease", "gather", "mirror", "dart", "dimension", "tangent", "notch_pair")
+
+
+def _edge_key(c) -> frozenset:
+    return frozenset((tuple(c.args["a"]), tuple(c.args["b"])))
+
+
+def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base: Dict[str, Dict[str, Any]] = None
+               ) -> Dict[str, Any]:
+    from sewable.check.seamline import seam_line_residual
+    from sewable.eval.sewability import _violation_kinds
+    from sewable.gen.metrics import constraint_pr
+    from sewable.gen.schema import schema_violations, text_to_pattern
+    from sewable.gen.train import evaluate_generations, target_of
+
+    recs = [r for r in recs if r["id"] in raw]
+    outs = [raw[r["id"]]["text"] for r in recs]
+    ev = evaluate_generations(recs, outs, check_grammar=False, types=TYPES)
+    per: List[Dict[str, Any]] = []
+    reasons: Counter = Counter()
+    mm: List[float] = []
+    carried = {"n": 0, "tp": 0, "pred_type": Counter()}
+    for rec, text in zip(recs, outs):
+        geo = rec["geometry_text"]
+        tp_, tg_, _ = text_to_pattern(target_of(rec), geometry_text=geo, provenance="harvested")
+        _, gp, probs = text_to_pattern(text, geometry_text=geo)
+        res = constraint_pr(gp, tg_, types=TYPES)
+        matched = {g for _, g in res["matches"]}
+        viol = schema_violations(probs)
+        if viol:
+            reasons.update(_violation_kinds(viol))
+        row = {"id": rec["id"], "tp": res["overall"]["tp"], "n_pred": res["overall"]["n_pred"],
+               "n_gt": res["overall"]["n_gt"], "rejected": int(bool(viol)),
+               "bare": sum("has no seam relation" in str(p) for p in probs), "stitches": len(tp_.stitches),
+               "per_type": {t: [v["tp"], v["n_pred"], v["n_gt"]] for t, v in res["per_type"].items()},
+               "gather_gt": 0, "gather_full": 0, "gather_type": 0, "gather_le3": 0}
+        pred_by_edge = {}
+        for c in gp.constraints:
+            if c.type in SEAM:
+                pred_by_edge.setdefault(_edge_key(c), c)
+        for g in tg_.by_type("gather"):
+            row["gather_gt"] += 1
+            row["gather_full"] += g.id in matched
+            c = pred_by_edge.get(_edge_key(g))
+            if c is not None and c.type == "gather":
+                row["gather_type"] += 1
+                a, b = c.args["a"], c.args["b"]
+                la, lb = float(tp_.edge(tuple(a)).length()), float(tp_.edge(tuple(b)).length())
+                r = seam_line_residual("gather", la, lb, float(c.args["r"]))
+                mm.append(r)
+                row["gather_le3"] += r <= 3.0
+        if base is not None and rec["id"] in base:
+            _, gb, _ = text_to_pattern(target_of(base[rec["id"]]), geometry_text=geo, provenance="harvested")
+            have = {(_edge_key(c), c.type) for c in gb.constraints if c.type in SEAM}
+            for g in tg_.constraints:
+                if g.type in SEAM and (_edge_key(g), g.type) not in have:
+                    carried["n"] += 1
+                    carried["tp"] += g.id in matched
+                    c = pred_by_edge.get(_edge_key(g))
+                    carried["pred_type"][f"{g.type}->{c.type if c is not None else 'none'}"] += 1
+        per.append(row)
+    n_st = sum(r["stitches"] for r in per)
+    g_gt = sum(r["gather_gt"] for r in per)
+    out = {"n": len(recs), "precision": ev["constraint_precision"], "recall": ev["constraint_recall"],
+           "per_type_recall": {t: v["recall"] for t, v in ev["per_type"].items()},
+           "schema_rejection_rate": ev["schema_rejection_rate"], "rejection_reasons": dict(reasons),
+           "bare_share": sum(r["bare"] for r in per) / max(n_st, 1),
+           "gather": {"n_gt": g_gt, "full_recall": sum(r["gather_full"] for r in per) / max(g_gt, 1),
+                      "type_recall": sum(r["gather_type"] for r in per) / max(g_gt, 1),
+                      "residual_p50_mm": float(np.median(mm)) if mm else None,
+                      "le3mm_share": float(np.mean(np.asarray(mm) <= 3.0)) if mm else None},
+           "per_record": per}
+    if base is not None:
+        out["carried"] = {"n": carried["n"], "recall": carried["tp"] / max(carried["n"], 1),
+                          "pred_type": dict(carried["pred_type"])}
+    return out
+
+
+def _metrics(rows: List[Dict[str, Any]]) -> Dict[str, float]:
+    tp = sum(r["tp"] for r in rows)
+    m = {"precision": tp / max(sum(r["n_pred"] for r in rows), 1), "recall": tp / max(sum(r["n_gt"] for r in rows), 1),
+         "rejection": float(np.mean([r["rejected"] for r in rows])),
+         "bare_share": sum(r["bare"] for r in rows) / max(sum(r["stitches"] for r in rows), 1)}
+    for t in TYPES:
+        v = [r["per_type"].get(t, [0, 0, 0]) for r in rows]
+        if sum(x[2] for x in v):
+            m[f"recall_{t}"] = sum(x[0] for x in v) / sum(x[2] for x in v)
+    g = sum(r["gather_type"] for r in rows)
+    if g:
+        m["gather_le3mm_share"] = sum(r["gather_le3"] for r in rows) / g
+    return m
+
+
+def paired_bootstrap(a: List[Dict[str, Any]], b: List[Dict[str, Any]], n_boot: int = 2000, seed: int = 0
+                     ) -> Dict[str, Dict[str, float]]:
+    """a minus b on the records both arms graded: point difference and 95 % percentile interval."""
+    ib = {r["id"]: r for r in b}
+    pairs = [(r, ib[r["id"]]) for r in a if r["id"] in ib]
+    A, B = [p[0] for p in pairs], [p[1] for p in pairs]
+    ma, mb = _metrics(A), _metrics(B)
+    rng = np.random.default_rng(seed)
+    keys = sorted(set(ma) & set(mb))
+    draws = {k: [] for k in keys}
+    for _ in range(n_boot):
+        idx = rng.integers(0, len(pairs), len(pairs))
+        sa, sb = _metrics([A[i] for i in idx]), _metrics([B[i] for i in idx])
+        for k in keys:
+            if k in sa and k in sb:
+                draws[k].append(sa[k] - sb[k])
+    return {k: {"diff": ma[k] - mb[k], "lo": float(np.percentile(draws[k], 2.5)),
+                "hi": float(np.percentile(draws[k], 97.5)), "n": len(pairs)} for k in keys if draws[k]}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--raw", required=True)
+    ap.add_argument("--view", action="append", required=True, help="name=records.jsonl; the first view is the base")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--compare", default=None, help="grade.json of another arm: paired bootstrap per view")
+    a = ap.parse_args(argv)
+    from sewable.gen.train import read_jsonl
+
+    raw = {}
+    for line in open(os.path.expanduser(a.raw)):
+        x = json.loads(line)
+        raw[x["id"]] = x
+    views = [v.split("=", 1) for v in a.view]
+    base_name, base_path = views[0]
+    base = {r["id"]: r for r in read_jsonl(os.path.expanduser(base_path))}
+    out: Dict[str, Any] = {"raw": a.raw, "views": {}}
+    for name, path in views:
+        recs = read_jsonl(os.path.expanduser(path))
+        g = grade_view(raw, recs, None if name == base_name else base)
+        g["missing"] = sorted(r["id"] for r in recs if r["id"] not in raw)
+        g["records"] = path
+        out["views"][name] = g
+    if a.compare:
+        other = json.load(open(os.path.expanduser(a.compare)))
+        out["compare"] = {"against": a.compare,
+                          **{n: paired_bootstrap(v["per_record"], other["views"][n]["per_record"])
+                             for n, v in out["views"].items() if n in other["views"]}}
+    with open(os.path.expanduser(a.out), "w") as f:
+        json.dump(out, f, indent=1, default=str)
+    for n, v in out["views"].items():
+        print(n, json.dumps({k: v[k] for k in ("n", "precision", "recall", "schema_rejection_rate", "bare_share",
+                                                "per_type_recall", "rejection_reasons", "gather") if k in v}
+                            | ({"carried": v["carried"]} if "carried" in v else {}), default=str))
+    if a.compare:
+        for n in out["compare"]:
+            if n != "against":
+                print("compare", n, json.dumps({k: [round(x["diff"], 4), round(x["lo"], 4), round(x["hi"], 4)]
+                                                for k, x in out["compare"][n].items()}))
+
+
+if __name__ == "__main__":
+    main()
