@@ -10,8 +10,22 @@ Sources: `reports/status_2026-11-06.md` §5 (F1–F3), `docs/DECISIONS.md` D-020
 - **Data**: the frozen D-019 SFT sets, `~/sim_outputs/sft/clean/`, with 9,925 train, 502 val and 482 test records.
   An arm that needs a rebuild reruns `build_sft_data.py` with the same shards, seed and split. Only its own switch
   differs. The full-harvest shards are not used before the freeze. The 18,498-shard set stays the E0 data.
-- **Control**: the existing E0 adapter `runs/e0_4b_clean/final`. No retraining. It is generated once on the full
-  val set of 502 records and shared by every arm.
+- **Label state (D-031)**: every trained arm is built from the current shard set `~/sim_outputs/shards_b012`
+  (18,498 samples). It was re-flagged to the D-025 state on 30 Oct, after the frozen E0 SFT sets were built from
+  its D-019 state. The excluded categories are therefore the D-025 ones: program_mismatch_unexplained (13,164 seam
+  relations in the training build) and intent_uncertain (1,955).
+  - (ii) carries both categories as declared, the D-020 admissible alternative and what the freeze build does.
+  - (i) refuses 2,080 of 9,972 training garments (21 %) on these labels, not the 36 % estimated on the D-019
+    targets in §1.
+  - Every result row names its shard build and label state.
+- **Control (D-031)**: target_completeness `legacy` on the same D-025 shards (`configs/sft_qwen3vl_4b_legacy25.yaml`),
+  seed 0, plus seed 1 (`legacy25_seed1`) for the noise floor. The E0 adapter `runs/e0_4b_clean/final` (D-019
+  targets) is generated once on the full val set and kept as a reference row tying the ablation to the 6 Nov
+  numbers. No arm-minus-control difference is taken against it.
+- **GPUs (D-031)**: GPU 0 is held by another user, and GPU 2 lacks the memory for a training run (57.5 GB peak).
+  - GPU 3 runs (ii) and then (i). GPU 1 runs legacy seed 0 and then legacy seed 1.
+  - Step time is 136 to 177 s on the shared cards, against 36 s at E0. That is about 35 h per arm and about 70 h
+    wall for the four.
 - **Decision set**: the full val set, 502 records. Test stays untouched for reporting. The step-750 val curve used
   only 128 records, which is too few for the gather numbers.
 - **Metrics, all graded as declared (iron rule 1)**:
@@ -88,9 +102,11 @@ record's geometry_text, exactly as in predict_sft. Outputs are in `~/sim_outputs
 - **Data**: D-019 shards, rebuilt with one switch each, (i) `exclude_incomplete_garments`, (ii)
   `carry_declared_uncertain`. Both are new data_build switches (code change in `sewable/gen/data.py`, default off).
 - **Grading**: two val GT views, both reported.
-  - (a) The frozen D-019 val targets as they are, comparable to E0. A relation declared on a target-bare stitch
-    counts as a false positive there, so the precision of (ii) is biased low in this view.
-  - (b) The complete val targets, with excluded relations carried as declared. This is the view the freeze would
+  - (a) The legacy val targets on the D-025 shards (`sft/legacy25/sft.val.jsonl`), with their bare stitches. A
+    relation declared on a target-bare stitch counts as a false positive there, so the precision of (ii) is biased
+    low in this view. The E0 reference row is graded under the frozen D-019 val targets as well, to tie it to the
+    6 Nov numbers.
+  - (b) The complete val targets (`sft/f3ii/sft.val.jsonl`), with excluded relations carried as declared. This is the view the freeze would
     adopt.
   - The relations carried in (ii) are also reported as their own row: recall on them, and their type confusion.
 - **Pass criterion, fixed before running**: an arm passes when all three hold.
@@ -189,8 +205,8 @@ only if (a) fails the half-correct-type criterion. Each is graded as declared.
 
 ## 6. Order and budget (lean)
 1. §1 diagnostic (CPU).
-2. §2 data arms (i) and (ii) plus the control's second seed, on three GPUs in parallel, about 42 GPU-h. Control
-   generation runs on the fourth GPU, about 4 GPU-h. About 14 h wall.
+2. §2 per D-031: GPU 3 runs (ii) and then (i), GPU 1 runs legacy seeds 0 and 1. About 70 h wall at the current
+   shared-card pace. E0 reference generation runs on GPU 2.
 3. §4 F1, on top of the §2 winner, about 14 GPU-h.
 4. §3(a) only if §2 leaves bare stitches (about 5 GPU-h), §3(b) only if (a) fails. §5 deferred.
 
