@@ -165,3 +165,81 @@ round-trip tests); `tests/fixtures/eval/` holds hand-written tiny files per form
   licence); coverage judgements for out-of-template designs (precomputed JSON).
 - **Physical**: E4's 200-pattern expert triage, E5 expert calibration (3 pattern makers) and the sewing study
   (knife-cut garments, 2 tailors, coder). The harness only writes and reads the forms.
+
+## 8. E0 result (2026-10-31, `reports/status_2026-11-06.md`)
+Numbers only; definitions are in §1–§2 and `docs/DECISIONS.md` (D-002, D-003, D-007, D-025 to D-028). Code 875f6fe
+(D-026/D-027 decoding and census), training 5240e7f, report fcf3adf / f9ba126, acceptance b091234. Test split: 486
+garments, 482 constrained records (4 `too_long` at `max_target_tokens` 4,000), 453 geometry-only records (33
+`too_long`). Server outputs: `~/sim_outputs/e0_pilot_d019/`, `e0_pilot_d025b/`, `pilot4b/`.
+
+**Gates (primary: frozen D-019 targets).**
+
+| criterion | value | threshold | n | verdict |
+|---|---|---|---|---|
+| harvest seam coverage | 1.000 | 0.90 | 2,000 pilot garments | go |
+| constraint recall, clean (precision 0.879) | 0.879 | 0.80 | 482 | go |
+| five-type macro recall, clean (D-002) | 0.789 | 0.60 | 482 | go |
+| five-type macro recall, perturbed (overall recall 0.872) | 0.787 | weak-go line 0.40 | 482 | full go |
+| trivial floor recall (all stitches seam_equal) | 0.583 | reported | 482 | |
+| census, geometry-only `frac_fail_transferred` | 0.174 | 0.132 (3 × 0.044, 2,430 GT); 0.142 (20k) | 452 parsed | go |
+| harvest freeze | met | | | |
+
+Per-type recall, clean / perturbed: ease 0.592 / 0.624, gather 0.382 / 0.363, mirror 1.000 / 0.998, dart 1.000 /
+1.000, dimension 0.973 / 0.948; seam_equal 0.983 (not in the five-type macro). Secondary (D-025 targets,
+`e0_pilot_d025b`): recall 0.869, macro 0.780 (ease 0.553, gather 0.375, mirror 1.000, dart 1.000, dimension 0.973),
+perturbed macro 0.778, floor 0.580, go.
+
+**Census (D-003, D-007; free-form arms only, D-028).** Census GT 2,430 patterns = 2,000 pilot + 430 test garments
+not in the pilot (56 overlap).
+
+| quantity | value |
+|---|---|
+| geometry-only fail over matched seams (gate value) | 0.174 |
+| geometry-only unverifiable share (no GT match) | 0.306 |
+| fail over all seams, bounds (unverifiable all pass / all fail) | ≈ 0.12 / ≈ 0.43 |
+| GT fail fraction, 2,430 patterns; 3× | 0.0443; 0.132 |
+| GT fail fraction, the 452 garments the geometry-only arm covers; 3× | 0.0437; 0.131 |
+| GT fail fraction, 20k harvest (D-025); 3× | 4.74 %; 0.142 |
+| external baselines (AIpparel, SewFormer, SewingLDM) | not run (no weights or outputs) |
+
+**Schema rejection (D-026, denominator 482 per arm).**
+
+| arm | rejected | graded pass | graded fail | reasons | stitches without seam relation |
+|---|---|---|---|---|---|
+| clean | 0.299 (144) | 0.253 | 0.448 | stitch_without_relation 144 | 511 / 13,687 = 0.037 |
+| perturbed | 0.268 (129) | 0.004 | 0.728 | stitch_without_relation 128, edge_in_two_relations 3 | 476 / 13,687 = 0.035 |
+
+Bare stitches per rejected pattern: p50 4, p90 6, max 14. gather_below_floor (D-027): 0. Clean parse (no decoder
+problem record): clean 0.664, perturbed 0.680 on test; val (128, step 750) clean 0.773.
+
+**Perturbed arm, two labelled rows (D-028).** Same predictions, identical P/R.
+
+| label | graded pass | plain > 3 mm | declared fail fraction |
+|---|---|---|---|
+| sewability of the perturbed input pattern as shipped | 0.004 | 0.573 | 0.600 |
+| declaration agreement with the design geometry (clean GT geometry) | 0.276 | 0.067 | 0.171 |
+| clean arm, for reference | 0.253 | 0.061 | 0.177 |
+
+Solver projection is solver v1 (4 Dec), not computed at E0.
+
+**Gather (D-027, 2,279 GT gathers on test; residual |La / r_pred − Lb| on GT geometry).**
+
+| arm | full recall | type recall | type-correct | residual p50 / p90 mm | ≤ 3 mm | |Δr| ≤ 0.10 |
+|---|---|---|---|---|---|---|
+| clean | 0.382 | 0.765 | 1,744 | 9.9 / 54.3 | 0.271 | 0.518 |
+| perturbed (clean geometry) | 0.363 | 0.688 | 1,568 | 10.1 / 67.6 | 0.318 | 0.538 |
+
+Training-target r: 42,188 gathers in 9,925 records, 1,237 distinct values, top ten 10.6 %, mode 1.1 (the floor), 179
+values at 0.01 rounding.
+
+**Val curve (128 val records).**
+
+| step | clean P / R | clean parse | clean gather R | perturbed R | perturbed gather R |
+|---|---|---|---|---|---|
+| 250 | 0.861 / 0.848 | 0.672 | 0.283 | 0.820 | 0.242 |
+| 500 | 0.871 / 0.869 | 0.719 | 0.240 | 0.846 | 0.244 |
+| 750 | 0.876 / 0.878 | 0.773 | 0.370 | 0.862 | 0.396 |
+
+**Scope.** The `too_long` drops are the largest garments: constrained arms 4 of 486 (median 24 panels / 72 stitches),
+geometry-only 33 (median 24 panels / 68 stitches, smallest 18 / 55). Training build: 86 of 10,995 garments dropped
+(constrained), 646 (geometry-only).

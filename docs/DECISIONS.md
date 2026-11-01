@@ -886,3 +886,32 @@ and one correction of the freeze criteria follow.
   garments beyond the 4,000-token cap, F3 schema rejection rate (fixed stitch order or grammar-forced relations, both
   to be graded as declared and compared by ablation). Open on the lead's side: external baseline weights (AIpparel
   first), the full-harvest announcement.
+
+## D-029 Training targets must satisfy iron rule 2; the schema-rejection rate is first treated as a data defect
+- **Date**: 2026-11-01. Raised by the executor while drafting the F1–F3 plan; the full harvest is running (started
+  01:42 EDT, code b091234, 33 batches, projection about 860 core-hours against the 500 estimate, lead informed).
+- **Problem**: the D-019 SFT build dropped 21,842 seam relations (3.5 % of 622,810 target constraints) as
+  intent_uncertain, and under the current switch default it drops program_mismatch_unexplained as well, while the
+  stitch itself stays in the input. The training targets therefore contain stitches with no seam relation, although
+  the system prompt and CONVENTIONS §8 say every stitch carries exactly one. The model's 3.7 % bare-stitch rate on
+  test is of the same size as the excluded share, so the D-026 rejections (0.299 / 0.268 of patterns) are probably
+  learned from the targets, not a decoding failure. The frozen evaluation targets have the same bare stitches, so a
+  prediction that declares a relation there is scored as a false positive and the reported precision is slightly low.
+- **Decision**: (1) from the 20 Nov freeze on, an SFT target that leaves a stitch without a seam relation is a build
+  error, exactly as it is a schema rejection for model output (D-026); the builder refuses it instead of emitting it.
+  (2) How to reach a complete target is decided by ablation, not now, between two admissible variants: (i) exclude
+  the whole garment from training when any of its stitches has an excluded relation; (ii) keep the garment and carry
+  the DECLARED relation for those stitches, with its taxonomy label as a provenance flag (the D-020 admissible
+  alternative; the declaration is the program's, never inferred from a ratio, so iron rule 1 holds). Inferring a
+  relation for the bare stitch, or deleting the stitch from the input, are not options. (3) F3 is restructured: its
+  first arm is the data fix, (i) against (ii), measured by D-026 rejection rate and per-type P/R on val; grammar-forced
+  relations and fixed stitch order are a second arm only if a complete target still leaves bare stitches in the
+  output. (4) E0 is unchanged: the GO was measured on the frozen targets as reported, and the report gains one
+  sentence that the bare stitches in the targets are a data-line defect found after E0 and fixed at the freeze.
+- **Diagnostic that settles the cause** (executor, running): bare stitches in the targets by count and share; the
+  overlap between predicted bare stitches on test and target bare stitches; if the overlap is high the cause is the
+  targets, if low the decoder.
+- **Affected**: `sewable/gen/data.py` (build refuses incomplete targets; variant (i)/(ii) switches), `docs/gen.md`,
+  CONVENTIONS §8 one sentence, the 20 Nov ablation plan, the 6 Nov report (one sentence).
+- **Verification**: after the freeze no target record has a stitch without a relation (unit test); the F3 data-arm
+  table shows rejection rate and P/R for (i) and (ii) against the E0 baseline on the same val set.
