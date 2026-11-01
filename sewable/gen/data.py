@@ -44,12 +44,14 @@ import numpy as np
 from ..core.constraints import ALL_TYPES, ConstraintGraph
 from ..core.pattern import Pattern
 from ..core.synth import inject_seam_error
-from .schema import constraints_text, estimate_tokens, geometry_text, pattern_to_text
+from .schema import constraints_text, estimate_tokens, geometry_text, pattern_to_text, schema_violations, text_to_pattern
 
 SPLITS = ("train", "val", "test")
 _RESTRICT = {"train": 0, "val": 1, "test": 2}
 TASKS = ("img2pat", "txt2pat", "imgtxt2pat", "geo2con", "edit")
 FULL_TARGET_TASKS = ("img2pat", "txt2pat", "imgtxt2pat", "edit")
+
+TARGET_COMPLETENESS = ("legacy", "exclude_garment", "carry_declared")
 
 SYSTEM_PROMPT = (
     "You are a pattern maker. You draw sewing patterns as SGSL JSON: panels with rough geometry in mm "
@@ -74,6 +76,11 @@ DEFAULT_CFG: Dict[str, Any] = {
     "target_format": "full",
     "include_program_mismatch_unexplained": False,   # D-020: GCD relations the program itself sews mismatched
                                                      # (declared intent kept); the 20 Nov ablation decides
+    # D-029 (iron rule 2 on targets): 'legacy' = the D-019 behaviour (excluded relations leave their stitch bare;
+    # counted, never refused); 'exclude_garment' = filter as legacy, then refuse every target with a schema violation
+    # (variant i); 'carry_declared' = keep every excluded relation (intent_uncertain, program_mismatch_unexplained) with
+    # its declared type and factor, its label only in the record meta, and refuse what is still incomplete (variant ii)
+    "target_completeness": "legacy",
     "limit": None,                      # max TRAIN garments (seeded random subset, after hygiene), e.g. 10000 for
                                         # the E0 pilot; val / test are never truncated
     "max_target_tokens": 16000,         # estimated tokens; longer targets are dropped (reported)
@@ -443,6 +450,10 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
     if cfg["target_format"] not in ("full", "geometry_only"):
         raise ValueError(f"target_format must be 'full' or 'geometry_only', got {cfg['target_format']!r}")
     ttypes = target_type_set(cfg)
+    completeness = cfg["target_completeness"]
+    if completeness not in TARGET_COMPLETENESS:
+        raise ValueError(f"target_completeness must be one of {TARGET_COMPLETENESS}, got {completeness!r}")
+    carry = completeness == "carry_declared"
     rng = np.random.default_rng(int(cfg["seed"]))
     raw, bad = read_shards(shards_dir)
     recs, hyg = enforce_split_hygiene(raw, cfg["split_ratios"], cfg["body_split_exempt"])
@@ -451,7 +462,7 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
     caps = read_captions(captions_jsonl)
     stats: Dict[str, Any] = {"n_shard_records": len(raw), "shard_errors": bad, "hygiene": hyg,
                              "dropped": {"load_error": 0, "no_image": 0, "too_long": 0, "no_task": 0,
-                                         "edit_cross_split": 0, "edit_missing": 0},
+                                         "edit_cross_split": 0, "edit_missing": 0, "incomplete_target": 0},
                              "counts": {s: {} for s in SPLITS}, "cfg": cfg, "target_types": list(ttypes),
                              "excluded_target_constraints": {}, "perturbed_samples": 0,
                              "intent_uncertain_by_type": {}, "n_target_constraints_before_filter": 0}
@@ -469,9 +480,13 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
             continue
         cap = caps.get(str(r["id"])) or caps.get(str(r["design_id"])) or []
         ex = stats["excluded_target_constraints"]
+        carried: Dict[str, int] = {}
         for c in gr.constraints:
             if c.type not in ttypes:
                 ex[c.type] = ex.get(c.type, 0) + 1
+            elif carry and (c.meta.get("intent_uncertain") or c.meta.get("program_mismatch_unexplained")):
+                lab = "intent_uncertain" if c.meta.get("intent_uncertain") else "program_mismatch_unexplained"
+                carried[lab] = carried.get(lab, 0) + 1
             elif c.meta.get("intent_uncertain"):
                 ex["intent_uncertain"] = ex.get("intent_uncertain", 0) + 1
                 stats["intent_uncertain_by_type"][c.type] = stats["intent_uncertain_by_type"].get(c.type, 0) + 1
@@ -479,9 +494,12 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                 ex["program_mismatch_unexplained"] = ex.get("program_mismatch_unexplained", 0) + 1
         stats["n_target_constraints_before_filter"] += sum(1 for c in gr.constraints if c.type in ttypes)
         garments[str(r["id"])] = {"rec": r, "pattern": pat, "images": imgs,
-                                  "graph": filter_graph(gr, ttypes, include_program_mismatch_unexplained=bool(
-                                      cfg["include_program_mismatch_unexplained"])),
-                                  "captions": cap}
+                                  "graph": filter_graph(gr, ttypes, drop_uncertain=not carry,
+                                                        include_program_mismatch_unexplained=carry or bool(
+                                                            cfg["include_program_mismatch_unexplained"])),
+                                  "carried": carried, "captions": cap}
+        for lab, n in carried.items():
+            stats.setdefault("carried_declared", {})[lab] = stats.setdefault("carried_declared", {}).get(lab, 0) + n
     train_ids = [k for k, g in garments.items() if g["rec"].get("split") == "train"]
     if cfg["limit"] and len(train_ids) > int(cfg["limit"]):
         # the shard order is split- and batch-sorted, so a prefix would drop whole splits and batches
@@ -498,6 +516,14 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
 
     def write(sample: Dict[str, Any], target: str) -> None:
         nonlocal n_written
+        if completeness != "legacy" and (sample["task"] == "geo2con" or sample["target_format"] == "full"):
+            _, _, probs = text_to_pattern(target, geometry_text=sample.get("geometry_text")
+                                          if sample["target_format"] == "constraints" else None)
+            if schema_violations(probs):   # D-029: a target that breaks iron rule 2 is a build error, not a sample
+                stats["dropped"]["incomplete_target"] += 1
+                it = stats.setdefault("incomplete_target_by_split", {})
+                it[sample["split"]] = it.get(sample["split"], 0) + 1
+                return
         nt = estimate_tokens(target)
         if nt > int(cfg["max_target_tokens"]):
             stats["dropped"]["too_long"] += 1
@@ -537,6 +563,8 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                 sample = {"id": f"{gid}:{task}", "garment_id": gid, "design_id": r["design_id"],
                           "body_id": r.get("body_id", ""), "split": r["split"], "task": task,
                           "meta": {"target_types": list(ttypes), "perturb_geometry": None}}
+                if g["carried"]:
+                    sample["meta"]["carried_declared"] = dict(g["carried"])   # D-029 provenance, not in the target
                 if task == "geo2con":
                     geo_pat = pat
                     if pert["enabled"]:   # input geometry only; the target below uses the clean pattern

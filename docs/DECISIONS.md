@@ -915,3 +915,38 @@ and one correction of the freeze criteria follow.
   CONVENTIONS §8 one sentence, the 20 Nov ablation plan, the 6 Nov report (one sentence).
 - **Verification**: after the freeze no target record has a stitch without a relation (unit test); the F3 data-arm
   table shows rejection rate and P/R for (i) and (ii) against the E0 baseline on the same val set.
+
+## D-030 Ablation arms and order for the 20 Nov freeze
+- **Date**: 2026-11-01. Rules on `docs/ablation_plan_20nov.md` (1d6d5f5).
+- **Evidence**: bare stitches in the frozen D-019 targets are 4.52 % of train stitches (35.6 % of train records),
+  3.79 % of val and 3.93 % of test; 59.3 % of the clean model's bare stitches on test are bare in the target too
+  (chance about 4 %), so the D-026 rejections are mainly learned from the targets; the remaining 41 % (208 of 511)
+  are the model's own omissions. Variant (i) of the data fix would remove 35.6 % of training garments, unevenly
+  (Pants 0.55, SkirtManyPanels 0.54, FittedShirt 0.47; worst families above 0.7), shifting the mix towards simpler
+  garments.
+- **Decision**:
+  1. §2 data arm: run both variants, (i) exclude and (ii) carry declared, each one seed, plus the second seed of the
+     control, in parallel, with the control's generation regraded under both GT views. (ii) is the candidate for the
+     freeze; (i) is the clean-label control that shows whether carrying declared relations on mismatched geometry
+     costs P/R on the credible relations. (i) is read with its mix shift stated per family; it is adopted only if
+     (ii) fails the pass criterion and (i) passes it. The pass criterion is as written in the plan, with the 1 pp and
+     2 pp floors replaced by the larger of that value and the seed-to-seed difference of the control on the same
+     metric.
+  2. §4 F1 runs after §2 on the winning data variant, as written, with the ratio-shortcut guard and the
+     GT-disagrees subset as part of the pass criterion.
+  3. §3(a) grammar-forced relations is expected to be needed, since 41 % of the bare stitches are not explained by the
+     targets; prepare it now (xgrammar through the allowed proxy, per-record grammar in `sewable/gen/infer.py`,
+     unit test on a synthetic record) so it can run the day the §2 winner is known, but run it only if the winner's
+     val bare-stitch share is above 0.5 %. §3(b) fixed order only if (a) fails the half-correct-type criterion.
+  4. §5 F2 deferred to the full-harvest shards; the paper carries the scope sentence.
+  5. The freeze build on 20 Nov applies the winning variant to the D-025 labels (program_mismatch_unexplained,
+     uncertain, B2 all treated the same way) on the full-harvest shards if they exist by then, else on the 18,498
+     set, and the builder refuses any target with a bare stitch (D-029).
+- **Budget**: about 60 GPU-h without §3(a), about 65 with it, on the four allowed GPUs; the CPU harvest does not
+  compete. Every number is reported on the 502-record val set with the paired bootstrap; test is untouched until the
+  freeze.
+- **Affected**: `sewable/gen/data.py` (three new build switches, default off, plus the D-029 refusal), `sewable/gen/
+  infer.py` (per-record grammar), configs for the arms, the plan file, the 20 Nov report.
+- **Verification**: the plan's §1 table is in the 20 Nov report; each arm's row shows rejection rate, bare share,
+  P/R and per-type recall on both views with the bootstrap CI and the control seed difference; the freeze build's
+  unit test asserts no bare stitch in any written record.
