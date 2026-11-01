@@ -874,3 +874,15 @@ and one correction of the freeze criteria follow.
   constrained arm, if not already a flag), the 6 Nov report.
 - **Verification**: the perturbed arm appears twice with the two labels and identical P/R; the geometry-only row shows
   fail over matched, unverifiable share and both bounds; the three accountings reconcile to the shard counts.
+
+## Supervisor acceptance of the 6 Nov report (2026-10-31, report fcf3adf)
+- Like-for-like census check: GT fail fraction on the 452 garments the geometry-only arm covers is 0.0437, 3× = 0.131,
+  below the arm's 0.174; the GO stands on the same set as well as on the 2,430 GT patterns (0.132) and the 20k
+  requirement (0.142).
+- D-002 judges GO on the clean condition (micro 0.879, macro5 0.789); the perturbed macro5 0.787 is above the 0.40
+  weak-go line, so this is a full go and no perturbed-input curriculum is imposed on the 8B stage by this gate. The
+  report adds that sentence.
+- The report is the E0 record for the 13 Nov go/no-go. Open for 20 Nov: F1 gather r representation, F2 largest
+  garments beyond the 4,000-token cap, F3 schema rejection rate (fixed stitch order or grammar-forced relations, both
+  to be graded as declared and compared by ablation). Open on the lead's side: external baseline weights (AIpparel
+  first), the full-harvest announcement.
