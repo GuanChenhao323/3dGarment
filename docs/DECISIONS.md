@@ -950,3 +950,26 @@ and one correction of the freeze criteria follow.
 - **Verification**: the plan's §1 table is in the 20 Nov report; each arm's row shows rejection rate, bare share,
   P/R and per-type recall on both views with the bootstrap CI and the control seed difference; the freeze build's
   unit test asserts no bare stitch in any written record.
+
+## D-031 Ablation control is a legacy build on the D-025 shards; E0 adapter becomes a reference row
+- **Date**: 2026-11-01.
+- **Problem**: the frozen E0 SFT sets were built from the D-019-state shards, which no longer exist; every new build
+  is on D-025 labels (excluded at build: program_mismatch_unexplained 13,164, intent_uncertain 1,955). The data arms
+  would differ from the E0 adapter in label state and completeness at once. GPU throughput is also down to two
+  trainable cards at 136–177 s per step (other users' jobs), about 35 h per arm.
+- **Options**: (A) legacy control on the D-025 shards, seeds 0 and 1, E0 adapter kept as a reference row; (B) keep the
+  E0 adapter as control and accept the confound; (C) recreate the D-019 shards.
+- **Decision**: (A). The control is `target_completeness: legacy` on the current D-025 shards, seed 0, with seed 1 for
+  the noise floor; the E0 adapter's val generation stays in the table as the reference that ties the ablation to the
+  6 Nov numbers, but no arm-minus-control difference is taken against it. (B) would mix the label change into every
+  difference; (C) spends CPU on a label state the freeze will not use. Order on the two usable GPUs: GPU 3 runs (ii)
+  then (i); GPU 1 runs legacy seed 0 then legacy seed 1; the D-019 seed-1 run started at 02:21 is stopped. F1 follows
+  on the §2 winner. About 70 h wall for the four trainings, then about 35 h for F1; fits before 20 Nov.
+- **Note**: variant (ii) on D-025 labels carries program_mismatch_unexplained relations as declared, which is the
+  D-020 admissible alternative and exactly what the freeze build would do; (i) now refuses 21 % of training garments
+  instead of 36 %.
+- **Lead item**: GPU 0 is held by a 75 GB process at 0 % utilisation from another user; asking in the server group
+  for it to be released would double our throughput. That request is the lead's.
+- **Affected**: ablation configs (legacy control seeds 0/1 on D-025 shards), the plan file §0 and §6.
+- **Verification**: the control rows name the shard build and label state; the plan's §0 says which adapter is the
+  control and which is the reference.

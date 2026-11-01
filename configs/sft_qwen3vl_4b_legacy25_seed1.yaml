@@ -1,0 +1,93 @@
+# Server run 'legacy25_seed1' of the 20 Nov ablation (docs/ablation_plan_20nov.md, D-030); generated from
+# sft_qwen3vl_4b_clean.yaml, which it differs from only in the lines marked D-030.
+# D-031 control: legacy targets (D-019 build behaviour) on the current D-025-state shards, seed 1 for the noise floor
+# D-002 clean geo2con: image + ground-truth geometry -> constraint graph (GO is judged here)
+#   PYTHONPATH=. python scripts/build_sft_data.py --config configs/sft_qwen3vl_4b_clean.yaml \
+#       --shards /home/nvme04/guanchenhao/sim_outputs/shards_pilot --gcd-index /home/nvme04/guanchenhao/sim_outputs/harvest_pilot*/harvest_index.jsonl \
+#       --out /home/nvme04/guanchenhao/sim_outputs/sft/legacy25/sft.jsonl
+#   CUDA_VISIBLE_DEVICES=<free card> python scripts/train_sft.py --config configs/sft_qwen3vl_4b_clean.yaml
+# E0 pilot (spike, go/no-go 13 Nov): can a small VLM state the constraint graph at all?
+# Qwen3-VL-4B + LoRA, 10K garments with images, constraint-only target (task geo2con:
+# image + ground-truth SGSL geometry -> {"constraints", "quantities"}).
+# GO criterion: overall constraint recall >= 0.80 on 500 held-out garments (design- and body-disjoint),
+#   reported with precision and per-type recall (seam_equal / ease / gather / mirror / dart must each be listed).
+#   NO-GO -> fallback of METHOD.md (predict stitches only, infer equality constraints).
+#   python scripts/build_sft_data.py --shards data/harvest/shards --renders data/gcdmm/renders \
+#       --captions data/gcdmm/captions.jsonl --out data/e0/sft.jsonl --config configs/sft_qwen3vl_4b_pilot.yaml
+#   accelerate launch --num_processes 8 scripts/train_sft.py --config configs/sft_qwen3vl_4b_pilot.yaml
+# Budget: 10K x 3 epochs x ~4.5K tokens = ~135M tokens -> ~20-30 min on 8x H100, ~3 h on 1x H100.
+model:
+  id: /home/nvme04/guanchenhao/models/Qwen3-VL-4B-Instruct
+  dtype: bfloat16
+  attn_implementation: sdpa          # flash-attn not installed on the server
+  freeze_vision: true
+  min_pixels: 200704
+  max_pixels: 602112
+lora:
+  enabled: true
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: '.*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+data:
+  train: /home/nvme04/guanchenhao/sim_outputs/sft/legacy25/sft.train.jsonl
+  val: /home/nvme04/guanchenhao/sim_outputs/sft/legacy25/sft.val.jsonl
+  max_length: 12288
+  tasks: [geo2con]
+  max_val_samples: 500
+train:
+  output_dir: /home/nvme04/guanchenhao/sim_outputs/runs/abl_4b_legacy25_seed1
+  epochs: 3
+  lr: 2.0e-4
+  warmup_ratio: 0.03
+  lr_scheduler: cosine
+  per_device_batch: 1
+  grad_accum: 32              # single A800: global batch 32
+  gradient_checkpointing: true
+  bf16: true
+  logging_steps: 10
+  save_steps: 250
+  save_total_limit: 2
+  eval_steps: 250
+  seed: 1                    # D-030
+  deepspeed: null
+eval:
+  every_steps: 0              # D-030: no periodic generation; full-val generation after training
+  n_generate: 128             # constraint outputs are short (~1-2K tokens)
+  max_new_tokens: 4096
+  constrained: false
+data_build:
+  seed: 0
+  tasks: {geo2con: 1.0}
+  samples_per_garment: 1
+  geo2con_with_image: true
+  require_image: true
+  limit: 10000
+  max_target_tokens: 4000
+  target_completeness: legacy   # D-031
+  # D-005: grain / fold are not training targets before the vocabulary freeze (they stay compile-time
+  # `configured`); the grammar still accepts them. target_types: null = all ten types.
+  target_types: null
+  exclude_types: [grain, fold]
+  # D-002 perturbed condition: seam-length errors (core.synth.inject_seam_error style) on a random subset of
+  # stitches + bounded vertex noise on the geo2con INPUT geometry only; targets unchanged; seeded per sample
+  # from (seed, sample id); parameters recorded in each row's meta.perturb_geometry. GO is judged on the clean
+  # condition (enabled: false). For the perturbed retrain set enabled: true (or pass --perturb-geometry) and
+  # write to a separate output, e.g. --out data/e0_perturbed/sft.jsonl with data.train/val pointed there and
+  # train.output_dir: runs/e0_pilot_qwen3vl_4b_perturbed.
+  perturb_geometry:
+    enabled: false
+    seam_err_mm: [2, 10]
+    p_stitch: 0.5
+    min_stitches: 1
+    vertex_noise_mm: 3
+    noise: uniform            # uniform U[-3, 3] per coordinate | gaussian sigma 1.5 clipped to +-3
+    seed: 0
+infer:
+  backend: vllm
+  model_id: /home/nvme04/guanchenhao/models/Qwen3-VL-4B-Instruct
+  adapter: /home/nvme04/guanchenhao/sim_outputs/runs/e0_4b_clean/final
+  max_new_tokens: 4096
+  constrained: true
+  vllm_guided: grammar
+  solve: false
