@@ -1018,3 +1018,32 @@ and one correction of the freeze criteria follow.
   file beside the error log; sewable/core/pattern.py unchanged.
 - **Verification**: the freeze report's data table matches the worklog cbdae28 table; the 44 ids file exists and lists
   44 ids with batch and garment type; the data card names the per-panel bound as a filter with the count.
+
+## D-033 Multi-edge seams stay per-stitch relations; a seam-level all-correct view is reported as a diagnostic
+- **Date**: 2026-11-02 (worklog cb36ca8).
+- **Problem**: GarmentCode subdivides both sides of a multi-edge interface so that the edge counts match, so one
+  program rule (one seam in a pattern-maker's sense) becomes several stitches, each with its own relation from its
+  own per-section ruffle. Over the 20k build, 102,938 of 355,380 rules (29 %) become 2 or more stitches (297,703
+  stitches, 54 %), and 14,291 of those rules mix types (ease + seam_equal 9,175, gather + seam_equal 5,116). The GT
+  has no edge in two stitches, no stitch with two relations and no bare stitch. A reviewer could ask whether grading
+  split seams per stitch is too lenient, as AutoSew's GSP grades whole garments.
+- **Options**: (a) keep per-stitch relations as the definition and report the split statistics on the data card;
+  (b) add a seam-level (rule-level) grading view, correct only if every stitch of the rule is correct, diagnostic
+  only; (c) merge each rule into one relation over the summed arc length.
+- **Decision**: (a) is the definition, (b) is reported once in the freeze report and from then on beside the
+  stitch-level numbers in every evaluation table; (c) is rejected. Per-section ruffle is declared by the program, so
+  mixed-type rules are declared intent under rule 1, and (c) could not express them at all while also breaking the
+  one-to-one stitch mapping that rule 2 and D-026 rely on.
+- **Definition of (b)**: denominator = rules in the GT view being graded; a rule is correct iff every one of its
+  stitches is present, has the declared type and, for ease and gather, a factor inside the D-027 tolerance; reported
+  as seam-level recall overall and by rule size (2, 3, 4–9, 10 stitches), in both GT views, with the stitch-level
+  numbers in the same table. Paper wording: "seam (program rule)" so a reader does not confuse it with the stitch.
+- **Scope sentence for the paper**: split vertices are placed by GarmentCode at length fractions and are part of the
+  pattern geometry; geo2con receives them in the input, img2pat has to produce them. Stated in the task definition
+  and on the data card, not hidden in a footnote.
+- **Order**: after the graded F3 table and the F1 start; about 1 h in ablation_grade, no target change, no job
+  touched.
+- **Affected**: ablation_grade (seam-level view), data card (split statistics: 29 % of rules, 54 % of stitches,
+  mixed-type counts), freeze report, paper task definition.
+- **Verification**: the freeze report's table has stitch-level and seam-level rows side by side with the same GT
+  view and denominator stated; the data card lists the four numbers above.
