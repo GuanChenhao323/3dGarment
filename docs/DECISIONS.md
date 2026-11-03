@@ -1036,7 +1036,7 @@ and one correction of the freeze criteria follow.
   one-to-one stitch mapping that rule 2 and D-026 rely on.
 - **Definition of (b)**: denominator = rules in the GT view being graded; a rule is correct iff every one of its
   stitches is present, has the declared type and, for ease and gather, a factor inside the D-027 tolerance; reported
-  as seam-level recall overall and by rule size (2, 3, 4–9, 10 stitches), in both GT views, with the stitch-level
+  as seam-level recall overall and by rule size (2, 3, 4–9, ≥10 stitches; sizes run to 23, 749 rules above 10), in both GT views, with the stitch-level
   numbers in the same table. Paper wording: "seam (program rule)" so a reader does not confuse it with the stitch.
 - **Scope sentence for the paper**: split vertices are placed by GarmentCode at length fractions and are part of the
   pattern geometry; geo2con receives them in the input, img2pat has to produce them. Stated in the task definition
