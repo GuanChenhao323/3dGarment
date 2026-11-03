@@ -212,6 +212,15 @@ only if (a) fails the half-correct-type criterion. Each is graded as declared.
 
 Total without §3: about 60 GPU-h. With §3(a): about 65. All of it fits before 20 Nov on the four allowed GPUs.
 
+Training budget on shards_full (D-032, lead item):
+- 213,636 shard train records, about 12.5× the pilot, before the SFT builder's too_long drop (about 1 % in the pilot).
+- With no `limit` and a global batch of 32, that is about 6,680 steps per epoch.
+- On a free A800, (i) measured 17.4 s per step (930 steps in 4.5 h on GPU 0). One epoch takes about 32 h, two about
+  65 h and three about 97 h.
+- On a shared card the pilot ran at 130–177 s per step, about 8× slower. The run therefore needs a card it does not
+  share.
+- The number of epochs for generator v1 (18 Dec) and the GPU booking are the lead's call.
+
 ## 7. Blocked on the external baselines (on hold by the lead)
 - Not runnable until AIpparel, SewFormer and SewingLDM weights or outputs arrive:
   - the D-003 seam census for those three arms;

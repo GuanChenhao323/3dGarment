@@ -973,3 +973,48 @@ and one correction of the freeze criteria follow.
 - **Affected**: ablation configs (legacy control seeds 0/1 on D-025 shards), the plan file §0 and §6.
 - **Verification**: the control rows name the shard build and label state; the plan's §0 says which adapter is the
   control and which is the reference.
+
+## Supervisor acceptance of the full-harvest shard rebuild (2026-11-02, worklog cbdae28, shards_full)
+- Numbers checked: the accounting closes exactly (231,153 + 10,869 + 83 + 8,892 + 2,390 + 5,187 = 258,574 = 258,535 + the
+  39 fix39 garments counted twice); the five splits sum to the shard count (213,636 + 5,762 + 5,787 + 591 + 5,377 =
+  231,153); split shares match the 20k build (train 92.4 % vs 92.0 %, val 2.5 % vs 2.8 %, test 2.5 % vs 2.6 %); held-out
+  bodies 5.1 % vs 5.2 %. Leak check empty, design and body overlap 0/0. All 18,498 old samples are in shards_full in the
+  same split, so the E0 test (486), the ablation val set (509/502) and the 218 old held-out bodies are unchanged subsets.
+- Pooled D-022: ratio 1.15 with rate 0.00033 against the 0.005 floor, not misaligned, no quarantine ids. The p-value
+  2.4e-4 is reported but does not trigger by design (the floor rule). Pooled taxonomy is stable against the 20k build
+  (ok 0.894 both, pmu 0.0258 to 0.0261, B2 0.00024 to 0.00036, B_unres 0.00031 to 0.00033), all inside the freeze
+  criteria. The 36 per-batch freeze and unit checks are met.
+- Two things to state in the freeze report, not decisions: (1) the pooled taxonomy uses the batch_tax denominator, which
+  differs from the D-025 20k table (ok 83.90 % there); the report says once which denominator each table uses. (2)
+  Consistency all-pass fell from 0.290 to 0.276 while gather per garment rose from 5.12 to 5.39; one sentence saying
+  whether the drop follows the gather count, with the per-batch values, so a reviewer cannot read it as drift.
+- The two new drop rows (cross-split designs 2,390, duplicate-batch designs 5,187) are the same build_shards rule on a
+  larger slice of the official split file; accepted as such.
+
+## D-032 shards_full is the freeze data base; the 5,000 mm per-panel bound stays, the 44 long-tier skirts are a stated loss
+- **Date**: 2026-11-02.
+- **Problem**: 44 of 258,535 harvested garments (0.017 %), all SkirtLevels, fail the per-panel extent bound
+  [20, 5000] mm with a tier panel 5,018–6,448 mm long and 50–506 mm wide. They look like real gathered tier strips, not
+  unit mistakes. Raising the bound is a core change (D-018, CR-002 set it at 5,000 after a 3.2 m tier) and a
+  re-harvest plus rebuild. Nothing is built on shards_full until the question is settled.
+- **Options**: (a) leave them out and report the loss; (b) raise the bound to 8,000 mm with a spot check, re-harvest
+  the 44, rebuild; (c) as (b), after the 20 Nov freeze.
+- **Decision**: shards_full is accepted as the data base for the 20 Nov freeze build and everything after it. (a)
+  for the freeze. The 5,000 mm bound is kept and written into the data card as a dataset filter with its count (44
+  garments, all SkirtLevels, upper tail of tier length), not left as an error. (c) is opened only if F2 or a paper
+  figure needs tiered skirts at the long end; it is then a CR amendment, judged on its own.
+- **Reason**: a core bound change inside the freeze window buys 0.017 % of garments and breaks the one-to-one
+  comparability of the 20k and full builds (same filters, same code). The loss is a tail truncation inside one garment
+  family, not the removal of a family: SkirtLevels garments with tiers up to 5 m are in the shards. 44 garments against
+  about 1.25 M gather relations cannot move any reported number. The ids are kept so (c) costs only the re-harvest.
+- **Rules for use of shards_full**: the running ablation stays on shards_b012 and is graded there; the F3 winner is
+  applied to the D-025 labels on shards_full for the freeze build; the full test (5,787) and the probes (591/5,377)
+  are the paper's evaluation sets from the freeze on, and the E0 numbers on the 486 subset are reported as the pilot,
+  never compared row by row with numbers on the 5,787 set.
+- **Lead item**: training on 213,636 records is about 12.5× the pilot; at the pilot's 17 s per step on a free card
+  three epochs are about 95 h, one epoch about 32 h. The executor adds a training-budget line (steps, s/step, epochs)
+  to the freeze plan; the number of epochs for generator v1 (18 Dec) and the GPU booking are the lead's call.
+- **Affected**: data card / freeze report (filter line, denominator line, consistency sentence); the 44 ids kept in a
+  file beside the error log; sewable/core/pattern.py unchanged.
+- **Verification**: the freeze report's data table matches the worklog cbdae28 table; the 44 ids file exists and lists
+  44 ids with batch and garment type; the data card names the per-panel bound as a filter with the count.
