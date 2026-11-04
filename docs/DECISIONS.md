@@ -1047,3 +1047,39 @@ and one correction of the freeze criteria follow.
   mixed-type counts), freeze report, paper task definition.
 - **Verification**: the freeze report's table has stitch-level and seam-level rows side by side with the same GT
   view and denominator stated; the data card lists the four numbers above.
+
+## D-034 F3 data arm: carry_declared (ii) is the freeze target builder; precision cost recorded as a criterion miss, not a veto
+- **Date**: 2026-11-04 (report reports/ablation_f3_val.md, 0eb6e7a; worklog 88b1539, 5b342ad, 0eb6e7a).
+- **Numbers checked**: per-arm values and paired differences agree (f3ii − s0: P −1.2, R +0.3, reject −12.3 pp;
+  f3i − s0: P −3.0, R −2.1, gather −10.8 pp); seed floor s1 − s0 is P −0.67, R −0.79, gather −3.02 pp, so the
+  D-030 floors stay at 1 pp (P/R) and 2 pp (per type). All arms graded on the same 502 prompts in both views.
+- **Criteria, f3ii against the control (seed 0, view b)**: schema rejection −12.35 pp [−15.34, −9.56], passes the
+  10 pp criterion on the point estimate (the interval's near end is 9.56 pp; stated, not hidden); recall +0.25 pp
+  [−0.60, +1.09], passes; precision −1.24 pp [−2.07, −0.41], misses the 1 pp floor by 0.24 pp against seed 0 and
+  passes against seed 1 (−0.57 pp [−1.40, +0.27]); gather full recall −1.45 pp with an interval that contains 0,
+  passes the 2 pp per-type floor. The other per-type recalls (ease, seam_equal, mirror, dimension, dart) are not in
+  the report and must be added. f3i misses P, R and gather against both seeds beyond the floor, and loses to f3ii on
+  every metric with intervals excluding 0.
+- **Decision**: (ii) carry_declared is the target builder for the 20 Nov freeze build. Reasons in order: D-029 makes
+  the legacy build ineligible (targets must satisfy iron rule 2), so the choice is between (i) and (ii), and (ii)
+  dominates (i) on every metric; (ii) removes schema rejections (12.5 % to 0.2 %) and bare stitches (2 % to 0.02 %),
+  which is the defect D-029 named; recall is level. The precision miss of 0.24 pp beyond the floor against seed 0 is
+  recorded here as a criterion miss and goes into the report as a cost (view b 0.6–1.2 pp, view a 1.9 pp because
+  view a lacks the carried relations). It is not a veto because the criterion was set to size the cost of a change
+  that D-029 already requires, and the cost is of the order of the seed gap. §3(a) forced completion and §3(b) fixed
+  order are not triggered (bare share 0.02 % < 0.5 %).
+- **Required additions to the report before it is cited**: the per-type recall table for all six types in both
+  views, with the same paired intervals; one sentence that view b grades f3ii on its own target definition and view
+  a is the conservative view; the criterion miss on precision stated in §3.
+- **Order from here**: F1 (stitch_lengths_in_input with the ratio-shortcut guard, D-030 §4) trains on f3ii targets
+  now; D-033 (b) seam-level view in ablation_grade in parallel on CPU; the freeze SFT sets on shards_full are built
+  with (ii) on the D-025 labels as soon as F1 is launched. The full-data generator v1 training (about 32 h per epoch
+  on a free card) starts only after the lead decides epochs and GPU booking (D-032 lead item); the executor states a
+  default recommendation with the freeze-set build.
+- **Cleanup B**: approved now that the taxonomy work is done: stop sched3, delete ~/cache/tax_*.started and
+  ~/cache/claims; keep sched3.out beside shards_full.log as the run record (or move it there).
+- **Affected**: configs for the freeze build (target_completeness: carry_declared), ablation_f3_val.md (additions),
+  plan §2 (winner), §3 (not triggered), §6 (order).
+- **Verification**: the freeze build's config names carry_declared and the D-025 shard build; the builder refuses
+  bare-stitch targets; ablation_f3_val.md has the per-type table and the precision sentence; the F1 run's config
+  names f3ii as its base targets.

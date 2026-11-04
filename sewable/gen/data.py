@@ -89,6 +89,7 @@ DEFAULT_CFG: Dict[str, Any] = {
     "edits_jsonl": None,
     "include_roles": True,
     "include_placement": True,
+    "stitch_lengths_in_input": False,   # F1 (D-030 §4): geo2con input stitches carry both edge arc lengths in mm
     "system_prompt": SYSTEM_PROMPT,
     "target_types": None,               # None = all ten types (ALL_TYPES); otherwise the allowed list
     "exclude_types": ["grain", "fold"],  # D-005: not targets before the vocabulary freeze (compile-time configured)
@@ -570,7 +571,7 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                     if pert["enabled"]:   # input geometry only; the target below uses the clean pattern
                         geo_pat, sample["meta"]["perturb_geometry"] = perturb_pattern(pat, pert, sample["id"])
                         stats["perturbed_samples"] += 1
-                    geo = geometry_text(geo_pat, gr, **kw)
+                    geo = geometry_text(geo_pat, gr, stitch_lengths=bool(cfg["stitch_lengths_in_input"]), **kw)
                     target = constraints_text(pat, gr, **kw)
                     use_img = img if cfg["geo2con_with_image"] else None
                     sample.update({"target_format": "constraints", "geometry_text": geo, "compact_mirror": False,

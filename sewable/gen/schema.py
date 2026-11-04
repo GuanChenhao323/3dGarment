@@ -250,8 +250,10 @@ def _edge_tokens(e: Edge, S: np.ndarray, E: np.ndarray) -> list:
 
 def pattern_to_obj(pattern: Pattern, graph: Optional[ConstraintGraph] = None, compact_mirror: bool = False, *,
                    canonical: bool = True, include_roles: bool = True, include_placement: bool = True,
-                   mirror_tol_mm: float = 0.5) -> Dict[str, Any]:
-    """Ordered dict of the SGSL object (numbers pre-formatted). `pattern_to_text` emits it."""
+                   mirror_tol_mm: float = 0.5, stitch_lengths: bool = False) -> Dict[str, Any]:
+    """Ordered dict of the SGSL object (numbers pre-formatted). `pattern_to_text` emits it.
+    stitch_lengths (F1, D-030 §4): each stitch also carries the arc lengths of its two edges in mm (0.1 mm),
+    [a, b, flip, len_a, len_b]; input geometry only, the decoder ignores the extra items."""
     graph = graph if graph is not None else ConstraintGraph()
     taken: set = set()
     pname = {n: _safe_name(n, taken) for n in pattern.panels}
@@ -332,7 +334,11 @@ def pattern_to_obj(pattern: Pattern, graph: Optional[ConstraintGraph] = None, co
         a, b = eref(s.a), eref(s.b)
         if a is None or b is None:
             continue
-        stitches_out.append([a, b, 1 if s.flip else 0])
+        st = [a, b, 1 if s.flip else 0]
+        if stitch_lengths:
+            st += [_fmt(canon[s.a[0]].edges[int(s.a[1])].length(), 1),
+                   _fmt(canon[s.b[0]].edges[int(s.b[1])].length(), 1)]
+        stitches_out.append(st)
     if canonical:
         stitches_out.sort(key=lambda t: (t[0][0], t[0][1], t[1][0], t[1][1]))
 
