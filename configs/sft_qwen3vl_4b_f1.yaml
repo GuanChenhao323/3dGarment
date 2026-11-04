@@ -87,7 +87,7 @@ data_build:
 infer:
   backend: vllm
   model_id: /home/nvme04/guanchenhao/models/Qwen3-VL-4B-Instruct
-  adapter: /home/nvme04/guanchenhao/sim_outputs/runs/e0_4b_clean/final
+  adapter: /home/nvme04/guanchenhao/sim_outputs/runs/abl_4b_f1/final   # F1
   max_new_tokens: 4096
   constrained: true
   vllm_guided: grammar

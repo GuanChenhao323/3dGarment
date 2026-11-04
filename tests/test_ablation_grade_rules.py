@@ -65,3 +65,31 @@ class RuleViewTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RatioGuardTest(RuleViewTest):
+    """F1 guard (plan §4): threshold agreement and recall where the GT type disagrees with the ratio threshold."""
+
+    def test_guard_on_perfect_and_on_threshold_follower(self):
+        import scripts.ablation_grade as ag
+        from sewable.gen.schema import text_to_pattern
+
+        perfect = {r["id"]: {"text": target_of(r)} for r in self.recs}
+        rg = grade_view(perfect, self.recs)["ratio_guard"]
+        self.assertGreater(rg["pred_decisions"], 0)
+        # a prediction that relabels every ease / gather by the threshold agrees fully and misses the disagree subset
+        follower = {}
+        for r in self.recs:
+            tp_, _, _ = text_to_pattern(target_of(r), geometry_text=r["geometry_text"], provenance="harvested")
+            t = json.loads(target_of(r))
+            for c in t["constraints"]:
+                if c[0] in ("ease", "gather"):
+                    la, lb = tp_.edge(tuple(c[1])).length(), tp_.edge(tuple(c[2])).length()
+                    c[0] = "ease" if max(la, lb) / min(la, lb) <= ag.RATIO_EASE_MAX else "gather"
+            follower[r["id"]] = {"text": json.dumps(t)}
+        rf = grade_view(follower, self.recs)["ratio_guard"]
+        self.assertEqual(rf["agree_share"], 1.0)
+        for t in ("ease", "gather"):
+            if rf["disagree_recall"][t]["n"]:
+                self.assertEqual(rf["disagree_recall"][t]["recall"], 0.0)
+                self.assertEqual(rg["disagree_recall"][t]["recall"], 1.0)

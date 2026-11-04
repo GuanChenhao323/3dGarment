@@ -17,6 +17,11 @@ view, over the records present in both the raw file and the view (missing ids ar
 - with --forced (D-030 §3(a), `force_complete.py` provenance): the appended relations as their own row (count, type
   accuracy against the GT relation on the same edge pair, seam_equal share, seam-line residual of appended
   gathers, stitches left bare and why).
+- the F1 ratio-shortcut guard (plan §4): each GT ease / gather relation gets the pure threshold type from its
+  measured length ratio (long / short <= 1.08 ease, else gather). Reported: the share of the model's ease / gather
+  decisions on those edge pairs that agree with the threshold, and per-type recall on the subset where the GT type
+  disagrees with it (following the ratio is wrong there);
+- with a second view: per-type recall split into relations also in the first view (original) and carried ones;
 - with --rules (D-033 (b), the harvest shards the view was built from): the seam-level all-correct share. A program
   rule (`meta.rule_seq` of the harvested relations) is correct iff every one of its stitches' GT seam relations in
   this view is matched as declared (type, and factor within the D-027 tolerance); the denominator is the rules with
@@ -39,6 +44,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 SEAM = ("seam_equal", "ease", "gather")
 TYPES = ("seam_equal", "ease", "gather", "mirror", "dart", "dimension", "tangent", "notch_pair")
 RULE_BUCKETS = ("1", "2", "3", "4-9", ">=10")
+RATIO_EASE_MAX = 1.08   # plan §4 threshold: ease <= 1.08 < gather
 
 
 def _bucket(n: int) -> str:
@@ -89,6 +95,7 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
     reasons: Counter = Counter()
     mm: List[float] = []
     carried = {"n": 0, "tp": 0, "pred_type": Counter()}
+    prov = {k: {t: [0, 0] for t in SEAM} for k in ("original", "carried")}
     app = {"n": 0, "type_ok": 0, "seam_equal": 0, "not_forced": Counter(), "gt_type": Counter(), "gather_mm": []}
     for rec, text in zip(recs, outs):
         geo = rec["geometry_text"]
@@ -103,11 +110,24 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
                "n_gt": res["overall"]["n_gt"], "rejected": int(bool(viol)),
                "bare": sum("has no seam relation" in str(p) for p in probs), "stitches": len(tp_.stitches),
                "per_type": {t: [v["tp"], v["n_pred"], v["n_gt"]] for t, v in res["per_type"].items()},
-               "gather_gt": 0, "gather_full": 0, "gather_type": 0, "gather_le3": 0}
+               "gather_gt": 0, "gather_full": 0, "gather_type": 0, "gather_le3": 0,
+               "ratio_pred": 0, "ratio_agree": 0, "disagree": {"ease": [0, 0], "gather": [0, 0]}}
         pred_by_edge = {}
         for c in gp.constraints:
             if c.type in SEAM:
                 pred_by_edge.setdefault(_edge_key(c), c)
+        for g in tg_.constraints:
+            if g.type not in ("ease", "gather"):
+                continue
+            la, lb = float(tp_.edge(tuple(g.args["a"])).length()), float(tp_.edge(tuple(g.args["b"])).length())
+            thr = "ease" if max(la, lb) / max(min(la, lb), 1e-9) <= RATIO_EASE_MAX else "gather"
+            c = pred_by_edge.get(_edge_key(g))
+            if c is not None and c.type in ("ease", "gather"):
+                row["ratio_pred"] += 1
+                row["ratio_agree"] += c.type == thr
+            if g.type != thr:
+                row["disagree"][g.type][0] += g.id in matched
+                row["disagree"][g.type][1] += 1
         for g in tg_.by_type("gather"):
             row["gather_gt"] += 1
             row["gather_full"] += g.id in matched
@@ -123,6 +143,10 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
             _, gb, _ = text_to_pattern(target_of(base[rec["id"]]), geometry_text=geo, provenance="harvested")
             have = {(_edge_key(c), c.type) for c in gb.constraints if c.type in SEAM}
             for g in tg_.constraints:
+                if g.type in SEAM:
+                    cell = prov["original" if (_edge_key(g), g.type) in have else "carried"][g.type]
+                    cell[0] += g.id in matched
+                    cell[1] += 1
                 if g.type in SEAM and (_edge_key(g), g.type) not in have:
                     carried["n"] += 1
                     carried["tp"] += g.id in matched
@@ -164,6 +188,12 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
                       "type_recall": sum(r["gather_type"] for r in per) / max(g_gt, 1),
                       "residual_p50_mm": float(np.median(mm)) if mm else None,
                       "le3mm_share": float(np.mean(np.asarray(mm) <= 3.0)) if mm else None},
+           "ratio_guard": {"pred_decisions": sum(r["ratio_pred"] for r in per),
+                           "agree_share": sum(r["ratio_agree"] for r in per) / max(sum(r["ratio_pred"] for r in per), 1),
+                           "disagree_recall": {t: {"n": sum(r["disagree"][t][1] for r in per),
+                                                   "recall": (sum(r["disagree"][t][0] for r in per)
+                                                              / max(sum(r["disagree"][t][1] for r in per), 1))}
+                                               for t in ("ease", "gather")}},
            "per_record": per}
     if rules is not None:
         tot = {b: [sum(r["rules"][b][i] for r in per) for i in (0, 1)] for b in RULE_BUCKETS}
@@ -182,6 +212,8 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
     if base is not None:
         out["carried"] = {"n": carried["n"], "recall": carried["tp"] / max(carried["n"], 1),
                           "pred_type": dict(carried["pred_type"])}
+        out["recall_by_provenance"] = {k: {t: {"n": v[1], "recall": v[0] / v[1] if v[1] else None}
+                                           for t, v in d.items()} for k, d in prov.items()}
     return out
 
 
@@ -197,6 +229,13 @@ def _metrics(rows: List[Dict[str, Any]]) -> Dict[str, float]:
     g = sum(r["gather_type"] for r in rows)
     if g:
         m["gather_le3mm_share"] = sum(r["gather_le3"] for r in rows) / g
+    n = sum(r.get("ratio_pred", 0) for r in rows)
+    if n:
+        m["ratio_agree_share"] = sum(r["ratio_agree"] for r in rows) / n
+    for t in ("ease", "gather"):
+        v = [r["disagree"][t] for r in rows if "disagree" in r]
+        if sum(x[1] for x in v):
+            m[f"recall_disagree_{t}"] = sum(x[0] for x in v) / sum(x[1] for x in v)
     if rows and all("rules" in r for r in rows):
         n = sum(r["rules"][b][1] for r in rows for b in RULE_BUCKETS)
         if n:
@@ -272,7 +311,7 @@ def main(argv=None):
     for n, v in out["views"].items():
         print(n, json.dumps({k: v[k] for k in ("n", "precision", "recall", "schema_rejection_rate", "bare_share",
                                                 "per_type_recall", "rejection_reasons", "gather") if k in v}
-                            | {k: v[k] for k in ("carried", "appended", "seam_level") if k in v}, default=str))
+                            | {k: v[k] for k in ("carried", "recall_by_provenance", "ratio_guard", "appended", "seam_level") if k in v}, default=str))
     if a.compare:
         for n in out["compare"]:
             if n != "against":
