@@ -17,6 +17,10 @@ view, over the records present in both the raw file and the view (missing ids ar
 - with --forced (D-030 §3(a), `force_complete.py` provenance): the appended relations as their own row (count, type
   accuracy against the GT relation on the same edge pair, seam_equal share, seam-line residual of appended
   gathers, stitches left bare and why).
+- with --rules (D-033 (b), the harvest shards the view was built from): the seam-level all-correct share. A program
+  rule (`meta.rule_seq` of the harvested relations) is correct iff every one of its stitches' GT seam relations in
+  this view is matched as declared (type, and factor within the D-027 tolerance); the denominator is the rules with
+  at least one seam relation in the view, reported overall and by rule size (1, 2, 3, 4-9, >=10 stitches).
 Per-record counts are kept, so `--compare` can give a paired bootstrap of this arm minus another arm.
 """
 from __future__ import annotations
@@ -34,6 +38,35 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 SEAM = ("seam_equal", "ease", "gather")
 TYPES = ("seam_equal", "ease", "gather", "mirror", "dart", "dimension", "tangent", "notch_pair")
+RULE_BUCKETS = ("1", "2", "3", "4-9", ">=10")
+
+
+def _bucket(n: int) -> str:
+    return str(n) if n <= 3 else ("4-9" if n <= 9 else ">=10")
+
+
+def rule_index(shards_dir: str, ids) -> Dict[str, Dict[frozenset, Any]]:
+    """garment id -> {edge-pair key in SGSL names: rule_seq} for the harvested seam relations (D-033 (b))."""
+    import glob
+    from sewable.gen.schema import _safe_name
+
+    ids, out = set(ids), {}
+    for f in sorted(glob.glob(os.path.join(os.path.expanduser(shards_dir), "*.jsonl"))):
+        with open(f, encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line)
+                if r["id"] not in ids:
+                    continue
+                taken: set = set()
+                pname = {n: _safe_name(n, taken) for n in r["pattern"]["panels"]}
+                idx = {}
+                for c in r["constraints"]["constraints"]:
+                    seq = c.get("meta", {}).get("rule_seq")
+                    if c["type"] in SEAM and seq is not None:
+                        a, b = c["args"]["a"], c["args"]["b"]
+                        idx[frozenset(((pname[a[0]], int(a[1])), (pname[b[0]], int(b[1]))))] = seq
+                out[r["id"]] = idx
+    return out
 
 
 def _edge_key(c) -> frozenset:
@@ -41,7 +74,8 @@ def _edge_key(c) -> frozenset:
 
 
 def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base: Dict[str, Dict[str, Any]] = None,
-               forced: Dict[str, List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+               forced: Dict[str, List[Dict[str, Any]]] = None,
+               rules: Dict[str, Dict[frozenset, Any]] = None) -> Dict[str, Any]:
     from sewable.check.seamline import seam_line_residual
     from sewable.eval.sewability import _violation_kinds
     from sewable.gen.metrics import constraint_pr
@@ -106,6 +140,19 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
             if f["type"] == "gather":
                 la, lb = float(tp_.edge(tuple(f["a"])).length()), float(tp_.edge(tuple(f["b"])).length())
                 app["gather_mm"].append(seam_line_residual("gather", la, lb, float(f["factor"])))
+        if rules is not None:
+            ridx = rules.get(rec.get("garment_id", rec["id"].split(":")[0]), {})
+            groups: Dict[Any, List[bool]] = {}
+            for g in tg_.constraints:
+                if g.type in SEAM:
+                    k = _edge_key(g)
+                    groups.setdefault(ridx.get(k, ("unmapped", k)), []).append(g.id in matched)
+            row["rules"] = {b: [0, 0] for b in RULE_BUCKETS}
+            row["rules_unmapped"] = sum(isinstance(k, tuple) and k[:1] == ("unmapped",) for k in groups)
+            for ok in groups.values():
+                cell = row["rules"][_bucket(len(ok))]
+                cell[0] += all(ok)
+                cell[1] += 1
         per.append(row)
     n_st = sum(r["stitches"] for r in per)
     g_gt = sum(r["gather_gt"] for r in per)
@@ -118,6 +165,13 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
                       "residual_p50_mm": float(np.median(mm)) if mm else None,
                       "le3mm_share": float(np.mean(np.asarray(mm) <= 3.0)) if mm else None},
            "per_record": per}
+    if rules is not None:
+        tot = {b: [sum(r["rules"][b][i] for r in per) for i in (0, 1)] for b in RULE_BUCKETS}
+        n_r = sum(v[1] for v in tot.values())
+        out["seam_level"] = {"rules": n_r, "all_correct": sum(v[0] for v in tot.values()) / max(n_r, 1),
+                             "by_size": {b: {"rules": v[1], "all_correct": v[0] / v[1] if v[1] else None}
+                                         for b, v in tot.items()},
+                             "unmapped_relations_as_own_rule": sum(r["rules_unmapped"] for r in per)}
     if forced is not None:
         gm = np.asarray(app["gather_mm"])
         out["appended"] = {"n": app["n"], "type_accuracy": app["type_ok"] / max(app["n"], 1),
@@ -143,6 +197,14 @@ def _metrics(rows: List[Dict[str, Any]]) -> Dict[str, float]:
     g = sum(r["gather_type"] for r in rows)
     if g:
         m["gather_le3mm_share"] = sum(r["gather_le3"] for r in rows) / g
+    if rows and all("rules" in r for r in rows):
+        n = sum(r["rules"][b][1] for r in rows for b in RULE_BUCKETS)
+        if n:
+            m["rule_all_correct"] = sum(r["rules"][b][0] for r in rows for b in RULE_BUCKETS) / n
+        for b in RULE_BUCKETS:
+            nb = sum(r["rules"][b][1] for r in rows)
+            if nb:
+                m[f"rule_all_correct_{b}"] = sum(r["rules"][b][0] for r in rows) / nb
     return m
 
 
@@ -173,6 +235,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--compare", default=None, help="grade.json of another arm: paired bootstrap per view")
     ap.add_argument("--forced", default=None, help="forced.jsonl from force_complete.py (appended-relation row)")
+    ap.add_argument("--rules", default=None, help="harvest shards dir (D-033 (b) seam-level view via meta.rule_seq)")
     a = ap.parse_args(argv)
     from sewable.gen.train import read_jsonl
 
@@ -189,10 +252,13 @@ def main(argv=None):
         for line in open(os.path.expanduser(a.forced)):
             f = json.loads(line)
             forced.setdefault(f["id"], []).append(f)
+    rules = None
+    if a.rules:
+        rules = rule_index(a.rules, {r.get("garment_id", r["id"].split(":")[0]) for r in base.values()})
     out: Dict[str, Any] = {"raw": a.raw, "views": {}}
     for name, path in views:
         recs = read_jsonl(os.path.expanduser(path))
-        g = grade_view(raw, recs, None if name == base_name else base, forced)
+        g = grade_view(raw, recs, None if name == base_name else base, forced, rules)
         g["missing"] = sorted(r["id"] for r in recs if r["id"] not in raw)
         g["records"] = path
         out["views"][name] = g
@@ -206,7 +272,7 @@ def main(argv=None):
     for n, v in out["views"].items():
         print(n, json.dumps({k: v[k] for k in ("n", "precision", "recall", "schema_rejection_rate", "bare_share",
                                                 "per_type_recall", "rejection_reasons", "gather") if k in v}
-                            | {k: v[k] for k in ("carried", "appended") if k in v}, default=str))
+                            | {k: v[k] for k in ("carried", "appended", "seam_level") if k in v}, default=str))
     if a.compare:
         for n in out["compare"]:
             if n != "against":
