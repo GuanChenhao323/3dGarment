@@ -72,6 +72,57 @@ Paired differences in pp [95 % interval], view b:
 | f3i − seed 1 | +0.20 [−0.33, +0.77] | −1.84 [−5.08, +1.30] | −7.74 [−12.46, −2.84] | −0.39 [−0.96, +0.08] | −1.97 [−4.15, +0.00] | −0.71 [−2.29, +0.00] |
 | f3ii − f3i | +0.91 [+0.38, +1.51] | +0.00 [−2.96, +3.19] | +9.31 [+4.20, +14.43] | +0.47 [+0.00, +1.01] | +4.21 [+2.24, +6.39] | +0.71 [+0.00, +2.29] |
 
+## 2c. Diagnostics added after D-034 (grader 124094e, `grade_v2.json` per arm)
+
+Ease and the other seam types split by provenance, view b (recall, n). Original = also in view a; carried = only in
+view b (the relations D-030 would exclude).
+
+| arm | seam_equal orig | ease orig | gather orig | seam_equal carried | ease carried | gather carried |
+|---|---|---|---|---|---|---|
+| seed 0 | 0.987 (10,586) | 0.619 (1,128) | 0.495 (2,190) | 0.152 (99) | 0.133 (15) | 0.074 (162) |
+| seed 1 | 0.981 | 0.614 | 0.458 | 0.172 | 0.133 | 0.124 |
+| f3i | 0.981 | 0.597 | 0.375 | 0.444 | 0.000 | 0.130 |
+| f3ii | 0.985 | 0.597 | 0.460 | 1.000 | 0.000 | 0.327 |
+
+The ease drop of f3ii against seed 0 (−2.2 pp) sits in the original relations (0.619 to 0.597 on 1,128), not in the
+carried subset, which holds only 15 ease relations (f3ii declares 13 of them gather). The carried subset does not
+explain the ease miss; it stays a cost of the arm.
+
+Seam-level all-correct (D-033 (b)), share of program rules whose every GT seam relation is matched as declared:
+
+| arm | view | rules | all | size 1 | 2 | 3 | 4–9 | ≥10 |
+|---|---|---|---|---|---|---|---|---|
+| seed 0 | a | 9,039 | 0.938 | 0.998 | 0.828 | 0.650 | 0.474 | 0.812 |
+| seed 1 | a | 9,039 | 0.933 | 0.998 | 0.813 | 0.600 | 0.434 | 0.818 |
+| f3i | a | 9,039 | 0.927 | 0.997 | 0.804 | 0.525 | 0.371 | 0.788 |
+| f3ii | a | 9,039 | 0.934 | 0.999 | 0.815 | 0.596 | 0.429 | 0.824 |
+| seed 0 | b | 9,145 | 0.929 | 0.998 | 0.802 | 0.602 | 0.440 | 0.792 |
+| seed 1 | b | 9,145 | 0.924 | 0.999 | 0.788 | 0.552 | 0.413 | 0.804 |
+| f3i | b | 9,145 | 0.919 | 0.999 | 0.781 | 0.506 | 0.348 | 0.780 |
+| f3ii | b | 9,145 | 0.930 | 0.999 | 0.804 | 0.610 | 0.408 | 0.815 |
+
+Rule counts by size, view a / b: 1: 6,507 / 6,513; 2: 1,952 / 2,021; 3: 240 / 259; 4–9: 175 / 184; ≥10: 165 / 168.
+Every GT seam relation was mapped to a rule (0 unmapped). Paired differences, all-rules share in pp: seed 1 − seed 0
+−0.48 [−0.88, −0.09] (a), −0.42 [−0.82, −0.02] (b); f3ii − seed 0 −0.40 [−0.81, +0.01] (a), +0.13 [−0.32, +0.59]
+(b); f3ii − seed 1 +0.08 [−0.34, +0.53] (a), +0.55 [+0.09, +1.02] (b); f3i − seed 0 −1.10 [−1.57, −0.60] (a), −0.91
+[−1.38, −0.43] (b). Size buckets 3 and up have wide intervals (240 rules or fewer).
+
+Ratio-shortcut guard baseline for F1 (plan §4), threshold long / short ≤ 1.08 ease, else gather:
+
+| arm | view | ease/gather decisions | agree with threshold | GT ease, ratio > 1.08: recall (n) | GT gather, ratio ≤ 1.08: recall (n) |
+|---|---|---|---|---|---|
+| seed 0 | a | 3,094 | 0.869 | 0.611 (149) | 0.000 (3) |
+| seed 1 | a | 3,087 | 0.843 | 0.624 (149) | 0.000 (3) |
+| f3i | a | 3,117 | 0.809 | 0.571 (149) | 0.667 (3) |
+| f3ii | a | 3,172 | 0.849 | 0.597 (149) | 0.000 (3) |
+| seed 0 | b | 3,185 | 0.865 | 0.571 (161) | 0.000 (50) |
+| seed 1 | b | 3,181 | 0.840 | 0.584 (161) | 0.000 (50) |
+| f3i | b | 3,284 | 0.804 | 0.528 (161) | 0.060 (50) |
+| f3ii | b | 3,349 | 0.840 | 0.553 (161) | 0.320 (50) |
+
+The disagree subset is mostly GT ease with a measured ratio above 1.08 (149 to 161). The gather side is 3 relations in
+view a and 50 in view b, almost all carried relations. F1 is judged against the f3ii rows.
+
 ## 3. Reading
 
 1. f3ii is the F3 winner. Against both control seeds it removes almost all schema rejections (12.5–13.1 % to 0.2 %)
