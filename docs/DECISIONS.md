@@ -1012,7 +1012,8 @@ and one correction of the freeze criteria follow.
   are the paper's evaluation sets from the freeze on, and the E0 numbers on the 486 subset are reported as the pilot,
   never compared row by row with numbers on the 5,787 set.
 - **Lead item**: training on 213,636 records is about 12.5× the pilot; at the pilot's 17 s per step on a free card
-  three epochs are about 95 h, one epoch about 32 h. The executor adds a training-budget line (steps, s/step, epochs)
+  three epochs are about 95 h, one epoch about 32 h. (Corrected 2026-11-04, worklog 6d69103: no run ever
+  trained faster than 34 s per step on an unshared card; the real pace is 35–39 s per step, one epoch 64–72 h.) The executor adds a training-budget line (steps, s/step, epochs)
   to the freeze plan; the number of epochs for generator v1 (18 Dec) and the GPU booking are the lead's call.
 - **Affected**: data card / freeze report (filter line, denominator line, consistency sentence); the 44 ids kept in a
   file beside the error log; sewable/core/pattern.py unchanged.
@@ -1073,8 +1074,8 @@ and one correction of the freeze criteria follow.
   a is the conservative view; the criterion miss on precision stated in §3.
 - **Order from here**: F1 (stitch_lengths_in_input with the ratio-shortcut guard, D-030 §4) trains on f3ii targets
   now; D-033 (b) seam-level view in ablation_grade in parallel on CPU; the freeze SFT sets on shards_full are built
-  with (ii) on the D-025 labels as soon as F1 is launched. The full-data generator v1 training (about 32 h per epoch
-  on a free card) starts only after the lead decides epochs and GPU booking (D-032 lead item); the executor states a
+  with (ii) on the D-025 labels as soon as F1 is launched. The full-data generator v1 training (64–72 h per epoch
+  on a free card, corrected 2026-11-04) starts only after the lead decides epochs and GPU booking (D-032 lead item); the executor states a
   default recommendation with the freeze-set build.
 - **Cleanup B**: approved now that the taxonomy work is done: stop sched3, delete ~/cache/tax_*.started and
   ~/cache/claims; keep sched3.out beside shards_full.log as the run record (or move it there).
