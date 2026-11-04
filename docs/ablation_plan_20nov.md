@@ -215,9 +215,12 @@ Total without §3: about 60 GPU-h. With §3(a): about 65. All of it fits before 
 Training budget on shards_full (D-032, lead item):
 - 213,636 shard train records, about 12.5× the pilot, before the SFT builder's too_long drop (about 1 % in the pilot).
 - With no `limit` and a global batch of 32, that is about 6,680 steps per epoch.
-- On a free A800, (i) measured 17.4 s per step (930 steps in 4.5 h on GPU 0). One epoch takes about 32 h, two about
-  65 h and three about 97 h.
-- On a shared card the pilot ran at 130–177 s per step, about 8× slower. The run therefore needs a card it does not
+- On a free A800 the measured pace is 35–39 s per step: seed 1 ran 34–37 s per step once it had GPU 0 to itself, and
+  F1 runs 38.8 s per step alone on GPU 1 (400 W at the power limit, 1,380 MHz, no throttle flag), about 5 % slower
+  than seed 1, in line with its +9 % input text. One epoch on the freeze set (211,374 records, 6,606 steps) is
+  therefore about 64–72 h, two about 128–143 h. (Corrected 2026-11-04: the earlier 17.4 s per step figure is not
+  supported by any training log; no run has gone faster than 34 s per step.)
+- On a shared card the pilot ran at 130–177 s per step, about 4× slower. The run therefore needs a card it does not
   share.
 - The number of epochs for generator v1 (18 Dec) and the GPU booking are the lead's call.
 
