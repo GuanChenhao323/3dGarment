@@ -198,7 +198,10 @@ def grade_view(raw: Dict[str, Dict[str, Any]], recs: List[Dict[str, Any]], base:
     if rules is not None:
         tot = {b: [sum(r["rules"][b][i] for r in per) for i in (0, 1)] for b in RULE_BUCKETS}
         n_r = sum(v[1] for v in tot.values())
+        n2 = sum(tot[b][1] for b in RULE_BUCKETS[1:])
         out["seam_level"] = {"rules": n_r, "all_correct": sum(v[0] for v in tot.values()) / max(n_r, 1),
+                             "rules_ge2": n2,
+                             "all_correct_ge2": sum(tot[b][0] for b in RULE_BUCKETS[1:]) / n2 if n2 else None,
                              "by_size": {b: {"rules": v[1], "all_correct": v[0] / v[1] if v[1] else None}
                                          for b, v in tot.items()},
                              "unmapped_relations_as_own_rule": sum(r["rules_unmapped"] for r in per)}
@@ -240,6 +243,9 @@ def _metrics(rows: List[Dict[str, Any]]) -> Dict[str, float]:
         n = sum(r["rules"][b][1] for r in rows for b in RULE_BUCKETS)
         if n:
             m["rule_all_correct"] = sum(r["rules"][b][0] for r in rows for b in RULE_BUCKETS) / n
+        n2 = sum(r["rules"][b][1] for r in rows for b in RULE_BUCKETS[1:])
+        if n2:   # D-035: the paper's headline pair is "all" and "size >= 2"
+            m["rule_all_correct_ge2"] = sum(r["rules"][b][0] for r in rows for b in RULE_BUCKETS[1:]) / n2
         for b in RULE_BUCKETS:
             nb = sum(r["rules"][b][1] for r in rows)
             if nb:

@@ -1083,3 +1083,28 @@ and one correction of the freeze criteria follow.
 - **Verification**: the freeze build's config names carry_declared and the D-025 shard build; the builder refuses
   bare-stitch targets; ablation_f3_val.md has the per-type table and the precision sentence; the F1 run's config
   names f3ii as its base targets.
+
+## D-035 F1 is judged on two guard rows; the seam-level view adds a size ≥2 aggregate (D-033 amendment)
+- **Date**: 2026-11-04 (report §2c, 2f86dbe; F1 running on GPU 1 since 03:36 EST).
+- **Numbers checked**: the ease miss of f3ii sits in the original relations (0.597 vs 0.619 on 1,128), not in the 15
+  carried ease relations, so it stays a cost as D-034 recorded it. Seam-level all-correct: f3ii is level with the
+  controls (view b +0.13 pp vs seed 0, +0.55 vs seed 1; view a −0.40 [−0.81, +0.01]); f3i −0.9 to −1.1 pp. 72 % of
+  val rules have one stitch, so the "all" share is dominated by them.
+- **Problem 1**: the plan §4 guard uses the 1.08 threshold. Because ease r_max ≤ 0.10 in the GT, the
+  GT-disagrees subset is the narrow band (1.08, 1.10] plus carried relations: 149/161 ease, 3/50 gather. A model
+  that follows the ratio with a 1.10 cut would pass that guard while still being a ratio shortcut.
+- **Decision 1**: F1 is judged on two guard rows, both against f3ii as the reference, criterion "not more than 5 pp
+  lower" on each: (a) the plan's row, ease recall on the GT-disagrees-with-1.08 subset (n 149 / 161), gather on that
+  subset reported with n but not a criterion (n 3 in view a); (b) recall on the carried relations by type in view b
+  (gather n 162, f3ii 0.327; ease n 15, descriptive only), which are the declarations the geometry contradicts and
+  the direct test of whether the model follows the declaration or the ratio. The agree share is reported beside; a
+  rise toward 1.0 is the warning sign, not a criterion. The other F1 criteria (residual ≤ 3 mm share +10 pp, gather
+  type recall, overall P/R) are unchanged from plan §4.
+- **Decision 2 (D-033 amendment)**: the seam-level table reports "all", "size ≥2" and then the buckets 2 / 3 / 4–9 /
+  ≥10; the paper's headline pair is "all" and "size ≥2", since the D-033 point is about split seams.
+- **Freeze build**: the CPU build on shards_full with carry_declared, no limit, F1 off, 4,000 token cap, probes as a
+  separate run, is as ruled (D-032, D-034). If F1 passes, the freeze sets are rebuilt with the lengths switch (input
+  only, targets unchanged), which is a rebuild not a decision.
+- **Affected**: ablation_grade (≥2 aggregate; guard row (b) from recall_by_provenance), plan §4 (two guard rows),
+  F1 report.
+- **Verification**: the F1 report shows both guard rows with n, f3ii beside F1, and the ≥2 column in the seam table.
