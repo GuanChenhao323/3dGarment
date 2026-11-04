@@ -1109,3 +1109,37 @@ and one correction of the freeze criteria follow.
 - **Affected**: ablation_grade (≥2 aggregate; guard row (b) from recall_by_provenance), plan §4 (two guard rows),
   F1 report.
 - **Verification**: the F1 report shows both guard rows with n, f3ii beside F1, and the ≥2 column in the seam table.
+
+## D-036 Generator v1 full-data training approved: 1 epoch on an exclusively booked card, start after the F1 ruling
+- **Date**: 2026-11-04 (lead's approval 4 Nov, Pacific morning: "同意，我去公告"; pace corrected in c9d238a).
+- **Problem**: the full-data SFT on sft/freeze (211,374 train records, config `configs/sft_qwen3vl_4b_freeze.yaml`)
+  needs 6,606 steps at 35–39 s per step, 64–72 h for one epoch plus 3–4 h for the 500-record val generation, so
+  about 3.5 days of one unshared A800. A shared card runs 130–177 s per step and would not finish before 18 Dec.
+  The lead had to decide the booking (D-032 lead item); the supervisor decides how the run is set up.
+- **Options**: (i) 1 epoch now on an exclusively booked GPU 2, about 3.5 days; (ii) 2 epochs, about 6.5 days;
+  (iii) wait for the F1 result before booking at all.
+- **Decision**: (i). The lead approved 1 epoch on GPU 2 and announces the booking in the server group (the lead's
+  action; the executor never contacts other users). Setup rules:
+  1. Cosine schedule over the whole epoch (6,606 steps, warmup 3 %), as the config already states; epochs stays 1.
+  2. The training command is issued only after the F1 ruling (val numbers expected around 18:00 EST 4 Nov), so the
+     freeze config is final when the run starts: if F1 passes, the freeze sets are first rebuilt with the lengths
+     switch (about 1.5 h CPU) and the run trains on the rebuilt sets; if F1 fails, the run starts on the sets as
+     built. The few hours this costs are cheaper than a second 3.5-day run. If GPU 2 is released before the ruling,
+     the executor confirms it is free and idle but does not start.
+  3. Before starting, the executor checks with nvidia-smi that the booked card carries no other process, and never
+     stops anything that is not ours. The run is launched with CUDA_VISIBLE_DEVICES set to the booked card only.
+  4. A second epoch is not part of this approval. It may be proposed only as a stated continuation from the
+     final checkpoint (short warmup, lower peak LR, say 1/4 of the first), and only if the final checkpoint's overall
+     recall on the 500-record val subset exceeds the checkpoint 1,000 steps earlier by more than 1 pp. For that
+     comparison the checkpoint nearest 1,000 steps before the end must survive: raise save_total_limit or copy that
+     checkpoint aside before the final save overwrites it. The second epoch would need its own booking.
+  5. The executor records in the worklog the exact start time (EST), the card, and the expected end, so the lead's
+     announcement can state the window; any pause or restart is logged with its cause.
+- **Reason**: the 18 Dec generator v1 gate needs a full-data model, and one epoch at the measured pace fits the
+  calendar with slack for one restart. Starting after the F1 ruling removes the only known reason the run would have
+  to be repeated. The second-epoch rule keeps the decision evidence-based rather than budget-based.
+- **Affected**: configs/sft_qwen3vl_4b_freeze.yaml (save_total_limit for rule 4), scripts order (F1 ruling →
+  optional rebuild → training), worklog, D-032 lead item (closed by this entry).
+- **Verification**: worklog entry with start time, card, nvidia-smi check, and the F1 ruling reference; the run's
+  first logged steps at 35–39 s per step on the unshared card; the kept checkpoint from about 1,000 steps before
+  the end present beside `final` when the run ends.

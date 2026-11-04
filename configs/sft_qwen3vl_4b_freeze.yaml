@@ -1,7 +1,7 @@
 # 20 Nov freeze SFT build (D-032, D-034): shards_full with the D-025 labels, F3 winner (ii) carry_declared, no train
 # limit. Identical to sft_qwen3vl_4b_f3ii.yaml except the lines marked FREEZE. F1 (stitch_lengths_in_input) stays off
 # until its val is graded; F2 (target cap) is deferred, so max_target_tokens stays 4000.
-# Training (generator v1, 18 Dec) does NOT start from this file until the lead sets epochs and the GPU booking (D-032).
+# Training (generator v1, 18 Dec): D-036, 1 epoch on an exclusively booked card, started only after the F1 ruling.
 #   python scripts/build_sft_data.py --config configs/sft_qwen3vl_4b_freeze.yaml #       --shards /home/nvme04/guanchenhao/sim_outputs/shards_full/shards #       --gcd-index /home/nvme04/guanchenhao/sim_outputs/harvest_b{0..35}/harvest_index.jsonl .../harvest_fix39/harvest_index.jsonl #       --out /home/nvme04/guanchenhao/sim_outputs/sft/freeze/sft.jsonl
 # D-002 clean geo2con: image + ground-truth geometry -> constraint graph (GO is judged here)
 #   PYTHONPATH=. python scripts/build_sft_data.py --config configs/sft_qwen3vl_4b_clean.yaml \
@@ -39,7 +39,7 @@ data:
   max_val_samples: 500
 train:
   output_dir: /home/nvme04/guanchenhao/sim_outputs/runs/gen_v1_4b   # FREEZE
-  epochs: 1                   # FREEZE: placeholder, the lead decides (D-032)
+  epochs: 1                   # FREEZE: D-036, 1 epoch (second epoch not approved)
   lr: 2.0e-4
   warmup_ratio: 0.03
   lr_scheduler: cosine
@@ -49,7 +49,8 @@ train:
   bf16: true
   logging_steps: 10
   save_steps: 250
-  save_total_limit: 2
+  save_total_limit: 6         # D-036 rule 4: 757 MB each; keeps checkpoint-5500 (nearest to 1,000 steps before
+                              # the 6,606 end) beside the end-of-run checkpoint and final
   eval_steps: 250
   seed: 0                    # D-030
   deepspeed: null
