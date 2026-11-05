@@ -77,7 +77,8 @@ relations, injected or not, because 3 mm vertex noise alone breaks a 1 mm equali
 | F1 adapter, perturbed val | 1 / GPU 2 | 4 Nov 20:15 | 4 Nov 23:58 (done) |
 | f3ii adapter, perturbed val | 1 / GPU 2, after F1 | 23:58 | 5 Nov 02:58 (done) |
 | F1p training, 930 steps | 0 / GPU 1 | 4 Nov 20:15 | 5 Nov 06:30 (done) |
-| F1p perturbed val, then clean val | 0 / GPU 1 | 06:30, then 11:03 | 11:03, then about 15:35 |
+| F1p perturbed val, then clean val | 0 / GPU 1 | 06:30, then 11:03 | 11:03, then 15:35 (done) |
+| generator v1 (D-038), 6,606 steps | 1 / GPU 2 | 5 Nov 15:41 | 8 Nov about 08:00 to 16:00 |
 
 nvidia-smi before launch (20:13): visible 0 and 1 empty, 0 MiB; visible 2 28,312 MiB and visible 3 534 MiB used by
 processes that are not ours, left alone.
@@ -96,7 +97,7 @@ Paired differences against f3ii on the same 502 perturbed records, 95 % bootstra
 | mirror recall (n 1,285) | 1.0 (copied) | 0.114 | 0.732 | +61.87 | 0.997 | +88.33 |
 | dimension recall (n 2,232) | 1.0 (copied) | 0.300 | 0.306 | +0.54 | 0.968 | +66.76 |
 | dart recall (n 141) | 1.0 (copied) | 0.993 | 0.929 | −6.38 | 1.000 | +0.71 |
-| gather ≤ 3 mm share | 0.988 | 0.182 | 0.618 | +43.60 | 0.461 | +27.91 |
+| gather ≤ 3 mm share, against the shown (perturbed) geometry | 0.988 | 0.182 | 0.618 | +43.60 | 0.461 | +27.91 |
 | split seams size ≥ 2 all correct | 0.199 | 0.709 | 0.673 | −3.69 [−6.57, −0.79] | 0.918 | +20.86 |
 | schema rejection | 0 | 0.026 | 0.379 | +35.26 [+30.68, +39.64] | 0.008 | −1.79 [−3.39, −0.40] |
 | clean parse | | 0.930 | 0.590 | | 0.936 | |
@@ -131,10 +132,62 @@ Reading:
   the fair comparison: seam_equal +2.96, ease +11.37, gather +47.96 pp.
 - F1p is still lower than the rule's ceiling on the gather factor (≤ 3 mm share 0.461): under perturbation the
   exact factor is not recoverable from the shown lengths, and F1p does not copy them.
-- F1p clean val: §4, generation running. The clean criterion (overall P and R above f3ii) and F1p − F1 clean are
-  still to come.
+- F1p clean val: §6.
 - f3ii's own mirror (0.114) and dimension (0.300) recall fall on perturbed input, so the E0-style perturbed
   numbers for every arm trained on clean input only are low there; this is a property of clean training, not of F1.
 
 Training: F1p 930 steps on visible 0 (physical GPU 1), 20:15–06:30 EST, 36,912 s; clean-val loss 0.00566 at the end
 (F1 0.00508).
+
+Diagnostic (d), relations not emitted versus wrong values (perturbed val): f3ii leaves 1,139 of 1,285 GT mirror
+relations and 1,491 of 2,232 dimension quantities unemitted, so its mirror and dimension loss is omission, not wrong
+values. Emitted: F1p mirror 1,281, dimension 2,161; F1 941 and 716.
+
+Diagnostic (a), gather factor against the GT factor, as mm on the clean short side (`~/scratch/gather_factor.py`):
+
+| arm | input | gathers typed | median mm | p90 mm | ≤ 3 mm, share of all GT gathers |
+|---|---|---|---|---|---|
+| rule | perturbed | 2,153 | 5.32 | 16.44 | 0.295 |
+| f3ii | perturbed | 1,960 | 13.57 | 78.48 | 0.187 |
+| F1 | perturbed | 1,991 | 5.13 | 18.93 | 0.304 |
+| F1p | perturbed | 2,228 | 2.89 | 12.70 | 0.484 |
+| rule | clean | | 0.14 | | 0.903 |
+| f3ii | clean | | 11.34 | | 0.238 |
+| F1 | clean | | 0.05 | | 0.912 |
+
+Against the GT factor F1p is the closest arm on perturbed input (median 2.9 mm), below the rule's 5.3 mm, so the
+0.461 share in §5 (against the shown geometry) understates it; F1p does not copy the perturbed lengths.
+
+## 6. F1p on the clean val, view b (graded 5 Nov 15:40 EST)
+
+D-038 start conditions, paired against f3ii on the same 502 clean records:
+
+| condition | threshold | f3ii | F1 | F1p | F1p − f3ii [95 % CI] | result |
+|---|---|---|---|---|---|---|
+| overall precision | > 0.891 | 0.891 | 0.984 | 0.981 | +9.02 [+8.06, +10.04] | pass |
+| overall recall | > 0.891 | 0.891 | 0.985 | 0.982 | +9.10 [+8.14, +10.10] | pass |
+| seam_equal recall | ≥ 0.975 | 0.985 | 0.999 | 1.000 | +1.50 [+0.98, +2.09] | pass |
+| schema rejection | ≤ 2 % | 0.2 % | 0.4 % | 1.4 % (7 of 502) | +1.20 [+0.20, +2.39] | pass |
+
+Other rows, view b (no criterion): ease 0.884, gather 0.930, gather ≤ 3 mm share 0.955, split seams size ≥ 2 all
+correct 0.964, guard (a) 0.801 (n 161). Rejections: edge_in_two_relations 5, stitch_without_relation 5 (records can
+carry both). View a: P 0.973, R 0.990.
+
+F1p − F1 on the clean val, view b: P −0.34 [−0.68, −0.03], R −0.31 [−0.63, +0.02], seam_equal +0.04 [0, +0.12], ease
+−3.94 [−7.20, −1.00], gather −0.64 [−2.11, +1.00], rejection +1.00 [−0.20, +2.19], split seams size ≥ 2 −0.61
+[−1.16, −0.07] pp. So the perturbed half costs F1p under 1 pp on clean P and R and about 4 pp on clean ease.
+
+Carried gather (n 162), the signal D-037 named: full recall f3ii 0.327, F1 0.340, F1p 0.210; type kept gather f3ii
+152, F1 132, F1p 108, with gather→ease 52 (f3ii 10, F1 28). On the perturbed val F1p kept 121 of 162. On clean input,
+where the shown lengths are exact, F1p follows the length ratio over the declared gather on a third of the carried
+gathers, more than F1. This is not one of the four D-038 conditions; by the plan §4 guard (b) threshold (not more than
+5 pp below f3ii) it would read −11.7 pp. Reported here for the supervisor's ruling, generator v1 started under D-038
+as written (§7).
+
+## 7. Generator v1 start (D-038)
+
+All four conditions in §6 hold. `sft/freeze_mix` written 14:10 EST, check passed (train 211,374, of them 105,748
+perturbed and 105,626 clean; perturbed val, test and both probes same ids and same targets as the clean sets, every
+record perturbed). nvidia-smi before launch: visible 1 0 MiB and no process. Started 15:41:22 EST, 5 Nov, on visible 1
+= physical GPU 2 only, config `configs/sft_qwen3vl_4b_gen_v1.yaml` (1 epoch, 6,606 steps, save_total_limit 6, seed 0),
+log `runs/gen_v1_4b/train.log`. First step 44 s; at 35 to 39 s per step the run ends about 8 Nov 08:00 to 16:00 EST.
