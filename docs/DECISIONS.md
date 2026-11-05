@@ -1279,3 +1279,48 @@ and one correction of the freeze criteria follow.
 - **Verification**: the report shows the four clean rows of 3 with paired intervals; the worklog shows the half-mix
   build counts (ids and targets identical to sft/freeze), the nvidia-smi check, the start time and the first steps
   at 35–39 s; no generator v1 command exists if any clean row fails.
+
+## D-039 Generator v1 keeps running; F1p's carried-gather miss on clean input is recorded, and a sparse-injection test decides whether the mix must change
+- **Date**: 2026-11-05 (reports/ablation_f1_perturbed.md §6–7, 86a78c0; generator v1 started 15:41 EST on physical
+  GPU 2).
+- **Numbers checked**: the four D-038 conditions hold on the clean val (P 0.981, R 0.982 against 0.891; seam_equal
+  1.000 against 0.985; rejection 7 of 502). The start followed D-036 rules (card empty, one card, config as ruled;
+  mix 105,748 perturbed and 105,626 clean of 211,374, ids and targets checked). Carried gather, clean, n 162: type
+  kept f3ii 152, F1 132, F1p 108 (gather→ease 10 / 28 / 52); full recall 0.327 / 0.340 / 0.210. Perturbed: F1p keeps
+  121. Gather factor against the GT factor on perturbed input: F1p median 2.9 mm, the rule 5.3 mm.
+- **Problem**:
+  1. By the D-035 guard (b) threshold F1p reads −11.7 pp against f3ii on clean input. The supervisor did not carry
+     that guard into the four D-038 conditions and asked for the row only as a diagnostic; that omission is the
+     supervisor's. The executor started correctly under D-038 as written and reported the signal.
+  2. What the signal says: F1p follows the declaration when the input looks noisy and follows the shown ratio when
+     the input looks exact (121 kept on perturbed, 108 on clean). The perturbed val perturbs every vertex, so it
+     cannot test the case the sewability metric exists for: geometry that is exact except for a few wrong seams.
+     There a model in "exact input" mode could declare the wrong seam as ease and hide the defect.
+- **Options**: (i) stop the run now and redesign the mix; (ii) keep the run, test the sparse case on the F1p
+  adapter, and stop only if it fails; (iii) accept the miss as a cost without a test.
+- **Decision**: (ii).
+  1. Generator v1 keeps running. Until the test result the cost of running is card hours inside the booking; a stop
+     now would lose the same hours if the test passes.
+  2. **Sparse-injection test** on physical GPU 1, F1p first, then f3ii, then F1: the 502 val ids, vertex noise 0,
+     seam error 2–10 mm on each stitch with probability 0.1 (at least one), seed 0, targets unchanged, lengths from
+     the injected geometry. Criterion (S1): on the injected GT seam_equal stitches, the share predicted ease or
+     gather by F1p is not more than 5 pp above f3ii's. Reported with n: the same share by error size (2–5 mm,
+     5–10 mm) and for the neighbour edges that moved; per-type recall; schema rejection; the rule's row.
+  3. The guard (b) miss is a recorded cost of the F1p recipe: on clean input about a third of the carried gathers
+     (52 of 162, 2.2 % of val gathers) are declared ease. It is not a veto by itself, because carried relations are
+     the dataset's own declared-versus-measured disagreements and f3ii, the alternative, loses 9 pp overall and 48 pp
+     of gather recall. It goes into the report's criteria table as a miss, with this entry cited.
+  4. If S1 fails, the supervisor rules on stopping the run and on a mix with a third part (clean geometry with
+     sparse injected errors); to make that fast, the executor may build now, CPU only and as a separate output, the
+     freeze train set with lengths under the sparse setting of 2. No stop and no remix without the ruling.
+  5. Order on GPU 1: the sparse test before diagnostic (c). Diagnostic (b) is delivered by §6. The F1p number is
+     sent as soon as it is graded, before f3ii finishes.
+- **Reason**: the paper's metric claim is about patterns with isolated sewing defects, so the declaration has to
+  hold on mostly exact geometry, not only on uniformly noisy geometry. The test costs about 4.5 h of a free card
+  and decides whether a 3.5-day run produces the model the solver stage needs.
+- **Lead item**: none new if S1 passes. If S1 fails the run restarts on a new mix and the booked card stays in use
+  about a day longer; the supervisor reports it then.
+- **Affected**: reports/ablation_f1_perturbed.md (guard (b) row marked as a miss, sparse rows), plan §4 (S1), worklog,
+  possibly the freeze mix and docs/data_card_freeze.md.
+- **Verification**: S1 row with n and a paired interval for F1p − f3ii on the injected seam_equal stitches; the
+  worklog shows the run untouched until the ruling.

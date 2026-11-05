@@ -79,6 +79,8 @@ relations, injected or not, because 3 mm vertex noise alone breaks a 1 mm equali
 | F1p training, 930 steps | 0 / GPU 1 | 4 Nov 20:15 | 5 Nov 06:30 (done) |
 | F1p perturbed val, then clean val | 0 / GPU 1 | 06:30, then 11:03 | 11:03, then 15:35 (done) |
 | generator v1 (D-038), 6,606 steps | 1 / GPU 2 | 5 Nov 15:41 | 8 Nov about 08:00 to 16:00 |
+| sparse val builds (CPU), then F1p, f3ii, F1 sparse val (D-039) | 0 / GPU 1 | 5 Nov 15:47 | 6 Nov, about 4.5 h per arm after the build |
+| sparse freeze build with lengths, CPU only, no mix (D-039 item 4) | CPU | 5 Nov 15:47 | about 18:00 |
 
 nvidia-smi before launch (20:13): visible 0 and 1 empty, 0 MiB; visible 2 28,312 MiB and visible 3 534 MiB used by
 processes that are not ours, left alone.
@@ -168,6 +170,7 @@ D-038 start conditions, paired against f3ii on the same 502 clean records:
 | overall recall | > 0.891 | 0.891 | 0.985 | 0.982 | +9.10 [+8.14, +10.10] | pass |
 | seam_equal recall | ≥ 0.975 | 0.985 | 0.999 | 1.000 | +1.50 [+0.98, +2.09] | pass |
 | schema rejection | ≤ 2 % | 0.2 % | 0.4 % | 1.4 % (7 of 502) | +1.20 [+0.20, +2.39] | pass |
+| guard (b), carried gather full recall (plan §4, not a D-038 condition) | not > 5 pp lower | 0.327 (n 162) | 0.340 | 0.210 | −11.7 (level) | **miss**, recorded cost (D-039) |
 
 Other rows, view b (no criterion): ease 0.884, gather 0.930, gather ≤ 3 mm share 0.955, split seams size ≥ 2 all
 correct 0.964, guard (a) 0.801 (n 161). Rejections: edge_in_two_relations 5, stitch_without_relation 5 (records can
@@ -181,8 +184,9 @@ Carried gather (n 162), the signal D-037 named: full recall f3ii 0.327, F1 0.340
 152, F1 132, F1p 108, with gather→ease 52 (f3ii 10, F1 28). On the perturbed val F1p kept 121 of 162. On clean input,
 where the shown lengths are exact, F1p follows the length ratio over the declared gather on a third of the carried
 gathers, more than F1. This is not one of the four D-038 conditions; by the plan §4 guard (b) threshold (not more than
-5 pp below f3ii) it would read −11.7 pp. Reported here for the supervisor's ruling, generator v1 started under D-038
-as written (§7).
+5 pp below f3ii) it reads −11.7 pp, a miss. D-039 records it as a cost of the F1p recipe, not a veto by itself:
+52 of 162 carried gathers declared ease on clean input, 2.2 % of the val gathers (2,352). Generator v1 keeps running
+(§7). Whether the mix must change is decided by the sparse-injection test (§8).
 
 ## 7. Generator v1 start (D-038)
 
@@ -191,3 +195,17 @@ perturbed and 105,626 clean; perturbed val, test and both probes same ids and sa
 record perturbed). nvidia-smi before launch: visible 1 0 MiB and no process. Started 15:41:22 EST, 5 Nov, on visible 1
 = physical GPU 2 only, config `configs/sft_qwen3vl_4b_gen_v1.yaml` (1 epoch, 6,606 steps, save_total_limit 6, seed 0),
 log `runs/gen_v1_4b/train.log`. First step 44 s; at 35 to 39 s per step the run ends about 8 Nov 08:00 to 16:00 EST.
+
+## 8. Sparse injection (D-039)
+
+Set: the 502 val ids, vertex noise 0, seam error 2–10 mm on each stitch with probability 0.1 (at least one), seed 0,
+seeded per sample id, targets unchanged, lengths from the injected geometry. Two builds from `shards_b012` with the
+same injection record, `sft/f1_sparse` with lengths (F1p and F1) and `sft/f3ii_sparse` without (f3ii). The perturbed
+val (§1) moves every vertex, so it never shows geometry that is exact except for a few wrong seams; this set does.
+
+Criterion (S1): on the injected GT seam_equal stitches, the share predicted ease or gather by F1p is not more than
+5 pp above f3ii's, paired interval. Reported with n: the same share by error size (2–5 mm, 5–10 mm) and for the
+neighbour edges that moved; per-type recall; schema rejection; the rule's row.
+
+Order on visible 0 = physical GPU 1: F1p, then f3ii, then F1. Physical GPU 2 stays with the training run. Diagnostic
+(c) follows after this test. Results: pending.
