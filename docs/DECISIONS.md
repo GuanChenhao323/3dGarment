@@ -1143,3 +1143,65 @@ and one correction of the freeze criteria follow.
 - **Verification**: worklog entry with start time, card, nvidia-smi check, and the F1 ruling reference; the run's
   first logged steps at 35–39 s per step on the unshared card; the kept checkpoint from about 1,000 steps before
   the end present beside `final` when the run ends.
+
+## D-037 F1 passes the criteria as written; adoption for the freeze waits for a perturbed-input check (D-036 rule 2 amended)
+- **Date**: 2026-11-04 (report reports/ablation_f1_val.md, 261b6de; val graded 19:57 EST).
+- **Numbers checked**: the report's rows agree with each other (carried gather 152 + 10 = 132 + 28 + 2 = 162; carried
+  ease 13 + 2 = 9 + 6 = 15) and with the f3ii rows of the F3 report. F1 − f3ii, view b: P +9.36, R +9.42, gather
+  ≤ 3 mm share +63.29, guard (a) +29.81 (n 161), guard (b) carried gather recall 0.327 → 0.340 (n 162), schema
+  rejection 2 vs 1 of 502. Every plan §4 criterion and both D-035 rows pass as written. One seed, gains far above the
+  seed floor.
+- **Problem**: the clean val cannot tell a model that declares intent from a model that reads the ratio.
+  1. In the clean GT the type of an original relation is a function of the two lengths: equal is seam_equal, up to
+     1.10 is ease, from 1.10 is gather (D-027, GT ease r_max ≤ 0.10). A reader of the shown lengths with the GT's own
+     cut would score the same gains (ease 0.589 → 0.923, gather 0.451 → 0.937, split seams 0.758 → 0.970). Guard (a)
+     only excludes a 1.08 cut, which D-035 problem 1 already said.
+  2. On the carried gathers, where declaration and geometry disagree, the type alone moved toward the ratio:
+     gather→gather 152 → 132 of 162 (0.938 → 0.815, −12.3 pp), gather→ease 10 → 28. Guard (b) as the supervisor
+     worded it in D-035 is full recall (type and factor), which stayed level because the factor is right more often;
+     that wording hid the type movement. The pass stands as written; the movement is the pull the guard was built for.
+  3. Why it matters for the method: the solver and the sewability metric need the declaration to survive geometry
+     error. If the declared type follows the lengths shown, a seam that should be equal and is 5 mm off is declared
+     ease, passes the check, and the solver has nothing to correct. That is iron rule 1 broken through a learned
+     proxy, and it would only show on inputs whose lengths are not exact (generated geometry, D-002 perturbed input).
+     No F1 criterion so far tests that; f3ii and the E0 adapter never saw lengths, so E0's perturbed control does not
+     cover F1.
+- **Options**: (i) adopt F1 now and start the 3.5-day run; (ii) drop F1 and train on the sets as built; (iii) test
+  F1 on perturbed input first (inference only, about 4.5 h per adapter), and hedge with a perturbed-training arm.
+- **Decision**: (iii). D-036 rule 2 is amended: the training command waits for the ruling on this check (D-038).
+  1. **Perturbed check**. The 502 val ids, D-002 parameters as in E0 (seam error 2–10 mm, p_stitch 0.5, vertex noise
+     3 mm uniform, seed 0), targets unchanged, built with lengths for F1 and without for f3ii; the lengths come from
+     the perturbed geometry (data.py builds them from `geo_pat`, checked). Both adapters generate, graded paired
+     F1 − f3ii, view b. Criteria: (P1) seam_equal recall not more than 2 pp lower; (P2) overall precision and recall
+     each not more than 1 pp lower. Reported with n, no criterion: per-type recall; share of GT seam_equal stitches
+     predicted ease or gather, split by stitches with and without an injected seam error (meta.perturb_geometry),
+     both arms; schema rejection.
+  2. **Rule baseline (CPU only)**. Type from the shown lengths alone (equal within the 1 mm pass tolerance is
+     seam_equal, ratio up to 1.10 is ease, above is gather with r the ratio), graded by the same grader on the clean
+     and the perturbed val, original and carried relations separately. A reference row, never a system component
+     (iron rule 1); it bounds how much of F1 a ratio reader gets, and the paper needs it beside the model rows.
+  3. **Hedge arm F1p**, started without waiting for the check when a card is free: F1 with half of the 9,891 train
+     records perturbed (same parameters, targets unchanged, lengths from the perturbed geometry, the half chosen by
+     a hash of the id), seed 0, 930 steps. Judged on the perturbed val against f3ii by P1 and P2, and on the clean
+     val by overall precision and recall above f3ii; F1p − F1 on the clean val is reported.
+  4. **Outcomes**. F1 passes P1 and P2: F1 is adopted, the freeze sets are rebuilt with lengths, generator v1 trains.
+     F1 fails and F1p passes: the freeze train set is rebuilt with lengths and half perturbed, generator v1 trains
+     on that. Both fail: generator v1 trains with lengths off on the sets as built. Each step needs the supervisor's
+     go after the report.
+  5. **Report wording**. The sentence in §6 "where GT and the length threshold disagree, F1 follows GT 85 % of the
+     time" is replaced: the 85 % is against a 1.08 cut while the GT's own cut is 1.10, and the carried-gather type
+     numbers (0.938 → 0.815) go in the criteria table beside guard (b).
+  6. **Cards**. F1 on the perturbed val runs first (it is the deciding number); f3ii on the perturbed val and the
+     F1p training take the next free cards. GPU 2 is used for these inside the lead's booking once nvidia-smi shows
+     it free; the rules of D-036 3 and 5 apply to every job.
+- **Reason**: the check costs 5 to 20 hours against a 3.5-day run whose model would otherwise have to be retrained
+  if the solver stage finds the declaration follows the geometry. The 18 Dec gate has the slack. The result is also
+  a paper result either way: declaration robustness under geometry error is the evidence that declared intent
+  carries information the geometry does not.
+- **Lead item**: generator v1 starts 5 to 20 hours later than announced, and GPU 2 is in use for the check and F1p
+  in the meantime, so the booked window ends later by the same amount; the announcement is the lead's to update.
+- **Affected**: D-036 rule 2, reports/ablation_f1_val.md (§1 row, §6 sentence), a perturbed val build for the two
+  arms, ablation_grade (perturbed split rows, rule baseline), plan §4 (perturbed criteria P1, P2), worklog.
+- **Verification**: a report with P1 and P2 rows with n and paired intervals for F1 − f3ii on the perturbed val, the
+  seam_equal→ease shares by injected and not injected, the rule-baseline rows on both vals, and later the F1p rows;
+  the worklog shows no generator v1 command before D-038.
