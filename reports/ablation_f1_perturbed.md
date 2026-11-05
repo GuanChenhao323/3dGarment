@@ -15,8 +15,11 @@ generations running (§4).
   (data.py:572–574). In the data, record `garments_5000_0__default_body__rand_0ADI18HWRF` shows 431.2 / 419.8 mm
   on its first stitch where the clean record shows 431.7 / 431.7. The geometry text rounds every vertex to 1 mm, so
   lengths recomputed from the decoded text differ from the shown ones even on the clean val (first 40 records,
-  1,003 stitches: median 0.33, max 2.8 mm). On the perturbed val the same comparison gives median 0.46, p99 1.8,
-  max 18.8 mm; the tail is not yet traced.
+  1,003 stitches: median 0.33, max 2.8 mm). Over all 502 records and both edges of every stitch, lines, quads and
+  cubics stay within 1.3 mm on both vals. The tail is arcs only: clean p99 3.6, max 14.9 mm (28 of 1,748 arc edges
+  over 3 mm), perturbed p99 6.5, max 47.2 mm (43 over 3 mm). So the arc tokens of the geometry text lose length, on
+  clean input as well, and the shown length is the exact one. This is a geometry-text precision item for arcs,
+  independent of F1, not yet raised as a change.
 - Seam error index: `seam_errors[k]` is the shard pattern's stitch order, the geometry text sorts stitches, so the
   split below maps k to its edge pair by rendering the clean pattern with stitch k alone (all mapped). Moving the end
   vertex of one edge also moves the next edge of that panel, so "not injected" stitches can carry a length change
