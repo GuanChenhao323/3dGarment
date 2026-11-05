@@ -1205,3 +1205,23 @@ and one correction of the freeze criteria follow.
 - **Verification**: a report with P1 and P2 rows with n and paired intervals for F1 − f3ii on the perturbed val, the
   seam_equal→ease shares by injected and not injected, the rule-baseline rows on both vals, and later the F1p rows;
   the worklog shows no generator v1 command before D-038.
+- **Correction and additions (2026-11-04, rule baseline in reports/ablation_f1_perturbed.md, 69c34a0)**:
+  1. Problem 1 above overstated the case. The type is not a full function of the shown lengths in the clean GT: the
+     rule scores P = R 0.913, seam_equal 0.889, ease 0.843, gather 0.920, split seams 0.784, and 11 % of GT
+     seam_equal relations differ by more than 1 mm in clean geometry (the known GT census rate, 0.142 on 20k). So a
+     ratio reader gets most of F1's ease and gather gain but not all of F1: F1 is above the rule on seam_equal
+     (0.999 vs 0.889) and on carried relations, which a reader of lengths cannot do. The decision is unchanged,
+     because the rule falls to 0.424 (seam_equal 0.171) on the perturbed val and only the perturbed run shows where
+     F1 sits between the rule and f3ii.
+  2. Accepted as built: sets f1_pert / f3ii_pert, the injected split by rendering each stitch alone (columns read
+     "injected" and "not injected, noise and neighbour moves only"), the rule's ease r_max = ratio − 1 (a reference
+     row choice, stated in the report), F1p half by sha1 of the id (4,948 of 9,891), the card table.
+  3. The freeze sets with lengths may be built now as a separate output (CPU only, sft/freeze untouched), since two
+     of the three outcomes need them; this is preparation, not adoption.
+  4. New item, separate from F1: arc edges lose length in the geometry text (clean p99 3.6 mm, max 14.9 mm, 28 of
+     1,748 arc edges above 3 mm; lines, quads and cubics stay within 1.3 mm). The geometry text is also what a
+     generated pattern is decoded from, so a 3 mm seam check on decoded arcs is not reliable until this is fixed or
+     bounded. Before the 20 Nov freeze the executor reports the cause, the share of freeze garments with an arc edge
+     above 1 mm and above 3 mm, and options with their cost in tokens; the supervisor rules then. The F1 report's
+     sentence that the lengths add no information is reworded: the shown lengths are exact to 0.1 mm while the
+     vertex text is rounded to 1 mm and arcs lose more.

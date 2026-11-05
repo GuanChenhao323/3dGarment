@@ -86,8 +86,10 @@ F1.
 - Schema rejection 0.40 % (2 of 502) against f3ii 0.20 % (1), paired +0.20 [−0.40, +1.00] pp. Both F1 rejections are
   `gather_below_floor` (a gather factor under the schema floor); f3ii's one was `stitch_without_relation`.
 - Clean parse 0.942 (summary.json).
-- The lengths add no information the input lacked: the panel vertices already fix every edge length. F1 states them
-  next to the stitch so the model does not have to compute them.
+- The shown lengths are exact to 0.1 mm, taken from the full-precision geometry. The vertex text is rounded to 1 mm,
+  so lengths recomputed from it are off by up to about 1.3 mm on lines and curves, and by more on arcs (clean max
+  14.9 mm, reports/ablation_f1_perturbed.md §1). So F1 adds precision the vertex text does not carry, besides saving
+  the model the computation.
 - The clean val cannot separate declared intent from a ratio reader (D-037). In the clean GT the type of an original
   relation is a function of the two lengths (equal → seam_equal, up to 1.10 → ease, from 1.10 → gather), so a
   reader of the shown lengths with that 1.10 cut would score the same gains. Guard (a) uses a 1.08 cut and only

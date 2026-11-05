@@ -48,10 +48,15 @@ By provenance, view b:
 
 GT seam_equal relations given ease or gather by the rule:
 
-| set | injected stitches (n 5,246) | not injected (n 5,439) |
+| set | injected stitches (n 5,246) | not injected, noise and neighbour moves only (n 5,439) |
 |---|---|---|
 | clean | 0.109 | 0.113 |
 | perturbed | 0.897 | 0.762 |
+
+On clean input the rule gives 10.9 % (injected) and 11.3 % (not injected) of GT seam_equal relations ease or
+gather, because their shown lengths differ by more than 1 mm. That is the known clean-GT disagreement the census
+measures (0.142 of seams on the 20k build, D-003 requirement); the two agree in size, on different populations and
+counting units, not exactly.
 
 Reading: on clean input the rule already reaches ease 0.84 and gather 0.92 (F1 0.92 / 0.94), so most of F1's clean
 ease and gather gain is available to a ratio reader; F1 is above the rule overall (0.984 vs 0.913) mainly on
