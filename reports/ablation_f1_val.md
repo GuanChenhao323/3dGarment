@@ -91,8 +91,10 @@ F1.
   14.9 mm, reports/ablation_f1_perturbed.md §1). So F1 adds precision the vertex text does not carry, besides saving
   the model the computation.
 - The clean val cannot separate declared intent from a ratio reader (D-037). In the clean GT the type of an original
-  relation is a function of the two lengths (equal → seam_equal, up to 1.10 → ease, from 1.10 → gather), so a
-  reader of the shown lengths with that 1.10 cut would score the same gains. Guard (a) uses a 1.08 cut and only
+  relation mostly follows the two lengths (equal → seam_equal, up to 1.10 → ease, from 1.10 → gather), so a reader
+  of the shown lengths with that 1.10 cut gets most of the ease and gather gains (rule row: ease 0.843, gather
+  0.920). It does not get seam_equal (0.889, about 11 % of GT seam_equal stitches differ by more than 1 mm) or the
+  carried relations, where F1 is above it (D-037 correction). Guard (a) uses a 1.08 cut and only
   excludes a 1.08 reader. Whether F1's declaration survives geometry error is tested on the perturbed val (D-037,
   reports/ablation_f1_perturbed.md).
 - One seed only, as for every arm in this ablation. The F1 gains are 9 to 63 pp, against a seed floor of 0.7 to 3.0 pp
