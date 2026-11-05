@@ -1,8 +1,8 @@
 # F1 on perturbed input (D-037)
 
 D-037 tests whether F1's declared seam types survive geometry error. Clean val cannot show this: in the clean GT the
-type of an original relation is a function of the two shown lengths. Status: rule baseline done, F1 / f3ii / F1p
-generations running (§4).
+type of an original relation is a function of the two shown lengths. Status: F1, f3ii and F1p perturbed vals graded (§5);
+F1p clean val running (§4).
 
 ## 1. Sets
 
@@ -74,10 +74,67 @@ relations, injected or not, because 3 mm vertex noise alone breaks a 1 mm equali
 
 | job | card (visible / physical) | start (EST) | expected end (EST) |
 |---|---|---|---|
-| F1 adapter, perturbed val | 1 / GPU 2 | 4 Nov 20:15 | about 00:45, 5 Nov |
-| f3ii adapter, perturbed val | 1 / GPU 2, after F1 | about 00:45 | about 05:15 |
-| F1p training, 930 steps | 0 / GPU 1 | 4 Nov 20:15 | about 06:30, 5 Nov |
-| F1p perturbed val, then clean val | 0 / GPU 1 | about 06:30 | about 11:00, then about 15:30 |
+| F1 adapter, perturbed val | 1 / GPU 2 | 4 Nov 20:15 | 4 Nov 23:58 (done) |
+| f3ii adapter, perturbed val | 1 / GPU 2, after F1 | 23:58 | 5 Nov 02:58 (done) |
+| F1p training, 930 steps | 0 / GPU 1 | 4 Nov 20:15 | 5 Nov 06:30 (done) |
+| F1p perturbed val, then clean val | 0 / GPU 1 | 06:30, then 11:03 | 11:03, then about 15:35 |
 
 nvidia-smi before launch (20:13): visible 0 and 1 empty, 0 MiB; visible 2 28,312 MiB and visible 3 534 MiB used by
 processes that are not ours, left alone.
+
+## 5. Results on the perturbed val, view b (graded 5 Nov 11:55 EST)
+
+Paired differences against f3ii on the same 502 perturbed records, 95 % bootstrap intervals, pp.
+
+| row | rule | f3ii | F1 | F1 − f3ii | F1p | F1p − f3ii |
+|---|---|---|---|---|---|---|
+| (P1) seam_equal recall (n 10,685) | 0.171 | 0.966 | 0.866 | −10.05 [−11.60, −8.52] **fail** | 0.996 | +2.96 [+2.31, +3.64] pass |
+| (P2) precision | 0.424 | 0.845 | 0.813 | −3.20 [−4.97, −1.46] **fail** | 0.954 | +10.97 [+9.68, +12.27] pass |
+| (P2) recall | 0.424 | 0.721 | 0.723 | +0.25 [−1.57, +2.08] pass | 0.956 | +23.55 [+22.00, +25.17] pass |
+| ease recall (n 1,143) | 0.323 | 0.570 | 0.293 | −27.65 [−35.13, −19.92] | 0.683 | +11.37 [+5.15, +17.69] |
+| gather recall (n 2,352) | 0.729 | 0.392 | 0.663 | +27.04 [+21.00, +33.32] | 0.872 | +47.96 [+42.41, +53.56] |
+| mirror recall (n 1,285) | 1.0 (copied) | 0.114 | 0.732 | +61.87 | 0.997 | +88.33 |
+| dimension recall (n 2,232) | 1.0 (copied) | 0.300 | 0.306 | +0.54 | 0.968 | +66.76 |
+| dart recall (n 141) | 1.0 (copied) | 0.993 | 0.929 | −6.38 | 1.000 | +0.71 |
+| gather ≤ 3 mm share | 0.988 | 0.182 | 0.618 | +43.60 | 0.461 | +27.91 |
+| split seams size ≥ 2 all correct | 0.199 | 0.709 | 0.673 | −3.69 [−6.57, −0.79] | 0.918 | +20.86 |
+| schema rejection | 0 | 0.026 | 0.379 | +35.26 [+30.68, +39.64] | 0.008 | −1.79 [−3.39, −0.40] |
+| clean parse | | 0.930 | 0.590 | | 0.936 | |
+
+Rejection reasons: f3ii stitch_without_relation 4, edge_in_two_relations 10; F1 stitch_without_relation 116,
+edge_in_two_relations 117, gather_below_floor 7 (grammar failure on 4 of 502); F1p edge_in_two_relations 2,
+gather_below_floor 2.
+
+GT seam_equal relations predicted ease or gather (none = no relation on that edge pair):
+
+| arm | injected (n 5,246): ease / gather / none | not injected, noise and neighbour moves only (n 5,439): ease / gather / none |
+|---|---|---|
+| rule | 0.715 / 0.183 / 0 | 0.680 / 0.083 / 0 |
+| f3ii | 0.007 / 0.028 / 0.000 | 0.007 / 0.023 / 0.005 |
+| F1 | 0.101 / 0.054 / 0.026 | 0.078 / 0.033 / 0.018 |
+| F1p | 0.004 / 0.000 / 0 | 0.005 / 0.000 / 0 |
+
+By provenance (recall): original seam_equal f3ii 0.966, F1 0.866, F1p 0.996; carried gather (n 162) f3ii 0.265,
+F1 0.185, F1p 0.259; carried ease (n 15) f3ii 0.133, F1 0, F1p 0.
+
+F1p − F1 on the perturbed val: P +14.17 [+13.07, +15.25], R +23.30 [+22.04, +24.42], seam_equal +13.01
+[+11.55, +14.48], rejection −37.05 pp.
+
+Reading:
+- F1 fails P1 and P2 precision. Shown lengths that disagree are followed into ease and gather on 15 % of injected
+  and 11 % of not-injected GT seam_equal stitches, against 3 % for f3ii. On top of that, 38 % of F1's records are
+  rejected by the schema, mostly a stitch left without a relation or an edge given two. F1 sits between the rule and
+  f3ii on seam_equal, which is the behaviour D-037 was built to catch.
+- F1p passes P1 and P2 on this val. It keeps seam_equal through the perturbation (0.4 % turned into ease), and
+  the half of its training records with perturbed input taught it to declare mirror and dimension under noise
+  as well, where f3ii drops to 0.11 and 0.30. Those two types inflate its overall P and R gains, so the seam rows are
+  the fair comparison: seam_equal +2.96, ease +11.37, gather +47.96 pp.
+- F1p is still lower than the rule's ceiling on the gather factor (≤ 3 mm share 0.461): under perturbation the
+  exact factor is not recoverable from the shown lengths, and F1p does not copy them.
+- F1p clean val: §4, generation running. The clean criterion (overall P and R above f3ii) and F1p − F1 clean are
+  still to come.
+- f3ii's own mirror (0.114) and dimension (0.300) recall fall on perturbed input, so the E0-style perturbed
+  numbers for every arm trained on clean input only are low there; this is a property of clean training, not of F1.
+
+Training: F1p 930 steps on visible 0 (physical GPU 1), 20:15–06:30 EST, 36,912 s; clean-val loss 0.00566 at the end
+(F1 0.00508).
