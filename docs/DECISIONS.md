@@ -1225,3 +1225,57 @@ and one correction of the freeze criteria follow.
      above 1 mm and above 3 mm, and options with their cost in tokens; the supervisor rules then. The F1 report's
      sentence that the lengths add no information is reworded: the shown lengths are exact to 0.1 mm while the
      vertex text is rounded to 1 mm and arcs lose more.
+
+## D-038 F1 as trained is rejected; the F1p recipe (lengths shown, half of train perturbed) becomes the freeze build if its clean val holds
+- **Date**: 2026-11-05 (reports/ablation_f1_perturbed.md §5, 807a19d; graded 11:55 EST; F1p clean val due 15:35 EST).
+- **Numbers checked**: perturbed val, 502 records, view b, paired against f3ii. Rule / f3ii / F1 / F1p:
+  seam_equal recall 0.171 / 0.966 / 0.866 / 0.996 (n 10,685); precision 0.424 / 0.845 / 0.813 / 0.954; recall
+  0.424 / 0.721 / 0.723 / 0.956; ease 0.323 / 0.570 / 0.293 / 0.683; gather 0.729 / 0.392 / 0.663 / 0.872; split
+  seams 0.199 / 0.709 / 0.673 / 0.918; schema rejection 0 / 2.6 % / 37.9 % / 0.8 %. GT seam_equal turned into ease on
+  injected stitches: rule 0.715, f3ii 0.007, F1 0.101, F1p 0.004. The rows are consistent with the clean F1 report
+  and with the rule baseline of 69c34a0. The mirror and dimension rows (f3ii 0.114 / 0.300, F1p 0.997 / 0.968) need
+  no leak to explain: the dimension tolerance is max(10 mm, 5 %), wider than the noise, so f3ii loses them by not
+  declaring them once exact symmetry and round values are gone, and F1p learned to declare them under noise.
+- **Problem**: which input recipe the freeze build and generator v1 use, given that F1 followed the shown lengths.
+- **Decision**:
+  1. **F1 as trained is not adopted.** It fails P1 (−10.05 [−11.60, −8.52] pp) and P2 precision (−3.20 [−4.97,
+     −1.46]), and 38 % of its perturbed outputs are schema rejections. Shown lengths without perturbed training make
+     the declaration follow the geometry, which is iron rule 1 broken through a learned proxy.
+  2. **F1p passes P1 and P2** (seam_equal +2.96 [+2.31, +3.64], precision +10.97, recall +23.55 against f3ii). Its
+     overall gains are inflated by mirror and dimension, where f3ii collapses under noise; the seam rows are the
+     comparison that counts (seam_equal +2.96, ease +11.37, gather +47.96, split seams +20.86 pp).
+  3. **Clean criterion, set before the numbers**: on the clean val, view b, F1p overall precision and recall each
+     above f3ii (0.891 / 0.891), seam_equal recall not more than 1 pp below f3ii (0.985), schema rejection not above
+     2 %. F1p − F1 clean is reported, no criterion.
+  4. **Conditional go (amends D-037 outcome rule 4)**: if every item of 3 holds, the recipe is adopted without a
+     further message from the supervisor: freeze train set = lengths shown, half of the records perturbed with the
+     D-002 parameters (half by sha1 of the id as in F1p, targets unchanged, lengths from the perturbed geometry),
+     clean val for the loss; generator v1 trains on it on the booked card under D-036 rules 1, 3, 4, 5, and the
+     executor reports the numbers and the start. If any item fails, nothing starts and the supervisor rules. Reason
+     for the conditional form: the app restart cost 12 hours of an idle booked card last night; the criteria are
+     numeric and fixed here.
+  5. **Preparation now, CPU only**: the perturbed freeze build with lengths and the half mix, as separate outputs
+     (sft/freeze and sft/freeze_len untouched); perturbed builds with lengths of val, test and both probe sets, same
+     ids and targets, for evaluation.
+  6. **Evaluation of generator v1**: the 500-record val subset on clean and on perturbed input; from the freeze on,
+     test and probe numbers are reported on both. The data card states the perturbation parameters and the half.
+  7. **Diagnostics, not blocking, on a free card after the clean val**: (a) gather factor error against the GT
+     factor, in mm on the clean short side, for all arms on the perturbed val; the existing "gather ≤ 3 mm share" is
+     measured against the shown geometry, where copying the shown ratio scores 0.988 by construction, so on perturbed
+     input it is relabelled and not read as quality; (b) the carried-gather type row for F1p, clean and perturbed;
+     (c) one out-of-distribution noise setting for F1p and f3ii (gaussian vertex noise, bound 5 mm, seam error
+     10–20 mm), since F1p was tested on the noise it was trained on; (d) one line on whether f3ii's mirror and
+     dimension losses are relations not emitted or wrong values.
+- **Reason**: the perturbed val orders the four readers as the method predicts: a ratio rule loses the declaration
+  (0.171), lengths alone pull the model toward the rule (0.866), no lengths keeps it (0.966), lengths with perturbed
+  training keeps it and gains on ease, gather and split seams (0.996). This is the evidence that the declared
+  intent carries information the geometry does not, and it is a paper result (rule row, F1 row and F1p row
+  together), not only an ablation outcome.
+- **Lead item**: generator v1 starts about 20 hours later than first announced (earliest about 16:00–17:00 EST
+  5 Nov), runs 64–72 h, then two val generations of 3–4 h; the booked card is in use until about the evening of
+  8 Nov Pacific. The announcement is the lead's to update.
+- **Affected**: freeze SFT build and its config, docs/data_card_freeze.md, plan §4 (F1 closed, F1p adopted or not),
+  reports/ablation_f1_perturbed.md (clean rows, relabelled gather row), worklog, D-037 outcome rule.
+- **Verification**: the report shows the four clean rows of 3 with paired intervals; the worklog shows the half-mix
+  build counts (ids and targets identical to sft/freeze), the nvidia-smi check, the start time and the first steps
+  at 35–39 s; no generator v1 command exists if any clean row fails.
