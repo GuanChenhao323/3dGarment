@@ -18,6 +18,11 @@ Paired differences are F1 minus the other arm, with 95 % paired bootstrap interv
 | overall recall | not > 1 pp lower | 0.891 | 0.985 | +9.42 [+8.46, +10.40] | pass |
 | guard (a), GT ease with ratio > 1.08, recall | not > 5 pp lower | 0.553 (n 161) | 0.851 (n 161) | +29.81 [+16.40, +43.25] | pass |
 | guard (b), carried gather recall | not > 5 pp lower | 0.327 (n 162) | 0.340 (n 162) | +1.23 (level) | pass |
+| carried gather, type kept gather (no criterion, D-037) | | 0.938 (152 / 162) | 0.815 (132 / 162) | −12.3 (level) | signal |
+
+Guard (b) is full recall (type and factor). It stayed level because the factor is right more often, while the type
+alone moved toward the length ratio on the carried gathers, where declaration and geometry disagree (gather→ease
+10 → 28). D-037 keeps the pass as written and treats the type movement as the signal the guard was built for.
 
 The same rows in view a: precision 0.882 → 0.976 (+9.35 [+8.39, +10.33]), recall 0.896 → 0.992 (+9.55 [+8.59,
 +10.56]), gather ≤ 3 mm share 0.324 → 0.973 (+64.96 [+60.86, +68.87]), guard (a) 0.597 → 0.919 (n 149, +32.21
@@ -82,7 +87,11 @@ F1.
   `gather_below_floor` (a gather factor under the schema floor); f3ii's one was `stitch_without_relation`.
 - Clean parse 0.942 (summary.json).
 - The lengths add no information the input lacked: the panel vertices already fix every edge length. F1 states them
-  next to the stitch so the model does not have to compute them. The type is still the declared intent (iron rule 1):
-  where GT and the length threshold disagree, F1 follows GT 85 % of the time (view b).
+  next to the stitch so the model does not have to compute them.
+- The clean val cannot separate declared intent from a ratio reader (D-037). In the clean GT the type of an original
+  relation is a function of the two lengths (equal → seam_equal, up to 1.10 → ease, from 1.10 → gather), so a
+  reader of the shown lengths with that 1.10 cut would score the same gains. Guard (a) uses a 1.08 cut and only
+  excludes a 1.08 reader. Whether F1's declaration survives geometry error is tested on the perturbed val (D-037,
+  reports/ablation_f1_perturbed.md).
 - One seed only, as for every arm in this ablation. The F1 gains are 9 to 63 pp, against a seed floor of 0.7 to 3.0 pp
   (s1 − s0, view b).
