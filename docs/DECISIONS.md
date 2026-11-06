@@ -1324,3 +1324,40 @@ and one correction of the freeze criteria follow.
   possibly the freeze mix and docs/data_card_freeze.md.
 - **Verification**: S1 row with n and a paired interval for F1p − f3ii on the injected seam_equal stitches; the
   worklog shows the run untouched until the ruling.
+
+## D-040 S1 passes: generator v1 continues on freeze_mix, no third part; sparse injection becomes the third evaluation condition
+- **Date**: 2026-11-05 (executor's sparse-test numbers, 21:52 EST; formal paired row due when f3ii finishes).
+- **Numbers checked**: sparse val, 502 records, 1,440 injected stitches, 1,066 of them GT seam_equal. F1p predicts
+  ease or gather on 8 of 1,066 (0.75 %; 2–5 mm 0.54 %, 5–10 mm 0.86 %), neighbour edges 0.36 %, untouched 0.10 %; the
+  rule 86.9 % on injected. Since f3ii's share cannot be below 0, F1p − f3ii is at most +0.75 pp, so S1 (not more
+  than +5 pp) holds whatever f3ii shows. F1p on this set: P 0.977, R 0.978, seam_equal 0.998, ease 0.882, gather
+  0.914, split seams 0.952, rejection 6 of 502. Carried gather on this set: kept 110, gather→ease 50, the same as
+  clean (108 / 52).
+- **Decision**:
+  1. S1 passes. Generator v1 continues on sft/freeze_mix as started; no stop, no third part. The formal paired row
+     goes into the report when f3ii and F1 finish, as a record.
+  2. The carried-gather cost of D-039 stands unchanged and is now located: it follows the geometry of the carried
+     stitch itself and does not spread to seams with injected errors. It stays a stated cost in the report and the
+     paper (2.2 % of gathers declared ease on exact input).
+  3. From the freeze on, generator numbers are reported on three input conditions with the same ids and targets:
+     clean, perturbed (D-002 parameters), sparse injection (D-039 parameters). Generator v1's 500-record val subset
+     is generated on all three after training; test and probes likewise at the 22 Jan numbers.
+  4. The sparse train split of sft/freeze_sparse was built for a remix that is not needed; after the formal S1 row
+     is committed and a reference check, the executor may delete that train split only. Its val, test and probe
+     splits are kept as evaluation sets. sft/freeze, freeze_len and freeze_pert stay until the 20 Nov build is
+     verified.
+  5. While generator v1 trains, CPU builds must not slow it (steps near 250 ran at up to 95 s during the builds):
+     heavy CPU jobs run with reduced priority or core count, the executor's choice of means.
+  6. Claim boundary noted for the paper: the declaration holds under uniform noise and under isolated seam errors
+     within GarmentCode's design space; the unseen-design probes are the first test outside the training designs,
+     and nothing here speaks for patterns from other sources.
+- **Reason**: the test that could have forced a retrain is passed with a margin that does not depend on the
+  reference arm. The four readers are now ordered on three conditions, which is the paper's evidence for declared
+  intent.
+- **Lead item**: the run ends about 8 Nov 18:00–19:00 EST (15:00–16:00 Pacific), later than first estimated because
+  of the slowed steps; with the three val generations the booked card is in use until about the morning of 9 Nov
+  Pacific.
+- **Affected**: reports/ablation_f1_perturbed.md §8, plan §4 (S1 closed), docs/data_card_freeze.md (three conditions),
+  worklog.
+- **Verification**: the S1 paired row with n and interval in §8; the worklog shows the run untouched and the three
+  val generations after training.

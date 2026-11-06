@@ -38,3 +38,35 @@
 - Mixed-type rules: ease + seam_equal 9,175, gather + seam_equal 5,116, from GarmentCode's per-section declarations.
 - Scope sentence: split vertices are GarmentCode length-fraction placements. geo2con receives them in the input
   geometry; img2pat must produce them.
+
+## 4. Input conditions and the generator v1 training mix (D-038, D-039, D-040)
+- Every geo2con input stitch carries both edge arc lengths in mm, exact to 0.1 mm from the input geometry
+  (`stitch_lengths_in_input`, F1). The vertex text stays rounded to 1 mm. Targets are identical record by record to
+  `sft/freeze`.
+- Three input conditions, the same ids and targets in every split and both probes; only the input geometry differs,
+  never the target:
+
+| condition | set | input geometry | records perturbed |
+|---|---|---|---|
+| clean | `sft/freeze_len` | the shard pattern | none |
+| perturbed (D-002) | `sft/freeze_pert` | seam error 2–10 mm on each stitch with p 0.5 (at least one), vertex and control point noise U[−3, 3] mm | all |
+| sparse (D-039) | `sft/freeze_sparse` | seam error 2–10 mm on each stitch with p 0.1 (at least one), no vertex noise | all |
+
+  Seed 0, seeded per sample id, so a record gets the same perturbation in every build. The perturbation record is in
+  `meta.perturb_geometry`; its seam error index is the shard pattern's stitch order. The shown lengths are those of
+  the perturbed geometry.
+- Generator v1 trains on `sft/freeze_mix` (211,374 records): a record's input is taken from `freeze_pert` when the
+  first hex digit of sha1(id) is odd (105,748), otherwise from `freeze_len` (105,626). Val loss is on the clean val.
+  The sparse condition is evaluation only; its train split is not used.
+- Generator numbers are reported on all three conditions: the 500-record val subset after training, test and probes
+  at the 22 Jan numbers.
+- Known costs, stated with the numbers (reports/ablation_f1_perturbed.md §6, §8):
+  - On exact input the recipe declares ease on about a third of the carried gathers (52 of 162 on the F1p ablation
+    val, 2.2 % of the val gathers). Carried relations are the dataset's own declared-versus-measured disagreements.
+    The cost follows the carried stitch's own geometry and does not spread to seams with injected errors (sparse
+    condition, 8 of 1,066 injected seam_equal stitches declared ease).
+  - Arc tokens of the vertex text lose length near chord = 2r (clean val max 14.9 mm, arcs only); the shown length is
+    exact. This is open as the arc item.
+- Claim boundary: the declaration is tested under uniform noise and under isolated seam errors within GarmentCode's
+  design space. The unseen-design probe is the first test outside the training designs; nothing here speaks for
+  patterns from other sources.

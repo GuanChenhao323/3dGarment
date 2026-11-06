@@ -186,7 +186,7 @@ only if (a) fails the half-correct-type criterion. Each is graded as declared.
 - **Sparse injection (D-039, on the adopted F1p recipe)**: the 502 val ids, vertex noise 0, seam error 2–10 mm on
   each stitch with probability 0.1 (at least one), seed 0, targets unchanged, lengths from the injected geometry.
   (S1) On the injected GT seam_equal stitches, the share predicted ease or gather by F1p is not more than 5 pp above
-  f3ii's, paired interval. Results in reports/ablation_f1_perturbed.md §8.
+  f3ii's, paired interval. Results in reports/ablation_f1_perturbed.md §8. Passed (D-040): F1p 8 of 1,066 (0.75 %).
 - **GPU-h**: about 14.
 - **If skipped**: gather stays the weakest type (full recall 0.38). The freeze decides between a quantised r
   vocabulary and the free numeric r without evidence. The r distribution (1,237 distinct values) already argues
