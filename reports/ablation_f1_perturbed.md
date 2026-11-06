@@ -79,7 +79,8 @@ relations, injected or not, because 3 mm vertex noise alone breaks a 1 mm equali
 | F1p training, 930 steps | 0 / GPU 1 | 4 Nov 20:15 | 5 Nov 06:30 (done) |
 | F1p perturbed val, then clean val | 0 / GPU 1 | 06:30, then 11:03 | 11:03, then 15:35 (done) |
 | generator v1 (D-038), 6,606 steps | 1 / GPU 2 | 5 Nov 15:41 | 8 Nov about 18:00 to 19:00 (step 538 at 21:52, about 40 s per step) |
-| sparse val builds (CPU), then F1p, f3ii, F1 sparse val (D-039) | 0 / GPU 1 | 15:47, F1p 15:51, f3ii 20:24 | F1p 20:24 (done), f3ii about 01:00, F1 about 05:30 |
+| sparse val builds (CPU), then F1p, f3ii, F1 sparse val (D-039) | 0 / GPU 1 | 15:47, F1p 15:51, f3ii 20:24, F1 00:30 | F1p 20:24, f3ii 00:30 (done), F1 about 05:00 |
+| diagnostic (c) builds (CPU, nice 19), then F1p, f3ii | 0 / GPU 1, after F1 sparse | 5 Nov 22:02 | 6 Nov about 14:00 |
 | sparse freeze build with lengths, CPU only, no mix (D-039 item 4) | CPU | 5 Nov 15:47 | done, check passed |
 
 nvidia-smi before launch (20:13): visible 0 and 1 empty, 0 MiB; visible 2 28,312 MiB and visible 3 534 MiB used by
@@ -219,19 +220,38 @@ F1p graded 5 Nov 21:55 EST (generation 15:51–20:24). GT seam_equal predicted e
 
 | class | n | rule | F1p | f3ii | F1 |
 |---|---|---|---|---|---|
-| injected | 1,066 | 0.680 / 0.189 / 0 | 0.008 / 0 / 0 | pending | pending |
-| injected 2–5 mm | 371 | 0.800 / 0.073 / 0 | 0.005 / 0 / 0 | | |
-| injected 5–10 mm | 695 | 0.616 / 0.250 / 0 | 0.009 / 0 / 0 | | |
-| neighbour moved | 558 | 0.522 / 0.102 / 0 | 0.004 / 0 / 0.002 | | |
-| untouched | 9,061 | 0.100 / 0.011 / 0 | 0.001 / 0 / 0.000 | | |
+| injected | 1,066 | 0.680 / 0.189 / 0 | 0.008 / 0 / 0 | 0.003 / 0.011 / 0 | pending |
+| injected 2–5 mm | 371 | 0.800 / 0.073 / 0 | 0.005 / 0 / 0 | 0.003 / 0.013 / 0 | |
+| injected 5–10 mm | 695 | 0.616 / 0.250 / 0 | 0.009 / 0 / 0 | 0.003 / 0.010 / 0 | |
+| neighbour moved | 558 | 0.522 / 0.102 / 0 | 0.004 / 0 / 0.002 | 0.002 / 0.007 / 0 | |
+| untouched | 9,061 | 0.100 / 0.011 / 0 | 0.001 / 0 / 0.000 | 0.003 / 0.011 / 0 | |
 
 F1p gives 8 of 1,066 injected seam_equal stitches ease (0.75 %), none gather. A share is not negative, so F1p − f3ii
-is at most +0.75 pp and (S1, ≤ +5 pp) holds whatever f3ii shows; the paired row follows with f3ii.
+is at most +0.75 pp and (S1, ≤ +5 pp) holds whatever f3ii shows (D-040).
+
+(S1) paired, F1p − f3ii, share predicted ease or gather, 95 % record bootstrap (graded 6 Nov 00:35 EST, f3ii
+generated 20:24–00:30):
+
+| class | n | f3ii | F1p | F1p − f3ii [95 % CI] |
+|---|---|---|---|---|
+| injected | 1,066 | 0.0141 | 0.0075 | −0.66 [−1.79, +0.39] **pass** (≤ +5) |
+| injected 2–5 mm | 371 | 0.0162 | 0.0054 | −1.08 [−2.99, +0.29] |
+| injected 5–10 mm | 695 | 0.0129 | 0.0086 | −0.43 [−1.53, +0.83] |
+| neighbour moved | 558 | 0.0090 | 0.0036 | −0.54 [−1.69, +0.50] |
+| untouched | 9,061 | 0.0147 | 0.0010 | −1.37 [−1.93, −0.86] |
+
+f3ii's share is the same on injected and untouched seams (1.4 % and 1.5 %), so it does not react to the injected
+error, and F1p is at or below it in every class. Neither arm reads the injected length difference as ease or gather;
+the rule reads 87 % of them so.
 
 Overall, view b (`sft/f3ii_sparse`): rule P = R 0.842, seam_equal 0.787, ease 0.749, gather 0.889. F1p P 0.977,
 R 0.978; seam_equal 0.998, ease 0.882, gather 0.914, mirror 0.995, dimension 0.985, dart 1.0; gather ≤ 3 mm share
 0.858; split seams size ≥ 2 all correct 0.952; schema rejection 1.2 % (6 of 502: stitch_without_relation 4,
-edge_in_two_relations 2); clean parse 0.934.
+edge_in_two_relations 2); clean parse 0.934. f3ii P 0.889, R 0.881; seam_equal 0.986, ease 0.584, gather 0.447,
+mirror 0.887, dimension 0.974, dart 1.0; gather ≤ 3 mm share 0.286; split seams size ≥ 2 0.755; rejection 0.6 %
+(3 of 502); clean parse 0.936. F1p − f3ii, view b: P +8.77 [+7.85, +9.72], R +9.71 [+8.80, +10.64], seam_equal
++1.24 [+0.71, +1.78], ease +29.83 [+24.19, +35.76], gather +46.64 [+41.68, +51.56], rejection +0.60 [−0.60, +1.79],
+split seams size ≥ 2 +19.76 [+17.67, +21.96] pp. f3ii keeps 150 of 162 carried gathers as gather.
 
 Carried gather on this set (n 162): F1p keeps gather on 110, gather→ease 50, full recall 0.216, the same as on the
 clean val (108, 52, 0.210). The sparse errors elsewhere in a garment do not change it: F1p keeps the declared type
