@@ -220,11 +220,11 @@ F1p graded 5 Nov 21:55 EST (generation 15:51–20:24). GT seam_equal predicted e
 
 | class | n | rule | F1p | f3ii | F1 |
 |---|---|---|---|---|---|
-| injected | 1,066 | 0.680 / 0.189 / 0 | 0.008 / 0 / 0 | 0.003 / 0.011 / 0 | pending |
-| injected 2–5 mm | 371 | 0.800 / 0.073 / 0 | 0.005 / 0 / 0 | 0.003 / 0.013 / 0 | |
-| injected 5–10 mm | 695 | 0.616 / 0.250 / 0 | 0.009 / 0 / 0 | 0.003 / 0.010 / 0 | |
-| neighbour moved | 558 | 0.522 / 0.102 / 0 | 0.004 / 0 / 0.002 | 0.002 / 0.007 / 0 | |
-| untouched | 9,061 | 0.100 / 0.011 / 0 | 0.001 / 0 / 0.000 | 0.003 / 0.011 / 0 | |
+| injected | 1,066 | 0.680 / 0.189 / 0 | 0.008 / 0 / 0 | 0.003 / 0.011 / 0 | 0.105 / 0.039 / 0.049 |
+| injected 2–5 mm | 371 | 0.800 / 0.073 / 0 | 0.005 / 0 / 0 | 0.003 / 0.013 / 0 |0.089 / 0.030 / 0.024 |
+| injected 5–10 mm | 695 | 0.616 / 0.250 / 0 | 0.009 / 0 / 0 | 0.003 / 0.010 / 0 |0.114 / 0.045 / 0.062 |
+| neighbour moved | 558 | 0.522 / 0.102 / 0 | 0.004 / 0 / 0.002 | 0.002 / 0.007 / 0 |0.066 / 0.020 / 0.023 |
+| untouched | 9,061 | 0.100 / 0.011 / 0 | 0.001 / 0 / 0.000 | 0.003 / 0.011 / 0 |0.010 / 0.003 / 0.001 |
 
 F1p gives 8 of 1,066 injected seam_equal stitches ease (0.75 %), none gather. A share is not negative, so F1p − f3ii
 is at most +0.75 pp and (S1, ≤ +5 pp) holds whatever f3ii shows (D-040).
@@ -256,3 +256,27 @@ split seams size ≥ 2 +19.76 [+17.67, +21.96] pp. f3ii keeps 150 of 162 carried
 Carried gather on this set (n 162): F1p keeps gather on 110, gather→ease 50, full recall 0.216, the same as on the
 clean val (108, 52, 0.210). The sparse errors elsewhere in a garment do not change it: F1p keeps the declared type
 on the injected seams and follows the exact shown ratio on the carried gathers alike.
+
+F1 (clean lengths only, no perturbed training) graded 6 Nov 05:10 EST (generation 00:30–05:06), the same paired
+bootstrap against f3ii, share predicted ease or gather:
+
+| class | n | f3ii | F1 | F1 − f3ii [95 % CI] |
+|---|---|---|---|---|
+| injected | 1,066 | 0.0141 | 0.1445 | +13.04 [+10.55, +15.57] |
+| injected 2–5 mm | 371 | 0.0162 | 0.1186 | +10.24 [+6.65, +13.74] |
+| injected 5–10 mm | 695 | 0.0129 | 0.1583 | +14.53 [+11.71, +17.60] |
+| neighbour moved | 558 | 0.0090 | 0.0860 | +7.71 [+4.92, +10.48] |
+| untouched | 9,061 | 0.0147 | 0.0130 | −0.17 [−0.96, +0.62] |
+
+F1 is the arm the perturbation was added against, and it shows the failure (S1) guards. On untouched seams it is level
+with f3ii; on injected seams it gives 14.5 % ease or gather, rising with the error size, and a further 4.9 % are left
+without a relation. Neighbour edges moved by an injection are pulled along (8.6 %). F1 would not pass (S1); F1p,
+trained with half its inputs perturbed, removes the effect (0.75 %).
+
+Overall, view b: F1 P 0.956, R 0.947; seam_equal 0.966, ease 0.842, gather 0.889, mirror 0.945, dimension 0.966,
+dart 1.0; gather ≤ 3 mm share 0.847; split seams size ≥ 2 all correct 0.896; schema rejection 13.9 % (70 of 502;
+reasons stitch_without_relation 55, edge_in_two_relations 23, gather_below_floor 4). F1 − f3ii, view b: P +6.73
+[+5.57, +7.89], R +6.60 [+5.46, +7.75], seam_equal −2.00 [−2.87, −1.14], ease +25.81 [+18.69, +32.69], gather +44.22
+[+38.94, +49.47], rejection +13.35 [+10.16, +16.33], split seams size ≥ 2 +14.10 [+11.66, +16.55] pp. Carried gather:
+F1 keeps 108 of 162, gather→ease 54. The high rejection is the injected length differences breaking the relation
+structure; F1p's rejection on the same set is 1.2 %.
