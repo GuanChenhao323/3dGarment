@@ -78,7 +78,7 @@ relations, injected or not, because 3 mm vertex noise alone breaks a 1 mm equali
 | f3ii adapter, perturbed val | 1 / GPU 2, after F1 | 23:58 | 5 Nov 02:58 (done) |
 | F1p training, 930 steps | 0 / GPU 1 | 4 Nov 20:15 | 5 Nov 06:30 (done) |
 | F1p perturbed val, then clean val | 0 / GPU 1 | 06:30, then 11:03 | 11:03, then 15:35 (done) |
-| generator v1 (D-038), 6,606 steps | 1 / GPU 2 | 5 Nov 15:41 | 8 Nov about 18:00 to 19:00 (step 538 at 21:52, about 40 s per step) |
+| generator v1 (D-038), 6,606 steps | 1 / GPU 2 | 5 Nov 15:41 | 8 Nov about 22:00 to 24:00 (step 2,936 at 7 Nov 02:18, about 43 s per step) |
 | sparse val builds (CPU), then F1p, f3ii, F1 sparse val (D-039) | 0 / GPU 1 | 15:47, F1p 15:51, f3ii 20:24, F1 00:30 | F1p 20:24, f3ii 00:30 (done), F1 about 05:00 |
 | diagnostic (c) builds (CPU, nice 19), then F1p, f3ii | 0 / GPU 1, after F1 sparse | 5 Nov 22:02, F1p 6 Nov 05:08, f3ii 09:47 | F1p 09:47, f3ii 12:43 (done) |
 | sparse freeze build with lengths, CPU only, no mix (D-039 item 4) | CPU | 5 Nov 15:47 | done, check passed |
