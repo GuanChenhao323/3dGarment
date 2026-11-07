@@ -65,6 +65,9 @@
     val, 2.2 % of the val gathers). Carried relations are the dataset's own declared-versus-measured disagreements.
     The cost follows the carried stitch's own geometry and does not spread to seams with injected errors (sparse
     condition, 8 of 1,066 injected seam_equal stitches declared ease).
+  - Beyond the trained band (diagnostic (c), D-041: Gaussian vertex noise bounded at 5 mm, seam error 10–20 mm) the
+    F1p recipe declares ease or gather on 3.0 % of injected GT seam_equal stitches against f3ii's 3.4 %, and its
+    seam_equal gain over f3ii is +0.87 [−0.17, +1.84] pp, not separable from zero (ablation §5).
   - Arc tokens of the vertex text lose length near chord = 2r (clean val max 14.9 mm, arcs only); the shown length is
     exact. This is open as the arc item.
 - Claim boundary: the declaration is tested under uniform noise and under isolated seam errors within GarmentCode's

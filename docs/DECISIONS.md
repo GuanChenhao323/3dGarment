@@ -1361,3 +1361,45 @@ and one correction of the freeze criteria follow.
   worklog.
 - **Verification**: the S1 paired row with n and interval in §8; the worklog shows the run untouched and the three
   val generations after training.
+
+## D-041 Large-noise diagnostic is a boundary row, not a reason to widen the training noise; the robustness claim is stated for the trained noise band
+- **Date**: 2026-11-06 (executor's diagnostic (c) numbers, graded 7 Nov 02:15 EST, commit 6315744).
+- **Numbers checked**: Gaussian vertex noise sigma 2.5 mm bounded at 5 mm, seam error 10–20 mm on each stitch with
+  p 0.5, same 502 ids and targets. F1p − f3ii paired, view b: P +8.18 [+6.85, +9.63], R +20.98, seam_equal +0.87
+  [−0.17, +1.84] (was +2.96 on the D-002 perturbed val), ease −1.84 [−7.44, +3.59], gather +35.46, mirror 0.988 vs
+  0.069, dimension 0.948 vs 0.207, split seams +14.32, rejection +0.60 [−1.00, +2.19]. Injected GT seam_equal
+  predicted ease or gather: F1p 3.0 % (0.4 % at 2–10 mm), f3ii 3.4 %. Carried gather kept 127 of 162 (f3ii 146).
+  No criterion was set for (c); nothing in these rows is below f3ii with an interval clear of zero.
+- **Problem**: at about twice the training noise the seam advantage of the perturbed training is no longer separable
+  from the no-lengths arm, while the gather, mirror and dimension gains hold. The question is whether this changes
+  the freeze recipe or only the wording of the claim.
+- **Options**: (a) widen the perturbation band in the freeze_mix recipe before 20 Nov; (b) keep the recipe and
+  state the robustness claim for the trained band, reporting (c) as a boundary row; (c) add (c) as a fourth
+  standing evaluation condition.
+- **Decision**:
+  1. (b). The freeze recipe stays as D-038 fixed it (seam error 2–10 mm, vertex noise 3 mm, half of train). No
+     retrain and no change to the generator v1 run. Widening the band would be a new recipe decided on one
+     diagnostic without a criterion, and the run on the booked card is already past its midpoint.
+  2. Claim wording for the paper and the data card: declared intent survives seam errors of 2–10 mm and vertex
+     noise up to 3 mm, uniform or isolated, within GarmentCode's design space. At 10–20 mm the declaration is still
+     not worse than the no-lengths arm on any seam row and keeps the gather, mirror and dimension gains, but the
+     seam margin is not separable from zero. The paper states the band it was trained for and shows (c) as one
+     boundary row in the ablation appendix. No sentence claims robustness beyond that band.
+  3. The three evaluation conditions of D-040 item 3 remain the standing set; (c) is not added as a fourth. It may
+     be re-run on the generator v1 checkpoint only if the 22 Jan numbers section has room for it, the executor's
+     call, and then on the same 500-record subset.
+  4. The data card §4 known-costs paragraph gets one sentence on the (c) result with the two injected-seam shares
+     (3.0 % vs 3.4 %) and the seam_equal interval, so the band is recorded where the freeze set is described.
+  5. Physical GPU 1 needs nothing further from us before the generator ends. The next deliverable is the arc-length
+     report of D-037 (cause, share of freeze garments with an arc edge off by more than 1 mm and more than 3 mm,
+     options with their token cost), CPU only, nice 19. No encoding change before the ruling on it.
+- **Reason**: the diagnostic answers the question it was built for, where the declaration stops helping, and the
+  answer is a boundary, not a defect. Changing the recipe now would trade a known, measured band for an untested one
+  nine days before the freeze.
+- **Lead item**: the generator v1 end estimate moved to 8 Nov 22:00–24:00 EST (19:00–21:00 Pacific) at 43 s per
+  step; with the three val generations (about 4.5 h each) the booked card is in use until about midday 9 Nov
+  Pacific, later than the morning given in D-040. The group announcement may need its window extended.
+- **Affected**: reports/ablation_f1_perturbed.md §5 (c) (record), docs/data_card_freeze.md §4 (one sentence), paper
+  claim wording, worklog.
+- **Verification**: the data card sentence cites the (c) shares and interval; no config under configs/ changes its
+  perturbation band before 20 Nov; the worklog shows GPU 1 idle after 12:43 EST 6 Nov with no job of ours started.
