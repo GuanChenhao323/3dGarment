@@ -80,7 +80,7 @@ relations, injected or not, because 3 mm vertex noise alone breaks a 1 mm equali
 | F1p perturbed val, then clean val | 0 / GPU 1 | 06:30, then 11:03 | 11:03, then 15:35 (done) |
 | generator v1 (D-038), 6,606 steps | 1 / GPU 2 | 5 Nov 15:41 | 8 Nov about 18:00 to 19:00 (step 538 at 21:52, about 40 s per step) |
 | sparse val builds (CPU), then F1p, f3ii, F1 sparse val (D-039) | 0 / GPU 1 | 15:47, F1p 15:51, f3ii 20:24, F1 00:30 | F1p 20:24, f3ii 00:30 (done), F1 about 05:00 |
-| diagnostic (c) builds (CPU, nice 19), then F1p, f3ii | 0 / GPU 1, after F1 sparse | 5 Nov 22:02 | 6 Nov about 14:00 |
+| diagnostic (c) builds (CPU, nice 19), then F1p, f3ii | 0 / GPU 1, after F1 sparse | 5 Nov 22:02, F1p 6 Nov 05:08, f3ii 09:47 | F1p 09:47, f3ii 12:43 (done) |
 | sparse freeze build with lengths, CPU only, no mix (D-039 item 4) | CPU | 5 Nov 15:47 | done, check passed |
 
 nvidia-smi before launch (20:13): visible 0 and 1 empty, 0 MiB; visible 2 28,312 MiB and visible 3 534 MiB used by
@@ -160,6 +160,38 @@ Diagnostic (a), gather factor against the GT factor, as mm on the clean short si
 
 Against the GT factor F1p is the closest arm on perturbed input (median 2.9 mm), below the rule's 5.3 mm, so the
 0.461 share in §5 (against the shown geometry) understates it; F1p does not copy the perturbed lengths.
+
+Diagnostic (c), larger noise than F1p was trained on: Gaussian vertex noise sigma 2.5 mm bounded at 5 mm, seam error
+10–20 mm on each stitch with p 0.5, seed 0, the same 502 ids and targets (`sft/f1_ood`, `sft/f3ii_ood`, build check
+passed). Generated 6 Nov 05:08–12:43 EST on visible 0, graded 7 Nov 02:15 EST. View b, F1p − f3ii paired, pp:
+
+| row | f3ii | F1p | F1p − f3ii [95 % CI] | F1p on the §5 perturbed val |
+|---|---|---|---|---|
+| precision | 0.840 | 0.922 | +8.18 [+6.85, +9.63] | 0.954 |
+| recall | 0.706 | 0.916 | +20.98 [+19.35, +22.64] | 0.956 |
+| seam_equal recall | 0.966 | 0.974 | +0.87 [−0.17, +1.84] | 0.996 |
+| ease recall | 0.560 | 0.542 | −1.84 [−7.44, +3.59] | 0.683 |
+| gather recall | 0.404 | 0.759 | +35.46 [+29.42, +41.55] | 0.872 |
+| mirror recall | 0.069 | 0.988 | +91.83 | 0.997 |
+| dimension recall | 0.207 | 0.948 | +74.15 | 0.968 |
+| split seams size ≥ 2 all correct | 0.710 | 0.853 | +14.32 [+12.06, +16.66] | 0.918 |
+| schema rejection | 0.016 | 0.022 | +0.60 [−1.00, +2.19] | 0.008 |
+
+GT seam_equal predicted ease / gather / none (`~/scratch/seam_split.py`):
+
+| arm | injected 10–20 mm (n 5,246) | not injected (n 5,439) |
+|---|---|---|
+| f3ii | 0.007 / 0.027 / 0.000 | 0.010 / 0.022 / 0.005 |
+| F1p | 0.014 / 0.016 / 0.002 | 0.011 / 0.007 / 0.001 |
+
+Carried gather (n 162): F1p keeps 127 as gather, gather→ease 34; f3ii 146 and 16.
+
+Reading: beyond its training range F1p loses part of its seam margin. Its injected seam_equal → ease or gather share
+rises from 0.4 % (§5) to 3.0 %, level with f3ii's 3.4 %, and its seam_equal gain over f3ii is no longer separable
+from zero; ease recall falls to f3ii's level. It does not fall below f3ii on any seam row, and it keeps the gather,
+mirror and dimension gains, which f3ii loses to the noise (mirror 0.07, dimension 0.21). Rejection stays at 2 %.
+So the perturbed training holds the declared type under errors up to about twice its training range, with a smaller
+margin; no criterion was set for (c) and this is a record.
 
 ## 6. F1p on the clean val, view b (graded 5 Nov 15:40 EST)
 
