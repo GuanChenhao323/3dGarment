@@ -81,3 +81,23 @@ the same way as C at about the token cost of a quad item; C is smaller.
 The loss is a conditioning problem of the radius form near half circles, not a precision problem: finer radius makes
 it no better. A signed sagitta at 0.1 mm (option C) brings every arc within the 1.3 mm endpoint floor and saves about
 3.5 tokens per arc; at 1 mm (B) it bounds arcs at 2.0 mm and saves 5.3. No encoding change is made before the ruling.
+
+## 7. Ruling and v2 round trip (D-042 step i)
+
+Option C adopted. Implemented in `sewable/gen/schema.py` (`arc_sagitta`, `arc_from_sagitta`, the edge item, JSON
+schema and EBNF), tests `tests/test_gen_arc_v2.py`. Full-set round trip, `scripts/arc_v2_check.py`, finished 7 Nov
+07:17 EST:
+
+| edge type | edges | p50 mm | p99 mm | max mm | > 1 mm | > 1.3 mm |
+|---|---|---|---|---|---|---|
+| arc | 1,378,648 | 0.27 | 0.92 | 1.30 | 538 | 1 |
+| line | 12,588,107 | 0.25 | 0.83 | 1.31 | 3,989 | 1 |
+| quad | 1,442,444 | 0.31 | 0.89 | 1.41 | 1,920 | 16 |
+| cubic | 1,125,552 | 0.24 | 0.91 | 1.43 | 4,314 | 40 |
+
+Every type is within the 1.5 mm pass level. Near-flat arcs written as lines 2,434; texts not idempotent 0; panels
+unmapped 0; GT schema rejections 0; grammar 4,503 of 4,503 sampled texts conform. The non-violation decoder notes
+(seam relation length warnings) are the same as in v1 on a 300-garment comparison. Unit suite (CPU only): 421 tests,
+one recorded pre-existing failure (`test_pipeline_xpbd` drape strain 0.1026 vs < 0.1, fails the same on the
+unchanged checkout).
+

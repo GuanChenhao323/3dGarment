@@ -44,9 +44,10 @@ class SchemaRoundTripTest(unittest.TestCase):
             for ea, eb in zip(a.edges, b.edges):
                 for pa, pb in zip(ea.pts, eb.pts):
                     self.assertLessEqual(np.abs(pa - pb).max(), tol, f"{n} {ea.kind}")
-                if isinstance(ea, Arc):
-                    self.assertLessEqual(abs(ea.radius - eb.radius), tol)
-                    self.assertEqual((ea.large_arc, ea.center_side), (eb.large_arc, eb.center_side))
+                if isinstance(ea, Arc):   # v2 sagitta item (D-042): same arc midpoint and length, not the same radius
+                    self.assertIsInstance(eb, Arc)
+                    self.assertLessEqual(np.abs(ea.point(0.5) - eb.point(0.5)).max(), 1.5, n)
+                    self.assertLessEqual(abs(ea.length() - eb.length()), 1.3, n)
             self.assertEqual(a.roles, b.roles)
 
     def test_round_trip_preserves_everything(self):

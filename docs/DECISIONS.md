@@ -1403,3 +1403,73 @@ and one correction of the freeze criteria follow.
   claim wording, worklog.
 - **Verification**: the data card sentence cites the (c) shares and interval; no config under configs/ changes its
   perturbation band before 20 Nov; the worklog shows GPU 1 idle after 12:43 EST 6 Nov with no job of ours started.
+
+## D-042 Arc edges change to a signed sagitta at 0.1 mm before the 20 Nov freeze; generator v1 finishes on the current encoding as the reference, the freeze generator retrains
+- **Date**: 2026-11-06 (executor's arc-length report, reports/arc_length.md, commit 156acdf).
+- **Numbers checked**: census over all 225,185 shards_full garments, 1,378,648 arc edges, 777,344 on a stitch,
+  checked against the real geometry_text → text_to_pattern round trip. Current encoding: garments with any arc
+  edge decoded more than 1 mm off 30.8 %, more than 3 mm off 10.5 %; stitched arc edges 10.8 % and 3.0 %, edge p99
+  9.7 mm, max 93.1 mm. Cause: with the radius fixed the length is ill-conditioned in the chord near a half circle,
+  dL/dc = 1/√(1 − (c/2r)²); 43 % of arcs with c/2r ≥ 0.99 are over 3 mm. Finer radius (A) does not help (9.2 %
+  over 3 mm), because endpoint rounding alone is as ill-conditioned. Signed sagitta at 1 mm (B): max 2.0 mm, 10.6 %
+  of garments over 1 mm, none over 3 mm, −5.3 tokens per arc. Signed sagitta at 0.1 mm (C): max 1.30 mm, 0.19 %
+  over 1 mm, none over 3 mm, −3.5 tokens per arc. Lines, quads and cubics are within 1.3 mm (endpoint floor).
+- **Problem**: the ground truth as written in the text fails the project's own 3 mm seam check on 10.5 % of
+  garments and the 1 mm pass level on 30.8 %, from the encoding alone. A pattern that is sewable by construction
+  must decode to one the sewability metric passes; with the radius form it does not, so the metric on arcs is
+  unreliable (D-037) and a reviewer can show the GT failing the paper's own check. The 20 Nov freeze is the last
+  point at which the vocabulary can change.
+- **Options**: (a) keep the radius form and state the arc error as a known cost; (b) sagitta at 1 mm; (c) sagitta
+  at 0.1 mm; (d) three-point arc, costed as larger than (c) with the same bound.
+- **Decision**:
+  1. (c). The arc item becomes `["arc", s]`, s the signed sagitta at 0.1 mm, |s| > c/2 meaning the large arc,
+     sign by the side of the bulge; mirrored panels flip the sign. Endpoints stay at 1 mm. This bounds every edge
+     type at the same 1.3 mm floor and costs fewer tokens than now. (b) is rejected because it leaves 10.6 % of
+     garments over the 1 mm pass level, the level the metric reports on. (a) is rejected because the cost is in the
+     GT, not in a model.
+  2. Order of work, each step gated on the one before:
+     (i) schema change in sewable/gen/schema.py (`_edge_tokens`, `_decode_edge`, JSON schema, EBNF,
+     `_reflect_edge`), with tests: round trip over all 225,185 garments with max decoded length error ≤ 1.3 mm
+     on every edge type, a mirror test on arcs in reflected panels, GT schema rejection 0 on the full census;
+     vocabulary named v2 in the data card with the v1 item kept for reference.
+     (ii) 10K ablation of the F1p recipe on the new encoding, same ids, seed 0, 930 steps, on the shared card,
+     paired on the 502 clean val against F1p: P and R not more than 1 pp below F1p (0.981 / 0.982), seam_equal
+     ≥ 0.975, schema rejection ≤ 2 %, plus one new row with the decoded arc-length error distribution of the
+     predictions. Perturbed and sparse val of the same ablation reported as records.
+     (iii) if (ii) passes, rebuild the freeze sets in v2 (train mix, val, test, probes on the three conditions of
+     D-040); that build is the 20 Nov freeze. If (ii) fails, stop and report; the fallback is a freeze on the
+     current encoding with the arc error stated as a known cost, not option (b).
+  3. Generator v1 is not stopped and not retrained on the booked card. It finishes, its 500-record val subset is
+     generated on the three conditions as D-040 says, and those numbers are kept as the encoding-v1 reference and
+     as the full-data pace and recipe check. The paper's generator numbers come from a retrain on the v2 freeze
+     (generator v2), which needs a second exclusive booking, a lead item below.
+  4. CPU during the v1 run: the schema work, tests and 10K builds run now at nice 19 and one thread; the full
+     225K rebuild waits until the v1 val generations finish (about 9 Nov) unless the step pace stays within 10 % of
+     43 s with it running. The census slowed v1 to 51 s/step for 30 min, which is the limit of what is accepted.
+  5. The sewability metric computes arc lengths from the decoded geometry once v2 is in; until then the D-037
+     caveat on arcs stands and F1's shown lengths, which are exact, are not affected by any of this.
+  6. sft/freeze, freeze_len, freeze_pert, freeze_mix and the freeze_sparse evaluation splits stay until the v2 build
+     is verified and the v1 three-condition eval is done; then the cleanup C re-proposal of D-040 covers them.
+- **Reason**: the error is a conditioning fault of the representation, measured on the whole corpus and
+  reproduced through the real round trip; the fix is cheaper in tokens and leaves one floor for all edge types.
+  Doing it after the freeze would freeze a GT that fails the metric the paper rests on.
+- **Lead items**: (1) a second exclusive booking of physical GPU 2 for generator v2, about 64–72 h of training plus
+  about 13 h of three-condition val generation, to start once the v2 freeze build is verified, expected between 15
+  and 20 Nov; the 18 Dec generator gate holds if training starts by 24 Nov. (2) The group announcement for the
+  current booking may need extending to about midday 9 Nov Pacific (D-041).
+- **Affected**: sewable/gen/schema.py and its tests, every SFT build from v2 on, docs/data_card_freeze.md
+  (vocabulary v2, arc item), reports/arc_length.md (ruling noted), the ablation report (new 10K arm), plan §4,
+  worklog, paper claim text (arc lengths bounded at the endpoint floor).
+- **Verification**: round-trip test output over 225,185 garments with max error ≤ 1.3 mm committed with the schema
+  change; the 10K ablation paired row with n and interval; the data card names the vocabulary version of every set.
+- **Note (2026-11-07, executor's (i) interim, 1,000-garment pilot)**: the 1.3 mm figure in item 2 (i) came from the
+  502-record val; on the full set the existing cubic item reaches 1.37 mm, unchanged by this decision. The bound is
+  restated as the endpoint floor: two endpoints rounded to 1 mm can move a length by at most √2 ≈ 1.41 mm, so the
+  (i) test passes when every edge type's max decoded length error over the 225,185 garments is ≤ 1.5 mm, arcs
+  included, with each type's full-set max stated in the data card. Anything above 1.5 mm on any type is reported
+  before (ii) starts. Near-flat arcs (|s| < 0.05 mm) decoding as lines is accepted; the encoder writes them as lines
+  too, so that encode(decode(text)) reproduces the text, and the count is recorded. Incident recorded: a unit-test
+  run at 02:54 EST loaded a kernel on physical GPU 1 (shared card, not the booked one) for a few seconds; no process
+  stayed; later runs set CUDA_VISIBLE_DEVICES empty. Test suites run without GPU access from now on. The one failing
+  test, test_pipeline_xpbd drape strain 0.1026 against < 0.1, fails on the unchanged checkout as well; it is the
+  simulator path, not a primary-metric dependency, and is left as a recorded pre-existing failure, not fixed now.

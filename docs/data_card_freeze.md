@@ -68,8 +68,22 @@
   - Beyond the trained band (diagnostic (c), D-041: Gaussian vertex noise bounded at 5 mm, seam error 10–20 mm) the
     F1p recipe declares ease or gather on 3.0 % of injected GT seam_equal stitches against f3ii's 3.4 %, and its
     seam_equal gain over f3ii is +0.87 [−0.17, +1.84] pp, not separable from zero (ablation §5).
-  - Arc tokens of the vertex text lose length near chord = 2r (clean val max 14.9 mm, arcs only); the shown length is
-    exact. This is open as the arc item.
+  - Arc items in vocabulary v1 lose length near chord = 2r (up to 93 mm; 10.5 % of garments have an arc edge off by
+    more than 3 mm, reports/arc_length.md). Vocabulary v2 (D-042, §5) closes this for the v2 freeze; sets built in v1
+    keep the cost.
 - Claim boundary: the declaration is tested under uniform noise and under isolated seam errors within GarmentCode's
   design space. The unseen-design probe is the first test outside the training designs; nothing here speaks for
   patterns from other sources.
+
+## 5. Geometry-text vocabulary v2 (D-042)
+- The arc item is `["arc", s]`: the signed sagitta in mm at 0.1 mm, the distance from the chord midpoint to the arc
+  midpoint, positive when the arc bulges to the right of travel; |s| > chord / 2 is the large arc. Endpoints stay at
+  1 mm. An arc with |s| < 0.05 mm is written as `["line"]`, so encode(decode(text)) reproduces the text. Mirrored
+  panels need no rule of their own: reflection and loop reversal each flip the sign, so the item is the same number.
+- Vocabulary v1 arc item, kept for reference and still decoded: `["arc", r, large_arc, "L"|"R"]`, radius at 1 mm,
+  centre side of travel. Generator v1 is trained and evaluated in v1.
+- Round trip over all 225,185 `shards_full` garments (`scripts/arc_v2_check.py`, 7 Nov 07:17 EST), decoded length
+  error by edge type, max (p99): arc 1.30 (0.92) mm over 1,378,648 edges, line 1.31 (0.83) over 12,588,107, quad
+  1.41 (0.89) over 1,442,444, cubic 1.43 (0.91) over 1,125,552. The floor is the 1 mm endpoint rounding (√2 mm);
+  the D-042 pass level is 1.5 mm on every type. 2,434 near-flat arcs are written as lines. Every text is
+  idempotent, GT schema rejections 0, 4,503 of 4,503 sampled full texts conform to the EBNF grammar.

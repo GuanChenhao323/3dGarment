@@ -13,8 +13,10 @@ Geometry
 - Coordinates are mm, rounded to 1 mm (the solver owns precision, cf. NGL / GarmentGPT: VLMs regress numbers
   poorly). Panel loops are CCW and canonical: vertex k is the start of edge k, edge k runs k -> k+1.
 - Straight edges carry no parameters (PatternGSL). Curve parameters are relative to the edge endpoints:
-  quad = control point minus chord midpoint, cubic = (c1 - start, c2 - end), arc = [radius, large_arc, "L"|"R"]
-  (centre side of travel).
+  quad = control point minus chord midpoint, cubic = (c1 - start, c2 - end), arc = [s] (vocabulary v2, D-042):
+  the signed sagitta in mm at 0.1 mm, the distance from the chord midpoint to the arc midpoint, positive when the
+  arc bulges to the right of travel S -> E; |s| > chord / 2 is the large arc. Length from s is well conditioned at
+  every sweep, unlike the v1 item [radius, large_arc, "L"|"R"] (reports/arc_length.md); v1 is still decoded.
 - Optional per panel: "roles" (edge roles, sewable.core.pattern.ROLES), "place" ([tx,ty,tz] mm + [rx,ry,rz] deg),
   "ep" (explicit endpoints, only for panels that are not a canonical closed loop).
 
@@ -46,7 +48,7 @@ from ..core.constraints import (ALL_TYPES, GATHER_MIN, Constraint, ConstraintErr
 from ..core.geometry import Arc, CubicBezier, Edge, Line, QuadBezier, unit
 from ..core.pattern import ROLES, Panel, Pattern, Stitch
 
-FORMAT_VERSION = "sgsl-1"
+FORMAT_VERSION = "sgsl-2"   # v2: arc item is the signed sagitta (D-042)
 CONSTRAINT_TOKENS: Tuple[str, ...] = tuple(ALL_TYPES)       # exactly the ten types, canonical order
 EDGE_TOKENS = ("line", "quad", "cubic", "arc")
 SEAM_TYPES = ("seam_equal", "ease", "gather")
@@ -57,6 +59,7 @@ NAME_RE = re.compile(r"^[A-Za-z0-9_.\-]+$")
 # number precision in the text (decimals); coordinates are integers in mm
 RATIO_DECIMALS = 3          # ease r_max, gather r
 FRACTION_DECIMALS = 3       # notch arc-length fractions
+SAGITTA_DECIMALS = 1        # arc sagitta (mm), D-042
 DIR_DECIMALS = 3            # unit vectors (grain, mirror axis)
 VALUE_DECIMALS = 0          # dimension values (mm)
 
@@ -235,10 +238,36 @@ def _match_panel(recon: Panel, orig: Panel, tol: float) -> Optional[Tuple[Dict[i
 # =============================================================================================
 # encoding
 # =============================================================================================
+def arc_sagitta(e: Arc) -> float:
+    """Signed sagitta of an arc (mm): positive when it bulges to the right of travel, |s| > chord/2 when large."""
+    h = 0.5 * e.chord()
+    R = max(float(e.radius), h + 1e-9)
+    d = math.sqrt(max(R * R - h * h, 0.0))
+    a = R + d if e.large_arc else R - d
+    bulge_right = (e.center_side == "right") if e.large_arc else (e.center_side == "left")
+    return a if bulge_right else -a
+
+
+def arc_from_sagitta(S: np.ndarray, E: np.ndarray, s: float) -> Edge:
+    """Inverse of `arc_sagitta` on the chord S -> E; s == 0 is a straight edge."""
+    h = 0.5 * float(np.linalg.norm(np.asarray(E, float) - np.asarray(S, float)))
+    a = abs(float(s))
+    if a < 1e-9:
+        return Line(S, E)
+    if h < 1e-9:
+        raise ValueError("arc with coincident endpoints")
+    R = (a * a + h * h) / (2.0 * a)
+    large = a > h
+    bulge_right = s > 0
+    centre_right = bulge_right if large else not bulge_right
+    return Arc(S, E, R, large, "right" if centre_right else "left")
+
+
 def _edge_tokens(e: Edge, S: np.ndarray, E: np.ndarray) -> list:
     """Edge parameters relative to the ROUNDED endpoints S, E (so decoding error stays <= 0.5 mm/axis)."""
     if isinstance(e, Arc):
-        return ["arc", _mm(e.radius), 1 if e.large_arc else 0, "L" if e.center_side == "left" else "R"]
+        sg = _fmt(arc_sagitta(e), SAGITTA_DECIMALS)
+        return ["line"] if sg == "0" else ["arc", sg]   # |s| < 0.05 mm: a line, so encode(decode(text)) == text
     if isinstance(e, CubicBezier):
         c1, c2 = e.pts[1] - S, e.pts[2] - E
         return ["cubic", [_mm(c1[0]), _mm(c1[1])], [_mm(c2[0]), _mm(c2[1])]]
@@ -568,7 +597,9 @@ def _decode_edge(tok: Any, S: np.ndarray, E: np.ndarray) -> Edge:
         return QuadBezier(S, 0.5 * (S + E) + _pt(tok[1]), E)
     if t in ("cubic", "c"):
         return CubicBezier(S, S + _pt(tok[1]), E + _pt(tok[2]), E)
-    if t in ("arc", "a"):
+    if t in ("arc", "a") and len(tok) == 2:      # v2: signed sagitta (D-042)
+        return arc_from_sagitta(S, E, _num(tok[1]))
+    if t in ("arc", "a"):                        # v1: [radius, large_arc, side], kept for the v1 sets
         r = _num(tok[1])
         if r <= 0:
             raise ValueError("arc radius must be positive")
@@ -969,7 +1000,7 @@ def json_schema(target: str = "full") -> Dict[str, Any]:
         tup(const("line")),
         tup(const("quad"), {"$ref": "#/$defs/pt"}),
         tup(const("cubic"), {"$ref": "#/$defs/pt"}, {"$ref": "#/$defs/pt"}),
-        tup(const("arc"), {"$ref": "#/$defs/uint"}, {"$ref": "#/$defs/bit"}, {"enum": ["L", "R"]}),
+        tup(const("arc"), {"type": "number"}),
     ]}
     d["panel"] = {"type": "object", "properties": {
         "name": {"$ref": "#/$defs/name"},
@@ -1051,8 +1082,7 @@ _EBNF_FULL = r'''root ::= "{" meta "," panels "," stitches "," constraints "," q
 meta ::= "\"meta\":{\"units\":\"mm\",\"n_panels\":" uint ",\"n_stitches\":" uint ",\"compact_mirror\":" bit "}"
 panels ::= "\"panels\":[" panel ("," panel)* "]"
 panel ::= "{\"name\":" name ",\"verts\":[" pt ("," pt)* "],\"edges\":[" edge ("," edge)* "]" ep? roles? place? "}"
-edge ::= "[\"line\"]" | "[\"quad\"," pt "]" | "[\"cubic\"," pt "," pt "]" | "[\"arc\"," uint "," bit "," side "]"
-side ::= "\"L\"" | "\"R\""
+edge ::= "[\"line\"]" | "[\"quad\"," pt "]" | "[\"cubic\"," pt "," pt "]" | "[\"arc\"," num "]"
 ep ::= ",\"ep\":[" pair ("," pair)* "]"
 pair ::= "[" uint "," uint "]"
 roles ::= ",\"roles\":[" role ("," role)* "]"
