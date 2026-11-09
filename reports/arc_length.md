@@ -112,11 +112,13 @@ differ), `configs/sft_qwen3vl_4b_f1p_v2.yaml`, 930 steps, 8 Nov 00:37 to 11:27 E
 | clean | 0.9814 | 0.9827 | 1.000 | 0.2 % | +0.05 [−0.20, +0.30] | +0.11 [−0.13, +0.35] | −1.20 [−2.39, −0.40] |
 | perturbed | 0.9557 | 0.9567 | 0.996 | 1.0 % | +0.15 [−0.37, +0.68] | +0.07 [−0.50, +0.64] | +0.20 [−0.60, +1.00] |
 
+The perturbed row is graded with view b = `f3ii_pert` (the shown perturbed geometry), as F1p v1 was; see §9.
+
 Gate (P and R not more than 1 pp below 0.981 / 0.982, seam_equal ≥ 0.975, rejection ≤ 2 %): passed on clean. Other
 clean rows are within noise: ease +1.31 [−1.03, +3.94], gather −0.21 [−1.31, +0.88], gather ≤ 3 mm share −0.72
 [−1.67, +0.23], rule all-correct (≥ 2 stitches) +0.04 [−0.44, +0.52]. Carried gathers (162) kept as gather 116,
-to ease 46 (v1: 108 / 52). On perturbed input the gather ≤ 3 mm share is +12.5 pp [+8.0, +16.7] (0.586 vs 0.461);
-not yet explained, to be checked before it is read as a gain.
+to ease 46 (v1: 108 / 52). On perturbed input the gather ≤ 3 mm share is −1.65 [−3.45, +0.11] (0.445 vs 0.461),
+within noise; a first reading of +12.5 pp was a grading error (§9).
 
 Decoded arc-length error of the input geometry on the same 502 garments (3,123 arc edges, 1,748 stitched),
 `~/cache/val_arc_err.py`:
@@ -129,4 +131,39 @@ Decoded arc-length error of the input geometry on the same 502 garments (3,123 a
 The input the model sees is now within the endpoint floor on every arc, and the model scores did not move: with 28 of
 1,748 stitched arcs over 3 mm in v1, the arc error was too rare on stitches to show in the relation scores. The gain
 of v2 is exact arc geometry in the text, not a better constraint score. The sparse input is predicting.
+
+## 9. The perturbed gather ≤ 3 mm row (D-042 ii, supervisor item 2)
+
+The first perturbed grade of F1p v2 showed the gather ≤ 3 mm share +12.5 pp [+8.0, +16.7] against F1p v1. Of the
+three candidate causes (the model, the grader's reference geometry, perturbed arcs less distorted in v2), it was the
+reference geometry, through my error: F1p v1 perturbed had been graded with view b = `f3ii_pert`, residuals measured on
+the perturbed geometry the model was shown; the first v2 grade used view b = `f3ii`, the clean geometry. P, R, recall
+and rejection do not use the geometry and were the same under both; the residual rows do. Regraded with `f3ii_pert`:
+−1.65 [−3.45, +0.11], within noise. The wrong grade is kept as `grade_v2_cleanview_WRONG.json`.
+
+Split by whether the gather's stitch has an arc edge, each model graded against each encoding of the same perturbed
+geometry (`abl/f1p_v2_pert/gather_split.json`, ≤ 3 mm share, n in brackets):
+
+| model | reference | arc stitches | no arc |
+|---|---|---|---|
+| F1p v1 | perturbed, v1 decoded | 0.404 (555) | 0.481 (1,669) |
+| F1p v1 | perturbed, v2 decoded | 0.427 (555) | 0.481 (1,669) |
+| F1p v2 | perturbed, v1 decoded | 0.408 (552) | 0.457 (1,660) |
+| F1p v2 | perturbed, v2 decoded | 0.409 (552) | 0.457 (1,660) |
+| F1p v1 clean | clean, v1 decoded | 0.953 (580) | 0.956 (1,695) |
+| F1p v1 clean | clean, v2 decoded | 0.988 (580) | 0.956 (1,695) |
+
+Against the same reference the two models are level on arc stitches and v2 is 2.4 pp lower (unpaired) on stitches
+without arcs, inside the paired interval above. So it is not the model.
+
+The third cause is real in the geometry but small in this row. The shown stitch lengths are identical in v1 and v2
+(28,100 stitched edges, 0 differ; they come from the true geometry). The length decoded from the text differs from
+the shown length on stitched arc edges by up to 47.2 mm in v1 perturbed (43 over 3 mm; clean v1: 14.9 mm, 28) and by
+at most 1.03 mm in v2 (0 over 3 mm, either condition). Moving the reference from v1- to v2-decoded geometry moves the
+arc row by +2.3 pp for F1p v1 perturbed and +3.5 pp for F1p v1 clean, about 0.6 pp and 0.9 pp of the whole gather row.
+
+Consequence for comparisons across encodings: rows that do not use the geometry (P, R, per-type recall, rejection)
+compare row against row in v1 and v2 on every input. Rows measured on the decoded geometry (gather residual, ratio
+guard) carry the v1 arc error on arc stitches, larger on perturbed input; they are compared across encodings only
+with the reference geometry named, and the generator v1 reference for those rows is read on clean input.
 

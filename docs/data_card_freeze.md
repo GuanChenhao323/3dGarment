@@ -87,3 +87,11 @@
   1.41 (0.89) over 1,442,444, cubic 1.43 (0.91) over 1,125,552. The floor is the 1 mm endpoint rounding (√2 mm);
   the D-042 pass level is 1.5 mm on every type. 2,434 near-flat arcs are written as lines. Every text is
   idempotent, GT schema rejections 0, 4,503 of 4,503 sampled full texts conform to the EBNF grammar.
+- Vocabulary v2 is the freeze vocabulary (D-042 ii). From commit faf6159 every SFT record carries `meta.vocab`
+  (`sgsl-2`) and every `sft.stats.json` a `vocab` field; sets built before it carry neither and are v1 (`sgsl-1`).
+- Comparing v1 and v2 results: rows that do not use the geometry (precision, recall, per-type recall, rejection)
+  compare row against row on every input. Rows measured on the decoded geometry (gather residual, ratio guard) carry
+  the v1 arc error on arc stitches, larger on perturbed input (stitched arc edges, decoded against shown length, max
+  47.2 mm and 43 over 3 mm in v1 perturbed on the 502 val, against 1.03 mm and 0 in v2). Those rows are compared across
+  encodings only with the reference geometry named, and the generator v1 reference for them is read on clean input
+  (`reports/arc_length.md` §9).
