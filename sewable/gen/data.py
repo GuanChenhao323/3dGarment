@@ -44,7 +44,8 @@ import numpy as np
 from ..core.constraints import ALL_TYPES, ConstraintGraph
 from ..core.pattern import Pattern
 from ..core.synth import inject_seam_error
-from .schema import constraints_text, estimate_tokens, geometry_text, pattern_to_text, schema_violations, text_to_pattern
+from .schema import (FORMAT_VERSION, constraints_text, estimate_tokens, geometry_text, pattern_to_text,
+                     schema_violations, text_to_pattern)
 
 SPLITS = ("train", "val", "test")
 _RESTRICT = {"train": 0, "val": 1, "test": 2}
@@ -466,7 +467,8 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                                          "edit_cross_split": 0, "edit_missing": 0, "incomplete_target": 0},
                              "counts": {s: {} for s in SPLITS}, "cfg": cfg, "target_types": list(ttypes),
                              "excluded_target_constraints": {}, "perturbed_samples": 0,
-                             "intent_uncertain_by_type": {}, "n_target_constraints_before_filter": 0}
+                             "intent_uncertain_by_type": {}, "n_target_constraints_before_filter": 0,
+                             "vocab": FORMAT_VERSION}
     garments: Dict[str, Dict[str, Any]] = {}
     for r in recs:
         try:
@@ -563,7 +565,7 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                 kw = {"include_roles": cfg["include_roles"], "include_placement": cfg["include_placement"]}
                 sample = {"id": f"{gid}:{task}", "garment_id": gid, "design_id": r["design_id"],
                           "body_id": r.get("body_id", ""), "split": r["split"], "task": task,
-                          "meta": {"target_types": list(ttypes), "perturb_geometry": None}}
+                          "meta": {"target_types": list(ttypes), "perturb_geometry": None, "vocab": FORMAT_VERSION}}
                 if g["carried"]:
                     sample["meta"]["carried_declared"] = dict(g["carried"])   # D-029 provenance, not in the target
                 if task == "geo2con":
@@ -612,7 +614,7 @@ def build_sft_jsonl(shards_dir: str, renders_dir: Optional[str], captions_jsonl:
                           "source_id": str(e["source_id"]), "design_id": tr["design_id"],
                           "body_id": tr.get("body_id", ""), "split": tr["split"], "task": "edit",
                           "target_format": "full", "compact_mirror": compact, "images": [],
-                          "meta": {"target_types": list(ttypes), "perturb_geometry": None},
+                          "meta": {"target_types": list(ttypes), "perturb_geometry": None, "vocab": FORMAT_VERSION},
                           "messages": build_messages("edit", source_text=src_text, instruction=e["instruction"],
                                                      compact=compact, target=target, system=cfg["system_prompt"])}
                 write(sample, target)

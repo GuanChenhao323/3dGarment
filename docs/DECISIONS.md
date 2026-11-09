@@ -1483,3 +1483,20 @@ and one correction of the freeze criteria follow.
   result is now expected 8 Nov about 18:00 EST after a 17 h outage of the executor session; v1 at step 4,631 of 6,606
   at 00:15 EST, 47 s/step, end about 9 Nov 05:00 EST, three-condition val done about 9 Nov 18:00 EST, so (iii)
   starts then and 20 Nov holds.
+- **Note (2026-11-08, (ii) gate passed, commit 803371a)**: f1p_v2 on the 502 clean val, view b, paired against F1p
+  in v1: P 0.9814 (+0.05 [−0.20, +0.30]), R 0.9827 (+0.11 [−0.13, +0.35]), seam_equal 1.000, rejection 0.2 % (−1.20
+  [−2.39, −0.40]); ease +1.31 [−1.03, +3.94], gather −0.21 [−1.31, +0.88]; carried gathers kept 116 of 162 (v1 108).
+  All four conditions of item 2 (ii) are met and no row is worse beyond its interval. Decoded arc-length error on the
+  same 502 garments, v1 then v2: all arcs p99 12.7 / 0.94 mm, max 38.2 / 1.03, over 3 mm 164 / 0; stitched arcs over
+  3 mm 28 / 0. Perturbed val, paired against F1p: P +0.15, R +0.07, seam_equal +0.05, rejection +0.20, all within
+  noise. Rulings: (1) (ii) passes and vocabulary v2 is the freeze vocabulary. (2) (iii), the v2 freeze rebuild, may
+  start as soon as generator v1's training ends, without waiting for its val generations, at nice 19 with a thread
+  count of the executor's choice that keeps the val generation pace within 10 %; it is not gated on the sparse row,
+  which is a record. (3) One row is unexplained, the perturbed gather ≤ 3 mm share +12.5 pp [+8.0, +16.7] (0.586
+  against 0.461). It is not counted as a gain. The executor reports whether it comes from the model, from the grader's
+  reference geometry, or from the perturbed arcs themselves being less distorted in v2 (with the radius form a
+  perturbed chord moves the arc length several times over, with the sagitta it does not); the (iii) build is not
+  declared verified before that answer is in the report. (4) If the answer is the third cause, the perturbed
+  condition in v1 and in v2 are not the same input on arcs, and v1 and v2 numbers on perturbed input are not
+  compared row against row in the paper; the generator v1 reference is then read on clean only for cross-encoding
+  comparison.
