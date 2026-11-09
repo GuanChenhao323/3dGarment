@@ -130,7 +130,12 @@ Decoded arc-length error of the input geometry on the same 502 garments (3,123 a
 
 The input the model sees is now within the endpoint floor on every arc, and the model scores did not move: with 28 of
 1,748 stitched arcs over 3 mm in v1, the arc error was too rare on stitches to show in the relation scores. The gain
-of v2 is exact arc geometry in the text, not a better constraint score. The sparse input is predicting.
+of v2 is exact arc geometry in the text, not a better constraint score.
+
+Sparse input (view b = `f1_v2_sparse`, view check on, paired against F1p v1 sparse): P 0.9783, R 0.9796, rejection
+1.0 %, seam_equal 0.9986; ΔP +0.15 [−0.16, +0.49], ΔR +0.18 [−0.12, +0.51], Δ rejection −0.20 [−1.59, +1.20].
+S1 (injected seam_equal predicted ease or gather, 1,066 stitches): F1p v2 0.47 %, F1p v1 0.75 %, f3ii 1.41 %;
+F1p v2 − F1p v1 −0.28 pp [−0.87, +0.20]. Step (ii) holds on all three input conditions.
 
 ## 9. The perturbed gather ≤ 3 mm row (D-042 ii, supervisor item 2)
 
