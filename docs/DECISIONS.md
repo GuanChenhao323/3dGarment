@@ -1516,3 +1516,30 @@ and one correction of the freeze criteria follow.
   any generator v1 or v2 number is graded; the wrongly graded file is deleted at the next cleanup. (5) The
   vocabulary stamp meta.vocab = "sgsl-2" on every record and stats file (faf6159) is accepted as the verification
   means of item 2 (i).
+
+## D-043 The server GPUs need no booking: the exclusive-booking conditions of D-036 and the lead items on announcements are withdrawn
+- **Date**: 2026-11-08 (the lead, in the supervisor session: "这里的gpu不需要预约，有空的就能用，四张都可以").
+- **Problem**: D-036 tied generator training to an exclusively booked physical GPU 2 with a group announcement, and
+  D-040 to D-042 carried lead items on extending that window and on a second booking for generator v2. The lead
+  states that none of the four cards needs booking and any free card may be used.
+- **Options**: (a) keep the booking rules; (b) withdraw them and keep only the rules that protect other users and
+  the runs.
+- **Decision**:
+  1. (b). No booking, no announcement and no lead approval is needed to use a card. The lead items of D-040, D-041
+     and D-042 on the announcement window and on the second booking are closed.
+  2. Still in force: never stop or disturb another user's process; a job of ours takes a card that is free when it
+     starts and pins it with CUDA_VISIBLE_DEVICES; shared datasets stay read-only; heavy CPU jobs run at reduced
+     priority while a training of ours is running (D-040 item 5); the worklog records card, start, expected end.
+  3. Independent jobs may run in parallel on free cards at the executor's choice, including generator v1's three
+     val generations and the records of the v2 ablation. Parallel jobs must not share a card with a training run of
+     ours.
+  4. Generator v2 starts on any free card as soon as the v2 freeze build is verified and the grader check of the
+     D-042 note is in; no further ruling is needed to start it. Config as generator v1 (D-036 rule 1, D-038), on
+     the v2 train mix, with checkpoint-5500 kept; the second-epoch rule of D-036 rule 4 stands and now needs only
+     a ruling, not a booking.
+  5. Preference when several cards are free: one with no other process, since a shared card slows a 64 to 72 h run.
+- **Reason**: the booking rule was the supervisor's assumption, not the server's rule; it would have left a card
+  idle between v1 and v2 and held work that can run in parallel.
+- **Affected**: D-036 rules 2 to 3 (booking parts), lead items of D-040 to D-042, worklog, the executor's schedule.
+- **Verification**: the worklog shows each job's card and that no other user's process was on it at start or was
+  touched.
