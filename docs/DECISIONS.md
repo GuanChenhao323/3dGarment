@@ -1500,3 +1500,19 @@ and one correction of the freeze criteria follow.
   condition in v1 and in v2 are not the same input on arcs, and v1 and v2 numbers on perturbed input are not
   compared row against row in the paper; the generator v1 reference is then read on clean only for cross-encoding
   comparison.
+- **Note (2026-11-08, item (3) of the gate note answered, commit a12bf4a)**: the +12.5 pp row was the grader's
+  reference geometry, an executor error: the first v2 perturbed grade measured residuals against the clean view
+  instead of the perturbed one. Regraded on the perturbed view: gather ≤ 3 mm share 0.445 against 0.461, −1.65
+  [−3.45, +0.11], within noise; P, R, recall and rejection do not use geometry and were unaffected. The third cause
+  exists but is small: shown stitch lengths are identical in v1 and v2 (28,100 stitched edges, none differ), while
+  the length decoded from the text is off by up to 47.2 mm on stitched arc edges in v1 perturbed and at most 1.03 mm
+  in v2; changing the reference moves the whole gather row by 0.6 to 0.9 pp. Rulings: (1) the answer is accepted and
+  the (iii) build is no longer held on it. (2) The executor's narrower comparison rule replaces item (4) of the gate
+  note: geometry-free rows (P, R, per-type recall, rejection) compare row against row across encodings on every
+  input; geometry-measured rows (gather residual, ratio guard) only with the reference named, and the generator v1
+  reference for those rows is read on clean. (3) From the freeze on, the default reference for geometry-measured
+  rows is the geometry shown to the model in the same input condition, decoded in v2. (4) The grader gets a check
+  that the view set's input condition and vocabulary match the prediction set's, failing loudly otherwise, before
+  any generator v1 or v2 number is graded; the wrongly graded file is deleted at the next cleanup. (5) The
+  vocabulary stamp meta.vocab = "sgsl-2" on every record and stats file (faf6159) is accepted as the verification
+  means of item 2 (i).

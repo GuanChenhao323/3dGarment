@@ -27,12 +27,18 @@ view, over the records present in both the raw file and the view (missing ids ar
   this view is matched as declared (type, and factor within the D-027 tolerance); the denominator is the rules with
   at least one seam relation in the view, reported overall and by rule size (1, 2, 3, 4-9, >=10 stitches).
 Per-record counts are kept, so `--compare` can give a paired bootstrap of this arm minus another arm.
+
+View check (D-042 iii item 3): before grading, every view must match the records the predictions were made from
+(`--pred-records`, default `records` in the summary.json beside --raw) in input condition (`meta.perturb_geometry`)
+and geometry-text vocabulary (`meta.vocab`, or read from the arc items when unstamped), record by record; the run
+stops otherwise. A target-only view of another condition is exempted by name with --allow-view-mismatch.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
 import sys
 from collections import Counter
 from typing import Any, Dict, List
@@ -73,6 +79,50 @@ def rule_index(shards_dir: str, ids) -> Dict[str, Dict[frozenset, Any]]:
                         idx[frozenset(((pname[a[0]], int(a[1])), (pname[b[0]], int(b[1]))))] = seq
                 out[r["id"]] = idx
     return out
+
+
+_V1_ARC = re.compile(r'\[\\*"arc\\*",-?[0-9.]+,[01],\\*"[LR]\\*"\]')
+_ANY_ARC = re.compile(r'\[\\*"arc\\*",')
+
+
+def record_vocab(rec: Dict[str, Any]) -> str | None:
+    """The geometry-text vocabulary of a record: `meta.vocab` when stamped (from faf6159), else read from the arc items
+    of its geometry text (v1 `["arc",r,large,side]`, v2 `["arc",s]`); None when the text has no arc to tell."""
+    v = (rec.get("meta") or {}).get("vocab")
+    if v:
+        return v
+    geo = rec.get("geometry_text")
+    if not isinstance(geo, str):
+        geo = json.dumps(geo) if geo is not None else ""
+    if _V1_ARC.search(geo):
+        return "sgsl-1"
+    if _ANY_ARC.search(geo):
+        return "sgsl-2"
+    return None
+
+
+def check_views(pred_recs: List[Dict[str, Any]], views: List[List[str]], exempt=()) -> Dict[str, Any]:
+    """D-042 (iii) item 3: every view must match the prediction input records in input condition (the perturbation
+    record, `meta.perturb_geometry`) and in vocabulary, record by record over the shared ids. Returns the report;
+    the caller exits on a mismatch unless the view is named in `exempt`."""
+    from sewable.gen.train import read_jsonl
+
+    pred = {r["id"]: r for r in pred_recs}
+    pv = Counter(record_vocab(r) for r in pred.values())
+    rep: Dict[str, Any] = {"prediction_vocab": dict(pv), "views": {}}
+    for name, path in views:
+        n = cond = voc = 0
+        for r in read_jsonl(os.path.expanduser(path)):
+            p = pred.get(r["id"])
+            if p is None:
+                continue
+            n += 1
+            cond += (r.get("meta") or {}).get("perturb_geometry") != (p.get("meta") or {}).get("perturb_geometry")
+            a, b = record_vocab(r), record_vocab(p)
+            voc += a is not None and b is not None and a != b
+        rep["views"][name] = {"shared": n, "condition_mismatch": cond, "vocab_mismatch": voc,
+                              "exempt": name in exempt, "ok": n > 0 and cond == 0 and voc == 0}
+    return rep
 
 
 def _edge_key(c) -> frozenset:
@@ -281,6 +331,11 @@ def main(argv=None):
     ap.add_argument("--compare", default=None, help="grade.json of another arm: paired bootstrap per view")
     ap.add_argument("--forced", default=None, help="forced.jsonl from force_complete.py (appended-relation row)")
     ap.add_argument("--rules", default=None, help="harvest shards dir (D-033 (b) seam-level view via meta.rule_seq)")
+    ap.add_argument("--pred-records", default=None,
+                    help="the records the predictions were made from (default: `records` in summary.json beside --raw)")
+    ap.add_argument("--allow-view-mismatch", action="append", default=[], metavar="NAME",
+                    help="view exempt from the input-condition / vocabulary check (e.g. a clean target-only view); "
+                         "recorded in the output")
     a = ap.parse_args(argv)
     from sewable.gen.train import read_jsonl
 
@@ -289,6 +344,21 @@ def main(argv=None):
         x = json.loads(line)
         raw[x["id"]] = x
     views = [v.split("=", 1) for v in a.view]
+    pred_path = a.pred_records
+    if pred_path is None:
+        summ = os.path.join(os.path.dirname(os.path.expanduser(a.raw)), "summary.json")
+        if not os.path.exists(summ):
+            sys.exit(f"view check: no --pred-records and no {summ}; cannot check input condition and vocabulary")
+        pred_path = json.load(open(summ))["records"]
+    pred_recs = [r for r in read_jsonl(os.path.expanduser(pred_path)) if r["id"] in raw]
+    checks = check_views(pred_recs, views, a.allow_view_mismatch)
+    checks["prediction_records"] = pred_path
+    print("view check", json.dumps(checks))
+    bad = [n for n, v in checks["views"].items() if not v["ok"] and not v["exempt"]]
+    if bad:
+        sys.exit(f"view check FAILED for {bad}: the view's input condition or vocabulary does not match the "
+                 f"prediction records {pred_path}; name the right view, or --allow-view-mismatch for a "
+                 f"target-only view")
     base_name, base_path = views[0]
     base = {r["id"]: r for r in read_jsonl(os.path.expanduser(base_path))}
     forced = None
@@ -300,7 +370,7 @@ def main(argv=None):
     rules = None
     if a.rules:
         rules = rule_index(a.rules, {r.get("garment_id", r["id"].split(":")[0]) for r in base.values()})
-    out: Dict[str, Any] = {"raw": a.raw, "views": {}}
+    out: Dict[str, Any] = {"raw": a.raw, "view_check": checks, "views": {}}
     for name, path in views:
         recs = read_jsonl(os.path.expanduser(path))
         g = grade_view(raw, recs, None if name == base_name else base, forced, rules)
