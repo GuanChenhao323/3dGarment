@@ -95,3 +95,11 @@
   47.2 mm and 43 over 3 mm in v1 perturbed on the 502 val, against 1.03 mm and 0 in v2). Those rows are compared across
   encodings only with the reference geometry named, and the generator v1 reference for them is read on clean input
   (`reports/arc_length.md` §9).
+
+## 6. Build notes
+- Memory: our user slice on the server is capped at 128 GiB (`memory.max` of user-1010.slice). One full-shard
+  `build_sft_data.py` run holds about 93 GB resident (the whole of `shards_full` in memory), so full builds run one at
+  a time; probe builds (5,968 garments) are small and may run beside one. On 9 Nov 00:07 EST three full v2 builds at
+  once were killed at the cap (clean and perturbed; sparse survived) and were rebuilt one after the other. Any job
+  started in parallel with a full build is checked against the cap first.
+- CPU builds run at nice 19 with one thread (OMP / MKL / OPENBLAS = 1) while a training of ours runs (D-040, D-043).

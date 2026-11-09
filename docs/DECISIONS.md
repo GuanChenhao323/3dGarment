@@ -1543,3 +1543,46 @@ and one correction of the freeze criteria follow.
 - **Affected**: D-036 rules 2 to 3 (booking parts), lead items of D-040 to D-042, worklog, the executor's schedule.
 - **Verification**: the worklog shows each job's card and that no other user's process was on it at start or was
   touched.
+
+## D-044 Generator v1 is accepted as the encoding-v1 full-data reference; its convergence is read from checkpoint-5500 before any second epoch of v2 is considered
+- **Date**: 2026-11-09 (executor's status of 07:30 EST, commit e74d6e2).
+- **Numbers checked**: generator v1 ended 9 Nov 00:03:58 EST at step 6,606, eval loss 0.00327 (0.0101 at step 500,
+  0.0049 at 2,936, 0.0038 at 4,631, 0.0033 at 6,402), final adapter and checkpoints 5,500 to 6,606 on disk. 500
+  records of the full freeze val, v1 encoding, grader view check on, view = the prediction's own records:
+  clean P 0.9884, R 0.9887, rejection 0.4 %, seam_equal 1.000, ease 0.927, gather 0.951, mirror 0.998, dimension
+  1.000, split seams 0.975; perturbed P 0.9748, R 0.9761, rejection 0.0 %, seam_equal 0.999, ease 0.798, gather
+  0.921, mirror 0.998, split seams 0.946; sparse P 0.9844, R 0.9838, rejection 0.6 %, seam_equal 1.000, ease 0.885,
+  gather 0.938, mirror 0.992, split seams 0.964. Not paired with the 10K arms (different 500 records); against the
+  10K F1p numbers the reading is clean about +0.7 pp, perturbed about +2 pp on P and R, ease on perturbed 0.683 →
+  0.798. f1p_v2 sparse record, paired against F1p v1: ΔP +0.15 [−0.16, +0.49], ΔR +0.18 [−0.12, +0.51], S1 share
+  0.47 % against 0.75 %, −0.28 pp [−0.87, +0.20]; all intervals contain 0. v2 freeze build: sparse main and the six
+  probe sets written and checked (same ids, targets, perturbation record, vocab stamp; probe round trip max 1.37 mm,
+  idempotency failures 0, GT rejections 0); the len and pert main builds were killed by the 128 GiB memory cap of
+  our user slice with three main builds at once, an executor error, rerun one at a time from 07:17 EST.
+- **Problem**: what generator v1 is used for now that the freeze vocabulary is v2, whether its result changes the
+  plan for v2, and how the D-036 second-epoch rule is read.
+- **Decision**:
+  1. Generator v1 is accepted as the encoding-v1 full-data reference. Full data gives the expected gain over the
+     10K arm, largest on perturbed input, and schema rejection stays under 1 % on all three conditions. Nothing in
+     it argues against the recipe, so generator v2 starts as ruled in D-043 with no change: one epoch, same config,
+     v2 train mix.
+  2. D-036 rule 4 reading for v1: checkpoint-5500 is generated on the same 500 records, clean and perturbed, on
+     free cards other than v2's, and compared with the final adapter. This does not gate v2's start. It answers
+     whether the last 1,100 steps still moved P or R by more than 1 pp; if not on either condition, a second epoch
+     for v2 is not planned and checkpoints of v2 before 5,500 need not be kept beyond save_total_limit.
+  3. The S1 row for v1 on the freeze sparse val (injected GT seam_equal predicted ease or gather, with the
+     neighbour and untouched rows) is computed as a record.
+  4. The three v1 rows are written into one generator report (reports/generator_v1.md) with the conditions, n, the
+     encoding, the grader commit and the cross-encoding rule of D-042; geometry-measured rows are stated with their
+     reference and read on clean only when set beside v2.
+  5. Builds check their memory against the 128 GiB cap of our user slice before running in parallel; the cap goes
+     into the data card's build notes.
+  6. After the v2 freeze check passes and item 2's generations are done, the executor proposes the cleanup list for
+     the encoding-v1 sets (sft/freeze, freeze_len, freeze_pert, freeze_mix, freeze_sparse evaluation splits, the
+     wrongly graded file, 10K ablation sets no report cites as reproducible input). The 500-record v1 val subsets,
+     all predictions, grades and the v1 adapters stay. Nothing is deleted before my approval of the list.
+- **Reason**: v1 has done what D-036 and D-042 asked of it, a full-data check of pace and recipe and a reference
+  across encodings; the remaining question it can answer cheaply is whether the run had converged.
+- **Affected**: reports/generator_v1.md (new), worklog, data card build notes, the cleanup proposal.
+- **Verification**: the report holds the three condition rows and the checkpoint-5500 against final rows with n;
+  the worklog shows the cards used and that v2's card was not shared.
