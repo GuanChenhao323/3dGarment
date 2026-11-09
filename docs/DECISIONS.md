@@ -1473,3 +1473,13 @@ and one correction of the freeze criteria follow.
   stayed; later runs set CUDA_VISIBLE_DEVICES empty. Test suites run without GPU access from now on. The one failing
   test, test_pipeline_xpbd drape strain 0.1026 against < 0.1, fails on the unchanged checkout as well; it is the
   simulator path, not a primary-metric dependency, and is left as a recorded pre-existing failure, not fixed now.
+- **Note (2026-11-08, (i) passed, commit ec70f0c)**: full round trip over 225,185 garments, max (p99) mm: arc 1.30
+  (0.92), line 1.31 (0.83), quad 1.41 (0.89), cubic 1.43 (0.91), all within 1.5; near-flat arcs written as lines
+  2,434; non-idempotent texts 0; GT schema rejections 0; 4,503 of 4,503 sampled texts conform to the grammar; mirror
+  tests pass. (ii) builds started 8 Nov 00:17 EST from a detached worktree at ec70f0c; the v1 checkout stays
+  unpulled until v1 ends. Card note: the executor reports the lead's instruction, given in its own session, that any
+  free card of the four may be used; physical GPU 1 holds other users' processes, so (ii) trains on physical GPU 5
+  (visible 2), shared, same seed and recipe. The exclusive rule of D-036 still applies to GPU 2 only. The (ii) gate
+  result is now expected 8 Nov about 18:00 EST after a 17 h outage of the executor session; v1 at step 4,631 of 6,606
+  at 00:15 EST, 47 s/step, end about 9 Nov 05:00 EST, three-condition val done about 9 Nov 18:00 EST, so (iii)
+  starts then and 20 Nov holds.

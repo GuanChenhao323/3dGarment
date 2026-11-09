@@ -101,3 +101,32 @@ unmapped 0; GT schema rejections 0; grammar 4,503 of 4,503 sampled texts conform
 one recorded pre-existing failure (`test_pipeline_xpbd` drape strain 0.1026 vs < 0.1, fails the same on the
 unchanged checkout).
 
+## 8. F1p on vocabulary v2 (D-042 step ii)
+
+The F1p recipe retrained on the 10K sets rebuilt in v2 (same ids, targets and perturbation as v1; only arc items
+differ), `configs/sft_qwen3vl_4b_f1p_v2.yaml`, 930 steps, 8 Nov 00:37 to 11:27 EST on physical GPU 5. Graded on the
+502 val, view b, paired bootstrap against F1p in v1 (`abl/f1p_v2_{clean,pert}/grade_v2.json`).
+
+| input | P | R | seam_equal | rejection | ΔP v2 − v1 | ΔR v2 − v1 | Δ rejection |
+|---|---|---|---|---|---|---|---|
+| clean | 0.9814 | 0.9827 | 1.000 | 0.2 % | +0.05 [−0.20, +0.30] | +0.11 [−0.13, +0.35] | −1.20 [−2.39, −0.40] |
+| perturbed | 0.9557 | 0.9567 | 0.996 | 1.0 % | +0.15 [−0.37, +0.68] | +0.07 [−0.50, +0.64] | +0.20 [−0.60, +1.00] |
+
+Gate (P and R not more than 1 pp below 0.981 / 0.982, seam_equal ≥ 0.975, rejection ≤ 2 %): passed on clean. Other
+clean rows are within noise: ease +1.31 [−1.03, +3.94], gather −0.21 [−1.31, +0.88], gather ≤ 3 mm share −0.72
+[−1.67, +0.23], rule all-correct (≥ 2 stitches) +0.04 [−0.44, +0.52]. Carried gathers (162) kept as gather 116,
+to ease 46 (v1: 108 / 52). On perturbed input the gather ≤ 3 mm share is +12.5 pp [+8.0, +16.7] (0.586 vs 0.461);
+not yet explained, to be checked before it is read as a gain.
+
+Decoded arc-length error of the input geometry on the same 502 garments (3,123 arc edges, 1,748 stitched),
+`~/cache/val_arc_err.py`:
+
+| encoding | all arcs p50 / p99 / max mm | > 3 mm | stitched arcs p99 / max mm | > 3 mm |
+|---|---|---|---|---|
+| v1 | 0.41 / 12.7 / 38.2 | 164 | 3.5 / 14.9 | 28 |
+| v2 | 0.27 / 0.94 / 1.03 | 0 | 0.93 / 1.03 | 0 |
+
+The input the model sees is now within the endpoint floor on every arc, and the model scores did not move: with 28 of
+1,748 stitched arcs over 3 mm in v1, the arc error was too rare on stitches to show in the relation scores. The gain
+of v2 is exact arc geometry in the text, not a better constraint score. The sparse input is predicting.
+
