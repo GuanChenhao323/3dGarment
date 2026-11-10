@@ -2,7 +2,9 @@
 # Train sft/freeze_v2_mix (same half and perturbation records as freeze_mix, every record meta.vocab sgsl-2), val loss
 # on the clean sft/freeze_v2_len val. Identical to sft_qwen3vl_4b_gen_v1.yaml except the lines marked V2; starts on a
 # free card once the v2 freeze build check passes. Train from a checkout at or after faf6159 (decodes v2).
-# Run on 3 cards (lead, 9 Nov): CUDA_VISIBLE_DEVICES=1,2,3 torchrun --nproc_per_node 3 --master_port 25123
+# Run on 3 cards (lead, 9 Nov): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True (two ranks reserved 74-78 GB of 80
+# without it) NCCL_SOCKET_IFNAME=lo NCCL_IB_DISABLE=1 (on this server NCCL's bootstrap socket on eth2
+# fails; one host, the cards talk over NVLink P2P) CUDA_VISIBLE_DEVICES=1,2,3 torchrun --nproc_per_node 3 --master_port 25123
 #   scripts/train_sft.py --config configs/sft_qwen3vl_4b_gen_v2.yaml  (line marked V2 3GPU)
 # Generator v1 (D-038): the F1p recipe on the full freeze data. Train set sft/freeze_mix: lengths shown, half of the
 # records with perturbed input geometry (D-002: seam error 2-10 mm, p_stitch 0.5, vertex noise 3 mm uniform, seed 0),
