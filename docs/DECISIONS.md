@@ -1640,3 +1640,24 @@ and one correction of the freeze criteria follow.
   R; per-type rows are a record), worklog, generator v2 run.
 - **Verification**: the worklog gives v2's card, start time and expected end; the data card holds the edge-level
   counts and file hashes; the check script exits 0 on the v2 sets under the new criterion.
+- **Note, 9 Nov 21:00 EST (generator v2 running; edge check tolerance; cleanup list)**: generator v2 started 9 Nov
+  20:35 EST on visible 1 (physical GPU 2), checkout a63284c, one epoch, 6,606 steps, expected end 13 Nov 05:00 to
+  09:00 EST; D-045 committed in d0dbfbf.
+  1. Edge check tolerance. The sagitta recomputed from the v1 text carries the 1 mm rounding of endpoints and
+     radius, so it cannot reproduce the exact value the builder used. An arc-to-line edge passes when the smallest
+     sagitta consistent with that rounding is below 0.05 mm, as the executor proposes, with a hard limit added: a
+     recomputed |s| of 0.1 mm or more (one quantum of the v2 item) is a failure whatever the rounding allows. The
+     data card gives, per set, the count of arc-to-line edges, how many passed only within rounding, and the
+     largest recomputed |s|. For scale, a line in place of an arc of sagitta s on chord c is short by about
+     8s²/3c, under 0.003 mm at s = 0.1 mm and c = 10 mm.
+  2. Cleanup approved, to run after the edge check and the structural recheck have finished: sft/freeze (all
+     splits), freeze_len train, freeze_pert train, freeze_mix train, and grade_v2_cleanview_WRONG.json (its number
+     and cause are in reports/arc_length.md §9). About 11.5 GB.
+  3. Kept, beyond the executor's list: every encoding-v1 evaluation split, that is the val and test files of
+     freeze_len, freeze_pert and freeze_sparse and all encoding-v1 probe sets (about 750 MB together). An
+     encoding-v1 row on test or on the unseen-design probe may be wanted beside generator v2 in the encoding
+     ablation, and the cost of keeping them is small. All predictions, grades, v1 adapters and every 10K ablation
+     set stay as proposed.
+  4. Before deleting, the worklog or the data card records for each deleted file its path, record count and
+     sha256, and the commit and command that rebuild it. After deleting, the executor confirms generator v2 is
+     still stepping and lists what remains under sft/.

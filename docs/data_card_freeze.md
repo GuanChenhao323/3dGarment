@@ -95,6 +95,36 @@
   47.2 mm and 43 over 3 mm in v1 perturbed on the 502 val, against 1.03 mm and 0 in v2). Those rows are compared across
   encodings only with the reference geometry named, and the generator v1 reference for them is read on clean input
   (`reports/arc_length.md` §9).
+- v2 freeze sets against their v1 twins (D-042 iii, D-045). Every set has the same ids, targets and perturbation
+  record as its v1 twin, and `meta.vocab` sgsl-2 on every record. The record-level check passes on the structural
+  criterion (with arc and line items both masked, every record equals its twin). The edge-level check (`edgecheck.py`,
+  9 Nov 20:43 EST) parses both geometry objects of every record. Panel names, vertices and everything outside the
+  edge lists are identical in every record. Every edge is the identical item, an arc in both, or an arc in v1 written
+  as a line in v2. For an arc written as a line, |s| is recomputed from the v1 text. That text rounds endpoints and
+  radius to 1 mm, so an edge whose recomputed |s| is 0.05 mm or more passes only if the smallest sagitta consistent
+  with that rounding (half chord −0.71 mm, radius +0.5 mm) is under 0.05 mm. 0.1 mm or more fails outright. No edge
+  failed.
+
+| set | split | records | records with an arc written as a line | arcs written as lines | of them passed within rounding | largest recomputed \|s\| (mm) |
+|---|---|---|---|---|---|---|
+| freeze_v2_len | train | 211,374 | 1,535 | 4,598 | 64 | 0.054 |
+| freeze_v2_len | val | 5,722 | 45 | 90 | 0 | 0.050 |
+| freeze_v2_len | test | 5,732 | 39 | 78 | 2 | 0.051 |
+| freeze_v2_len | probe seen | 5,337 | 41 | 158 | 0 | 0.050 |
+| freeze_v2_len | probe unseen | 584 | 6 | 26 | 0 | 0.043 |
+| freeze_v2_pert | train | 211,374 | 1,366 | 4,226 | 64 | 0.054 |
+| freeze_v2_pert | val | 5,722 | 36 | 72 | 4 | 0.051 |
+| freeze_v2_pert | test | 5,732 | 30 | 60 | 0 | 0.050 |
+| freeze_v2_pert | probe seen | 5,337 | 41 | 154 | 0 | 0.050 |
+| freeze_v2_pert | probe unseen | 584 | 6 | 26 | 2 | 0.050 |
+| freeze_v2_sparse | val | 5,722 | 45 | 90 | 0 | 0.050 |
+| freeze_v2_sparse | test | 5,732 | 37 | 74 | 2 | 0.051 |
+| freeze_v2_sparse | probe seen | 5,337 | 44 | 164 | 0 | 0.050 |
+| freeze_v2_sparse | probe unseen | 584 | 6 | 26 | 0 | 0.043 |
+
+  Edges are counted over both geometry objects of a record. The sparse train split has no v1 twin. Arcs kept as arcs
+  (2,578,566 edges in len train) differ from the v1 item by the v1 arc error, up to 46.3 mm in sagitta, which is the
+  cost v2 removes.
 
 ## 6. Build notes
 - Memory: our user slice on the server is capped at 128 GiB (`memory.max` of user-1010.slice). One full-shard
@@ -103,3 +133,55 @@
   once were killed at the cap (clean and perturbed; sparse survived) and were rebuilt one after the other. Any job
   started in parallel with a full build is checked against the cap first.
 - CPU builds run at nice 19 with one thread (OMP / MKL / OPENBLAS = 1) while a training of ours runs (D-040, D-043).
+
+## 7. Freeze files (vocabulary v2, sgsl-2)
+Under `sim_outputs/sft/` on the server, built at commit faf6159 with `configs/sft_qwen3vl_4b_freeze_len.yaml`
+(`--perturb-geometry` for pert, the sparse settings of D-039 for sparse), checked 9 Nov 20:57 EST
+(`v2_freeze_check.py`, structural criterion) and 20:48 EST (`edgecheck.py`). sha256 recorded 9 Nov 21:00 EST.
+
+| file | records | sha256 |
+|---|---|---|
+| freeze_v2_len/sft.train.jsonl | 211,374 | 19cf9c32b8225998236b3e5e1fa2bdd680a53ff456a1f61c461425a1e5f80391 |
+| freeze_v2_len/sft.val.jsonl | 5,722 | 29448a64adda7b2719b898dda49e02b0fc3187b5c5532f31cff8ae9460aa5266 |
+| freeze_v2_len/sft.test.jsonl | 5,732 | b14d1fb11f1d9fdcac953a768d0e567e92e6479afc55d3b477996b0b48ec2be2 |
+| freeze_v2_len_probe_seen/sft.test.jsonl | 5,337 | 2b7c0c79bf4201f9c3da5caacf01903cf0c93d1c274c0a7f467902daeb7a7ecb |
+| freeze_v2_len_probe_unseen/sft.test.jsonl | 584 | fafebd17f024e4426267cefb85c76d67fff157537f59869e8bbe8c064fbb11f4 |
+| freeze_v2_pert/sft.train.jsonl | 211,374 | 36c16a97712fd02813d6e529ef4cf4a10c90a1f4774e59fd56f4936653d00a69 |
+| freeze_v2_pert/sft.val.jsonl | 5,722 | f213dc5b5fa88ccb733931c5c8732021f16b315e9bb3038271dfbd83492f35fe |
+| freeze_v2_pert/sft.test.jsonl | 5,732 | 9c2ddcedff09fff03ae0840ebc620e1014b995c5f83746055da945dc464276f7 |
+| freeze_v2_pert_probe_seen/sft.test.jsonl | 5,337 | bf321a691af1d961f1f988e9cb651782086aa37b7ab4c455a18bdbd3d2f276be |
+| freeze_v2_pert_probe_unseen/sft.test.jsonl | 584 | f9bd02349eaa54a259d93f76e108091f0c35e5aec3dce13dc625d722b26e9c9b |
+| freeze_v2_sparse/sft.train.jsonl | 211,374 | d7fe55cd762470d9a80544e71a650a2b10546633f015d137908653ea3daf28bc |
+| freeze_v2_sparse/sft.val.jsonl | 5,722 | d52f0477ff153a294207d5fbd9b818debf43f6266701220e676c9ebceb7b2a8a |
+| freeze_v2_sparse/sft.test.jsonl | 5,732 | 5bfa7efe34eed2819bf61391f62bc99694f3f22203fe94fa9a91a6769791ff20 |
+| freeze_v2_sparse_probe_seen/sft.test.jsonl | 5,337 | db8926fe2bc001c08d40ac995c5be81998924060e71d873073c71b8c571a0d86 |
+| freeze_v2_sparse_probe_unseen/sft.test.jsonl | 584 | 2d33f98ae496fa0394246c4f10cb985d49665d083c28b1bc220f5cbe0bd9da1b |
+| freeze_v2_mix/sft.train.jsonl | 211,374 | 453fd18f4c372b43ff6ac081b9f56cbd9eb122e1d00f0713aaf4845abf6ff5b4 |
+
+- `freeze_v2_mix` takes a record from `freeze_v2_pert` when the first hex digit of sha1(id) is odd (105,748), otherwise
+  from `freeze_v2_len` (105,626), the same half as `freeze_mix`. Generator v2 trains on it (D-045).
+- The probe sets' train and val files are empty by construction. The sparse train split is not used (D-039).
+
+## 8. Encoding-v1 files deleted (D-045, 9 Nov 21:01 EST)
+Deleted after the edge check and the structural recheck, with no process holding them open. The builder code and
+data settings did not change between their builds (4 and 5 Nov) and commit 6315744, so each is rebuilt from 6315744.
+
+| file | records | sha256 | rebuild at 6315744 |
+|---|---|---|---|
+| freeze/sft.train.jsonl | 211,374 | 9dccf5c75d0b67e7a6ad0eb31b05af715c2f590be52839112359ecc8956c581a | (a) |
+| freeze/sft.val.jsonl | 5,722 | d0a9a526d1de2751ce479ec25f5ff09bd671f9c530b92d0dc2db6b03fc61f0b3 | (a) |
+| freeze/sft.test.jsonl | 5,732 | 255e13fc318699d9b0ac694b6b951b5e0572a33dc6b8ca1b40eab8eb87e78a42 | (a) |
+| freeze_len/sft.train.jsonl | 211,374 | e89e36f1705f02363759cbd3aa95585bfc9daddd174740e2bfab7d776d10e038 | (b) |
+| freeze_pert/sft.train.jsonl | 211,374 | 9223e226512302b4802be857ad86d331e79adadb6691077cb8618ada0dd1100d | (c) |
+| freeze_mix/sft.train.jsonl | 211,374 | fa5f84f387f4d11dd33fb67cfaa2a092404f44eebc3ad1b87676eb6f926b1ed0 | (d) |
+| abl/f1p_v2_pert/grade_v2_cleanview_WRONG.json | – | 89cfb180dc636e7783de87fcfc4c74efa1d6c117ec4522b7c67d270f722eeae4 | not rebuilt (wrong grading view, arc report §9) |
+
+With `IDX` the 37 harvest indexes (`harvest_b*/harvest_index.jsonl` sorted, then `harvest_fix39`) and
+`S=sim_outputs/shards_full/shards`:
+- (a) `python scripts/build_sft_data.py --config configs/sft_qwen3vl_4b_freeze.yaml --shards $S --gcd-index $IDX --out sft/freeze/sft.jsonl`
+- (b) the same with `configs/sft_qwen3vl_4b_freeze_len.yaml --out sft/freeze_len/sft.jsonl`
+- (c) as (b) with `--perturb-geometry --out sft/freeze_pert/sft.jsonl`
+- (d) records from (c) where sha1(id)[0] is odd, else from (b), in sorted id order, one JSON per line (`json.dumps`)
+
+Kept in encoding v1: the val and test files of freeze_len, freeze_pert and freeze_sparse, all v1 probe sets, every
+10K ablation set, all predictions, grades and the v1 adapters.
