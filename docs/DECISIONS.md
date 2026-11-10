@@ -1661,3 +1661,38 @@ and one correction of the freeze criteria follow.
   4. Before deleting, the worklog or the data card records for each deleted file its path, record count and
      sha256, and the commit and command that rebuild it. After deleting, the executor confirms generator v2 is
      still stepping and lists what remains under sft/.
+
+## D-046 Data and vocabulary freeze declared on 9 Nov 2026 (the 20 Nov gate), on the sixteen vocabulary-v2 files of data card §7
+- **Date**: 2026-11-09 (executor's message of 21:05 EST, commit f465e9b).
+- **Numbers checked**: edge-level check over 14 set pairs, 0 failures; every changed edge is a v1 arc written as a
+  line on identical endpoints, with names, vertices and everything outside the edge lists identical; largest
+  recomputed |s| 0.054 mm (len and pert train), under the 0.1 mm limit; edges passing only within rounding 64, 64,
+  2, 4, 2, 2 and 0 elsewhere; arcs written as lines 4,598 in len train and 4,226 in pert train, 26 in each unseen
+  probe. Structural recheck passed 20:57 EST with other differences 0 in every set; the mix rebuilt to a temporary
+  copy is byte-identical to the file generator v2 reads. Data card §7 lists 16 files with record counts and sha256:
+  train 211,374, val 5,722, test 5,732, probe seen 5,337, probe unseen 584 in each of the three conditions, and
+  freeze_v2_mix train 211,374 (105,748 from pert, 105,626 from len). Cleanup done 21:01 EST as approved, with
+  path, count, sha256 and rebuild command of each deleted file in data card §8; generator v2 still stepping after
+  it (step 37 at 41.6 s/step).
+- **Problem**: the conditions of D-045 item 8 are met; what exactly is frozen and what the freeze forbids.
+- **Decision**:
+  1. The freeze is declared. Frozen are: the geometry-text vocabulary sgsl-2 and the constraint-graph schema as
+     built at faf6159; the source filter and the split assignment of ids; the three input conditions with their
+     settings (D-002, D-039) and the mix rule (sha1 half); the sixteen files of data card §7, identified by their
+     sha256.
+  2. From now on a change to any of these is a decision in this log, not a rebuild. A rebuild for any other
+     reason must reproduce the recorded sha256 or stop and report.
+  3. Model choices (recipe, checkpoint, epochs, decoding settings) are made on val only. Test and the unseen
+     probe are read for reported rows after those choices are fixed, and no choice is revisited on their numbers.
+     The 500-record val subset stays the standing generator check.
+  4. Not frozen: training configs, the solver, the grader and reports. A grader change that moves any reported
+     row requires regrading every row set beside it, with the grader commit named.
+  5. A defect in the frozen data found while generator v2 trains comes to me at once with its size, since a
+     corrected freeze costs a 3.5-day retrain and the earlier it is known the cheaper.
+- **Reason**: the v2 build matches its v1 twin in everything but the ruled encoding change, the files are
+  identified by hash, and the paper generator is already training on them; declaring now, eleven days ahead of the
+  gate, makes that state binding instead of leaving a window in which the sets could drift.
+- **Affected**: data card (status line: frozen 9 Nov 2026, D-046), worklog, all later reports cite the freeze by
+  D-046 and the sha256 list.
+- **Verification**: the data card states the freeze and its date; sha256 of the files on the server match §7 at
+  the next check the executor runs before grading generator v2.

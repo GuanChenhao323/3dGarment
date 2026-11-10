@@ -1,4 +1,7 @@
-# Data card, 20 Nov freeze build (draft, D-032, D-033, D-034)
+# Data card, 20 Nov freeze build (D-032, D-033, D-034)
+
+Status: frozen 9 Nov 2026 (D-046) on vocabulary sgsl-2 and the sixteen v2 files of §7, by sha256. A change to the
+frozen data is a decision in the log; a rebuild for any other reason must reproduce the §7 sha256.
 
 ## 1. Source and filters
 - Harvest of GarmentCodeData v2: 36 batches plus harvest_fix39, built into `shards_full` (worklog cbdae28).
