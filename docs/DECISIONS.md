@@ -1586,3 +1586,57 @@ and one correction of the freeze criteria follow.
 - **Affected**: reports/generator_v1.md (new), worklog, data card build notes, the cleanup proposal.
 - **Verification**: the report holds the three condition rows and the checkpoint-5500 against final rows with n;
   the worklog shows the cards used and that v2's card was not shared.
+
+## D-045 The v2 freeze check passes on a structural criterion, generator v2 starts with one epoch; no second epoch is planned from the checkpoint-5500 rows
+- **Date**: 2026-11-09 (executor's message of 20:20 EST; rebuild finished 10:22 EST).
+- **Numbers checked**: every v2 set has the same ids, targets and perturbation record as its v1 twin and
+  meta.vocab sgsl-2 on every record. Records that differ from the v1 twin once arc items are masked: len train
+  1,535 of 211,374 (0.73 %), pert train 1,366 (0.65 %), val 36 to 45 of 5,722, test 30 to 39 of 5,732, probe_seen
+  41 to 44 of 5,337 (at most 0.82 %), probe_unseen 6 of 584 (1.03 %) in all three conditions. With arc and line
+  items both masked, 0 records differ in any set. freeze_v2_mix train 211,374 records, 105,748 perturbed, same
+  sha1 half as freeze_mix. Builds one at a time, 97.1 and 98.4 GB peak. checkpoint-5500 minus final on the same 500
+  records, paired 95 % intervals: clean P −0.01 pp, R −0.03 pp, rejection 0, ease −0.26 [−1.14, +0.43], gather
+  −0.09; perturbed P −0.04 pp [−0.27, +0.18], R −0.05 pp [−0.27, +0.18], rejection 0, ease −2.29 pp [−5.40, +0.56]
+  (0.775 → 0.798), gather +0.77 pp [0.00, +1.72]. Generator v1 S1 on the 500 sparse records: injected 1 of 1,062
+  (0.09 %), neighbours 0 of 555, untouched 1 of 9,038.
+- **Problem**: the check script's own bar (under 1 % of records differing outside arc items) fails on probe_unseen
+  by one record, so the waiter did not start generator v2 and about ten hours passed; whether the checkpoint-5500
+  rows call for a second epoch of v2.
+- **Options**: (a) hold v2 until the bar is met, which cannot happen since the differences are by design; (b)
+  replace the count bar by a structural criterion and start; (c) drop the near-flat rule so that no arc becomes a
+  line.
+- **Decision**:
+  1. (b). A count of differing records was the wrong kind of criterion. Near-flat arcs (|s| < 0.05 mm) written as
+     lines were ruled in the D-042 note of step (i), so records differing in line items are expected, and their
+     share depends on how many near-flat arcs a set happens to hold. The criterion is now: outside arc items, the
+     only differences from the v1 twin are edges that are an arc in v1 and a line in v2. The masked comparison
+     shows this at record level and is accepted as passing. Generator v2 starts now on visible 1 with the config of
+     a63284c unchanged, one epoch.
+  2. One confirmation at edge level is recorded while v2 trains, at nice 19, not gating the start: in every
+     differing record each edge is either the identical item or (arc in v1, line in v2, same endpoints, |s| below
+     0.05 mm in the geometry of that condition), and the count of such edges per set is written into the data card
+     §5. If any edge falls outside these two cases, v2 is stopped and I am told at once.
+  3. The check script takes the structural criterion in place of the 1 % bar, so that a rerun exits 0 for the
+     right reason.
+  4. No second epoch is planned for v2. The rule of D-044 item 2 is on P and R, and neither moved by more than
+     0.05 pp on either condition; eval loss was flat over the same steps. The per-type rows are a record: on
+     perturbed input ease rose 2.3 pp and gather fell 0.8 pp over the last 1,106 steps with P and R unchanged,
+     which reads as movement along the ease and gather boundary on the smallest classes, not as a model still
+     learning. The ease interval contains 0.
+  5. To see whether that row repeats, generator v2's checkpoint-5500 is compared with its final adapter on the
+     perturbed 500 records only, on a free card after v2 ends. A continuation of v2 comes back to me only if ease
+     on perturbed moves by more than 1 pp in the same direction with its own interval excluding 0, or the mean of
+     the v1 and v2 differences over the same 500 records does. Otherwise the question is closed.
+  6. The v1 S1 row is accepted as the encoding-v1 full-data record (0.09 % injected), unpaired with the 10K arms.
+  7. A failed check that holds a multi-day job is reported to me when it is seen, with the failing row, without
+     waiting for the next status.
+  8. The v2 sets are the freeze candidate. The freeze is declared when item 2 is recorded and the data card lists
+     each file with its record count and sha256.
+- **Reason**: the check verified what matters (ids, targets, perturbation record, vocabulary stamp, and that all
+  differences are the ruled arc-to-line rewrite); holding a 3.5-day run for a threshold that the design itself
+  crosses buys nothing. A second epoch costs 3.5 days and the evidence for it is one small-class row whose interval
+  contains 0 against a second row moving the other way.
+- **Affected**: check script, data card §5 and file list, reports/generator_v1.md §4 wording (the rule is on P and
+  R; per-type rows are a record), worklog, generator v2 run.
+- **Verification**: the worklog gives v2's card, start time and expected end; the data card holds the edge-level
+  counts and file hashes; the check script exits 0 on the v2 sets under the new criterion.

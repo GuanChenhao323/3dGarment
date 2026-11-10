@@ -71,9 +71,16 @@ minus final, with paired bootstrap 95 % intervals.
 | mirror, dimension, dart | 0.0 | 0.0 |
 | rule all-correct, ≥ 2 stitches | −0.08 pp [−0.36, +0.20] | +0.08 pp [−0.35, +0.52] |
 
-On clean input nothing moves by more than 0.3 pp. On perturbed input ease recall rose by 2.3 pp over the last 1,106
-steps (0.775 to 0.798), and its interval just contains 0, while gather fell by 0.8 pp. The D-044 threshold of 1 pp
-is crossed by one row, ease on perturbed input. The second-epoch question for generator v2 is the supervisor's.
+The D-044 rule is written on P and R. Neither moves by more than 0.05 pp in either condition, and the eval loss is flat
+over the same steps (0.0033 at 6,402, 0.00327 final), so the rule is not crossed and generator v2 trains one epoch
+(D-045).
+
+The per-type rows are a record. On clean input none moves by more than 0.3 pp. On perturbed input ease recall rose by
+2.3 pp over the last 1,106 steps (0.775 to 0.798) with an interval that contains 0, while gather fell by 0.8 pp and P
+and R did not move. This reads as movement along the ease and gather boundary on the two smallest seam classes, not as
+more learning. To see whether it repeats, generator v2's checkpoint-5500 is compared with its final adapter on the same
+perturbed 500 records after v2 ends. It is raised again only if perturbed ease moves by more than 1 pp in the same
+direction with its own interval excluding 0, or if the mean of the v1 and v2 differences on those records does.
 
 ## 5. S1 on the sparse val (D-044 item 2)
 
