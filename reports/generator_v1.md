@@ -55,11 +55,39 @@ These 500 records are part of the full freeze val, not the 502-record ablation v
 
 ## 4. Checkpoint-5500 against the final adapter (D-044 item 1)
 
-Pending. checkpoint-5500 is to be predicted on the same 500 records, clean and perturbed, then graded paired against
-the final adapter. If neither condition moves by more than 1 pp in P, R, per-type recall or rejection, no second
-epoch is planned for generator v2.
+checkpoint-5500 (1,106 steps before the end) was predicted on the same 500 records, clean on visible 2 and perturbed
+on visible 3, 9 Nov 10:33 to 15:08 EST, from checkout 6315744 with the same settings. It was graded at a63284c with
+the view check on (500 shared, 0 mismatches) and paired against the final adapter. Differences are checkpoint-5500
+minus final, with paired bootstrap 95 % intervals.
+
+| row | clean | perturbed |
+|---|---|---|
+| P | −0.01 pp [−0.11, +0.10] | −0.04 pp [−0.27, +0.18] |
+| R | −0.03 pp [−0.14, +0.09] | −0.05 pp [−0.27, +0.18] |
+| rejection | 0.0 pp [−0.6, +0.6] | 0.0 pp [0.0, 0.0] |
+| seam_equal | 0.0 | 0.0 |
+| ease | −0.26 pp [−1.14, +0.43] | **−2.29 pp [−5.40, +0.56]** |
+| gather | −0.09 pp [−0.86, +0.71] | +0.77 pp [0.00, +1.72] |
+| mirror, dimension, dart | 0.0 | 0.0 |
+| rule all-correct, ≥ 2 stitches | −0.08 pp [−0.36, +0.20] | +0.08 pp [−0.35, +0.52] |
+
+On clean input nothing moves by more than 0.3 pp. On perturbed input ease recall rose by 2.3 pp over the last 1,106
+steps (0.775 to 0.798), and its interval just contains 0, while gather fell by 0.8 pp. The D-044 threshold of 1 pp
+is crossed by one row, ease on perturbed input. The second-epoch question for generator v2 is the supervisor's.
 
 ## 5. S1 on the sparse val (D-044 item 2)
 
-Pending. This is the share of GT seam_equal relations predicted ease or gather, for injected stitches, neighbours
-whose shown length moved, and untouched stitches.
+S1 is the share of GT seam_equal relations predicted ease or gather. It was counted by `sparse_s1_stream.py` on the
+same 500 sparse records as §2 (0 unmapped injected stitches).
+
+| stitches | n | ease | gather | S1 |
+|---|---|---|---|---|
+| injected | 1,062 | 0.09 % | 0 | 0.09 % |
+| injected 2 to 5 mm | 370 | 0 | 0 | 0 |
+| injected 5 to 10 mm | 692 | 0.14 % | 0 | 0.14 % |
+| neighbour whose shown length moved | 555 | 0 | 0 | 0 |
+| untouched | 9,038 | 0.01 % | 0 | 0.01 % |
+
+One injected stitch out of 1,062 was predicted ease. These 500 records are not the 502-record ablation val, so this
+row is not paired with the 10K arms (F1p v1 0.75 %, F1p v2 0.47 %, f3ii 1.41 %); it is the encoding-v1 full-data
+record.
