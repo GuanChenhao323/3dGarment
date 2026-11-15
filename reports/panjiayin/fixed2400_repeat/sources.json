@@ -1,0 +1,9 @@
+{
+  "source_directory": "~/sim_outputs/fixed2400_repeat_ghLQ8n",
+  "sha256": {
+    "repeat_1/bodice_sleeve.report.json": "8e9b7d43c26df1c0dde07a5d795ba97140b687fc3001da6b123ffae92304db93",
+    "repeat_2/bodice_sleeve.report.json": "739fd9fe638d914a06268f6a3ebeb5ef542c40563deeff4913a9acc3fa619d8a",
+    "repeat_3/bodice_sleeve.report.json": "7476956c1dd6d544ce62342fcd73a542dc5e7be801f1ffb88d673cd997a3b43b",
+    "run.sh": "670288e376476d9eaa57b5500506b4f9dd08f4db55aead28241d6f81898a36f3"
+  }
+}

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+cd "$HOME/3dGarment-main" || exit 1
+out="$1"
+input="$HOME/sim_outputs/solver_gpu_diagnostic_2hIB93/000_bodice_clean_0_0/clean.pattern.json"
+
+for repeat in 1 2 3; do
+  printf '正在运行第 %s/3 次\n' "$repeat" > "$out/progress.md"
+  mkdir -p "$out/repeat_$repeat"
+
+  "$HOME/venvs/garment/bin/python" -u scripts/run_pipeline.py \
+    "$input" \
+    --config "$out/config.yaml" \
+    --backend warp \
+    --body procedural \
+    --placement heuristic \
+    --mesh-mm 15 \
+    --frame-cap 2400 \
+    --out "$out/repeat_$repeat" \
+    > "$out/repeat_$repeat/run.log" 2>&1
+
+  rc=$?
+  printf '%s\t%s\n' "$repeat" "$rc" >> "$out/exit_codes.tsv"
+  if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then
+    printf '第 %s 次异常停止，退出码 %s\n' "$repeat" "$rc" \
+      > "$out/progress.md"
+    exit "$rc"
+  fi
+done
+printf '全部执行结束：3/3\n' > "$out/progress.md"
