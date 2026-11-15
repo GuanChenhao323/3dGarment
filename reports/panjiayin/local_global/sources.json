@@ -1,0 +1,7 @@
+{
+  "source": "~/sim_outputs/local_global_hkkpgf49/summary.csv",
+  "source_sha256": "b5564538ae29d8648d6b91e04da7767fc5d4a0026053d7b7d3d0f5c3bf937250",
+  "archived_sha256": "027cafde53caaf5194e4c08fed3d959225d952904e7178c39eb64b261d70856c",
+  "transformation": "CRLF converted to LF; CSV values unchanged",
+  "execution_script": "No top-level .py or .sh found in source directory"
+}
