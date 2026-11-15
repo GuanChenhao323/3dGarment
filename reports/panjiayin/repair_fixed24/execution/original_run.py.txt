@@ -1,0 +1,121 @@
+import csv
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+out = Path(sys.argv[1])
+repo = Path.home() / "3dGarment-main"
+src = Path.home() / "sim_outputs/solver_gpu_diagnostic_2hIB93"
+cases = [
+    "000_bodice_clean_0_0",
+    "004_bodice_raw_0_5",
+    "005_bodice_correct_0_5",
+    "006_bodice_wrong_0_5",
+    "019_ease_clean_0_0",
+    "023_ease_raw_0_5",
+    "024_ease_correct_0_5",
+    "025_ease_wrong_0_5",
+]
+rows = []
+
+def status(state, current="无"):
+    text = (
+        "# 实验进度\n\n"
+        f"更新时间：{datetime.now(timezone.utc).isoformat()}\n\n"
+        f"状态：{state}\n\n"
+        f"已完成：{len(rows)}/24\n\n"
+        f"当前任务：{current}\n"
+    )
+    tmp = out / "progress.tmp"
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(out / "progress.md")
+
+def save():
+    if not rows:
+        return
+    with (out / "summary.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    lines = [
+        "# 固定时长修复对照实验",
+        "",
+        "两个合成基础纸样，缝0、5 mm扰动，四组各重复三次。",
+        "统一使用 heuristic 摆放、15 mm网格、固定2400帧。",
+        "首次静止不代表持续稳定；wrong组为被拒绝输出的诊断。",
+        "",
+        "|案例|重复|帧数|首次静止帧|平均缝线误差mm|最大缝线误差mm|自相交边|",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        lines.append(
+            f"|{r['case']}|{r['repeat']}|{r['frames']}|"
+            f"{r['first_static_frame']}|{r['seam_mean_mm']:.4f}|"
+            f"{r['seam_max_mm']:.4f}|{r['self_intersections']}|"
+        )
+    (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+try:
+    for case in cases:
+        for filename in ("output.pattern.json", "solver.json"):
+            if not (src / case / filename).is_file():
+                raise FileNotFoundError(src / case / filename)
+
+    # 每一轮遍历全部组别，再开始下一次重复。
+    for repeat in (1, 2, 3):
+        for case in cases:
+            name = f"{case}_repeat{repeat}"
+            status("运行中", name)
+            dst = out / name
+            dst.mkdir()
+            meta = json.loads((src / case / "solver.json").read_text())
+            cmd = [
+                sys.executable, "-u", str(repo / "scripts/run_pipeline.py"),
+                str(src / case / "output.pattern.json"),
+                "--config", str(out / "config.yaml"),
+                "--backend", "warp", "--body", "procedural",
+                "--placement", "heuristic", "--mesh-mm", "15",
+                "--frame-cap", "2400", "--out", str(dst),
+            ]
+            (dst / "command.json").write_text(
+                json.dumps(cmd, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            print("开始", name, flush=True)
+            with (dst / "run.log").open("w") as log:
+                p = subprocess.run(
+                    cmd, cwd=repo, stdout=log,
+                    stderr=subprocess.STDOUT, timeout=600
+                )
+            reports = list(dst.glob("*.report.json"))
+            if p.returncode not in (0, 2) or len(reports) != 1:
+                raise RuntimeError(f"{name} 执行异常，请检查该目录 run.log")
+
+            r = json.loads(reports[0].read_text())
+            c, s, pen = r["convergence"], r["seam_alignment"], r["penetration"]
+            if c["frames_simulated"] != 2400:
+                raise RuntimeError(f"{name} 未跑满2400帧：{c}")
+
+            rows.append({
+                "case": case,
+                "repeat": repeat,
+                "frames": c["frames_simulated"],
+                "first_static_frame": c["static_frame"],
+                "seam_mean_mm": s["mean_mm"],
+                "seam_max_mm": s["max_mm"],
+                "self_intersections": pen["self_intersecting_edges"],
+                "body_midpoints_inside": pen["body_edge_midpoints_inside"],
+                "body_midpoints_beyond_margin": pen["body_edge_midpoints_beyond_margin"],
+                "solver_accepted": meta.get("solver_accepted"),
+                "solver_reason": meta.get("solver_reason"),
+                "geometry_error_mean_mm": meta["output_error_to_clean_mm"]["mean"],
+                "geometry_error_max_mm": meta["output_error_to_clean_mm"]["max"],
+                "movement_max_mm": meta["movement_mm"]["max"],
+            })
+            save()
+            print("完成", name, flush=True)
+    status("全部执行结束")
+except Exception as e:
+    status("异常停止", str(e))
+    raise

@@ -1,0 +1,54 @@
+xpbd:
+  fabric: cotton
+  fps: 60
+  substeps: 10
+  iterations: 1
+  solver: jacobi
+  relaxation: 1.0
+  sew_compliance: 1.0e-07
+  sew_compliance_start: 0.01
+  sew_ramp_frames: 40
+  sew_max_step_mm: 3.0
+  gravity:
+  - 0.0
+  - -9.81
+  - 0.0
+  zero_gravity_frames: 40
+  gravity_ramp_frames: 20
+  damping: 2.0
+  max_speed: 5.0
+  collision_margin_mm: 2.0
+  self_collision: true
+  self_thickness_mm: 3.0
+  self_collision_every: 1
+  static_fraction: 0.015
+  static_move_mm: 0.3
+  static_consecutive: 3
+  frame_cap: 2400
+  time_cap_s: 300
+  stop_at_static: false
+  record_every: 10
+  seed: 0
+  backend: auto
+fabrics:
+  cotton:
+    density_kg_m2: 0.15
+    stretch_compliance: 5.0e-05
+    shear_compliance: 0.01
+    bend_compliance: 100000.0
+    friction_static: 0.5
+    friction_kinetic: 0.35
+  denim:
+    density_kg_m2: 0.35
+    stretch_compliance: 2.0e-05
+    shear_compliance: 0.003333
+    bend_compliance: 20000.0
+    friction_static: 0.6
+    friction_kinetic: 0.45
+  silk:
+    density_kg_m2: 0.06
+    stretch_compliance: 0.0001
+    shear_compliance: 0.03333
+    bend_compliance: 1000000.0
+    friction_static: 0.3
+    friction_kinetic: 0.2
