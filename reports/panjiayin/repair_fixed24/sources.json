@@ -1,0 +1,6 @@
+{
+  "source": "~/sim_outputs/repair_fixed24_fUu1fX/summary.csv",
+  "source_sha256": "31e4cbcfa2c5d66eedbedc4d1f1a29ca71ca7be5b816d236e936c7fd9ab94c1c",
+  "archived_sha256": "dcc802b926a42001f5f587603a2ca021a420c7670523dbe043dfcdc4a26bbc22",
+  "transformation": "Only CRLF converted to LF; CSV values unchanged"
+}
