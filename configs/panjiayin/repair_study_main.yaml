@@ -1,0 +1,17 @@
+# Mid-term synthetic study: 50 garments per family (200 garments), 2 draws per cell.
+# Synthetic only; see scripts/panjiayin/repair_study.py docstring.
+seed: 0
+garments_per_family: 50
+repair:
+  magnitudes_mm: [2, 5, 10]
+  n_defects: [1, 2]
+  signs: [1, -1]
+  draws_per_cell: 2
+  methods: [B0, B1, B2, GN_global, GN_local]
+wrong:
+  kinds: [gather_for_plain, intent_swap, drop_relation, contradiction]
+  magnitude_mm: 5
+  draws_per_kind: 2
+solver:
+  max_move_mm: 5.0
+  move_budget: fail

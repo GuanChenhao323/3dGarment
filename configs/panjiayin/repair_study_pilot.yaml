@@ -1,0 +1,3 @@
+# Pilot: 3 synthetic garments per family, all cells once. ~1 min on 4 cores.
+seed: 0
+garments_per_family: 3
