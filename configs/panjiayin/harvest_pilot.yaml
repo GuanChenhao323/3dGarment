@@ -1,0 +1,10 @@
+paths:
+  gcd_root: /home/nvme04/datasets/garment/garmentcode-v2/data
+  garmentcode_repo: /home/nvme04/panjiayin/GarmentCode-pilot-ssh
+  harvest_out: /home/nvme04/panjiayin/sim_outputs/c1_unused_default
+  shards_out: /home/nvme04/panjiayin/sim_outputs/c1_unused_shards
+backend: pygarment
+workers: 2
+consistency:
+  tol_mm: 0.5
+# Always override harvest_out with a unique --out directory for each run.
