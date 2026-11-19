@@ -111,3 +111,10 @@
 6. 依据：任务书A1/A2/A3。生成代码commit：A1 f485179，诊断 e56614f，A2 ca06b4b，A3 2dcc847；各manifest均git_dirty=false。
 7. 服务器目录：/home/nvme04/panjiayin/sim_outputs/a1_full_1795085364; /home/nvme04/panjiayin/sim_outputs/a1_diagnostics_1795085549; /home/nvme04/panjiayin/sim_outputs/a2_full_1795085483; /home/nvme04/panjiayin/sim_outputs/a3_full_1795085591。DXF、garments、raw.jsonl、tasks.json留在服务器。
 8. C1：组长GarmentCode无权限，已用公开GitHub SSH获取d449629到个人目录；继续安装独立依赖、check-targets和20件试采。HTTPS完整/过滤clone下载慢，已终止本任务启动的下载，残留目录保留。
+
+### 10:40 EST C1：依赖与20件试采
+1. 公开GarmentCode d449629，pygarment 2.0.2，独立venv garment_harvest（NumPy1.26.4），11/11 TARGETS通过。使用2个worker，CPU单线程环境变量。
+2. 依据任务书C1；代码1e9e6e4，git_dirty=false。20件hooks成功，0错误，1拓扑隔离，可用19；缝线覆盖585/585，21/585缝线残差>3mm（包含隔离样本）。
+3. 固定seed0从garments_5000_0/default_body抽200件，试采是前20件；不是冻结划分。共享原数据只读。
+4. 服务器目录：/home/nvme04/panjiayin/sim_outputs/c1_pilot_1795102819；独立依赖源码在个人GarmentCode-pilot-ssh。
+5. 下一步：同一预定200件正式采集，继而S1/R1。20件与200件重叠，不计作220个独立样本。

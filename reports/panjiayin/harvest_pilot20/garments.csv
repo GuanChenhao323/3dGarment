@@ -1,0 +1,21 @@
+id,family,error,quarantined,mode,coverage,max_residual_mm
+garments_5000_0__default_body__rand_1M2JK33RS6,-/-/PencilSkirt,,,hooks,1.0,0.277377
+garments_5000_0__default_body__rand_5LNA3DD267,-/StraightWB/AsymmSkirtCircle,,,hooks,1.0,0.0011
+garments_5000_0__default_body__rand_5LSN9RF38E,Shirt/-/-,,,hooks,1.0,3.110574
+garments_5000_0__default_body__rand_8SZBAG6VT5,Shirt/-/GodetSkirt,,,hooks,1.0,5.330705
+garments_5000_0__default_body__rand_ALJMKS3Y28,Shirt/-/-,,,hooks,1.0,3.429864
+garments_5000_0__default_body__rand_BP0FMHPISQ,FittedShirt/StraightWB/-,,,hooks,1.0,2.101459
+garments_5000_0__default_body__rand_CLL1CX4D1F,FittedShirt/-/Pants,,,hooks,1.0,1.719692
+garments_5000_0__default_body__rand_F1QCRYL0KQ,Shirt/FittedWB/-,,,hooks,1.0,0.433226
+garments_5000_0__default_body__rand_G9ZOGMVY3A,FittedShirt/StraightWB/-,,,hooks,1.0,2.101459
+garments_5000_0__default_body__rand_H4W4DSSMT8,-/-/Pants,,,hooks,1.0,65.84803
+garments_5000_0__default_body__rand_HQSQU8EISM,Shirt/StraightWB/Skirt2,,,hooks,1.0,2.190191
+garments_5000_0__default_body__rand_K0MEV1US72,Shirt/-/-,,,hooks,1.0,70.81789
+garments_5000_0__default_body__rand_KGILMXZO62,Shirt/FittedWB/-,,,hooks,1.0,0.192586
+garments_5000_0__default_body__rand_LARM4BWVL6,FittedShirt/-/-,,,hooks,1.0,1.719692
+garments_5000_0__default_body__rand_LLX5FNZK9M,FittedShirt/StraightWB/SkirtLevels,,,hooks,1.0,3.786517
+garments_5000_0__default_body__rand_OGRBIPWYAS,-/-/Pants,,,hooks,1.0,0.307462
+garments_5000_0__default_body__rand_W49R43LF03,Shirt/StraightWB/PencilSkirt,,re-instantiated topology differs from the stored spec,hooks,1.0,0.934464
+garments_5000_0__default_body__rand_W8ATX34VN2,FittedShirt/StraightWB/Pants,,,hooks,1.0,126.195755
+garments_5000_0__default_body__rand_X5IFQNTAGM,-/FittedWB/Pants,,,hooks,1.0,0.348416
+garments_5000_0__default_body__rand_ZDS58IDFQ8,Shirt/-/Pants,,,hooks,1.0,2.018424
