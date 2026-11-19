@@ -78,3 +78,24 @@
 1. 在服务器上完成第 0 步自检，确认结果和本地一致。
 2. 向组长确认：可以用多少 CPU 核；能否只读访问 GarmentCode 目录；自己采集 GCD 小样本是否和他的工作重复。
 3. 按任务书执行 C1 → S1/R1 → A1 → A2 → A3。每完成一项，在本日志追加一条，并推送到本分支。
+
+### 21:24 EST 第 0 步：服务器环境与自检（服务器上的 Claude Code 执行）
+1. 做了什么：
+   - 按任务书第 2 节把 `panjiayin/solver-study` clone 到服务器 `~/3dGarment-solver-study`，所用 commit 为 `52ab981`。
+   - HTTPS clone 失败：仓库是私有的，服务器上没有 GitHub 登录信息。改为在服务器上新生成 `~/.ssh/id_ed25519`（原先不存在），公钥由本人加到 GitHub 账号后，用 SSH clone。
+   - 旧目录 `~/3dGarment-panjiayin`（停在 `7c38756`）未改动。
+   - 仓库内设置了本地 git 身份（user.name=panjiayin），未设置全局配置。
+   - 已与师兄确认，可以在服务器上使用自己的 AI 工具。
+2. 关键数字（环境：Python 3.10.6、NumPy 2.2.6、Warp 1.9.1；`sewable` 从本 clone 导入）：
+   - 8 个测试文件：109 passed、1 skipped，与预期一致。
+   - `repair_study.py --selftest`：bodice、bodice_ease、skirt、mirror 四类都为 ok。
+   - `reproduce_local_global.py` 与 `reports/panjiayin/local_global/summary.csv` 对比：24 行，0 mismatching cells。服务器结果与本地没有差异。
+3. 依据：任务书第 0 步（第 2 节）。
+4. 对应 commit：自检用的代码为 `52ab981`；本条记录单独 commit。
+5. 服务器上留下的目录：`~/sim_outputs/lg_check_1795055071/`（`summary.csv`、`compare.json`）。
+6. 异常：
+   - HTTPS clone 失败，原因同第 1 条。
+   - `/home/nvme04/guanchenhao/GarmentCode` 没有读权限（Permission denied）。
+   - `/home/nvme04/datasets/` 顶层不能列目录，`/home/nvme04/datasets/garment/garmentcode-v2/` 可以读。
+   - 以上影响 C1，按任务书改用公开 GarmentCode 的备选方案前需要先确认。
+7. 下一步：C1 准备（限时 2 小时）。确认 GarmentCode 的获取方式，写 `configs/panjiayin/harvest_pilot.yaml`，跑 `check-targets`，试采 20 件。
