@@ -26,11 +26,11 @@ def body_graph(p,g):
     g.meta['measurements']=meas
     return g
 
-def edits(items,out):
+def edits(items,out,preserve_body=False):
     rows=[];tasks=[]
     methods={'GN_local':solve,'B1':solve_independent_rules,'B2':solve_global_lsq}
     for k,(gid,p,g) in enumerate(items):
-        g=body_graph(p,g)
+        g=copy_graph(g) if preserve_body else body_graph(p,g)
         # Five attempts exercise supported families, with explicitly retained unsupported families.
         bench=make_edit_benchmark([(p,g)],n=5,seed=k)
         # Cycle can repeat sleeve when gather is unavailable: keep the first task per family.
