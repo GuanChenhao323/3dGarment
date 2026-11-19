@@ -1,0 +1,5 @@
+method,reason,n
+B1,max_iter,63
+B2,max_iter,14
+GN_local,diverged,14
+GN_local,unsolvable,7

@@ -1,0 +1,1 @@
+Diagnostic of an observed export failure, not five new independent study samples. Full precision is an experimental serialization control in this personal script, not a shared-code patch. Sources are hashed in manifest. The R1/A2 population and previously reported results remain unchanged.

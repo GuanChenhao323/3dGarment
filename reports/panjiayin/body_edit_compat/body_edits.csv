@@ -1,0 +1,349 @@
+id,family,success,error,runtime_s,garment,method,max_residual_mm,solver_converged,reason,mean_change_mm,max_change_mm,iterations,hard_max_mm,soft_max_mm,hard_ok,accepted,success_strict
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0026267729699611664,garments_5000_0__default_body__rand_04ANOD2PBA,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002411533147096634,garments_5000_0__default_body__rand_04ANOD2PBA,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002410091459751129,garments_5000_0__default_body__rand_04ANOD2PBA,B2,,,,,,,,,,,
+e001,body,True,,0.023717429488897324,garments_5000_0__default_body__rand_0KPIEGFOIJ,GN_local,9.442532643788581e-05,True,converged,0.07064082421703351,0.7498729590677112,9,9.442532643788581e-05,7.620860979784538e-05,True,True,True
+e001,body,True,,0.01689162105321884,garments_5000_0__default_body__rand_0KPIEGFOIJ,B1,0.024740211253913458,True,converged,0.07058934887571104,1.4997751120473386,1,0.024740211253913458,7.105427357601002e-15,True,True,True
+e001,body,True,,0.04511566832661629,garments_5000_0__default_body__rand_0KPIEGFOIJ,B2,2.916067387559451e-11,True,converged,0.0703927003800071,0.7461717445221241,5,2.916067387559451e-11,0.007461714794757768,True,True,True
+e001,body,True,,0.1312374621629715,garments_5000_0__default_body__rand_0O9URARTRE,GN_local,6.956213383091381e-12,True,converged,0.19651183127420985,2.7889403993121853,17,6.956213383091381e-12,5.951757560751503e-05,True,True,True
+e001,body,True,,0.3660661056637764,garments_5000_0__default_body__rand_0O9URARTRE,B1,0.029047794163119534,False,moved_too_much,5.038613427814752,75.75187808178954,12,0.029047794163119534,1.8783907762554009e-10,True,False,True
+e001,body,True,,0.1647588387131691,garments_5000_0__default_body__rand_0O9URARTRE,B2,5.745505404775031e-09,True,converged,0.19600760981305804,2.775065654141713,5,5.745505404775031e-09,0.027750656541428498,True,True,True
+e001,body,True,,0.8491520322859287,garments_5000_0__default_body__rand_0V45X4ELM8,GN_local,0.04999984841401783,True,converged,0.0010765574945001942,0.02502712149991978,98,0.04999984841401783,14.048417729935295,True,True,True
+e001,body,True,,0.20452924817800522,garments_5000_0__default_body__rand_0V45X4ELM8,B1,0.08189712617013356,False,moved_too_much,0.66141232745422,23.195024809562334,12,0.08189712617013356,2.1053381260571769e-10,True,False,True
+e001,body,True,,7.034592758864164,garments_5000_0__default_body__rand_0V45X4ELM8,B2,7.042483844088565e-06,True,converged,0.07927204151127748,1.5674698033161072,500,7.042483844088565e-06,12.199955858562248,True,True,True
+e001,body,True,,0.08427850902080536,garments_5000_0__default_body__rand_1DGYFK46D0,GN_local,7.710405687255673e-05,True,converged,0.7104556238587114,16.587259665119223,17,7.710405687255673e-05,9.632887042698712e-05,True,True,True
+e001,body,True,,0.10932529345154762,garments_5000_0__default_body__rand_1DGYFK46D0,B1,0.0944242652730054,True,converged,0.8466733299449251,32.7467239235154,4,0.0944242652730054,1.8259342482451757e-08,True,True,True
+e001,body,True,,0.3728654943406582,garments_5000_0__default_body__rand_1DGYFK46D0,B2,9.613813745090738e-09,True,converged,0.739905328406736,16.414101506282442,19,9.613813745090738e-09,0.16414101506285306,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0027728118002414703,garments_5000_0__default_body__rand_1H4FZDX1GV,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0025317296385765076,garments_5000_0__default_body__rand_1H4FZDX1GV,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0021900534629821777,garments_5000_0__default_body__rand_1H4FZDX1GV,B2,,,,,,,,,,,
+e001,body,True,,1.7173935994505882,garments_5000_0__default_body__rand_1SE6KLSL01,GN_local,0.049999870225065024,True,converged,0.1255995113633185,4.000034720970001,90,0.049999870225065024,16.099950166806195,True,True,True
+e001,body,True,,0.5611239671707153,garments_5000_0__default_body__rand_1SE6KLSL01,B1,0.06466063035514935,False,moved_too_much,1.0937812308937305,36.5136258580908,13,0.06466063035514935,2.842170943040401e-14,True,False,True
+e001,body,True,,2.4863915145397186,garments_5000_0__default_body__rand_1SE6KLSL01,B2,1.5981311207724502e-07,True,converged,0.5570841502286795,18.002420357298483,62,1.5981311207724502e-07,0.26191855720321655,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0009967535734176636,garments_5000_0__default_body__rand_2FPTWA78B3,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0009407773613929749,garments_5000_0__default_body__rand_2FPTWA78B3,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0008963607251644135,garments_5000_0__default_body__rand_2FPTWA78B3,B2,,,,,,,,,,,
+e001,body,True,,0.9052353054285049,garments_5000_0__default_body__rand_2G3NXUWEZY,GN_local,0.049999984821511134,True,converged,0.0827299900812965,2.0000954226284002,81,0.049999984821511134,14.893675525071956,True,True,True
+e001,body,True,,0.3185642547905445,garments_5000_0__default_body__rand_2G3NXUWEZY,B1,0.055469348847168476,False,moved_too_much,0.5473380472900632,25.104915026455966,13,0.055469348847168476,7.105427357601002e-15,True,False,True
+e001,body,True,,16.829718209803104,garments_5000_0__default_body__rand_2G3NXUWEZY,B2,4.548329172848753e-06,True,converged,0.2580937137120572,6.144924111263556,500,4.548329172848753e-06,9.087490433993537,True,True,True
+e001,body,True,,0.07899931818246841,garments_5000_0__default_body__rand_2O342R1R14,GN_local,3.2514435588382185e-11,True,converged,1.3317883098295484,9.63921372493356,29,3.2514435588382185e-11,8.741668250422663e-05,True,True,True
+e001,body,True,,0.09744732081890106,garments_5000_0__default_body__rand_2O342R1R14,B1,0.09819412474678302,True,converged,1.4733217084812367,19.248559118301927,9,0.09819412474678302,5.684341886080802e-14,True,True,True
+e001,body,True,,0.16089077666401863,garments_5000_0__default_body__rand_2O342R1R14,B2,2.2647839159617433e-08,True,converged,1.3252310409615784,9.576951129122085,33,2.2647839159617433e-08,0.11841723971184592,True,True,True
+e001,body,True,,0.08371181413531303,garments_5000_0__default_body__rand_3F83YWFDRI,GN_local,8.570934568297162e-05,True,converged,0.057629941770546624,1.195643279320253,10,8.570934568297162e-05,4.0516524364875295e-05,True,True,True
+e001,body,True,,0.06906088069081306,garments_5000_0__default_body__rand_3F83YWFDRI,B1,0.0375993197416733,True,converged,0.0576365117135907,2.3912701612391065,1,0.0375993197416733,2.842170943040401e-14,True,True,True
+e001,body,True,,0.27412423864006996,garments_5000_0__default_body__rand_3F83YWFDRI,B2,9.613972590125877e-11,True,converged,0.05761855389339573,1.1897117632900678,7,9.613972590125877e-11,0.011896984353768403,True,True,True
+e000,body,True,,0.06030527502298355,garments_5000_0__default_body__rand_3I08EKHVFP,GN_local,9.216707488945985e-05,True,converged,0.08134569639103989,2.928318505245329,10,9.216707488945985e-05,9.918443635115182e-05,True,True,True
+e000,body,True,,0.10771960020065308,garments_5000_0__default_body__rand_3I08EKHVFP,B1,0.05253827725186966,True,converged,0.1491224288391265,5.856736194926981,4,0.05253827725186966,0.0,True,True,True
+e000,body,True,,0.09989167749881744,garments_5000_0__default_body__rand_3I08EKHVFP,B2,4.547473508864641e-13,True,converged,0.08094944408619918,2.913799101954396,3,4.547473508864641e-13,0.029137991019553056,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002358280122280121,garments_5000_0__default_body__rand_3IE1SL43UW,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0021841078996658325,garments_5000_0__default_body__rand_3IE1SL43UW,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002205226570367813,garments_5000_0__default_body__rand_3IE1SL43UW,B2,,,,,,,,,,,
+e001,body,True,,0.06470558419823647,garments_5000_0__default_body__rand_3KT4Q4TMFH,GN_local,9.911344409374578e-05,True,converged,0.013342855653633414,0.11742262636354225,8,9.911344409374578e-05,3.657370031362461e-05,True,True,True
+e001,body,True,,0.07890555635094643,garments_5000_0__default_body__rand_3KT4Q4TMFH,B1,0.0031943047841096472,True,converged,0.01433441611471993,0.2349404205481698,2,0.0031943047841096472,8.881784197001252e-16,True,True,True
+e001,body,True,,0.16791189461946487,garments_5000_0__default_body__rand_3KT4Q4TMFH,B2,3.964828465541359e-11,True,converged,0.013597584785935781,0.11675437710394622,5,3.964828465541359e-11,0.00116978740385143,True,True,True
+e000,body,True,,0.013873223215341568,garments_5000_0__default_body__rand_3SXGFM7CM0,GN_local,1.113846792577533e-10,True,converged,0.9097419424236033,3.9122155629415287,12,1.113846792577533e-10,7.09736452222387e-05,True,True,True
+e000,body,True,,0.016478735953569412,garments_5000_0__default_body__rand_3SXGFM7CM0,B1,5.684341886080802e-14,True,converged,0.9069878472871532,7.7064481860728815,2,5.684341886080802e-14,2.842170943040401e-14,True,True,True
+e000,body,True,,0.02416258677840233,garments_5000_0__default_body__rand_3SXGFM7CM0,B2,2.941590082627954e-09,True,converged,0.9410213647412649,3.864124644103396,8,2.941590082627954e-09,0.038641246441045496,True,True,True
+e000,body,True,,0.030130911618471146,garments_5000_0__default_body__rand_49LBT1FE8X,GN_local,6.083186391947493e-05,True,converged,0.038521852310271665,0.8089588985157405,9,6.083186391947493e-05,8.220296857075482e-05,True,True,True
+e000,body,True,,0.06744715198874474,garments_5000_0__default_body__rand_49LBT1FE8X,B1,0.09842399525325618,True,converged,0.06233814010436601,1.6179999999999808,3,0.09842399525325618,0.0,True,True,True
+e000,body,True,,0.053732652217149734,garments_5000_0__default_body__rand_49LBT1FE8X,B2,2.5579538487363607e-13,True,converged,0.03833888858054909,0.8049751243783305,3,2.5579538487363607e-13,0.008049751243774494,True,True,True
+e001,body,True,,0.04934178665280342,garments_5000_0__default_body__rand_4HA65J35I0,GN_local,9.411918884438819e-05,True,converged,0.3093267443455478,5.368731343811492,12,9.411918884438819e-05,4.637074897573257e-05,True,True,True
+e001,body,True,,0.05543648824095726,garments_5000_0__default_body__rand_4HA65J35I0,B1,1.8637335926996457e-05,True,converged,0.31152404060749567,10.73736628928604,2,1.8637335926996457e-05,7.260837264766451e-09,True,True,True
+e001,body,True,,0.14191344380378723,garments_5000_0__default_body__rand_4HA65J35I0,B2,1.1669953892123885e-10,True,converged,0.30801751357306134,5.342078024152521,12,1.1669953892123885e-10,0.053420780241481225,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0021229013800621033,garments_5000_0__default_body__rand_4IJPPX3FPH,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.001971457153558731,garments_5000_0__default_body__rand_4IJPPX3FPH,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0019844025373458862,garments_5000_0__default_body__rand_4IJPPX3FPH,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0023396089673042297,garments_5000_0__default_body__rand_4IV046C01B,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0022543035447597504,garments_5000_0__default_body__rand_4IV046C01B,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0022979937493801117,garments_5000_0__default_body__rand_4IV046C01B,B2,,,,,,,,,,,
+e000,body,True,,0.07275871187448502,garments_5000_0__default_body__rand_4VC2YTSS7G,GN_local,8.453853006074041e-05,True,converged,0.12279763127136817,2.1319029557904394,10,8.453853006074041e-05,8.936220255861826e-05,True,True,True
+e000,body,True,,0.07388292625546455,garments_5000_0__default_body__rand_4VC2YTSS7G,B1,0.020245670332485588,True,converged,0.19739181806192682,4.0383114031152525,2,0.020245670332485588,1.4210854715202004e-14,True,True,True
+e000,body,True,,0.3528294898569584,garments_5000_0__default_body__rand_4VC2YTSS7G,B2,1.1780798558902461e-09,True,converged,0.12584545857326893,2.0591690099531346,19,1.1780798558902461e-09,0.020591156340287853,True,True,True
+e001,body,True,,0.03828129544854164,garments_5000_0__default_body__rand_53QD6WH0ST,GN_local,8.545518886649006e-05,True,converged,0.592522871325712,6.393566524993005,12,8.545518886649006e-05,8.17307808915757e-05,True,True,True
+e001,body,True,,0.05332951992750168,garments_5000_0__default_body__rand_53QD6WH0ST,B1,3.823053873475146e-06,True,converged,0.5969132806793891,12.781626070021366,2,3.823053873475146e-06,1.1642669051070698e-09,True,True,True
+e001,body,True,,0.16020247340202332,garments_5000_0__default_body__rand_53QD6WH0ST,B2,4.070201953254582e-10,True,converged,0.5931659703172345,6.361332480939191,20,4.070201953254582e-10,0.06361332480940973,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.00122833251953125,garments_5000_0__default_body__rand_5LNA3DD267,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0011940784752368927,garments_5000_0__default_body__rand_5LNA3DD267,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0011194013059139252,garments_5000_0__default_body__rand_5LNA3DD267,B2,,,,,,,,,,,
+e001,body,True,,0.05090346187353134,garments_5000_0__default_body__rand_5LSN9RF38E,GN_local,9.377140295896425e-05,True,converged,0.2643249151592916,5.350584748111574,12,9.377140295896425e-05,4.7480978935254825e-05,True,True,True
+e001,body,True,,0.08881420642137527,garments_5000_0__default_body__rand_5LSN9RF38E,B1,1.0668631887256197e-05,True,converged,0.2621044347903329,10.62099206800121,2,1.0668631887256197e-05,2.842170943040401e-14,True,True,True
+e001,body,True,,0.27499278262257576,garments_5000_0__default_body__rand_5LSN9RF38E,B2,2.5190445285261376e-09,True,converged,0.27540851425788615,5.302802934021041,11,2.5190445285261376e-09,0.053028029340168814,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.007670111954212189,garments_5000_0__default_body__rand_5VQB41E4W8,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.007222481071949005,garments_5000_0__default_body__rand_5VQB41E4W8,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.007159095257520676,garments_5000_0__default_body__rand_5VQB41E4W8,B2,,,,,,,,,,,
+e001,body,True,,0.2004435583949089,garments_5000_0__default_body__rand_6130G2A3QF,GN_local,8.956173795837685e-05,True,converged,0.5060819958286538,8.314785877628614,21,8.956173795837685e-05,7.457361954266162e-05,True,True,True
+e001,body,True,,0.5794088579714298,garments_5000_0__default_body__rand_6130G2A3QF,B1,0.09214966808178815,False,moved_too_much,16.789003610622228,390.1136693807041,25,0.09214966808178815,5.684341886080802e-14,True,False,True
+e001,body,True,,0.5444466769695282,garments_5000_0__default_body__rand_6130G2A3QF,B2,6.688605935778469e-08,True,converged,0.5001631484012101,8.22046106564879,27,6.688605935778469e-08,0.11760233023238698,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002001136541366577,garments_5000_0__default_body__rand_7QUPVGLVPI,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.001940455287694931,garments_5000_0__default_body__rand_7QUPVGLVPI,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002025078982114792,garments_5000_0__default_body__rand_7QUPVGLVPI,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.00135822594165802,garments_5000_0__default_body__rand_7ST06O54OC,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0013570524752140045,garments_5000_0__default_body__rand_7ST06O54OC,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0013426393270492554,garments_5000_0__default_body__rand_7ST06O54OC,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018757767975330353,garments_5000_0__default_body__rand_7TYHTZRDKW,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018692277371883392,garments_5000_0__default_body__rand_7TYHTZRDKW,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018473193049430847,garments_5000_0__default_body__rand_7TYHTZRDKW,B2,,,,,,,,,,,
+e001,body,True,,0.06302957236766815,garments_5000_0__default_body__rand_8DLUVPOI9D,GN_local,4.808331578232128e-05,True,converged,0.5902041919828093,7.403262572062663,20,4.808331578232128e-05,7.426562444834417e-05,True,True,True
+e001,body,True,,0.07052568346261978,garments_5000_0__default_body__rand_8DLUVPOI9D,B1,0.060354051114302365,True,converged,0.6983750999690823,15.191709877971858,12,0.060354051114302365,7.386617539850704e-09,True,True,True
+e001,body,True,,0.10749917104840279,garments_5000_0__default_body__rand_8DLUVPOI9D,B2,6.079505965317367e-08,True,converged,0.5930562792034565,7.294255455315098,18,6.079505965317367e-08,0.1076442101859243,True,True,True
+e001,body,True,,0.9574931226670742,garments_5000_0__default_body__rand_8SZBAG6VT5,GN_local,0.049999877166612805,True,converged,0.0005948356427538734,0.025136078166610575,91,0.049999877166612805,3.6833097847267027,True,True,True
+e001,body,True,,0.23712335526943207,garments_5000_0__default_body__rand_8SZBAG6VT5,B1,0.07290992567840249,True,converged,0.10896730127094965,6.406171212943067,10,0.07290992567840249,5.684341886080802e-14,True,True,True
+e001,body,True,,14.099452033638954,garments_5000_0__default_body__rand_8SZBAG6VT5,B2,1.971751453311299e-05,True,converged,0.017699896271835283,0.6624226639331376,500,1.971751453311299e-05,2.9702047482462035,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0011004582047462463,garments_5000_0__default_body__rand_8UD2D9WFQQ,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0010408870875835419,garments_5000_0__default_body__rand_8UD2D9WFQQ,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0010194741189479828,garments_5000_0__default_body__rand_8UD2D9WFQQ,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0032510384917259216,garments_5000_0__default_body__rand_8XNSZGK39J,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0030901432037353516,garments_5000_0__default_body__rand_8XNSZGK39J,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0029606856405735016,garments_5000_0__default_body__rand_8XNSZGK39J,B2,,,,,,,,,,,
+e001,body,True,,0.08664242923259735,garments_5000_0__default_body__rand_90EXM8GJ5B,GN_local,9.875573716300323e-05,True,converged,0.4210073653156162,6.363796421803383,13,9.875573716300323e-05,4.595231570192482e-05,True,True,True
+e001,body,True,,0.07907547801733017,garments_5000_0__default_body__rand_90EXM8GJ5B,B1,0.05897667288675734,True,converged,0.6648276057473897,11.498531196272952,2,0.05897667288675734,5.684341886080802e-14,True,True,True
+e001,body,True,,0.4833560511469841,garments_5000_0__default_body__rand_90EXM8GJ5B,B2,6.33917807135731e-09,True,converged,0.46887542346379213,5.851757024122098,18,6.33917807135731e-09,0.05851115636659188,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018057525157928467,garments_5000_0__default_body__rand_9MLVNASM0F,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0017771758139133453,garments_5000_0__default_body__rand_9MLVNASM0F,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0017307177186012268,garments_5000_0__default_body__rand_9MLVNASM0F,B2,,,,,,,,,,,
+e001,body,True,,0.08870859071612358,garments_5000_0__default_body__rand_9XBR2LLQ2S,GN_local,9.038573151087803e-05,True,converged,0.27255104058369867,2.4761156694437667,23,9.038573151087803e-05,0.0001284377116661517,True,True,True
+e001,body,True,,0.07973329350352287,garments_5000_0__default_body__rand_9XBR2LLQ2S,B1,0.07148708841154416,True,converged,0.2874037354361685,4.868900659816308,7,0.07148708841154416,0.008949554163613982,True,True,True
+e001,body,True,,0.09309909492731094,garments_5000_0__default_body__rand_9XBR2LLQ2S,B2,2.4344132043552236e-08,True,converged,0.2684732682322433,2.4345704217193904,6,2.4344132043552236e-08,0.05344944677099761,True,True,True
+e000,body,True,,0.016105476766824722,garments_5000_0__default_body__rand_9ZMN81TTFW,GN_local,5.684341886080802e-14,True,converged,1.3876129931318026,5.5793532137307,12,5.684341886080802e-14,5.349412219857186e-05,True,True,True
+e000,body,True,,0.024073787033557892,garments_5000_0__default_body__rand_9ZMN81TTFW,B1,0.0,True,converged,1.4024164441324452,11.158757099129371,2,0.0,0.0,True,True,True
+e000,body,True,,0.02146456018090248,garments_5000_0__default_body__rand_9ZMN81TTFW,B2,2.1032064978498966e-12,True,converged,1.380715931102752,5.551622498866756,4,2.1032064978498966e-12,0.05551622498882125,True,True,True
+e000,body,True,,0.013578128069639206,garments_5000_0__default_body__rand_A1R9FRW6IH,GN_local,6.821210263296962e-13,True,converged,1.9058654018625767,7.1583058264324695,13,6.821210263296962e-13,3.923713609310653e-05,True,True,True
+e000,body,True,,0.014190379530191422,garments_5000_0__default_body__rand_A1R9FRW6IH,B1,0.0,True,converged,1.9509103974706659,14.316561341396561,2,0.0,5.684341886080802e-14,True,True,True
+e000,body,True,,0.02345849573612213,garments_5000_0__default_body__rand_A1R9FRW6IH,B2,5.60476109967567e-11,True,converged,1.896384886846452,7.12273701190378,10,5.60476109967567e-11,0.07122737009717639,True,True,True
+e000,body,True,,0.017836138606071472,garments_5000_0__default_body__rand_AABLTVNKVD,GN_local,3.710454166139243e-11,True,converged,1.8996462039431041,10.432288786804568,14,3.710454166139243e-11,8.344340136545725e-05,True,True,True
+e000,body,True,,0.02306782454252243,garments_5000_0__default_body__rand_AABLTVNKVD,B1,0.0,True,converged,1.9046408339201042,20.84993004503927,2,0.0,5.684341886080802e-14,True,True,True
+e000,body,True,,0.045674264430999756,garments_5000_0__default_body__rand_AABLTVNKVD,B2,1.4659633507108083e-09,True,converged,1.8901653787882717,10.384530399056617,16,1.4659633507108083e-09,0.10384530399056757,True,True,True
+e001,body,True,,0.1979311816394329,garments_5000_0__default_body__rand_ALJMKS3Y28,GN_local,0.049999964404854325,True,converged,0.20944319872233505,2.133048870565378,50,0.049999964404854325,30.09615597313791,True,True,True
+e001,body,True,,0.031527891755104065,garments_5000_0__default_body__rand_ALJMKS3Y28,B1,0.0006841435952438246,True,converged,2.6840627867635924,34.18718204479733,5,0.0006841435952438246,1.6149442672031e-08,True,True,True
+e001,body,True,,0.14098287373781204,garments_5000_0__default_body__rand_ALJMKS3Y28,B2,1.224432821800292e-08,True,converged,1.735595616663918,17.195316733881633,30,1.224432821800292e-08,0.17366896722512593,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002147909253835678,garments_5000_0__default_body__rand_AMNKGDMK91,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0021983496844768524,garments_5000_0__default_body__rand_AMNKGDMK91,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002170521765947342,garments_5000_0__default_body__rand_AMNKGDMK91,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.003005940467119217,garments_5000_0__default_body__rand_B3S5T029OW,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0029057227075099945,garments_5000_0__default_body__rand_B3S5T029OW,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002877265214920044,garments_5000_0__default_body__rand_B3S5T029OW,B2,,,,,,,,,,,
+e001,body,True,,2.89213427901268,garments_5000_0__default_body__rand_BC8PYBM7KO,GN_local,0.04999996319128286,True,converged,0.11133064689292489,2.000138619311519,246,0.04999996319128286,9.194064095641352,True,True,True
+e001,body,True,,0.3172832801938057,garments_5000_0__default_body__rand_BC8PYBM7KO,B1,0.0580481282544838,True,converged,0.9159395140789467,16.413740233051193,12,0.0580481282544838,5.684341886080802e-14,True,True,True
+e001,body,True,,16.219569955021143,garments_5000_0__default_body__rand_BC8PYBM7KO,B2,3.162139762480365e-06,True,converged,0.21403004147740476,3.699523295438059,500,3.162139762480365e-06,6.698378271124568,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002027515321969986,garments_5000_0__default_body__rand_BP0FMHPISQ,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0020600557327270508,garments_5000_0__default_body__rand_BP0FMHPISQ,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0019271932542324066,garments_5000_0__default_body__rand_BP0FMHPISQ,B2,,,,,,,,,,,
+e000,body,True,,0.053163278847932816,garments_5000_0__default_body__rand_BZ4PA90D3P,GN_local,4.6160119199001315e-05,True,converged,1.5009780910814468,10.489369193791457,15,4.6160119199001315e-05,3.6414190560662973e-05,True,True,True
+e000,body,True,,0.08218269050121307,garments_5000_0__default_body__rand_BZ4PA90D3P,B1,6.838973831690964e-14,True,converged,2.5522968222365146,20.97779353991457,5,6.838973831690964e-14,5.684341886080802e-14,True,True,True
+e000,body,True,,0.20045843347907066,garments_5000_0__default_body__rand_BZ4PA90D3P,B2,1.0264841421303572e-08,True,converged,1.6101477158124082,10.437926420015192,24,1.0264841421303572e-08,0.10437926420013355,True,True,True
+e001,body,True,,0.9186224527657032,garments_5000_0__default_body__rand_D4WTYT0XBE,GN_local,0.049999999999613465,True,converged,0.0016217805248801963,0.02478119378375906,179,0.049999999999613465,3.9768024874053367,True,True,True
+e001,body,False,,0.8528763391077518,garments_5000_0__default_body__rand_D4WTYT0XBE,B1,470.49020268274853,False,max_iter,28.12278062287096,573.1993541679554,50,470.49020268274853,0.0,False,False,False
+e001,body,True,,0.18559110164642334,garments_5000_0__default_body__rand_D4WTYT0XBE,B2,0.0014524709320085094,True,converged,5.620671243930591e-06,3.873019329603267e-05,18,0.0014524709320085094,4.02633162110385,True,True,True
+e001,body,True,,0.04946225509047508,garments_5000_0__default_body__rand_DGPO0097ND,GN_local,2.6204816094832495e-11,True,converged,2.576415280483763,16.975480419759705,36,2.6204816094832495e-11,0.00019342861253335286,True,True,True
+e001,body,True,,0.09327299520373344,garments_5000_0__default_body__rand_DGPO0097ND,B1,0.09837593584961724,False,moved_too_much,3.33234733577769,33.54304354244306,12,0.09837593584961724,5.684341886080802e-14,True,False,True
+e001,body,True,,0.08229905366897583,garments_5000_0__default_body__rand_DGPO0097ND,B2,1.650955709919799e-07,True,converged,2.6143660331567053,16.407465275842235,23,1.650955709919799e-07,0.2906578623872065,True,True,True
+e001,body,True,,0.030331172049045563,garments_5000_0__default_body__rand_DHSYSVGCAZ,GN_local,7.387700041761036e-05,True,converged,0.46453344212599035,3.523920823970605,20,7.387700041761036e-05,7.642225094173227e-05,True,True,True
+e001,body,True,,0.05785825476050377,garments_5000_0__default_body__rand_DHSYSVGCAZ,B1,0.07731355015444287,True,converged,0.5246421807965592,7.091410786227099,9,0.07731355015444287,2.842170943040401e-14,True,True,True
+e001,body,True,,0.09067799896001816,garments_5000_0__default_body__rand_DHSYSVGCAZ,B2,3.1338998951468966e-08,True,converged,0.45454497993258863,3.4716011063432686,28,3.1338998951468966e-08,0.051883356505868505,True,True,True
+e001,body,True,,0.8310131654143333,garments_5000_0__default_body__rand_DQ9N5LHWWU,GN_local,0.04999898550488524,True,converged,0.13389941163555535,2.0000888397294663,86,0.04999898550488524,19.21836201253967,True,True,True
+e001,body,True,,0.26472505182027817,garments_5000_0__default_body__rand_DQ9N5LHWWU,B1,0.054236612657334635,True,converged,1.1947805971177639,26.86041107504009,13,0.054236612657334635,5.065462005404697e-08,True,True,True
+e001,body,True,,9.260559223592281,garments_5000_0__default_body__rand_DQ9N5LHWWU,B2,0.00045706771018672043,True,converged,0.2774604426732038,3.91780507567849,500,0.00045706771018672043,16.04091936569597,True,True,True
+e001,body,True,,1.2807476036250591,garments_5000_0__default_body__rand_DT6XXWAUF3,GN_local,0.049999664300685254,True,converged,0.09840344353454389,2.000114932516939,113,0.049999664300685254,29.145839783539657,True,True,True
+e001,body,True,,0.37666580453515053,garments_5000_0__default_body__rand_DT6XXWAUF3,B1,0.0982604154351634,False,moved_too_much,1.5453318982791606,44.5063582284842,13,0.0982604154351634,0.0,True,False,True
+e001,body,True,,2.2244928665459156,garments_5000_0__default_body__rand_DT6XXWAUF3,B2,1.600578229954408e-07,True,converged,1.0882273284560737,22.142336016598605,66,1.600578229954408e-07,0.3190104195024901,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0011742115020751953,garments_5000_0__default_body__rand_EWXJOLYIJC,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0011449307203292847,garments_5000_0__default_body__rand_EWXJOLYIJC,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0010740309953689575,garments_5000_0__default_body__rand_EWXJOLYIJC,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0038203075528144836,garments_5000_0__default_body__rand_F0EEVPENK4,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0036785788834095,garments_5000_0__default_body__rand_F0EEVPENK4,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.003620453178882599,garments_5000_0__default_body__rand_F0EEVPENK4,B2,,,,,,,,,,,
+e001,body,True,,0.15317928045988083,garments_5000_0__default_body__rand_F1QCRYL0KQ,GN_local,4.436727080037173e-05,True,converged,0.6185021540246459,16.372907957685978,35,4.436727080037173e-05,0.00023920934310694975,True,True,True
+e001,body,True,,0.2357533685863018,garments_5000_0__default_body__rand_F1QCRYL0KQ,B1,0.09556988525469023,False,moved_too_much,0.8097979305498922,32.6660681574854,12,0.09556988525469023,2.842170943040401e-14,True,False,True
+e001,body,True,,0.5554693639278412,garments_5000_0__default_body__rand_F1QCRYL0KQ,B2,1.6004605640773661e-07,True,converged,0.620267466009695,15.950891834700426,31,1.6004605640773661e-07,0.2815236694059706,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0035385899245738983,garments_5000_0__default_body__rand_FKYMC7JY0P,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.003412071615457535,garments_5000_0__default_body__rand_FKYMC7JY0P,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0033518895506858826,garments_5000_0__default_body__rand_FKYMC7JY0P,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0014941990375518799,garments_5000_0__default_body__rand_FMLXZV6K9N,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.00141235813498497,garments_5000_0__default_body__rand_FMLXZV6K9N,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0014479942619800568,garments_5000_0__default_body__rand_FMLXZV6K9N,B2,,,,,,,,,,,
+e000,body,True,,0.0616752952337265,garments_5000_0__default_body__rand_G9PRHLSBWS,GN_local,7.177304405558971e-05,True,converged,0.49504667404662045,3.7755487732406485,12,7.177304405558971e-05,5.2498982100246394e-05,True,True,True
+e000,body,True,,0.10543328896164894,garments_5000_0__default_body__rand_G9PRHLSBWS,B1,0.00011762732233933093,True,converged,0.9228619558568597,5.807662812813575,5,0.00011762732233933093,5.684341886080802e-14,True,True,True
+e000,body,True,,0.15327582508325577,garments_5000_0__default_body__rand_G9PRHLSBWS,B2,6.047542910891934e-09,True,converged,0.5359169082247259,3.09491293979748,10,6.047542910891934e-09,0.03093224592662125,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0029193349182605743,garments_5000_0__default_body__rand_G9ZOGMVY3A,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0028723888099193573,garments_5000_0__default_body__rand_G9ZOGMVY3A,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0027822256088256836,garments_5000_0__default_body__rand_G9ZOGMVY3A,B2,,,,,,,,,,,
+e001,body,True,,0.043965842574834824,garments_5000_0__default_body__rand_HPYEW41GIE,GN_local,9.292763239443502e-05,True,converged,0.08160790839619282,2.2624362303456724,11,9.292763239443502e-05,4.515263694315763e-05,True,True,True
+e001,body,True,,0.022322095930576324,garments_5000_0__default_body__rand_HPYEW41GIE,B1,0.03410309010024548,True,converged,0.0727662315146915,3.928803040557327,1,0.03410309010024548,0.0,True,True,True
+e001,body,True,,0.1590830385684967,garments_5000_0__default_body__rand_HPYEW41GIE,B2,2.8445583666325547e-09,True,converged,0.09354136564917931,2.026214586184006,14,2.8445583666325547e-09,0.020227023570754454,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0035968683660030365,garments_5000_0__default_body__rand_HQSQU8EISM,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0034767910838127136,garments_5000_0__default_body__rand_HQSQU8EISM,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.003431130200624466,garments_5000_0__default_body__rand_HQSQU8EISM,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0016713179647922516,garments_5000_0__default_body__rand_HZA6NDNT4A,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.001633811742067337,garments_5000_0__default_body__rand_HZA6NDNT4A,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0016014091670513153,garments_5000_0__default_body__rand_HZA6NDNT4A,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0021029599010944366,garments_5000_0__default_body__rand_I98Z8M7QJ4,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002212837338447571,garments_5000_0__default_body__rand_I98Z8M7QJ4,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0019996613264083862,garments_5000_0__default_body__rand_I98Z8M7QJ4,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018330886960029602,garments_5000_0__default_body__rand_JT4WETVK1B,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018410086631774902,garments_5000_0__default_body__rand_JT4WETVK1B,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018181651830673218,garments_5000_0__default_body__rand_JT4WETVK1B,B2,,,,,,,,,,,
+e001,body,True,,0.06748142838478088,garments_5000_0__default_body__rand_K0JTWL8WBN,GN_local,6.364218564414159e-05,True,converged,1.2152541038429185,24.01667333426086,21,6.364218564414159e-05,8.937658526519954e-05,True,True,True
+e001,body,True,,0.06132762134075165,garments_5000_0__default_body__rand_K0JTWL8WBN,B1,8.978448164498332e-06,True,converged,1.1961880737883372,46.182852871584416,2,8.978448164498332e-06,5.684341886080802e-14,True,True,True
+e001,body,True,,0.2757556848227978,garments_5000_0__default_body__rand_K0JTWL8WBN,B2,2.6271038677805336e-08,True,converged,1.3372250782422541,23.48595584140474,18,2.6271038677805336e-08,0.23485955841402983,True,True,True
+e001,body,True,,0.0322716198861599,garments_5000_0__default_body__rand_KGILMXZO62,GN_local,5.275069270282984e-11,True,converged,2.0909855104216515,10.247161694845543,22,5.275069270282984e-11,0.00010744374606019846,True,True,True
+e001,body,True,,0.0634789727628231,garments_5000_0__default_body__rand_KGILMXZO62,B1,0.09538881301387367,False,moved_too_much,2.8502129108076573,20.44974195588557,11,0.09538881301387367,2.842170943040401e-14,True,False,True
+e001,body,True,,0.07276095822453499,garments_5000_0__default_body__rand_KGILMXZO62,B2,8.598772183177061e-08,True,converged,2.096256604500593,10.107550670835543,23,8.598772183177061e-08,0.14592589480952256,True,True,True
+e001,body,True,,0.07595693692564964,garments_5000_0__default_body__rand_KGQ7W8HHZP,GN_local,8.466930495387714e-05,True,converged,0.044148043806243514,0.4049865647891661,9,8.466930495387714e-05,4.1175443612928575e-05,True,True,True
+e001,body,True,,0.07906113192439079,garments_5000_0__default_body__rand_KGQ7W8HHZP,B1,0.007950188344892695,False,moved_too_much,0.6613157937525189,45.3283274856798,2,0.007950188344892695,0.0,True,False,True
+e001,body,True,,0.1980348937213421,garments_5000_0__default_body__rand_KGQ7W8HHZP,B2,2.7199575924896635e-11,True,converged,0.04412756967712152,0.40298382771255503,12,2.7199575924896635e-11,0.004030026887441807,True,True,True
+e001,body,True,,0.046950433403253555,garments_5000_0__default_body__rand_KN6A3O334C,GN_local,3.741415139302262e-05,True,converged,0.5722550911074419,8.223854754102362,13,3.741415139302262e-05,7.980271715268827e-05,True,True,True
+e001,body,True,,0.05253916233778,garments_5000_0__default_body__rand_KN6A3O334C,B1,7.310374948982453e-06,True,converged,0.5691312695716209,16.291746495322013,2,7.310374948982453e-06,7.105427357601002e-15,True,True,True
+e001,body,True,,0.11354430764913559,garments_5000_0__default_body__rand_KN6A3O334C,B2,4.531784725259058e-09,True,converged,0.5865361634567413,8.145167331714406,8,4.531784725259058e-09,0.08145167331701941,True,True,True
+e001,body,True,,0.0820816196501255,garments_5000_0__default_body__rand_KT95A16SHZ,GN_local,8.657501547304491e-05,True,converged,0.029011497797857156,0.41648802640033883,9,8.657501547304491e-05,4.233966940248024e-05,True,True,True
+e001,body,True,,0.09331182390451431,garments_5000_0__default_body__rand_KT95A16SHZ,B1,0.010101199463463217,True,converged,0.02935526273851163,0.8330182610921889,2,0.010101199463463217,7.105427357601002e-15,True,True,True
+e001,body,True,,0.37064798548817635,garments_5000_0__default_body__rand_KT95A16SHZ,B2,2.036415480688447e-11,True,converged,0.02895939576271785,0.414432843313543,5,2.036415480688447e-11,0.0041444886418062765,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0035199858248233795,garments_5000_0__default_body__rand_LLX5FNZK9M,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0033717751502990723,garments_5000_0__default_body__rand_LLX5FNZK9M,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.003313850611448288,garments_5000_0__default_body__rand_LLX5FNZK9M,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0021533481776714325,garments_5000_0__default_body__rand_M1J4JIJ017,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002061862498521805,garments_5000_0__default_body__rand_M1J4JIJ017,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002177078276872635,garments_5000_0__default_body__rand_M1J4JIJ017,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002546049654483795,garments_5000_0__default_body__rand_M26LOOZ5XO,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0024439916014671326,garments_5000_0__default_body__rand_M26LOOZ5XO,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0024041570723056793,garments_5000_0__default_body__rand_M26LOOZ5XO,B2,,,,,,,,,,,
+e000,body,True,,0.01818137615919113,garments_5000_0__default_body__rand_M5AGCN79YC,GN_local,3.693847335028977e-05,True,converged,0.2626822700808346,2.5569275941917597,10,3.693847335028977e-05,8.66055989376946e-05,True,True,True
+e000,body,True,,0.027185920625925064,garments_5000_0__default_body__rand_M5AGCN79YC,B1,0.00529168048012707,True,converged,0.2632386738839468,5.113937124336346,2,0.00529168048012707,0.0,True,True,True
+e000,body,True,,0.03476398438215256,garments_5000_0__default_body__rand_M5AGCN79YC,B2,1.3642420526593924e-12,True,converged,0.26139250026793004,2.544247501283115,5,1.3642420526593924e-12,0.025442472387510406,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002733830362558365,garments_5000_0__default_body__rand_MPGK783J8Z,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0025753676891326904,garments_5000_0__default_body__rand_MPGK783J8Z,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0025547295808792114,garments_5000_0__default_body__rand_MPGK783J8Z,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.001511652022600174,garments_5000_0__default_body__rand_MTBEP28RKI,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.001508023589849472,garments_5000_0__default_body__rand_MTBEP28RKI,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.001515813171863556,garments_5000_0__default_body__rand_MTBEP28RKI,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.003732968121767044,garments_5000_0__default_body__rand_N17U4EJAG2,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0036566443741321564,garments_5000_0__default_body__rand_N17U4EJAG2,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.003667552024126053,garments_5000_0__default_body__rand_N17U4EJAG2,B2,,,,,,,,,,,
+e001,body,True,,0.1697351448237896,garments_5000_0__default_body__rand_N1ZU84KUG4,GN_local,4.217781679471955e-11,True,converged,1.4708827848754524,22.758437081910277,37,4.217781679471955e-11,0.0002090611040443946,True,True,True
+e001,body,True,,0.2565055228769779,garments_5000_0__default_body__rand_N1ZU84KUG4,B1,0.06307576811258286,False,moved_too_much,1.6442789319827225,30.80674437563283,13,0.06307576811258286,5.684341886080802e-14,True,False,True
+e001,body,True,,0.5848648734390736,garments_5000_0__default_body__rand_N1ZU84KUG4,B2,1.6896314036785043e-07,True,converged,1.3720220102047405,15.593828844464898,39,1.6896314036785043e-07,0.26991129199745956,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.005378253757953644,garments_5000_0__default_body__rand_N346070VNC,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0051966942846775055,garments_5000_0__default_body__rand_N346070VNC,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.005161188542842865,garments_5000_0__default_body__rand_N346070VNC,B2,,,,,,,,,,,
+e001,body,True,,0.072549007833004,garments_5000_0__default_body__rand_NJRP2DLW5B,GN_local,1.0516032489249483e-11,True,converged,1.6957109970870403,10.435832894214304,14,1.0516032489249483e-11,8.257391050392471e-05,True,True,True
+e001,body,True,,0.05159413814544678,garments_5000_0__default_body__rand_NJRP2DLW5B,B1,0.025588065855687153,True,converged,1.7350764471865046,20.87077458379353,2,0.025588065855687153,2.6417126264277613e-09,True,True,True
+e001,body,True,,0.12142413854598999,garments_5000_0__default_body__rand_NJRP2DLW5B,B2,4.2888359530479647e-10,True,converged,1.6873188536667005,10.384226430747677,9,4.2888359530479647e-10,0.10384226430704757,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.004335545003414154,garments_5000_0__default_body__rand_O5787RCHEQ,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.004149883985519409,garments_5000_0__default_body__rand_O5787RCHEQ,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.004108298569917679,garments_5000_0__default_body__rand_O5787RCHEQ,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0025992877781391144,garments_5000_0__default_body__rand_O9LN5X325O,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0024721920490264893,garments_5000_0__default_body__rand_O9LN5X325O,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0024228692054748535,garments_5000_0__default_body__rand_O9LN5X325O,B2,,,,,,,,,,,
+e001,body,True,,0.052386198192834854,garments_5000_0__default_body__rand_OCKB0V1X2Y,GN_local,3.800875475690191e-05,True,converged,0.5680778944232614,7.464215172679096,13,3.800875475690191e-05,5.339090063216645e-05,True,True,True
+e001,body,True,,0.05068039521574974,garments_5000_0__default_body__rand_OCKB0V1X2Y,B1,3.002570491617007e-05,True,converged,0.5785541287227414,14.75128053662293,2,3.002570491617007e-05,5.684341886080802e-14,True,True,True
+e001,body,True,,0.14902985095977783,garments_5000_0__default_body__rand_OCKB0V1X2Y,B2,6.195421065058326e-09,True,converged,0.5797250303792854,7.409407655005756,13,6.195421065058326e-09,0.07409407655001132,True,True,True
+e000,body,True,,0.015602998435497284,garments_5000_0__default_body__rand_OO8AS30FLR,GN_local,1.0402345651527867e-11,True,converged,2.822150829796977,16.346574867358072,17,1.0402345651527867e-11,7.980023929121671e-05,True,True,True
+e000,body,True,,0.015062723308801651,garments_5000_0__default_body__rand_OO8AS30FLR,B1,0.0,True,converged,3.453098888288206,32.68591192641284,2,0.0,1.1368683772161603e-13,True,True,True
+e000,body,True,,0.03876357153058052,garments_5000_0__default_body__rand_OO8AS30FLR,B2,1.0409735295979772e-09,True,converged,2.8225603698145667,16.26446233586904,18,1.0409735295979772e-09,0.16264462335817598,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0038519762456417084,garments_5000_0__default_body__rand_OOU0PY537C,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.003478262573480606,garments_5000_0__default_body__rand_OOU0PY537C,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0034166425466537476,garments_5000_0__default_body__rand_OOU0PY537C,B2,,,,,,,,,,,
+e001,body,True,,0.046166758984327316,garments_5000_0__default_body__rand_ORKKZDDR3W,GN_local,5.1676743183293183e-05,True,converged,0.006089238405854914,0.18862716524833445,8,5.1676743183293183e-05,5.7508382965920646e-05,True,True,True
+e001,body,True,,0.07687703520059586,garments_5000_0__default_body__rand_ORKKZDDR3W,B1,0.06725032101678607,True,converged,0.00860048431632946,0.37731183887964903,2,0.06725032101678607,1.4210854715202004e-14,True,True,True
+e001,body,True,,0.09063037112355232,garments_5000_0__default_body__rand_ORKKZDDR3W,B2,2.5579538487363607e-13,True,converged,0.006063859115292341,0.1877173327759465,3,2.5579538487363607e-13,0.0018771733277702651,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.003063581883907318,garments_5000_0__default_body__rand_P46OB055YT,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0028728023171424866,garments_5000_0__default_body__rand_P46OB055YT,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002844933420419693,garments_5000_0__default_body__rand_P46OB055YT,B2,,,,,,,,,,,
+e001,body,True,,0.09269765391945839,garments_5000_0__default_body__rand_PI1MMT5YWK,GN_local,3.22207750969028e-05,True,converged,0.6565863830078383,7.601583507464668,30,3.22207750969028e-05,0.0002594615184534632,True,True,True
+e001,body,True,,0.1583688221871853,garments_5000_0__default_body__rand_PI1MMT5YWK,B1,0.08694263192609242,False,moved_too_much,5.397124571180783,49.543173042575646,10,0.08694263192609242,0.0,True,False,True
+e001,body,True,,0.4284447506070137,garments_5000_0__default_body__rand_PI1MMT5YWK,B2,7.093865406204714e-08,True,converged,0.668299701739278,7.406518096475971,61,7.093865406204714e-08,0.13456085775618476,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0022801272571086884,garments_5000_0__default_body__rand_PIW7KVSQMB,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0021697841584682465,garments_5000_0__default_body__rand_PIW7KVSQMB,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002105582505464554,garments_5000_0__default_body__rand_PIW7KVSQMB,B2,,,,,,,,,,,
+e001,body,True,,0.0833134800195694,garments_5000_0__default_body__rand_PPV2PFREHR,GN_local,5.1676743183293183e-05,True,converged,0.05898848905764529,1.080981693141979,10,5.1676743183293183e-05,3.66137160483504e-05,True,True,True
+e001,body,True,,0.12400953844189644,garments_5000_0__default_body__rand_PPV2PFREHR,B1,0.07477143829990496,True,converged,0.07855816297691144,2.162000000000006,3,0.07477143829990496,1.4210854715202004e-14,True,True,True
+e001,body,True,,0.16184578835964203,garments_5000_0__default_body__rand_PPV2PFREHR,B2,3.701483564100272e-13,True,converged,0.05869876601243412,1.0756218905472679,4,3.701483564100272e-13,0.010756218905470405,True,True,True
+e001,body,True,,0.04412141814827919,garments_5000_0__default_body__rand_PTQIAC6C2O,GN_local,7.9465465745443e-05,True,converged,0.03102308465895951,1.0547441653064311,5,7.9465465745443e-05,0.07749999941410124,True,True,True
+e001,body,True,,0.1048484742641449,garments_5000_0__default_body__rand_PTQIAC6C2O,B1,0.050020083517495095,True,converged,0.05230762683441292,2.118205232302415,3,0.050020083517495095,0.0,True,True,True
+e001,body,True,,0.13171419873833656,garments_5000_0__default_body__rand_PTQIAC6C2O,B2,3.836504447463085e-10,True,converged,0.0355158293353688,1.0538334489067154,4,3.836504447463085e-10,0.010538334489069712,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0023384802043437958,garments_5000_0__default_body__rand_Q4QYZ7LLSY,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0021799616515636444,garments_5000_0__default_body__rand_Q4QYZ7LLSY,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002176038920879364,garments_5000_0__default_body__rand_Q4QYZ7LLSY,B2,,,,,,,,,,,
+e001,body,True,,1.7018607258796692,garments_5000_0__default_body__rand_QF4BW3XQSC,GN_local,0.05000007624470726,True,converged,0.14172468413341138,2.8028292560775525,400,0.05000007624470726,6.70009542643632,True,True,True
+e001,body,True,,0.1569388248026371,garments_5000_0__default_body__rand_QF4BW3XQSC,B1,0.0756558500841252,True,converged,0.5313572844930478,12.305471428989396,9,0.0756558500841252,4.5343995225266553e-10,True,True,True
+e001,body,True,,0.31002791225910187,garments_5000_0__default_body__rand_QF4BW3XQSC,B2,0.0013771147133638806,True,converged,0.2064493713726845,4.031974432398984,28,0.0013771147133638806,4.243712163786142,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.004872854799032211,garments_5000_0__default_body__rand_QSQOMAHSTA,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.005114607512950897,garments_5000_0__default_body__rand_QSQOMAHSTA,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.004670474678277969,garments_5000_0__default_body__rand_QSQOMAHSTA,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0013572946190834045,garments_5000_0__default_body__rand_RUVV2T25Q3,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0013139806687831879,garments_5000_0__default_body__rand_RUVV2T25Q3,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.001294255256652832,garments_5000_0__default_body__rand_RUVV2T25Q3,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018907040357589722,garments_5000_0__default_body__rand_SRM8RO260U,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018516629934310913,garments_5000_0__default_body__rand_SRM8RO260U,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0019595324993133545,garments_5000_0__default_body__rand_SRM8RO260U,B2,,,,,,,,,,,
+e001,body,True,,0.05634395033121109,garments_5000_0__default_body__rand_SSJIJMSMY3,GN_local,9.97423878175141e-05,True,converged,0.04598846802511423,0.5001245898705379,9,9.97423878175141e-05,5.08206468268213e-05,True,True,True
+e001,body,True,,0.08029850944876671,garments_5000_0__default_body__rand_SSJIJMSMY3,B1,2.3986932603747846e-05,True,converged,0.04617159829796746,1.0002999999999957,2,2.3986932603747846e-05,0.0,True,True,True
+e001,body,True,,0.1367178037762642,garments_5000_0__default_body__rand_SSJIJMSMY3,B2,4.689582056016661e-13,True,converged,0.04577134366165019,0.49766169177313874,3,4.689582056016661e-13,0.004976616915413956,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0019041560590267181,garments_5000_0__default_body__rand_SWJZSYFWFY,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018810480833053589,garments_5000_0__default_body__rand_SWJZSYFWFY,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0017792880535125732,garments_5000_0__default_body__rand_SWJZSYFWFY,B2,,,,,,,,,,,
+e001,body,True,,0.023850060999393463,garments_5000_0__default_body__rand_SX6W8HM4CH,GN_local,6.83110496275674e-05,True,converged,0.19772959619097752,3.2609851857618444,11,6.83110496275674e-05,4.2721525062461296e-05,True,True,True
+e001,body,True,,0.01592307537794113,garments_5000_0__default_body__rand_SX6W8HM4CH,B1,0.06324000234974392,True,converged,0.19773872498095058,6.521963430956274,1,0.06324000234974392,5.684341886080802e-14,True,True,True
+e001,body,True,,0.0593155212700367,garments_5000_0__default_body__rand_SX6W8HM4CH,B2,3.54418716597138e-11,True,converged,0.19709609804264566,3.2447658690841292,8,3.54418716597138e-11,0.032447908599124275,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0022626183927059174,garments_5000_0__default_body__rand_TRCKGCRVZU,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0024309195578098297,garments_5000_0__default_body__rand_TRCKGCRVZU,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0021857954561710358,garments_5000_0__default_body__rand_TRCKGCRVZU,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0031081698834896088,garments_5000_0__default_body__rand_TSIR8ASZDQ,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0029460303485393524,garments_5000_0__default_body__rand_TSIR8ASZDQ,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0028490349650382996,garments_5000_0__default_body__rand_TSIR8ASZDQ,B2,,,,,,,,,,,
+e001,body,True,,0.13532425835728645,garments_5000_0__default_body__rand_TSRX0JYPFD,GN_local,9.72244445023307e-05,True,converged,0.5591937872690395,13.003003810491897,22,9.72244445023307e-05,6.481268576408183e-05,True,True,True
+e001,body,True,,0.422510102391243,garments_5000_0__default_body__rand_TSRX0JYPFD,B1,0.057640799568275725,False,moved_too_much,0.6561437047633112,26.010258832708846,13,0.057640799568275725,5.684341886080802e-14,True,False,True
+e001,body,True,,0.8747019916772842,garments_5000_0__default_body__rand_TSRX0JYPFD,B2,9.091297670238419e-08,True,converged,0.5638247748033541,12.86803762265012,20,9.091297670238419e-08,0.18253866329041557,True,True,True
+e001,body,True,,0.05078180506825447,garments_5000_0__default_body__rand_TZCQIGTBOA,GN_local,8.312612609984171e-05,True,converged,0.048123813976324994,0.40905258561215524,9,8.312612609984171e-05,4.161760652721114e-05,True,True,True
+e001,body,True,,0.07095778733491898,garments_5000_0__default_body__rand_TZCQIGTBOA,B1,0.01666099053926473,True,converged,0.04895854125136957,0.818153072015417,2,0.01666099053926473,7.105427357601002e-15,True,True,True
+e001,body,True,,0.12766599655151367,garments_5000_0__default_body__rand_TZCQIGTBOA,B2,3.456079866737127e-11,True,converged,0.04829200057369953,0.4070180638807214,4,3.456079866737127e-11,0.004070568798894669,True,True,True
+e001,body,True,,0.18110917508602142,garments_5000_0__default_body__rand_UY7F3I0FI7,GN_local,1.7053025658242404e-13,True,converged,0.7984933594944843,6.896983117097837,29,1.7053025658242404e-13,0.0001431065814614385,True,True,True
+e001,body,True,,0.6322260499000549,garments_5000_0__default_body__rand_UY7F3I0FI7,B1,0.07718278556643554,True,converged,0.9974074026484153,13.793624720830925,23,0.07718278556643554,6.840951627395953e-08,True,True,True
+e001,body,True,,0.2273215651512146,garments_5000_0__default_body__rand_UY7F3I0FI7,B2,2.5065986619665637e-08,True,converged,0.7903589162315442,6.862753018794338,10,2.5065986619665637e-08,0.06862753017810519,True,True,True
+e001,body,True,,0.3500877134501934,garments_5000_0__default_body__rand_UZ8P9JK598,GN_local,0.0499990513391424,True,converged,0.0014959329133157914,0.025040926902355595,60,0.0499990513391424,19.181845785153484,True,True,True
+e001,body,True,,0.17366040498018265,garments_5000_0__default_body__rand_UZ8P9JK598,B1,0.09205655346460162,True,converged,1.352052834790083,22.180574457668104,11,0.09205655346460162,2.842170943040401e-14,True,True,True
+e001,body,True,,4.231062334030867,garments_5000_0__default_body__rand_UZ8P9JK598,B2,6.741902979001679e-06,True,converged,0.2978658040087924,2.9617767603005376,500,6.741902979001679e-06,14.243294178951203,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.002040822058916092,garments_5000_0__default_body__rand_W8681A4EWD,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0020606890320777893,garments_5000_0__default_body__rand_W8681A4EWD,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0019170530140399933,garments_5000_0__default_body__rand_W8681A4EWD,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0022513270378112793,garments_5000_0__default_body__rand_X88B8AAQLW,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0022077560424804688,garments_5000_0__default_body__rand_X88B8AAQLW,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0021597035229206085,garments_5000_0__default_body__rand_X88B8AAQLW,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0018804296851158142,garments_5000_0__default_body__rand_XVGJ19FBZQ,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.001870620995759964,garments_5000_0__default_body__rand_XVGJ19FBZQ,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002086188644170761,garments_5000_0__default_body__rand_XVGJ19FBZQ,B2,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0015155822038650513,garments_5000_0__default_body__rand_Y3XLPKFANH,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.001535411924123764,garments_5000_0__default_body__rand_Y3XLPKFANH,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0014942139387130737,garments_5000_0__default_body__rand_Y3XLPKFANH,B2,,,,,,,,,,,
+e001,body,True,,0.08755917102098465,garments_5000_0__default_body__rand_Y92L7L8B2Y,GN_local,4.541673459534934e-05,True,converged,0.35125475936507994,7.639329349828145,29,4.541673459534934e-05,0.00018983707798270189,True,True,True
+e001,body,True,,0.13582168146967888,garments_5000_0__default_body__rand_Y92L7L8B2Y,B1,0.08198783011266642,False,moved_too_much,0.46284444242267436,15.176145031468707,10,0.08198783011266642,5.684341886080802e-14,True,False,True
+e001,body,True,,0.10827888175845146,garments_5000_0__default_body__rand_Y92L7L8B2Y,B2,7.476666041839053e-08,True,converged,0.3480696713602888,7.4712457488087,9,7.476666041839053e-08,0.12654276611812065,True,True,True
+e001,body,True,,0.044952601194381714,garments_5000_0__default_body__rand_YIHBGFAU3G,GN_local,8.460418956701687e-05,True,converged,0.0030997822971871973,0.07738676714149051,7,8.460418956701687e-05,7.080231542033744e-05,True,True,True
+e001,body,True,,0.41371801123023033,garments_5000_0__default_body__rand_YIHBGFAU3G,B1,0.03703534737536529,False,moved_too_much,9.914099150351094,83.55798118484311,21,0.03703534737536529,0.0,True,False,True
+e001,body,True,,0.06950391829013824,garments_5000_0__default_body__rand_YIHBGFAU3G,B2,5.758903943715305e-13,True,converged,0.0030908720966600156,0.0770369833822997,3,5.758903943715305e-13,0.0007703698338161757,True,True,True
+e001,body,True,,0.046225033700466156,garments_5000_0__default_body__rand_YLFH5J4WH5,GN_local,9.964128241790604e-05,True,converged,0.1393476141957468,1.0451154269917298,10,9.964128241790604e-05,3.540199543294875e-05,True,True,True
+e001,body,True,,0.061110954731702805,garments_5000_0__default_body__rand_YLFH5J4WH5,B1,0.0014016375763503675,True,converged,0.1401798077621144,2.090233155738167,2,0.0014016375763503675,7.105427357601002e-15,True,True,True
+e001,body,True,,0.14922799170017242,garments_5000_0__default_body__rand_YLFH5J4WH5,B2,2.674482857401017e-11,True,converged,0.13884323477524063,1.0399283812352236,6,2.674482857401017e-11,0.010399283773267598,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.005105543881654739,garments_5000_0__default_body__rand_YSIOKKH3QG,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.004703547805547714,garments_5000_0__default_body__rand_YSIOKKH3QG,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.004594545811414719,garments_5000_0__default_body__rand_YSIOKKH3QG,B2,,,,,,,,,,,
+e001,body,True,,0.03267088904976845,garments_5000_0__default_body__rand_Z1INOYUWGP,GN_local,8.625381568094781e-05,True,converged,0.0221378943286092,0.27671016822986694,8,8.625381568094781e-05,8.43886121586479e-05,True,True,True
+e001,body,True,,0.02144308015704155,garments_5000_0__default_body__rand_Z1INOYUWGP,B1,0.008765302779607964,True,converged,0.022150629354417518,0.5534872476185099,1,0.008765302779607964,7.105427357601002e-15,True,True,True
+e001,body,True,,0.05780724436044693,garments_5000_0__default_body__rand_Z1INOYUWGP,B2,1.2391865311656147e-11,True,converged,0.02213245583574852,0.27537079342385196,4,1.2391865311656147e-11,0.002753784850398233,True,True,True
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0027928724884986877,garments_5000_0__default_body__rand_Z7HMB363IC,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0025944486260414124,garments_5000_0__default_body__rand_Z7HMB363IC,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002820957452058792,garments_5000_0__default_body__rand_Z7HMB363IC,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0023474693298339844,garments_5000_0__default_body__rand_ZBBSE9XD0D,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0022882409393787384,garments_5000_0__default_body__rand_ZBBSE9XD0D,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.00223628431558609,garments_5000_0__default_body__rand_ZBBSE9XD0D,B2,,,,,,,,,,,
+e001,body,True,,0.06798117607831955,garments_5000_0__default_body__rand_ZDS58IDFQ8,GN_local,4.879816033565021e-05,True,converged,0.430010250218114,6.761710009167478,16,4.879816033565021e-05,9.121473914319722e-05,True,True,True
+e001,body,True,,0.786556601524353,garments_5000_0__default_body__rand_ZDS58IDFQ8,B1,0.07884851134980408,True,converged,1.6569324072930953,15.282067120418349,38,0.07884851134980408,5.684341886080802e-14,True,True,True
+e001,body,True,,0.26800496131181717,garments_5000_0__default_body__rand_ZDS58IDFQ8,B2,3.353920874360483e-08,True,converged,0.4345090890398189,6.711802585647097,16,3.353920874360483e-08,0.10065720613397389,True,True,True
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0015799179673194885,garments_5000_0__default_body__rand_ZL3KYW7IB5,GN_local,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.0015681050717830658,garments_5000_0__default_body__rand_ZL3KYW7IB5,B1,,,,,,,,,,,
+e000,body,False,ExprError: expression must be a string of at most 500 characters,0.001550436019897461,garments_5000_0__default_body__rand_ZL3KYW7IB5,B2,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002674289047718048,garments_5000_0__default_body__rand_ZR3Y5U73GX,GN_local,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.002533111721277237,garments_5000_0__default_body__rand_ZR3Y5U73GX,B1,,,,,,,,,,,
+e001,body,False,ExprError: expression must be a string of at most 500 characters,0.0025236010551452637,garments_5000_0__default_body__rand_ZR3Y5U73GX,B2,,,,,,,,,,,
+e001,body,True,,0.04492573067545891,garments_5000_0__default_body__rand_ZVELYCKU23,GN_local,8.926672572329153e-05,True,converged,0.02560958961796215,0.400111689548649,9,8.926672572329153e-05,4.0661107682637976e-05,True,True,True
+e001,body,True,,0.027137592434883118,garments_5000_0__default_body__rand_ZVELYCKU23,B1,0.00981990799198229,True,converged,0.025623561790125166,0.8002581981179065,1,0.00981990799198229,0.0,True,True,True
+e001,body,True,,0.09168467298150063,garments_5000_0__default_body__rand_ZVELYCKU23,B2,8.924416761146858e-12,True,converged,0.025543138792998472,0.398140035142653,5,8.924416761146858e-12,0.003981426388655507,True,True,True

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "scripts/panjiayin/export_precision_diagnostic.py",
+    "--out",
+    "/home/nvme04/panjiayin/sim_outputs/export_precision_1795120879"
+  ],
+  "repo": "/home/nvme04/panjiayin/3dGarment-solver-study",
+  "git_commit": "dd8d4f3bb56713c09c1735e8e513d19deff69287",
+  "git_dirty": false,
+  "python": "3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0]",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "solver_version": "solver-1.1.0",
+  "script_sha256": "63bf9fd60995a304252b17b88eefbd974c83465b97fd90736437bb427d60ebed",
+  "started_utc": "2026-11-19T20:41:20Z",
+  "input_sha256": {
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_5LNA3DD267.pattern.json": "c0765cea5aa9055525403a8188bd2f59e3c96e9bb86daf389bf02c70c3653325",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_5LNA3DD267.constraints.json": "31571a5b6298b859eef7cfbe330fd681d68ff7d465347bbbbfbccd5f9fdca852",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_C2XSY1SKHV.pattern.json": "b364c67aa6ac6f8f0d35ce6340a04fc1e8ebc5097602a0a47081e049d218a37a",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_C2XSY1SKHV.constraints.json": "bf134d1566867e9ad60573676cdc0da92920838fe592962ff77455ded3ead8cd",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_LLX5FNZK9M.pattern.json": "7145a706a93f9816677c48f2f9ad0d8ce924e8b35a362868feb03c45849a9325",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_LLX5FNZK9M.constraints.json": "4e90c6707f60e1c83b48bd5025799e44e464fd1375184973246044bf318492ff",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_OOU0PY537C.pattern.json": "6975768ca2fc3f049026c4ffdb96bf2edf6c77c3f9475a127e7b260df2871dd6",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_OOU0PY537C.constraints.json": "efe94283c8a7a07f9c264735f6c3c014be9ad2bb7f437f2d83ccde3eafecc8a5",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_X88B8AAQLW.pattern.json": "bb6f4039450e62467e3d19626e0a5b8da5d926eb5ac1f3fbd2193474822981a0",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest/garments_5000_0__default_body__rand_X88B8AAQLW.constraints.json": "d1b071fa4cf9c6869d6efec57a0d1350d8ef6c6de087e8a56cb6eca80ef662a2"
+  }
+}

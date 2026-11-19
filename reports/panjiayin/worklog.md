@@ -142,3 +142,27 @@
 6. 任务书A3：真实194件runtime-vs-free-variables散点图及合成1/2/4/8/16件计时图已生成并目视检查，PNG/PDF和原始CSV可复现；分析代码e12e189，git_dirty=false。未做线性求解器内部耗时拆分或max_step参数扫描，明确未测项目。
 7. 服务器目录：/home/nvme04/panjiayin/sim_outputs/r1_full_1795103184；/home/nvme04/panjiayin/sim_outputs/a1_real_full_1795103045；/home/nvme04/panjiayin/sim_outputs/real_analysis_1795120742。大体积JSON/JSONL/DXF仅留服务器。
 8. 下一步：A2真实170件正在/home/nvme04/panjiayin/sim_outputs/a2_real_full_1795120633运行，代码c22e98a；完成后归档、核查错误与不支持的任务类型、推送个人分支。
+
+### 15:50 EST A2真实完成、导出精度诊断及本轮小结
+1. 任务书A2：170件、272个编辑任务、816条三方法记录，生成代码c22e98a，git_dirty=false。按方法核对任务数和唯一性，无缺行或重复方法任务。
+   - GN_local：严格成功251/272，接受221/272，运行异常0，p95=2.5447s，max=6.22702s。
+   - B1：严格成功209/272，接受187/272，运行异常0，p95=1.15992s，max=1.86564s。
+   - B2：严格成功258/272，接受224/272，运行异常0，p95=11.8109s，max=29.4049s。
+2. 实际任务覆盖：lengthen_sleeve=0/170；widen_hem=0/170；gather_ratio=102/170；body=0/170；vertex=170/170。未添加合成人体表达式。未支持类型不伪造任务；失败按原分母保留。严格编辑区域外位移尚未定义，现有位移是整件纸样除固定点，不能冒称该专门指标。
+3. 导出异常已定位：5个S1病例重新求解后内存硬残差为0.000082–0.014983mm，默认四位小数JSON回读为0.101062–0.186648mm；只改诊断序列化为完整精度时5/5恢复到内存残差。代码dd8d4f3，git_dirty=false。共享Pattern.to_json未改，原实验未覆盖，R1仍是165件，A2仍是原170件导出输入。
+4. A1补充定位：真实194件的81件T3失败均包含cut_geometry（重复点或轮廓自交）；层间通过率有重叠，不可将失败数直接相加。原始逐项报告留在a1_real_full/raw.jsonl。
+5. 本轮汇总脚本257d727，git_dirty=false；experiment_completion/summary.md列出C1/S1/R1/A1/A2/A3可用于报告的数字、生成commit和未达标项。A4为可选，未执行；无generator输出，S2未执行；商业CAD、仿真、实物缝制未测。
+6. 服务器上留下的内容：/home/nvme04/panjiayin/sim_outputs/a2_real_full_1795120633（edits.csv和tasks.json）；/home/nvme04/panjiayin/sim_outputs/export_precision_1795120879；/home/nvme04/panjiayin/sim_outputs/completion_report_1795121394。所有原始运行日志与失败样本保留；未用GPU，未修改共享sewable代码或写共享数据。
+7. 下一步：将上述证据用于中期报告；共享序列化精度、切割轮廓、弦误差与T1几何失败需要后续修复。依据任务书第1节，共享代码修改需另行确认，本轮实验和日志已完整归档，不将负结果当作通过。
+
+### 15:50 EST 补充：A2真实身体尺寸适配对照
+1. 依据任务书A2，检测到原始170件约束图均缺measurements，但纸样meta.body存在真实尺寸，116件有expr。新增个人适配复制真实尺寸；原生design字典导致数值兼容错误，再单独用现有v数值解包作对照。共享代码、原始结果和表达式均未修改。
+2. body_edit_native/GN_local：严格成功0/116、接受0/116、执行异常116/116；生成commit 68f26a5，git_dirty=false；目录/home/nvme04/panjiayin/sim_outputs/body_real_full_1795121131。
+2. body_edit_native/B1：严格成功0/116、接受0/116、执行异常116/116；生成commit 68f26a5，git_dirty=false；目录/home/nvme04/panjiayin/sim_outputs/body_real_full_1795121131。
+2. body_edit_native/B2：严格成功0/116、接受0/116、执行异常116/116；生成commit 68f26a5，git_dirty=false；目录/home/nvme04/panjiayin/sim_outputs/body_real_full_1795121131。
+2. body_edit_compat/GN_local：严格成功62/116、接受62/116、执行异常54/116；生成commit 9632262，git_dirty=false；目录/home/nvme04/panjiayin/sim_outputs/body_compat_full_1795121208。
+2. body_edit_compat/B1：严格成功61/116、接受46/116、执行异常54/116；生成commit 9632262，git_dirty=false；目录/home/nvme04/panjiayin/sim_outputs/body_compat_full_1795121208。
+2. body_edit_compat/B2：严格成功62/116、接受62/116、执行异常54/116；生成commit 9632262，git_dirty=false；目录/home/nvme04/panjiayin/sim_outputs/body_compat_full_1795121208。
+3. 54件无尺寸表达式，不伪造；原始170件均无hem角色，袖长与下摆真实编辑未覆盖。两轮body是相同样本的兼容性对照，不能当新增232件服装。全部异常保留，汇总见experiment_completion/summary.md。
+4. 下一步：共享接口修复与中期报告；本轮可执行实验全部结束，保留未达标项。
+5. 兼容对照每方法54个异常均为表达式超过500字符；GN_local实际求解的62件中11件软残差>0.1mm，硬约束成功不等于全部身体尺寸目标满足。

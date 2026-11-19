@@ -1,0 +1,7 @@
+study,method,n,strict_success,accepted,errors,code,source
+body_edit_native,GN_local,116,0,0,116,68f26a5,/home/nvme04/panjiayin/sim_outputs/body_real_full_1795121131
+body_edit_native,B1,116,0,0,116,68f26a5,/home/nvme04/panjiayin/sim_outputs/body_real_full_1795121131
+body_edit_native,B2,116,0,0,116,68f26a5,/home/nvme04/panjiayin/sim_outputs/body_real_full_1795121131
+body_edit_compat,GN_local,116,62,62,54,9632262,/home/nvme04/panjiayin/sim_outputs/body_compat_full_1795121208
+body_edit_compat,B1,116,61,46,54,9632262,/home/nvme04/panjiayin/sim_outputs/body_compat_full_1795121208
+body_edit_compat,B2,116,62,62,54,9632262,/home/nvme04/panjiayin/sim_outputs/body_compat_full_1795121208

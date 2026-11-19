@@ -1,0 +1,1 @@
+Completed-run evidence index and A2 failure/coverage analysis. Counts derive from original edits.csv and tasks.json with hashes in manifest. Five export exclusions are kept in R1; A2 uses the original 170 exported accepted garments and records all resulting failures. No input correction, cherry-picked pass subset, new independent samples, or shared-code modifications.

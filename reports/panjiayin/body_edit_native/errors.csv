@@ -1,0 +1,17 @@
+error,n
+ExprError: 'design.waistband.width' is not a number in '10 * (design.waistband.width * body.hips_line)',93
+ExprError: 'design.left.sleeve.cuff.cuff_len' is not a number in '10 * (design.left.sleeve.cuff.cuff_len * body.arm_length)',3
+ExprError: 'design.shirt.flare' is not a number in '10 * ((((body.bust - body.back_width) / 2) / body.bust) * (design.shirt.flare * (design.shirt.width * body.bust)))',159
+ExprError: expression must be a string of at most 500 characters,24
+ExprError: 'design.collar.width' is not a number in '10 * (-(((((((1 - design.collar.width) * body.neck_w) + (design.collar.width * (body._base_sleeve_balance - 2))) / 2) * 1.2) - ((((1 - design.collar.width) * body.neck_w) + (design.collar.width * (body._base_sleeve_balance - 2))) / 2)) - (((((1 - design.collar.width) * body.neck_w) + (design.collar.width * (body._base_sleeve_balance - 2))) / 2) * 1.2)))',9
+ExprError: 'design.sleeve.cuff.cuff_len' is not a number in '10 * ((design.sleeve.cuff.cuff_len * body.arm_length) * (1 - design.sleeve.cuff.skirt_fraction))',21
+ExprError: 'design.sleeve.length' is not a number in '10 * (design.sleeve.length * (body.arm_length - 8.138043843))',3
+ExprError: 'design.sleeve.length' is not a number in '10 * ((design.sleeve.length * (body.arm_length - 8.037308713)) + (-(design.sleeve.cuff.cuff_len * body.arm_length)))',3
+ExprError: 'design.sleeve.length' is not a number in '10 * (((design.sleeve.length * body.arm_length) * 0.7) * (1 - design.sleeve.cuff.skirt_fraction))',3
+ExprError: 'design.skirt.rise' is not a number in '10 * (((design.skirt.rise * body.hips_line) + (design.skirt.length * body._leg_length)) - 0.2099322478)',3
+ExprError: 'design.left.sleeve.length' is not a number in '10 * ((design.left.sleeve.length * (body.arm_length - 11.20703366)) + (-(design.left.sleeve.cuff.cuff_len * body.arm_length)))',3
+ExprError: 'design.left.sleeve.cuff.cuff_len' is not a number in '10 * ((design.left.sleeve.cuff.cuff_len * body.arm_length) * (1 - design.left.sleeve.cuff.skirt_fraction))',6
+ExprError: 'design.sleeve.cuff.cuff_len' is not a number in '10 * (design.sleeve.cuff.cuff_len * body.arm_length)',9
+ExprError: 'design.collar.width' is not a number in '10 * (-(((((((1 - design.collar.width) * body.neck_w) + (design.collar.width * (body._base_sleeve_balance - 2))) / 2) * 1.2) - (((((1 - design.collar.width) * body.neck_w) + (design.collar.width * (body._base_sleeve_balance - 2))) / 2) * design.collar.component.hood_depth)) - (((((1 - design.collar.width) * body.neck_w) + (design.collar.width * (body._base_sleeve_balance - 2))) / 2) * 1.2)))',3
+ExprError: 'design.collar.width' is not a number in '10 * (-(((((((1 - (1 + design.collar.width)) * 0) + ((1 + design.collar.width) * body.neck_w)) / 2) * 1.2) - ((((1 - (1 + design.collar.width)) * 0) + ((1 + design.collar.width) * body.neck_w)) / 2)) - (((((1 - (1 + design.collar.width)) * 0) + ((1 + design.collar.width) * body.neck_w)) / 2) * 1.2)))',3
+ExprError: 'design.sleeve.length' is not a number in '10 * ((design.sleeve.length * body.arm_length) * 0.7)',3
