@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "scripts/panjiayin/compile_check_study.py",
+    "--per-family",
+    "50",
+    "--out",
+    "/home/nvme04/panjiayin/sim_outputs/a1_full_1795085364"
+  ],
+  "repo": "/home/nvme04/panjiayin/3dGarment-solver-study",
+  "git_commit": "f48517942570c42addfea235533067f00f5ef976",
+  "git_dirty": false,
+  "python": "3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0]",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "solver_version": "solver-1.1.0",
+  "script_sha256": "cabfd0fe028613217a22cc8a580fa0f7b59186973c37fcde8f48b51bc27e3c47",
+  "started_utc": "2026-11-19T10:49:25Z",
+  "study": "A1 synthetic",
+  "per_family": 50,
+  "threads": 1
+}

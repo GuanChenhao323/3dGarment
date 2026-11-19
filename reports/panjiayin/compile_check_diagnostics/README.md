@@ -1,0 +1,1 @@
+Dense sampling diagnoses the existing A1 observations, not a replacement evaluation. Chord tests separate flatten, Douglas–Peucker and spacing decimation. Spike angles use the same tangent-based geometric definition as SewCheck: missing T1 failures cannot be called false negatives when the injected geometry never crosses 20 degrees.

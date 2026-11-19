@@ -99,3 +99,15 @@
    - `/home/nvme04/datasets/` 顶层不能列目录，`/home/nvme04/datasets/garment/garmentcode-v2/` 可以读。
    - 以上影响 C1，按任务书改用公开 GarmentCode 的备选方案前需要先确认。
 7. 下一步：C1 准备（限时 2 小时）。确认 GarmentCode 的获取方式，写 `configs/panjiayin/harvest_pilot.yaml`，跑 `check-targets`，试采 20 件。
+
+## 2026-11-19
+
+### 05:54 EST A1–A3：Codex 通过 SSH 执行
+1. 复用 d95fd55 的服务器自检；工作树干净，未重复跑旧实验。只运行单线程 CPU，未用 GPU；共享源码未修改。
+2. A1：200件合成服装，0执行错误，T0/T1/T2/T2g/T3及独立audit均200/200。缝份profile及3mm间距200/200；弦误差189/200达0.1mm，最大约0.115627418mm（加密采样复核）。
+3. 坏纸样：缺失关系T0 200/200 fail；10mm缝线扰动T2 200/200 fail；微小线段T1 200/200 warn。300mm spike注入未产生小于20度尖角，因此不能称为漏检；111/200产生不大于45度告警角。
+4. A2：200件、800个编辑任务、三方法共2400条。GN/B1/B2严格残差及固定点成功均783/800；17个共同失败是镜像下摆编辑与未改的主片尺寸冲突。B1额外19个body任务超移动预算，接受率764/800。body测试添加明确的合成measurement identity表达式，不是真实人体拟合。
+5. A3：1/2/4/8/16件不连通bodice，46–736自由变量、8–128约束行；两方法50/50次接受。16件p95：local 0.182288s，global 0.0766634s。重复仅用于计时，不作独立样本。首轮缺少约束行数，修正记录后重跑；原目录保留。
+6. 依据：任务书A1/A2/A3。生成代码commit：A1 f485179，诊断 e56614f，A2 ca06b4b，A3 2dcc847；各manifest均git_dirty=false。
+7. 服务器目录：/home/nvme04/panjiayin/sim_outputs/a1_full_1795085364; /home/nvme04/panjiayin/sim_outputs/a1_diagnostics_1795085549; /home/nvme04/panjiayin/sim_outputs/a2_full_1795085483; /home/nvme04/panjiayin/sim_outputs/a3_full_1795085591。DXF、garments、raw.jsonl、tasks.json留在服务器。
+8. C1：组长GarmentCode无权限，已用公开GitHub SSH获取d449629到个人目录；继续安装独立依赖、check-targets和20件试采。HTTPS完整/过滤clone下载慢，已终止本任务启动的下载，残留目录保留。
