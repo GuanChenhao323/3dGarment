@@ -9,6 +9,7 @@ from sewable.core.pattern import Pattern
 from sewable.core.constraints import ConstraintGraph
 from sewable.core.synth import inject_seam_error
 from sewable.solver import solve,SolverConfig,accepted
+from sewable.solver.engine import Problem
 from sewable.solver.baselines import solve_independent_rules,solve_global_lsq
 from sewable.solver.benchmark import make_edit_benchmark,run_benchmark
 from sewable.solver.fixtures import _add_dim
@@ -88,11 +89,12 @@ def scale(items,out):
     for n in (1,2,4,8,16):
         if len(bodices)<n:continue
         p,g=stack(bodices,n)
+        n_rows=len(Problem(p,g,SolverConfig()).rows())
         for repeat in range(5):
             for local in ([True,False] if repeat%2==0 else [False,True]):
                 t=time.perf_counter();res=solve(p,g,SolverConfig(local_first=local));dt=time.perf_counter()-t
                 meta=next((r for r in res.log if 'n_free' in r),{})
-                row={'n_garments':n,'repeat':repeat,'method':'GN_local' if local else 'GN_global','runtime_s':dt,'iterations':res.iterations,'accepted':accepted(res),'reason':res.reason,'n_free':meta.get('n_free'),'n_rows':meta.get('n_rows')}
+                row={'n_garments':n,'repeat':repeat,'method':'GN_local' if local else 'GN_global','runtime_s':dt,'iterations':res.iterations,'accepted':accepted(res),'reason':res.reason,'n_free':meta.get('n_free'),'n_rows':n_rows}
                 row.update(residual_metrics(res.pattern,g));rows.append(row)
         print(f'A3 size {n} complete',flush=True)
     write_csv(out/'scaling.csv',rows)
