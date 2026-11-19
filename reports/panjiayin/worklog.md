@@ -1,0 +1,80 @@
+# 工作日志（panjiayin，工作包 B：solver / SewCheck / 编译器）
+
+本日志按日期记录 Pan JiaYing 每天做了什么、得到了什么结果、依据的是哪条决定、服务器上留下了什么，以及下一步做什么。格式参照组长的 `reports/worklog.md`。
+
+- **方法上的决定**一律以组长仓库的 `docs/DECISIONS.md` 为准。本日志只做流水记录，不创造新的方法决定。
+- **各实验的正式结论**写在对应实验目录的 README 里，即 `reports/panjiayin/<实验名>/README.md`。本日志只摘录关键数字。
+- **时间**统一用美国东部时间（EST，UTC−5）。服务器上的原始记录保留其原有时区，抄录时注明。
+- **记录规则**：新的一天在文件末尾追加一节，同一天内按时间先后追加条目。每条尽量写明对应的 commit 和服务器目录。不改写以前的条目；如果发现错误，在当天新增一条"更正"。
+
+## 共同依据
+- 组长 11 月 8 日在群里的安排：各自开分支做实验，**不要互相覆盖**，确实不错的部分再合并。
+- proposal v5 的 gate 和成功标准，见 `docs/PLAN.md` 和 proposal 表 1、表 6。与本工作包直接相关的是 R3（solver）、R4（编译器与 SewCheck），以及 12 月 4 日的 Solver v1 gate。
+- 本分支只新增 `scripts/panjiayin/`、`configs/panjiayin/`、`reports/panjiayin/` 下的文件，不修改 `sewable/` 和共享文档。
+
+## 2026-11-15
+
+> 这一天的实验执行时刻以服务器原始记录为准（时区见服务器日志），这里不补写不存在的时刻。详细记录见组长目录中的 `experiment_tools` 阶段报告和本分支 `reports/panjiayin/README.md` 列出的各份文档。
+
+### 实验执行（合成纸样上的 solver 与 GPU 仿真诊断）
+1. 搭建个人环境：Python 3.10.6、NumPy 2.2.6、Warp 1.9.1。通过指定的 28 项 CPU 测试，以及 1 项 NumPy/Warp 对照测试。
+2. 38 项初始诊断：bodice、ease 两个合成纸样 × 缝 0 和缝 1 × 2/5/10 mm × 未修复/正确修复/错误规则三种处理。二维结果：正确修复 12/12 被接受；错误规则 12/12 因 `moved_too_much` 被拒绝，拒绝靠的是移动预算，而不是识别出了错误语义。三维部分因摆放错误作废。
+3. 定位摆放问题：auto 摆放时衣服从人体脚边持续下落，到第 9599 帧时平均高度约 −760 m。改用 heuristic 摆放后，衣服能在人体高度范围内达到静止。
+4. 重复性检查：同一输入重复跑 3 次，首次静止的结果不一致；改用固定 2400 帧后发现，首次静止之后衣服还会重新开始运动。
+5. 固定时长对照 24 次：在三维缝线对齐误差上，正确修复没有表现出改善（bodice：干净 1.037，未修复 1.137，正确修复 1.291 mm）。负结果保留。
+6. local/global 二维对照 24 次：局部优先动到的未扰动点更少（例如 bodice 缝 0 为 8/22 对 16/22），但单点最大位移更大。
+
+### 归档（11:10–11:30 EST，commit 63a8252 至 7c38756）
+1. 把诊断运行器、固定时长配置、重复性和对照结果、两个核对工具、摆放排查和交接总览，分 10 个 commit 推送到 `panjiayin/solver-study`。
+2. 当时尚未完成：local/global 实验的执行脚本没有找回；尚未从坐标独立重算残差；尚未在更多独立样本上验证。
+
+### 服务器上留下的内容（个人家目录 `~/sim_outputs/`，未修改共享数据）
+`solver_gpu_diagnostic_2hIB93`、`clean_convergence_lxFpZQ`、`placement_check_wwWonz`、`ease_placement_check_rq2Sie`、`repair_comparison_abFRDK`、`repeatability_oVOKxp`、`fixed2400_repeat_ghLQ8n`、`local_global_hkkpgf49`。固定时长 24 次对照的完整目录名待补。
+
+## 2026-11-18
+
+### 15:20 EST 复盘与方向调整（和 Claude 一起审阅）
+1. 审阅了 proposal、组长仓库的状态报告和 `docs/solver.md`，以及本分支已有的全部结果。
+2. 结论：三维仿真排错属于 XPBD 管线，是 Qu Zichen 的工作包，本人不再跟进。本工作包接下来集中在 solver、SewCheck 和编译器上，目标是 12 月 4 日的 Solver v1 gate 和 11 月 30 日的中期报告。
+3. 依据：proposal 的分工表（Sec. 7），以及 `docs/solver.md` 最后一节 "What to profile on real GCD data"。
+
+### 15:30–15:45 EST 核对 local/global 存档
+1. 怀疑 `local_global/summary.csv` 的 `max_abs_residual` 一列有 1–9 mm 的异常值。核对后确认**不存在异常**：CSV 里存的是科学计数法（如 `1.47e-09`），是预览时截断字符造成了误读。
+2. 用仓库代码重建了这 24 条实验，所有被接受结果的硬残差都在 1e-11 到 5e-5 mm 之间。
+
+### 15:27 和 15:56 EST 连接问题
+1. VS Code Remote-SSH 连服务器失败，报错 `kex_exchange_identification: Connection closed by remote host`。
+2. 本机 `git clone` 时报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`。两个问题都很可能出在本地网络或代理上。
+3. 20:06 前已经在 Claude Code 中连上服务器。
+
+### 15:48 EST 记录组长要求
+重申组长 11 月 8 日的安排：只在自己的分支上工作，不覆盖他人内容，不合并。本分支所有提交都遵守这一条。
+
+### 16:00–16:29 EST 合成服装修复实验（Claude 在云端执行，未使用服务器）
+1. 新增 `scripts/panjiayin/repair_study.py`：参数化合成服装 4 类各 50 件（bodice、bodice_ease、skirt、mirror），对比 B0/B1/B2/GN_global/GN_local 五种方法，并设错误声明组（4 种改法）。残差全部独立重算；带 `--selftest` 自检。
+2. 新增 `scripts/panjiayin/reproduce_local_global.py`：重建 11 月 15 日的 24 条 local/global 对照，和存档**逐格比较 240 个数值，全部一致**。原来"执行脚本未找回"这一项至此完成。
+3. 16:20 commit `2b728ec`（脚本和配置）。用这个 commit 重新生成结果；同一种子共跑了 3 次，除运行时间外逐格一致。16:29 commit `9d4cec2`（结果），推送到 `panjiayin/solver-study`。共 12 个文件，全部是新增，全部位于 panjiayin 目录下。
+4. 关键数字（合成服装，不是 GCD；详见 `reports/panjiayin/repair_study/README.md`）：
+   - 四种修复方法的硬残差 100% 小于 0.1 mm，T2 全部通过；接受率 B1 为 0.790，其余为 0.935，差别全部来自 5 mm 的移动预算。
+   - 局部和全局对比，1,963 对配对中：未扰动点被移动的比例，局部更好 1,366 次、全局更好 2 次；最大单点位移，局部更好 87 次、全局更好 1,339 次。没有一次回退到全局求解。
+   - 形状恢复率低，而且和误差大小无关（GN_local 中位数：bodice 约 0.28，mirror 约 0.35，skirt 恰好 0.5）。原因在于长度约束的最小范数解会把修正量分摊到多个变量上。
+   - 错误声明：矛盾声明 300/300 被识别为 unsolvable；删掉关系 400/400 被 T0 拦下；plain 改 gather 1.2 有 277/300 被移动预算拦下、23 次漏过；plain 和 ease 互换基本全部漏过。
+
+### 20:09 EST 实验计划
+制定了 11/18–11/22 的实验任务书，交给服务器上的 Claude Code 执行。顺序：
+- 第 0 步：自检；
+- C1：自己采集约 200 件 GCD 服装，限时 2 小时；
+- S1：在真实服装上做投影；
+- R1：在真实服装上重跑修复实验；
+- A1：SewCheck 和编译器；
+- A2：编辑实验；
+- A3：规模和速度；
+- A4：保形投影，可选。
+
+### 服务器上留下的内容
+今天的实验全部在 Claude 的云端环境执行，**服务器上没有新增任何内容**。
+
+### 下一步
+1. 在服务器上完成第 0 步自检，确认结果和本地一致。
+2. 向组长确认：可以用多少 CPU 核；能否只读访问 GarmentCode 目录；自己采集 GCD 小样本是否和他的工作重复。
+3. 按任务书执行 C1 → S1/R1 → A1 → A2 → A3。每完成一项，在本日志追加一条，并推送到本分支。
