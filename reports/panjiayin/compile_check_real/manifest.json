@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "scripts/panjiayin/real_compile_check.py",
+    "--harvest",
+    "/home/nvme04/panjiayin/sim_outputs/c1_full_1795102859/harvest",
+    "--out",
+    "/home/nvme04/panjiayin/sim_outputs/a1_real_full_1795103045"
+  ],
+  "repo": "/home/nvme04/panjiayin/3dGarment-solver-study",
+  "git_commit": "84adc028e2b9d9b8afe41ce2240b3f74ae225ab5",
+  "git_dirty": false,
+  "python": "3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0]",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "solver_version": "solver-1.1.0",
+  "script_sha256": "058b8df3638fa53e9f877c0a44c7248a9364475886def325fcdb7bd94edcf578",
+  "started_utc": "2026-11-19T15:44:06Z",
+  "study": "A1 C1 stored GCD extension",
+  "n_selected": 194
+}

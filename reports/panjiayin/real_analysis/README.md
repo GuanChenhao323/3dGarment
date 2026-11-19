@@ -1,0 +1,3 @@
+Reproducible descriptive reanalysis of previously committed results. Source paths/hashes and analysis git commit are in manifest. No new solver or compiler measurements; no shared code edits. Counts are garment-level unless explicitly labelled runs or recorded events. All negative outcomes retained. See summary and source study manifests for population selection and measurement definitions.
+
+Visual QA: PNG inspected; labels/legend/axes legible, no clipping, full data range retained. Min–max timing bars can be smaller than markers. Synthetic wrong.csv contains 200 skipped trials with empty outcomes (100 contradiction, 100 gather_for_plain); these are unsupported, not undetected.

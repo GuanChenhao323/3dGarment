@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "scripts/panjiayin/real_result_analysis.py",
+    "--out",
+    "/home/nvme04/panjiayin/sim_outputs/real_analysis_1795120742"
+  ],
+  "repo": "/home/nvme04/panjiayin/3dGarment-solver-study",
+  "git_commit": "e12e189ccf1b70057384d6fd815119f0da309f1e",
+  "git_dirty": false,
+  "python": "3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0]",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "solver_version": "solver-1.1.0",
+  "script_sha256": "63bf9fd60995a304252b17b88eefbd974c83465b97fd90736437bb427d60ebed",
+  "started_utc": "2026-11-19T20:39:03Z",
+  "inputs_sha256": {
+    "/home/nvme04/panjiayin/sim_outputs/s1_full_1795103020/projection.csv": "a09096c07897de5c35617c61ddc70ae83b55c67e2b684abac06edd099a1b3a9d",
+    "/home/nvme04/panjiayin/sim_outputs/s1_full_1795103020/raw.jsonl": "20a134a0550d3a19125a36045b017004dda8d67d8810bc4eab6538fa48b2cc0f",
+    "/home/nvme04/panjiayin/sim_outputs/r1_full_1795103184/repair.csv": "41a3423c42f59bd14f1d0edbfbafea2791b9bee9f378d52f0b6346195ee6f21b",
+    "/home/nvme04/panjiayin/sim_outputs/r1_full_1795103184/wrong.csv": "db700e480d9167019eacaee0f9dd114eeafb4567fcb4d16d06bfd394623424a9",
+    "/home/nvme04/panjiayin/sim_outputs/r1_full_1795103184/manifest.json": "f1763463fd23bec691227e29b7d575c0eacda14aa8961110e22b01ab9eaad2ef",
+    "/home/nvme04/panjiayin/sim_outputs/a1_real_full_1795103045/clean.csv": "0faf9a34bf1f73341bb3b8fdab82b25504fa56bbc7bb41c28f5cdf1c2292973f",
+    "/home/nvme04/panjiayin/3dGarment-solver-study/reports/panjiayin/repair_study/repair.csv": "21695d780abff0b270f48378f69f396e795aa85e3fbbb1272693033e3e96f55e",
+    "/home/nvme04/panjiayin/3dGarment-solver-study/reports/panjiayin/repair_study/wrong.csv": "0bac2fdf312e3e0b611c5684df098ed5a5d10152d401806fca44d46ad1a1d0c2",
+    "/home/nvme04/panjiayin/sim_outputs/a3_full_1795085591/scaling.csv": "1c3d5a8407f43a694bc2431b548e225d510a1befed71f105091361d4d308f143"
+  }
+}

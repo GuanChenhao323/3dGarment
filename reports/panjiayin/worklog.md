@@ -132,3 +132,13 @@
 3. 全体最大位移中位数0.923086mm，p95=19.721136mm（含被拒绝结果）；接受与拒绝分开分析，保留负结果。
 4. 服务器目录：/home/nvme04/panjiayin/sim_outputs/s1_full_1795103020；accepted/含170件投影结果供R1/A2。
 5. 下一步：R1完整修复设计和A2原始表达式编辑；A1真实原始几何检查正在运行。
+
+### 15:40 EST R1 / A1真实扩展完成；S1边界补充及A3图
+1. 任务书R1：170个S1接受输出中，165个通过导出后独立硬残差<0.1mm筛查；5个JSON重载后残差0.101062–0.186648mm，均有缝线，具体ID和数值在real_analysis/repair_exclusions.csv。保留原输出，未静默替换或算作修复成功。代码c22e98a，git_dirty=false。
+2. R1真实修复：每方法1980条，GN_local接受1501/1980、硬残差通过1949/1980；GN_global接受1497/1980、硬残差通过1947/1980；B2接受1534/1980。GN_local/GN_global恢复率中位数均约0.5，未扰动点移动比例中位数0.134983/0.207547；这是S1投影几何作为参考，不是原始GCD真值。合计11220条、0执行错误。与合成结果并排报告，不能将不同样本总体作配对效果比较。
+3. 错误声明：330个contradiction均solver_unsolvable；drop_relation为321个T0拦截、4个不可解、5个accepted_undetected；gather_for_plain有35个漏过，intent_swap有283个漏过。位移预算拦截不代表识别语义错误。合成错误组200条skip（无可用注入目标）保持单列，不当成功或漏检。
+4. 任务书A1真实：194件、0执行错误。T0/T2g/独立DXF audit/profile均194/194；T1=139、T2=105、T3=113、弦误差=165、3mm间距=95（分母均194）。生成代码见compile_check_real/manifest.json，git_dirty=false。独立读回成功不意味着制造检查全部成功，未修改共享编译器。
+5. 补充S1：170接受中SPR仅133；T1失败涉及spike32件、degenerate_edge6件，有重叠。原T2失败89件中88件输出T2通过（包含预算被拒绝输出，不等于接受）。全体194件中152件输出SPR通过，但其中部分超预算。仅1/194出现硬约束满足而软残差>0.1mm，不据此断言因果冲突。650个mirror setup记录消元成功。逐件失败表保留family与reason。
+6. 任务书A3：真实194件runtime-vs-free-variables散点图及合成1/2/4/8/16件计时图已生成并目视检查，PNG/PDF和原始CSV可复现；分析代码e12e189，git_dirty=false。未做线性求解器内部耗时拆分或max_step参数扫描，明确未测项目。
+7. 服务器目录：/home/nvme04/panjiayin/sim_outputs/r1_full_1795103184；/home/nvme04/panjiayin/sim_outputs/a1_real_full_1795103045；/home/nvme04/panjiayin/sim_outputs/real_analysis_1795120742。大体积JSON/JSONL/DXF仅留服务器。
+8. 下一步：A2真实170件正在/home/nvme04/panjiayin/sim_outputs/a2_real_full_1795120633运行，代码c22e98a；完成后归档、核查错误与不支持的任务类型、推送个人分支。

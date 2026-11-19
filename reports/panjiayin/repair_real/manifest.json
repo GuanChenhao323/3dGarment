@@ -1,0 +1,151 @@
+{
+  "argv": [
+    "scripts/panjiayin/real_repair_study.py",
+    "--garments-dir",
+    "/home/nvme04/panjiayin/sim_outputs/s1_full_1795103020/accepted",
+    "--workers",
+    "2",
+    "--out",
+    "/home/nvme04/panjiayin/sim_outputs/r1_full_1795103184"
+  ],
+  "repo": "/home/nvme04/panjiayin/3dGarment-solver-study",
+  "git_commit": "c22e98aa1652e16bebff9fb7a8570adfa411ace9",
+  "git_dirty": false,
+  "python": "3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0]",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "solver_version": "solver-1.1.0",
+  "script_sha256": "4ba21a3f51bae7618448bd7dbb4cdd71139f9f59d0bb3fcb89ecbe93a9fceec3",
+  "started_utc": "2026-11-19T15:46:26Z",
+  "study": "R1 personal real GCD accepted projection subset",
+  "config": {
+    "seed": 0,
+    "garments_per_family": 25,
+    "families": [
+      "-/-/GodetSkirt",
+      "-/-/Pants",
+      "-/-/PencilSkirt",
+      "-/-/SkirtLevels",
+      "-/-/SkirtManyPanels",
+      "-/FittedWB/GodetSkirt",
+      "-/FittedWB/Pants",
+      "-/FittedWB/PencilSkirt",
+      "-/FittedWB/SkirtLevels",
+      "-/FittedWB/SkirtManyPanels",
+      "-/StraightWB/GodetSkirt",
+      "-/StraightWB/Pants",
+      "-/StraightWB/PencilSkirt",
+      "-/StraightWB/Skirt2",
+      "-/StraightWB/SkirtLevels",
+      "-/StraightWB/SkirtManyPanels",
+      "FittedShirt/-/-",
+      "FittedShirt/-/AsymmSkirtCircle",
+      "FittedShirt/-/GodetSkirt",
+      "FittedShirt/-/Pants",
+      "FittedShirt/-/PencilSkirt",
+      "FittedShirt/-/Skirt2",
+      "FittedShirt/-/SkirtCircle",
+      "FittedShirt/-/SkirtLevels",
+      "FittedShirt/-/SkirtManyPanels",
+      "FittedShirt/FittedWB/-",
+      "FittedShirt/FittedWB/Pants",
+      "FittedShirt/FittedWB/PencilSkirt",
+      "FittedShirt/FittedWB/Skirt2",
+      "FittedShirt/FittedWB/SkirtCircle",
+      "FittedShirt/FittedWB/SkirtLevels",
+      "FittedShirt/StraightWB/-",
+      "FittedShirt/StraightWB/Pants",
+      "FittedShirt/StraightWB/PencilSkirt",
+      "FittedShirt/StraightWB/Skirt2",
+      "FittedShirt/StraightWB/SkirtCircle",
+      "FittedShirt/StraightWB/SkirtManyPanels",
+      "Shirt/-/-",
+      "Shirt/-/AsymmSkirtCircle",
+      "Shirt/-/GodetSkirt",
+      "Shirt/-/Pants",
+      "Shirt/-/PencilSkirt",
+      "Shirt/-/Skirt2",
+      "Shirt/-/SkirtCircle",
+      "Shirt/-/SkirtLevels",
+      "Shirt/FittedWB/-",
+      "Shirt/FittedWB/AsymmSkirtCircle",
+      "Shirt/FittedWB/Pants",
+      "Shirt/FittedWB/Skirt2",
+      "Shirt/FittedWB/SkirtCircle",
+      "Shirt/StraightWB/-",
+      "Shirt/StraightWB/AsymmSkirtCircle",
+      "Shirt/StraightWB/Pants",
+      "Shirt/StraightWB/Skirt2",
+      "Shirt/StraightWB/SkirtCircle",
+      "Shirt/StraightWB/SkirtManyPanels"
+    ],
+    "repair": {
+      "magnitudes_mm": [
+        2,
+        5,
+        10
+      ],
+      "n_defects": [
+        1,
+        2
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "draws_per_cell": 2,
+      "methods": [
+        "B0",
+        "B1",
+        "B2",
+        "GN_global",
+        "GN_local"
+      ]
+    },
+    "wrong": {
+      "kinds": [
+        "gather_for_plain",
+        "intent_swap",
+        "drop_relation",
+        "contradiction"
+      ],
+      "magnitude_mm": 5,
+      "draws_per_kind": 2
+    },
+    "solver": {
+      "max_move_mm": 5.0,
+      "move_budget": "fail"
+    }
+  },
+  "source": "/home/nvme04/panjiayin/sim_outputs/s1_full_1795103020/accepted",
+  "workers": 2,
+  "n_input": 170,
+  "n_selected": 165,
+  "excluded": [
+    {
+      "id": "garments_5000_0__default_body__rand_5LNA3DD267",
+      "reason": "no stitches or serialized accepted output not hard-feasible"
+    },
+    {
+      "id": "garments_5000_0__default_body__rand_C2XSY1SKHV",
+      "reason": "no stitches or serialized accepted output not hard-feasible"
+    },
+    {
+      "id": "garments_5000_0__default_body__rand_LLX5FNZK9M",
+      "reason": "no stitches or serialized accepted output not hard-feasible"
+    },
+    {
+      "id": "garments_5000_0__default_body__rand_OOU0PY537C",
+      "reason": "no stitches or serialized accepted output not hard-feasible"
+    },
+    {
+      "id": "garments_5000_0__default_body__rand_X88B8AAQLW",
+      "reason": "no stitches or serialized accepted output not hard-feasible"
+    }
+  ],
+  "repair_engine_sha256": "63bf9fd60995a304252b17b88eefbd974c83465b97fd90736437bb427d60ebed",
+  "n_rows": 11220,
+  "n_errors": 0,
+  "finished_utc": "2026-11-19T16:22:03Z"
+}
