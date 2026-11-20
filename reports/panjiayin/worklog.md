@@ -166,3 +166,14 @@
 3. 54件无尺寸表达式，不伪造；原始170件均无hem角色，袖长与下摆真实编辑未覆盖。两轮body是相同样本的兼容性对照，不能当新增232件服装。全部异常保留，汇总见experiment_completion/summary.md。
 4. 下一步：共享接口修复与中期报告；本轮可执行实验全部结束，保留未达标项。
 5. 兼容对照每方法54个异常均为表达式超过500字符；GN_local实际求解的62件中11件软残差>0.1mm，硬约束成功不等于全部身体尺寸目标满足。
+
+## 2026-11-20
+### 05:56 EST A2语义补全及用户批准的P1/P2修复
+1. 依据任务书A2，新增GarmentCode接口映射。初始严格几何一致控制：170件中71件因重建坐标差异被排除，袖长覆盖0、下摆63；完整保留该负结果，代码51c1592，git_dirty=false，目录/home/nvme04/panjiayin/sim_outputs/semantic_full_1795171262。
+2. 核查发现这些几何漂移在C1原始记录中已存在，D-009基于拓扑转移标签。后续采用拓扑/边顺序/缝合对一致，并要求最大重建偏差复现原C1记录（差<1e-5mm）；不替换原几何。170件映射均通过，68件有袖片纵向边，117件有终端自由底边；代码42a9a4e，目录/home/nvme04/panjiayin/sim_outputs/semantic_topology_full_1795171549。原始pygarment出现gimbal-lock警告，两轮均保留；对应拓扑和几何复现检查通过。
+3. 新任务定义为选定袖片纵向边/下摆单边弧长+10mm，与benchmark边长编辑一致，不冒称整体袖长或整圈围度。新增“目标边支持点之外”和“目标面板之外”两个明确位移掩码。合并原272个缓存vertex/gather任务，170件共457个任务、三方法预期1371条，2worker；目录/home/nvme04/panjiayin/sim_outputs/region_full_1795171772，生成7e9fe0f，git_dirty=false，正在运行。旧任务重放只补新指标，不增加独立样本数。
+4. 共享代码审批：用户先询问是否影响他人，核实源码实路径为个人检出目录、分支panjiayin/solver-study；随后用户明确“我批准修改”。仅批准P1/P2，未改公共环境、main、编译器或几何接受规则。方案见shared_change_proposal/README.md。
+5. 表达式盘点：116件有820个表达式，54件中69条超过500字符；最长1112字符、最多370个AST节点、深度18，21条含静态下标。代码0aefa82，目录/home/nvme04/panjiayin/sim_outputs/shared_issue_inventory_1795171400。
+6. 已按批准实施P1/P2，代码a88b532：Pattern.to_json/save新增precision=None无损模式，旧默认4位保留；body基准缺measurements时读取真实meta.body；设计参数v只在求值副本解包；表达式限4096字符/1024节点/64层，静态字符串字典下标只允许body/design根，继续使用白名单解释器。新增回归与原计划测试共113 passed、1 skipped（14.05s）。
+7. P1全170件重新求解与JSON回读：接受170、内存硬约束通过170、无损回读通过170、旧模式通过165；无损最大坐标差0mm、硬残差差0mm。生成a3a6cb5，git_dirty=false；/home/nvme04/panjiayin/sim_outputs/p1_precision_full_1795172085。新accepted/只供后续工作，未覆盖旧R1/A2输入。
+8. 下一步：完成region_full和P2原116个缓存body任务复测；P2目录/home/nvme04/panjiayin/sim_outputs/p2_body_full_1795172102。保留所有异常、软残差与接受率，再归档推送。

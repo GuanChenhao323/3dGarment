@@ -1,0 +1,1 @@
+Read-only inventory of actual harvested body expressions. Counts chars, AST size/depth and node classes without evaluating or rewriting them. Relate to body_edit_compat where 54 garments failed the 500-character check. Used to bound a proposed evaluator change for user review.
