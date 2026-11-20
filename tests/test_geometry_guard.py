@@ -63,3 +63,11 @@ def test_active_geometry_gradient_matches_free_variable_difference():
             numerical[j]=(vals[1]-vals[0])/(2*h)
         prob.set_x(x)
         np.testing.assert_allclose(analytical,numerical,atol=1e-6,rtol=1e-4)
+
+
+def test_fast_guard_matches_full_t1_failure_predicates():
+    from sewable.check import check_pattern
+    for width,height in [(30,30),(30,12),(.5,30),(-30,30)]:
+        p,g=rectangle(width,height);rep=check_pattern(p,g)
+        expected={(i.check,i.ids.get('panel'),i.ids.get('edge'),i.ids.get('vertex')) for i in rep.items if i.level=='T1' and i.status=='fail'}
+        assert failures(p)==expected

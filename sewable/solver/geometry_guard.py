@@ -12,8 +12,29 @@ from ..check.report import Report
 from ..compile.geom import signed_area
 
 def failures(pattern):
-    rep=Report(pattern.name);check_t1(pattern,rep,CheckConfig())
-    return {(i.check,i.ids.get('panel'),i.ids.get('edge'),i.ids.get('vertex')) for i in rep.items if i.status=='fail'}
+    # Same T1 failure predicates/thresholds; omit warning-only feature-width work.
+    from ..core.geometry import decimate_min_spacing
+    from ..compile.geom import self_intersections
+    cfg=CheckConfig();out=set()
+    for name,pan in pattern.panels.items():
+        def add(check,edge=None,vertex=None):out.add((check,name,edge,vertex))
+        worst=0.
+        for i,(e,(a,b)) in enumerate(zip(pan.edges,pan.endpoints)):
+            worst=max(worst,float(np.linalg.norm(e.start-pan.vertices[a])),float(np.linalg.norm(e.end-pan.vertices[b])))
+            if e.length()<cfg.min_edge_len_mm:add('degenerate_edge',edge=i)
+        if worst>cfg.closure_tol_mm:add('closure')
+        try:outline=pan.outline(cfg.flatten_tol_mm)
+        except Exception:add('flatten_error');continue
+        extent=float((outline.max(axis=0)-outline.min(axis=0)).max())
+        if extent<cfg.min_extent_mm or extent>cfg.max_extent_mm:add('unit_extent')
+        area=signed_area(outline)
+        if abs(area)<cfg.min_panel_area_mm2:add('tiny_panel')
+        if area<0:add('orientation_cw')
+        dec=decimate_min_spacing(np.vstack([outline,outline[:1]]),1.)[:-1]
+        if self_intersections(dec,True):add('self_intersection')
+        for k,e in enumerate(pan.edges):
+            if vertex_angle(pan.edges[k-1],e)<cfg.spike_angle_deg:add('spike',vertex=int(pan.endpoints[k][0]))
+    return out
 
 def geometry_rows(prob):
     rows=[];idx=prob.vidx
