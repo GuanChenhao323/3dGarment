@@ -187,3 +187,8 @@
 6. 个人gt_projection.py已显式使用precision=None，记录json_coordinate_precision，提交762dcf1；旧输出与对应旧提交保留。P1/P2共享修改已通过113 passed、1 skipped，没有额外改变solver或编译器算法。
 7. 更正此前A1失败类别表述：81件真实T3失败的161个失败块，实际是164条<0.01mm连续短段（checker称duplicate），proper self-crossings为0；不是已证实存在自交。不对未检查的接触/共线重叠作保证。代码4d79930，git_dirty=false，/home/nvme04/panjiayin/sim_outputs/cut_failure_inventory_1795172271。
 8. 下一步：A1短段、弦误差、间距和S1几何有效性仍待处理；P3/P4不属于已批准P1/P2，尚未修改。A4可选探索尚未执行。本次补测和批准修复完成，报告edit_completion_1120/summary.md已列出仍未达标项。
+
+### 06:22 EST A1后续定位及P3a待确认方案
+1. 独立重读原DXF，164个短段中162个长度精确为0，2个为0.009999999999999787mm（0.01mm浮点边界）。生成e2774ac，git_dirty=false，目录/home/nvme04/panjiayin/sim_outputs/dxf_short_segment_audit_1795173698。
+2. 新P3a方案：写出layer-1闭合轮廓时去除按实际输出精度重合的相邻顶点；T3保持0.01mm含义并加1e-9mm数值容差；验证194真实+200合成。未改弦误差、3mm间距、solver几何规则。方案在dxf_short_segments/PROPOSAL.md。
+3. P3a尚未获批或实施。P1/P2及A2补测已完成并推送；下一步等待用户对这项新的共享代码修改确认。

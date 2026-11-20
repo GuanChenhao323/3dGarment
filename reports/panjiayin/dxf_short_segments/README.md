@@ -1,0 +1,1 @@
+Independent reparse of original A1 real DXF files for the previously failing blocks. No compiler/checker change. Exactly zero is distinct from floating-point boundary comparison. Source file hashes retained.
