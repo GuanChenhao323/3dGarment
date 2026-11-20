@@ -99,7 +99,7 @@ def _make(family: str, k: int, p: Pattern, g: ConstraintGraph, rng: np.random.Ge
         r = max(1.15, float(c.args["r"]) + float(rng.uniform(-0.1, 0.15)))
         return {"kind": "constraint", "id": c.id, "args": {"r": round(r, 4)}}
     if family == "body":
-        meas = g.meta.get("measurements", {})
+        meas = g.meta.get("measurements") or p.meta.get("body", {})
         if not meas or not any("expr" in c.args for c in g.by_type("dimension")):
             return None
         return {"kind": "body", "measurements": {k: round(v * float(rng.uniform(0.97, 1.05)), 2) for k, v in meas.items()}}

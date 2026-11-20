@@ -48,7 +48,9 @@ _BINOPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
            ast.Pow: operator.pow, ast.Mod: operator.mod}
 _UNOPS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
 _FUNCS: Dict[str, Callable] = {"min": min, "max": max, "abs": abs, "sqrt": math.sqrt, "round": round}
-_MAX_EXPR_LEN = 500
+_MAX_EXPR_LEN = 4096
+_MAX_EXPR_NODES = 1024
+_MAX_EXPR_DEPTH = 64
 
 
 class ExprError(ValueError):
@@ -86,19 +88,52 @@ def safe_eval(expr: str, names: Mapping[str, Any]) -> float:
     """Evaluate an arithmetic body expression over `names` (numbers, + - * / ** %, unary -, parentheses,
     min/max/abs/sqrt/round). Names may be dotted (`body.waist`, `design.waistband.ease`, the harvest format);
     they are resolved through nested dicts or flat dotted keys. Anything else (calls of other functions,
-    subscripts, comprehensions, lambdas, conditionals, ...) is rejected."""
+    dynamic subscripts, comprehensions, lambdas, conditionals, ...) is rejected.
+    Constant-string dictionary subscripts rooted at body/design are supported."""
     if not isinstance(expr, str) or len(expr) > _MAX_EXPR_LEN:
-        raise ExprError("expression must be a string of at most 500 characters")
+        raise ExprError(f"expression must be a string of at most {_MAX_EXPR_LEN} characters")
     try:
         tree = ast.parse(expr, mode="eval")
-    except SyntaxError as ex:
+    except (SyntaxError, RecursionError) as ex:
         raise ExprError(f"syntax error in {expr!r}: {ex}") from None
+
+    pending = [(tree, 1)]
+    count = 0
+    while pending:
+        node, depth = pending.pop()
+        count += 1
+        if count > _MAX_EXPR_NODES or depth > _MAX_EXPR_DEPTH:
+            raise ExprError("expression exceeds AST size or depth limit")
+        pending.extend((child, depth + 1) for child in ast.iter_child_nodes(node))
+
+    def dictionary_number(node):
+        keys = []
+        while isinstance(node, (ast.Subscript, ast.Attribute)):
+            if isinstance(node, ast.Subscript):
+                if not isinstance(node.slice, ast.Constant) or not isinstance(node.slice.value, str):
+                    raise ExprError("only constant-string dictionary keys are supported")
+                keys.append(node.slice.value)
+            else:
+                keys.append(node.attr)
+            node = node.value
+        if not isinstance(node, ast.Name) or node.id not in ("body", "design"):
+            raise ExprError("dictionary subscripts must be rooted at body or design")
+        value = names.get(node.id)
+        for key in reversed(keys):
+            if not isinstance(value, Mapping) or key not in value:
+                raise ExprError(f"unknown dictionary key {key!r}")
+            value = value[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ExprError("dictionary expression does not resolve to a number")
+        return float(value)
 
     def ev(node):
         if isinstance(node, ast.Expression):
             return ev(node.body)
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
             return float(node.value)
+        if isinstance(node, ast.Subscript) or (isinstance(node, ast.Attribute) and any(isinstance(n, ast.Subscript) for n in ast.walk(node))):
+            return dictionary_number(node)
         if isinstance(node, (ast.Name, ast.Attribute)):
             return _lookup(_dotted(node, expr), names, expr)
         if isinstance(node, ast.BinOp) and type(node.op) in _BINOPS:
@@ -130,6 +165,17 @@ def _deep_update(base: Dict[str, Any], upd: Mapping[str, Any]) -> Dict[str, Any]
         else:
             out[k] = v
     return out
+
+
+def _design_values(value):
+    """Read harvested design leaves without mutating their metadata dictionaries."""
+    if isinstance(value, Mapping):
+        if "v" in value:
+            return _design_values(value["v"])
+        return {key: _design_values(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_design_values(item) for item in value]
+    return value
 
 
 def _copy_graph(graph: ConstraintGraph) -> ConstraintGraph:
@@ -223,7 +269,7 @@ def prepare_edit(pattern: Pattern, graph: ConstraintGraph, edit: Dict[str, Any],
 
     elif kind == "body":
         new_meas = {k: float(v) for k, v in edit.get("measurements", {}).items()}
-        meas = dict(g.meta.get("measurements", {}))
+        meas = dict(g.meta.get("measurements") or p.meta.get("body", {}) or {})
         meas.update(new_meas)
         g.meta["measurements"] = meas
         body = dict(p.meta.get("body", {}) or {})          # harvest: pattern.meta['body'] (cm)
@@ -235,7 +281,7 @@ def prepare_edit(pattern: Pattern, graph: ConstraintGraph, edit: Dict[str, Any],
             p.meta["design"] = design
         names: Dict[str, Any] = dict(meas)
         names["body"] = {**meas, **body}
-        names["design"] = design
+        names["design"] = _design_values(design)
         changed = {}
         for c in g.by_type("dimension"):
             if "expr" in c.args:

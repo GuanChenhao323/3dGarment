@@ -209,7 +209,12 @@ class Pattern:
                         for s in self.stitches], self.units, json.loads(json.dumps(self.meta, default=str)))
 
     # ---------------------------- our JSON -----------------------------
-    def to_json(self) -> Dict[str, Any]:
+    def to_json(self, *, precision: Optional[int] = 4) -> Dict[str, Any]:
+        """Export geometry; precision=None preserves full float coordinates for checkpoints."""
+        if precision is not None and (isinstance(precision, bool) or not isinstance(precision, int) or not 0 <= precision <= 15):
+            raise ValueError("precision must be None or an integer from 0 to 15")
+        def coordinates(value):
+            return (np.asarray(value) if precision is None else np.round(value, precision)).tolist()
         panels = {}
         for name, p in self.panels.items():
             edges = []
@@ -218,13 +223,13 @@ class Pattern:
                 if sa is not None:
                     d["sa_mm"] = sa
                 if e.kind in ("quadratic", "cubic"):
-                    d["ctrl"] = [np.round(c, 4).tolist() for c in e.pts[1:-1]]
+                    d["ctrl"] = [coordinates(c) for c in e.pts[1:-1]]
                 if e.kind == "arc":
                     d["radius"] = e.radius
                     d["large_arc"] = e.large_arc
                     d["center_side"] = e.center_side
                 edges.append(d)
-            panels[name] = {"vertices": np.round(p.vertices, 4).tolist(), "edges": edges,
+            panels[name] = {"vertices": coordinates(p.vertices), "edges": edges,
                             "placement": p.placement, "label": p.label, "meta": p.meta}
         return {"format": "gslm-lite", "version": 1, "units": "mm", "name": self.name,
                 "panels": panels,
@@ -233,8 +238,8 @@ class Pattern:
                              for s in self.stitches],
                 "meta": self.meta}
 
-    def save(self, path: Union[str, Path]):
-        Path(path).write_text(json.dumps(self.to_json(), indent=1, default=str))
+    def save(self, path: Union[str, Path], *, precision: Optional[int] = 4):
+        Path(path).write_text(json.dumps(self.to_json(precision=precision), indent=1, default=str))
 
     @staticmethod
     def from_json(d: Dict[str, Any]) -> "Pattern":
