@@ -12,3 +12,6 @@ from .variables import VarIndex, make_mirrored_panel  # noqa: F401
 
 __all__ = ["SOLVER_VERSION", "SolverConfig", "SolveResult", "solve", "residuals", "jacobian", "VarIndex",
            "make_mirrored_panel", "accepted", "displacement_stats", "REJECT_REASONS"]
+
+from .manufacturing import validate_manufacturable
+__all__.append("validate_manufacturable")
