@@ -27,8 +27,8 @@ def flags(rep):
     out['findings'] = json.dumps([{'level':i.level,'check':i.check,'status':i.status,'ids':i.ids} for i in rep.items if i.status in ('fail','warn')])
     return out
 
-def clean_metrics(p,g,path,prof):
-    cp = compile_pattern(p,g,prof)
+def clean_metrics(p,g,path,prof,compiled=None):
+    cp = compiled if compiled is not None else compile_pattern(p,g,prof)
     write_dxf(cp,path)
     rd = reparse_dxf(path)
     audit = compare_roundtrip(p,cp,rd,tol_mm=0.5)
