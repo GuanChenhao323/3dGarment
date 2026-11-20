@@ -137,7 +137,8 @@ def _run(pattern: Pattern, graph: ConstraintGraph, cfg: SolverConfig, _diagnose:
     rows = prob.rows()
     iterations = 0
     reason = "converged"
-    work_needed = max_hard(rows) >= cfg.tol_mm or max_soft(rows) >= cfg.tol_mm
+    geometry_needed = cfg.geometry_mode == "repair" and any(r.cid == "@geometry" and r.violation() > 0 for r in rows)
+    work_needed = max_hard(rows) >= cfg.tol_mm or max_soft(rows) >= cfg.tol_mm or geometry_needed
     if work_needed:
         if cfg.local_first:
             info = local_passes(prob, cfg, cfg.max_move_mm)
@@ -145,7 +146,8 @@ def _run(pattern: Pattern, graph: ConstraintGraph, cfg: SolverConfig, _diagnose:
             log += info["log"]
             log.append({"event": "neighbourhood", "groups": info["groups"]})
         rows = prob.rows()
-        if max_hard(rows) >= cfg.tol_mm or not cfg.local_first:
+        geometry_needed = cfg.geometry_mode == "repair" and any(r.cid == "@geometry" and r.violation() > 0 for r in rows)
+        if max_hard(rows) >= cfg.tol_mm or not cfg.local_first or geometry_needed:
             run = gauss_newton(prob, None, None, cfg, tag="global")
             iterations += run.iterations
             log += run.log
@@ -175,7 +177,7 @@ def _run(pattern: Pattern, graph: ConstraintGraph, cfg: SolverConfig, _diagnose:
         failing = failing or [cid for cid, r in res.items() if is_hard(prob.by_id[cid]) and abs(r) >= cfg.tol_mm]
         if reason == "converged":
             reason = "max_iter"
-        if cfg.diagnose and _diagnose:
+        if cfg.diagnose and _diagnose and cfg.geometry_mode == "legacy":
             iis, diagnostics = find_unsolvable(pattern, graph, cfg, failing, res)
             if iis:
                 unsolvable = iis
@@ -194,6 +196,15 @@ def _run(pattern: Pattern, graph: ConstraintGraph, cfg: SolverConfig, _diagnose:
     degen = _degenerate_edges(out_pattern, cfg.min_edge_mm, prob.orig)
     if degen:
         log.append({"event": "degenerate_edges", "edges": degen})
+    if cfg.geometry_mode == "repair":
+        from ..check import check_pattern
+        check = check_pattern(out_pattern, graph)
+        diagnostics["geometry"] = {"mode": "repair", "T0": check.passed("T0"), "T1": check.passed("T1"),
+                                   "T2": check.passed("T2"), "failures": [i.to_dict() for i in check.items if i.status == "fail" and i.level in ("T0", "T1", "T2")],
+                                   "numerical_converged": converged, "numerical_reason": reason,
+                                   "diagnosis": "no minimal-unsatisfiable-subset claim in geometry mode"}
+        if converged and not all(check.passed(lv) and check.evaluated(lv) for lv in ("T0", "T1", "T2")):
+            converged, reason = False, "geometry_invalid"
     exceeded = max(moved.values(), default=0.0) > cfg.max_move_mm
     log.append({"event": "done", "reason": reason, "max_hard": mh, "max_soft": ms,
                 "move_budget": cfg.move_budget, "exceeded_move_budget": exceeded})

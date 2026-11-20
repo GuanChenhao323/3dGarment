@@ -56,10 +56,13 @@ class SolverConfig:
     hard_slack_frac: float = 0.5             # soft-driven steps may leave hard rows up to this * tol_mm (re-polished)
     tangent_ref_mm: float = 100.0            # tangent residual = ref * angle (rad): 0.1 mm <=> 0.057 deg
     min_edge_mm: float = 1.0                 # edges shorter than this after solving are reported as degenerate
+    geometry_mode: str = "legacy"          # legacy | repair (opt-in geometry rows and step guard)
     diagnose: bool = True                    # isolate a minimal unsolvable subset after failure
     diagnose_max_constraints: int = 40
 
     def __post_init__(self):
+        if self.geometry_mode not in ("legacy", "repair"):
+            raise ValueError("unknown geometry_mode")
         if self.move_budget not in MOVE_BUDGET_MODES:
             raise ValueError(f"move_budget must be one of {MOVE_BUDGET_MODES}, got {self.move_budget!r}")
 
@@ -138,6 +141,9 @@ class Problem:
             if c.type == "mirror" and self.vidx.mirrors.get(c.id) is not None and self.vidx.mirrors[c.id].eliminated:
                 continue
             out += constraint_rows(c, self.pattern, self.vidx, self.graph, self.cfg.tangent_ref_mm)
+        if cids is None and self.cfg.geometry_mode == "repair":
+            from .geometry_guard import geometry_rows
+            out += geometry_rows(self)
         return out
 
     def deps(self) -> Dict[str, Set[int]]:
@@ -270,6 +276,10 @@ def gauss_newton(prob: Problem, cids: Optional[Sequence[str]] = None, cols: Opti
         scale = float(np.mean(diag[diag > 0])) if np.any(diag > 0) else 1.0
         comp = np.array([cfg.soft_compliance / max(r.weight, 1e-12) if r.kind == "soft" else 0.0 for r in active])
         x_old = prob.x.copy()
+        old_geometry_failures = None
+        if cfg.geometry_mode == "repair":
+            from .geometry_guard import failures
+            old_geometry_failures = failures(prob.pattern)
         accepted = False
         while True:
             M = A + np.diag(comp + mu * scale)
@@ -287,7 +297,13 @@ def gauss_newton(prob: Problem, cids: Optional[Sequence[str]] = None, cols: Opti
             prob.set_x(x_old + dx)
             new_rows = prob.rows(cids)
             phi_new = merit(new_rows, cfg)
-            if accept_step(rows, new_rows, phi, phi_new, cfg):
+            step_ok = accept_step(rows, new_rows, phi, phi_new, cfg)
+            if step_ok and cfg.geometry_mode == "repair":
+                from .geometry_guard import guard_candidate
+                step_ok, guard_reason = guard_candidate(prob, old_geometry_failures)
+                if not step_ok:
+                    run.log.append({"event": "geometry_guard", "reason": guard_reason, "mu": mu})
+            if step_ok:
                 accepted = True
                 mu = max(mu * 0.3, cfg.mu_min)
                 break
