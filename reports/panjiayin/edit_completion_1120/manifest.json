@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "scripts/panjiayin/edit_completion_analysis.py",
+    "--out",
+    "/home/nvme04/panjiayin/sim_outputs/edit_completion_1795172418"
+  ],
+  "repo": "/home/nvme04/panjiayin/3dGarment-solver-study",
+  "git_commit": "6f784025433aa1964956a77c6ac93b82a6e2fbcc",
+  "git_dirty": false,
+  "python": "3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0]",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "solver_version": "solver-1.1.0",
+  "script_sha256": "63bf9fd60995a304252b17b88eefbd974c83465b97fd90736437bb427d60ebed",
+  "started_utc": "2026-11-20T11:00:18Z",
+  "input_sha256": {
+    "/home/nvme04/panjiayin/sim_outputs/region_full_1795171772/edits.csv": "00719167336a7f67676a69a48f041aa05a4aa80752772333d712b9f3fae717a6",
+    "/home/nvme04/panjiayin/sim_outputs/a2_real_full_1795120633/edits.csv": "d6edfe6e3d75f19d42085b6495caeb74a8641103d952ffde595c5a8dc74cbae8",
+    "/home/nvme04/panjiayin/sim_outputs/p2_body_full_1795172102/results.csv": "e9556063d88c1e6fad51e6616cbf05f8e9ab104dfab399db782c29426039f8a1",
+    "/home/nvme04/panjiayin/sim_outputs/body_compat_full_1795121208/body_edits.csv": "220000e682267f958f9310e8bf867d7637c4b9d154667ea967edae7defa23eb0"
+  }
+}

@@ -1,0 +1,1 @@
+Read-only reclassification of original 194-garment A1 reports. The T3 implementation counts consecutive boundary segments shorter than 0.01mm as duplicates and proper non-adjacent crossings separately. Does not recompile, repair or alter the original denominator.

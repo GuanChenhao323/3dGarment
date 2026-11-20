@@ -1,0 +1,17 @@
+family,comparison,metric,n_paired,median_difference_mm,local_less,tie,local_more
+gather_ratio,GN_local minus B1,outside_edge_mean_mm,44,-0.03131169980053076,42,0,2
+gather_ratio,GN_local minus B1,outside_panel_mean_mm,44,-0.003328342249743675,39,0,5
+gather_ratio,GN_local minus B2,outside_edge_mean_mm,56,-0.01591655941587357,52,0,4
+gather_ratio,GN_local minus B2,outside_panel_mean_mm,56,-0.0010496860027856586,49,0,7
+lengthen_sleeve,GN_local minus B1,outside_edge_mean_mm,7,0.01927600905941053,2,0,5
+lengthen_sleeve,GN_local minus B1,outside_panel_mean_mm,7,0.01469346538317677,3,0,4
+lengthen_sleeve,GN_local minus B2,outside_edge_mean_mm,66,-0.008072712138250046,49,0,17
+lengthen_sleeve,GN_local minus B2,outside_panel_mean_mm,66,-0.010574409156385994,48,0,18
+vertex,GN_local minus B1,outside_edge_mean_mm,141,-0.0356773115998479,132,0,9
+vertex,GN_local minus B1,outside_panel_mean_mm,141,-0.013227514345832692,107,0,34
+vertex,GN_local minus B2,outside_edge_mean_mm,165,-0.004859661181712965,149,0,16
+vertex,GN_local minus B2,outside_panel_mean_mm,165,-0.0026300406408767685,138,0,27
+widen_hem,GN_local minus B1,outside_edge_mean_mm,68,-0.011870194181348052,68,0,0
+widen_hem,GN_local minus B1,outside_panel_mean_mm,68,-0.0008018055658008225,68,0,0
+widen_hem,GN_local minus B2,outside_edge_mean_mm,117,-0.0022629324844894096,96,0,21
+widen_hem,GN_local minus B2,outside_panel_mean_mm,117,-0.000171878878867013,95,0,22

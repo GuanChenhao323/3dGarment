@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "scripts/panjiayin/cut_failure_inventory.py",
+    "--out",
+    "/home/nvme04/panjiayin/sim_outputs/cut_failure_inventory_1795172271"
+  ],
+  "repo": "/home/nvme04/panjiayin/3dGarment-solver-study",
+  "git_commit": "4d799300ecd450cb46f099801a8ecfc7c6c13c74",
+  "git_dirty": false,
+  "python": "3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0]",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "solver_version": "solver-1.1.0",
+  "script_sha256": "63bf9fd60995a304252b17b88eefbd974c83465b97fd90736437bb427d60ebed",
+  "started_utc": "2026-11-20T10:57:52Z",
+  "input_sha256": {
+    "/home/nvme04/panjiayin/sim_outputs/a1_real_full_1795103045/raw.jsonl": "c3c84422dec24feab38ea05237bc971f43974598b44940a569741284dae58dee"
+  }
+}

@@ -177,3 +177,13 @@
 6. 已按批准实施P1/P2，代码a88b532：Pattern.to_json/save新增precision=None无损模式，旧默认4位保留；body基准缺measurements时读取真实meta.body；设计参数v只在求值副本解包；表达式限4096字符/1024节点/64层，静态字符串字典下标只允许body/design根，继续使用白名单解释器。新增回归与原计划测试共113 passed、1 skipped（14.05s）。
 7. P1全170件重新求解与JSON回读：接受170、内存硬约束通过170、无损回读通过170、旧模式通过165；无损最大坐标差0mm、硬残差差0mm。生成a3a6cb5，git_dirty=false；/home/nvme04/panjiayin/sim_outputs/p1_precision_full_1795172085。新accepted/只供后续工作，未覆盖旧R1/A2输入。
 8. 下一步：完成region_full和P2原116个缓存body任务复测；P2目录/home/nvme04/panjiayin/sim_outputs/p2_body_full_1795172102。保留所有异常、软残差与接受率，再归档推送。
+
+### 06:19 EST A2五类编辑证据补齐、区域外位移与P2复测完成
+1. 任务书A2补测完成：170件、457个vertex/gather/袖片纵向边/下摆边任务，共1371条三方法记录，0执行异常。袖长68任务：GN_local66、B1 7、B2 68严格成功；下摆117任务：GN_local117、B1 84、B2 117严格成功。其余vertex170、gather102为原任务重放，不计新增独立样本。
+2. 目标边支持点之外、目标面板之外位移都已测量；分全体与接受结果，另按两方法共同接受任务配对比较。例：袖长GN_local全体目标边外平均位移的中位数0.299191mm，B2为0.320607mm；下摆相应为0.0000061841/0.0194226mm。拒绝输出的大位移保留；不以失败的“不动”作为保形优势。指标和缺失值定义见edit_regions/README.md。
+3. 原272个vertex/gather任务的816条方法记录，成功/接受/原因及硬残差、软残差、固定点误差、整体位移5个字段核对0差异（数值容差1e-9），说明补指标没有改变旧任务结果；计时受并行环境影响，不逐值比较。
+4. 区域实验生成7e9fe0f，git_dirty=false，/home/nvme04/panjiayin/sim_outputs/region_full_1795171772；进程在共享修复前已载入原模块，测试仅含非body任务。分析生成6f78402，/home/nvme04/panjiayin/sim_outputs/edit_completion_1795172418。采集重建与solver分别使用原harvest/solver环境。
+5. P2同一116个缓存body任务（348条）复测，生成a3a6cb5，git_dirty=false：三方法0接口异常；GN_local/B2严格成功与接受均116/116；B1严格成功110/116、接受87/116。硬软残差都<0.1mm：GN_local76/116、B1 109/116、B2 55/116。软目标仍有失败，不能称身体尺寸完全达成。目录/home/nvme04/panjiayin/sim_outputs/p2_body_full_1795172102。旧54个长度异常已消除，原生输入不再需要个人字典适配。
+6. 个人gt_projection.py已显式使用precision=None，记录json_coordinate_precision，提交762dcf1；旧输出与对应旧提交保留。P1/P2共享修改已通过113 passed、1 skipped，没有额外改变solver或编译器算法。
+7. 更正此前A1失败类别表述：81件真实T3失败的161个失败块，实际是164条<0.01mm连续短段（checker称duplicate），proper self-crossings为0；不是已证实存在自交。不对未检查的接触/共线重叠作保证。代码4d79930，git_dirty=false，/home/nvme04/panjiayin/sim_outputs/cut_failure_inventory_1795172271。
+8. 下一步：A1短段、弦误差、间距和S1几何有效性仍待处理；P3/P4不属于已批准P1/P2，尚未修改。A4可选探索尚未执行。本次补测和批准修复完成，报告edit_completion_1120/summary.md已列出仍未达标项。
