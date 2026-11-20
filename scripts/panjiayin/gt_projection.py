@@ -15,7 +15,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--harvest',required=True);ap.add_argument('--out',required=True);ap.add_argument('--limit',type=int);a=ap.parse_args()
  src=Path(a.harvest);out=Path(a.out);out.mkdir(parents=True,exist_ok=False);(out/'accepted').mkdir();(out/'outputs').mkdir()
  cfg=SolverConfig(move_budget='fail',max_move_mm=5)
- m=provenance(sys.argv);m.update(study='S1 personal GCD pilot',source=str(src.resolve()),solver_config=cfg.to_json(),script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+ m=provenance(sys.argv);m.update(study='S1 personal GCD pilot',json_coordinate_precision=None,source=str(src.resolve()),solver_config=cfg.to_json(),script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
  (out/'manifest.json').write_text(json.dumps(m,indent=2))
  index=[json.loads(x) for x in (src/'harvest_index.jsonl').read_text().splitlines() if x.strip()]
  selected=[d for d in index if (src/(d['id']+'.pattern.json')).exists() and not d.get('quarantined')]
@@ -36,7 +36,7 @@ def main():
     row['before_SPR']=b.spr();row['after_SPR']=aft.spr()
     row['before_T2_failures']=len(b.failures('T2'));row['after_T2_failures']=len(aft.failures('T2'))
     row['soft_unmet_with_hard_met']=after['hard_ok'] and after['soft_max_mm']>=.1
-    result={'id':gid,'family':row['family'],'pattern':r.pattern.to_json(),'graph':g.to_json(),'source_id':gid}
+    result={'id':gid,'family':row['family'],'pattern':r.pattern.to_json(precision=None),'graph':g.to_json(),'source_id':gid}
     (out/'outputs'/(gid+'.json')).write_text(json.dumps(result))
     if row['accepted']:(out/'accepted'/(gid+'.json')).write_text(json.dumps(result))
     raw.write(json.dumps({'id':gid,'solver_log':r.log,'before':b.to_json(),'after':aft.to_json()})+'\n')
