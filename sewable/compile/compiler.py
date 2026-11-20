@@ -177,7 +177,14 @@ def _allowances(pattern: Pattern, panel: Panel, graph: ConstraintGraph, profile:
 # ------------------------------------------------------------------------------------------------
 def flatten_edges(panel: Panel, profile: CompileProfile) -> List[np.ndarray]:
     out = []
-    for e in panel.edges:
+    for ei, e in enumerate(panel.edges):
+        if profile.quality_mode != "legacy":
+            from .quality import edge_polyline, QualityConflict
+            try:
+                out.append(edge_polyline(e, profile))
+            except QualityConflict as exc:
+                raise QualityConflict(exc.code, panel=panel.name, edge=ei, **exc.details) from exc
+            continue
         poly = douglas_peucker(e.flatten(profile.chord_tol_mm), profile.chord_tol_mm)
         out.append(decimate_min_spacing(poly, profile.cutter_spacing_mm))
     return out

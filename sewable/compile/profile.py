@@ -54,6 +54,7 @@ class CompileProfile:
     notch_depth_mm: float = 4.0
     notch_layer: int = 4                                                # 4, or typed 80-83
     # ---- curves and cutter ----------------------------------------------------------------------
+    quality_mode: str = "legacy"  # legacy | chord (bounded error) | strict (also >=3mm)
     chord_tol_mm: float = 0.1
     cutter_spacing_mm: float = 3.0
     emit_turn_points: bool = True
@@ -79,6 +80,10 @@ class CompileProfile:
 
     # ---------------------------------------------------------------------------------------------
     def validate(self) -> None:
+        if self.quality_mode not in ("legacy", "chord", "strict"):
+            raise ValueError("unknown quality_mode")
+        if self.chord_tol_mm <= 0 or self.cutter_spacing_mm <= 0:
+            raise ValueError("curve tolerance and spacing must be positive")
         if self.units not in ("METRIC", "ENGLISH"):
             raise ValueError(f"units must be METRIC or ENGLISH, got {self.units}")
         if self.notch_shape not in NOTCH_SHAPES:
