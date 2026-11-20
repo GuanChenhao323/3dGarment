@@ -77,7 +77,9 @@ def structural_items(d: Dict[str, Any], raw_text: str, cfg: CheckConfig) -> List
             cut = cut[:-1]
         # geometry of the boundary
         seg = np.linalg.norm(np.diff(np.vstack([cut, cut[:1]]), axis=0), axis=1)
-        n_dup = int(np.sum(seg < 0.01))
+        # Keep the 0.01 mm threshold; avoid classifying its floating-point
+        # representation (e.g. 0.009999999999999787) as a smaller segment.
+        n_dup = int(np.sum(seg < 0.01 - 1e-9))
         xs = geom.self_intersections(cut, True)
         st_g = "fail" if (n_dup or xs) else "pass"
         items.append(Item(L, "cut_geometry", st_g, {**ids, "duplicates": n_dup, "self_intersections": len(xs)},

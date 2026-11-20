@@ -13,6 +13,7 @@ ezdxf is not required; `ezdxf_crosscheck(path)` uses it when installed.
 from __future__ import annotations
 
 from pathlib import Path
+from decimal import Decimal
 from typing import Any, Dict, List, Optional, Union
 
 import numpy as np
@@ -49,6 +50,21 @@ class _W:
         self.pair(base + 20, self.num(z))
 
     def polyline(self, layer: str, pts: np.ndarray, closed: bool = True) -> None:
+        if layer == LAYER_CUT and closed:
+            # Quantization can collapse distinct source corners to the same DXF point.
+            # Compare the actual written grid, including signed zero, not source distance.
+            kept, keys = [], []
+            for p in pts:
+                key = (Decimal(self.num(p[0])), Decimal(self.num(p[1])))
+                if not keys or key != keys[-1]:
+                    kept.append(p)
+                    keys.append(key)
+            if len(keys) > 1 and keys[-1] == keys[0]:
+                kept.pop()
+                keys.pop()
+            if len(set(keys)) < 3:
+                raise ValueError("cut boundary has fewer than three distinct vertices at DXF precision")
+            pts = np.asarray(kept)
         self.pair(0, "POLYLINE"); self.pair(8, layer); self.pair(66, 1)
         self.pair(10, "0.0"); self.pair(20, "0.0"); self.pair(30, "0.0")
         self.pair(70, 1 if closed else 0)
