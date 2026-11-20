@@ -1,0 +1,11 @@
+id,phase,constraint,residual
+garments_5000_0__default_body__rand_MGCWD43503,first,h:29,-0.21837220061263451
+garments_5000_0__default_body__rand_MGCWD43503,first,h:34,-27.810884712036852
+garments_5000_0__default_body__rand_MGCWD43503,first,h:36,-0.07955101845504942
+garments_5000_0__default_body__rand_MGCWD43503,repeat,h:29,-0.21837220061263451
+garments_5000_0__default_body__rand_MGCWD43503,repeat,h:34,-27.810884712036852
+garments_5000_0__default_body__rand_MGCWD43503,repeat,h:36,-0.07955101845504942
+garments_5000_0__default_body__rand_MGCWD43503,resolve,h:29,-0.21837220061263451
+garments_5000_0__default_body__rand_MGCWD43503,resolve,h:34,-27.810884712036852
+garments_5000_0__default_body__rand_MGCWD43503,resolve,h:36,-0.07955101845504942
+garments_5000_0__default_body__rand_MGCWD43503,resolve,h:44,0.0

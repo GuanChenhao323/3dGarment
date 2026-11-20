@@ -1,0 +1,4 @@
+method,n,before_SPR,strict,strict_SPR,accepted_SPR,hard_soft_SPR,pass_to_fail,fail_to_pass,new_defect_runs
+GN_local,573,425,550,381,381,331,40,0,54
+B1,573,425,410,292,264,291,122,5,181
+B2,573,425,559,381,380,315,41,2,54

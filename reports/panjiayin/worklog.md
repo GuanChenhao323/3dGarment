@@ -192,3 +192,12 @@
 1. 独立重读原DXF，164个短段中162个长度精确为0，2个为0.009999999999999787mm（0.01mm浮点边界）。生成e2774ac，git_dirty=false，目录/home/nvme04/panjiayin/sim_outputs/dxf_short_segment_audit_1795173698。
 2. 新P3a方案：写出layer-1闭合轮廓时去除按实际输出精度重合的相邻顶点；T3保持0.01mm含义并加1e-9mm数值容差；验证194真实+200合成。未改弦误差、3mm间距、solver几何规则。方案在dxf_short_segments/PROPOSAL.md。
 3. P3a尚未获批或实施。P1/P2及A2补测已完成并推送；下一步等待用户对这项新的共享代码修改确认。
+
+### 2026-11-20 11:42 EST 前三项实验完成与批准的P3a修复
+1. 用户明确批准P3a，并要求其他共享代码修改仍先确认。修改仅发生在个人检出/分支panjiayin/solver-study；P3b/P4未实施，没有改main或公共环境。P3a代码8bbc058：闭合layer-1 DXF轮廓按实际写出精度合并相邻重合点，负零归一、首尾处理、少于3个不同点报错；T3的0.01mm比较加1e-9mm浮点容差。未改0.1mm弦误差和3mm间距标准。
+2. P3a回归122 passed、1 skipped（16.93s），输出three_priorities_1120/regression_tests.txt。一次重定向到/tmp/panjiayin_p3a_tests.log被权限拒绝，测试未启动；改用个人sim_outputs目录后完成。最新用户消息后本地网络权限重置导致一次SSH Operation not permitted；重新取得本轮网络权限后恢复连接，服务器实验未中断。这些是操作异常，不计为实验样本错误。
+3. 编辑SPR重放：170件、573个缓存任务、三方法1719条记录，0执行异常。代码e30019c，git_dirty=false，目录/home/nvme04/panjiayin/sim_outputs/edit_spr_full_1795181750。对旧1371区域+348身体编辑记录核验成功/接受/原因和4项数值，0差异。GN_local硬约束严格成功550/573，加SPR后381/573，同时硬软满足+SPR为331/573；B1相应410/292/291，B2为559/381/315。GN_local原SPR通过变失败40次，新位置失败54次；包括编辑后不可行的缝合检查，不全部归因几何破坏。每类与新/旧缺陷分类均归档，详细JSONL留服务器。
+4. P3a固定原输入复测：194真实+200合成，0执行异常，生成8bbc058、git_dirty=false。真实T3从113/194升至194/194，合成仍200/200；两组独立DXF审计均全部通过。394件独立重读零长度切割段0、低于0.01−1e-9mm短段0，仍有2个浮点阈值边界正确接受。真实弦误差165/194、间距95/194；合成弦误差189/200、间距200/200，全部与旧结果一致，剩余不达标未掩盖。目录/home/nvme04/panjiayin/sim_outputs/p3a_real_1795182030、/home/nvme04/panjiayin/sim_outputs/p3a_synthetic_1795182030。
+5. 求解器验收：194原C1纸样，同输入两次求解完整几何、残差、状态/迭代/不可解ID完全一致194/194；首次接受170，均再次求解完全不变170/170。全部输出再次求解完全不变193/194；唯一变化KQTKIXUCPQ首次因移动9.285874479mm超预算被拒绝，再次求解最大坐标分量变化0.367250776mm。第二次预算重置不能洗掉第一次失败，详见resolve_case.md。首次接受170件中SPR通过133，37件几何缺口仍在；全部194件T2通过193。代码9ae1fcf，git_dirty=false，0执行异常，目录/home/nvme04/panjiayin/sim_outputs/solver_acceptance_full_1795182131。
+6. 汇总分析生成dcdb33b、git_dirty=false，目录/home/nvme04/panjiayin/sim_outputs/three_priority_analysis_1795192851。报告three_priorities_1120保存对照、分类、失败案例、不可解约束ID和输入哈希；所有旧输出保留。原始DXF/完整检查报告留服务器，各汇总CSV和manifest提交个人分支。本次前三项运行/验证完成，不表示整份proposal或所有质量标准完成。
+7. 后续共享问题：P3b弦误差/3mm间距、P4几何验收与软目标仍未解决；需先提供具体修改方案并获用户确认，当前未做任何额外共享修改。

@@ -1,0 +1,1 @@
+Recompile fixed cached A1 inputs, real C1 before S1 (194) or original synthetic seed0 four families (200). Only approved P3a shared DXF/T3 changes; unchanged compile profile, chord, spacing and acceptance rules. No new defect injection, no commercial CAD import. Exceptions count against all-selected denominator. Input hashes in manifest. Raw DXF and reports remain server-side.

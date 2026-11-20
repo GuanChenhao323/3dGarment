@@ -1,0 +1,1 @@
+Analysis of three fixed-input experiment families. No additional trials counted. CSV inputs and written DXFs hashed. Both all-selected and accepted denominators preserved; see source manifests for commits and execution environment.
