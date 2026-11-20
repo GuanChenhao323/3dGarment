@@ -312,19 +312,26 @@ def _cutline(per_edge: List[np.ndarray], widths: List[float], roles: List[str], 
                 rule = profile.corner_default
         corner = _join(V, b1, d1, a2, d2, widths[j], widths[i], rule, profile, hem_in)
         rules_used.append(rule)
-        for p in corner:
+        for ci, p in enumerate(corner):
             pts.append(p)
-            tags.append(TAG_TURN)
+            # Preserve one design-corner anchor; remaining join points are generated.
+            tags.append(3 if profile.quality_mode == "strict" and ci == 0 else TAG_TURN)
         for p, t in offs[i][2]:
             pts.append(p)
             tags.append(t if curved[i] else TAG_PLAIN)
     poly = np.vstack(pts)
     tg = np.asarray(tags, int)
     poly, tg = geom.dedupe(poly, tg, 1e-6)
-    poly, tg, removed = geom.remove_loops(poly, tg, new_tag=TAG_TURN)
+    poly, tg, removed = geom.remove_loops(poly, tg, new_tag=4 if profile.quality_mode == "strict" else TAG_TURN)
     poly, tg = geom.dedupe(poly, tg, 1e-6)
-    poly, tg = geom.decimate_closed(poly, tg, profile.cutter_spacing_mm, keep_tag=TAG_TURN)
-    return poly, tg, removed, rules_used
+    if profile.quality_mode == "strict":
+        from .quality import cut_polyline
+        poly, tg = cut_polyline(poly, tg, profile)
+    elif profile.quality_mode == "legacy":
+        poly, tg = geom.decimate_closed(poly, tg, profile.cutter_spacing_mm, keep_tag=TAG_TURN)
+    sources = [{1: "join", 2: "curve", 3: "design_corner", 4: "loop_intersection", 0: "plain"}[int(t)] for t in tg]
+    tg = np.where(tg >= 3, TAG_TURN, tg)
+    return poly, tg, removed, rules_used, sources
 
 
 # ------------------------------------------------------------------------------------------------
@@ -501,7 +508,13 @@ def compile_pattern(pattern: Pattern, graph: Optional[ConstraintGraph] = None,
         widths = [a.value for a in allow]
         role_names = [r.value for r in roles]
         curved = [e.kind != "line" for e in pan.edges]
-        cut, tags, removed, rules = _cutline(per_edge, widths, role_names, profile, curved)
+        try:
+            cut, tags, removed, rules, cut_sources = _cutline(per_edge, widths, role_names, profile, curved)
+        except ValueError as exc:
+            from .quality import QualityConflict
+            if isinstance(exc, QualityConflict):
+                raise QualityConflict(exc.code, panel=name, **exc.details) from exc
+            raise
         # grain
         gcs = [c for c in out_graph.by_type("grain") if c.args["panel"] == name]
         if gcs:
@@ -522,10 +535,14 @@ def compile_pattern(pattern: Pattern, graph: Optional[ConstraintGraph] = None,
             e = pan.edges[ei]
             fold = Field(np.vstack([e.start, e.end]), c.provenance, f"graph:{c.id}")
         piece = CompiledPiece(blocks[name], name, Field(sew, "derived", f"flatten chord {profile.chord_tol_mm} mm, "
-                                                        f"spacing >= {profile.cutter_spacing_mm} mm"),
+                                                        f"spacing target {profile.cutter_spacing_mm} mm; mode {profile.quality_mode}"),
                               starts, Field(cut, "derived", "offset of sewline by configured allowance"), tags,
                               allow, roles, [], grain, fold)
         piece.meta.update({"loops_removed": removed, "corner_rules": rules})
+        if profile.quality_mode != "legacy":
+            from .quality import budget, rounding_bound
+            piece.meta.update(quality_mode=profile.quality_mode, curve_bound_mm=budget(profile),
+                              output_rounding_bound_mm=rounding_bound(profile), cut_point_sources=cut_sources)
         pieces[name] = piece
 
     # ---- notches from seam relations ----------------------------------------------------------------

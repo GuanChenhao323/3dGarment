@@ -18,3 +18,29 @@ def test_depth_limit_is_not_silent():
 
 def test_legacy_is_default():
     assert CompileProfile().quality_mode=='legacy'
+
+from sewable.core.geometry import Line
+from sewable.compile.quality import simplify_open,cut_polyline,written
+
+def test_fixed_short_edge_reports_conflict():
+    with pytest.raises(QualityConflict,match='spacing_conflict'):
+        edge_polyline(Line([0,0],[2,0]),CompileProfile(quality_mode='strict'))
+
+def test_quantized_spacing_cannot_round_below_three():
+    p=CompileProfile(quality_mode='strict')
+    # Input distance >3, rounded distance <3.
+    pts=np.array([[0.,0.],[2.124,2.124]])
+    assert np.linalg.norm(pts[1]-pts[0])>3
+    assert np.linalg.norm(written(pts,p)[1]-written(pts,p)[0])<3
+    with pytest.raises(QualityConflict):simplify_open(pts,.09,3,p)
+
+def test_generated_corner_point_can_go_but_design_anchors_stay():
+    p=CompileProfile(quality_mode='strict')
+    q=np.array([[0,0],[.004,0],[10,0],[10,10],[0,10]],float)
+    out,tags=cut_polyline(q,np.array([3,1,3,3,3]),p)
+    np.testing.assert_array_equal(out,q[[0,2,3,4]])
+    assert np.min(np.linalg.norm(np.roll(written(out,p),-1,axis=0)-written(out,p),axis=1))>=3
+
+def test_anchored_short_closed_interval_reports_conflict():
+    p=CompileProfile(quality_mode='strict')
+    with pytest.raises(QualityConflict):cut_polyline(np.array([[0,0],[2,0],[10,10],[0,10]],float),np.array([3,3,3,3]),p)

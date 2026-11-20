@@ -95,4 +95,7 @@ def cut_polyline(poly,tags,profile):
     q=poly[chosen];t=tags[chosen]
     if len(q)<3 or geom.signed_area(q)<=0:raise QualityConflict('cut_geometry_conflict',detail='degenerate or reversed simplified cut')
     if geom.self_intersections(q) or geom.vertex_touches(q):raise QualityConflict('cut_geometry_conflict',detail='simplification introduced crossing or contact')
+    quant=written(q,profile)
+    if geom.self_intersections(quant) or geom.vertex_touches(quant) or geom.signed_area(quant)<=0:
+        raise QualityConflict("cut_geometry_conflict", detail="output rounding invalidates simplified cut")
     return q,t
