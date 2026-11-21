@@ -1,0 +1,687 @@
+{
+  "s1": {
+    "GN_geometry": {
+      "success_strict": 170,
+      "accepted": 153,
+      "manufacturable": 153,
+      "hard_soft_manufacturable": 153,
+      "repeat_pattern_exact": 194,
+      "repeat_residual_exact": 194,
+      "repeat_outcome_exact": 194,
+      "accepted_fixed_point_exact": 153,
+      "n": 194,
+      "errors": 0,
+      "reasons": {
+        "converged": 153,
+        "moved_too_much": 16,
+        "stalled": 24,
+        "geometry_invalid": 1
+      }
+    },
+    "GN_local": {
+      "success_strict": 193,
+      "accepted": 170,
+      "manufacturable": 133,
+      "hard_soft_manufacturable": 133,
+      "repeat_pattern_exact": 0,
+      "repeat_residual_exact": 0,
+      "repeat_outcome_exact": 0,
+      "accepted_fixed_point_exact": 0,
+      "n": 194,
+      "errors": 0,
+      "reasons": {
+        "converged": 170,
+        "moved_too_much": 23,
+        "unsolvable": 1
+      }
+    },
+    "pairs": {
+      "(True, True)": 133,
+      "(False, False)": 41,
+      "(False, True)": 20
+    },
+    "repeat_failures": []
+  },
+  "edit": {
+    "B1": {
+      "success_strict": 410,
+      "accepted": 349,
+      "manufacturable": 264,
+      "hard_soft_manufacturable": 263,
+      "repeat_pattern_exact": 0,
+      "repeat_residual_exact": 0,
+      "repeat_outcome_exact": 0,
+      "accepted_fixed_point_exact": 0,
+      "n": 573,
+      "errors": 0,
+      "reasons": {
+        "converged": 349,
+        "max_iter": 163,
+        "moved_too_much": 61
+      }
+    },
+    "B2": {
+      "success_strict": 559,
+      "accepted": 525,
+      "manufacturable": 380,
+      "hard_soft_manufacturable": 315,
+      "repeat_pattern_exact": 0,
+      "repeat_residual_exact": 0,
+      "repeat_outcome_exact": 0,
+      "accepted_fixed_point_exact": 0,
+      "n": 573,
+      "errors": 0,
+      "reasons": {
+        "converged": 525,
+        "moved_too_much": 34,
+        "max_iter": 14
+      }
+    },
+    "GN_geometry": {
+      "success_strict": 520,
+      "accepted": 495,
+      "manufacturable": 495,
+      "hard_soft_manufacturable": 432,
+      "repeat_pattern_exact": 573,
+      "repeat_residual_exact": 573,
+      "repeat_outcome_exact": 573,
+      "accepted_fixed_point_exact": 437,
+      "n": 573,
+      "errors": 0,
+      "reasons": {
+        "converged": 495,
+        "geometry_invalid": 11,
+        "stalled": 46,
+        "moved_too_much": 14,
+        "max_iter": 7
+      }
+    },
+    "GN_local": {
+      "success_strict": 550,
+      "accepted": 520,
+      "manufacturable": 381,
+      "hard_soft_manufacturable": 331,
+      "repeat_pattern_exact": 0,
+      "repeat_residual_exact": 0,
+      "repeat_outcome_exact": 0,
+      "accepted_fixed_point_exact": 0,
+      "n": 573,
+      "errors": 0,
+      "reasons": {
+        "converged": 520,
+        "degenerate": 27,
+        "diverged": 14,
+        "unsolvable": 10,
+        "moved_too_much": 2
+      }
+    },
+    "pairs": {
+      "(True, True)": 381,
+      "(False, False)": 78,
+      "(False, True)": 114
+    },
+    "repeat_failures": [
+      {
+        "garment": "garments_5000_0__default_body__rand_04ANOD2PBA",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_0V45X4ELM8",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_1H4FZDX1GV",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_1DGYFK46D0",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_1DGYFK46D0",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_1SE6KLSL01",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_3SXGFM7CM0",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_4HA65J35I0",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_4IV046C01B",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_4VC2YTSS7G",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_5LNA3DD267",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_53QD6WH0ST",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_5LSN9RF38E",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_8SZBAG6VT5",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_7QUPVGLVPI",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_90EXM8GJ5B",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_8XNSZGK39J",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_9MLVNASM0F",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_9ZMN81TTFW",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_A1R9FRW6IH",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_AABLTVNKVD",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_ALJMKS3Y28",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_ALJMKS3Y28",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_BP0FMHPISQ",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_BZ4PA90D3P",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_BZ4PA90D3P",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_BC8PYBM7KO",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_DQ9N5LHWWU",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_D4WTYT0XBE",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_DT6XXWAUF3",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_G9PRHLSBWS",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_G9PRHLSBWS",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_FKYMC7JY0P",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_HPYEW41GIE",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_G9ZOGMVY3A",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_HZA6NDNT4A",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_HQSQU8EISM",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_K0JTWL8WBN",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_KN6A3O334C",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_M26LOOZ5XO",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_M5AGCN79YC",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_MPGK783J8Z",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_NJRP2DLW5B",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_N346070VNC",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_O5787RCHEQ",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_OCKB0V1X2Y",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_OO8AS30FLR",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_P46OB055YT",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_OOU0PY537C",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_Q4QYZ7LLSY",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_QSQOMAHSTA",
+        "family": "lengthen_sleeve",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_SRM8RO260U",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_QF4BW3XQSC",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_UY7F3I0FI7",
+        "family": "widen_hem",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_X88B8AAQLW",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_ZBBSE9XD0D",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_ZL3KYW7IB5",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      },
+      {
+        "garment": "garments_5000_0__default_body__rand_ZR3Y5U73GX",
+        "family": "body",
+        "reason": "converged",
+        "repeat_pattern_exact": "True",
+        "repeat_residual_exact": "True",
+        "repeat_outcome_exact": "True",
+        "accepted_fixed_point_exact": "False"
+      }
+    ],
+    "legacy_status_mismatches": []
+  },
+  "chord": {
+    "real": {
+      "n": 194,
+      "compiled": 194,
+      "errors": 0,
+      "conflicts": {},
+      "old_joint_chord_spacing": 83,
+      "new_joint_chord_spacing": 57
+    },
+    "synthetic": {
+      "n": 200,
+      "compiled": 200,
+      "errors": 0,
+      "conflicts": {},
+      "old_joint_chord_spacing": 189,
+      "new_joint_chord_spacing": 139
+    }
+  },
+  "strict": {
+    "real": {
+      "n": 194,
+      "compiled": 70,
+      "errors": 0,
+      "conflicts": {
+        "spacing_conflict": 124
+      },
+      "old_joint_chord_spacing": 83,
+      "new_joint_chord_spacing": 70
+    },
+    "synthetic": {
+      "n": 200,
+      "compiled": 200,
+      "errors": 0,
+      "conflicts": {},
+      "old_joint_chord_spacing": 189,
+      "new_joint_chord_spacing": 200
+    }
+  }
+}

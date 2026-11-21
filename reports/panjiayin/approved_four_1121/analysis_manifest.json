@@ -1,0 +1,10 @@
+{
+  "analysis_code_commit": "a8c33c9174cb38a8d819aaf12fd53d0b096a7901",
+  "source_hashes": {
+    "/home/nvme04/panjiayin/sim_outputs/approved_compile_chord_1795202450/results.csv": "aacc0ca5657f9199f85cb648e599517f8b2610ef0da783538450d427ece3447f",
+    "/home/nvme04/panjiayin/sim_outputs/approved_compile_strict_1795202450/results.csv": "8268e74f55f2bbecbe4eb8ccce51441772af20f65018bac88993799b49113753",
+    "/home/nvme04/panjiayin/sim_outputs/approved_s1_validated_1795202643/results.csv": "1401483f76dc9683dc6e413f594e73bbe2663b7901eced9b9a72c66f9c1bc868",
+    "/home/nvme04/panjiayin/sim_outputs/approved_edit_validated_1795202643/results.csv": "56d07eaeeda92ff75cb4cea94682531623eebd2af606d322127e699fd20199de"
+  },
+  "incomplete_run": "approved_s1_full_1795202450 stopped intentionally for warning-only guard performance optimization; partial outputs retained, excluded from final results"
+}

@@ -1,0 +1,1 @@
+Fixed-input full retests of four explicitly approved opt-in changes. Source manifests, CSVs, regression logs, approval clarification and failed cases retained. Raw JSON/DXF remains under personal sim_outputs. Manufacturing gate is T0/T1/T2 plus numerical acceptance and exact pins, not proof of physical manufacturability.
