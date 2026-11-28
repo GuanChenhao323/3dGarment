@@ -157,6 +157,9 @@ def simulate(a):
     if a.baseline_study:
         selection = json.loads((a.baseline_study / "selection.json").read_text())
         record_json(a.out / "selection.json", selection)
+        baseline_results = a.baseline_results or a.baseline_study
+        if json.loads((baseline_results / "selection.json").read_text()) != selection:
+            raise ValueError("Different reference drape cohort")
     rows = json.loads((a.out / "selection.json").read_text())
     for row in rows:
         gid = row["id"]
@@ -192,7 +195,9 @@ def simulate(a):
                     else a.field_study / sid / a.field_policy / arm
                 )
                 baseline = json.loads(
-                    (source / "simulations" / label / "result.json").read_text()
+                    (
+                        baseline_results / sid / "simulations" / label / "result.json"
+                    ).read_text()
                 )
             spec = folder / (sid + "_specification.json")
             path = case / "simulations" / label
@@ -215,7 +220,7 @@ def simulate(a):
                 if baseline and baseline["protocol"] == protocol:
                     out = {
                         **baseline,
-                        "reused_baseline": str(a.baseline_study.resolve()),
+                        "reused_baseline": str(baseline_results.resolve()),
                     }
                 elif baseline and (
                     arm in ("A", "B", "single")
@@ -351,6 +356,7 @@ if __name__ == "__main__":
     p.add_argument("--roster", type=Path)
     p.add_argument("--cohort")
     p.add_argument("--baseline-study", type=Path)
+    p.add_argument("--baseline-results", type=Path)
     p.add_argument("--field-study", type=Path)
     p.add_argument(
         "--field-policy",
@@ -360,6 +366,8 @@ if __name__ == "__main__":
     a = p.parse_args()
     if bool(a.baseline_study) != bool(a.field_study):
         p.error("Supply both baseline and transferred geometry studies")
+    if a.baseline_results and not a.baseline_study:
+        p.error("--baseline-results requires a baseline study")
     if len({bool(a.eligibility), bool(a.roster), bool(a.cohort)}) != 1:
         p.error("Supply a feasibility study, its cohort name and roster together")
     a.out.mkdir(parents=True, exist_ok=True)

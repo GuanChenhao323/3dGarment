@@ -20,6 +20,7 @@ from sewable.core.pattern import load_garmentcode
 
 def run(a):
     data = [by_id(p, 500) for p in (a.sparse, a.clean, a.predictions)]
+    baseline = by_id(a.baseline_predictions, 500) if a.baseline_predictions else None
     held = {r["id"].split(":")[0] for r in data[0].values()}
     index = json.loads((a.queries / "donors.json").read_text())["neighbors"]
     base = load_models(a.prior)["conditional"]
@@ -40,6 +41,18 @@ def run(a):
             raise ValueError("Mismatched target")
         key = gid + ":geo2con"
         inp = [data[0][key], data[1][key], data[2][key]["text"]]
+        revised = False
+        if baseline is not None:
+            from pool_gather_factors import refine
+
+            expected, changes = refine(inp[0], baseline[key]["text"], "localized")
+            if json.loads(expected) != json.loads(inp[2]):
+                raise ValueError(
+                    "Predictions differ beyond the localized gather-factor intervention"
+                )
+            revised = bool(changes)
+            if revised:
+                record_json(out / "factor_changes.json", changes)
         short, long = [tuple(x["request"][k]) for k in ("short", "long")]
         query = tuple(prior["selected_edge"])
         fields, donors = predict(
@@ -106,6 +119,7 @@ def run(a):
                     if correlated
                     else dict.fromkeys(slopes, 0.0),
                     adapt_ease=adapt,
+                    revised_model_factors=revised,
                 )
                 measures = {}
                 for method in ("attributed", "length"):
@@ -163,4 +177,5 @@ if __name__ == "__main__":
     ):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--available-only", action="store_true")
+    p.add_argument("--baseline-predictions", type=Path)
     run(p.parse_args())

@@ -29,6 +29,18 @@ def neighbors(geom):
         yield (topology(p), topology(q)), p, q
 
 
+def opposite_panels(geometry):
+    panels = {p["name"]: p for p in geometry["panels"]}
+    swap = {"left": "right", "right": "left", "l": "r", "r": "l"}
+    for name, panel in panels.items():
+        parts = name.split("_")
+        if sum(part in swap for part in parts) != 1:
+            continue
+        mate = panels.get("_".join(swap.get(part, part) for part in parts))
+        if mate is not None:
+            yield (topology(panel), topology(mate)), panel, mate
+
+
 def regress(x, z, xc, zc, shuffled):
     if shuffled:
         z = np.random.default_rng(0).permutation(z)
@@ -44,6 +56,7 @@ def fit(a):
     forbidden = {r["design_id"] for r in by_id(a.validation, 500).values()}
     groups = [defaultdict(list), defaultdict(list)]
     seen = set()
+    choose = opposite_panels if a.partner == "opposite" else neighbors
     with a.train.open() as stream:
         for r in map(json.loads, islice(stream, 16000)):
             gid = r["design_id"]
@@ -60,7 +73,7 @@ def fit(a):
                 int.from_bytes(hashlib.sha256(gid.encode()).digest()[:4], "big") % 5
                 == 0
             )
-            for key, p, q in neighbors(json.loads(r["geometry_text"])):
+            for key, p, q in choose(json.loads(r["geometry_text"])):
                 bucket = groups[fold][key]
                 if len(bucket) < (320 if fold else 1280):
                     bucket.append((np.ravel(p["verts"]), np.ravel(q["verts"])))
@@ -85,10 +98,11 @@ def fit(a):
         desc.append({"key": key, "fit": len(x), "cal": len(xc)})
     if not desc:
         raise ValueError("No supported groups")
+    metadata = {"groups": desc, "designs": len(seen)}
+    if a.partner == "opposite":
+        metadata["partner"] = "opposite"
     with a.out.open("xb") as f:
-        np.savez_compressed(
-            f, metadata=json.dumps({"groups": desc, "designs": len(seen)}), **values
-        )
+        np.savez_compressed(f, metadata=json.dumps(metadata), **values)
     print("designs", len(seen), "pair groups", len(desc), flush=True)
 
 
@@ -101,6 +115,26 @@ def read_pairs(path):
                 idx, method, prop = name.split("/")
                 result[tuple(groups[int(idx)]["key"])][method][prop] = src[name]
     return result
+
+
+def conditioned(model, context):
+    shift = (np.ravel(context) - model["center"]) @ model["weights"]
+    return {**model, "mean": model["mean"] + shift}
+
+
+def opposite_lookup(geometry, base, fitted, pairs, method):
+    """Use the opposite side when supported and its independent shape is less anomalous."""
+    models = dict(fitted)
+    for key, panel, mate in opposite_panels(geometry):
+        if key not in pairs or not all(k in base for k in key):
+            continue
+        scores = []
+        for k, p in zip(key, (panel, mate)):
+            gains, _ = signal(np.ravel(p["verts"]), base[k])
+            scores.append(float(gains.max() / base[k]["threshold"]))
+        if scores[0] >= scores[1]:
+            models[key[0]] = conditioned(pairs[key][method], mate["verts"])
+    return models
 
 
 def lookup(geometry, base, pairs, method):
@@ -127,8 +161,7 @@ def lookup(geometry, base, pairs, method):
                 context = q["verts"]
                 if method == "cleaned" and key[1] in base:
                     context = restore(q, base[key[1]])
-                shift = (np.ravel(context) - model["center"]) @ model["weights"]
-                model = {**model, "mean": model["mean"] + shift}
+                model = conditioned(model, context)
             models[key[0]] = model
             partners[p["name"]] = q["name"]
     return models, partners
@@ -292,6 +325,8 @@ def main():
         p = sub.add_parser(action)
         for field in fields:
             p.add_argument("--" + field, type=Path, required=True)
+        if action == "fit":
+            p.add_argument("--partner", choices=("sewn", "opposite"), default="sewn")
         if action == "evaluate":
             p.add_argument("--offset", type=int, default=0)
             p.add_argument("--limit", type=int, default=12)
@@ -307,7 +342,9 @@ def main():
         fit(a)
     elif a.action == "summarize":
         if not 0 <= a.start < 488 or a.method != "sewn" and not a.audit:
-            parser.error("Expected a nonempty post-pilot range and the matching audit arms")
+            parser.error(
+                "Expected a nonempty post-pilot range and the matching audit arms"
+            )
         summarize(a)
     elif a.offset >= 0 and a.limit > 0 and a.offset + a.limit <= 500:
         evaluate(a)

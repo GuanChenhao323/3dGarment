@@ -215,6 +215,7 @@ def evaluate(
     deployed=None,
     response_slopes=None,
     adapt_ease=False,
+    revised_model_factors=False,
 ):
     sparse, clean, pred = records
     target = x["request"]
@@ -351,6 +352,7 @@ def evaluate(
                 response = distances(ys[1] - ys[0], b - a)
                 if (
                     not multiple
+                    and not (method == "attributed" and revised_model_factors)
                     and not shape
                     and max(
                         abs(
