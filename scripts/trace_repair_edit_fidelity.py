@@ -28,6 +28,11 @@ def main():
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--raw", type=Path, nargs=2, required=True)
     p.add_argument(
+        "--compare-partner",
+        action="store_true",
+        help="Compare the attributed partner target to the original conditional target",
+    )
+    p.add_argument(
         "--rules",
         nargs="+",
         choices=("model", "length", "equal"),
@@ -52,7 +57,16 @@ def main():
                 raise ValueError("Different clean reference edits")
             reference = check
             for gid, r in rows.items():
-                if (r.get("shape_prior") == "conditional") != (kind == "shape"):
+                expected = (
+                    "conditional" if kind == "shape" or a.compare_partner else None
+                )
+                partner = (
+                    "attributed" if kind == "shape" and a.compare_partner else None
+                )
+                if (
+                    r.get("shape_prior") != expected
+                    or r.get("partner_method") != partner
+                ):
                     raise ValueError("Unexpected solver target")
                 cases.setdefault(gid, {})[kind + "_" + rule] = measure(
                     r, raw[gid]["raw"]
@@ -99,6 +113,7 @@ def main():
         json.dump(
             {
                 "n": len(cases),
+                "partner_vs_conditional": a.compare_partner,
                 "counts": summary,
                 "comparisons": comparisons,
                 "cases": cases,

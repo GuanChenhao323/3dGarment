@@ -143,10 +143,17 @@ def main():
     ap.add_argument("--rule", required=True, choices=("model", "length", "equal"))
     ap.add_argument("--limit", default=324, type=int)
     ap.add_argument("--shape-prior", type=Path)
+    ap.add_argument("--partner-prior", type=Path)
     args = ap.parse_args()
     shape_lookup = (
         load_models(args.shape_prior)["conditional"] if args.shape_prior else None
     )
+    if args.partner_prior:
+        from paired_panel_prior import lookup, read_pairs
+
+        if shape_lookup is None:
+            ap.error("A partner prior requires the single-panel prior")
+        pairs = read_pairs(args.partner_prior)
     source, clean = by_id(args.records, 500), by_id(args.clean, 500)
     preds, chain = by_id(args.predictions), by_id(args.chain)
     if (
@@ -160,16 +167,26 @@ def main():
         raise ValueError("Invalid paired cohort")
     with args.out.open("x", buffering=1) as out:
         for gid in list(chain)[: args.limit]:
+            active = shape_lookup
+            if args.partner_prior:
+                active, _ = lookup(
+                    json.loads(source[gid]["geometry_text"]),
+                    shape_lookup,
+                    pairs,
+                    "attributed",
+                )
             row = evaluate(
                 source[gid],
                 clean[gid],
                 preds[gid]["text"],
                 chain[gid],
                 args.rule,
-                shape_lookup=shape_lookup,
+                shape_lookup=active,
             )
             if args.shape_prior:
                 row["shape_prior"] = "conditional"
+            if args.partner_prior:
+                row["partner_method"] = "attributed"
             print(json.dumps(row), file=out)
 
 
