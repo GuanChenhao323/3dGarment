@@ -1,8 +1,8 @@
 """Join frozen 2D seam traces to native Warp OBJ seam curves in the body frame."""
 
 import argparse
-from collections import defaultdict
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +24,7 @@ def read_obj(path):
     return points, faces
 
 
-def extract_curves(directory, sid):
+def extract_curves(directory, sid, include_rest=False):
     vertices, faces = read_obj(directory / f"{sid}_sim.obj")
     initial, initial_faces = read_obj(directory / f"{sid}_boxmesh.obj")
     if len(initial) != len(vertices) or not np.array_equal(faces, initial_faces):
@@ -62,7 +62,7 @@ def extract_curves(directory, sid):
             current = other
         if len(order) != len(seam_edges) + 1:
             continue
-        curves[label] = vertices[order]
+        curves[label] = (initial[order], vertices[order]) if include_rest else vertices[order]
     return curves
 
 

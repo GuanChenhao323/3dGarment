@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from compare_visible_repairs import full_prediction, require_topology
 from localize_seam_repairs import localized
+from panel_shape_prior import load_models, proposal
 from probe_budget_feasibility import probe
 from score_repair_geometry import samples, score
 from trace_gather_edits import measure_edit
@@ -43,7 +44,9 @@ def edit(p, g, oracle, reference, original):
     return metrics, patterns
 
 
-def evaluate(record, clean_record, pred, reference, rule, deployed=None):
+def evaluate(
+    record, clean_record, pred, reference, rule, deployed=None, shape_lookup=None
+):
     target = record["messages"][-1]["content"][0]["text"]
     if record["messages"][-1] != clean_record["messages"][-1]:
         raise ValueError("Reference graphs differ across inputs")
@@ -83,7 +86,14 @@ def evaluate(record, clean_record, pred, reference, rule, deployed=None):
     elif stage != "raw":
         raise ValueError("Unknown stage")
     try:
-        restricted, info = localized(p, g, "group_l1", 0.98)
+        motion_target = (
+            proposal(p, json.loads(geom), shape_lookup)[0]
+            if shape_lookup is not None
+            else None
+        )
+        restricted, info = localized(
+            p, g, "group_l1", 0.98, motion_target=motion_target
+        )
     except (
         KeyError,
         IndexError,
@@ -132,7 +142,11 @@ def main():
         ap.add_argument("--" + name, required=True, type=Path)
     ap.add_argument("--rule", required=True, choices=("model", "length", "equal"))
     ap.add_argument("--limit", default=324, type=int)
+    ap.add_argument("--shape-prior", type=Path)
     args = ap.parse_args()
+    shape_lookup = (
+        load_models(args.shape_prior)["conditional"] if args.shape_prior else None
+    )
     source, clean = by_id(args.records, 500), by_id(args.clean, 500)
     preds, chain = by_id(args.predictions), by_id(args.chain)
     if (
@@ -147,8 +161,15 @@ def main():
     with args.out.open("x", buffering=1) as out:
         for gid in list(chain)[: args.limit]:
             row = evaluate(
-                source[gid], clean[gid], preds[gid]["text"], chain[gid], args.rule
+                source[gid],
+                clean[gid],
+                preds[gid]["text"],
+                chain[gid],
+                args.rule,
+                shape_lookup=shape_lookup,
             )
+            if args.shape_prior:
+                row["shape_prior"] = "conditional"
             print(json.dumps(row), file=out)
 
 

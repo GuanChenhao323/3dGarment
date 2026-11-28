@@ -78,6 +78,9 @@ def run(args):
     if not ids or len(ids) != len(set(ids)):
         raise ValueError("Empty or duplicate selection")
     records = []
+    arms = EDIT_ARMS if args.edit_study else ("native", "raw", "model", "length")
+    if args.edit_reference_only:
+        arms = ("reference_0", "reference_5")
     for gid in ids:
         batch, body, sid = gid.split("__")
         if body != "default_body":
@@ -87,7 +90,7 @@ def run(args):
         reference = refdir / (sid + "_sim.ply")
         case = args.variants / sid
         known = {}
-        for arm in EDIT_ARMS if args.edit_study else ("native", "raw", "model", "length"):
+        for arm in arms:
             spec = refdir / name if arm == "native" else case / arm / name
             data = spec.read_bytes()
             if json.loads(data)["properties"]["units_in_meter"] != 100:
@@ -127,7 +130,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("ids", "dataset", "variants", "out", "config", "texture", "system-dir"):
         parser.add_argument("--" + key, type=Path, required=True)
-    parser.add_argument("--edit-study", action="store_true", help="Simulate the paired zero and five mm edit arms")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--edit-study", action="store_true", help="Simulate the paired zero and five mm edit arms")
+    mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
     args = parser.parse_args()
     for key, path in vars(args).items():
         if isinstance(path, Path):

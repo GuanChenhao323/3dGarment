@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 from calibrate_seam_residuals import training_bands
 from compare_visible_repairs import full_prediction, pair, require_topology
+from panel_shape_prior import METHODS, load_models
+from panel_shape_prior import proposal as propose_panel_vertices
 from scipy.optimize import minimize
 from score_repair_geometry import samples, score
 from seam_mobility import settled_gather_controls, suggested_controls
@@ -69,6 +71,7 @@ def localized(
     tangent_weight=0.0,
     mobility=None,
     gather_guard=None,
+    motion_target=None,
 ):
     cfg = SolverConfig(
         max_move_mm=5.0, move_budget="fail", eliminate_mirror=support == "free"
@@ -77,6 +80,9 @@ def localized(
     if tangent_weight:
         endpoints, normals = boundary_tangents(prob)
     ix = prob.vidx
+    target_offset = (
+        ix.read_full(motion_target) - prob.X_orig if motion_target is not None else None
+    )
     slot_weights = None
     mobility_stats = {}
     if mobility is not None:
@@ -149,14 +155,15 @@ def localized(
 
     def objective(x):
         v, J, diff = state(x)
-        sq = (diff * diff).sum(axis=1)
+        distance_to_target = diff if target_offset is None else diff - target_offset
+        sq = (distance_to_target * distance_to_target).sum(axis=1)
         if norm == "group_l1":
             denominator = np.sqrt(sq + 0.1**2)
             costs = denominator - 0.1
-            grad = diff / denominator[:, None]
+            grad = distance_to_target / denominator[:, None]
         else:
             costs = 0.5 * sq
-            grad = diff
+            grad = distance_to_target
         displacement = (
             costs.sum() if slot_weights is None else np.dot(slot_weights, costs)
         )
@@ -301,6 +308,8 @@ def main():
         help="Weight of the input-boundary tangent term adapted from PerfectTailor Eq. 5",
     )
     ap.add_argument("--gather-guard", choices=("targeted", "permuted"))
+    ap.add_argument("--shape-prior", type=Path)
+    ap.add_argument("--shape-model", choices=METHODS, default="conditional")
     ap.add_argument("--gather-cap-mm", type=float, default=0.25)
     ap.add_argument("--mobility", choices=("nominal", "calibrated", "permuted"))
     ap.add_argument(
@@ -309,6 +318,9 @@ def main():
         help="Clean-training quantiles for the mobility cost only",
     )
     args = ap.parse_args()
+    shape_lookup = (
+        load_models(args.shape_prior)[args.shape_model] if args.shape_prior else None
+    )
     if args.gather_guard and not 1e-3 <= args.gather_cap_mm <= 5:
         ap.error("Invalid settled gather movement cap")
     if (args.mobility in ("calibrated", "permuted")) != bool(args.mobility_bands):
@@ -385,6 +397,12 @@ def main():
                     if schema_violations(issues):
                         raise ValueError(str(issues))
                     require_topology(raw, p)
+                    motion_target = None
+                    if shape_lookup is not None:
+                        motion_target, shape_stats = propose_panel_vertices(
+                            p, json.loads(geom), shape_lookup
+                        )
+                        row["shape_prior"] = {"model": args.shape_model, **shape_stats}
                     candidate, info = localized(
                         p,
                         g,
@@ -400,6 +418,7 @@ def main():
                         (args.gather_guard, args.gather_cap_mm, r["id"])
                         if args.gather_guard
                         else None,
+                        motion_target=motion_target,
                     )
                     scores = score(
                         candidate if info["feasible"] else raw,

@@ -122,3 +122,29 @@ done
 ```
 
 For the cap intervention, keep calibrated mobility and the 0.98 mm band fixed in the localized solver. Compare the original solution with `--gather-guard targeted --gather-cap-mm 0.25` and `--gather-guard permuted --gather-cap-mm 0.25` under the same pilot and post-pilot rosters. Compare the three result files with `compare_repair_policies.py`. Once the two localized native studies finish, run `scripts/evaluate_localized_drape_candidates.py --bounded "$study" --uniform "$root/localized_drape36/uniform" --calibrated "$root/localized_drape36/calibrated" --records "$sparse" --predictions "$pred" --out "$run/expanded_candidates.json"`. It checks shared comparator outcomes and reports whether the enlarged set contains a pattern meeting both endpoints. First-valid selection preserves the old candidate order before adding the two localized alternatives.
+
+## Shape proposals and response fields
+
+Fit the shape prior once with the training split below. Group keys contain panel name, vertex count, edge connectivity and curve types. Training and threshold calibration use different design hashes. The file stores numerical arrays and group metadata without executable objects. The original two-arm fit can be loaded by the same tools. The third arm explicitly removes dependence on a translation of panel coordinates.
+
+```bash
+model="$run/panel-prior.npz"
+"$py" scripts/panel_shape_prior.py train --train "$sft/freeze_v2_len/sft.train.jsonl" --validation "$clean" --train-limit 16000 --out "$model"
+for view in len sparse pert; do
+    for scope in pilot postpilot; do
+        idx=0
+        n=12
+        if [ "$scope" = postpilot ]; then idx=12; n=488; fi
+        "$py" scripts/panel_shape_prior.py evaluate --records "$sft/freeze_$view/sft.val.jsonl" --clean "$clean" --model "$model" --offset "$idx" --limit "$n" --out "$run/${view}_${scope}.jsonl"
+    done
+done
+"$py" scripts/audit_panel_restoration.py --records "$sparse" --clean "$clean" --trace "$root/visible_repair/trace_sparse_500.jsonl" --model "$model" --out "$run/panel-audit.jsonl"
+"$py" scripts/score_panel_shape_prior.py --sparse "$run/panel-audit.jsonl" --clean "$run/len_postpilot.jsonl" --out "$run/panel-summary.json"
+"$py" scripts/score_panel_shape_prior.py --view broad --sparse "$run/pert_postpilot.jsonl" --clean "$run/len_postpilot.jsonl" --out "$run/broad-summary.json"
+```
+
+Add `--shape-prior "$model" --shape-model conditional` to the existing group-L1, 0.98 mm localized solve. Movement budgets and hard tolerances refer to the original input. Run the matching marginal control by changing the shape model. Repeat with each of the learned, length-rule and all-equal declarations. Use `route_shape_prior_repairs.py --records "$sparse" --predictions "$pred" --prior "$model" --rule model --direct "$run/sparse_postpilot.jsonl" --solves MODEL_POSTPILOT_JSONL --out NEW_JSON` to replay early graph checks and fallback policies on the same 488 designs. Substitute the corresponding rule-specific solve when changing the graph. Repeat on the clean twins. For the 324-design edit chain, add `--shape-prior "$model"` to `edit_localized_patterns.py` and run the original `score_localized_edits.py` against the archived bounded reference counts.
+
+For the matched native repair cohort, add `--shape-prior "$model" --length-archived LENGTH_PILOT_JSONL LENGTH_POSTPILOT_JSONL` to `prepare_localized_drape_cohort.py` and pass the model's own prior-targeted records via `--archived`. The optional `--reuse` directories supply additional completed native studies. Only simulations with identical design, shape and config can be reused. Follow the original four-arm simulation and scoring commands.
+
+For the 12-design edit study, run `trace_draped_edit_displacement.py --study EDIT_STUDY --out NEW_JSON`. The scorer samples 128 locations on each indexed seam of the pre-drape mesh, aligns its orientation in the initial frame and traces the same locations into the final frame. To estimate independent simulation variability, run `run_paired_drape.py --edit-reference-only` in a fresh simulator output directory with the original edit IDs, variants, dataset, config, material and system directory. Pass this new directory via `--repeat` to the displacement scorer. It checks matched geometry/config hashes and rejects a reused reference mesh path.
