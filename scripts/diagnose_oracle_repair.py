@@ -40,6 +40,8 @@ def main():
     parser.add_argument("--harvest", type=Path, required=True, help="Selected validation shards JSONL")
     parser.add_argument("--limit", type=int, default=12)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--explicit-mirrors", action="store_true",
+                        help="Use the solver's existing linear mirror rows instead of exact elimination")
     parser.add_argument("--views", nargs="+", choices=("native", "v1_clean", "v1_pert",
                         "v2_clean", "v2_pert", "v2_sparse"),
                         default=["native", "v1_clean", "v1_pert", "v2_clean", "v2_pert"])
@@ -61,13 +63,13 @@ def main():
     with args.harvest.open() as stream:
         harvest = {r["id"]: r for r in map(json.loads, stream) if r["id"] in selected}
     assert set(harvest) == selected and len(selected) == args.limit
-    config = SolverConfig(max_move_mm=5.0, move_budget="fail")
+    config = SolverConfig(max_move_mm=5.0, move_budget="fail", eliminate_mirror=not args.explicit_mirrors)
     with args.out.open("x", buffering=1) as out:
         for idx, base in enumerate(records["v1_clean"]):
             gid = base["garment_id"]
             native = harvest[gid]
             for view in args.views:
-                row = {"id": base["id"], "geometry": view}
+                row = {"id": base["id"], "geometry": view, "eliminate_mirror": config.eliminate_mirror}
                 if view == "native":
                     pattern = Pattern.from_json(native["pattern"])
                     graph = ConstraintGraph.from_json(native["constraints"])

@@ -8,6 +8,7 @@ import argparse
 from collections import defaultdict
 from itertools import islice
 import json
+import math
 from pathlib import Path
 
 from sewable.check import check_pattern
@@ -32,7 +33,7 @@ def length_relation(a, b, la, lb):
     return ["gather", a, b, round(ratio, 3)]
 
 
-def substituted_target(target, stitches, prediction):
+def substituted_target(target, stitches, prediction, observed_gather_ratio=False):
     visible = {pair(a,b) for a,b,*_ in stitches}
     if len(visible) != len(stitches):
         raise ValueError("Repeated visible stitch")
@@ -41,8 +42,19 @@ def substituted_target(target, stitches, prediction):
         for a, b, _, la, lb in stitches:
             guesses[pair(a, b)].append(length_relation(a, b, la, lb))
     else:
+        lengths = {(tuple(a), tuple(b)): (la, lb) for a,b,_,la,lb in stitches}
         for row in json.loads(prediction)["constraints"]:
             if row[0] in SEAMS:
+                if observed_gather_ratio and row[0] == "gather":
+                    a, b = tuple(row[1]), tuple(row[2])
+                    if (a, b) in lengths:
+                        la, lb = lengths[a, b]
+                    elif (b, a) in lengths:
+                        lb, la = lengths[b, a]
+                    else:
+                        continue
+                    if lb > 0 and math.isfinite(la/lb) and la/lb >= 1.10:
+                        row = [*row[:3], round(la/lb, 3)]
                 guesses[pair(row[1], row[2])].append(row)
     changed = []
     used = set()
@@ -59,13 +71,13 @@ def substituted_target(target, stitches, prediction):
     return dict(target, constraints=changed)
 
 
-def evaluate(rec, prediction, config):
+def evaluate(rec, prediction, config, observed_gather_ratio=False):
     geometry = rec["geometry_text"]
     target = rec["messages"][-1]["content"][0]["text"]
     p, oracle, errors = text_to_pattern(target, geometry_text=geometry)
     if schema_violations(errors):
         raise ValueError(f"Reference decode: {errors}")
-    new_target = substituted_target(json.loads(target), json.loads(geometry)["stitches"], prediction)
+    new_target = substituted_target(json.loads(target), json.loads(geometry)["stitches"], prediction, observed_gather_ratio)
     _, graph, errors = text_to_pattern(json.dumps(new_target), geometry_text=geometry)
     if schema_violations(errors):
         raise ValueError(f"Substituted graph: {errors}")
@@ -85,8 +97,12 @@ def main():
     parser.add_argument("--records", required=True, type=Path)
     parser.add_argument("--predictions", type=Path, help="Raw model JSONL. Omit for the D-037 length rule.")
     parser.add_argument("--limit", type=int, default=500)
+    parser.add_argument("--observed-gather-ratio", action="store_true",
+                        help="For a predicted gather with compatible directed lengths, use the shown ratio")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
+    if args.observed_gather_ratio and not args.predictions:
+        parser.error("--observed-gather-ratio requires model predictions")
     predictions = {}
     if args.predictions:
         with args.predictions.open() as stream:
@@ -103,7 +119,7 @@ def main():
         for rec in records:
             row = {"id": rec["id"]}
             try:
-                row.update(evaluate(rec, predictions.get(rec["id"]), config))
+                row.update(evaluate(rec, predictions.get(rec["id"]), config, args.observed_gather_ratio))
             except (KeyError, TypeError, IndexError, ValueError, ArithmeticError, RuntimeError) as exc:
                 row["evaluation_failure"] = f"{type(exc).__name__}: {exc}"
                 row["joint"] = False

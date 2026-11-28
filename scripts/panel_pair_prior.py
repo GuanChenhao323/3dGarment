@@ -13,6 +13,17 @@ def keys(a, b):
     return sides, tuple(sorted((a[0], b[0])))
 
 
+def median_counted(hist):
+    # Lower empirical median. Frequencies retain the original serialized precision.
+    threshold = (sum(hist.values()) + 1) // 2
+    seen = 0
+    for value, freq in sorted(hist.items()):
+        seen += freq
+        if seen >= threshold:
+            return value
+    raise ValueError("Empty parameter distribution")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--train", type=Path, required=True)
@@ -20,10 +31,13 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--limit-train", type=int)
     parser.add_argument("--limit-val", type=int, default=500)
+    parser.add_argument("--parameters", action="store_true",
+                        help="Predict side by plurality and parameter by median conditional on type and side")
     args = parser.parse_args()
     edge_counts = defaultdict(Counter)
     panel_counts = defaultdict(Counter)
     totals = Counter()
+    parameters = defaultdict(lambda: defaultdict(Counter))
     with args.validation.open() as stream:
         validation = list(map(json.loads, islice(stream, args.limit_val)))
     assert len(validation) == args.limit_val
@@ -40,6 +54,10 @@ def main():
                     edge_counts[edge][c[0]] += 1
                     panel_counts[panel][c[0]] += 1
                     totals[c[0]] += 1
+                    if args.parameters and c[0] != "seam_equal":
+                        direction = int(tuple(c[1]) == edge[1])
+                        for category in (("edge pair", edge), ("panel pair", panel), ("global", ())):
+                            parameters[category, c[0]][direction][float(c[3])] += 1
     if not totals:
         raise ValueError("No training labels")
     levels = Counter()
@@ -50,14 +68,19 @@ def main():
             for a, b, *_ in json.loads(row["geometry_text"])["stitches"]:
                 edge, panel = keys(a, b)
                 if edge in edge_counts:
-                    counts, level = edge_counts[edge], "edge pair"
+                    counts, level, group = edge_counts[edge], "edge pair", edge
                 elif panel in panel_counts:
-                    counts, level = panel_counts[panel], "panel pair"
+                    counts, level, group = panel_counts[panel], "panel pair", panel
                 else:
-                    counts, level = totals, "global"
+                    counts, level, group = totals, "global", ()
                 levels[level] += 1
                 label = max(LABELS, key=lambda t: counts[t])
-                predicted.append([label, a, b])
+                if args.parameters and label != "seam_equal":
+                    sides = parameters[(level, group), label]
+                    direction = max(sorted(sides), key=lambda d: sum(sides[d].values()))
+                    predicted.append([label, edge[direction], edge[1 - direction], median_counted(sides[direction])])
+                else:
+                    predicted.append([label, a, b])
             print(json.dumps({"id": row["id"], "text": json.dumps({"constraints": predicted})}), file=out)
     print(json.dumps({"train_records": train_n, "train_labels": totals, "edge_keys": len(edge_counts),
                       "panel_keys": len(panel_counts), "validation_records": len(validation),
