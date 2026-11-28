@@ -81,6 +81,8 @@ def run(args):
     arms = EDIT_ARMS if args.edit_study else ("native", "raw", "model", "length")
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
+    if args.direct_shape_only:
+        arms = ("direct",)
     for gid in ids:
         batch, body, sid = gid.split("__")
         if body != "default_body":
@@ -133,6 +135,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--edit-study", action="store_true", help="Simulate the paired zero and five mm edit arms")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
+    mode.add_argument("--direct-shape-only", action="store_true", help="Simulate the common geometry-only panel repair once per garment")
     args = parser.parse_args()
     for key, path in vars(args).items():
         if isinstance(path, Path):
