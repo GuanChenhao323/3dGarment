@@ -158,3 +158,24 @@ For the native candidate selection diagnosis, run `trace_drape_candidate_selecti
 For native material registration, from the GarmentCode system directory and the pinned simulator environment run `probe_native_notch_registration.py --out RESULTS`. Its 64 independently built meshes comprise eight dimension pairs, four correspondence rules and two resolutions. Temporary synthetic inputs are removed at exit. `check_curved_seam_registration.py --ids ORIGINAL_36_IDS --dataset NATIVE_DATA_ROOT --out RESULTS` checks the first garment seam covering each requested curve family or sewing orientation. Both programs inspect the material coordinates of vertices the native mesher actually merges.
 
 The standalone native simulator accepts `--registration MARKS_JSON`. For each native stitch index, provide ordered pairs of interior arclength fractions starting at the sewn endpoints. Under the native default swap the first edge runs backward and the second forward. An optional object supplies both `marks` and positive integer `intervals` (one count per interval, including the ends), to hold the seam discretization fixed across different marks. The patch is evaluated against GarmentCode commit `d449629979028123a5c4dc9e732a2ec19b7fce31`. To replicate the garment sensitivity experiment, run `pilot_registered_gather.py` with the bounded original study, native dataset, config, texture, native system directory and a new output directory. Add `--prepare-only` to write just the selected seam and declarations. The experiment tries uniform, central, central and uniform assignment in four independent output directories. Its primary measurements are the local seam distances within and between the two assignments.
+
+### Paired clean and damaged garments
+
+Apply `repair_with_seam_evidence.py` to a visible geometry and predicted graph using `--prior` for the fitted conditional panels, `--bands` for the training residual intervals and `--native` for the export template. The gate is identical on clean and damaged inputs. For the v1 exploration, use `evaluate_paired_repair_evidence.py` with the clean and damaged direct scores and graph-specific routed scores. Its `--seam-inputs` argument takes both record files, both prediction files and the training-band JSON, in that order. Repeat for model, length and equal with matched archives. Use `verify_evidence_replay.py` on each view to run the reference-free repair and independently check its output against the saved per-design results.
+
+On the research server the following commands reproduce the separate 128-design validation roster and its prospective evaluation. The roster excludes all designs from the standing 500-garment validation experiment. It ranks eligible default-body designs by a fixed hash. The script records input fingerprints, primary and restricted endpoints, decision rule and baseline comparisons before prediction. Run the second command after the original frozen validation and earlier GPU work. It checks the four official grades, runs the same final adapter, verifies prediction order and model hashes, and scores each visible-input repair against the original program and clean boundary. Per-design scores resume under matching inputs and implementation.
+
+```bash
+root="$HOME/sim_outputs/gen_v2_val"
+data="$HOME/sim_outputs/sft"
+py="$HOME/venvs/sewable/bin/python"
+PYTHONPATH="$PWD" "$py" scripts/prepare_paired_replication.py \
+    --clean "$data/freeze_v2_len/sft.val.jsonl" --sparse "$data/freeze_v2_sparse/sft.val.jsonl" \
+    --frozen-protocol "$root/protocol.json" --prior "$root/panel_shape_prior/clean16000.npz" \
+    --bands "$root/nominal_seam_residuals/training_only.json" --out "$root/paired_replication128"
+bash scripts/run_paired_replication.sh
+```
+
+### Traceability of the 3D edit response
+
+Use `audit_frozen_stitch_ids.py` on the paired rosters and native specifications to identify omitted tagged rows and map visible stitches to their original mesh indices. Use the indexed scoring scripts on existing meshes. The bounded, uniform and calibrated cohort regrades are under `native_index_audit/{bounded,uniform,calibrated}` in the server experiment directory. Run `trace_draped_edit_displacement.py` with `--repeat` and `--decompose` to measure centroid and centered seam motion separately. Supply the same study, repeat directory and resulting response JSON to `audit_native_edit_repeats.py`. Pass the component JSON to `trace_edit_response_transfer.py --study EDIT_STUDY --components COMPONENTS_JSON --out NEW_JSON` to compare target-edge displacement in the exported 2D patterns with centered seam motion in 3D on the same designs.

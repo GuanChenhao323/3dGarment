@@ -51,7 +51,16 @@ def register(reference, trial):
     }
 
 
-def case(study, gid, repeat=None):
+def components(field):
+    centroid = field.mean(axis=0, keepdims=True)
+    return {"full": field, "centroid": centroid, "centered": field - centroid}
+
+
+def energy(x, y):
+    return float(np.mean(np.sum(x * y, axis=1)))
+
+
+def case(study, gid, repeat=None, decompose=False):
     sid = gid.split("__")[-1]
     base = study / "simulations" / sid
     curves, cache = {}, {}
@@ -96,6 +105,29 @@ def case(study, gid, repeat=None):
         if "repeat_5" not in aligned or "repeat_0" not in aligned:
             return out
         repeated = aligned["repeat_5"] - aligned["repeat_0"]
+        if decompose:
+            first_parts, repeat_parts = components(ref), components(repeated)
+            parts = {}
+            for k, r1 in first_parts.items():
+                r2 = repeat_parts[k]
+                difference = r1 - r2
+                parts[k] = {
+                    "repeat_difference_sq_mm": energy(difference, difference),
+                    "reference_inner_product_mm2": energy(r1, r2),
+                    "repeat_motion_rms_mm": np.sqrt(energy(r2, r2)),
+                    "methods": {},
+                }
+            if not np.isclose(
+                parts["full"]["repeat_difference_sq_mm"],
+                sum(
+                    parts[k]["repeat_difference_sq_mm"]
+                    for k in ("centroid", "centered")
+                ),
+            ):
+                raise ValueError(
+                    "Centroid and centered contributions do not sum to total variation"
+                )
+            out["components"] = parts
         out["response_repeat_difference_mm"] = float(
             np.linalg.norm(repeated - ref, axis=1).mean()
         )
@@ -106,6 +138,9 @@ def case(study, gid, repeat=None):
         if method + "_5" not in aligned or method + "_0" not in aligned:
             continue
         delta = aligned[method + "_5"] - aligned[method + "_0"]
+        if decompose:
+            for k, err in components(delta - ref).items():
+                out["components"][k]["methods"][method] = np.sqrt(energy(err, err))
         method_error = float(np.linalg.norm(delta - ref, axis=1).mean())
         out["methods"][method] = {
             "response_error_mm": method_error,
@@ -127,12 +162,19 @@ def main():
     ap.add_argument(
         "--repeat", type=Path, help="Independent reference-only simulator output"
     )
+    ap.add_argument(
+        "--decompose",
+        action="store_true",
+        help="Separate rigid translation of the seam centroid from residual material motion",
+    )
     args = ap.parse_args()
+    if args.decompose and not args.repeat:
+        ap.error("Component analysis requires two reference runs")
     ids = (args.study / "ids.txt").read_text().splitlines()
     selected = json.loads((args.study / "selection.json").read_text())["selected"]
     if len(ids) != 12 or ids != [x.split(":")[0] for x in selected]:
         raise ValueError("Wrong edit study roster")
-    rows = [case(args.study, gid, args.repeat) for gid in ids]
+    rows = [case(args.study, gid, args.repeat, args.decompose) for gid in ids]
     summary = {}
     if args.repeat:
         common = [r for r in rows if "reference_motion_mm" in r]
@@ -140,6 +182,43 @@ def main():
             [r["response_repeat_difference_mm"] for r in common],
             [r["reference_motion_mm"] for r in common],
         )
+        if args.decompose and common:
+            summary["components"] = {}
+            for k in ("full", "centroid", "centered"):
+                items = [r["components"][k] for r in common]
+                values = np.array([v["reference_inner_product_mm2"] for v in items])
+                draws = (
+                    np.random.default_rng(0)
+                    .choice(values, (5000, len(values)))
+                    .mean(axis=1)
+                )
+                entry = {
+                    "garments": len(items),
+                    "mean_repeat_difference_sq_mm": np.mean(
+                        [v["repeat_difference_sq_mm"] for v in items]
+                    ),
+                    "mean_reference_inner_product_mm2": values.mean(),
+                    "inner_product_ci95_mm2": np.percentile(
+                        draws, [2.5, 97.5]
+                    ).tolist(),
+                }
+                for method in EDIT_METHODS[1:]:
+                    matched = [v for v in items if method in v["methods"]]
+                    entry[method + "_vs_stationary_rms"] = paired(
+                        [v["methods"][method] for v in matched],
+                        [v["repeat_motion_rms_mm"] for v in matched],
+                    )
+                for kind in ("bounded", "localized"):
+                    m, rule = "model_" + kind, "length_" + kind
+                    both = [
+                        v["methods"]
+                        for v in items
+                        if m in v["methods"] and rule in v["methods"]
+                    ]
+                    entry[m + "_minus_" + rule + "_rms"] = paired(
+                        [v[m] for v in both], [v[rule] for v in both]
+                    )
+                summary["components"][k] = entry
     for m in EDIT_METHODS[1:]:
         methods = [r["methods"][m] for r in rows if m in r["methods"]]
         summary[m + "_vs_zero_response"] = paired(
