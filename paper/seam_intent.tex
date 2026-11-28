@@ -34,6 +34,8 @@ We matched initially failing, injected equal seams to declared gathers from diff
 
 The exact collisions described above expose a separate limitation. Across the 11 conflicting panel/edge and length observations on sparse inputs, there were 256 declared equal seams and 11 ease seams. Both predictors called every one equal. This comparison spans equal and ease declarations. It supplies no exact collision between a gather and an ordinary seam.
 
+The original construction can also be ambiguous given the entire flat pattern. We drafted FreeSewing's Sandy circle skirt with a straight waistband, no overlap, and a gathering parameter~\cite{sandy}. Substituting the gathered skirt panel into a plain draft produces the same two sewing contours as the gathered draft. For a 760\,mm waistband and 2\% gathering, one history requires retaining the 775.2\,mm skirt edge and the other requires restoring it to 760\,mm. With equal weight on the two histories, any single output based only on these contours has at least 7.6\,mm mean absolute skirt-length error. This constructed panel substitution establishes an ambiguity in geometry. Its frequency in production is unknown.
+
 \section{Which predictions matter downstream?}
 
 \begin{center}
@@ -80,6 +82,8 @@ With the same localized optimizer and displacement budget, the length and all-eq
 
 We also estimated nominal residual intervals for each named seam pair and relation using 111,676 distinct clean training designs. On sparse validation seams, distance outside the training interval detected increases of at least 1\,mm in absolute program residual with average precision 0.747, compared with 0.621 for nominal residual magnitude. Using the learned intervals to widen repair tolerances raised solver feasibility from 374 to 413 of 488, but reduced independently checked repairs from 288 to 194. The distinction matters for repair: a residual distribution can identify unusual seams while admitting deviations that violate the construction program.
 
+We therefore used the residual score to decide whether to invoke the strict repair solver. In 488 paired clean and sparse inputs, the calibrated rule invoked repair on 452 sparse garments. At matched sparse coverage, thresholding the nominal residual invoked repair on 226 clean garments, compared with 94 for the calibrated score. The two rules converted 246 and 244 initially failing sparse patterns to independent passes, respectively. On clean inputs they displaced 1,009 and 711 originally undisturbed boundary samples by more than 1\,mm. This comparison holds the repair solver fixed and counts skipped repairs at their input geometry.
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=0.44cm,font=\footnotesize]
@@ -114,6 +118,10 @@ Across seven preselected cases of disagreement in 2D, six yielded comparable dra
 
 A second study selected three newly feasible model repairs from the first dataset batch before measuring their drapes. All three reduced the targeted equal-seam discrepancy to under 0.01 mm. For two, the draped seam moved closer to the native reference in both position and arclength. For the third, the 2D discrepancy fell from 5.99 mm to under 0.01 mm while position error rose from 5.10 to 5.46 mm and arclength error from 0.34 to 1.35 mm.
 
+We then selected 36 garments by hashing all 500 sparse validation identifiers before inspecting simulation outcomes. All native references and 34 garments in each of the raw, bounded-model and length-rule arms reached a static solution. Two garments failed to mesh or simulate in each modified arm. In the 34 paired drapes, model minus raw mean symmetric surface distance to the released garment was $+0.110$\,mm (95\% garment bootstrap interval $[-0.147,0.480]$). Model minus length rule was $+0.058$\,mm ($[-0.041,0.169]$). For 31 initially failing injected equal seams where the model reduced the exported 2D residual by more than 0.1\,mm relative to the raw input, the 3D seam position improved on 21 and worsened on 10. Of 73 traceable initially passing gathers where repair further reduced the 2D residual by this amount, the position improved on 31 and worsened on 42. These within-seam counts describe individual seam responses. The surface comparison weights garments equally.
+
+We also replayed published parametric patterns from seven families~\cite{klpatterns}. After a seven-design pilot, we selected three further designs per family in fixed hash order. All 21 reproduced their original boundaries under unchanged parameters to within $10^{-5}$\,mm. In 16 designs, distinct parameter changes produced the same signed 3\,mm edit on the same short edge. Across 74 such matched pairs, partner-edge lengths always agreed within $10^{-5}$\,mm, but in 13 designs the mean boundary separation exceeded 1\,mm for at least one pair. On a sleeveless jacket, changing hem width or sleeve depth gave the requested 3\,mm increase at the same back edge, while the resulting outlines differed by 3.98\,mm on average and 20.11\,mm at the most affected sampled point. An accurate seam response alone cannot certify recovery of the full design edit.
+
 The evidence presently supports prescribed-target editing and 2D repair on known stitch topology with familiar edge identifiers. The front render, program family and synthetic corruption model define this validation setting. Generalization to unfamiliar construction, population-level improvements in drape and preservation during physical sewing require separate evidence.
 
 \begin{thebibliography}{9}
@@ -123,5 +131,7 @@ The evidence presently supports prescribed-target editing and 2D repair on known
 \bibitem{dressanyone} H.-Y. Chen et al. \href{https://igl.ethz.ch/projects/dress_anyone/}{Dress Anyone: Automatic Physically-Based Garment Pattern Refitting}. SCA, 2025.
 \bibitem{perfecttailor} A. Qi and T. Igarashi. \href{https://arxiv.org/abs/2312.08386}{PerfectTailor: Scale-Preserving 2-D Pattern Adjustment Driven by 3-D Garment Editing}. IEEE Computer Graphics and Applications.
 \bibitem{assembly} A. Rodriguez. \href{https://arxiv.org/abs/2610.20651}{Towards Automatic Digital Garment Assembly}. arXiv:2610.20651, 2026.
+\bibitem{sandy} E. Alcusa S\'aez and FreeSewing contributors. \href{https://freesewing.eu/docs/designs/sandy/options/}{Sandy circle skirt, design options and sewing instructions}. FreeSewing 4.10.2.
+\bibitem{klpatterns} M. Korosteleva and S.-H. Lee. \href{https://zenodo.org/records/5267549}{Generating Datasets of 3D Garments with Sewing Patterns}. NeurIPS Datasets and Benchmarks, 2021.
 \end{thebibliography}
 \end{document}
