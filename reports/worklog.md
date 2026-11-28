@@ -527,3 +527,25 @@
 3. 第一次启动在卡间通信初始化时失败。这台服务器上 NCCL 走 eth2 建立连接会失败，改成走本机回环，卡之间仍然直接用 NVLink 传数据，小测试通过。
 4. 第二次启动后有两张卡的显存占到 74G 和 78G，离 80G 上限太近，长样本可能爆显存。在第 11 步停下，加上 PyTorch 的 expandable_segments 设置减少显存碎片后重启，现在每张卡约 30 到 33G。
 5. 22:23 开始，每步约 15.4 秒，是单卡的 2.7 倍。加上中途验证，预计 11 月 11 日凌晨 2 点到 4 点结束，比单卡早约一天半。
+
+## 2026-11-28 — Frozen generator validation and bidirectional intent errors
+
+The first 500 validation IDs and their targets are identical across clean, perturbed and sparse inputs. All three full v2 validation files match the D-046 SHA-256 values. The v2 final and step-5250 adapters are available. Run prediction and scoring from cb107c3, preserving the v1 batch size for all reported rows. A single-record smoke test precedes the four full runs. The worker takes one idle GPU at a time, by UUID. The evaluation root on the research server is ~/sim_outputs/gen_v2_val. Its protocol.json records the validation IDs and digests. val_rules/ contains only the corresponding 500 validation shard records for rule-level scoring. Training and held-out evaluation shards are outside this diagnostic. The checkpoint-5250 minus final comparison uses the same perturbed input on both sides (D-047, local supervisor decision).
+
+### Frozen v1 pilot for the two opposing errors
+
+We replayed the historical D-037 length-only rule on the lengths visible to the model. It predicts equality for an absolute length difference up to 1 mm, ease up to a long/short ratio of 1.10 among the remaining pairs, and gather otherwise. Pairings and non-seam targets are supplied. Model predictions come from the archived full-data v1 adapter on the same first 500 validation garments. Predictions are keyed by garment and unordered edge pair. Missing, multiply assigned and unparseable outputs have separate categories in the complete confusion files. The counts below describe specific substitutions, so they need not sum to the total error count.
+
+| Ground truth and measured substitution | Clean rule / v1 | Perturbed rule / v1 | Sparse rule / v1 |
+|---|---:|---:|---:|
+| Equal classified as ease or gather, out of 10,655 | 1,185 / 0 | 8,832 / 6 | 2,267 / 2 |
+| Ease classified as equal, out of 1,137 | 111 / 43 | 82 / 110 | 101 / 43 |
+| Gather classified as equal, out of 2,346 | 26 / 3 | 31 / 11 | 24 / 3 |
+
+On the 1,062 specifically injected equal stitches in the sparse view, the rule substitution rate was 86.82% and v1 substituted one stitch (0.09%). Model minus rule is -86.72 percentage points with a paired garment-bootstrap 95% interval of [-88.73, -84.50] (2,000 draws, seed 0, zero unmapped injections). On the perturbed inputs, v1 classified 28 more true ease seams as equal than the rule did. The paired interval for this difference in rate was [-1.78, +7.43] percentage points. These are validation diagnostics for known stitch pairs. They do not measure repaired geometry, matching unknown topology, or physical sewing.
+
+Server files under v1_intent_diagnostic/ include the archived rule and sparse scoring recipes, per-record confusion tables, rule predictions, and sparse_s1.log. scripts/intent_confusion.py takes the frozen records, rule predictions and raw model predictions, reports both substitution directions, and bootstraps by garment. The sparse injected-only comparison uses the existing sparse_s1_stream.py with the same 500 IDs. Re-use these definitions for v2.
+
+### Next causal comparison
+
+On the same input geometry, change only the seam intents supplied to the solver. Keep the known stitch pairs, all other constraints, solver, displacement budget and evaluator fixed across program declarations, model predictions and the length rule. Retain the unsolved geometry as a shared reference. Score all resulting geometries against the independently supplied program declarations. Track intended gathers and ease wrongly flattened, erroneous equal seams left unrepaired, movement budget and new cut-geometry failures. Keep unparseable, uncovered and rejected cases in the denominator. Start with a deterministic small validation subset to check the interfaces. Use this validation phase to establish feasibility ahead of any held-out comparison.
