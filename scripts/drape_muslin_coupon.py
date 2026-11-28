@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.integrate import cumulative_trapezoid
-from scipy.optimize import brentq
+from scipy.optimize import brentq, minimize_scalar
 
 from sewable.pipeline.body import SDFGrid
 from sewable.pipeline.mesh import GarmentMesh
@@ -247,6 +247,49 @@ def profile(final, faces, short_ids, long_ids):
     return report
 
 
+def planform(points):
+    """Fit a minor circular arc through the endpoints of the top-view stitch line."""
+    top = points[:, [0, 2]]
+    chord = top[-1] - top[0]
+    span = np.linalg.norm(chord)
+    if span < 1e-6:
+        return {"available": False, "chord_mm": float(span)}
+    axis = chord / span
+    normal = np.array([-axis[1], axis[0]])
+    centered = top - (top[0] + top[-1]) / 2
+    x, y = centered @ axis, centered @ normal
+    half = span / 2
+    segments = np.linalg.norm(np.diff(top, axis=0), axis=1)
+    weights = (np.r_[segments, 0.0] + np.r_[0.0, segments]) / 2
+
+    def radial_residual(s):
+        # Rationalize the distance to the circle so the limit at zero curvature is finite.
+        a = half**2 - s**2
+        return (
+            2
+            * (s * (x**2 + y**2 - half**2) + a * y)
+            / (np.hypot(2 * s * x, 2 * s * y + a) + half**2 + s**2)
+        )
+
+    def energy(s):
+        return np.average(radial_residual(s) ** 2, weights=weights)
+
+    fit = minimize_scalar(
+        energy, bounds=(-half, half), method="bounded", options={"xatol": 1e-9}
+    )
+    s = min((0.0, fit.x, -half, half), key=energy)
+    k = 2 * s / (half**2 + s**2)
+    return {
+        "available": True,
+        "chord_mm": float(span),
+        "sagitta_mm": float(s),
+        "signed_curvature_per_mm": float(k),
+        "radius_mm": float(1 / abs(k)) if abs(k) > 1e-10 else None,
+        "radial_rms_mm": float(np.sqrt(energy(s))),
+        "vertical_range_mm": float(np.ptp(points[:, 1])),
+    }
+
+
 def run(args):
     mesh, si, li, marks = strip_mesh(
         args.length,
@@ -336,6 +379,7 @@ def run(args):
         "config": result.config,
     }
     if np.isfinite(result.final).all():
+        out["seam_planform"] = planform((result.final[si] + result.final[li]) / 2)
         out["sections"] = profile(result.final, long_faces, si, li)
         out["max_stretch"] = result.strain["long"]["max"]
         out["moving_fraction_last_frame"] = result.history["moving_fraction"][-1]

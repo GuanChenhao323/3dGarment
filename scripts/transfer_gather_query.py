@@ -196,7 +196,8 @@ if __name__ == "__main__":
         neighbors, n = train_neighbors(
             f, {r["design_id"] for r in held.values()}, targets
         )
-    record_json(a.out / "donors.json", {"designs": n, "neighbors": neighbors})
+    manifest = {gid: [list(match) for match in rows] for gid, rows in neighbors.items()}
+    record_json(a.out / "donors.json", {"designs": n, "neighbors": manifest})
     donor_cache = {}
     for gid, (short, long, panels, _) in targets.items():
         path = a.out / (gid.split("__")[-1] + ".json")
@@ -209,7 +210,13 @@ if __name__ == "__main__":
         for distance, donor in neighbors[gid]:
             key = (donor, short, long)
             if key not in donor_cache:
-                donor_cache[key] = response_bank(a.dataset, donor, short, long)
+                try:
+                    donor_cache[key] = response_bank(a.dataset, donor, short, long)
+                except DRAFT_ERRORS as exc:
+                    donor_cache[key] = (
+                        {},
+                        {"unavailable": f"{type(exc).__name__}: {exc}"},
+                    )
             val, diag = donor_cache[key]
             # Compare only edges with the same indexed panel topology in both geometries.
             batch, shape, sid = donor.split("__")

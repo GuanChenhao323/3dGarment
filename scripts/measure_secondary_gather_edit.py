@@ -35,6 +35,7 @@ from sewable.harvest.reinstantiate import harvest_design
 from sewable.solver import SolverConfig, accepted, solve
 from sewable.solver.accept import displacement_stats
 from sewable.solver.edit import prepare_edit
+from sewable.solver.solve import _degenerate_edges
 
 
 def dimension(name, ref, value):
@@ -114,6 +115,7 @@ def applied(p, g, oracle, request, extra, long=None, priors=None):
         asked = [request] if extra is None else [request, extra]
         used = (
             accepted(candidate)
+            and not _degenerate_edges(candidate.pattern, cfg.min_edge_mm, p)
             and displacement_stats(candidate, original=p)["max_mm"]
             <= cfg.max_move_mm + 1e-6
             and all(
