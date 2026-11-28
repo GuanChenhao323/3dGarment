@@ -93,3 +93,32 @@ For the image sensitivity experiment, use `scripts/check_image_sensitivity.py pr
 For solver choices, `scripts/replay_repair_choices.py --strict STRICT_JSONL --pooled POOLED_INTERVAL_JSONL --out SUMMARY_JSON` replays feasibility-first, pooled-first and minimum-peak-motion decisions on the matched post-pilot records. Both candidate solvers must use the same view, predicted graph and displacement budget. Clean/reference information participates only in scoring.
 To reproduce the paired no-edit policy, pass the corresponding records, predictions and archived strict repairs using `--sparse-{records,predictions,repairs}` and `--clean-{records,predictions,repairs}` to `scripts/evaluate_selective_repair.py`. Pass the training-only residual table via `--bands` and a new JSON path via `--out`. The nominal comparison matches sparse coverage before scoring the same threshold on clean designs. After frozen validation finishes, run `scripts/audit_frozen_v2.py --root "$root" --out "$root/frozen_audit.json"` with the pinned grader on the Python path. It verifies all four arms and reports the checkpoint-minus-final contrast on the identical broad perturbations.
 On the completed native cohort, `scripts/trace_native_transfer.py --study STUDY --records "$sparse" --out STUDY/transfer.json` joins the 2D program residuals of the exported raw/model/length specifications to each indexed native seam. For the matched localized follow-up, run `scripts/prepare_localized_drape_cohort.py` with `--original` pointing to the completed 36-design study and `--archived` pointing to the matching pilot and remaining localized repair records. Supply the same records, predictions, dataset and simulation config. Optional `--bands` selects calibrated displacement costs. Run the existing four-arm simulator and cohort scorer using the prepared study directory. Simulation records are reusable only for the same garment and matching curve file and config hashes.
+
+## Front-view evidence and missing candidates
+
+Use the 36-design native study with its original ordered IDs. The first three calibrate the camera. Use the matching release batch config and default body. For appearance, put the GarmentCode simulation checkout and its dependencies on the Python path, and use software OpenGL with OSMesa, PyOpenGL 3.1.7 and Mesa 23.2.1. Each command opens a new JSON output. Photographs, rendered frames and meshes stay on the research server.
+
+```bash
+study="$root/uniform_drape36"
+dataset=/home/nvme04/datasets/garment/garmentcode-v2/data
+config="$root/native_drape_pilot/garmentcode_native/batch0_config.yaml"
+body="$HOME/GarmentCode/assets/bodies/mean_all.obj"
+common=(--study "$study" --dataset "$dataset" --body "$body" --config "$config")
+judge=(--study "$study" --records "$sparse" --predictions "$pred")
+"$py" scripts/trace_native_boundary_motion.py --study "$study" --clean "$clean" --out "$run/boundary_motion.json"
+for split in pilot followup; do
+    opt=()
+    if [ "$split" = pilot ]; then opt=(--pilot); fi
+    "$py" scripts/select_drape_by_silhouette.py "${common[@]}" "${opt[@]}" --out "$run/silhouette_$split.json"
+    PYOPENGL_PLATFORM=osmesa LP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" "$py" scripts/score_rendered_appearance.py \
+        "${common[@]}" "${opt[@]}" --out "$run/render_$split.json"
+done
+"$py" scripts/evaluate_visual_repair_selection.py "${judge[@]}" --scores "$run/silhouette_followup.json" --out "$run/iou.json"
+for metric in negative_luminance_mae gradient_cosine; do
+    "$py" scripts/evaluate_visual_repair_selection.py "${judge[@]}" --scores "$run/render_followup.json" --metric "$metric" --out "$run/$metric.json"
+done
+"$py" scripts/compare_rerun_surfaces.py --study "$study" --policy silhouette "$run/iou.json" \
+    --policy brightness "$run/negative_luminance_mae.json" --policy gradient "$run/gradient_cosine.json" --out "$run/rerun_surface.json"
+```
+
+For the cap intervention, keep calibrated mobility and the 0.98 mm band fixed in the localized solver. Compare the original solution with `--gather-guard targeted --gather-cap-mm 0.25` and `--gather-guard permuted --gather-cap-mm 0.25` under the same pilot and post-pilot rosters. Compare the three result files with `compare_repair_policies.py`. Once the two localized native studies finish, run `scripts/evaluate_localized_drape_candidates.py --bounded "$study" --uniform "$root/localized_drape36/uniform" --calibrated "$root/localized_drape36/calibrated" --records "$sparse" --predictions "$pred" --out "$run/expanded_candidates.json"`. It checks shared comparator outcomes and reports whether the enlarged set contains a pattern meeting both endpoints. First-valid selection preserves the old candidate order before adding the two localized alternatives.

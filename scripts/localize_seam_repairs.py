@@ -10,7 +10,7 @@ from calibrate_seam_residuals import training_bands
 from compare_visible_repairs import full_prediction, pair, require_topology
 from scipy.optimize import minimize
 from score_repair_geometry import samples, score
-from seam_mobility import suggested_controls
+from seam_mobility import settled_gather_controls, suggested_controls
 from trace_sparse_repairs import by_id
 
 from sewable.gen.schema import schema_violations, text_to_pattern
@@ -68,6 +68,7 @@ def localized(
     calibrated_policy="interval",
     tangent_weight=0.0,
     mobility=None,
+    gather_guard=None,
 ):
     cfg = SolverConfig(
         max_move_mm=5.0, move_budget="fail", eliminate_mirror=support == "free"
@@ -121,6 +122,13 @@ def localized(
         lower[i] += lo
         upper[i] += hi
     radius = cfg.max_move_mm - 1e-5
+    guard_stats = {}
+    guarded = np.zeros(ix.n_slots, dtype=bool)
+    if gather_guard is not None:
+        strategy, cap_mm, gid = gather_guard
+        guarded, count = settled_gather_controls(prob, pattern, gid, strategy)
+        radius = np.where(guarded, cap_mm - 1e-5, radius)
+        guard_stats = {"guarded_slots": int(guarded.sum()), "settled_gathers": count}
     # The optimizer calls several functions at the same point. Evaluate the Jacobian once per point.
     previous = None
 
@@ -251,7 +259,12 @@ def localized(
         "locked_slots": int(locked.sum()),
         "optimizer": str(opt.message),
     }
-    return (prob.pattern if valid else pattern), info | mobility_stats
+    if gather_guard is not None:
+        peak = float(prob.displacement()[guarded].max()) if guarded.any() else 0.0
+        guard_stats["guarded_peak_mm"] = peak
+        valid = valid and peak <= cap_mm + 1e-5
+        info["feasible"] = bool(valid)
+    return (prob.pattern if valid else pattern), info | mobility_stats | guard_stats
 
 
 def main():
@@ -287,6 +300,8 @@ def main():
         default=0.0,
         help="Weight of the input-boundary tangent term adapted from PerfectTailor Eq. 5",
     )
+    ap.add_argument("--gather-guard", choices=("targeted", "permuted"))
+    ap.add_argument("--gather-cap-mm", type=float, default=0.25)
     ap.add_argument("--mobility", choices=("nominal", "calibrated", "permuted"))
     ap.add_argument(
         "--mobility-bands",
@@ -294,6 +309,8 @@ def main():
         help="Clean-training quantiles for the mobility cost only",
     )
     args = ap.parse_args()
+    if args.gather_guard and not 1e-3 <= args.gather_cap_mm <= 5:
+        ap.error("Invalid settled gather movement cap")
     if (args.mobility in ("calibrated", "permuted")) != bool(args.mobility_bands):
         ap.error("Calibrated and permuted mobility use --mobility-bands")
     risk_bands = (
@@ -343,6 +360,10 @@ def main():
                 "graph_source": args.graph_source,
             }
             row["tangent_weight"] = args.tangent_weight
+            if args.gather_guard:
+                row.update(
+                    gather_guard=args.gather_guard, gather_cap_mm=args.gather_cap_mm
+                )
             if args.mobility:
                 row["mobility"] = args.mobility
             if args.calibration:
@@ -376,6 +397,9 @@ def main():
                         args.calibrated_policy,
                         args.tangent_weight,
                         (r, args.mobility, risk_bands) if args.mobility else None,
+                        (args.gather_guard, args.gather_cap_mm, r["id"])
+                        if args.gather_guard
+                        else None,
                     )
                     scores = score(
                         candidate if info["feasible"] else raw,
