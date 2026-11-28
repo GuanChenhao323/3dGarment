@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=20mm]{geometry}
-\usepackage{amsmath,booktabs,hyperref}
+\usepackage{amsmath,booktabs,hyperref,tikz}
 \hypersetup{hidelinks,pdftitle={Inferring Seam Intent for Sewing-Pattern Repair and Editing}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
@@ -11,7 +11,7 @@
 \maketitle
 
 \begin{abstract}
-When two sewing edges have different lengths, shortening the longer edge can remove a drafting error or destroy an intended gather. We infer the relation governing each known stitch pair and use it to constrain repair and dimensional edits. We evaluate the resulting geometry against declarations recovered from the construction program. Across 500 sparsely perturbed validation garments, a learned graph yielded 228 accepted repairs that passed independent pattern checks, compared with 57 for a length rule operating in the same predicted context. On 324 garments containing gathers, the model passed both repair and matched edit tests on 100 garments, compared with 20 for the rule. Numeric intent accounted for much of the advantage over a supervised retrieval baseline. Correcting seam constraints also introduced measurable displacement along originally undisturbed pattern boundaries. Individual drapes show how seam arclength can improve while the sewn seam moves farther from its intended position.
+When two sewing edges have different lengths, shortening the longer edge can remove a drafting error or destroy an intended gather. We infer the relation governing each known stitch pair and use it to constrain repair and dimensional edits. We evaluate the resulting geometry against declarations recovered from the construction program. Across 500 sparsely perturbed validation garments, a learned graph yielded 228 accepted repairs that passed independent pattern checks, compared with 57 for a length rule operating in the same predicted context. When we applied the same edit after a bounded repair on 324 garments containing gathers, both steps succeeded on 131 garments with the model and 26 with the rule. Numeric intent accounted for much of the advantage over a supervised retrieval baseline. Correcting seam constraints also introduced measurable displacement along originally undisturbed pattern boundaries. Individual drapes show how seam arclength can improve while the sewn seam moves farther from its intended position.
 \end{abstract}
 
 \section{What should happen to unequal edges?}
@@ -29,6 +29,11 @@ The results below use the v1 generator. The frozen evaluation of the final v2 ge
 
 We use three comparisons. The length rule predicts equality within 1\,mm, ease up to a long-to-short ratio of 1.10, and gathering above that ratio. An equality control always requests equal lengths. Both reuse the other relations and quantities in the predicted graph. A supervised retrieval control uses the panel/edge identifiers, signed log length ratio and log geometric mean length. It retrieves up to 15 distinct training designs per stitch, votes on type and direction, and takes the conditional median numeric parameter. The retrieval index was fitted on 211,374 mixed-view training records with validation design IDs excluded. All visible validation keys had training coverage. In the retrieval intervention we supply the same program-declared non-seam context to both predictors to isolate the seam relations.
 
+\section{Distinguishing damage from intentional fullness}
+We matched initially failing, injected equal seams to declared gathers from different designs using the two measured lengths. We maximized the number of pairs, then minimized the sum of the maximum side-length discrepancies. Each observed seam occurs at most once per comparison. At a 1\,mm tolerance on both sorted lengths, there were 59 pairs, of which the model classified both members correctly in 51 and retrieval in 40. The length rule achieved zero because its equality threshold excludes an initially failing equal seam. Requiring the same panel and edge identities on both sides yielded just three pairs at 1\,mm and eight at 3\,mm. On the eight, the model correctly typed both members eight times and retrieval once. These small samples establish examples of distinguishing gathering from error under closely matched local observations.
+
+The exact collisions described above expose a separate limitation. Across the 11 conflicting panel/edge and length observations on sparse inputs, there were 256 declared equal seams and 11 ease seams. Both predictors called every one equal. This comparison spans equal and ease declarations. It supplies no exact collision between a gather and an ordinary seam.
+
 \section{Which predictions matter downstream?}
 
 \begin{center}
@@ -44,7 +49,7 @@ Both endpoints on the same garment (324) & 100 & 20 & 0\\
 \end{tabular}
 \end{center}
 
-For the edit test, we select the first visible declared gather in canonical pair order and give every method the same short edge. Starting from the same input, one edit requests its measured length and a second adds 5\,mm. Each solve must reach its requested dimension within 0.1\,mm and satisfy the independent checks. We require the long-side change divided by the declared factor to be within 1\,mm of 5\,mm. This tests a specified editing target with a paired zero-change control. Among the 324 eligible garments, 80 passed both repair and edit only with the model and none only with the length rule. The difference was 24.7 percentage points (95\% paired garment bootstrap interval, 20.1--29.3). These endpoints evaluate two operations from the same input.
+For the edit test, we select the first visible declared gather in canonical pair order and give every method the same short edge. Starting from the same input, one edit requests its measured length and a second adds 5\,mm. Each solve must reach its requested dimension within 0.1\,mm and satisfy the independent checks. We require the long-side change divided by the declared factor to be within 1\,mm of 5\,mm. Both trials use the same target seam and differ only in the requested short-edge length. Among the 324 eligible garments, 80 passed both repair and edit only with the model and none only with the length rule. The difference was 24.7 percentage points (95\% paired garment bootstrap interval, 20.1--29.3). These endpoints evaluate two operations from the same input.
 
 \begin{center}
 \small
@@ -65,7 +70,36 @@ On the sparse view the retrieval model correctly typed 13,749 visible seams and 
 \section{Repair feasibility and design preservation}
 The standard model solve rejected 168 garments for exceeding the movement budget. We retry these cases with a displacement disk around each original point, explicitly optimizing predicted constraint residuals under the same 5\,mm cap. We polish candidates with the original solver, remeasure every displacement relative to the original input and check for newly degenerate edges. Selection uses candidate feasibility under the predicted graph. Independent program checks supply the outcome after selection. The retry adds 54 whole-garment passes for the model, 10 for the length rule and 29 for equality, giving 282, 67 and 128 passes respectively.
 
-Feasibility and preservation measure different properties. We sample each input edge at four fixed parameter values and compare corresponding positions to the paired clean encoding in panel coordinates. Of 138,268 sampled positions, 9,871 had changed under the sparse input corruption. On these positions the mean error fell from 3.386\,mm before repair to 2.976\,mm after standard repair and 2.699\,mm after the budget retry. Meanwhile 3,808 originally unchanged positions moved more than 1\,mm under standard repair, rising to 5,748 with the retry. Equal weighting across garments gives mean boundary errors of 0.269, 0.378 and 0.408\,mm respectively. The extra motion outside the corrupted region motivates a local correction objective. In a separate sequential test on the same 324 garments, we applied the edit to the accepted model repair while keeping the requested absolute short-edge lengths fixed across solvers. The standard solve passed both stages on 103 garments and the bounded retry passed both on 131.
+Feasibility and preservation measure different properties. We sample each input edge at four fixed parameter values and compare corresponding positions to the paired clean encoding in panel coordinates. Of 138,268 sampled positions, 9,871 had changed under the sparse input corruption. On these positions the mean error fell from 3.386\,mm before repair to 2.976\,mm after standard repair and 2.699\,mm after the budget retry. Meanwhile 3,808 originally unchanged positions moved more than 1\,mm under standard repair, rising to 5,748 with the retry. Equal weighting across garments gives mean boundary errors of 0.269, 0.378 and 0.408\,mm respectively. The extra motion outside the corrupted region motivates a local correction objective. In a separate sequential test on the same 324 garments, we applied the edit to the accepted model repair while keeping the requested absolute short-edge lengths fixed across solvers. The bounded model passed both stages on 131 garments, the length rule on 26 and equality on zero. The model gained 105 garments over the length rule and lost none (32.4 percentage points, paired 95\% interval 27.2--37.3). Under the standard solver the counts were 103, 21 and zero.
+
+An oracle experiment moves each corrupted control point toward its known clean coordinate by at most 5\,mm. This restores the entire encoded pattern exactly on 86 of 500 sparse inputs and yields 0.074\,mm mean boundary error overall. Only 240 of the 500 clean encodings pass the reference checks before a solve. Of 282 accepted and checked bounded model repairs, 102 come from the other 260 garments. Among the 240 check-passing references, 180 model repairs pass, but just three also keep mean boundary error at or below the perturbed input's value. Whole-garment compliance therefore counts changes to some original geometries as improvements. We report reference fidelity separately.
+
+We next minimized motion under the predicted graph with 5\,mm disks around each control point. We compared a quadratic displacement penalty to the sum of smoothed Euclidean point displacements, under narrow (0.05\,mm) and wider (0.98\,mm) bands for equal and gathered seam-line residuals. Across the 488 garments after the exploratory pilot, the group $L_1$ penalty with the wider band yielded 288 accepted and checked repairs. Of these, 66 also preserved or improved mean boundary error relative to the input, compared with two for the bounded retry. The paired gain on that joint criterion was 13.1 percentage points (95\% interval 10.2--16.0). Mean boundary error decreased by 0.080\,mm versus the bounded retry (95\% interval 0.072--0.088) and remained above the input error (Fig.~\ref{fig:localization}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.44cm,font=\footnotesize]
+\definecolor{passcol}{RGB}{178,202,209}
+\definecolor{keepcol}{RGB}{22,97,107}
+\node[anchor=west,font=\footnotesize\bfseries] at (0,7.1) {Repair method};
+\node[anchor=west,font=\footnotesize\bfseries] at (3.9,7.1) {Garments passing};
+\node[anchor=west,font=\footnotesize\bfseries] at (10.4,7.1) {Boundary error (mm)};
+\foreach \lbl/\yy/\good/\both/\err in {Standard/6/221/2/0.381,Bounded retry/5/274/2/0.411,Quadratic (0.05 mm)/4/285/0/0.417,Quadratic (0.98 mm)/3/291/10/0.365,Group $L_1$ (0.05 mm)/2/284/21/0.378,Group $L_1$ (0.98 mm)/1/288/66/0.332}{
+\node[anchor=west] at (0,\yy) {\lbl};
+\fill[passcol] (3.9,\yy-.24) rectangle ({3.9+\good/62},\yy+.24);
+\fill[keepcol] (3.9,\yy-.24) rectangle ({3.9+\both/62},\yy+.24);
+\node[anchor=west] at ({3.95+\good/62},\yy) {\good};
+\draw[gray!45] (10.5,\yy)--(15,\yy);
+\fill[keepcol] ({10.5+(\err-.25)*24},\yy) circle[radius=2pt];
+}
+\draw[dashed] ({10.5+(.2707-.25)*24},.55)--({10.5+(.2707-.25)*24},6.5);
+\foreach \x in {0.25,0.30,0.35,0.40}{\node at ({10.5+(\x-.25)*24},0.22) {\x};}
+\fill[keepcol] (3.9,-.65) rectangle (4.18,-.15);
+\node[anchor=west] at (4.23,-.4) {Pass with boundary error no worse than input};
+\end{tikzpicture}
+\caption{Sparse validation garments following the 12-case pilot ($n=488$). Bar length counts accepted repairs that pass the independent checks. The dark segment adds the reference-fidelity requirement. The dashed line marks input boundary error.}
+\label{fig:localization}
+\end{figure}
 
 \section{From repaired edges to the draped seam}
 We return accepted edges to the native panel coordinates and retain placement, sewing order and attachments. We run the GarmentCodeData simulator on its default body with the release's batch settings. A four-panel skirt control reached equilibrium after 1,042 frames with zero final body and self-collisions. Its published simulation reports 1,032 frames and zero collisions. The bidirectional mean surface distances were 3.079 and 3.113\,mm in the body frame. We also reconstruct individual seam paths from labeled vertices and measure their 3D arclength and bidirectional point-to-curve distance to an independently simulated native pattern.

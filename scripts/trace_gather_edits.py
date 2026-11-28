@@ -19,7 +19,7 @@ from sewable.solver.accept import displacement_stats
 from sewable.solver.edit import apply_edit
 
 
-def measure_edit(arm_pattern, g, oracle, short, long, ratio, base, original=None, trial=None):
+def measure_edit(arm_pattern, g, oracle, short, long, ratio, base, original=None, trial=None, edited=None):
     if trial is None:
         trial = {}
     quantity = "experiment_short_gather_edge"
@@ -55,6 +55,8 @@ def measure_edit(arm_pattern, g, oracle, short, long, ratio, base, original=None
         }
         if original is not None:
             trial[str(delta)]["total_max_move_mm"] = displacement_stats(r, original=original)["max_mm"]
+        if edited is not None and joint:
+            edited[delta] = r.pattern
     trial["propagation_error_mm"] = abs((trial["5"]["long_mm"] - trial["0"]["long_mm"]) / ratio - 5)
     trial["propagated"] = bool(
         trial["0"]["joint"] and trial["5"]["joint"] and trial["propagation_error_mm"] <= 1.0

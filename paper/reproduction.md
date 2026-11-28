@@ -42,3 +42,33 @@ The preselected drape studies retain native, raw, model and length-rule simulati
 ```
 
 Failed meshes and missing curves remain in each case record. The native simulation within each case supplies its body-frame seam reference. To build the working manuscript, run pdfLaTeX twice on `seam_intent.tex` in a temporary build directory.
+
+## Paired follow-up studies
+
+Use the archived program trace `$root/visible_repair/trace_sparse_500.jsonl` for the two seam-matching analyses. The exact-collision audit accepts repeated `--arm NAME PREDICTIONS` options. The near-match experiment accepts the same options, takes `--traces` and compares against its own length rule. It uses maximum-cardinality, minimum-total-distance bipartite matches. Each seam is used at most once within an analysis. For each length band the garment designs of the two members must differ.
+
+```bash
+trace="$root/visible_repair/trace_sparse_500.jsonl"
+"$py" scripts/match_corrupted_and_gathered_seams.py --records "$sparse" --traces "$trace" \
+    --arm v1 "$pred" --arm retrieval "$root/seam_retrieval/sparse.jsonl" --out "$run/matches.json"
+"$py" scripts/audit_seam_ambiguity.py --records "$sparse" --arm v1 "$pred" \
+    --arm retrieval "$root/seam_retrieval/sparse.jsonl" --out "$run/exact.json"
+"$py" scripts/measure_oracle_restoration.py --records "$sparse" --clean "$clean" --out "$run/oracle.jsonl"
+"$py" scripts/score_oracle_restoration.py --oracle "$run/oracle.jsonl" --geometry "$root/shape_preservation" \
+    --out "$run/clean_strata.json"
+"$py" scripts/score_localized_repairs.py --geometry "$root/shape_preservation/sparse_model.jsonl" \
+    --localized "$root/localized_repair/sparse_model_remaining488.jsonl" --out "$run/localized.json"
+```
+
+The restoration diagnostic clips each known displacement vector to the 5 mm disk. The support-only diagnostic in `scripts/localize_seam_repairs.py` receives only the binary mask of controls with a changed position. Compare `--support explicit` to `--support oracle` under the same explicit mirror constraints. `--graph-source declaration` provides the recorded program graph in a separate diagnostic. The main localized repair uses `--support free --graph-source prediction` and a group L1 penalty at 0.98 mm.
+
+The prospective 3D study takes the first 36 IDs in ascending SHA-256 order after prefixing each frozen sparse ID with `seam-drape-cohort-v1/`. All 500 inputs have the fully specified panel geometry and default body. The generator, repair outcomes and native meshes play no role in this ranking. Batch-level simulation and rendering configurations were verified equal across the three batches. The primary comparison uses symmetric mean surface distance to the released garment. The two seam subgroups use the rerun native seam as the reference, pair only mutually traceable curves, average within each garment and bootstrap garments. Simulation failures, missing curves, static status and collisions have separate denominators.
+
+```bash
+"$py" scripts/prepare_recovered_drapes.py --uniform-count 36 --records "$sparse" --predictions "$pred" \
+    --budget-dir "$root/budget_feasibility" --repair-dir "$root/full_graph_repair" --trace "$trace" \
+    --dataset /home/nvme04/datasets/garment/garmentcode-v2/data --out "$run/drape36"
+# After the four-arm simulation using run_paired_drape.py:
+"$py" scripts/score_drape_cohort.py --study "$run/drape36" --dataset /home/nvme04/datasets/garment/garmentcode-v2/data \
+    --trace "$trace" --out "$run/drape36/metrics.json"
+```
