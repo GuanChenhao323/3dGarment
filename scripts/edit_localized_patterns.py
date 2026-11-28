@@ -43,7 +43,7 @@ def edit(p, g, oracle, reference, original):
     return metrics, patterns
 
 
-def evaluate(record, clean_record, pred, reference, rule):
+def evaluate(record, clean_record, pred, reference, rule, deployed=None):
     target = record["messages"][-1]["content"][0]["text"]
     if record["messages"][-1] != clean_record["messages"][-1]:
         raise ValueError("Reference graphs differ across inputs")
@@ -55,9 +55,14 @@ def evaluate(record, clean_record, pred, reference, rule):
     if schema_violations(issues + other):
         raise ValueError("Reference decode failed")
     expected, intended = edit(clean, clean_graph, clean_graph, reference, clean)
+    if deployed is not None:
+        deployed["reference"] = {d: intended.get(d, clean) for d in (0, 5)}
     out = {"id": record["id"], "clean_edit": expected, "arms": {}}
     if "failure" in reference:
         out["failure"] = reference["failure"]
+        if deployed is not None:
+            for method in ("bounded", "localized"):
+                deployed[method] = dict.fromkeys((0, 5), raw)
         return out
     graph = full_prediction(pred, json.loads(geom)["stitches"], rule)
     p, g, errs = text_to_pattern(json.dumps(graph), geometry_text=geom)
@@ -96,6 +101,8 @@ def evaluate(record, clean_record, pred, reference, rule):
     ):
         geo = score(start, clean, before, oracle)
         trial, edited = edit(start, g, oracle, reference, p)
+        if deployed is not None:
+            deployed[name] = {d: edited.get(d, start) for d in (0, 5)}
         if (
             name == "bounded"
             and trial["propagated"] != reference["stages"][stage]["edit"]["propagated"]

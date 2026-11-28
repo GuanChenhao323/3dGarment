@@ -55,7 +55,7 @@ def measure_edit(arm_pattern, g, oracle, short, long, ratio, base, original=None
         }
         if original is not None:
             trial[str(delta)]["total_max_move_mm"] = displacement_stats(r, original=original)["max_mm"]
-        if edited is not None and joint:
+        if edited is not None and accepted(r):
             edited[delta] = r.pattern
     trial["propagation_error_mm"] = abs((trial["5"]["long_mm"] - trial["0"]["long_mm"]) / ratio - 5)
     trial["propagated"] = bool(

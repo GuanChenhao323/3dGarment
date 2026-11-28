@@ -5,12 +5,15 @@ import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from run_chunked_validation import select_card
+
+EDIT_METHODS = ("reference", "model_bounded", "length_bounded", "model_localized", "length_localized")
+EDIT_ARMS = tuple(f"{method}_{delta}" for method in EDIT_METHODS for delta in (0, 5))
 
 
 def compute(spec, reference, output, args):
@@ -36,6 +39,7 @@ def compute(spec, reference, output, args):
                 print(f"Native backend {uid}, shared={shared}", file=log, flush=True)
                 res = subprocess.run(
                     sim,
+                    check=False,
                     cwd=args.system_dir,
                     env=dict(os.environ, CUDA_VISIBLE_DEVICES=uid),
                     stdout=log,
@@ -59,6 +63,7 @@ def compute(spec, reference, output, args):
                 "--reference-unit-mm",
                 "10",
             ],
+            check=False,
             text=True,
             stdout=subprocess.PIPE,
             stderr=log,
@@ -82,7 +87,7 @@ def run(args):
         reference = refdir / (sid + "_sim.ply")
         case = args.variants / sid
         known = {}
-        for arm in ("native", "raw", "model", "length"):
+        for arm in EDIT_ARMS if args.edit_study else ("native", "raw", "model", "length"):
             spec = refdir / name if arm == "native" else case / arm / name
             data = spec.read_bytes()
             if json.loads(data)["properties"]["units_in_meter"] != 100:
@@ -122,9 +127,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("ids", "dataset", "variants", "out", "config", "texture", "system-dir"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--edit-study", action="store_true", help="Simulate the paired zero and five mm edit arms")
     args = parser.parse_args()
     for key, path in vars(args).items():
-        setattr(args, key, path.resolve())
+        if isinstance(path, Path):
+            setattr(args, key, path.resolve())
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / "study.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

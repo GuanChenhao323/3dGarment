@@ -10,6 +10,7 @@ from calibrate_seam_residuals import training_bands
 from compare_visible_repairs import full_prediction, pair, require_topology
 from scipy.optimize import minimize
 from score_repair_geometry import samples, score
+from seam_mobility import suggested_controls
 from trace_sparse_repairs import by_id
 
 from sewable.gen.schema import schema_violations, text_to_pattern
@@ -33,6 +34,28 @@ def added_band(c, row, bands):
     return lo * c.args["r"], hi * c.args["r"]
 
 
+def boundary_tangents(prob):
+    """Unit normals to the original discrete boundary tangents at degree-two vertices."""
+    ends, normals = [], []
+    for name, panel in prob.orig.panels.items():
+        adjacent = [set() for _ in panel.vertices]
+        for i, j in panel.endpoints:
+            adjacent[i].add(j)
+            adjacent[j].add(i)
+        for neighbors in adjacent:
+            if len(neighbors) != 2:
+                continue
+            a, b = (prob.vidx.vertex_slot(name, i) for i in sorted(neighbors))
+            dx, dy = prob.X_orig[b] - prob.X_orig[a]
+            length = np.hypot(dx, dy)
+            if length > 1e-8:
+                ends.append((a, b))
+                normals.append((-dy / length, dx / length))
+    return np.asarray(ends, dtype=int).reshape(-1, 2), np.asarray(normals).reshape(
+        -1, 2
+    )
+
+
 def localized(
     pattern,
     graph,
@@ -43,12 +66,29 @@ def localized(
     clean=None,
     bands=None,
     calibrated_policy="interval",
+    tangent_weight=0.0,
+    mobility=None,
 ):
     cfg = SolverConfig(
         max_move_mm=5.0, move_budget="fail", eliminate_mirror=support == "free"
     )
     prob = Problem(pattern, graph, cfg)
+    if tangent_weight:
+        endpoints, normals = boundary_tangents(prob)
     ix = prob.vidx
+    slot_weights = None
+    mobility_stats = {}
+    if mobility is not None:
+        slot_weights, flagged, seam_count = suggested_controls(prob, *mobility)
+        mobility_stats.update(
+            flagged_slots=int(flagged.sum()), flagged_seams=seam_count
+        )
+        if clean is not None:
+            changed = np.linalg.norm(ix.read_full(clean) - prob.X_orig, axis=1) > 1e-6
+            mobility_stats.update(
+                changed_slots=int(changed.sum()),
+                flagged_changed_slots=int((changed & flagged).sum()),
+            )
     cols = np.arange(ix.n_free)
     rows = prob.rows()
     signature = [(r.cid, r.kind, r.label) for r in rows]
@@ -104,11 +144,26 @@ def localized(
         sq = (diff * diff).sum(axis=1)
         if norm == "group_l1":
             denominator = np.sqrt(sq + 0.1**2)
-            displacement = (denominator - 0.1).sum()
+            costs = denominator - 0.1
             grad = diff / denominator[:, None]
         else:
-            displacement = 0.5 * sq.sum()
+            costs = 0.5 * sq
             grad = diff
+        displacement = (
+            costs.sum() if slot_weights is None else np.dot(slot_weights, costs)
+        )
+        if slot_weights is not None:
+            grad = grad * slot_weights[:, None]
+        if tangent_weight:
+            a, b = endpoints.T
+            tangent_errors = np.einsum("ij,ij->i", normals, diff[b] - diff[a])
+            displacement += (
+                0.5 * tangent_weight * np.dot(tangent_errors, tangent_errors)
+            )
+            gradient = tangent_weight * tangent_errors[:, None] * normals
+            grad = grad.copy()
+            np.add.at(grad, a, -gradient)
+            np.add.at(grad, b, gradient)
         soft_residual = v[soft] - initial_soft if soft_policy == "preserve" else v[soft]
         derivative = (weights * soft_residual) @ J[soft]
         for k, slot in enumerate(ix.slot_cols):
@@ -196,7 +251,7 @@ def localized(
         "locked_slots": int(locked.sum()),
         "optimizer": str(opt.message),
     }
-    return (prob.pattern if valid else pattern), info
+    return (prob.pattern if valid else pattern), info | mobility_stats
 
 
 def main():
@@ -226,7 +281,28 @@ def main():
     ap.add_argument(
         "--calibrated-policy", choices=("interval", "gate"), default="interval"
     )
+    ap.add_argument(
+        "--tangent-weight",
+        type=float,
+        default=0.0,
+        help="Weight of the input-boundary tangent term adapted from PerfectTailor Eq. 5",
+    )
+    ap.add_argument("--mobility", choices=("nominal", "calibrated", "permuted"))
+    ap.add_argument(
+        "--mobility-bands",
+        type=Path,
+        help="Clean-training quantiles for the mobility cost only",
+    )
     args = ap.parse_args()
+    if (args.mobility in ("calibrated", "permuted")) != bool(args.mobility_bands):
+        ap.error("Calibrated and permuted mobility use --mobility-bands")
+    risk_bands = (
+        training_bands(args.mobility_bands, "keyed", include_zero=False)
+        if args.mobility_bands
+        else {}
+    )
+    if not np.isfinite(args.tangent_weight) or args.tangent_weight < 0:
+        ap.error("The boundary tangent weight must be nonnegative and finite")
     if args.skip < 0 or args.limit < 1 or args.skip + args.limit > 500:
         ap.error("Select a contiguous subset of the first 500 validation garments")
     arms = [(norm, float(band)) for norm, band in args.arm]
@@ -266,6 +342,9 @@ def main():
                 "support": args.support,
                 "graph_source": args.graph_source,
             }
+            row["tangent_weight"] = args.tangent_weight
+            if args.mobility:
+                row["mobility"] = args.mobility
             if args.calibration:
                 row.update(
                     band_source=args.band_source,
@@ -295,6 +374,8 @@ def main():
                         clean_pattern,
                         bands,
                         args.calibrated_policy,
+                        args.tangent_weight,
+                        (r, args.mobility, risk_bands) if args.mobility else None,
                     )
                     scores = score(
                         candidate if info["feasible"] else raw,

@@ -85,7 +85,7 @@ def detection(truth, scores):
     }
 
 
-def training_bands(path, mode):
+def training_bands(path, mode, include_zero=True):
     data = json.loads(path.read_text())
     if set(data) != {"training_designs", "calibration"}:
         raise ValueError("Expected the training-only calibration table")
@@ -94,7 +94,7 @@ def training_bands(path, mode):
         if n < 20:
             continue
         key = (pair(*k), typ, orientation)
-        lower, upper = max(-lo, 0), max(hi, 0)
+        lower, upper = (max(-lo, 0), max(hi, 0)) if include_zero else (-lo, hi)
         table[key] = (lower, upper)
         pooled[typ].append((n, lower, upper))
     if mode == "pooled":
