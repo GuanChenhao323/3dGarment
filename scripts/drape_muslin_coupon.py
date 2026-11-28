@@ -3,6 +3,7 @@
 import argparse
 import json
 from dataclasses import replace
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +33,7 @@ class Table:
         )
 
 
-def strip_mesh(short, excess, mode, spacing, seed):
+def strip_mesh(short, excess, mode, spacing, seed, band=None):
     long = short + excess
     knots = np.array([0.0, 30.0, short - 30.0, short])
     middle = np.array([0.0, 30.0, long - 30.0, long])
@@ -55,14 +56,19 @@ def strip_mesh(short, excess, mode, spacing, seed):
 
     xs = grid(knots) - short / 2
     xl = grid(middle if mode == "marked" else proportional) - long / 2
-    ny = int(np.ceil(100 / spacing))
+    if band is None:
+        width = np.linspace(0, 100, int(np.ceil(100 / spacing)) + 1)
+    else:
+        width = np.r_[
+            np.linspace(0, band, int(np.ceil(band / spacing)) + 1),
+            np.linspace(band, 100, int(np.ceil((100 - band) / spacing)) + 1)[1:],
+        ]
+    ny = len(width) - 1
     nx = len(xs)
     blocks = []
     face_sets = []
     index = np.arange((ny + 1) * nx).reshape(ny + 1, nx)
-    for k, (x, y) in enumerate(
-        ((xs, np.linspace(-100, 0, ny + 1)), (xl, np.linspace(0, 100, ny + 1)))
-    ):
+    for k, (x, y) in enumerate(((xs, -width[::-1]), (xl, width))):
         blocks.append(np.stack(np.meshgrid(x, y), axis=-1).reshape(-1, 2))
         a, b = index[:-1, :-1].ravel(), index[:-1, 1:].ravel()
         c, d = index[1:, :-1].ravel(), index[1:, 1:].ravel()
@@ -99,6 +105,61 @@ def strip_mesh(short, excess, mode, spacing, seed):
     mesh.x = np.column_stack([rest[:, 0], 2.5 + z, lateral])
     mark_ids = np.cumsum(counts)[:2]
     return mesh, short_ids, long_ids, mark_ids
+
+
+def set_sewn_metric(mesh, si, li, target, band):
+    """Change intrinsic longitudinal lengths in a seam band, keeping area mass and cut geometry."""
+    if target == "cut":
+        return
+    xy = mesh.rest_2d
+    common = xy[si, 0] if target == "receiving" else (xy[si, 0] + xy[li, 0]) / 2
+    pairs = np.vstack([mesh.edges(), mesh.interior_edge_quads()[:, 2:4]])
+    pairs = np.unique(np.sort(pairs, axis=1), axis=0)
+    for side, ids in enumerate((si, li)):
+        edges = pairs[mesh.vertex_panel[pairs[:, 0]] == side]
+        a, b = edges.T
+        active = np.minimum(np.abs(xy[a, 1]), np.abs(xy[b, 1])) < band
+        a, b = a[active], b[active]
+        dx, dy = (xy[b] - xy[a]).T
+        orig = np.hypot(dx, dy)
+        knots = xy[ids, 0]
+        # The rest metric scales longitudinal distance and leaves transverse distance intact.
+        # Split at material marks and at the outer band edge before Gaussian quadrature.
+        slopes = np.diff(common) / np.diff(knots)
+        slope_changes = np.flatnonzero(~np.isclose(slopes[:-1], slopes[1:])) + 1
+        bounds = [np.zeros(len(a)), np.ones(len(a))]
+        for x in knots[slope_changes]:
+            bounds.append(
+                np.clip(
+                    np.divide(x - xy[a, 0], dx, out=np.zeros_like(dx), where=dx != 0),
+                    0,
+                    1,
+                )
+            )
+        bounds.append(
+            np.clip(
+                np.divide(
+                    (band if side else -band) - xy[a, 1],
+                    dy,
+                    out=np.zeros_like(dy),
+                    where=dy != 0,
+                ),
+                0,
+                1,
+            )
+        )
+        bounds = np.sort(bounds, axis=0)
+        dist = np.zeros_like(orig)
+        for lo, hi in pairwise(bounds):
+            mid, half = (hi + lo) / 2, (hi - lo) / 2
+            k = np.searchsorted(knots, xy[a, 0] + mid * dx, side="right") - 1
+            uptake = slopes[np.clip(k, 0, len(slopes) - 1)] - 1
+            for t in (mid - half / np.sqrt(3), mid + half / np.sqrt(3)):
+                scale = 1 + uptake * np.maximum(0, 1 - np.abs(xy[a, 1] + t * dy) / band)
+                dist += half * np.hypot(scale * dx, dy)
+        for i, j, length, original in zip(a, b, dist, orig, strict=True):
+            if abs(length - original) > 1e-9:
+                mesh.elastic_lengths_mm[int(i), int(j)] = float(length)
 
 
 def preform(mesh, short, long, waves):
@@ -156,8 +217,14 @@ def profile(final, faces, short_ids, long_ids):
 
 def run(args):
     mesh, si, li, marks = strip_mesh(
-        args.length, args.excess, args.mode, args.spacing, args.seed
+        args.length,
+        args.excess,
+        args.mode,
+        args.spacing,
+        args.seed,
+        args.metric_band_mm,
     )
+    set_sewn_metric(mesh, si, li, args.metric, args.metric_band_mm)
     preform(mesh, args.length, args.length + args.excess, args.waves)
     long_faces = mesh.faces[mesh.face_panel == 1]
     initial = profile(mesh.x, long_faces, si, li)
@@ -222,6 +289,9 @@ def run(args):
         "initial_waves": args.waves,
         "initial_sections": initial,
         "assembly": assembly,
+        "metric": args.metric,
+        "metric_band_mm": args.metric_band_mm,
+        "changed_elastic_lengths": len(mesh.elastic_lengths_mm),
         "last_frame_motion": movement,
         "method": "cotton preset, horizontal support, unpinned panels, sewing-line mesh",
         "mesh_vertices": mesh.n_vertices,
@@ -253,10 +323,16 @@ def main():
     p.add_argument("--waves", type=int, choices=(0, 2, 4), default=0)
     p.add_argument("--frames", type=int, default=0)
     p.add_argument("--assembly", choices=("free", "sham", "held"), default="free")
+    p.add_argument("--metric", choices=("cut", "receiving", "midpoint"), default="cut")
+    p.add_argument("--metric-band-mm", type=float)
     p.add_argument("--iterations", type=int, default=0)
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
+    if a.metric_band_mm is not None and not 0 < a.metric_band_mm < 100:
+        p.error("Expected metric-band width strictly between 0 and 100 mm")
+    if a.metric != "cut" and a.metric_band_mm is None:
+        p.error("A sewn metric requires a band width")
     if a.spacing <= 0 or a.frames < 0 or a.iterations < 0 or a.out.exists():
         p.error(
             "Expected positive spacing, nonnegative solver settings and a new output"

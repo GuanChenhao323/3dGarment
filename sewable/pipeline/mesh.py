@@ -54,6 +54,8 @@ class GarmentMesh:
     x: Optional[np.ndarray] = None                       # (N,3) mm, 3D positions after placement
     quality: Dict[str, Any] = field(default_factory=dict)
     meta: Dict[str, Any] = field(default_factory=dict)
+    # Effective stretch and shear lengths for material taken up by sewing, keyed by sorted vertex IDs.
+    elastic_lengths_mm: Dict[Tuple[int, int], float] = field(default_factory=dict)
 
     # ------------------------------------------------------------------
     @property

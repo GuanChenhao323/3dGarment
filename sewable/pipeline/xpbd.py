@@ -221,6 +221,20 @@ def build_constraints(mesh: GarmentMesh, cfg: XPBDConfig, pinned: Optional[Seque
     else:
         sh_idx = np.zeros((0, 2), int)
         sh_rest = sh_alpha = b_alpha = b_rest = np.zeros(0)
+    if mesh.elastic_lengths_mm:
+        targets = mesh.elastic_lengths_mm
+        seen = set()
+        for ids, lengths in ((E, L), (sh_idx, sh_rest)):
+            for pos, (i, j) in enumerate(ids):
+                key = (min(i, j), max(i, j))
+                if key in targets:
+                    length = targets[key]
+                    if not np.isfinite(length) or length <= 0:
+                        raise ValueError("Elastic rest length must be positive and finite")
+                    lengths[pos] = length * 1e-3
+                    seen.add(key)
+        if len(seen) != len(targets):
+            raise ValueError("Elastic rest lengths must refer to existing stretch or shear links")
     # sewing
     sew, sew_k = [], []
     for k, pairs in enumerate(mesh.seam_pairs):
