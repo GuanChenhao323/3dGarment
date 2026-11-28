@@ -9,6 +9,7 @@ from compare_visible_repairs import pair
 from edit_localized_patterns import edit, evaluate
 from export_repair_spec import native_edges
 from native_stitch_indices import load_indexed_native
+from panel_shape_prior import load_models
 from prepare_recovered_drapes import record_json
 from trace_sparse_repairs import by_id
 
@@ -19,7 +20,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for name in ("records", "clean", "predictions", "chains", "dataset", "out"):
         ap.add_argument("--" + name, required=True, type=Path)
+    ap.add_argument("--shape-prior", type=Path)
     args = ap.parse_args()
+    shape = load_models(args.shape_prior)["conditional"] if args.shape_prior else None
     records, clean = by_id(args.records, 500), by_id(args.clean, 500)
     preds = by_id(args.predictions)
     chains = {
@@ -54,6 +57,8 @@ def main():
     if len(selected) != 12:
         raise ValueError("Fewer than twelve eligible designs")
     manifest = {"population": len(ids), "screened": screened, "selected": selected}
+    if args.shape_prior:
+        manifest["shape_prior_sha256"] = hashlib.sha256(args.shape_prior.read_bytes()).hexdigest()
     record_json(args.out / "selection.json", manifest)
     for gid in selected:
         stable_id = gid.split(":")[0]
@@ -76,7 +81,8 @@ def main():
                 raise ValueError("Unequal edit requests")
             deployed = {}
             outcome = evaluate(
-                records[gid], clean[gid], preds[gid]["text"], rows[gid], rule, deployed
+                records[gid], clean[gid], preds[gid]["text"], rows[gid], rule, deployed,
+                shape_lookup=shape,
             )
             if not outcome["clean_edit"]["propagated"]:
                 raise ValueError("Clean edit no longer reproduces")
