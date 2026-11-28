@@ -70,3 +70,26 @@ def test_free_receiving_line_preserves_bends_and_mass_center():
     np.testing.assert_array_equal(x[other], before[other])
     with pytest.raises(ValueError, match="free"):
         free_line_data(mesh, build_constraints(mesh, XPBDConfig(), [short[0]]), short)
+
+
+def test_free_line_warp_cpu_matches_numpy_on_bent_segments():
+    wp = pytest.importorskip("warp")
+    from sewable.pipeline.xpbd_warp import k_project_free_line
+
+    mesh, short, _, _ = strip_mesh(180, 25, "marked", 10, 0, 8)
+    cs = build_constraints(mesh, XPBDConfig())
+    ids, lengths, masses = free_line_data(mesh, cs, short)
+    bent = cs.x0.copy()
+    bent[ids, 0] *= 1.12
+    bent[ids, 1] += 0.02 * np.sin(40 * bent[ids, 0])
+    values = [
+        (bent, wp.vec3),
+        (cs.x0, wp.vec3),
+        (ids, wp.int32),
+        (lengths, wp.float32),
+        (masses, wp.float32),
+    ]
+    arrays = [wp.array(value, dtype=dtype, device="cpu") for value, dtype in values]
+    project_free_line(bent, (ids, lengths, masses), cs.x0)
+    wp.launch(k_project_free_line, 1, arrays, device="cpu")
+    np.testing.assert_allclose(arrays[0].numpy(), bent, atol=1e-7)

@@ -132,8 +132,11 @@ def endpoints(row, policy):
         "also_reference_editable": ok and measured is not None,
         "also_edited_mae_le_0.25_mm": ok and measured is not None and measured <= 0.25,
         "also_raw_edit_failed": ok and passed and not raw["propagated"],
+        "also_raw_and_clean_edits_propagated": common,
         "also_beats_propagated_raw_edit": common
         and measured < raw["edited_mae_mm"] - EPS,
+        "also_worse_than_propagated_raw_edit": common
+        and measured > raw["edited_mae_mm"] + EPS,
     }
 
 
@@ -167,6 +170,26 @@ def summarize(a):
                     "propagated" if r["edits"][policy]["propagated"] else "failed_edit"
                 )
         transitions["_to_".join(states)] += 1
+    matched = None
+    if a.matched_targets:
+        trace = json.loads(a.matched_targets.read_text())
+        selected = {
+            r["id"]
+            for r in trace["cases"]
+            if r["typed_and_numeric"] and r["clean_editable"]
+        }
+        if len(trace["cases"]) != trace["matched_target"] or len(
+            {r["id"] for r in trace["cases"]}
+        ) != len(trace["cases"]):
+            raise ValueError("Duplicate or missing gather targets")
+        keep = np.array([gid in selected for gid in ids])
+        matched = {
+            "n": int(keep.sum()),
+            "counts": {
+                arm: {k: int(v[keep].sum()) for k, v in flags.items()}
+                for arm, flags in vals.items()
+            },
+        }
     with a.out.open("x") as out:
         json.dump(
             {
@@ -174,6 +197,7 @@ def summarize(a):
                 "counts": counts,
                 "partner_model_minus": comparisons,
                 "model_transitions": transitions,
+                "correct_mixed_intent_and_editable_reference": matched,
             },
             out,
             indent=2,
@@ -205,5 +229,10 @@ if __name__ == "__main__":
     summary = sub.add_parser("summarize")
     for name in ("model", "length", "out"):
         summary.add_argument("--" + name, type=Path, required=True)
+    summary.add_argument(
+        "--matched-targets",
+        type=Path,
+        help="Same-gather trace produced by trace_mixed_intent_edits.py with the v1 model",
+    )
     args = parser.parse_args()
     (evaluate if args.action == "run" else summarize)(args)

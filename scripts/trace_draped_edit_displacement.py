@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from run_paired_drape import EDIT_ARMS, EDIT_METHODS
+from run_paired_drape import EDIT_METHODS
 from score_drape_cohort import paired
 from trace_draped_seams import extract_curves
 
@@ -60,12 +60,13 @@ def energy(x, y):
     return float(np.mean(np.sum(x * y, axis=1)))
 
 
-def case(study, gid, repeat=None, decompose=False):
+def case(study, gid, repeat=None, decompose=False, methods=EDIT_METHODS):
     sid = gid.split("__")[-1]
     base = study / "simulations" / sid
     curves, cache = {}, {}
     target = None
-    sources = [(arm, arm, base) for arm in EDIT_ARMS]
+    arms = [f"{method}_{delta}" for method in methods for delta in (0, 5)]
+    sources = [(arm, arm, base) for arm in arms]
     if repeat is not None:
         sources.extend((f"repeat_{n}", f"reference_{n}", repeat / sid) for n in (0, 5))
     for label, arm, folder in sources:
@@ -83,7 +84,7 @@ def case(study, gid, repeat=None, decompose=False):
             initial = json.loads((base / arm / "result.json").read_text())
             if (
                 initial["protocol"] != r["protocol"]
-                or mesh.resolve() == Path(initial["drape"]["final_mesh"]).resolve()
+                or (not initial.get("failure") and mesh.resolve() == Path(initial["drape"]["final_mesh"]).resolve())
             ):
                 raise ValueError(
                     "Expected independent simulations of identical reference inputs"
@@ -134,7 +135,7 @@ def case(study, gid, repeat=None, decompose=False):
         ref = repeated
         reference_label = "repeat_5"
     out["reference_motion_mm"] = float(np.linalg.norm(ref, axis=1).mean())
-    for method in EDIT_METHODS[1:]:
+    for method in methods[1:]:
         if method + "_5" not in aligned or method + "_0" not in aligned:
             continue
         delta = aligned[method + "_5"] - aligned[method + "_0"]
