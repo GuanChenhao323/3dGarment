@@ -8,10 +8,10 @@ from pathlib import Path
 from compare_visible_repairs import pair
 from edit_localized_patterns import edit, evaluate
 from export_repair_spec import native_edges
+from native_stitch_indices import load_indexed_native
 from prepare_recovered_drapes import record_json
 from trace_sparse_repairs import by_id
 
-from sewable.core.pattern import load_garmentcode
 from sewable.gen.schema import schema_violations, text_to_pattern
 
 
@@ -60,11 +60,11 @@ def main():
         batch, body, sid = stable_id.split("__")
         filename = f"{sid}_specification.json"
         native = json.loads((args.dataset / batch / body / sid / filename).read_text())
-        native_pattern = load_garmentcode(native)
+        _, indexed = load_indexed_native(native)
         ref = chains["model"][gid]
         key = pair(ref["long"], ref["short"])
         matches = [
-            i for i, s in enumerate(native_pattern.stitches) if pair(s.a, s.b) == key
+            i for i, s in indexed.items() if pair(s.a, s.b) == key
         ]
         if len(matches) != 1:
             raise ValueError("Edited seam has no unique native stitch")

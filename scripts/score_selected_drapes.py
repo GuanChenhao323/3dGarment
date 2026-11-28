@@ -6,9 +6,8 @@ from itertools import islice
 from pathlib import Path
 
 from compare_visible_repairs import pair
+from native_stitch_indices import load_indexed_native
 from trace_draped_seams import directed, get_curves
-
-from sewable.core.pattern import load_garmentcode
 
 
 def main():
@@ -31,8 +30,8 @@ def main():
         c = candidates[0]
         name = f"{sid}_specification.json"
         refpath = args.dataset / batch / body / sid / name
-        original = load_garmentcode(json.loads(refpath.read_text()))
-        indices = [i for i, s in enumerate(original.stitches) if pair(s.a, s.b) == key]
+        _, indexed = load_indexed_native(refpath)
+        indices = [i for i, s in indexed.items() if pair(s.a, s.b) == key]
         if len(indices) != 1:
             raise ValueError("Non-unique native stitch")
         stitch = indices[0]
@@ -41,8 +40,8 @@ def main():
         arm_results = {}
         for arm in ("raw", "model", "length"):
             path = args.study / sid / arm / name
-            p = load_garmentcode(json.loads(path.read_text()))
-            if pair(p.stitches[stitch].a, p.stitches[stitch].b) != key:
+            p, exported = load_indexed_native(path)
+            if pair(exported[stitch].a, exported[stitch].b) != key:
                 raise ValueError("Native stitch index changed during export")
             a, b = p.edge(tuple(c[1])).length(), p.edge(tuple(c[2])).length()
             residual = abs(a / (c[3] if c[0] == "gather" else 1) - b)

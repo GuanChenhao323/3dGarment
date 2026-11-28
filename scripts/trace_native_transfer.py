@@ -7,16 +7,15 @@ from pathlib import Path
 
 from calibrate_seam_residuals import relations, residual
 from compare_visible_repairs import pair
+from native_stitch_indices import load_indexed_native
 from trace_sparse_repairs import by_id
-
-from sewable.core.pattern import load_garmentcode
 
 
 def analyze(case, study, record):
     gid = case["id"]
     sid = gid.split("__")[-1]
     specs = {
-        arm: load_garmentcode(
+        arm: load_indexed_native(
             study / sid / arm / (sid + "_specification.json"), derive_flip=False
         )
         for arm in ("raw", "model", "length")
@@ -27,7 +26,7 @@ def analyze(case, study, record):
         i = s["native_stitch"]
         group = s["group"]
         tol_type = "gather" if group == "initially_passing_gather" else "seam_equal"
-        edges = [pair(p.stitches[i].a, p.stitches[i].b) for p in specs.values()]
+        edges = [pair(indexed[i].a, indexed[i].b) for _, indexed in specs.values()]
         if len(set(edges)) != 1:
             raise ValueError("Inconsistent native seam identities")
         k = edges[0]
@@ -36,7 +35,7 @@ def analyze(case, study, record):
             raise ValueError("Wrong native seam declaration")
         errors = {
             arm: abs(residual(k, [p.edge(edge).length() for edge in k], declaration)[1])
-            for arm, p in specs.items()
+            for arm, (p, _) in specs.items()
         }
         for comp in ("raw", "length"):
             r = {

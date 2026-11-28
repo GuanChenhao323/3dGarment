@@ -6,8 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-
-from sewable.core.pattern import load_garmentcode
+from native_stitch_indices import load_indexed_native
 
 
 def read_obj(path):
@@ -111,13 +110,13 @@ def main():
     native = json.loads(args.spec.read_text())
     if native["properties"]["units_in_meter"] != 100:
         raise ValueError("Expected native centimetres")
-    pattern = load_garmentcode(native)
+    _, indexed = load_indexed_native(native)
     sid = args.spec.name.removesuffix("_specification.json")
     record = json.loads((args.simulations / sid / "native/result.json").read_text())
     gid = record["protocol"]["id"]
     with args.traces.open() as f:
         trace = next(r for r in map(json.loads, f) if r["id"].split(":")[0] == gid)
-    index = {tuple(sorted((s.a, s.b))): i for i, s in enumerate(pattern.stitches)}
+    index = {tuple(sorted((s.a, s.b))): i for i, s in indexed.items()}
     if len(index) != len(native["pattern"]["stitches"]):
         raise ValueError("Stitch order or uniqueness mismatch")
     ref = get_curves(args.reference, sid, "native")

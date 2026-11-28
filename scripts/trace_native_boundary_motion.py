@@ -7,10 +7,10 @@ from pathlib import Path
 
 import numpy as np
 from compare_visible_repairs import pair
+from native_stitch_indices import load_indexed_native
 from score_drape_cohort import paired
 from trace_sparse_repairs import by_id
 
-from sewable.core.pattern import load_garmentcode
 from sewable.gen.schema import schema_violations, text_to_pattern
 
 
@@ -29,7 +29,7 @@ def case(cohort, designs, clean, entries):
     refs = [(s["native_stitch"], s["group"], s["arms"]) for s in cohort["seams"]]
     path = designs / sid
     pats = {
-        arm: load_garmentcode(
+        arm: load_indexed_native(
             path / arm / (sid + "_specification.json"), derive_flip=False
         )
         for arm in ("raw", "model", "length")
@@ -42,11 +42,11 @@ def case(cohort, designs, clean, entries):
         raise ValueError("Invalid clean pattern")
     rows = []
     for index, group, arms in refs:
-        ids = [pair(p.stitches[index].a, p.stitches[index].b) for p in pats.values()]
+        ids = [pair(indexed[index].a, indexed[index].b) for _, indexed in pats.values()]
         if len(set(ids)) != 1:
             raise ValueError("Native edge mapping changed")
         key = ids[0]
-        xy = {arm: points(p, key) for arm, p in pats.items()}
+        xy = {arm: points(p, key) for arm, (p, _) in pats.items()}
         ref = points(clean_pat, key)
         for comp in ("raw", "length"):
             r = entries[cohort["id"], index, comp]

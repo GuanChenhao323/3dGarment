@@ -7,10 +7,9 @@ from pathlib import Path
 
 import numpy as np
 from compare_visible_repairs import pair
+from native_stitch_indices import load_indexed_native
 from trace_draped_seams import directed, get_curves
 from trace_sparse_repairs import by_id
-
-from sewable.core.pattern import load_garmentcode
 
 ARMS = ("native", "raw", "model", "length")
 
@@ -36,7 +35,7 @@ def analyze_case(study, dataset, gid, trace):
     batch, body, sid = gid.split("__")
     base = study / "simulations"
     native = dataset / batch / body / sid / f"{sid}_specification.json"
-    pattern = load_garmentcode(json.loads(native.read_text()))
+    _, indexed = load_indexed_native(native)
     groups = {}
     for s in trace["seams"]:
         if s["truth"] == "gather" and s["before_status"] == "pass":
@@ -69,7 +68,7 @@ def analyze_case(study, dataset, gid, trace):
         alias = result.get("same_geometry_as")
         curves[arm] = curves[alias] if alias else get_curves(base, sid, arm)
     seen, seams = set(), []
-    for i, stitch in enumerate(pattern.stitches):
+    for i, stitch in indexed.items():
         key = pair(stitch.a, stitch.b)
         if key not in groups:
             continue
