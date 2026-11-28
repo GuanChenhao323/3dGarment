@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Inferring Seam Intent for Sewing-Pattern Repair and Editing}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\title{Inferring Seam Intent for Sewing-Pattern Repair and Editing}
+\author{Working manuscript}
+\date{Validation experiments, November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When two sewing edges have different lengths, shortening the longer edge can remove a drafting error or destroy an intended gather. We infer the relation governing each known stitch pair and use it to constrain repair and dimensional edits. We evaluate the resulting geometry against declarations recovered from the construction program. Across 500 sparsely perturbed validation garments, a learned graph yielded 228 accepted repairs that passed independent pattern checks, compared with 57 for a length rule operating in the same predicted context. On 324 garments containing gathers, the model passed both repair and matched edit tests on 100 garments, compared with 20 for the rule. Numeric intent accounted for much of the advantage over a supervised retrieval baseline. Correcting seam constraints also introduced measurable displacement along originally undisturbed pattern boundaries. Individual drapes show how seam arclength can improve while the sewn seam moves farther from its intended position.
+\end{abstract}
+
+\section{What should happen to unequal edges?}
+A gathered skirt joins a longer piece of fabric to a shorter waistband. Lengthening that waistband while preserving the fullness requires a corresponding change to the skirt edge. An ordinary seam with the same measured mismatch calls for a different edit. Even the two lengths and the identities of both edges can coincide across designs with different program declarations. In our sparse validation view, eleven distinct observations of this kind each required at least one classification error from any deterministic rule using only those features.
+
+Construction programs expose design choices during garment assembly. GarmentCode uses component interfaces to generate and manipulate parametric patterns, and GarmentCodeData pairs those designs with simulated drapes \cite{garmentcode,gcd}. PatternGSL predicts structured panel geometry, placement and stitch topology from images \cite{patterngsl}. We study the inverse question given the stitch pairing: which relation between the two lengths should survive a subsequent change? Recent work on automatic digital garment assembly predicts how panels connect cite{assembly}. We use the supplied connectivity to evaluate how each joined pair should respond to an edit. This question also arises during garment refitting. Dress Anyone penalizes mismatched seam boundaries during pattern optimization \cite{dressanyone}. PerfectTailor preserves local scaling by referring to an existing matched pattern and drape \cite{perfecttailor}. Our repair input contains a potentially corrupted pattern and a front rendering of the intended garment.
+
+\section{Program supervision and constrained repair}
+We recover declarations from garment construction programs and retain their references to panel edges. A fine-tuned Qwen3-VL-4B model receives a front image and a structured pattern description with measured stitch lengths. It generates constraints and quantities. For an equal seam with arclengths $L_a,L_b$ the nominal relation is $L_a=L_b$. Ease admits a directed interval for the additional length. A gather names the long side and a fullness factor $r$, with $L_{\rm long}=rL_{\rm short}$. The discrepancy after gathering, measured along the short seam line, is $|L_{\rm long}/r-L_{\rm short}|$. A type, a direction and a number together determine the corrective motion.
+
+The solver adjusts vertices and curve control points. A damped Gauss--Newton step handles length constraints alongside predicted mirror, dart and dimensional relations. The standard repair allows at most 5\,mm displacement per point. The independent checker evaluates structure, cut geometry and seams against the program graph. For ordinary and gathered seam-line residuals it passes values at or below 1\,mm and warns up to 3\,mm. We count an accepted repair when the solver accepts and each independent level passes or warns. All decoding failures and rejections remain in the denominator. For geometric evaluation an unsuccessful repair leaves the input in place.
+
+\section{Validation protocol}
+The results below use the v1 generator. The frozen evaluation of the final v2 generator and checkpoint 5250 is underway. We match the first 500 garments in frozen validation order across clean, broad and sparse input perturbations. All three views use known stitch pairs and the front image of the original garment. The sparse view selects each stitch with probability 0.1, selects at least one, and displaces an endpoint along its edge chord by a signed magnitude between 2 and 10\,mm. The broad view uses probability 0.5 and adds bounded 3\,mm coordinate noise. The program declaration stays fixed. The sparse sample contains 14,008 visible stitch pairs and 324 garments with a declared gather. Synthetic errors provide known before-and-after geometry for evaluating preservation.
+
+We use three comparisons. The length rule predicts equality within 1\,mm, ease up to a long-to-short ratio of 1.10, and gathering above that ratio. An equality control always requests equal lengths. Both reuse the other relations and quantities in the predicted graph. A supervised retrieval control uses the panel/edge identifiers, signed log length ratio and log geometric mean length. It retrieves up to 15 distinct training designs per stitch, votes on type and direction, and takes the conditional median numeric parameter. The retrieval index was fitted on 211,374 mixed-view training records with validation design IDs excluded. All visible validation keys had training coverage. In the retrieval intervention we supply the same program-declared non-seam context to both predictors to isolate the seam relations.
+
+\section{Which predictions matter downstream?}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Full predicted context & Model & Length rule & All equal\\
+\midrule
+Accepted repair, all garments (500) & 228 & 57 & 99\\
+Accepted repair, garments with gathers (324) & 108 & 22 & 0\\
+Edit propagates, garments with gathers (324) & 100 & 21 & 0\\
+Both endpoints on the same garment (324) & 100 & 20 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the edit test, we select the first visible declared gather in canonical pair order and give every method the same short edge. Starting from the same input, one edit requests its measured length and a second adds 5\,mm. Each solve must reach its requested dimension within 0.1\,mm and satisfy the independent checks. We require the long-side change divided by the declared factor to be within 1\,mm of 5\,mm. This tests a specified editing target with a paired zero-change control. Among the 324 eligible garments, 80 passed both repair and edit only with the model and none only with the length rule. The difference was 24.7 percentage points (95\% paired garment bootstrap interval, 20.1--29.3). These endpoints evaluate two operations from the same input.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Visible seam predictions in shared declared context & Repair passes / 500 & Gathers rescued / 410\\
+\midrule
+Retrieval & 165 & 23\\
+Retrieval with model parameters on agreeing seams & 204 & 58\\
+Model with retrieval parameters on agreeing seams & 178 & 24\\
+Model & 229 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the sparse view the retrieval model correctly typed 13,749 visible seams and the learned graph correctly typed 13,880, a difference of 0.94 percentage points (95\% garment bootstrap interval, 0.62--1.30). Their whole-garment repair difference was 12.8 points (9.8--16.0). We exchanged 2,360 differing numeric values on 330 garments where both predictors agreed on the seam type and long side. Giving the retrieval predictions the model's parameters gained 39 whole-garment passes. The reverse exchange cost the model 51. This isolates the effect of numeric predictions within the agreed relations.
+
+\section{Repair feasibility and design preservation}
+The standard model solve rejected 168 garments for exceeding the movement budget. We retry these cases with a displacement disk around each original point, explicitly optimizing predicted constraint residuals under the same 5\,mm cap. We polish candidates with the original solver, remeasure every displacement relative to the original input and check for newly degenerate edges. Selection uses candidate feasibility under the predicted graph. Independent program checks supply the outcome after selection. The retry adds 54 whole-garment passes for the model, 10 for the length rule and 29 for equality, giving 282, 67 and 128 passes respectively.
+
+Feasibility and preservation measure different properties. We sample each input edge at four fixed parameter values and compare corresponding positions to the paired clean encoding in panel coordinates. Of 138,268 sampled positions, 9,871 had changed under the sparse input corruption. On these positions the mean error fell from 3.386\,mm before repair to 2.976\,mm after standard repair and 2.699\,mm after the budget retry. Meanwhile 3,808 originally unchanged positions moved more than 1\,mm under standard repair, rising to 5,748 with the retry. Equal weighting across garments gives mean boundary errors of 0.269, 0.378 and 0.408\,mm respectively. The extra motion outside the corrupted region motivates a local correction objective. In a separate sequential test on the same 324 garments, we applied the edit to the accepted model repair while keeping the requested absolute short-edge lengths fixed across solvers. The standard solve passed both stages on 103 garments and the bounded retry passed both on 131.
+
+\section{From repaired edges to the draped seam}
+We return accepted edges to the native panel coordinates and retain placement, sewing order and attachments. We run the GarmentCodeData simulator on its default body with the release's batch settings. A four-panel skirt control reached equilibrium after 1,042 frames with zero final body and self-collisions. Its published simulation reports 1,032 frames and zero collisions. The bidirectional mean surface distances were 3.079 and 3.113\,mm in the body frame. We also reconstruct individual seam paths from labeled vertices and measure their 3D arclength and bidirectional point-to-curve distance to an independently simulated native pattern.
+
+In two cases selected for a disagreement about an initially failing equal seam, the model repaired the 2D seam. In the first, absolute draped seam arclength error fell from 2.80 to 1.76\,mm while position error rose from 4.38 to 7.33\,mm. In the second, both errors fell, from 0.86 to 0.18\,mm and from 1.96 to 1.33\,mm respectively. A repeat on a separate pilot garment moved the native seam itself by 0.83\,mm on average. Case selection and simulation variation limit the inference to these traced mechanisms.
+
+Across seven preselected cases of disagreement in 2D, six yielded comparable draped seams in both repair arms. The arm favored by the 2D program check had lower seam position error in three and lower arclength error in two. The seventh case passed the targeted seam check with the length rule, but its modified front skirt panel produced degenerate triangles during native meshing. This failure is part of the seven-case denominator.
+
+A second study selected three newly feasible model repairs from the first dataset batch before measuring their drapes. All three reduced the targeted equal-seam discrepancy to under 0.01 mm. For two, the draped seam moved closer to the native reference in both position and arclength. For the third, the 2D discrepancy fell from 5.99 mm to under 0.01 mm while position error rose from 5.10 to 5.46 mm and arclength error from 0.34 to 1.35 mm.
+
+The evidence presently supports prescribed-target editing and 2D repair on known stitch topology with familiar edge identifiers. The front render, program family and synthetic corruption model define this validation setting. Generalization to unfamiliar construction, population-level improvements in drape and preservation during physical sewing require separate evidence.
+
+\begin{thebibliography}{9}
+\bibitem{garmentcode} M. Korosteleva and O. Sorkine-Hornung. \href{https://igl.ethz.ch/projects/garmentcode/}{GarmentCode: Programming Parametric Sewing Patterns}. SIGGRAPH Asia, 2023.
+\bibitem{gcd} M. Korosteleva et al. \href{https://igl.ethz.ch/projects/GarmentCodeData/}{GarmentCodeData: A Dataset of 3D Made-to-Measure Garments With Sewing Patterns}. ECCV, 2024.
+\bibitem{patterngsl} Z. Li et al. \href{https://lagrangeli.github.io/PatternGSL/}{PatternGSL: A Structured Specification Language for Template-Free and Simulation-Ready 3D Garments}. SIGGRAPH, 2026.
+\bibitem{dressanyone} H.-Y. Chen et al. \href{https://igl.ethz.ch/projects/dress_anyone/}{Dress Anyone: Automatic Physically-Based Garment Pattern Refitting}. SCA, 2025.
+\bibitem{perfecttailor} A. Qi and T. Igarashi. \href{https://arxiv.org/abs/2312.08386}{PerfectTailor: Scale-Preserving 2-D Pattern Adjustment Driven by 3-D Garment Editing}. IEEE Computer Graphics and Applications.
+\bibitem{assembly} A. Rodriguez. \href{https://arxiv.org/abs/2610.20651}{Towards Automatic Digital Garment Assembly}. arXiv:2610.20651, 2026.
+\end{thebibliography}
+\end{document}

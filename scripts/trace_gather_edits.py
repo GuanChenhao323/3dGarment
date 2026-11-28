@@ -1,15 +1,65 @@
 """Measure how an edit to the short side of a gather propagates through each inferred graph."""
 
 import argparse
-from itertools import islice
 import json
+from itertools import islice
 from pathlib import Path
 
-from compare_visible_repairs import full_prediction, pair, require_topology, substituted_target
+from compare_visible_repairs import (
+    full_prediction,
+    pair,
+    require_topology,
+    substituted_target,
+)
+
 from sewable.check import check_pattern
 from sewable.gen.schema import schema_violations, text_to_pattern
 from sewable.solver import SolverConfig, accepted
+from sewable.solver.accept import displacement_stats
 from sewable.solver.edit import apply_edit
+
+
+def measure_edit(arm_pattern, g, oracle, short, long, ratio, base, original=None, trial=None):
+    if trial is None:
+        trial = {}
+    quantity = "experiment_short_gather_edge"
+    if quantity in g.quantities:
+        raise ValueError("Requested edit quantity collides with a source name")
+    for delta in (0, 5):
+        edit = {
+            "kind": "dimension",
+            "quantity": quantity,
+            "value": base + delta,
+            "soft": False,
+            "define": {"kind": "edge_length", "refs": [short]},
+        }
+        r = apply_edit(arm_pattern, g, edit, SolverConfig(max_move_mm=5.0, move_budget="fail"))
+        a = r.pattern.edge(tuple(long)).length()
+        b = r.pattern.edge(tuple(short)).length()
+        grades = check_pattern(r.pattern, oracle).to_json()["summary"]
+        levels = {k: grades[k]["status"] for k in ("T0", "T1", "T2")}
+        joint = (
+            accepted(r)
+            and abs(b - base - delta) <= 0.1
+            and all(x in ("pass", "warn") for x in levels.values())
+        )
+        trial[str(delta)] = {
+            "accepted": bool(accepted(r)),
+            "reason": r.reason,
+            "joint": bool(joint),
+            "independent_levels": levels,
+            "short_mm": b,
+            "long_mm": a,
+            "program_residual_mm": abs(a / ratio - b),
+            "budget_mm": r.diagnostics["edit"]["budget_mm"],
+        }
+        if original is not None:
+            trial[str(delta)]["total_max_move_mm"] = displacement_stats(r, original=original)["max_mm"]
+    trial["propagation_error_mm"] = abs((trial["5"]["long_mm"] - trial["0"]["long_mm"]) / ratio - 5)
+    trial["propagated"] = bool(
+        trial["0"]["joint"] and trial["5"]["joint"] and trial["propagation_error_mm"] <= 1.0
+    )
+    return trial
 
 
 def run_case(record, arms, full_rules=None):
@@ -58,41 +108,7 @@ def run_case(record, arms, full_rules=None):
                 if use_full:
                     require_topology(p, decoded)
                     arm_pattern = decoded
-            quantity = "experiment_short_gather_edge"
-            if quantity in g.quantities:
-                raise ValueError("Requested edit quantity collides with a source name")
-            for delta in (0, 5):
-                edit = {
-                    "kind": "dimension",
-                    "quantity": quantity,
-                    "value": base + delta,
-                    "soft": False,
-                    "define": {"kind": "edge_length", "refs": [short]},
-                }
-                r = apply_edit(arm_pattern, g, edit, SolverConfig(max_move_mm=5.0, move_budget="fail"))
-                a = r.pattern.edge(tuple(long)).length()
-                b = r.pattern.edge(tuple(short)).length()
-                grades = check_pattern(r.pattern, oracle).to_json()["summary"]
-                levels = {k: grades[k]["status"] for k in ("T0", "T1", "T2")}
-                joint = (
-                    accepted(r)
-                    and abs(b - base - delta) <= 0.1
-                    and all(x in ("pass", "warn") for x in levels.values())
-                )
-                trial[str(delta)] = {
-                    "accepted": bool(accepted(r)),
-                    "reason": r.reason,
-                    "joint": bool(joint),
-                    "independent_levels": levels,
-                    "short_mm": b,
-                    "long_mm": a,
-                    "program_residual_mm": abs(a / ratio - b),
-                    "budget_mm": r.diagnostics["edit"]["budget_mm"],
-                }
-            trial["propagation_error_mm"] = abs((trial["5"]["long_mm"] - trial["0"]["long_mm"]) / ratio - 5)
-            trial["propagated"] = bool(
-                trial["0"]["joint"] and trial["5"]["joint"] and trial["propagation_error_mm"] <= 1.0
-            )
+            measure_edit(arm_pattern, g, oracle, short, long, ratio, base, trial=trial)
         except (KeyError, ValueError, TypeError, IndexError, ArithmeticError, RuntimeError) as e:
             trial.update(failure=str(e), propagated=False)
     return record_out

@@ -5,20 +5,20 @@ the specified pinned checkout. Temporary inputs and outputs live under --out.
 """
 
 import argparse
-from contextlib import contextmanager
 import csv
 import fcntl
 import hashlib
 import io
-from itertools import islice
 import json
 import os
-from pathlib import Path
-from statistics import median
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import time
+from contextlib import contextmanager
+from itertools import islice
+from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
 
 
 def digest(path):
@@ -41,7 +41,7 @@ def gpu_readings():
 
 
 @contextmanager
-def select_card():
+def select_card(min_free_gib=56):
     while True:
         readings = []
         for i in range(4):
@@ -55,7 +55,7 @@ def select_card():
             values = [r[uid] for r in readings]
             utils = [v[3] for v in values]
             idle = all(v[2] < 1000 and v[3] <= 5 for v in values)
-            if min(v[1] for v in values) >= 56 * 1024 and median(utils) <= 35 and max(utils) <= 75:
+            if min(v[1] for v in values) >= min_free_gib * 1024 and median(utils) <= 35 and max(utils) <= 75:
                 candidates.append((not idle, median(utils), idx, uid))
         for shared, _, idx, uid in sorted(candidates):
             claim = Path.home() / "cache" / f"card_{idx}.claim"
@@ -81,14 +81,23 @@ def verified_predictions(path, ids):
 
 def cap_and_run(script):
     import runpy
+
     import torch
 
     if torch.cuda.device_count() != 1:
         raise RuntimeError("Expected one visible GPU")
-    total = torch.cuda.get_device_properties(0).total_memory
-    torch.cuda.set_per_process_memory_fraction(min(1.0, 24 * 1024**3 / total), 0)
+    free, total = torch.cuda.mem_get_info(0)
+    cap = min(int(os.environ["GARMENT_CAP_GIB"]) * 1024**3, free - 20 * 1024**3)
+    if cap <= 0:
+        raise SystemExit(75)
+    torch.cuda.set_per_process_memory_fraction(cap / total, 0)
+    print(f"CUDA allocator cap {cap / 1024**3:.2f} GiB, initially free {free / 1024**3:.2f} GiB", flush=True)
     sys.argv = [script, *sys.argv[3:]]
-    runpy.run_path(script, run_name="__main__")
+    try:
+        runpy.run_path(script, run_name="__main__")
+    except torch.OutOfMemoryError as exc:
+        print(str(exc), flush=True)
+        raise SystemExit(75) from exc
     print("Peak CUDA reserved GiB", torch.cuda.max_memory_reserved(0) / 1024**3, flush=True)
 
 
@@ -138,13 +147,8 @@ def run(args):
                 stage = Path(td)
                 shard = stage / "input.jsonl"
                 shard.write_text("".join(lines))
-                with select_card() as (uid, shared):
-                    env = dict(os.environ, CUDA_VISIBLE_DEVICES=uid)
-                    then = time.monotonic()
-                    print(
-                        f"Starting rows {start + 1}..{start + len(lines)} on {uid}, shared={shared}",
-                        flush=True,
-                    )
+                for attempt, (cap, min_free) in enumerate(((48, 56), (56, 60), (60, 64))):
+                    output = stage / f"outputs-{attempt}"
                     cmd = [
                         sys.executable,
                         str(Path(__file__).resolve()),
@@ -157,16 +161,29 @@ def run(args):
                         "--adapter",
                         str(args.adapter),
                         "--out",
-                        str(stage / "outputs"),
+                        str(output),
                         "--limit",
                         str(len(lines)),
                         "--batch-size",
                         str(args.batch_size),
                     ]
-                    subprocess.run(cmd, cwd=repo, env=env, check=True)
-                    spent = time.monotonic() - then
-                verified_predictions(stage / "outputs/raw.jsonl", batch_ids)
-                (stage / "outputs").rename(dest)
+                    with select_card(min_free) as (uid, shared):
+                        env = dict(os.environ, CUDA_VISIBLE_DEVICES=uid, GARMENT_CAP_GIB=str(cap))
+                        then = time.monotonic()
+                        print(
+                            f"Starting rows {start + 1}..{start + len(lines)} on {uid}, shared={shared}, attempt={attempt + 1}",
+                            flush=True,
+                        )
+                        proc = subprocess.run(cmd, cwd=repo, env=env, check=False)
+                        spent = time.monotonic() - then
+                    if proc.returncode == 0:
+                        verified_predictions(output / "raw.jsonl", batch_ids)
+                        output.rename(dest)
+                        break
+                    if proc.returncode != 75 or attempt == 2:
+                        proc.check_returncode()
+                    if shared:
+                        time.sleep(spent)
             if shared and start + len(lines) < len(records):
                 time.sleep(spent)
         predictions.extend(verified_predictions(dest / "raw.jsonl", batch_ids))
