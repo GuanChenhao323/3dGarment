@@ -4,6 +4,35 @@ from scripts.condition_gather_edit import dimension, response_targets
 from sewable.solver.fixtures import bodice_ease_case
 
 
+def test_joint_field_uses_both_displacements_from_repaired_garment():
+    p, graph = bodice_ease_case()
+    short, long, query, companion = (
+        ("front", 0),
+        ("back", 0),
+        ("front", 2),
+        ("front", 4),
+    )
+    extra = dimension("query", query, p.edge(query).length() - 4)
+    out, _ = response_targets(
+        p,
+        graph,
+        None,
+        {companion: 0.25},
+        extra,
+        short,
+        long,
+        False,
+        primary_slopes={companion: 0.6},
+        primary_length=p.edge(short).length() + 5,
+    )
+    result = next(
+        c
+        for c in out.by_type("dimension")
+        if c.args["quantity"].startswith("training_response_edge_")
+    )
+    assert result.args["value"] == pytest.approx(p.edge(companion).length() + 2)
+
+
 @pytest.mark.parametrize(
     "adapt,partner_supported,expected",
     [(True, True, 0.08), (False, True, 0.03), (True, False, 0.03)],

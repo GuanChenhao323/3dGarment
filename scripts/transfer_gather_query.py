@@ -96,7 +96,9 @@ def train_neighbors(train, heldout, targets):
     return best, len(seen)
 
 
-def response_bank(dataset, gid, short, long, *, query=None, all_feasible=False):
+def response_bank(
+    dataset, gid, short, long, *, query=None, all_feasible=False, primary_response=False
+):
     batch, shape, sid = gid.split("__")
     root = dataset / batch / shape / sid
     bp = root / (sid + "_body_measurements.yaml")
@@ -191,6 +193,13 @@ def response_bank(dataset, gid, short, long, *, query=None, all_feasible=False):
         centered = np.asarray(fields) - np.mean(fields, axis=0)
         x = centered[:, idx]
         slope = (x @ centered) / (x @ x + len(x) / 12)
+        if primary_response:
+            means = np.mean(fields, axis=0)
+            # Each donor intervention requests +5 mm on the primary edge at fixed fullness.
+            primary = (means - slope * means[idx]) / goal[0]
+            return dict(
+                zip(order, zip(primary, slope, strict=True), strict=True)
+            ), counts
         return dict(zip(order, slope, strict=True)), counts
     return {
         k: float(v / max(spread))

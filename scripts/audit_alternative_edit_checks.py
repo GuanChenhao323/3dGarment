@@ -63,7 +63,7 @@ def run(a):
         for arm in ("A", "B"):
             native = in_encoded_order(raw, a.study / sid / arm / spec)
             baseline["native_" + arm] = failures(native, graph)
-        policy = a.fields / sid / "transfer_ease"
+        policy = a.fields / sid / a.policy
         scores = json.loads((policy / "results.json").read_text())
         for method in ("attributed", "length"):
             for arm, control in zip(("A", "B"), scores["controls"], strict=True):
@@ -86,4 +86,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("clean", "sparse", "study", "fields", "out"):
         p.add_argument("--" + key, type=Path, required=True)
+    p.add_argument("--policy", default="transfer_ease")
     run(p.parse_args())

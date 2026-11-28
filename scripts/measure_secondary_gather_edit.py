@@ -104,6 +104,8 @@ def applied(
     baseline=None,
     slopes=None,
     adapt_ease=False,
+    primary_slopes=None,
+    regular_panels=(),
 ):
     cfg = SolverConfig(max_move_mm=5.0, move_budget="fail")
     if extra is not None:
@@ -111,7 +113,7 @@ def applied(
         _, g, _, _ = prepare_edit(p, g, extra, cfg)
     p, g, cfg, info = prepare_edit(p, g, request, cfg)
     changed = []
-    if slopes and extra is not None:
+    if (slopes or regular_panels) and extra is not None:
         g, changed = response_targets(
             p,
             g,
@@ -121,6 +123,9 @@ def applied(
             tuple(request["define"]["refs"][0]),
             long,
             adapt_ease,
+            primary_slopes=primary_slopes,
+            primary_length=request["value"],
+            regular_panels=regular_panels,
         )
     used = False
     if priors is not None:
@@ -216,6 +221,9 @@ def evaluate(
     response_slopes=None,
     adapt_ease=False,
     revised_model_factors=False,
+    primary_slopes=None,
+    regular_panels=(),
+    repair_prediction=None,
 ):
     sparse, clean, pred = records
     target = x["request"]
@@ -299,7 +307,13 @@ def evaluate(
     attributed, _ = lookup(obj, model, prior, "attributed")
     for rule in ("model", "length"):
         p, g = decode(json.dumps(full_prediction(pred, obj["stitches"], rule)), geom)
-        start, _ = repair(geom, pred, rule, attributed, bands)
+        start, _ = repair(
+            geom,
+            pred if repair_prediction is None else repair_prediction,
+            rule,
+            attributed,
+            bands,
+        )
         arms["attributed" if rule == "model" else "length"] = (start, g)
     results = {}
     for method, (p, g) in arms.items():
@@ -333,6 +347,8 @@ def evaluate(
                             else None,
                             response_slopes,
                             adapt_ease,
+                            primary_slopes,
+                            regular_panels,
                         )
                         info.update(
                             short_error_mm=abs(q.edge(short).length() - ask["value"]),

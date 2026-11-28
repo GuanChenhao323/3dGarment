@@ -361,7 +361,15 @@ if __name__ == "__main__":
     p.add_argument(
         "--field-policy",
         default="transfer_ease",
-        choices=("static_fixed", "static_ease", "transfer_fixed", "transfer_ease"),
+        choices=(
+            "static_fixed",
+            "static_ease",
+            "transfer_fixed",
+            "transfer_ease",
+            "joint_response_ease",
+            "anchored_secondary_ease",
+            "regular_only_ease",
+        ),
     )
     a = p.parse_args()
     if bool(a.baseline_study) != bool(a.field_study):

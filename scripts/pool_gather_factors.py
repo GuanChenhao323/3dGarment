@@ -19,6 +19,49 @@ from sewable.gen.schema import text_to_pattern
 from sewable.gen.train import target_of
 
 
+def leave_one_out(obj, sides):
+    groups = defaultdict(list)
+    counts = Counter()
+    for index, c in enumerate(obj["constraints"]):
+        if (
+            not isinstance(c, list)
+            or len(c) < 3
+            or c[0] not in ("seam_equal", "ease", "gather")
+        ):
+            continue
+        key = pair(c[1], c[2])
+        counts[key] += 1
+        if c[0] == "gather" and len(c) == 4 and key in sides:
+            la, lb = sides[key] if tuple(c[1]) == key[0] else sides[key][::-1]
+            if min(la, lb) > 0 and isfinite(la / lb):
+                groups[c[3]].append((index, key, la, lb))
+    changes = []
+    for old, entries in groups.items():
+        unique = [item for item in entries if counts[item[1]] == 1]
+        for index, key, _, _ in unique:
+            peers = [
+                (la, lb) for _, other, la, lb in unique if set(key).isdisjoint(other)
+            ]
+            if len(peers) < 2:
+                continue
+            new = round(median(la / lb for la, lb in peers), 3)
+            if new < 1.10 or new == old:
+                continue
+            votes = sum(abs(la / new - lb) <= 1 for la, lb in peers)
+            if votes >= 2 and votes * 2 > len(peers):
+                obj["constraints"][index][3] = new
+                changes.append(
+                    {
+                        "row": index,
+                        "old": old,
+                        "new": new,
+                        "support": votes,
+                        "peers": len(peers),
+                    }
+                )
+    return changes
+
+
 def refine(record, prediction, policy="majority"):
     try:
         obj = json.loads(prediction)
@@ -27,6 +70,9 @@ def refine(record, prediction, policy="majority"):
     if not isinstance(obj, dict) or not isinstance(obj.get("constraints"), list):
         return prediction, []
     sides = lengths(record)
+    if policy == "leave_one_out":
+        changes = leave_one_out(obj, sides)
+        return (json.dumps(obj) if changes else prediction), changes
     stitches = json.loads(record["geometry_text"])["stitches"]
     used = Counter(tuple(e) for stitch in stitches for e in stitch[:2])
     groups = defaultdict(list)
@@ -140,6 +186,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("records", "predictions", "out"):
         p.add_argument("--" + key, type=Path, required=True)
-    p.add_argument("--policy", choices=("majority", "localized"), default="majority")
+    p.add_argument(
+        "--policy",
+        choices=("majority", "localized", "leave_one_out"),
+        default="majority",
+    )
     p.add_argument("--limit", type=int, default=500)
     run(p.parse_args())

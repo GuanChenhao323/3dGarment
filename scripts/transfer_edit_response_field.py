@@ -21,7 +21,9 @@ def read_lengths(path):
     }
 
 
-def predict(dataset, gid, inputs, bank, manifest, short, long, held):
+def predict(
+    dataset, gid, inputs, bank, manifest, short, long, held, *, primary_response=False
+):
     if bank["id"] != gid or [d["id"] for d in bank["donors"]] != [
         entry[1] for entry in manifest.get(gid, [])
     ]:
@@ -51,13 +53,14 @@ def predict(dataset, gid, inputs, bank, manifest, short, long, held):
                 long,
                 query=query,
                 all_feasible=bank.get("all_feasible", False),
+                primary_response=primary_response,
             )
         except DRAFT_ERRORS as err:
             donors.append({"id": donor, "error": str(err)})
             continue
         for k, value in field.items():
             if k[0] in matches:
-                slopes[k].append(float(value))
+                slopes[k].append(value)
         donors.append({"id": donor, "estimates": len(field), **diag})
     return slopes, donors
 

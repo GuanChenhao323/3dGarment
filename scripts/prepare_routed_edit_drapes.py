@@ -12,7 +12,7 @@ from edit_localized_patterns import edit
 from export_repair_spec import native_edges
 from native_stitch_indices import load_indexed_native
 from paired_panel_prior import lookup, read_pairs
-from panel_shape_prior import load_models
+from panel_shape_prior import load_models, topology
 from prepare_recovered_drapes import record_json
 from repair_with_seam_evidence import repair
 from score_repair_geometry import samples, score
@@ -60,9 +60,22 @@ def run(a):
             raise ValueError("Excluded ID outside the gather population")
         remaining = [gid for gid in ids if gid.split(":")[0] not in excluded]
         seed = "native-edit-response-replication-v1/"
+        conditional = None
+        if a.regular_receivers:
+            supported = set(json.loads(a.regular_receivers.read_text())["supported"])
+            conditional = [
+                gid
+                for gid in remaining
+                if any(
+                    p["name"] == chains[gid]["short"][0] and topology(p) in supported
+                    for p in json.loads(records[gid]["geometry_text"])["panels"]
+                )
+            ]
+            seed = "regular-receiver-confirmation-v1/"
         selected, screened = [], []
         for gid in sorted(
-            remaining, key=lambda g: hashlib.sha256((seed + g).encode()).digest()
+            remaining if conditional is None else conditional,
+            key=lambda g: hashlib.sha256((seed + g).encode()).digest(),
         ):
             rec = clean[gid]
             p, g, issues = text_to_pattern(
@@ -75,9 +88,9 @@ def run(a):
             screened.append({"id": gid, "reference_edit_passes": trial["propagated"]})
             if trial["propagated"]:
                 selected.append(gid)
-            if len(selected) == 12:
+            if conditional is None and len(selected) == 12:
                 break
-        if len(selected) != 12:
+        if conditional is None and len(selected) != 12:
             raise ValueError("Fewer than twelve disjoint eligible designs")
         manifest = {
             "population": len(ids),
@@ -85,6 +98,16 @@ def run(a):
             "selection_rule": seed,
             "screened": screened,
             "remaining": len(remaining),
+            **(
+                {
+                    "eligible_by_input": conditional,
+                    "regular_prior_sha256": hashlib.sha256(
+                        a.regular_receivers.read_bytes()
+                    ).hexdigest(),
+                }
+                if conditional is not None
+                else {}
+            ),
         }
     if a.reference_roster:
         source = json.loads(a.reference_roster.read_text())
@@ -244,4 +267,8 @@ if __name__ == "__main__":
         type=Path,
         help="Hash-rank a new clean-editable cohort after excluding these prior rosters",
     )
-    run(parser.parse_args())
+    parser.add_argument("--regular-receivers", type=Path)
+    args = parser.parse_args()
+    if args.regular_receivers and not args.replication_exclude:
+        parser.error("--regular-receivers requires the previous rosters")
+    run(args)
