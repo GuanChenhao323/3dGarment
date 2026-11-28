@@ -243,3 +243,35 @@ values at 0.01 rounding.
 **Scope.** The `too_long` drops are the largest garments: constrained arms 4 of 486 (median 24 panels / 72 stitches),
 geometry-only 33 (median 24 panels / 68 stitches, smallest 18 / 55). Training build: 86 of 10,995 garments dropped
 (constrained), 646 (geometry-only).
+
+### Frozen v2 source agreement and hidden length damage
+
+Use the same 500 designs and the intact unrounded harvest for all four generation arms. The source audit checks each garment's full-match counts against the pinned grader. It measures the declared relation on the unrounded outline, its encoded clean counterpart, and the supplied input. The geometry baseline uses the deployed 1 mm equality band and 1.10 gather threshold.
+
+```bash
+root="$HOME/sim_outputs/gen_v2_val"
+data="$HOME/sim_outputs/sft"
+out="$root/frozen_source_fidelity"
+mkdir -p "$out"
+for arm in clean pert sparse ckpt5250_pert; do
+    test -f "$root/$arm/complete" || continue
+    python scripts/score_frozen_source_fidelity.py \
+        --arm "$root/$arm" --clean "$root/clean" \
+        --rules "$root/val_rules/selected.jsonl" --out "$out/$arm.json"
+done
+for view in len sparse pert; do
+    for method in attributed own; do
+        prefix=shape
+        if [ "$method" = own ]; then prefix=own; fi
+        python scripts/measure_oracle_damage_visibility.py \
+            --clean "$data/freeze_v2_len/sft.val.jsonl" \
+            --view "$data/freeze_v2_$view/sft.val.jsonl" \
+            --clean-audit "$out/clean.json" --shape-method "$method" \
+            --prior "$root/panel_shape_prior/clean16000.npz" \
+            --pairs "$root/panel_shape_prior/sewn_partner/pairs.npz" \
+            --out "$out/${prefix}_visibility_$view.json"
+    done
+done
+```
+
+Length damage means at least one side differs from its own clean encoded length by more than 3 mm. The consistency stratum requires both native and encoded clean seam-line residuals within 3 mm. The declaration is available only to the evaluator. Each shape proposal uses input panel geometry and visible stitch topology. Sample each of the two edges at five parameters including the endpoints. Shared geometric points count once per occurrence, so report these as seam samples. A restored length meets the 3 mm tolerance on both sides.
