@@ -11,6 +11,7 @@ import yaml
 from assets.bodies.body_params import BodyParameters
 from calibrate_seam_residuals import training_bands
 from compare_visible_repairs import full_prediction
+from condition_gather_edit import dimension, response_targets
 from paired_panel_prior import lookup, read_pairs
 from panel_shape_prior import load_models
 from panel_shape_prior import topology as panel_key
@@ -36,16 +37,6 @@ from sewable.solver import SolverConfig, accepted, solve
 from sewable.solver.accept import displacement_stats
 from sewable.solver.edit import prepare_edit
 from sewable.solver.solve import _degenerate_edges
-
-
-def dimension(name, ref, value):
-    return {
-        "kind": "dimension",
-        "quantity": name,
-        "value": float(value),
-        "soft": False,
-        "define": {"kind": "edge_length", "refs": [ref]},
-    }
 
 
 def shape_initial(p, g, request, extra, long, priors, budget):
@@ -102,12 +93,35 @@ def shape_initial(p, g, request, extra, long, priors, budget):
     return q
 
 
-def applied(p, g, oracle, request, extra, long=None, priors=None):
+def applied(
+    p,
+    g,
+    oracle,
+    request,
+    extra,
+    long=None,
+    priors=None,
+    baseline=None,
+    slopes=None,
+    adapt_ease=False,
+):
     cfg = SolverConfig(max_move_mm=5.0, move_budget="fail")
     if extra is not None:
         # Keep exactly the movement budget associated with the primary request.
         _, g, _, _ = prepare_edit(p, g, extra, cfg)
     p, g, cfg, info = prepare_edit(p, g, request, cfg)
+    changed = []
+    if slopes and extra is not None:
+        g, changed = response_targets(
+            p,
+            g,
+            baseline,
+            slopes,
+            extra,
+            tuple(request["define"]["refs"][0]),
+            long,
+            adapt_ease,
+        )
     used = False
     if priors is not None:
         q = shape_initial(p, g, request, extra, long, priors, cfg.max_move_mm)
@@ -134,13 +148,14 @@ def applied(p, g, oracle, request, extra, long=None, priors=None):
         "accepted": bool(accepted(r)),
         "shape_initialization_used": bool(used),
         "budget_mm": info["budget_mm"],
+        **({"adapted_ease": changed} if slopes and extra is not None else {}),
         "checks": all(
             checks[t]["status"] in ("pass", "warn") for t in ("T0", "T1", "T2")
         ),
     }
 
 
-def source_variants(x, dataset):
+def source_variants(x, dataset, *, include_graphs=False):
     batch, shape, sid = x["id"].split("__")
     root = dataset / batch / shape / sid
     design = yaml.safe_load((root / (sid + "_design_params.yaml")).read_text())[
@@ -175,7 +190,7 @@ def source_variants(x, dataset):
                 or abs(p.edge(short).length() - s["short_lengths_mm"][i]) > 1e-5
             ):
                 raise ValueError("Source intervention replay differs")
-            pair.append(p)
+            pair.append((p, g) if include_graphs else p)
         variants[s["controls"]] = pair
     return variants
 
@@ -198,6 +213,8 @@ def evaluate(
     transferred=None,
     shape=False,
     deployed=None,
+    response_slopes=None,
+    adapt_ease=False,
 ):
     sparse, clean, pred = records
     target = x["request"]
@@ -310,6 +327,11 @@ def evaluate(
                             else None,
                             long,
                             panel_priors,
+                            cache[(delta, None)][2]
+                            if multiple and response_slopes
+                            else None,
+                            response_slopes,
+                            adapt_ease,
                         )
                         info.update(
                             short_error_mm=abs(q.edge(short).length() - ask["value"]),

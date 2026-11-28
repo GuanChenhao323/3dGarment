@@ -1,6 +1,7 @@
 """Export the same gather edits on every new post-pilot success with an editable clean reference."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -49,6 +50,42 @@ def run(a):
         and rows[gid]["edits"]["partner"]["propagated"]
     ]
     manifest = {"population": len(ids), "paired_repair_gains": gained}
+    if a.replication_exclude:
+        excluded = {
+            gid
+            for path in a.replication_exclude
+            for gid in path.read_text().splitlines()
+        }
+        if not excluded <= {gid.split(":")[0] for gid in chains}:
+            raise ValueError("Excluded ID outside the gather population")
+        remaining = [gid for gid in ids if gid.split(":")[0] not in excluded]
+        seed = "native-edit-response-replication-v1/"
+        selected, screened = [], []
+        for gid in sorted(
+            remaining, key=lambda g: hashlib.sha256((seed + g).encode()).digest()
+        ):
+            rec = clean[gid]
+            p, g, issues = text_to_pattern(
+                rec["messages"][-1]["content"][0]["text"],
+                geometry_text=rec["geometry_text"],
+            )
+            if schema_violations(issues):
+                raise ValueError("Invalid clean reference")
+            trial, _ = edit(p, g, g, chains[gid], p)
+            screened.append({"id": gid, "reference_edit_passes": trial["propagated"]})
+            if trial["propagated"]:
+                selected.append(gid)
+            if len(selected) == 12:
+                break
+        if len(selected) != 12:
+            raise ValueError("Fewer than twelve disjoint eligible designs")
+        manifest = {
+            "population": len(ids),
+            "excluded": sorted(excluded),
+            "selection_rule": seed,
+            "screened": screened,
+            "remaining": len(remaining),
+        }
     if a.reference_roster:
         source = json.loads(a.reference_roster.read_text())
         selected = source["selected"]
@@ -195,9 +232,16 @@ if __name__ == "__main__":
         "out",
     ):
         parser.add_argument("--" + k, type=Path, required=True)
-    parser.add_argument(
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument(
         "--reference-roster",
         type=Path,
         help="Use the earlier cohort selected on clean edit feasibility",
+    )
+    selection.add_argument(
+        "--replication-exclude",
+        action="append",
+        type=Path,
+        help="Hash-rank a new clean-editable cohort after excluding these prior rosters",
     )
     run(parser.parse_args())

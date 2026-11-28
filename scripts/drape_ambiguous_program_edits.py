@@ -23,6 +23,31 @@ def digest(path):
 
 def select(a):
     rows = []
+    if a.eligibility:
+        ids = a.roster.read_text().splitlines()
+        if not ids or len(set(ids)) != len(ids):
+            raise ValueError("Invalid replication roster")
+        for gid in ids:
+            f = a.eligibility / a.cohort / (gid.split("__")[-1] + ".json")
+            audit = json.loads(f.read_text())
+            if audit["id"] != gid or audit["protocol"] != "canonical-ease-v1":
+                raise ValueError("Incorrect source feasibility audit")
+            pairs = [p for p in audit["feasible_pairs"] if p["difference_mm"] > 1]
+            if pairs:
+                best = max(pairs, key=lambda p: p["difference_mm"])
+                rows.append(
+                    {
+                        "id": gid,
+                        "cohort": a.cohort,
+                        "pair": {
+                            "controls": best["controls"],
+                            "global_best_difference_mm": best["difference_mm"],
+                            "global_best_edge": best["edge"],
+                            "ease_bounds": best["ease_bounds"],
+                        },
+                    }
+                )
+        return rows
     for group in ("gains9", "reference12"):
         files = sorted((a.fixed / group).glob("rand*.json"))
         if len(files) != {"gains9": 9, "reference12": 12}[group]:
@@ -129,6 +154,9 @@ def prepare(a):
 
 
 def simulate(a):
+    if a.baseline_study:
+        selection = json.loads((a.baseline_study / "selection.json").read_text())
+        record_json(a.out / "selection.json", selection)
     rows = json.loads((a.out / "selection.json").read_text())
     for row in rows:
         gid = row["id"]
@@ -155,6 +183,17 @@ def simulate(a):
             ),
         ):
             folder = case / arm
+            baseline = None
+            if a.baseline_study:
+                source = a.baseline_study / sid
+                folder = (
+                    source / arm
+                    if arm in ("A", "B", "single")
+                    else a.field_study / sid / a.field_policy / arm
+                )
+                baseline = json.loads(
+                    (source / "simulations" / label / "result.json").read_text()
+                )
             spec = folder / (sid + "_specification.json")
             path = case / "simulations" / label
             path.mkdir(parents=True, exist_ok=True)
@@ -173,7 +212,18 @@ def simulate(a):
                 if out["protocol"] != protocol:
                     raise ValueError("Different saved drape")
             else:
-                if arm not in ("A", "B") and key in cache:
+                if baseline and baseline["protocol"] == protocol:
+                    out = {
+                        **baseline,
+                        "reused_baseline": str(a.baseline_study.resolve()),
+                    }
+                elif baseline and (
+                    arm in ("A", "B", "single")
+                    or {k: v for k, v in baseline["protocol"].items() if k != "spec"}
+                    != {k: v for k, v in protocol.items() if k != "spec"}
+                ):
+                    raise ValueError("Baseline references or native settings differ")
+                elif arm not in ("A", "B") and key in cache:
                     out = {**cache[key], "same_geometry": cache[key]["protocol"]["arm"]}
                 else:
                     out = compute(spec, reference, path, a)
@@ -297,6 +347,20 @@ if __name__ == "__main__":
         p.add_argument("--" + k, type=Path, required=k == "out")
     p.add_argument("--with-solver", action="store_true")
     p.add_argument("--available-only", action="store_true")
+    p.add_argument("--eligibility", type=Path)
+    p.add_argument("--roster", type=Path)
+    p.add_argument("--cohort")
+    p.add_argument("--baseline-study", type=Path)
+    p.add_argument("--field-study", type=Path)
+    p.add_argument(
+        "--field-policy",
+        default="transfer_ease",
+        choices=("static_fixed", "static_ease", "transfer_fixed", "transfer_ease"),
+    )
     a = p.parse_args()
+    if bool(a.baseline_study) != bool(a.field_study):
+        p.error("Supply both baseline and transferred geometry studies")
+    if len({bool(a.eligibility), bool(a.roster), bool(a.cohort)}) != 1:
+        p.error("Supply a feasibility study, its cohort name and roster together")
     a.out.mkdir(parents=True, exist_ok=True)
     {"prepare": prepare, "simulate": simulate, "score": score}[a.action](a)

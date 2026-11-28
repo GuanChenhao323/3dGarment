@@ -16,11 +16,33 @@ from replay_fixed_fullness_edits import DRAFT_ERRORS, controls, declared, node, 
 from trace_sparse_repairs import by_id
 
 from sewable.core.pattern import load_garmentcode
+from sewable.gen.schema import _canonical_panel
 from sewable.harvest.reinstantiate import harvest_design
 
 
 def key_panels(obj):
     return {p["name"]: panel_key(p) for p in obj["panels"]}
+
+
+def matching_panels(pattern, keys, order):
+    if order not in ("native", "canonical"):
+        raise ValueError("Unknown panel vertex convention")
+    names = set()
+    for name in keys.keys() & pattern.panels.keys():
+        p = pattern.panels[name]
+        _, nv, ep, kinds = json.loads(keys[name])
+        endpoints = p.endpoints
+        if order == "canonical":
+            _, endpoints, _ = _canonical_panel(p)
+            if endpoints is None:
+                endpoints = [(i, (i + 1) % len(p.edges)) for i in range(len(p.edges))]
+        if (
+            len(p.vertices) == nv
+            and list(map(list, endpoints)) == ep
+            and [e.kind for e in p.edges] == kinds
+        ):
+            names.add(name)
+    return names
 
 
 def local_edges(obj):
@@ -74,7 +96,7 @@ def train_neighbors(train, heldout, targets):
     return best, len(seen)
 
 
-def response_bank(dataset, gid, short, long):
+def response_bank(dataset, gid, short, long, *, query=None, all_feasible=False):
     batch, shape, sid = gid.split("__")
     root = dataset / batch / shape / sid
     bp = root / (sid + "_body_measurements.yaml")
@@ -149,7 +171,8 @@ def response_bank(dataset, gid, short, long):
             )
     fields = []
     for candidates in families.values():
-        for _, _, v in sorted(candidates, key=lambda c: (c[0], c[1]))[:2]:
+        ranked = sorted(candidates, key=lambda c: (c[0], c[1]))
+        for _, _, v in ranked if all_feasible else ranked[:2]:
             if not any(np.max(abs(v - w)) < 0.001 for w in fields):
                 fields.append(v)
     counts = {"controls": len(columns), "invalid_probes": failed, "fields": len(fields)}
@@ -159,6 +182,16 @@ def response_bank(dataset, gid, short, long):
     # Each compatible donor has equal weight regardless of its absolute response spread.
     if max(spread) < 0.5:
         return {}, counts
+    if query is not None:
+        if query not in order:
+            return {}, counts
+        idx = order.index(query)
+        if spread[idx] < 0.5:
+            return {}, counts
+        centered = np.asarray(fields) - np.mean(fields, axis=0)
+        x = centered[:, idx]
+        slope = (x @ centered) / (x @ x + len(x) / 12)
+        return dict(zip(order, slope, strict=True)), counts
     return {
         k: float(v / max(spread))
         for k, v in zip(order, spread, strict=True)
@@ -171,6 +204,19 @@ if __name__ == "__main__":
     for k in ("train", "sparse", "dataset", "out"):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--study", type=Path, action="append", required=True)
+    p.add_argument(
+        "--all-feasible",
+        action="store_true",
+        help="Use all feasible one- and two-control donor solutions",
+    )
+    p.add_argument(
+        "--vertex-order", choices=("canonical", "native"), default="canonical"
+    )
+    p.add_argument(
+        "--only",
+        action="append",
+        help="Compute queries for these registered full garment IDs",
+    )
     a = p.parse_args()
     held = by_id(a.sparse, 500)
     targets = {}
@@ -199,10 +245,19 @@ if __name__ == "__main__":
     manifest = {gid: [list(match) for match in rows] for gid, rows in neighbors.items()}
     record_json(a.out / "donors.json", {"designs": n, "neighbors": manifest})
     donor_cache = {}
+    if a.only and not set(a.only) <= targets.keys():
+        raise ValueError("Requested garment outside the registered cohorts")
     for gid, (short, long, panels, _) in targets.items():
+        if a.only and gid not in a.only:
+            continue
         path = a.out / (gid.split("__")[-1] + ".json")
         if path.exists():
-            if json.loads(path.read_text())["id"] != gid:
+            saved = json.loads(path.read_text())
+            if (
+                saved["id"] != gid
+                or saved.get("vertex_order", "native") != a.vertex_order
+                or saved.get("all_feasible", False) != a.all_feasible
+            ):
                 raise ValueError("Wrong saved query")
             continue
         scores = defaultdict(list)
@@ -211,7 +266,9 @@ if __name__ == "__main__":
             key = (donor, short, long)
             if key not in donor_cache:
                 try:
-                    donor_cache[key] = response_bank(a.dataset, donor, short, long)
+                    donor_cache[key] = response_bank(
+                        a.dataset, donor, short, long, all_feasible=a.all_feasible
+                    )
                 except DRAFT_ERRORS as exc:
                     donor_cache[key] = (
                         {},
@@ -223,16 +280,9 @@ if __name__ == "__main__":
             native = load_garmentcode(
                 a.dataset / batch / shape / sid / (sid + "_specification.json")
             )
+            matches = matching_panels(native, panels, a.vertex_order)
             for (name, i), v in val.items():
-                if name not in panels:
-                    continue
-                _, nv, ep, kinds = json.loads(panels[name])
-                pn = native.panels[name]
-                if (
-                    len(pn.vertices) == nv
-                    and list(map(list, pn.endpoints)) == ep
-                    and [e.kind for e in pn.edges] == kinds
-                ):
+                if name in matches:
                     scores[name, i].append(v)
             info.append({"id": donor, "distance": distance, **diag})
         order = sorted(scores, key=lambda k: (-sum(scores[k]) / max(len(info), 1), k))
@@ -241,6 +291,8 @@ if __name__ == "__main__":
             path,
             {
                 "id": gid,
+                "vertex_order": a.vertex_order,
+                "all_feasible": a.all_feasible,
                 "selected_edge": answer,
                 "donors": info,
                 "supported_edges": len(order),
