@@ -188,7 +188,16 @@ def decode(graph, geom):
 
 
 def evaluate(
-    x, records, model, prior, bands, dataset, policy, transferred=None, shape=False
+    x,
+    records,
+    model,
+    prior,
+    bands,
+    dataset,
+    policy,
+    transferred=None,
+    shape=False,
+    deployed=None,
 ):
     sparse, clean, pred = records
     target = x["request"]
@@ -309,8 +318,10 @@ def evaluate(
                             if multiple
                             else None,
                         )
-                        cache[key] = samples(q), info
-                    y, info = cache[key]
+                        cache[key] = samples(q), info, q
+                    y, info, pattern = cache[key]
+                    if deployed is not None and delta == 5:
+                        deployed[method, k, multiple] = pattern
                     ys.append(y)
                     meta.append(info)
                 a, b = [samples(q) for q in src]

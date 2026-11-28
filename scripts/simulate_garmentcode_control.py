@@ -23,9 +23,15 @@ def main():
     registration.add_argument("--registration", type=Path, help="JSON mapping native stitch indices to paired interior arclength fractions in sewing order")
     registration.add_argument("--material-graph", type=Path, help="Constraint graph with notch pairs in canonical panel-edge coordinates")
     parser.add_argument("--topology-registration", type=Path, help="Use this registration's triangle connectivity")
+    parser.add_argument("--source-drape", type=Path, help="Use the material triangulation of this settled native OBJ")
+    parser.add_argument("--continue-drape", action="store_true", help="Start the edited rest mesh in the source OBJ pose")
     args = parser.parse_args()
     if args.topology_registration and not args.registration:
         parser.error("Topology control requires explicit target registration")
+    if args.continue_drape and not args.source_drape:
+        parser.error("Continuation requires a source drape")
+    if args.source_drape and (args.registration or args.material_graph):
+        parser.error("The source drape must use the native registration")
     suffix = "_specification.json"
     if not args.spec.name.endswith(suffix):
         parser.error(f"Specification must end in {suffix}")
@@ -49,6 +55,7 @@ def main():
         declarations = json.loads(raw_marks)
         if args.material_graph:
             from native_stitch_indices import material_registrations
+
             from sewable.core.constraints import ConstraintGraph
 
             marks = material_registrations(args.spec, ConstraintGraph.from_json(declarations))
@@ -63,15 +70,28 @@ def main():
                                         {int(i): v for i, v in json.loads(original).items()})
         else:
             mesh = RegisteredBoxMesh(paths.in_g_spec, resolution, marks)
+    elif args.source_drape:
+        from native_drape_continuation import EditedBoxMesh, initialize, signature
+        source_spec = args.source_drape.parent / (sid + "_specification.json")
+        mesh = EditedBoxMesh(paths.in_g_spec, resolution, source_spec)
     else:
         mesh = BoxMesh(paths.in_g_spec, resolution)
     mesh.load()
+    if args.source_drape:
+        warm = mesh.verify(args.source_drape.parent / (sid + "_boxmesh.obj"), args.source_drape)
     mesh.serialize(paths, store_panels=False, uv_config=uv)
     wp.init()
     wp.set_device("cuda:0")
     cfg = SimConfig(config["sim"]["config"])
+    if args.continue_drape:
+        cfg.zero_gravity_steps = 0
+        cfg.enable_attachment_constraint = False
+        cfg.enable_body_smoothing = False
+        cfg.min_sim_steps = 120
     start = time.monotonic()
     garment = Cloth(sid, cfg, paths, caching=False)
+    if args.continue_drape:
+        initialize(garment, warm)
     sim_frame_sequence(garment, cfg, store_usd=False, verbose=False)
     garment.save_frame()
     report = {
@@ -90,6 +110,12 @@ def main():
     if args.material_graph:
         report["material_graph_sha256"] = hashlib.sha256(raw_marks).hexdigest()
         report["registered_stitches"] = len(marks)
+    if args.source_drape:
+        report["source_spec_sha256"] = signature(source_spec)
+        report["source_drape_sha256"] = signature(args.source_drape)
+        report["source_drape_path"] = str(args.source_drape.resolve())
+        report["continued"] = args.continue_drape
+        report["remapped_panel_quality"] = mesh.panel_quality
     with (args.out / "drape.json").open("x") as f:
         json.dump(report, f, indent=2)
     print(json.dumps(report), flush=True)
