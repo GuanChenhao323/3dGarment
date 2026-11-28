@@ -16,7 +16,7 @@ EDIT_METHODS = ("reference", "model_bounded", "length_bounded", "model_localized
 EDIT_ARMS = tuple(f"{method}_{delta}" for method in EDIT_METHODS for delta in (0, 5))
 
 
-def compute(spec, reference, output, args):
+def compute(spec, reference, output, args, registration=None):
     scripts = Path(__file__).resolve().parent
     output.mkdir(parents=True, exist_ok=True)
     sim = [
@@ -32,6 +32,8 @@ def compute(spec, reference, output, args):
         "--texture",
         str(args.texture),
     ]
+    if registration is not None:
+        sim.extend(["--registration", str(registration)])
     with (output / "solver.log").open("a") as log:
         if not (output / "drape.json").is_file():
             with select_card() as (uid, shared):
@@ -50,6 +52,9 @@ def compute(spec, reference, output, args):
             if res.returncode:
                 return {"failure": "mesh_or_simulation", "returncode": res.returncode}
         drape = json.loads((output / "drape.json").read_text())
+        expected_marks = hashlib.sha256(registration.read_bytes()).hexdigest() if registration is not None else None
+        if drape.get("registration_sha256") != expected_marks:
+            raise ValueError("Saved drape uses different material registration")
         distance = subprocess.run(
             [
                 sys.executable,
@@ -83,6 +88,8 @@ def run(args):
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:
         arms = ("direct",)
+    if args.repeat_selection:
+        arms = ("native", "raw", "first", "calibrated")
     for gid in ids:
         batch, body, sid = gid.split("__")
         if body != "default_body":
@@ -136,6 +143,7 @@ def main():
     mode.add_argument("--edit-study", action="store_true", help="Simulate the paired zero and five mm edit arms")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
     mode.add_argument("--direct-shape-only", action="store_true", help="Simulate the common geometry-only panel repair once per garment")
+    mode.add_argument("--repeat-selection", action="store_true", help="Repeat native, raw, first admissible and calibrated drapes in a fresh directory")
     args = parser.parse_args()
     for key, path in vars(args).items():
         if isinstance(path, Path):

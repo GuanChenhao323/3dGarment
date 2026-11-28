@@ -6,9 +6,10 @@ diagnostics in the original body coordinate system.
 """
 
 import argparse
+import hashlib
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 import yaml
 
@@ -18,15 +19,16 @@ def main():
     for name in ("spec", "out", "config", "texture"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--body", default="mean_all")
+    parser.add_argument("--registration", type=Path, help="JSON mapping native stitch indices to paired interior arclength fractions in sewing order")
     args = parser.parse_args()
     suffix = "_specification.json"
     if not args.spec.name.endswith(suffix):
         parser.error(f"Specification must end in {suffix}")
+    import warp as wp
     from pygarment.meshgen.boxmeshgen import BoxMesh
     from pygarment.meshgen.garment import Cloth
     from pygarment.meshgen.sim_config import PathCofig, SimConfig
     from pygarment.meshgen.simulation import sim_frame_sequence
-    import warp as wp
 
     config = yaml.safe_load(args.config.read_text())
     sid = args.spec.name[: -len(suffix)]
@@ -34,7 +36,18 @@ def main():
     uv = dict(
         config["render"]["config"]["uv_texture"], fabric_grain_texture_path=str(args.texture.resolve())
     )
-    mesh = BoxMesh(paths.in_g_spec, config["sim"]["config"]["resolution_scale"])
+    resolution = config["sim"]["config"]["resolution_scale"]
+    if args.registration:
+        from native_seam_registration import RegisteredBoxMesh
+
+        raw_marks = args.registration.read_bytes()
+        declarations = json.loads(raw_marks)
+        if any(str(int(i)) != i for i in declarations):
+            raise ValueError("Expected canonical native stitch indices")
+        marks = {int(i): pairs for i, pairs in declarations.items()}
+        mesh = RegisteredBoxMesh(paths.in_g_spec, resolution, marks)
+    else:
+        mesh = BoxMesh(paths.in_g_spec, resolution)
     mesh.load()
     mesh.serialize(paths, store_panels=False, uv_config=uv)
     wp.init()
@@ -52,6 +65,8 @@ def main():
         "body_collisions": int(garment.count_body_intersections()),
         "final_mesh": str(paths.g_sim),
     }
+    if args.registration:
+        report["registration_sha256"] = hashlib.sha256(raw_marks).hexdigest()
     with (args.out / "drape.json").open("x") as f:
         json.dump(report, f, indent=2)
     print(json.dumps(report), flush=True)

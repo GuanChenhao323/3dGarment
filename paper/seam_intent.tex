@@ -118,7 +118,7 @@ We next used the proposal as the displacement target for the localized solver. A
 
 Moving a panel's coordinate origin by $(50,-35)$\,mm altered the fixed-frame proposals at 11,519 of 33,746 vertices after mapping them back. Minimizing the Gaussian energy over unknown translations eliminated this dependence (maximum difference below $10^{-8}$\,mm) and gave 0.230\,mm boundary error. Thus the fixed drafting origin supplies part of the predictive signal. We also tested accepting the shape proposal directly if it satisfied the predicted graph, then testing the raw geometry, and otherwise running the solver. Using the shape proposal after solver rejection yielded 294 independent passes and 159 joint passes on the sparse inputs, versus 292 and 129 for unconditional solving with raw fallback. The paired joint gain was 6.1 percentage points (4.1--8.4), and mean boundary error was 0.273\,mm. Using the length-rule graph for the identical decisions and solver gave 89 independent passes and 73 joint passes.
 
-Under the strict solver, replacing the neighbor-conditioned target with its vertex-marginal control gave 292 accepted and checked repairs on the same 488 designs, but only 99 also preserved boundary error, compared with 291 and 128 for the conditional target. Holding the v1 declarations fixed while switching the solver input and its clean reference to the v2 geometry encoding gave 298 and 136. The latter comparison measures sensitivity to the geometric representation.
+Under the strict solver, replacing the neighbor-conditioned target with its vertex-marginal control gave 292 accepted and checked repairs on the same 488 designs, but only 99 also preserved boundary error, compared with 291 and 128 for the conditional target. Holding the v1 declarations fixed while switching the solver input and its clean reference to the v2 geometry encoding gave 298 and 136. The latter comparison measures sensitivity to the geometric representation. Against the marginal control, the conditional prior gained 34 joint successes and lost five (paired difference 5.9 percentage points, 95\% interval 3.5--8.4). The all-equal graph gave 26 joint successes under the strict conditional solver and 60 under shape-first routing, versus 128 and 159 for the inferred graph.
 
 \section{From repaired edges to the draped seam}
 We return accepted edges to the native panel coordinates and retain placement, sewing order and attachments. We run the GarmentCodeData simulator on its default body with the release's batch settings. A four-panel skirt control reached equilibrium after 1,042 frames with zero final body and self-collisions. Its published simulation reports 1,032 frames and zero collisions. The bidirectional mean surface distances were 3.079 and 3.113\,mm in the body frame. We also reconstruct individual seam paths from labeled vertices and measure their 3D arclength and bidirectional point-to-curve distance to an independently simulated native pattern.
@@ -140,6 +140,8 @@ Ranking solely by agreement with the input silhouette produced six independent p
 
 On the matched 36-design cohort, the calibrated localized solver had 33 paired surface estimates against raw. Its mean difference was $-0.039$\,mm (paired interval $[-0.178,0.104]$). On the 33 garments with surfaces for every candidate, adding the calibrated solve to the bounded menu increased the number with a program-passing, surface-preserving candidate from 12 to 15. Selecting the first candidate accepted by the predicted graph achieved 13. Adding the uniform solver ahead of the calibrated option reduced the deployed count to 12 with the same attainable ceiling of 15.
 
+On the expanded menu, all three released-reference misses had a calibrated candidate accepted by both the model and the program. The first admissible candidate increased surface error by 0.070--0.183\,mm relative to raw, while the calibrated candidate reduced it by 0.144--0.381\,mm. All three comparisons retained their sign against independently rerun native reference surfaces with the candidate meshes held fixed. Choosing the admissible candidate closest in 2D to the input or the conditional shape proposal still achieved 12 of 15 on the released reference. This diagnostic distinguishes a poor candidate ranking from a rejected declaration.
+
 Independent checks reveal the limits of this candidate set. Only 17 of 31 designs had any program-passing candidate. Only ten had a candidate that also preserved or improved surface error relative to raw, or nine when evaluated against rerun drapes. Selecting the first candidate that satisfied the predicted graph in raw, model, length order reached all three ceilings. Luminance ranking within that admissible set retained 17 independent passes and ten joint successes against the released surfaces. Generating additional feasible geometries therefore offers a distinct test from refining the image score.
 
 \subsection{Does the draped seam respond to an edit?}
@@ -152,6 +154,26 @@ On the earlier 36-design roster, a fresh simulation of localized model repairs y
 We also replayed published parametric patterns from seven families~\cite{klpatterns}. After a seven-design pilot, we selected three further designs per family in fixed hash order. All 21 reproduced their original boundaries under unchanged parameters to within $10^{-5}$\,mm. In 16 designs, distinct parameter changes produced the same signed 3\,mm edit on the same short edge. Across 74 such matched pairs, partner-edge lengths always agreed within $10^{-5}$\,mm, but in 13 designs the mean boundary separation exceeded 1\,mm for at least one pair. On a sleeveless jacket, changing hem width or sleeve depth gave the requested 3\,mm increase at the same back edge, while the resulting outlines differed by 3.98\,mm on average and 20.11\,mm at the most affected sampled point. An accurate seam response alone cannot certify recovery of the full design edit.
 
 The Diana sleeve provides a construction test of material correspondence. Its sewing instructions place excess sleeve length between two registration notches~\cite{diana}. We drafted three scaled synthetic measurement sets and measured both printed notches along their sewing lines. With the 5\% sleeve-cap ease setting, uniform arclength correspondence misplaced the notches by 4.73--5.92\,mm on the sleeve. The marked underarm-to-notch distances on sleeve and bodice agreed within 0.14\,mm. A whole-seam length constraint can accommodate the correct total while leaving these local correspondences unspecified.
+
+\subsection{Placing fullness between material marks}
+Lee et al. sewed and scanned muslin strips with 180 or 280\,mm straight seams, 5, 15 or 25\,mm excess, and notches 30\,mm from either end~\cite{muslin}. We reconstructed these sewing-line dimensions and added a zero-excess control for each length. We measured the material positions actually merged at the native mesh seam. Uniform correspondence misplaced each mark by 0.54--4.17\,mm on the six eased coupons. Splitting the CAD edges at proportional positions yielded the same offsets. We modified the native mesher to insert paired arclength anchors and interpolate within each interval. This preserved the original cut curves and stitch identifiers. At mesh resolutions of 5 and 10\,mm all marked positions agreed within $10^{-6}$\,mm, as did a CAD baseline that split both panels at the supplied marks (Fig.~\ref{fig:registration}). Asymmetric test marks also matched on cubic, quadratic and circular garment seams and under both sewing orientations. These are measurements of assembled material correspondence before cloth relaxation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.048cm,y=0.65cm,font=\footnotesize]
+\node[anchor=east] at (-5,2) {Short edge};
+\node[anchor=east] at (-5,1) {Uniform};
+\node[anchor=east] at (-5,0) {Marked};
+\foreach \yy/\endx/\lo/\hi in {2/180/30/150,1/205/34.167/170.833,0/205/30/175}{
+  \draw[black!45,line width=1pt] (0,\yy)--(\endx,\yy);
+  \draw[teal!75!black,line width=2pt] (\lo,\yy)--(\hi,\yy);
+  \draw (\lo,\yy-0.17)--(\lo,\yy+0.17) (\hi,\yy-0.17)--(\hi,\yy+0.17);
+}
+\node at (90,2.45) {120\,mm between marks};
+\node at (102.5,-.55) {145\,mm between marks};
+\end{tikzpicture}
+\caption{Material coordinates measured along the aligned sewing edges of a digital coupon. For 25\,mm excess on a 180\,mm seam, proportional assignment places 16.67\,mm of excess in the middle interval. Registering the two notch pairs places all 25\,mm there.}\label{fig:registration}
+\end{figure}
 
 The evidence presently supports prescribed-target editing and 2D repair on known stitch topology with familiar edge identifiers. The front render, program family and synthetic corruption model define this validation setting. Generalization to unfamiliar construction, population-level improvements in drape and preservation during physical sewing require separate evidence.
 
@@ -170,5 +192,6 @@ The evidence presently supports prescribed-target editing and 2D repair on known
 \bibitem{sandy} E. Alcusa S\'aez and FreeSewing contributors. \href{https://freesewing.eu/docs/designs/sandy/options/}{Sandy circle skirt, design options and sewing instructions}. FreeSewing 4.10.2.
 \bibitem{klpatterns} M. Korosteleva and S.-H. Lee. \href{https://zenodo.org/records/5267549}{Generating Datasets of 3D Garments with Sewing Patterns}. NeurIPS Datasets and Benchmarks, 2021.
 \bibitem{diana} E. Alcusa S\'aez and FreeSewing contributors. \href{https://freesewing.eu/docs/designs/diana/instructions/}{Diana draped top, attaching the sleeves}. FreeSewing 4.10.2.
+\bibitem{muslin} H. Lee, S. Park and Y. Lee. \href{https://doi.org/10.1186/s40691-023-00364-6}{Quantitative analysis of 3D seam shape according to easing conditions for efficient sewing using muslin}. Fashion and Textiles 10, 44, 2023.
 \end{thebibliography}
 \end{document}
