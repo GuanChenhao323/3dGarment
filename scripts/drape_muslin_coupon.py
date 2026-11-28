@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -172,7 +173,43 @@ def run(args):
         cfg.frame_cap = args.frames
     if args.iterations:
         cfg.iterations = args.iterations
-    result = simulate(mesh, Table(), cfg)
+    assembly = None
+    if args.assembly != "free":
+        # Both conditions stitch for the same duration and discard velocities on release.
+        # Only the short panel's mobility during sewing varies.
+        staging = replace(cfg, frame_cap=180, stop_at_static=False)
+        pins = (
+            np.flatnonzero(mesh.vertex_panel == 0).tolist()
+            if args.assembly == "held"
+            else None
+        )
+        sewn = simulate(mesh, Table(), staging, pinned=pins)
+        assembly = {
+            "mode": args.assembly,
+            "drape": sewn.summary(),
+            "sections": profile(sewn.final, long_faces, si, li),
+            "moving_fraction_last_frame": sewn.history["moving_fraction"][-1],
+        }
+        mesh.x = sewn.final.copy()
+        cfg = replace(
+            cfg, sew_ramp_frames=0, zero_gravity_frames=0, gravity_ramp_frames=0
+        )
+    previous = mesh.x.copy()
+    movement = {}
+
+    def track(frame, positions, info):
+        nonlocal previous
+        delta = positions - previous
+        mean = delta.mean(axis=0)
+        movement.update(
+            centroid_step_mm=float(np.linalg.norm(mean)),
+            centered_rms_step_mm=float(
+                np.sqrt(np.mean(np.sum((delta - mean) ** 2, axis=1)))
+            ),
+        )
+        previous = positions.copy()
+
+    result = simulate(mesh, Table(), cfg, callback=track)
     # Outer intervals between the coupon ends and registered points, in material coordinates.
     left = mesh.rest_2d[li[marks[0]], 0] - mesh.rest_2d[li[0], 0]
     right = mesh.rest_2d[li[-1], 0] - mesh.rest_2d[li[marks[1]], 0]
@@ -184,6 +221,8 @@ def run(args):
         "seed": args.seed,
         "initial_waves": args.waves,
         "initial_sections": initial,
+        "assembly": assembly,
+        "last_frame_motion": movement,
         "method": "cotton preset, horizontal support, unpinned panels, sewing-line mesh",
         "mesh_vertices": mesh.n_vertices,
         "mesh_faces": mesh.n_faces,
@@ -213,6 +252,7 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--waves", type=int, choices=(0, 2, 4), default=0)
     p.add_argument("--frames", type=int, default=0)
+    p.add_argument("--assembly", choices=("free", "sham", "held"), default="free")
     p.add_argument("--iterations", type=int, default=0)
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
