@@ -71,16 +71,46 @@ def substituted_target(target, stitches, prediction, observed_gather_ratio=False
     return dict(target, constraints=changed)
 
 
-def evaluate(rec, prediction, config, observed_gather_ratio=False):
+def evaluate(rec, prediction, config, observed_gather_ratio=False, predicted_context=None):
     geometry = rec["geometry_text"]
     target = rec["messages"][-1]["content"][0]["text"]
     p, oracle, errors = text_to_pattern(target, geometry_text=geometry)
     if schema_violations(errors):
         raise ValueError(f"Reference decode: {errors}")
-    new_target = substituted_target(json.loads(target), json.loads(geometry)["stitches"], prediction, observed_gather_ratio)
-    _, graph, errors = text_to_pattern(json.dumps(new_target), geometry_text=geometry)
+    stitches = json.loads(geometry)["stitches"]
+    if predicted_context:
+        proposal = json.loads(prediction)
+        if predicted_context == "model":
+            new_target = proposal
+        else:
+            rules = {pair(a, b): (["seam_equal", a, b] if predicted_context == "equal"
+                                  else length_relation(a, b, la, lb)) for a, b, _, la, lb in stitches}
+            if len(rules) != len(stitches):
+                raise ValueError("Repeated input stitch")
+            rows = []
+            covered = set()
+            for row in proposal["constraints"]:
+                if row[0] in SEAMS and (key := pair(*row[1:3])) in rules:
+                    if key not in covered:
+                        rows.append(rules[key])
+                        covered.add(key)
+                else:
+                    rows.append(row)
+            rows.extend(rule for key, rule in rules.items() if key not in covered)
+            new_target = dict(proposal, constraints=rows)
+    else:
+        new_target = substituted_target(json.loads(target), stitches, prediction, observed_gather_ratio)
+    predicted_pattern, graph, errors = text_to_pattern(json.dumps(new_target), geometry_text=geometry)
     if schema_violations(errors):
         raise ValueError(f"Substituted graph: {errors}")
+    if predicted_context:
+        # Compact inputs can reconstruct panels from predicted mirror declarations.
+        # Require the independent checker to cover all reference panels and stitches.
+        expected = {k: len(panel.edges) for k, panel in p.panels.items()}
+        actual = {k: len(panel.edges) for k, panel in predicted_pattern.panels.items()}
+        if expected != actual or [(s.a, s.b) for s in p.stitches] != [(s.a, s.b) for s in predicted_pattern.stitches]:
+            raise ValueError("Predicted assembly does not cover the reference topology")
+        p = predicted_pattern
     result = solve(p, graph, config)
     report = check_pattern(result.pattern, oracle).to_json()
     levels = {k: report["summary"][k] for k in ("T0","T1","T2")}
@@ -100,9 +130,14 @@ def main():
     parser.add_argument("--observed-gather-ratio", action="store_true",
                         help="For a predicted gather with compatible directed lengths, use the shown ratio")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--predicted-context", choices=("model", "length", "equal"),
+                        help="Decode the full prediction including non-seam constraints and quantities. "
+                             "Optionally replace its visible seam rows with length rules or equality.")
     args = parser.parse_args()
     if args.observed_gather_ratio and not args.predictions:
         parser.error("--observed-gather-ratio requires model predictions")
+    if args.predicted_context and (not args.predictions or args.observed_gather_ratio):
+        parser.error("--predicted-context requires unmodified model predictions")
     predictions = {}
     if args.predictions:
         with args.predictions.open() as stream:
@@ -119,7 +154,8 @@ def main():
         for rec in records:
             row = {"id": rec["id"]}
             try:
-                row.update(evaluate(rec, predictions.get(rec["id"]), config, args.observed_gather_ratio))
+                row.update(evaluate(rec, predictions.get(rec["id"]), config, args.observed_gather_ratio,
+                                    args.predicted_context))
             except (KeyError, TypeError, IndexError, ValueError, ArithmeticError, RuntimeError) as exc:
                 row["evaluation_failure"] = f"{type(exc).__name__}: {exc}"
                 row["joint"] = False
