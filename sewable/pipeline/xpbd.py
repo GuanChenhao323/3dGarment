@@ -615,9 +615,36 @@ def settle_frame(cfg: XPBDConfig) -> int:
     return max(cfg.sew_ramp_frames, cfg.zero_gravity_frames + cfg.gravity_ramp_frames)
 
 
-def _simulate_numpy(mesh: GarmentMesh, body, cfg: XPBDConfig, callback=None, pinned=None) -> SimResult:
+def free_line_data(mesh, cs, vertex_ids):
+    """Rest segment lengths (m) and masses of an ordered, freely moving material line."""
+    ids = np.asarray(vertex_ids)
+    if (ids.ndim != 1 or len(ids) < 2 or ids.dtype.kind not in "iu" or len(np.unique(ids)) != len(ids)
+            or np.any(ids >= cs.n) or np.any(ids < 0)):
+        raise ValueError("Expected distinct valid material-line vertices")
+    lengths = np.linalg.norm(np.diff(mesh.rest_2d[ids], axis=0), axis=1) * 1e-3
+    if (np.any(cs.inv_mass[ids] <= 0) or np.any(lengths <= 0) or np.ptp(mesh.vertex_panel[ids]) != 0
+            or np.any(np.linalg.norm(np.diff(cs.x0[ids], axis=0), axis=1) == 0)):
+        raise ValueError("The material line must be free and have nondegenerate segments on one panel")
+    return ids, lengths, cs.mass[ids]
+
+
+def project_free_line(x, data, initial):
+    """Set segment lengths, retaining their current headings and the mass center of the line."""
+    ids, lengths, masses = data
+    edge = np.diff(x[ids], axis=0)
+    collapsed = np.linalg.norm(edge, axis=1) <= 1e-12
+    if np.any(collapsed):
+        edge[collapsed] = np.diff(initial[ids], axis=0)[collapsed]
+    edge *= (lengths / np.linalg.norm(edge, axis=1))[:, None]
+    rebuilt = np.vstack([np.zeros(3), np.cumsum(edge, axis=0)])
+    x[ids] = rebuilt + np.average(x[ids] - rebuilt, weights=masses, axis=0)
+
+
+def _simulate_numpy(mesh: GarmentMesh, body, cfg: XPBDConfig, callback=None, pinned=None,
+                    free_line=None) -> SimResult:
     t_start = time.time()
     cs = build_constraints(mesh, cfg, pinned)
+    line = free_line_data(mesh, cs, free_line) if free_line is not None else None
     rng = np.random.default_rng(cfg.seed)
     x = cs.x0.copy()
     if cfg.jitter_mm > 0:
@@ -690,6 +717,8 @@ def _simulate_numpy(mesh: GarmentMesh, body, cfg: XPBDConfig, callback=None, pin
                                 _scatter(acc, cnt, sub_idx[:, k], corr[:, k], ok)
                         lams[name][bidx] = lam
                         x += cfg.relaxation * acc / np.maximum(cnt, 1.0)[:, None]
+                if line is not None:
+                    project_free_line(x, line, cs.x0)
                 # body collision (projection; friction after the last iteration)
                 if body is not None:
                     d, gn = body.sdf_and_grad(x * 1e3)
@@ -772,16 +801,17 @@ def warp_available() -> bool:
 
 def simulate(mesh: GarmentMesh, body, cfg: Optional[XPBDConfig] = None,
              callback: Optional[Callable[[int, np.ndarray, Dict[str, Any]], Any]] = None,
-             pinned: Optional[Sequence[int]] = None) -> SimResult:
+             pinned: Optional[Sequence[int]] = None, *, free_line: Optional[Sequence[int]] = None) -> SimResult:
     """D3 entry point. `body` may be None (no collider). `pinned` vertex ids get zero inverse mass.
-    `callback(frame, positions_mm, info)` returning True stops the run."""
+    `callback(frame, positions_mm, info)` returning True stops the run. Optional `free_line`
+    keeps each receiving-line segment at its cut length before contact projection."""
     cfg = cfg or XPBDConfig()
     backend = cfg.backend
     if backend == "auto":
         backend = "warp" if warp_available() else "numpy"
     if backend == "warp":
         from .xpbd_warp import simulate_warp
-        return simulate_warp(mesh, body, cfg, callback=callback, pinned=pinned)
+        return simulate_warp(mesh, body, cfg, callback=callback, pinned=pinned, free_line=free_line)
     if backend != "numpy":
         raise ValueError(f"unknown backend {backend!r}")
-    return _simulate_numpy(mesh, body, cfg, callback, pinned)
+    return _simulate_numpy(mesh, body, cfg, callback, pinned, free_line)

@@ -276,7 +276,8 @@ def run(args):
         )
         previous = positions.copy()
 
-    result = simulate(mesh, Table(), cfg, callback=track)
+    line = si if args.free_receiving_line else None
+    result = simulate(mesh, Table(), cfg, callback=track, free_line=line)
     # Outer intervals between the coupon ends and registered points, in material coordinates.
     left = mesh.rest_2d[li[marks[0]], 0] - mesh.rest_2d[li[0], 0]
     right = mesh.rest_2d[li[-1], 0] - mesh.rest_2d[li[marks[1]], 0]
@@ -291,6 +292,7 @@ def run(args):
         "assembly": assembly,
         "metric": args.metric,
         "metric_band_mm": args.metric_band_mm,
+        "free_receiving_line": args.free_receiving_line,
         "changed_elastic_lengths": len(mesh.elastic_lengths_mm),
         "last_frame_motion": movement,
         "method": "cotton preset, horizontal support, unpinned panels, sewing-line mesh",
@@ -309,6 +311,11 @@ def run(args):
             k: float(np.linalg.norm(np.diff(result.final[ids], axis=0), axis=1).sum())
             for k, ids in (("short", si), ("long", li))
         }
+        segments = np.linalg.norm(np.diff(result.final[si], axis=0), axis=1)
+        cut_segments = np.linalg.norm(np.diff(mesh.rest_2d[si], axis=0), axis=1)
+        out["max_receiving_segment_error_mm"] = float(
+            np.max(np.abs(segments - cut_segments))
+        )
     return out
 
 
@@ -325,6 +332,11 @@ def main():
     p.add_argument("--assembly", choices=("free", "sham", "held"), default="free")
     p.add_argument("--metric", choices=("cut", "receiving", "midpoint"), default="cut")
     p.add_argument("--metric-band-mm", type=float)
+    p.add_argument(
+        "--free-receiving-line",
+        action="store_true",
+        help="Preserve short-side segment lengths through relaxation, allowing the line to bend and move",
+    )
     p.add_argument("--iterations", type=int, default=0)
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)

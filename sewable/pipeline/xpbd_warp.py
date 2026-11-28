@@ -341,6 +341,30 @@ if wp is not None:  # pragma: no cover - requires warp
             wp.atomic_add(contacts, 0, 1)
 
     @wp.kernel
+    def k_project_free_line(x: wp.array(dtype=wp.vec3), x0: wp.array(dtype=wp.vec3),
+                            ids: wp.array(dtype=int), rest: wp.array(dtype=float),
+                            masses: wp.array(dtype=float)):
+        # One ordered line. Read each original point before replacing it by its rebuilt position.
+        last = x[ids[0]]
+        acc = wp.vec3(0.0, 0.0, 0.0)
+        shift = last * masses[0]
+        total = masses[0]
+        x[ids[0]] = acc
+        for j in range(1, ids.shape[0]):
+            current = x[ids[j]]
+            d = current - last
+            if wp.length(d) <= 1e-12:
+                d = x0[ids[j]] - x0[ids[j - 1]]
+            acc = acc + wp.normalize(d) * rest[j - 1]
+            shift = shift + (current - acc) * masses[j]
+            total = total + masses[j]
+            x[ids[j]] = acc
+            last = current
+        shift = shift / total
+        for j in range(ids.shape[0]):
+            x[ids[j]] = x[ids[j]] + shift
+
+    @wp.kernel
     def k_update_velocity(x: wp.array(dtype=wp.vec3), x_start: wp.array(dtype=wp.vec3), x0: wp.array(dtype=wp.vec3),
                           inv_mass: wp.array(dtype=float), v: wp.array(dtype=wp.vec3), h: float):
         i = wp.tid()
@@ -361,7 +385,7 @@ def _csr_neighbors(n: int, keys: np.ndarray):
 
 
 def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
-                  pinned: Optional[Sequence[int]] = None):  # pragma: no cover - requires warp + device
+                  pinned: Optional[Sequence[int]] = None, free_line=None):  # pragma: no cover - requires warp + device
     """Warp backend with the numpy reference's schedule. Returns xpbd.SimResult."""
     if wp is None:
         raise ImportError("warp is not installed: pip install warp-lang>=1.7 (see docs/pipeline.md)")
@@ -389,6 +413,11 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
     v = varr(np.zeros_like(x0))
     xs = varr(x0)
     w = arr(cs.inv_mass)
+    line = None
+    if free_line is not None:
+        from .xpbd import free_line_data
+        ids, rest, masses = free_line_data(mesh, cs, free_line)
+        line = [x, x_pin, arr(ids, int), arr(rest), arr(masses)]
     delta = varr(np.zeros_like(x0))
     count = arr(np.zeros(N))
     contacts = wp.zeros(1, dtype=int, device=device)
@@ -444,6 +473,8 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
                         wp.launch(k_solve_bend, len(rest), [x, w, ids[0], ids[1], ids[2], ids[3], rest, alpha, mul,
                                                             lam, delta, count], device=device)
                     wp.launch(k_apply_deltas, N, [x, delta, count, cfg.relaxation], device=device)
+                if line is not None:
+                    wp.launch(k_project_free_line, 1, line, device=device)
                 if have_body:
                     wp.launch(k_body_collision, N, [x, xs, w, sdf_v, sdf_g, origin, float(G.h), margin,
                                                     cfg.friction_static, cfg.friction_kinetic,

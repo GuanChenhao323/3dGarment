@@ -4,7 +4,12 @@ import numpy as np
 import pytest
 
 from scripts.drape_muslin_coupon import set_sewn_metric, strip_mesh
-from sewable.pipeline.xpbd import XPBDConfig, build_constraints
+from sewable.pipeline.xpbd import (
+    XPBDConfig,
+    build_constraints,
+    free_line_data,
+    project_free_line,
+)
 
 
 @pytest.mark.parametrize("mode", ["uniform", "marked"])
@@ -41,3 +46,27 @@ def test_sewn_metric_preserves_material_and_sets_both_seam_arcs(mode, excess, ta
     )
     for i, j in mesh.elastic_lengths_mm:
         assert min(abs(mesh.rest_2d[[i, j], 1])) < 8
+
+
+def test_free_receiving_line_preserves_bends_and_mass_center():
+    mesh, short, _, _ = strip_mesh(180, 25, "marked", 10, 0, 8)
+    cs = build_constraints(mesh, XPBDConfig())
+    line = free_line_data(mesh, cs, short)
+    x = cs.x0.copy()
+    x[short, 0] *= 1.12
+    x[short, 1] += 0.02 * np.sin(40 * x[short, 0])
+    before = x.copy()
+    project_free_line(x, line, cs.x0)
+    edges = np.diff(x[short], axis=0)
+    original = np.diff(before[short], axis=0)
+    np.testing.assert_allclose(np.linalg.norm(edges, axis=1), line[1])
+    np.testing.assert_allclose(np.cross(edges, original), 0, atol=1e-14)
+    assert np.all(np.sum(edges * original, axis=1) > 0)
+    np.testing.assert_allclose(
+        np.average(x[short] - before[short], weights=line[2], axis=0), 0, atol=1e-14
+    )
+    other = np.ones(len(x), dtype=bool)
+    other[short] = False
+    np.testing.assert_array_equal(x[other], before[other])
+    with pytest.raises(ValueError, match="free"):
+        free_line_data(mesh, build_constraints(mesh, XPBDConfig(), [short[0]]), short)
