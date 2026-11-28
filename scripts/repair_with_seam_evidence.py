@@ -117,12 +117,26 @@ def main():
     for key in ("geometry", "prediction", "prior", "bands", "native", "out"):
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--rule", choices=("model", "length", "equal"), default="model")
+    p.add_argument("--partner-prior", type=Path)
+    p.add_argument(
+        "--partner-method",
+        choices=("sewn", "cleaned", "attributed"),
+        default="attributed",
+    )
     a = p.parse_args()
+    geometry = a.geometry.read_text()
+    prior = load_models(a.prior)["conditional"]
+    if a.partner_prior:
+        from paired_panel_prior import lookup, read_pairs
+
+        prior, _ = lookup(
+            json.loads(geometry), prior, read_pairs(a.partner_prior), a.partner_method
+        )
     pattern, decision = repair(
-        a.geometry.read_text(),
+        geometry,
         a.prediction.read_text(),
         a.rule,
-        load_models(a.prior)["conditional"],
+        prior,
         training_bands(a.bands, "keyed"),
     )
     spec, error = native_edges(json.loads(a.native.read_text()), pattern)

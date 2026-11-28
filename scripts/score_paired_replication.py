@@ -30,20 +30,21 @@ def digest(path):
     return result.hexdigest()
 
 
-def measure_pair(records, predictions, prior, bands):
+def measure_pair(records, predictions, prior, bands, *, view_priors=None):
     result = {}
     for view in VIEWS:
         geom = records[view]["geometry_text"]
         pred = predictions[view]["text"]
-        ungated = repair(geom, pred, "model", prior, bands, require_evidence=False)
+        active = view_priors[view] if view_priors is not None else prior
+        ungated = repair(geom, pred, "model", active, bands, require_evidence=False)
         candidates = {"ungated": ungated}
         candidates["model"] = (
             ungated
             if ungated[1]["triggered"]
-            else repair(geom, pred, "model", prior, bands)
+            else repair(geom, pred, "model", active, bands)
         )
         for rule in ("length", "equal"):
-            candidates[rule] = repair(geom, pred, rule, prior, bands)
+            candidates[rule] = repair(geom, pred, rule, active, bands)
         # The construction program and the clean twin enter only after all choices are made.
         target = records["clean"]["messages"][-1]
         if records[view]["messages"][-1] != target:

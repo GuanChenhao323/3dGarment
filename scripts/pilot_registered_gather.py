@@ -23,11 +23,16 @@ def select(a):
     cases = json.loads((a.study / "metrics.json").read_text())["cases"]
     if [r["id"] for r in cases] != roster or len(set(roster)) != 36:
         raise ValueError("Expected original 36-garment cohort")
+    excluded = [json.loads(p.read_text())["id"] for p in a.exclude_selection]
+    if len(set(excluded)) != len(excluded) or not set(excluded) <= set(roster):
+        raise ValueError("Excluded garments must be distinct members of the same roster")
     resolution = yaml.safe_load(a.config.read_text())["sim"]["config"][
         "resolution_scale"
     ]
     for row in cases:
         gid = row["id"]
+        if gid in excluded:
+            continue
         batch, body, sid = gid.split("__")
         folder = a.dataset / batch / body / sid
         spec = folder / (sid + "_specification.json")
@@ -77,6 +82,8 @@ def select(a):
                 "config_sha256": digest(a.config),
                 "texture_sha256": digest(a.texture),
             }
+            if excluded:
+                info["excluded_ids"] = excluded
             record_json(a.out / "selection.json", info)
             return info, spec, folder / (sid + "_sim.ply")
     raise ValueError("No initially passing gather with at least five percent excess")
@@ -87,6 +94,7 @@ def main():
     for key in ("study", "dataset", "config", "texture", "system-dir", "out"):
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--exclude-selection", type=Path, action="append", default=[])
     a = p.parse_args()
     for k, v in vars(a).items():
         if isinstance(v, Path):
