@@ -72,3 +72,47 @@ class RegisteredBoxMesh(BoxMesh):
         interior = self.edge_fractions[edge][1:-1]
         points = [curve.point(curve.ilength(float(u) * length)) for u in interior]
         return [np.asarray([p.real, p.imag]) for p in points]
+
+
+class FixedTopologyBoxMesh(RegisteredBoxMesh):
+    """Triangulate at the source marks and move boundary samples to the requested marks."""
+
+    def __init__(self, spec, resolution, registrations, topology_registration):
+        if set(registrations) != set(topology_registration):
+            raise ValueError("Both registrations must identify the same stitches")
+        super().__init__(spec, resolution, topology_registration)
+        self.target = RegisteredBoxMesh(spec, resolution, registrations)
+        self.panel_quality = {}
+
+    def gen_panel_meshes(self):
+        from warp_panel_coordinates import remap
+
+        super().gen_panel_meshes()
+        self.target.load_panels()
+        for name, panel in self.panels.items():
+            original = np.asarray(panel.panel_vertices)
+            target = original.copy()
+            for old, new in zip(
+                panel.edges, self.target.panels[name].edges, strict=True
+            ):
+                if new not in self.target.edge_fractions:
+                    continue
+                source_fraction = self.edge_fractions[old]
+                target_fraction = self.target.edge_fractions[new]
+                if len(source_fraction) != len(target_fraction):
+                    raise ValueError(
+                        "Mesh control requires identical edge sample counts"
+                    )
+                if np.allclose(source_fraction, target_fraction, rtol=0, atol=1e-12):
+                    continue
+                target[old.vertex_range[1:-1]] = self.target._get_edge_in_verts(new)
+            if np.array_equal(original, target):
+                continue
+            boundary = np.unique(
+                np.concatenate([edge.vertex_range for edge in panel.edges])
+            )
+            moved, quality = remap(
+                original, panel.panel_faces, boundary, target[boundary]
+            )
+            panel.panel_vertices = list(moved)
+            self.panel_quality[name] = quality

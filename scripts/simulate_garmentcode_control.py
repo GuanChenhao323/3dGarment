@@ -22,7 +22,10 @@ def main():
     registration = parser.add_mutually_exclusive_group()
     registration.add_argument("--registration", type=Path, help="JSON mapping native stitch indices to paired interior arclength fractions in sewing order")
     registration.add_argument("--material-graph", type=Path, help="Constraint graph with notch pairs in canonical panel-edge coordinates")
+    parser.add_argument("--topology-registration", type=Path, help="Use this registration's triangle connectivity")
     args = parser.parse_args()
+    if args.topology_registration and not args.registration:
+        parser.error("Topology control requires explicit target registration")
     suffix = "_specification.json"
     if not args.spec.name.endswith(suffix):
         parser.error(f"Specification must end in {suffix}")
@@ -53,7 +56,13 @@ def main():
             if any(str(int(i)) != i for i in declarations):
                 raise ValueError("Expected canonical native stitch indices")
             marks = {int(i): pairs for i, pairs in declarations.items()}
-        mesh = RegisteredBoxMesh(paths.in_g_spec, resolution, marks)
+        if args.topology_registration:
+            from native_seam_registration import FixedTopologyBoxMesh
+            original = args.topology_registration.read_bytes()
+            mesh = FixedTopologyBoxMesh(paths.in_g_spec, resolution, marks,
+                                        {int(i): v for i, v in json.loads(original).items()})
+        else:
+            mesh = RegisteredBoxMesh(paths.in_g_spec, resolution, marks)
     else:
         mesh = BoxMesh(paths.in_g_spec, resolution)
     mesh.load()
@@ -75,6 +84,9 @@ def main():
     }
     if args.registration:
         report["registration_sha256"] = hashlib.sha256(raw_marks).hexdigest()
+    if args.topology_registration:
+        report["topology_registration_sha256"] = hashlib.sha256(original).hexdigest()
+        report["remapped_panel_quality"] = mesh.panel_quality
     if args.material_graph:
         report["material_graph_sha256"] = hashlib.sha256(raw_marks).hexdigest()
         report["registered_stitches"] = len(marks)

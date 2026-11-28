@@ -48,12 +48,27 @@ def run(a):
         if rows[gid].get("clean_editable")
         and rows[gid]["edits"]["partner"]["propagated"]
     ]
+    manifest = {"population": len(ids), "paired_repair_gains": gained}
+    if a.reference_roster:
+        source = json.loads(a.reference_roster.read_text())
+        selected = source["selected"]
+        if (
+            len(selected) != 12
+            or len(set(selected)) != 12
+            or not set(selected) <= set(ids)
+            or source["population"] != 324
+        ):
+            raise ValueError("Expected the original twelve reference-editable designs")
+        manifest = {
+            "population": len(ids),
+            "selection_rule": "prior_reference_editable_cohort",
+        }
     if not selected:
         raise ValueError("No newly propagated gather edits")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "selection.json",
-        {"population": len(ids), "paired_repair_gains": gained, "selected": selected},
+        {**manifest, "selected": selected},
     )
     base, pairs, bands = (
         load_models(a.prior)["conditional"],
@@ -113,12 +128,14 @@ def run(a):
                         "Archived repair disagrees with exported candidate"
                     )
             trial, edited = edit(start, graph, oracle, target, p)
-            if method in ("raw_edit", "attributed"):
-                saved = (
-                    rows[gid]["raw_edit"]
-                    if method == "raw_edit"
-                    else rows[gid]["edits"]["partner"]
-                )
+            saved = (
+                rows[gid].get("raw_edit")
+                if method == "raw_edit"
+                else rows[gid]["edits"].get(policy)
+                if rule == "model"
+                else None
+            )
+            if saved is not None:
                 if trial["propagated"] != saved["propagated"]:
                     raise ValueError("Archived edit disagrees with exported outcome")
                 if trial["propagated"]:
@@ -178,4 +195,9 @@ if __name__ == "__main__":
         "out",
     ):
         parser.add_argument("--" + k, type=Path, required=True)
+    parser.add_argument(
+        "--reference-roster",
+        type=Path,
+        help="Use the earlier cohort selected on clean edit feasibility",
+    )
     run(parser.parse_args())

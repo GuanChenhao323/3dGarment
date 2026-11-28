@@ -17,7 +17,7 @@ EDIT_ARMS = tuple(f"{method}_{delta}" for method in EDIT_METHODS for delta in (0
 ROUTED_EDIT_METHODS = ("reference", "raw_edit", "original", "attributed", "length")
 
 
-def compute(spec, reference, output, args, registration=None):
+def compute(spec, reference, output, args, registration=None, topology_registration=None):
     scripts = Path(__file__).resolve().parent
     output.mkdir(parents=True, exist_ok=True)
     sim = [
@@ -35,6 +35,8 @@ def compute(spec, reference, output, args, registration=None):
     ]
     if registration is not None:
         sim.extend(["--registration", str(registration)])
+    if topology_registration is not None:
+        sim.extend(["--topology-registration", str(topology_registration)])
     with (output / "solver.log").open("a") as log:
         if not (output / "drape.json").is_file():
             with select_card() as (uid, shared):
@@ -56,6 +58,9 @@ def compute(spec, reference, output, args, registration=None):
         expected_marks = hashlib.sha256(registration.read_bytes()).hexdigest() if registration is not None else None
         if drape.get("registration_sha256") != expected_marks:
             raise ValueError("Saved drape uses different material registration")
+        expected_topology = hashlib.sha256(topology_registration.read_bytes()).hexdigest() if topology_registration else None
+        if drape.get("topology_registration_sha256") != expected_topology:
+            raise ValueError("Saved drape uses different mesh topology control")
         distance = subprocess.run(
             [
                 sys.executable,
