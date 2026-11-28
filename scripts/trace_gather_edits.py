@@ -1,0 +1,124 @@
+"""Measure how an edit to the short side of a gather propagates through each inferred graph."""
+
+import argparse
+from itertools import islice
+import json
+from pathlib import Path
+
+from compare_visible_repairs import pair, substituted_target
+from sewable.check import check_pattern
+from sewable.gen.schema import schema_violations, text_to_pattern
+from sewable.solver import SolverConfig, accepted
+from sewable.solver.edit import apply_edit
+
+
+def run_case(record, arms):
+    geom = record["geometry_text"]
+    target = record["messages"][-1]["content"][0]["text"]
+    stitches = json.loads(geom)["stitches"]
+    visible = {pair(a, b) for a, b, *_ in stitches}
+    source = json.loads(target)
+    gathers = sorted(
+        (row for row in source["constraints"] if row[0] == "gather" and pair(*row[1:3]) in visible),
+        key=lambda row: pair(*row[1:3]),
+    )
+    if not gathers:
+        return None
+    _, long, short, ratio = gathers[0]
+    p, oracle, issues = text_to_pattern(target, geometry_text=geom)
+    if schema_violations(issues):
+        raise ValueError(issues)
+    base = p.edge(tuple(short)).length()
+    record_out = {
+        "id": record["id"],
+        "long": long,
+        "short": short,
+        "factor": ratio,
+        "input_short_mm": base,
+        "arms": {},
+    }
+    for arm, predictions in arms.items():
+        trial = {}
+        record_out["arms"][arm] = trial
+        try:
+            if predictions is None:
+                g = oracle
+            else:
+                clone = substituted_target(source, stitches, predictions[record["id"]])
+                _, g, issues = text_to_pattern(json.dumps(clone), geometry_text=geom)
+                if schema_violations(issues):
+                    raise ValueError(issues)
+            quantity = "experiment_short_gather_edge"
+            if quantity in g.quantities:
+                raise ValueError("Requested edit quantity collides with a source name")
+            for delta in (0, 5):
+                edit = {
+                    "kind": "dimension",
+                    "quantity": quantity,
+                    "value": base + delta,
+                    "soft": False,
+                    "define": {"kind": "edge_length", "refs": [short]},
+                }
+                r = apply_edit(p, g, edit, SolverConfig(max_move_mm=5.0, move_budget="fail"))
+                a = r.pattern.edge(tuple(long)).length()
+                b = r.pattern.edge(tuple(short)).length()
+                grades = check_pattern(r.pattern, oracle).to_json()["summary"]
+                levels = {k: grades[k]["status"] for k in ("T0", "T1", "T2")}
+                joint = (
+                    accepted(r)
+                    and abs(b - base - delta) <= 0.1
+                    and all(x in ("pass", "warn") for x in levels.values())
+                )
+                trial[str(delta)] = {
+                    "accepted": bool(accepted(r)),
+                    "reason": r.reason,
+                    "joint": bool(joint),
+                    "independent_levels": levels,
+                    "short_mm": b,
+                    "long_mm": a,
+                    "program_residual_mm": abs(a / ratio - b),
+                    "budget_mm": r.diagnostics["edit"]["budget_mm"],
+                }
+            trial["propagation_error_mm"] = abs((trial["5"]["long_mm"] - trial["0"]["long_mm"]) / ratio - 5)
+            trial["propagated"] = bool(
+                trial["0"]["joint"] and trial["5"]["joint"] and trial["propagation_error_mm"] <= 1.0
+            )
+        except (KeyError, ValueError, TypeError, IndexError, ArithmeticError, RuntimeError) as e:
+            trial.update(failure=str(e), propagated=False)
+    return record_out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--records", type=Path, required=True)
+    ap.add_argument("--arm", action="append", default=[], metavar="NAME=RAW")
+    ap.add_argument(
+        "--limit", type=int, default=20, help="Take the first eligible garments within 500 validation rows"
+    )
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    arms = {"oracle": None}
+    for setting in args.arm:
+        name, file = setting.split("=", 1)
+        if name in arms:
+            raise ValueError("Repeated arm name")
+        with Path(file).open() as f:
+            rows = list(map(json.loads, f))
+        arms[name] = {r["id"]: r["text"] for r in rows}
+        if len(rows) != len(arms[name]):
+            raise ValueError("Repeated prediction ID")
+    count = 0
+    with args.records.open() as stream, args.out.open("x", buffering=1) as out:
+        for r in map(json.loads, islice(stream, 500)):
+            result = run_case(r, arms)
+            if result is not None:
+                print(json.dumps(result), file=out)
+                count += 1
+            if count == args.limit:
+                break
+    if count != args.limit:
+        raise ValueError("Insufficient eligible records")
+
+
+if __name__ == "__main__":
+    main()

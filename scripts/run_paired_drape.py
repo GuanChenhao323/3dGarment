@@ -1,0 +1,135 @@
+"""Evaluate prepared raw, model and length variants alongside each native positive control."""
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from run_chunked_validation import select_card
+
+
+def compute(spec, reference, output, args):
+    scripts = Path(__file__).resolve().parent
+    output.mkdir(parents=True, exist_ok=True)
+    sim = [
+        sys.executable,
+        "-u",
+        str(scripts / "simulate_garmentcode_control.py"),
+        "--spec",
+        str(spec),
+        "--out",
+        str(output),
+        "--config",
+        str(args.config),
+        "--texture",
+        str(args.texture),
+    ]
+    with (output / "solver.log").open("a") as log:
+        if not (output / "drape.json").is_file():
+            with select_card() as (uid, shared):
+                start = time.monotonic()
+                print(f"Native backend {uid}, shared={shared}", file=log, flush=True)
+                res = subprocess.run(
+                    sim,
+                    cwd=args.system_dir,
+                    env=dict(os.environ, CUDA_VISIBLE_DEVICES=uid),
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
+            if shared:
+                time.sleep(time.monotonic() - start)
+            if res.returncode:
+                return {"failure": "mesh_or_simulation", "returncode": res.returncode}
+        drape = json.loads((output / "drape.json").read_text())
+        distance = subprocess.run(
+            [
+                sys.executable,
+                str(scripts / "compare_drape_surfaces.py"),
+                "--candidate",
+                drape["final_mesh"],
+                "--reference",
+                str(reference),
+                "--candidate-unit-mm",
+                "10",
+                "--reference-unit-mm",
+                "10",
+            ],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=log,
+        )
+    if distance.returncode:
+        return {"drape": drape, "failure": "surface_comparison", "returncode": distance.returncode}
+    return {"drape": drape, "distance": json.loads(distance.stdout)}
+
+
+def run(args):
+    ids = args.ids.read_text().splitlines()
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError("Empty or duplicate selection")
+    records = []
+    for gid in ids:
+        batch, body, sid = gid.split("__")
+        if body != "default_body":
+            raise ValueError("This selection requires the mean_all default body")
+        refdir = args.dataset / batch / body / sid
+        name = sid + "_specification.json"
+        reference = refdir / (sid + "_sim.ply")
+        case = args.variants / sid
+        known = {}
+        for arm in ("native", "raw", "model", "length"):
+            spec = refdir / name if arm == "native" else case / arm / name
+            data = spec.read_bytes()
+            if json.loads(data)["properties"]["units_in_meter"] != 100:
+                raise ValueError("Expected centimetre-native GCD inputs")
+            signature = hashlib.sha256(data).hexdigest()
+            output = args.out / sid / arm
+            protocol = {
+                "id": gid,
+                "arm": arm,
+                "spec_sha256": signature,
+                "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
+            }
+            record = output / "result.json"
+            if record.exists():
+                result = json.loads(record.read_text())
+                if result.get("protocol") != protocol:
+                    raise ValueError(f"Existing drape inputs differ at {record}")
+            else:
+                output.mkdir(parents=True, exist_ok=True)
+                if signature in known:
+                    source = known[signature]
+                    result = {**source, "same_geometry_as": source["protocol"]["arm"]}
+                else:
+                    result = compute(spec, reference, output, args)
+                result["protocol"] = protocol
+                if arm != "native":
+                    result["export"] = json.loads((case / arm / "export.json").read_text())
+                with record.open("x") as f:
+                    json.dump(result, f, indent=2)
+            known.setdefault(signature, result)
+            records.append(result)
+            print(gid, arm, result.get("failure", "ok"), result.get("same_geometry_as", ""), flush=True)
+    (args.out / "summary.json").write_text(json.dumps(records, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("ids", "dataset", "variants", "out", "config", "texture", "system-dir"):
+        parser.add_argument("--" + key, type=Path, required=True)
+    args = parser.parse_args()
+    for key, path in vars(args).items():
+        setattr(args, key, path.resolve())
+    args.out.mkdir(parents=True, exist_ok=True)
+    with (args.out / "study.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        run(args)
+
+
+if __name__ == "__main__":
+    main()
