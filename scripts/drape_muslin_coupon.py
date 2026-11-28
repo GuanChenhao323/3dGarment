@@ -1,0 +1,230 @@
+"""Drape paired digital muslin-dimension strips on a plane and sample the published scan offsets."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+from scipy.optimize import brentq
+
+from sewable.pipeline.body import SDFGrid
+from sewable.pipeline.mesh import GarmentMesh
+from sewable.pipeline.xpbd import XPBDConfig, simulate
+
+
+class Table:
+    def sdf(self, x):
+        return x[:, 1]
+
+    def sdf_and_grad(self, x):
+        return self.sdf(x), np.broadcast_to([0.0, 1.0, 0.0], x.shape)
+
+    def ensure_grid(self):
+        # Warp samples a grid in millimetres. A linear SDF interpolates exactly throughout it.
+        h = 20.0
+        y = np.arange(-100.0, 321.0, h)
+        return SDFGrid(
+            np.array([-400.0, -100.0, -300.0]),
+            h,
+            np.broadcast_to(y[None, :, None], (41, len(y), 31)).copy(),
+        )
+
+
+def strip_mesh(short, excess, mode, spacing, seed):
+    long = short + excess
+    knots = np.array([0.0, 30.0, short - 30.0, short])
+    middle = np.array([0.0, 30.0, long - 30.0, long])
+    proportional = knots * long / short
+    # Identical triangle indices and segment counts under both registration choices.
+    counts = np.ceil(
+        np.maximum(np.diff(middle), np.diff(proportional)) / spacing
+    ).astype(int)
+
+    def grid(points):
+        return np.r_[
+            np.concatenate(
+                [
+                    np.linspace(a, b, n, endpoint=False)
+                    for a, b, n in zip(points[:-1], points[1:], counts, strict=True)
+                ]
+            ),
+            points[-1],
+        ]
+
+    xs = grid(knots) - short / 2
+    xl = grid(middle if mode == "marked" else proportional) - long / 2
+    ny = int(np.ceil(100 / spacing))
+    nx = len(xs)
+    blocks = []
+    face_sets = []
+    index = np.arange((ny + 1) * nx).reshape(ny + 1, nx)
+    for k, (x, y) in enumerate(
+        ((xs, np.linspace(-100, 0, ny + 1)), (xl, np.linspace(0, 100, ny + 1)))
+    ):
+        blocks.append(np.stack(np.meshgrid(x, y), axis=-1).reshape(-1, 2))
+        a, b = index[:-1, :-1].ravel(), index[:-1, 1:].ravel()
+        c, d = index[1:, :-1].ravel(), index[1:, 1:].ravel()
+        alternate = (np.indices((ny, nx - 1)).sum(axis=0).ravel() % 2).astype(bool)
+        f = np.stack((np.stack([a, b, d], axis=1), np.stack([a, d, c], axis=1)), axis=1)
+        f[alternate] = np.stack(
+            (np.stack([a, b, c], axis=1), np.stack([b, d, c], axis=1)), axis=1
+        )[alternate]
+        face_sets.append(f.reshape(-1, 3) + k * index.size)
+    rest = np.concatenate(blocks)
+    short_ids = index[-1]
+    long_ids = index[0] + index.size
+    mesh = GarmentMesh(
+        ["short", "long"],
+        rest,
+        np.repeat([0, 1], index.size),
+        np.concatenate(face_sets),
+        np.repeat([0, 1], len(face_sets[0])),
+        {},
+        {},
+        [np.column_stack([short_ids, long_ids])],
+        [(("short", 0), ("long", 0), False)],
+        spacing,
+    )
+    lateral = rest[:, 1].copy()
+    lateral += np.where(mesh.vertex_panel == 0, -0.5, 0.5)
+    # A submillimetre perturbation breaks the flat buckling symmetry before thread closure.
+    rng = np.random.default_rng(seed)
+    noise = rng.uniform(-0.25, 0.25, (2, 33))
+    t = np.linspace(-180, 180, 33)
+    z = np.concatenate(
+        [np.interp(block[:, 0], t, noise[i]) for i, block in enumerate(blocks)]
+    )
+    mesh.x = np.column_stack([rest[:, 0], 2.5 + z, lateral])
+    mark_ids = np.cumsum(counts)[:2]
+    return mesh, short_ids, long_ids, mark_ids
+
+
+def preform(mesh, short, long, waves):
+    """Isometrically bend the long strip until its projected span matches the short strip."""
+    if not waves or short == long:
+        return
+    material = np.linspace(0, long, 8193)
+    tangent = np.sin(2 * np.pi * waves * material / long)
+
+    def curve(amplitude):
+        angle = amplitude * tangent
+        return cumulative_trapezoid(
+            np.stack([np.cos(angle), np.sin(angle)], axis=1),
+            material,
+            axis=0,
+            initial=0,
+        )
+
+    angle = brentq(lambda value: curve(value)[-1, 0] - short, 0, np.pi / 2)
+    shape = curve(angle)
+    selected = mesh.vertex_panel == 1
+    u = mesh.rest_2d[selected, 0] + long / 2
+    mesh.x[selected, 0] = np.interp(u, material, shape[:, 0]) - short / 2
+    mesh.x[selected, 1] += np.interp(u, material, shape[:, 1])
+
+
+def profile(final, faces, short_ids, long_ids):
+    seam = (final[short_ids] + final[long_ids]) / 2
+    mid = (seam[0] + seam[-1]) / 2
+    direction = seam[-1, [0, 2]] - seam[0, [0, 2]]
+    axis = direction / np.linalg.norm(direction)
+    normal = np.array([-axis[1], axis[0]])
+    planar = final[:, [0, 2]] - mid[[0, 2]]
+    lateral = planar @ normal
+    if np.mean(lateral[np.unique(faces)]) < 0:
+        lateral = -lateral
+    report = {}
+    for gap in (15, 30, 45, 60):
+        # Intersect each long-panel triangle with a vertical plane parallel to the end-to-end seam.
+        hits = []
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            ia, ib = faces[:, a], faces[:, b]
+            valid = (lateral[ia] <= gap) != (lateral[ib] <= gap)
+            i, j = ia[valid], ib[valid]
+            frac = (gap - lateral[i]) / (lateral[j] - lateral[i])
+            hits.extend(final[i, 1] + frac * (final[j, 1] - final[i, 1]))
+        if not hits:
+            raise ValueError(f"Section {gap} mm misses the long panel")
+        report[str(gap)] = {
+            "range_mm": float(np.ptp(hits)),
+            "peak_above_contact_mm": float(max(hits) - 2.0),
+        }
+    return report
+
+
+def run(args):
+    mesh, si, li, marks = strip_mesh(
+        args.length, args.excess, args.mode, args.spacing, args.seed
+    )
+    preform(mesh, args.length, args.length + args.excess, args.waves)
+    long_faces = mesh.faces[mesh.face_panel == 1]
+    initial = profile(mesh.x, long_faces, si, li)
+    cfg = XPBDConfig.from_yaml(
+        str(args.config),
+        fabric="cotton",
+        backend=args.backend,
+        device="cpu",
+        record_every=1000,
+    )
+    if args.frames:
+        cfg.stop_at_static = False
+        cfg.frame_cap = args.frames
+    if args.iterations:
+        cfg.iterations = args.iterations
+    result = simulate(mesh, Table(), cfg)
+    # Outer intervals between the coupon ends and registered points, in material coordinates.
+    left = mesh.rest_2d[li[marks[0]], 0] - mesh.rest_2d[li[0], 0]
+    right = mesh.rest_2d[li[-1], 0] - mesh.rest_2d[li[marks[1]], 0]
+    out = {
+        "length_mm": args.length,
+        "excess_mm": args.excess,
+        "mode": args.mode,
+        "spacing_mm": args.spacing,
+        "seed": args.seed,
+        "initial_waves": args.waves,
+        "initial_sections": initial,
+        "method": "cotton preset, horizontal support, unpinned panels, sewing-line mesh",
+        "mesh_vertices": mesh.n_vertices,
+        "mesh_faces": mesh.n_faces,
+        "long_outer_intervals_mm": [left, right],
+        "drape": result.summary(),
+        "termination": result.meta.get("stopped_by"),
+        "config": result.config,
+    }
+    if np.isfinite(result.final).all():
+        out["sections"] = profile(result.final, long_faces, si, li)
+        out["max_stretch"] = result.strain["long"]["max"]
+        out["moving_fraction_last_frame"] = result.history["moving_fraction"][-1]
+        out["sewn_arc_mm"] = {
+            k: float(np.linalg.norm(np.diff(result.final[ids], axis=0), axis=1).sum())
+            for k, ids in (("short", si), ("long", li))
+        }
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--length", type=int, choices=(180, 280), required=True)
+    p.add_argument("--excess", type=int, choices=(0, 5, 15, 25), required=True)
+    p.add_argument("--mode", choices=("uniform", "marked"), required=True)
+    p.add_argument("--backend", choices=("numpy", "warp"), default="warp")
+    p.add_argument("--spacing", type=float, default=10.0)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--waves", type=int, choices=(0, 2, 4), default=0)
+    p.add_argument("--frames", type=int, default=0)
+    p.add_argument("--iterations", type=int, default=0)
+    p.add_argument("--config", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    a = p.parse_args()
+    if a.spacing <= 0 or a.frames < 0 or a.iterations < 0 or a.out.exists():
+        p.error(
+            "Expected positive spacing, nonnegative solver settings and a new output"
+        )
+    result = run(a)
+    with a.out.open("x") as f:
+        json.dump(result, f, indent=2, allow_nan=False)
+
+
+if __name__ == "__main__":
+    main()

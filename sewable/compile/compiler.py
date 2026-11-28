@@ -6,9 +6,8 @@ Per piece:
   cutline    allowance to the right of travel (outside of the CCW loop) by edge role, corner rule per role
              pair (mitre with limit, intersect, mirrored hem fold), self-intersection loops removed
                                                                              widths: configured
-  notches    from the graph's seam relations at corresponding arc-length fractions (equal arc length for
-             seam_equal, proportional for ease / gather); each pair is added to the returned graph copy as a
-             `notch_pair` constraint with provenance 'derived'
+  notches    at supplied material mark pairs, with profile-based marks derived from seam relations
+             on stitches without supplied pairs
   grain      from the `grain` constraint, else profile.default_grain_dir (provenance 'configured')
   fold       from `fold` constraints (layer 6); mirror halves merged on fold only when enabled and the mirror
              Procrustes residual is below profile.merge_residual_mm
@@ -65,7 +64,7 @@ class Notch:
     edge: int
     frac: float               # arc-length fraction along the edge in its own direction
     pair_id: str              # id of the notch_pair constraint
-    relation: str             # id of the seam relation it was derived from
+    relation: Optional[str]   # associated seam relation, when supplied
     provenance: str = "derived"
 
     def as_tuple(self) -> Tuple[Tuple[float, float], str, float, float, float]:
@@ -521,11 +520,42 @@ def compile_pattern(pattern: Pattern, graph: Optional[ConstraintGraph] = None,
         piece.meta.update({"loops_removed": removed, "corner_rules": rules})
         pieces[name] = piece
 
-    # ---- notches from seam relations ----------------------------------------------------------------
+    # ---- supplied material marks and defaults on the remaining seams ---------------------------------
+    def emit_notches(a, b, fa, fb, pair_id, relation_id, provenance):
+        for (pn, ei), f in ((a, fa), (b, fb)):
+            piece = pieces[pn]
+            edge = pattern.panels[pn].edges[ei]
+            point, tangent = geom.edge_point_at_fraction(edge, f)
+            xy, angle = _snap_to_cut(point, tangent, piece.allowance[ei].value, piece.cutline.value)
+            piece.notches.append(Notch(xy, point, profile.notch_shape, profile.notch_depth_mm,
+                                       profile.notch_width_mm, angle, profile.notch_layer, ei, f,
+                                       pair_id, relation_id, provenance))
+
+    seam_relations = out_graph.by_type("seam_equal", "ease", "gather")
+    relation_ids = {frozenset(c.edge_refs()): c.id for c in seam_relations}
+    marked = set()
+    for mark in out_graph.by_type("notch_pair"):
+        a, b = mark.edge_refs()
+        key = frozenset((a, b))
+        _, st = _find_stitch(pattern, a, b)
+        if st is None:
+            warnings.append(f"{mark.id}: notch pair without a stitch, no marks emitted")
+            continue
+        if any(pn not in pieces or (pn in mirror_axis_edge and ei == mirror_axis_edge[pn][0])
+               for pn, ei in (a, b)):
+            continue
+        fa, fb = float(mark.args["s"]), float(mark.args["t"])
+        if not (0 <= fa <= 1 and 0 <= fb <= 1):
+            raise ValueError(f"{mark.id}: notch fractions must lie on the sewing edges")
+        emit_notches(a, b, fa, fb, mark.id, relation_ids.get(key), mark.provenance)
+        marked.add(key)
+
     n_pair = 0
     existing_ids = {c.id for c in out_graph.constraints}
-    for c in list(out_graph.by_type("seam_equal", "ease", "gather")):
+    for c in seam_relations:
         A, B = tuple(c.args["a"]), tuple(c.args["b"])
+        if frozenset((A, B)) in marked:
+            continue
         if A[0] not in pieces or B[0] not in pieces:
             continue  # merged away or unknown panel
         if A[0] in mirror_axis_edge and A[1] == mirror_axis_edge[A[0]][0]:
@@ -558,14 +588,7 @@ def compile_pattern(pattern: Pattern, graph: Optional[ConstraintGraph] = None,
             n_pair += 1
             out_graph.add(Constraint("notch_pair", {"a": A, "s": round(fA, 6), "b": B, "t": round(fB, 6)}, "derived",
                                      id=pid, meta={"relation": c.id, "stitch": k, "index": idx, "relation_type": c.type}))
-            for (pn, ei), f in ((A, fA), (B, fB)):
-                piece = pieces[pn]
-                edge = pattern.panels[pn].edges[ei]
-                P, tan = geom.edge_point_at_fraction(edge, f)
-                w = piece.allowance[ei].value
-                xy, ang = _snap_to_cut(P, tan, w, piece.cutline.value)
-                piece.notches.append(Notch(xy, P, profile.notch_shape, profile.notch_depth_mm, profile.notch_width_mm,
-                                           ang, profile.notch_layer, ei, f, pid, c.id))
+            emit_notches(A, B, fA, fB, pid, c.id, "derived")
 
     # ---- drills at dart apexes -------------------------------------------------------------------------
     for c in out_graph.by_type("dart"):

@@ -80,6 +80,33 @@ class CutlineTest(unittest.TestCase):
 
 
 class NotchTest(unittest.TestCase):
+    def test_supplied_mark_survives_compilation_and_dxf_readback(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from sewable.compile import read_dxf, write_dxf
+        from sewable.core.constraints import Constraint
+
+        p = clean_bodice()
+        g = full_graph(p)
+        relation = g.by_type("seam_equal")[0]
+        a, b = relation.edge_refs()
+        mark = g.add(Constraint("notch_pair", {"a": b, "s": 0.23, "b": a, "t": 0.62}, "harvested"))
+        cp = compile_pattern(p, g)
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "marked.dxf"
+            write_dxf(cp, path)
+            drawing = read_dxf(path)
+        for edge, fraction in ((b, 0.23), (a, 0.62)):
+            piece = cp.pieces[edge[0]]
+            marks = [n for n in piece.notches if n.edge == edge[1]]
+            self.assertEqual(len(marks), 1)
+            n = marks[0]
+            self.assertEqual((n.pair_id, n.relation, n.provenance, n.frac),
+                             (mark.id, relation.id, "harvested", fraction))
+            np.testing.assert_allclose(n.sew_xy, geom.edge_point_at_fraction(p.edge(edge), fraction)[0])
+            points = [q["xy"] for q in drawing["blocks"][piece.name]["points"] if q["layer"] == "4"]
+            self.assertLess(np.linalg.norm(np.asarray(points)-n.xy, axis=1).min(), 0.01)
+
     def test_notch_pairs_at_matching_fractions(self):
         for p in (clean_bodice(), clean_bodice(0.02, "ease"), clean_skirt()):
             g = full_graph(p)

@@ -19,7 +19,9 @@ def main():
     for name in ("spec", "out", "config", "texture"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--body", default="mean_all")
-    parser.add_argument("--registration", type=Path, help="JSON mapping native stitch indices to paired interior arclength fractions in sewing order")
+    registration = parser.add_mutually_exclusive_group()
+    registration.add_argument("--registration", type=Path, help="JSON mapping native stitch indices to paired interior arclength fractions in sewing order")
+    registration.add_argument("--material-graph", type=Path, help="Constraint graph with notch pairs in canonical panel-edge coordinates")
     args = parser.parse_args()
     suffix = "_specification.json"
     if not args.spec.name.endswith(suffix):
@@ -37,14 +39,20 @@ def main():
         config["render"]["config"]["uv_texture"], fabric_grain_texture_path=str(args.texture.resolve())
     )
     resolution = config["sim"]["config"]["resolution_scale"]
-    if args.registration:
+    if args.registration or args.material_graph:
         from native_seam_registration import RegisteredBoxMesh
 
-        raw_marks = args.registration.read_bytes()
+        raw_marks = (args.registration or args.material_graph).read_bytes()
         declarations = json.loads(raw_marks)
-        if any(str(int(i)) != i for i in declarations):
-            raise ValueError("Expected canonical native stitch indices")
-        marks = {int(i): pairs for i, pairs in declarations.items()}
+        if args.material_graph:
+            from native_stitch_indices import material_registrations
+            from sewable.core.constraints import ConstraintGraph
+
+            marks = material_registrations(args.spec, ConstraintGraph.from_json(declarations))
+        else:
+            if any(str(int(i)) != i for i in declarations):
+                raise ValueError("Expected canonical native stitch indices")
+            marks = {int(i): pairs for i, pairs in declarations.items()}
         mesh = RegisteredBoxMesh(paths.in_g_spec, resolution, marks)
     else:
         mesh = BoxMesh(paths.in_g_spec, resolution)
@@ -67,6 +75,9 @@ def main():
     }
     if args.registration:
         report["registration_sha256"] = hashlib.sha256(raw_marks).hexdigest()
+    if args.material_graph:
+        report["material_graph_sha256"] = hashlib.sha256(raw_marks).hexdigest()
+        report["registered_stitches"] = len(marks)
     with (args.out / "drape.json").open("x") as f:
         json.dump(report, f, indent=2)
     print(json.dumps(report), flush=True)

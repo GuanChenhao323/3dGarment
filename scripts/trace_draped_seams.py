@@ -29,8 +29,13 @@ def extract_curves(directory, sid, include_rest=False):
     if len(initial) != len(vertices) or not np.array_equal(faces, initial_faces):
         raise ValueError("Native simulator changed vertex indexing or face order")
     labels = (directory / f"{sid}_sim_segmentation.txt").read_text().splitlines()
+    return labeled_curves(vertices, faces, initial, labels, include_rest)
+
+
+def labeled_curves(vertices, faces, initial, labels, include_rest=False):
+    """Recover each connected stitch polyline using the mesh's material vertex labels."""
     if len(labels) != len(vertices):
-        raise ValueError("Vertex label count differs from raw OBJ vertices")
+        raise ValueError("Vertex label count differs from mesh vertices")
     by_label = defaultdict(set)
     for index, line in enumerate(labels):
         for token in line.strip().split(","):
@@ -117,7 +122,7 @@ def main():
     with args.traces.open() as f:
         trace = next(r for r in map(json.loads, f) if r["id"].split(":")[0] == gid)
     index = {tuple(sorted((s.a, s.b))): i for i, s in indexed.items()}
-    if len(index) != len(native["pattern"]["stitches"]):
+    if len(index) != len(indexed):
         raise ValueError("Stitch order or uniqueness mismatch")
     ref = get_curves(args.reference, sid, "native")
     arms = {arm: get_curves(args.simulations, sid, arm) for arm in ("native", "raw", "model", "length")}

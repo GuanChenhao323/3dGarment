@@ -1,4 +1,8 @@
-from scripts.native_stitch_indices import load_indexed_native
+import numpy as np
+import pytest
+
+from scripts.native_stitch_indices import load_indexed_native, material_registrations
+from sewable.core.constraints import Constraint, ConstraintGraph
 
 
 def test_marked_native_seam_does_not_shift_later_material_labels():
@@ -25,3 +29,13 @@ def test_marked_native_seam_does_not_shift_later_material_labels():
     assert [*indexed] == [0, 2]
     assert indexed[2] is pattern.stitches[1]
     assert (indexed[2].a, indexed[2].b) == (("A", 2), ("B", 1))
+    graph = ConstraintGraph()
+    a, b = indexed[2].a, indexed[2].b
+    graph.add(Constraint("notch_pair", {"a": b, "s": 0.3, "b": a, "t": 0.2}, "harvested"))
+    graph.add(Constraint("notch_pair", {"a": a, "s": 0.75, "b": b, "t": 0.85}, "harvested"))
+    marks = material_registrations(data, graph)
+    assert list(marks) == [2]
+    np.testing.assert_allclose(marks[2], [[0.25,0.15],[0.8,0.7]])
+    graph.add(Constraint("notch_pair", {"a": a, "s": 0.5, "b": b, "t": 0.9}, "harvested"))
+    with pytest.raises(ValueError,match="conflicting"):
+        material_registrations(data, graph)
