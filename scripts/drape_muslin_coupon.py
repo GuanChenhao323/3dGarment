@@ -186,6 +186,30 @@ def preform(mesh, short, long, waves):
     mesh.x[selected, 1] += np.interp(u, material, shape[:, 1])
 
 
+def tilted_profile_range(segments):
+    """Remove section tilt by linear regression and rotation in the section plane.
+
+    Integrate over the intersected polyline so splitting a triangle leaves the fit unchanged.
+    """
+    weights = np.linalg.norm(segments[:, 1] - segments[:, 0], axis=1)
+    if weights.sum() <= 0:
+        raise ValueError("Empty section polyline")
+    mid = segments.mean(axis=1)
+    center = np.average(mid, weights=weights, axis=0)
+    centered = mid - center
+    delta = segments[:, 1] - segments[:, 0]
+    var_x = np.average(centered[:, 0] ** 2 + delta[:, 0] ** 2 / 12, weights=weights)
+    if var_x <= 1e-12:
+        raise ValueError("Section has no measurable horizontal span")
+    cov = np.average(
+        centered[:, 0] * centered[:, 1] + delta[:, 0] * delta[:, 1] / 12,
+        weights=weights,
+    )
+    angle = np.arctan(cov / var_x)
+    vertical = (segments - center) @ np.array([-np.sin(angle), np.cos(angle)])
+    return float(np.ptp(vertical)), float(np.degrees(angle))
+
+
 def profile(final, faces, short_ids, long_ids):
     seam = (final[short_ids] + final[long_ids]) / 2
     mid = (seam[0] + seam[-1]) / 2
@@ -199,18 +223,26 @@ def profile(final, faces, short_ids, long_ids):
     report = {}
     for gap in (15, 30, 45, 60):
         # Intersect each long-panel triangle with a vertical plane parallel to the end-to-end seam.
-        hits = []
+        xz = np.column_stack([planar @ axis, final[:, 1]])
+        segment = np.empty((len(faces), 2, 2))
+        count = np.zeros(len(faces), dtype=int)
         for a, b in ((0, 1), (1, 2), (2, 0)):
             ia, ib = faces[:, a], faces[:, b]
             valid = (lateral[ia] <= gap) != (lateral[ib] <= gap)
             i, j = ia[valid], ib[valid]
             frac = (gap - lateral[i]) / (lateral[j] - lateral[i])
-            hits.extend(final[i, 1] + frac * (final[j, 1] - final[i, 1]))
-        if not hits:
+            segment[valid, count[valid]] = xz[i] + frac[:, None] * (xz[j] - xz[i])
+            count[valid] += 1
+        if not np.any(count) or np.any((count != 0) & (count != 2)):
             raise ValueError(f"Section {gap} mm misses the long panel")
+        section = segment[count == 2]
+        hits = section[:, :, 1]
+        height, angle = tilted_profile_range(section)
         report[str(gap)] = {
             "range_mm": float(np.ptp(hits)),
-            "peak_above_contact_mm": float(max(hits) - 2.0),
+            "peak_above_contact_mm": float(hits.max() - 2.0),
+            "detrended_range_mm": height,
+            "tilt_deg": angle,
         }
     return report
 

@@ -223,9 +223,24 @@ We exported and read back the cutting DXF for the same eight geometries under ma
 
 We also tested a homogenized sewing allowance model on six eased geometries and two zero-excess controls. In an 8\,mm band we tapered a longitudinal rest-length change from its full value at the seam to zero at the band boundary. The elastic target was the cut length of each side, their mean, or the receiving side's length. All three used identical masses, stiffnesses and meshes. The receiving-side target reduced the excess in the sewn short-edge arclength on all six eased geometries. At 25\,mm ease this excess fell from 12.86 to 11.12\,mm on the 180\,mm strip and from 10.24 to 9.47\,mm on the 280\,mm strip. All 24 simulations settled with less than 0.001\,mm of relief. Adjusting the effective rest length in this band accounts for a fraction of the stretch while leaving the measured height unexplained.
 
-We then imposed the receiving edge's segment lengths directly before contact projection, allowing the edge to bend and translate. At 5\,mm excess, both simulated lengths again settled flat, against about 5\,mm of measured relief. At 15\,mm excess, the 280\,mm coupon reached 27.56\,mm of relief, compared with about 5\,mm in the scan. It reached the static criterion with no counted self-intersecting edges and a maximum stitch gap of 0.55\,mm. The 180\,mm coupon at 25\,mm excess reached 16.68\,mm (scan approximately 15\,mm), with a 3.74\,mm stitch gap and three self-intersecting edges. The 280\,mm coupon at 25\,mm excess reached the frame cap with 40 self-intersecting edges. Limiting seam stretch can cause buckling in this model, but it did not reproduce the dependence of relief on length and ease.
+We then imposed the receiving edge's segment lengths directly before contact projection, allowing the edge to bend and translate. At 5\,mm excess, both simulated lengths again settled flat, against about 5\,mm of measured relief. At 15\,mm excess, the 280\,mm coupon reached 27.56\,mm of relief, compared with about 5\,mm in the scan. It reached the static criterion with no counted self-intersecting edges and a maximum stitch gap of 0.55\,mm. The 180\,mm coupon at 25\,mm excess reached 16.68\,mm (scan approximately 15\,mm), with a 3.74\,mm stitch gap and three self-intersecting edges. The 280\,mm coupon at 25\,mm excess reached the frame cap with 40 self-intersecting edges. Removing section tilt on a repeat of the 280/15\,mm experiment gave 28.73\,mm of relief. With four solver iterations instead of one, both the unconstrained and projected 180/25\,mm runs reached the time cap with their entire meshes still moving. These results show strong solver sensitivity and do not reproduce the physical dependence on length and ease.
 
-On a garment with a 187.47\,mm edge gathered from a 349.43\,mm edge, we compared uniform distribution of fullness with placing all excess between the quarter marks of the shorter edge. Both assemblies used the same 45 material positions on the short edge. In two independent native drapes per condition, the RMS change in distances among these points was 4.27--5.10\,mm between allocations and 0.65 and 1.44\,mm within allocations. Pair distances remove rigid translation and rotation. All four drapes reached the static criterion. One central-allocation run recorded ten self-collisions. This single garment shows sensitivity to a prescribed allocation. The native triangulation away from the seam also changed between allocations.
+We tested whether two allocations of the same total fullness yielded different drapes. One distributed fullness uniformly. The other placed it between the quarter marks on the receiving edge. For each condition we ran two independent native simulations. We rebuilt each registered mesh and verified every rest vertex and triangle against the archived simulator input. This let us track the same ordered material points on the receiving panel even where the simulator's stitch labels omitted a junction. Pairwise distances among the draped points remove rigid translation and rotation. Table~\ref{tab:materialrep} reports the pilot and the next three distinct eligible garments selected before their simulations. On both garments with no collisions in any run, the smallest between-allocation response exceeded the largest repeat difference by more than 1.29\,mm. All sixteen runs reached the static criterion. The local allocation was prescribed and also changed the native triangulation.
+
+\begin{table}[ht]
+\centering
+\caption{RMS change in pairwise material-point distances along the receiving seam (mm). Each row compares four across-allocation pairs with two same-allocation repeats. The final column counts runs with a reported self-collision.}\label{tab:materialrep}
+\begin{tabular}{lrrrrr}
+\hline
+Garment & Points & Across allocations & Uniform repeat & Central repeat & Runs\\
+\hline
+Pilot & 45 & 4.27--5.10 & 0.65 & 1.44 & 1/4\\
+Following 1 & 21 & 1.32--1.33 & 0.024 & 0.007 & 0/4\\
+Following 2 & 42 & 1.40--2.33 & 1.162 & 0.807 & 4/4\\
+Following 3 & 14 & 1.35--1.36 & 0.004 & 0.002 & 0/4\\
+\hline
+\end{tabular}
+\end{table}
 
 \begin{figure}[ht]
 \centering

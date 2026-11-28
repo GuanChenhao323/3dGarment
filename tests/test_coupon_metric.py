@@ -3,7 +3,11 @@ from itertools import pairwise
 import numpy as np
 import pytest
 
-from scripts.drape_muslin_coupon import set_sewn_metric, strip_mesh
+from scripts.drape_muslin_coupon import (
+    set_sewn_metric,
+    strip_mesh,
+    tilted_profile_range,
+)
 from sewable.pipeline.xpbd import (
     XPBDConfig,
     build_constraints,
@@ -93,3 +97,24 @@ def test_free_line_warp_cpu_matches_numpy_on_bent_segments():
     project_free_line(bent, (ids, lengths, masses), cs.x0)
     wp.launch(k_project_free_line, 1, arrays, device="cpu")
     np.testing.assert_allclose(arrays[0].numpy(), bent, atol=1e-7)
+
+
+def test_section_detrending_removes_tilt_and_is_invariant_to_retessellation():
+    x = np.array([0.0, 1.0, 3.0, 4.0])
+    y = np.array([0.0, 1.0, 1.0, 0.0])
+    flat = np.column_stack([x, y])
+    angle = np.deg2rad(25)
+    rotated = np.c_[
+        x * np.cos(angle) - y * np.sin(angle), x * np.sin(angle) + y * np.cos(angle)
+    ]
+    line = np.column_stack([x, 2 * x + 3])
+
+    def segments(points):
+        return np.stack([points[:-1], points[1:]], axis=1)
+
+    assert tilted_profile_range(segments(line))[0] < 1e-12
+    assert tilted_profile_range(segments(flat))[0] == pytest.approx(1)
+    added = np.insert(rotated, 1, rotated[:2].mean(axis=0), axis=0)
+    np.testing.assert_allclose(
+        tilted_profile_range(segments(added)), tilted_profile_range(segments(rotated))
+    )

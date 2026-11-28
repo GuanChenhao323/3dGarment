@@ -65,7 +65,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("archived", "study", "out"):
         p.add_argument("--" + key, type=Path, required=True)
-    p.add_argument("--refinement", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--refinement", action="store_true")
+    mode.add_argument("--detrended", action="store_true")
     a = p.parse_args()
     results = []
     if a.refinement:
@@ -102,7 +104,36 @@ def main():
                             raise ValueError(
                                 f"Archived control did not reproduce on {key}"
                             )
-                results.append(compare(base, line))
+                entry = compare(base, line)
+                if a.detrended:
+                    for name, old in (("control", base), ("line", line)):
+                        replay = read(
+                            a.study / "detrended" / f"{stem}_{name}.json",
+                            length,
+                            excess,
+                            name == "line",
+                        )
+                        for key in (
+                            "config",
+                            "sewn_arc_mm",
+                            "termination",
+                            "moving_fraction_last_frame",
+                        ):
+                            if replay[key] != old[key]:
+                                raise ValueError("Replayed trajectory differs")
+                        profile = replay["sections"]["15"]
+                        if (
+                            abs(profile["range_mm"] - old["sections"]["15"]["range_mm"])
+                            > 1e-6
+                        ):
+                            raise ValueError(
+                                "Different vertical section before removing tilt"
+                            )
+                        entry[name].update(
+                            detrended_height_15_mm=profile["detrended_range_mm"],
+                            tilt_degrees=profile["tilt_deg"],
+                        )
+                results.append(entry)
     with a.out.open("x") as out:
         json.dump(results, out, indent=2, allow_nan=False)
 

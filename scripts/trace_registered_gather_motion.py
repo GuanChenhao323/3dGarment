@@ -58,27 +58,21 @@ def fields(states):
     return {"n": len(base), "metrics": report}
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--study", type=Path, required=True)
-    p.add_argument("--out", type=Path, required=True)
-    a = p.parse_args()
-    sel = json.loads((a.study / "selection.json").read_text())
+def registered_meshes(study):
+    sel = json.loads((study / "selection.json").read_text())
     idx = sel["native_stitch"]
-    sid = sel["id"].split("__")[-1]
     short = int(np.argmin(sel["edge_lengths_mm"]))
     modes = [
-        json.loads((a.study / (k + ".json")).read_text())[str(idx)]
+        json.loads((study / (k + ".json")).read_text())[str(idx)]
         for k in ("uniform", "central")
     ]
     if modes[0]["intervals"] != modes[1]["intervals"] or not np.array_equal(
         np.array(modes[0]["marks"])[:, short], np.array(modes[1]["marks"])[:, short]
     ):
         raise ValueError("The receiving edge must use identical material coordinates")
-    all_curves = {}
-    meshes = set()
+    meshes = {}
     for label in ("uniform_1", "uniform_2", "central_1", "central_2"):
-        r = json.loads((a.study / label / "result.json").read_text())
+        r = json.loads((study / label / "result.json").read_text())
         mode = label.split("_")[0]
         if r["inputs"] != {
             "label": label,
@@ -88,7 +82,7 @@ def main():
             "texture": sel["texture_sha256"],
         }:
             raise ValueError("Mismatched inputs")
-        digest = hashlib.sha256((a.study / (mode + ".json")).read_bytes()).hexdigest()
+        digest = hashlib.sha256((study / (mode + ".json")).read_bytes()).hexdigest()
         if (
             digest != r["inputs"]["marks"]
             or r["drape"].get("registration_sha256") != digest
@@ -97,10 +91,26 @@ def main():
                 "Simulator registration does not match the measured control"
             )
         mesh = Path(r["drape"]["final_mesh"]).resolve()
-        if mesh in meshes or not mesh.is_relative_to((a.study / label).resolve()):
+        if mesh in meshes.values() or not mesh.is_relative_to(
+            (study / label).resolve()
+        ):
             raise ValueError("Expected independent drapes")
-        meshes.add(mesh)
-        all_curves[label] = extract_curves(mesh.parent, sid, include_rest=True)
+        meshes[label] = mesh
+    return sel, meshes
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--study", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    a = p.parse_args()
+    sel, meshes = registered_meshes(a.study)
+    idx = sel["native_stitch"]
+    sid = sel["id"].split("__")[-1]
+    all_curves = {
+        label: extract_curves(mesh.parent, sid, include_rest=True)
+        for label, mesh in meshes.items()
+    }
     shared = set.intersection(*(set(x) for x in all_curves.values()))
     results, skipped = {}, {}
     for i in sorted(shared):
