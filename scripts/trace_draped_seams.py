@@ -88,7 +88,11 @@ def directed(source, target):
     offset = probes[:, None, :] - target[:-1][keep][None, :, :]
     t = np.clip(np.einsum("ijk,jk->ij", offset, spans) / norm2[keep], 0, 1)
     distances = np.linalg.norm(offset - t[:, :, None] * spans, axis=2).min(axis=1)
-    return {"mean_mm": float(distances.mean()), "p95_mm": float(np.quantile(distances, 0.95))}
+    return {
+        "mean_mm": float(distances.mean()),
+        "p95_mm": float(np.quantile(distances, 0.95)),
+        "source_arclength_mm": float(ends[-1]),
+    }
 
 
 def get_curves(base, sid, arm):

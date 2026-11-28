@@ -71,6 +71,37 @@ def substituted_target(target, stitches, prediction, observed_gather_ratio=False
     return dict(target, constraints=changed)
 
 
+def full_prediction(prediction, stitches, rule):
+    proposal = json.loads(prediction)
+    if rule == "model":
+        return proposal
+    if rule not in ("length", "equal"):
+        raise ValueError(f"Unknown rule {rule}")
+    rules = {pair(a, b): (["seam_equal", a, b] if rule == "equal" else length_relation(a, b, la, lb))
+             for a, b, _, la, lb in stitches}
+    if len(rules) != len(stitches):
+        raise ValueError("Repeated input stitch")
+    rows = []
+    covered = set()
+    for row in proposal["constraints"]:
+        if row[0] in SEAMS and (key := pair(*row[1:3])) in rules:
+            if key not in covered:
+                rows.append(rules[key])
+                covered.add(key)
+        else:
+            rows.append(row)
+    rows.extend(value for key, value in rules.items() if key not in covered)
+    return dict(proposal, constraints=rows)
+
+
+def require_topology(reference, predicted):
+    # Compact geometry can reconstruct panels from predicted mirror declarations.
+    def topology(pattern):
+        return ({k: len(panel.edges) for k, panel in pattern.panels.items()}, [(s.a, s.b) for s in pattern.stitches])
+    if topology(reference) != topology(predicted):
+        raise ValueError("Predicted assembly does not cover the reference topology")
+
+
 def evaluate(rec, prediction, config, observed_gather_ratio=False, predicted_context=None):
     geometry = rec["geometry_text"]
     target = rec["messages"][-1]["content"][0]["text"]
@@ -79,37 +110,14 @@ def evaluate(rec, prediction, config, observed_gather_ratio=False, predicted_con
         raise ValueError(f"Reference decode: {errors}")
     stitches = json.loads(geometry)["stitches"]
     if predicted_context:
-        proposal = json.loads(prediction)
-        if predicted_context == "model":
-            new_target = proposal
-        else:
-            rules = {pair(a, b): (["seam_equal", a, b] if predicted_context == "equal"
-                                  else length_relation(a, b, la, lb)) for a, b, _, la, lb in stitches}
-            if len(rules) != len(stitches):
-                raise ValueError("Repeated input stitch")
-            rows = []
-            covered = set()
-            for row in proposal["constraints"]:
-                if row[0] in SEAMS and (key := pair(*row[1:3])) in rules:
-                    if key not in covered:
-                        rows.append(rules[key])
-                        covered.add(key)
-                else:
-                    rows.append(row)
-            rows.extend(rule for key, rule in rules.items() if key not in covered)
-            new_target = dict(proposal, constraints=rows)
+        new_target = full_prediction(prediction, stitches, predicted_context)
     else:
         new_target = substituted_target(json.loads(target), stitches, prediction, observed_gather_ratio)
     predicted_pattern, graph, errors = text_to_pattern(json.dumps(new_target), geometry_text=geometry)
     if schema_violations(errors):
         raise ValueError(f"Substituted graph: {errors}")
     if predicted_context:
-        # Compact inputs can reconstruct panels from predicted mirror declarations.
-        # Require the independent checker to cover all reference panels and stitches.
-        expected = {k: len(panel.edges) for k, panel in p.panels.items()}
-        actual = {k: len(panel.edges) for k, panel in predicted_pattern.panels.items()}
-        if expected != actual or [(s.a, s.b) for s in p.stitches] != [(s.a, s.b) for s in predicted_pattern.stitches]:
-            raise ValueError("Predicted assembly does not cover the reference topology")
+        require_topology(p, predicted_pattern)
         p = predicted_pattern
     result = solve(p, graph, config)
     report = check_pattern(result.pattern, oracle).to_json()

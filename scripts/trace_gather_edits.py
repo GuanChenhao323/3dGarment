@@ -5,14 +5,14 @@ from itertools import islice
 import json
 from pathlib import Path
 
-from compare_visible_repairs import pair, substituted_target
+from compare_visible_repairs import full_prediction, pair, require_topology, substituted_target
 from sewable.check import check_pattern
 from sewable.gen.schema import schema_violations, text_to_pattern
 from sewable.solver import SolverConfig, accepted
 from sewable.solver.edit import apply_edit
 
 
-def run_case(record, arms):
+def run_case(record, arms, full_rules=None):
     geom = record["geometry_text"]
     target = record["messages"][-1]["content"][0]["text"]
     stitches = json.loads(geom)["stitches"]
@@ -41,13 +41,23 @@ def run_case(record, arms):
         trial = {}
         record_out["arms"][arm] = trial
         try:
+            arm_pattern = p
             if predictions is None:
                 g = oracle
             else:
-                clone = substituted_target(source, stitches, predictions[record["id"]])
-                _, g, issues = text_to_pattern(json.dumps(clone), geometry_text=geom)
+                use_full = full_rules and arm in full_rules
+                raw = predictions[record["id"]]
+                clone = (
+                    full_prediction(raw, stitches, full_rules[arm])
+                    if use_full
+                    else substituted_target(source, stitches, raw)
+                )
+                decoded, g, issues = text_to_pattern(json.dumps(clone), geometry_text=geom)
                 if schema_violations(issues):
                     raise ValueError(issues)
+                if use_full:
+                    require_topology(p, decoded)
+                    arm_pattern = decoded
             quantity = "experiment_short_gather_edge"
             if quantity in g.quantities:
                 raise ValueError("Requested edit quantity collides with a source name")
@@ -59,7 +69,7 @@ def run_case(record, arms):
                     "soft": False,
                     "define": {"kind": "edge_length", "refs": [short]},
                 }
-                r = apply_edit(p, g, edit, SolverConfig(max_move_mm=5.0, move_budget="fail"))
+                r = apply_edit(arm_pattern, g, edit, SolverConfig(max_move_mm=5.0, move_budget="fail"))
                 a = r.pattern.edge(tuple(long)).length()
                 b = r.pattern.edge(tuple(short)).length()
                 grades = check_pattern(r.pattern, oracle).to_json()["summary"]
@@ -93,11 +103,27 @@ def main():
     ap.add_argument("--records", type=Path, required=True)
     ap.add_argument("--arm", action="append", default=[], metavar="NAME=RAW")
     ap.add_argument(
+        "--full-predictions",
+        type=Path,
+        help="Compare model, D-037 and equality in the same predicted context",
+    )
+    ap.add_argument(
         "--limit", type=int, default=20, help="Take the first eligible garments within 500 validation rows"
     )
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     arms = {"oracle": None}
+    full_rules = {}
+    if args.full_predictions:
+        with args.full_predictions.open() as f:
+            rows = list(map(json.loads, f))
+        index = {r["id"]: r["text"] for r in rows}
+        if len(rows) != len(index):
+            raise ValueError("Duplicate full prediction ID")
+        for rule in ("model", "length", "equal"):
+            name = "full_" + rule
+            arms[name] = index
+            full_rules[name] = rule
     for setting in args.arm:
         name, file = setting.split("=", 1)
         if name in arms:
@@ -110,7 +136,7 @@ def main():
     count = 0
     with args.records.open() as stream, args.out.open("x", buffering=1) as out:
         for r in map(json.loads, islice(stream, 500)):
-            result = run_case(r, arms)
+            result = run_case(r, arms, full_rules)
             if result is not None:
                 print(json.dumps(result), file=out)
                 count += 1
