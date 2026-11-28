@@ -1,0 +1,114 @@
+"""Change only the relations on input stitch pairs; grade repairs against the full reference graph.
+
+Run each arm on the same frozen input view. Other declared constraints, including
+auxiliary relations outside its stitch list, are held fixed. Do not use this oracle-
+assisted comparison as an end-to-end score.
+"""
+import argparse
+from collections import defaultdict
+from itertools import islice
+import json
+from pathlib import Path
+
+from sewable.check import check_pattern
+from sewable.gen.schema import schema_violations, text_to_pattern
+from sewable.solver import SolverConfig, accepted, solve
+
+SEAMS = {"seam_equal", "ease", "gather"}
+
+
+def pair(a, b):
+    return tuple(sorted((tuple(a), tuple(b))))
+
+
+def length_relation(a, b, la, lb):
+    if la < lb:
+        a, b, la, lb = b, a, lb, la
+    ratio = la / max(lb, 1e-6)
+    if la - lb <= 1.0:
+        return ["seam_equal", a, b]
+    if ratio <= 1.10:
+        return ["ease", a, b, round(min(ratio - 1, 0.5), 3)]
+    return ["gather", a, b, round(ratio, 3)]
+
+
+def substituted_target(target, stitches, prediction):
+    visible = {pair(a,b) for a,b,*_ in stitches}
+    if len(visible) != len(stitches):
+        raise ValueError("Repeated visible stitch")
+    guesses = defaultdict(list)
+    if prediction is None:
+        for a, b, _, la, lb in stitches:
+            guesses[pair(a, b)].append(length_relation(a, b, la, lb))
+    else:
+        for row in json.loads(prediction)["constraints"]:
+            if row[0] in SEAMS:
+                guesses[pair(row[1], row[2])].append(row)
+    changed = []
+    used = set()
+    for row in target["constraints"]:
+        if row[0] in SEAMS and (key := pair(row[1], row[2])) in visible:
+            if key in used or len(guesses[key]) != 1:
+                raise ValueError("Missing or non-unique relation on a visible stitch")
+            changed.append(guesses[key][0])
+            used.add(key)
+        else:
+            changed.append(row)
+    if used != visible:
+        raise ValueError("Visible stitch without a reference declaration")
+    return dict(target, constraints=changed)
+
+
+def evaluate(rec, prediction, config):
+    geometry = rec["geometry_text"]
+    target = rec["messages"][-1]["content"][0]["text"]
+    p, oracle, errors = text_to_pattern(target, geometry_text=geometry)
+    if schema_violations(errors):
+        raise ValueError(f"Reference decode: {errors}")
+    new_target = substituted_target(json.loads(target), json.loads(geometry)["stitches"], prediction)
+    _, graph, errors = text_to_pattern(json.dumps(new_target), geometry_text=geometry)
+    if schema_violations(errors):
+        raise ValueError(f"Substituted graph: {errors}")
+    result = solve(p, graph, config)
+    report = check_pattern(result.pattern, oracle).to_json()
+    levels = {k: report["summary"][k] for k in ("T0","T1","T2")}
+    checks = [{"ids": item["ids"], "check": item["check"], "status": item["status"],
+               "value": item["value"], "unit": item["unit"]}
+              for item in report["items"] if item["check"] in ("seam_length", "ease_ratio", "gather_ratio")]
+    return {"solver": result.summary(), "accepted": bool(accepted(result)), "after": levels,
+            "joint": bool(accepted(result)) and all(v["status"] in ("pass","warn") for v in levels.values()),
+            "seam_checks": checks}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--records", required=True, type=Path)
+    parser.add_argument("--predictions", type=Path, help="Raw model JSONL. Omit for the D-037 length rule.")
+    parser.add_argument("--limit", type=int, default=500)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    predictions = {}
+    if args.predictions:
+        with args.predictions.open() as stream:
+            for row in map(json.loads, stream):
+                if row["id"] in predictions:
+                    raise ValueError("Repeated prediction ID")
+                predictions[row["id"]] = row["text"]
+    config = SolverConfig(max_move_mm=5.0, move_budget="fail")
+    with args.records.open() as stream, args.out.open("x", buffering=1) as out:
+        records = list(map(json.loads, islice(stream, args.limit)))
+        ids = {r["id"] for r in records}
+        if len(ids) != args.limit or (args.predictions and not ids <= predictions.keys()):
+            raise ValueError("Incomplete inputs")
+        for rec in records:
+            row = {"id": rec["id"]}
+            try:
+                row.update(evaluate(rec, predictions.get(rec["id"]), config))
+            except (KeyError, TypeError, IndexError, ValueError, ArithmeticError, RuntimeError) as exc:
+                row["evaluation_failure"] = f"{type(exc).__name__}: {exc}"
+                row["joint"] = False
+            print(json.dumps(row), file=out)
+
+
+if __name__ == "__main__":
+    main()

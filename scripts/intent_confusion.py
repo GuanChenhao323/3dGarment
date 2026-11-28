@@ -34,6 +34,8 @@ def main():
     for name in ("records", "rule", "model", "out"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--limit", type=int, default=500)
+    parser.add_argument("--visible-only", action="store_true",
+                        help="Score only declared targets whose pair is present in the input stitches")
     args = parser.parse_args()
     with open(args.records) as stream:
         records = [json.loads(line) for line in islice(stream, args.limit)]
@@ -43,9 +45,18 @@ def main():
     assert all(set(rows) == ids for rows in predictions.values())
     aggregate = {arm: Counter() for arm in predictions}
     samples = []
+    coverage = Counter()
     for record in records:
         truth = edge_map(record["messages"][-1]["content"][0]["text"])
         assert all(len(labels) == 1 for labels in truth.values())
+        visible = {tuple(sorted((tuple(s[0]), tuple(s[1]))))
+                   for s in json.loads(record["geometry_text"])["stitches"]}
+        coverage["shared"] += len(visible & truth.keys())
+        coverage["visible_only"] += len(visible - truth.keys())
+        coverage["target_only"] += len(truth.keys() - visible)
+        coverage["garments_with_target_only"] += bool(truth.keys() - visible)
+        if args.visible_only:
+            truth = {key: labels for key, labels in truth.items() if key in visible}
         row = {"id": record["id"]}
         for arm, values in predictions.items():
             try:
@@ -74,7 +85,9 @@ def main():
             denom = ns[draws].sum(axis=1)
             rates[arm] = errs[draws].sum(axis=1)/np.where(denom,denom,np.nan)
         intervals[target] = np.nanpercentile(100*(rates["model"]-rates["rule"]),[2.5,97.5]).tolist()
-    Path(args.out).write_text(json.dumps({"confusions":aggregate,"paired_95pp":intervals,"records":samples},indent=1))
+    Path(args.out).write_text(json.dumps({"confusions":aggregate,"paired_95pp":intervals,
+                                         "visible_only":args.visible_only,"coverage":coverage,
+                                         "records":samples},indent=1))
     for arm,c in aggregate.items():
         for label in sorted(TYPES):
             print(arm,label,{k.split(">")[1]:v for k,v in c.items() if k.startswith(label+">")})
