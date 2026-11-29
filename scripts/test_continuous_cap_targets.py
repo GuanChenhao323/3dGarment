@@ -19,18 +19,18 @@ from transfer_sleeve_witnesses import cap_edges
 from sewable.gen.schema import constraints_text
 
 
-def construct(raw, caps, arm, ratio):
+def construct(raw, caps, arm, ratio, deadband_mm=3):
     if ratio == 1.2:
         return raw
     targets = {s: ratio * raw.edge(t).length() for s, t in caps}
     candidates = [
-        anchored(raw, caps, True, True, span=span, target_lengths=targets)
+        anchored(raw, caps, True, True, span=span, target_lengths=targets, deadband_mm=deadband_mm)
         for span in ((arm, True, True), (None, False), None)
     ]
     return select_span_candidate(raw, caps, candidates)
 
 
-def trial(row, dataset):
+def trial(row, dataset, deadband_mm=3):
     gid = row["id"]
     batch, body, sid = gid.split("__")
     path = dataset / batch / body / sid / (sid + "_body_measurements.yaml")
@@ -49,7 +49,7 @@ def trial(row, dataset):
         for task, coeff in (("repair", ratio), ("edit", ratio * 1.10)):
             source, graph = native_draft(row, dataset, coeff)
             ref, g = decode(source, constraints_text(source, graph))
-            cut = construct(raw, caps, arm, coeff)
+            cut = construct(raw, caps, arm, coeff, deadband_mm)
             reference = samples(ref)
             xyz = samples(cut)
             stationary = np.linalg.norm(initial - reference, axis=1) <= 1e-6
@@ -92,6 +92,8 @@ def run(a):
             "roster": digest(a.registration),
             "cohort": digest(a.cohort / "summary.json"),
             "operator": digest(Path(__file__).with_name("anchor_cap_repairs.py")),
+            "cap_operator": digest(Path(__file__).with_name("repair_cap_placement_pairs.py")),
+            "deadband_mm": a.deadband_mm,
             "ratios": [1.0, 1.05, 1.10, 1.15, 1.20],
             "edit_factor": 1.10,
         },
@@ -103,7 +105,7 @@ def run(a):
             row = read(a.cohort / file)
             if row["id"] != gid:
                 raise ValueError("Different CAD donor")
-            record_json(a.out / file, trial(row, a.dataset))
+            record_json(a.out / file, trial(row, a.dataset, a.deadband_mm))
         c = read(a.out / file)
         if c["id"] != gid:
             raise ValueError("Different stored donor")
@@ -127,4 +129,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("registration", "cohort", "dataset", "out"):
         p.add_argument("--" + key, type=Path, required=True)
+    p.add_argument("--deadband-mm", type=int, choices=(0, 3), default=3)
     run(p.parse_args())

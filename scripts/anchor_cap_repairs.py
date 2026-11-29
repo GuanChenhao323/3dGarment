@@ -84,8 +84,8 @@ def sleeve_span_weights(raw, cap, arm_length_mm, cuff, follow=False):
     return weights
 
 
-def anchored(raw, caps, axes, neighbors, *, target_lengths=None, span=None):
-    mid = shrink_cap(raw, caps, target_lengths=target_lengths)
+def anchored(raw, caps, axes, neighbors, *, target_lengths=None, span=None, deadband_mm=3):
+    mid = shrink_cap(raw, caps, target_lengths=target_lengths, deadband_mm=deadband_mm)
     changed = {}
     offsets = np.zeros((len(caps), 2))
     locked = np.zeros_like(offsets, dtype=bool)

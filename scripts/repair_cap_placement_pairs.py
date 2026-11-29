@@ -17,14 +17,14 @@ from sewable.gen.schema import constraints_text, text_to_pattern
 from transfer_sleeve_witnesses import cap_edges
 
 
-def shrink_cap(raw, refs, *, target_lengths=None):
+def shrink_cap(raw, refs, *, target_lengths=None, deadband_mm=3):
     candidate = raw.copy()
     for long, short in refs:
         name, idx = long
         p = candidate.panels[name]
         edge = p.edges[idx]
         target = raw.edge(short).length() if target_lengths is None else target_lengths[long]
-        if abs(edge.length() - target) <= 3:
+        if abs(edge.length() - target) <= deadband_mm:
             continue
         if edge.kind not in ("line", "quadratic", "cubic"):
             raise ValueError("Unsupported sleeve curve")
