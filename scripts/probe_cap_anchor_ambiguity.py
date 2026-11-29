@@ -12,6 +12,7 @@ from prepare_recovered_drapes import record_json
 from probe_program_cap_ambiguity import canonical
 from score_repair_geometry import samples
 from select_native_cap_anchor import family, invert_forward, restored_guides
+from scipy.optimize import least_squares
 from sewable.core.geometry import polygon_self_intersections
 from sewable.core.pattern import load_garmentcode
 from transfer_sleeve_witnesses import cap_edges
@@ -38,6 +39,37 @@ def replay_difference(p, q):
     return float(max(errors))
 
 
+def refine_preimage(seed, observed, caps, fraction):
+    """Match all cap translations while preserving alignments of the supplied inverse candidate."""
+    free = []
+    for (n, e), _ in caps:
+        panel = seed.panels[n]
+        ends = list(panel.endpoints[e])
+        remainder = np.delete(panel.vertices, ends, axis=0)
+        aligned = np.any(np.abs(panel.vertices[ends, None] - remainder[None, :]) <= 1e-7, axis=(0, 1))
+        free.extend((n, e, axis) for axis in range(2) if not aligned[axis])
+    if not free:
+        return seed
+
+    def translate(parameters):
+        q = seed.copy()
+        for (n, e, axis), shift in zip(free, parameters, strict=True):
+            panel = q.panels[n]
+            panel.vertices[list(panel.endpoints[e]), axis] += shift
+            for ctrl in panel.edges[e].pts[1:-1]:
+                ctrl[axis] += shift
+            panel.sync_edges()
+        return q
+
+    def residual(parameters):
+        replay = family(translate(parameters), caps, 1.2, [fraction])[fraction]
+        return np.concatenate([replay.edge(s).start - observed.edge(s).start for s, _ in caps])
+
+    fitted = least_squares(residual, np.zeros(len(free)), max_nfev=32,
+                           xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    return translate(fitted.x)
+
+
 def compare(gid, dataset, out):
     sid = gid.split("__")[-1]
     path = dataset.joinpath(*gid.split("__"), sid + "_specification.json")
@@ -59,7 +91,13 @@ def compare(gid, dataset, out):
             if t:
                 restored = restored_guides(observed, caps, inverse[0], direct, t)
                 variants += [restored, invert_forward(observed, caps, restored, t)[0]]
-            generated[t] = min(variants, key=lambda q: max_difference(family(q, caps, 1.2, [t])[t], observed))
+            def error(q):
+                return replay_difference(family(q, caps, 1.2, [t])[t], observed)
+
+            best = min(variants, key=error)
+            if t and error(best) > 1e-6:
+                best = min((best, refine_preimage(best, observed, caps, t)), key=error)
+            generated[t] = best
         alternate = generated[1 - actual]
         repeat = family(alternate, caps, 1.2, [1 - actual])[1 - actual]
         returned = replay_difference(observed, repeat)
