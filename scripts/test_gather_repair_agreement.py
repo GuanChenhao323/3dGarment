@@ -20,16 +20,32 @@ from transfer_sleeve_witnesses import held_out_models
 
 
 def decide(g, peer, lengths):
+    vetoes = set()
     if len(g) != 1 or g[0][0] != "gather":
-        return False, False
-    if len(peer) != 1 or g[0][:3] != peer[0][:3]:
-        return False, False
+        return vetoes
     _, long, short, factor = g[0]
-    x, y = lengths[tuple(long), tuple(short)]
-    original = seam_line_residual("gather", x, y, factor) > 3
+    endpoints = (tuple(long), tuple(short))
+    if endpoints not in lengths:
+        return vetoes
+    x, y = lengths[endpoints]
+    residual = seam_line_residual("gather", x, y, factor)
+    if residual <= 3:
+        return vetoes
+    for limit in (4, 6):
+        if residual <= limit:
+            vetoes.add(f"tolerance_{limit}mm")
+    if len(peer) != 1 or g[0][:3] != peer[0][:3]:
+        return vetoes
     peer_bad = seam_line_residual("gather", x, y, peer[0][3]) > 3
     opposite = (x - factor * y) * (x - peer[0][3] * y) < 0
-    return original and not peer_bad, original and (not peer_bad or opposite)
+    if not peer_bad:
+        vetoes.add("peer_veto")
+        for limit in (4, 6):
+            if residual <= limit:
+                vetoes.add(f"peer_{limit}mm")
+    if not peer_bad or opposite:
+        vetoes.add("same_direction")
+    return vetoes
 
 
 def run(a):
@@ -54,15 +70,23 @@ def run(a):
         decisions = {k: decide(v, peer.get(k, []), sizes) for k, v in model.items()}
         rows = doc["arms"]["generator"]["seams"]
         reports[rid] = {}
-        for idx, name in enumerate(("generator", "peer_veto", "same_direction")):
+        for name in (
+            "generator",
+            "peer_veto",
+            "same_direction",
+            "tolerance_4mm",
+            "peer_4mm",
+            "tolerance_6mm",
+            "peer_6mm",
+        ):
             c = Counter()
             exact = True
             mix = True
             for k, kind, bad, pred, same, flag in rows:
-                votes = decisions.get(pair(*k), (False, False))
-                if any(votes) and not flag:
+                votes = decisions.get(pair(*k), ())
+                if votes and not flag:
                     raise ValueError("Repair differs from official replay")
-                veto = idx > 0 and votes[idx - 1]
+                veto = name in votes
                 action = flag and not veto
                 c[
                     (
@@ -83,7 +107,7 @@ def run(a):
             frozen = roster[rid]["generator"]
             c["mixed_ok"] = int(frozen["mixed"] and mix)
             c["exact_damage"] = int(bool(rows) and exact)
-            if idx == 0 and any(
+            if name == "generator" and any(
                 c[k] != frozen[k] for k in ("mixed_ok", "exact_damage")
             ):
                 raise ValueError("Original garment outcome changed")
