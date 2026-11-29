@@ -25,7 +25,7 @@ def run(a):
     certified = read(a.drapes / "summary.json")
     gid = proto["id"]
     sid = gid.split("__")[-1]
-    native = "released_cut" if proto.get("supplied_native_cut") else "distal"
+    native = proto.get("native_candidate", "released_cut" if proto.get("supplied_native_cut") else "distal")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(a.out / "protocol.json", {"source": digest(Path(__file__)), "simulations": digest(a.drapes / "summary.json"),
                 "body": digest(a.body), "config": digest(a.config), "views": [0,180], "points": 2000,

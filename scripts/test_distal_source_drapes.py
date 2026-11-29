@@ -37,13 +37,19 @@ def run(a):
     native = load_garmentcode(source)
     caps = list(cap_edges(canonical(native)).values())
     observed = family(native, caps, 1.2, [1])[1]
-    cuts, _, _ = propose(observed, distal_branch=not a.use_release_cut)
-    native_key = "released_cut" if a.use_release_cut else "distal"
-    choices = {native_key: native if a.use_release_cut else cuts[2], "fallback": cuts[1]}
+    cuts, _, methods = propose(observed, distal_branch=not a.use_release_cut, cubic_guides=a.cubic_candidate)
+    if a.cubic_candidate:
+        native_key, estimate = "cubic", cuts[methods["cubic_guides"]]
+    elif a.use_release_cut:
+        native_key, estimate = "released_cut", native
+    else:
+        native_key, estimate = "distal", cuts[2]
+    choices = {native_key: estimate, "fallback": cuts[1]}
     record_json(a.out / "protocol.json", {"id": a.id, "witness": digest(a.witness / (sid + ".json")),
                 "source": digest(Path(__file__)), "observation": digest(release),
                 "nominal": digest(a.config), "n_points": 2000, "support_mm": 50,
                 "supplied_native_cut": a.use_release_cut,
+                "native_candidate": native_key,
                 "primary": "select the released source in both repeats",
                 "reciprocal": "also recover either source when its opposite simulator repeat supplies the target"})
     cfg = yaml.safe_load(a.config.read_text())
@@ -57,7 +63,7 @@ def run(a):
             yaml.safe_dump(cfg, stream)
     if yaml.safe_load(a.config.read_text()) != cfg:
         raise ValueError("Another material is already stored")
-    specs, files, sites, quality = {}, {}, {}, {}
+    specs, files, sites, quality, flat = {}, {}, {}, {}, {}
     for key, candidate in choices.items():
         dest = a.out / key
         dest.mkdir(exist_ok=True)
@@ -65,11 +71,15 @@ def run(a):
         record_json(spec, native_edges(source, candidate)[0])
         q = load_garmentcode(read(spec))
         replay = family(q, caps, 1.2, [1])[1]
-        if replay_difference(replay, observed) >= 1e-6 or canonical(replay) != canonical(observed):
+        replay_error = replay_difference(replay, observed)
+        printed_equal = canonical(replay) == canonical(observed)
+        approximate = key == "cubic"
+        if replay_error >= (3 if approximate else 1e-6) or (not approximate and not printed_equal):
             raise ValueError("Candidate failed same-operator replay after serialization")
         specs[key] = spec
         error = max_difference(native, q)
-        if (key == native_key and error >= 1e-6) or (key == "fallback" and
+        flat[key] = {"replay_mm": replay_error, "native_error_mm": error, "printed_equal": printed_equal}
+        if (key == native_key and error >= (3 if approximate else 1e-6)) or (key == "fallback" and
             abs(error - rec["rows"]["1"]["separation_mm"]) >= 1e-6):
             raise ValueError("Candidate identities changed")
     for j in range(2):
@@ -78,7 +88,15 @@ def run(a):
             f_result = dest / "result.json"
             protocol = {"spec": digest(spec), "config": digest(a.config), "repeat": j}
             if not f_result.exists():
-                record_json(f_result, {"protocol": protocol, **compute(spec, None, dest, a)})
+                if key == "fallback" and a.reuse_fallback:
+                    original = a.reuse_fallback / key / str(j) / "result.json"
+                    saved = read(original)
+                    if saved["protocol"] != protocol:
+                        raise ValueError("Archived fallback has different simulation inputs")
+                    dest.mkdir(parents=True, exist_ok=True)
+                    record_json(f_result, {**saved, "replayed_from": digest(original)})
+                else:
+                    record_json(f_result, {"protocol": protocol, **compute(spec, None, dest, a)})
             r = read(f_result)
             if r["protocol"] != protocol:
                 raise ValueError("Different simulation stored")
@@ -111,7 +129,7 @@ def run(a):
                 margin = float(diff[near].mean())
                 row.update(local_mm=margin, global_mm=float(diff.mean()),
                            correct=bool(margin != 0 and (margin > 0) == (truth == native_key)))
-    record_json(a.out / "summary.json", {"rows": rows, "quality": quality})
+    record_json(a.out / "summary.json", {"rows": rows, "quality": quality, "flat": flat})
 
 
 if __name__ == "__main__":
@@ -119,8 +137,12 @@ if __name__ == "__main__":
     for name in ("dataset", "witness", "config", "texture", "system-dir", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--id", required=True)
-    parser.add_argument("--use-release-cut", action="store_true",
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--use-release-cut", action="store_true",
                         help="Supply the first candidate from the native release as a diagnostic upper bound.")
+    choice.add_argument("--cubic-candidate", action="store_true",
+                        help="Use the selected control-point estimate and test its approximate native geometry.")
+    parser.add_argument("--reuse-fallback", type=Path)
     args = parser.parse_args()
     args.idle_card = True
     run(args)
