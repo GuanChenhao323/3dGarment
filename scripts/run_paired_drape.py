@@ -105,6 +105,8 @@ def compute(spec, reference, output, args, registration=None, topology_registrat
         expected_source = hashlib.sha256(source_drape.read_bytes()).hexdigest() if source_drape is not None else None
         if drape.get("source_drape_sha256") != expected_source or drape.get("continued", False) != continue_drape:
             raise ValueError("Saved drape uses a different source state or continuation mode")
+        if reference is None:
+            return {"drape": drape}
         distance = subprocess.run(
             [
                 sys.executable,
