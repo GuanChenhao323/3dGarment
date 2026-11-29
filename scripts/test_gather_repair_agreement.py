@@ -1,0 +1,112 @@
+"""Test a second model's veto on proposed repairs, including damage that it misses."""
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+from calibrate_seam_residuals import relations
+from compare_visible_repairs import pair
+from evaluate_contextual_seam_lengths import selected_rows
+from evaluate_frozen_repair import load_completed
+from infer_shared_construction_factors import oriented_lengths
+from learn_panel_seam_context import predict
+from localize_sleeve_damage import digest
+from prepare_recovered_drapes import record_json
+from render_cap_action_queries import read
+from replay_gather_factors_across_views import emitted
+from sewable.check.seamline import seam_line_residual
+from transfer_sleeve_witnesses import held_out_models
+
+
+def decide(g, peer, lengths):
+    if len(g) != 1 or g[0][0] != "gather":
+        return False, False
+    if len(peer) != 1 or g[0][:3] != peer[0][:3]:
+        return False, False
+    _, long, short, factor = g[0]
+    x, y = lengths[tuple(long), tuple(short)]
+    original = seam_line_residual("gather", x, y, factor) > 3
+    peer_bad = seam_line_residual("gather", x, y, peer[0][3]) > 3
+    opposite = (x - factor * y) * (x - peer[0][3] * y) < 0
+    return original and not peer_bad, original and (not peer_bad or opposite)
+
+
+def run(a):
+    meta, raw = load_completed(a.decoded)
+    roster = read(a.grades / "summary.json")["designs"]
+    if set(meta["ids"]) != set(roster):
+        raise ValueError("Different graded roster")
+    inputs = selected_rows(meta["records"], None, set(roster))
+    net = held_out_models(
+        a.archive, a.training_clean, {r["design_id"] for r in inputs.values()}
+    )["paired"]
+    reports = {}
+    total = {}
+    for rid in meta["ids"]:
+        doc = read(a.grades / (rid.split("__")[-1].split(":")[0] + ".json"))
+        if doc["id"] != rid:
+            raise ValueError("Different graded case")
+        geo = json.loads(inputs[rid]["geometry_text"])
+        sizes = oriented_lengths(geo)
+        model = emitted(raw[rid])
+        peer = relations(json.dumps({"constraints": predict(net, geo)}))
+        decisions = {k: decide(v, peer.get(k, []), sizes) for k, v in model.items()}
+        rows = doc["arms"]["generator"]["seams"]
+        reports[rid] = {}
+        for idx, name in enumerate(("generator", "peer_veto", "same_direction")):
+            c = Counter()
+            exact = True
+            mix = True
+            for k, kind, bad, pred, same, flag in rows:
+                votes = decisions.get(pair(*k), (False, False))
+                if any(votes) and not flag:
+                    raise ValueError("Repair differs from official replay")
+                veto = idx > 0 and votes[idx - 1]
+                action = flag and not veto
+                c[
+                    (
+                        "tp"
+                        if bad and action
+                        else "fn" if bad else "fp" if action else "tn"
+                    )
+                ] += 1
+                if veto:
+                    c[("lost_" if bad else "saved_") + kind] += 1
+                if kind == "gather":
+                    c["damaged_gathers" if bad else "intact_gathers"] += 1
+                    if action:
+                        c["gather_tp" if bad else "gather_fp"] += 1
+                exact &= pred != "missing" and action == bad
+                if (kind, bad) in (("gather", False), ("seam_equal", True)):
+                    mix &= same and action == bad
+            frozen = roster[rid]["generator"]
+            c["mixed_ok"] = int(frozen["mixed"] and mix)
+            c["exact_damage"] = int(bool(rows) and exact)
+            if idx == 0 and any(
+                c[k] != frozen[k] for k in ("mixed_ok", "exact_damage")
+            ):
+                raise ValueError("Original garment outcome changed")
+            for k in ("mixed_ok", "exact_damage"):
+                c[k + "_gain"] = int(c[k] > frozen[k])
+                c[k + "_loss"] = int(c[k] < frozen[k])
+            total.setdefault(name, Counter()).update(c)
+            reports[rid][name] = dict(c)
+    record_json(
+        a.out,
+        {
+            "source": digest(Path(__file__)),
+            "raw": digest(a.decoded / "raw.jsonl"),
+            "peer": digest(a.archive / "paired.pt"),
+            "grades": digest(a.grades / "summary.json"),
+            "counts": total,
+            "cases": reports,
+        },
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ("decoded", "grades", "archive", "training-clean", "out"):
+        p.add_argument("--" + k, type=Path, required=True)
+    run(p.parse_args())
