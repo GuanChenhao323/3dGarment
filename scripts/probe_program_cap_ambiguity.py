@@ -156,11 +156,14 @@ def run(a):
 
     original = {r.split(":")[0] for r in roster["ids"]}
     ids = sorted(original, key=rank)
-    if a.confirmation or a.second_confirmation or a.third_confirmation:
+    if a.confirmation or a.second_confirmation or a.third_confirmation or a.confirmation_block is not None:
         pool = {
             r["id"].split(":")[0] for r in det["rows"] if r["cohort"] == "test"
         } - original
-        start = 100 if a.third_confirmation else 50 if a.second_confirmation else 0
+        block = a.confirmation_block
+        if block is None:
+            block = 2 if a.third_confirmation else int(a.second_confirmation)
+        start = 50 * block
         ids = sorted(pool, key=rank)[start : start + 50]
     elif a.asymmetric_replication:
         pool = {
@@ -187,6 +190,7 @@ def run(a):
             "confirmation": a.confirmation,
             "second_confirmation": a.second_confirmation,
             "third_confirmation": a.third_confirmation,
+            "confirmation_block": a.confirmation_block,
             "asymmetric_replication": a.asymmetric_replication,
             "native_source": digest(a.native / "assets/garment_programs/sleeves.py"),
             "factor": 1.2,
@@ -238,5 +242,7 @@ if __name__ == "__main__":
     cohort.add_argument("--confirmation", action="store_true")
     cohort.add_argument("--second-confirmation", action="store_true")
     cohort.add_argument("--third-confirmation", action="store_true")
+    cohort.add_argument("--confirmation-block", type=int, choices=range(3, 9),
+                        help="Zero-based disjoint block of 50 further hash-ranked test donors")
     cohort.add_argument("--asymmetric-replication", action="store_true")
     run(p.parse_args())
