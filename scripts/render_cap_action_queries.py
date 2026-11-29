@@ -69,6 +69,13 @@ def run(a):
         camera_location=camera["front_camera_location"],
     )
     native.create_lights(scene, intensity=80.0)
+    if a.yaw_degrees:
+        pivot = body_mesh.bounds.mean(axis=0)
+        rotation = trimesh.transformations.rotation_matrix(
+            np.deg2rad(a.yaw_degrees), [0, 1, 0], pivot
+        )
+        camera_node = scene.main_camera_node
+        scene.set_pose(camera_node, rotation @ scene.get_pose(camera_node))
     renderer = pyrender.OffscreenRenderer(width, height)
     try:
         backend = GL.glGetString(GL.GL_RENDERER).decode()
@@ -85,6 +92,7 @@ def run(a):
                 "candidate": digest(a.candidates / "summary.json"),
                 "backend": backend,
                 "resolution": [width, height],
+                "yaw_degrees": a.yaw_degrees,
                 "cloth_color": [0.72] * 3,
             },
         )
@@ -128,8 +136,16 @@ def run(a):
                     else:
                         img.save(file)
                     images[key] = features(img)
+                    mask_file = dest / (key + "_visible.png")
+                    if mask_file.exists():
+                        with Image.open(mask_file) as saved:
+                            if not np.array_equal(saved, visible):
+                                raise ValueError("Existing cloth mask differs")
+                    else:
+                        Image.fromarray(visible).save(mask_file)
                     hashes[key] = {
                         "image": digest(file),
+                        "mask": digest(mask_file),
                         "mesh": digest(mesh),
                         "visible_pixels": int(visible.sum()),
                     }
@@ -163,4 +179,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for field in ("references", "candidates", "config", "body", "out"):
         p.add_argument("--" + field, type=Path, required=True)
+    p.add_argument("--yaw-degrees", type=float, default=0)
     run(p.parse_args())
