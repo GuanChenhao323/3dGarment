@@ -70,6 +70,25 @@ def refine_preimage(seed, observed, caps, fraction):
     return translate(fitted.x)
 
 
+def infer_preimages(observed, caps):
+    inverse = family(observed, caps, 1 / 1.2, (0, 1))
+    generated = {}
+    for t, direct in inverse.items():
+        variants = [direct]
+        if t:
+            restored = restored_guides(observed, caps, inverse[0], direct, t)
+            variants += [restored, invert_forward(observed, caps, restored, t)[0]]
+
+        def error(q):
+            return replay_difference(family(q, caps, 1.2, [t])[t], observed)
+
+        best = min(variants, key=error)
+        if t and error(best) > 1e-6:
+            best = min((best, refine_preimage(best, observed, caps, t)), key=error)
+        generated[t] = best
+    return generated
+
+
 def compare(gid, dataset, out):
     sid = gid.split("__")[-1]
     path = dataset.joinpath(*gid.split("__"), sid + "_specification.json")
@@ -84,20 +103,7 @@ def compare(gid, dataset, out):
               and abs(original.edge(s.a).length() - original.edge(s.b).length()) <= 3]
     rows = {}
     for actual, observed in family(original, caps, 1.2, (0, 1)).items():
-        inverse = family(observed, caps, 1 / 1.2, (0, 1))
-        generated = {}
-        for t, direct in inverse.items():
-            variants = [direct]
-            if t:
-                restored = restored_guides(observed, caps, inverse[0], direct, t)
-                variants += [restored, invert_forward(observed, caps, restored, t)[0]]
-            def error(q):
-                return replay_difference(family(q, caps, 1.2, [t])[t], observed)
-
-            best = min(variants, key=error)
-            if t and error(best) > 1e-6:
-                best = min((best, refine_preimage(best, observed, caps, t)), key=error)
-            generated[t] = best
+        generated = infer_preimages(observed, caps)
         alternate = generated[1 - actual]
         repeat = family(alternate, caps, 1.2, [1 - actual])[1 - actual]
         returned = replay_difference(observed, repeat)
