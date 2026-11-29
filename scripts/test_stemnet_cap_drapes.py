@@ -52,12 +52,16 @@ def decode(model, params, latent):
     }
 
 
-def encode_observation(model, normalizer, mesh_path, seed):
+def oriented_samples(mesh, seed):
     from src.util.inference_common import PCD_PTS_NUM
 
-    mesh = normalizer.normalize(trimesh.load(mesh_path, process=False))
     points, face = trimesh.sample.sample_surface(mesh, PCD_PTS_NUM, seed=seed)
-    inputs = np.c_[points, mesh.face_normals[face], np.zeros(len(face))]
+    return np.c_[points, mesh.face_normals[face], np.zeros(len(face))]
+
+
+def encode_observation(model, normalizer, mesh_path, seed):
+    mesh = normalizer.normalize(trimesh.load(mesh_path, process=False))
+    inputs = oriented_samples(mesh, seed)
     samples = torch.as_tensor(inputs, device="cuda", dtype=torch.float32).unsqueeze(0)
     torch.manual_seed(seed)
     random.seed(seed)
