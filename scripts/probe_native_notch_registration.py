@@ -54,7 +54,7 @@ def coupon(short, excess, mode):
     }
 
 
-def measure(path, short, excess, resolution, marks=None):
+def measure(path, short, excess, resolution, marks=None, probes=None):
     from pygarment.meshgen.boxmeshgen import BoxMesh
 
     if marks:
@@ -92,11 +92,16 @@ def measure(path, short, excess, resolution, marks=None):
     anchors = np.array([NOTCH_MM, short - NOTCH_MM])
     matched = np.interp(anchors, x, y)
     correct = np.array([NOTCH_MM, short + excess - NOTCH_MM])
-    return {
+    result = {
         "sewn_vertices": len(x),
         "notch_errors_mm": (matched - correct).tolist(),
         "excess_in_middle_mm": float(np.diff(matched)[0] - np.diff(anchors)[0]),
     }
+    if probes is not None:
+        if np.any(np.asarray(probes) < 0) or np.any(np.asarray(probes) > short):
+            raise ValueError("Probe outside measured seam")
+        result["mapped_mm"] = np.interp(probes, x, y).tolist()
+    return result
 
 
 def main():
