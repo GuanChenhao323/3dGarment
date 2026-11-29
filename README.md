@@ -27,6 +27,10 @@ python scripts/resolve_sleeve_from_drape.py \
 
 For cached runs, supply `--keep-simulation` and `--repair-simulation` with their native `result.json` files in place of the three simulation options. The resolver checks each candidate pattern hash and the shared material configuration. It scores the original keep and anchored-equality candidates, then applies the selected intent with the cuff-aware, neighbor-preserving editor to the millimetre-rounded paper geometry. The output contains the candidate distances, number of points in the 50 mm sleeve region, solver diagnostics, and native patterns under `repair/` and `edit/`. A tie or an empty observation region yields an undecided result. Simulated shapes and geometric checks provide different evidence from a sewn sample.
 
+Use `--cad-precision native` to apply the two-action decision directly to the original paper coordinates. A keep decision then preserves the input pattern, including its original curve controls. The two simulated scoring candidates stay identical to the published two-action comparison.
+
+Use `--action-set gather-and-error` when all four sleeve-cap halves may have received a further 20% length increase on top of the intended gathering. This experiment simulates three actual cuts from the common input. The output action `keep` retains the cut, `repair` equalizes the cap to the armhole, and `reduce` removes the added fraction by dividing the observed cap lengths by 1.20. The requested fullness edit is relative to the selected repaired cut. This mode uses native coordinates by default. For a fresh trial, choose a separate work directory for its candidate patterns. To reuse all three simulations, also supply `--reduce-simulation`.
+
 ## Layout
 | path | content |
 |---|---|

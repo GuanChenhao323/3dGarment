@@ -89,7 +89,7 @@ def cad_outputs(source, arm, keep, factor, precision):
     return repaired, edited
 
 
-def gather_candidates(source, arm, precision):
+def gather_candidates(source, arm, precision, staged=False):
     native = load_garmentcode(source)
     raw = native if precision == "native" else decode(native)[0]
     caps = list(cap_edges(canonical(raw)).values())
@@ -99,7 +99,10 @@ def gather_candidates(source, arm, precision):
     kept = source if precision == "native" else native_edges(source, raw)[0]
     equalized, _ = emit_edits(source, raw, caps, arm, False, 1.)
     reduced = native_edges(source, hypotheses[choices["cubic_guides"]])[0]
-    return {"keep":kept, "repair":equalized, "reduce":reduced}
+    result = {"keep":kept, "repair":equalized, "reduce":reduced}
+    if staged:
+        result["staged"] = cad_outputs(reduced,arm,False,1.,"native")[0]
+    return result
 
 
 def run(a):
@@ -119,7 +122,8 @@ def run(a):
         raise ValueError("Expected a positive native arm length in centimetres")
     three = getattr(a,"action_set","equal-seam") == "gather-and-error"
     precision = getattr(a, "cad_precision", None) or ("native" if three else "printed")
-    specs = gather_candidates(source, arm, precision) if three else candidates(source)[0]
+    staged = getattr(a,"staged_equality",False)
+    specs = gather_candidates(source, arm, precision, staged) if three else candidates(source)[0]
     paths = {}
     for action, spec in specs.items():
         paths[action] = a.work / action / a.pattern.name
@@ -157,6 +161,10 @@ def run(a):
         result.update(action_set="gather-and-error", actions={"keep":"retain incoming fullness",
                       "repair":"equalize to the torso", "reduce":"undo a 20 percent cap expansion"},
                       winner_margin_mm=costs[ranked[1]]-costs[ranked[0]] if ranked else None)
+        if staged:
+            identity["staged_equality"] = True
+            result["actions"]["staged"] = "undo a 20 percent expansion before equalizing to the torso"
+            result["seam_action"] = "repair" if choice == "staged" else choice
     if precision == "native":
         identity["cad_precision"] = precision
         result["coordinates"] = "native incoming paper pattern"
@@ -179,10 +187,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("pattern", "body-measurements", "points-mm", "work", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
-    for name in ("keep-simulation", "repair-simulation", "reduce-simulation", "config", "texture", "system-dir"):
+    for name in ("keep-simulation", "repair-simulation", "reduce-simulation", "staged-simulation",
+                 "config", "texture", "system-dir"):
         parser.add_argument("--" + name, type=lambda s: Path(s).resolve())
     parser.add_argument("--edit-factor", type=float, default=1.1)
     parser.add_argument("--action-set", choices=("equal-seam","gather-and-error"), default="equal-seam")
+    parser.add_argument("--staged-equality", action="store_true",
+                        help="Also simulate removing the added fullness before matching the armhole.")
     parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")
     args = parser.parse_args()
@@ -191,6 +202,12 @@ if __name__ == "__main__":
         caches.append(args.reduce_simulation)
     elif args.reduce_simulation:
         parser.error("--reduce-simulation requires the three-action candidate set")
+    if args.staged_equality:
+        if args.action_set != "gather-and-error":
+            parser.error("--staged-equality requires --action-set gather-and-error")
+        caches.append(args.staged_simulation)
+    elif args.staged_simulation:
+        parser.error("--staged-simulation requires --staged-equality")
     if any(caches) and not all(caches):
         parser.error("Supply an existing simulation record for every candidate or use fresh simulations")
     if not args.keep_simulation and not all((args.config, args.texture, args.system_dir)):
