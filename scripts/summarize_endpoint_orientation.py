@@ -9,7 +9,7 @@ import numpy as np
 from prepare_recovered_drapes import record_json
 
 
-def summarize(folder):
+def summarize(folder, gated_arms=()):
     ids = json.loads((folder / "protocol.json").read_text())["ids"]
     subjects = []
     for rid in ids:
@@ -20,8 +20,24 @@ def summarize(folder):
         )
         if r["id"] != rid:
             raise ValueError("Unexpected orientation result")
+        if gated_arms:
+            for row in r["rows"]:
+                if "skip" in row:
+                    continue
+                for arm in gated_arms:
+                    row["arms"]["active_" + arm] = row["arms"][
+                        arm if row["active"] else "old"
+                    ]
         subjects.append(r)
     out = {}
+    clean_rows = {}
+    if gated_arms:
+        for r in subjects:
+            (clean,) = [row for row in r["rows"] if row["kind"] == "clean"]
+            clean_rows[r["id"]] = {
+                arm: v["lost"] == 0 and v["untouched"] == 0
+                for arm, v in clean["arms"].items()
+            }
     for kind in ("seam_equal", "gather"):
         eligible = []
         outcomes = {}
@@ -60,6 +76,8 @@ def summarize(folder):
             )
             counts[key] += 1
             if a and b:
+                if gated_arms:
+                    twin["clean_pass"] = clean_rows[s["id"]]
                 eligible.append(twin)
         if eligible:
             for arm in eligible[0]["start"]["arms"]:
@@ -75,6 +93,10 @@ def summarize(folder):
                         "preserved_pass": int(safe.sum()),
                         "boundary_mm": float(np.mean([v["mae"] for v in values])),
                     }
+                    if gated_arms:
+                        by_tip[tip]["preserved_with_clean_twin"] = int(
+                            np.sum(safe & [t["clean_pass"][arm] for t in eligible])
+                        )
                 flags = np.array(
                     [
                         [t[tip]["arms"][arm]["passed"] for tip in ("start", "end")]
@@ -95,12 +117,19 @@ def summarize(folder):
                     ).tolist(),
                 }
         out[kind] = {**counts, "arms": outcomes}
-    return {"designs": len(ids), "conditions": out}
+    summary = {"designs": len(ids), "conditions": out}
+    if gated_arms:
+        summary["clean_retained"] = {
+            arm: sum(row[arm] for row in clean_rows.values())
+            for arm in next(iter(clean_rows.values()))
+        }
+    return summary
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--gated-arms", nargs="+", default=[])
     a = p.parse_args()
-    record_json(a.out, summarize(a.run))
+    record_json(a.out, summarize(a.run, a.gated_arms))

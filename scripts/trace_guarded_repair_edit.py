@@ -46,6 +46,7 @@ def run(a):
             "config": roster["config"],
             "source": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "target": "one hash-selected newly broken gather per design",
+            "contextual_amounts": a.contextual_amounts,
         },
     )
     for gid in roster["selected"]:
@@ -94,6 +95,13 @@ def run(a):
             arms[kind], _ = guarded_proposal(
                 raw, choices(raw, geo, labels, models, 10, with_keys=True), labels, True
             )
+        if a.contextual_amounts:
+            from repair_with_contextual_amounts import repair_from_peer_amount
+
+            for source in ("quieter_peer", "sleeve_half_geometry"):
+                arms[source] = repair_from_peer_amount(
+                    raw, geo, gl, models, hard, source
+                )
         result = {}
         with TemporaryDirectory(dir=a.out) as tmp:
             path = Path(tmp) / (sid + "_specification.json")
@@ -164,4 +172,5 @@ if __name__ == "__main__":
         "out",
     ):
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--contextual-amounts", action="store_true")
     run(p.parse_args())
