@@ -225,8 +225,13 @@ def run(a):
                     labels = relations(preds[rid]["text"])
                 out, support = policies(group, role, geo, labels, models)
                 p_asymmetric = None
+                omitted_probability = None
                 if fit:
-                    from fit_bilateral_sleeve_factors import posterior_factors
+                    from fit_bilateral_sleeve_factors import (
+                        OMITTED_ARMS,
+                        omitted_factors,
+                        posterior_factors,
+                    )
 
                     base = out["original"]
                     factor_arms = (
@@ -237,6 +242,8 @@ def run(a):
                         "median_target_side",
                     )
                     out.update({arm: base for arm in factor_arms})
+                    if a.omit_target:
+                        out.update({arm: base for arm in OMITTED_ARMS})
                     sizes = oriented_lengths(geo)
                     directed = [labels.get(pair(*e), []) for e in group.values()]
                     if all(
@@ -251,6 +258,11 @@ def run(a):
                             observed, index, fit
                         )
                         candidates["median_all_four"] = round(median(observed), 4)
+                        if a.omit_target:
+                            omitted, omitted_probability = omitted_factors(
+                                observed, index, fit
+                            )
+                            candidates.update(omitted)
                         start = 2 * (index // 2)
                         candidates["median_target_side"] = round(
                             median(observed[start : start + 2]), 4
@@ -326,6 +338,11 @@ def run(a):
                         "broken": broken,
                         "program_across_sides": structure,
                         "p_asymmetric": p_asymmetric,
+                        **(
+                            {"omitted_asymmetry_probability": omitted_probability}
+                            if a.omit_target
+                            else {}
+                        ),
                         "route": route,
                         "support": support,
                         "scores": scores,
@@ -373,4 +390,5 @@ if __name__ == "__main__":
     p.add_argument("--training-clean", type=Path)
     p.add_argument("--calibration", type=Path)
     p.add_argument("--factor-model", type=Path)
+    p.add_argument("--omit-target", action="store_true")
     run(p.parse_args())

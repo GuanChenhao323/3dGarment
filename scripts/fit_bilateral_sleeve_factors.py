@@ -108,7 +108,7 @@ def fit(a):
     )
 
 
-def posterior_factors(observed, target_index, fit):
+def posterior_factors(observed, target_index, fit, *, omit_target=False):
     grid = np.array(fit["grid"])
     prior = np.array(fit["prior"])
     shared = np.zeros_like(grid)
@@ -120,6 +120,8 @@ def posterior_factors(observed, target_index, fit):
             w * np.exp(-delta / b) / (2 * b)
             for w, b in zip(regime["weights"], regime["scales"])
         )
+        if omit_target:
+            likelihood[target_index] = 1.0
         left = likelihood[0] * likelihood[1]
         right = likelihood[2] * likelihood[3]
         shared += prior * left * right
@@ -141,6 +143,19 @@ def posterior_factors(observed, target_index, fit):
         "separate_model": median(separate),
         "mixture_model": median(mixed),
     }, float((1 - prob) * separate.sum() / mixed.sum())
+
+
+OMITTED_ARMS = ("omitted_shared", "omitted_separate", "omitted_mixture")
+
+
+def omitted_factors(observed, index, fit):
+    factors, probability = posterior_factors(observed, index, fit, omit_target=True)
+    return {
+        key: factors[arm]
+        for key, arm in zip(
+            OMITTED_ARMS, ("shared_model", "separate_model", "mixture_model")
+        )
+    }, probability
 
 
 if __name__ == "__main__":

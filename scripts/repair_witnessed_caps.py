@@ -61,6 +61,32 @@ def run(a):
     nets = held_out_models(
         a.archive, a.training_clean, {r["design_id"] for r in clean.values()}
     )
+    if a.only_model:
+        nets = {a.only_model: nets[a.only_model]}
+    native_ids = (
+        set(json.loads(a.native_roster.read_text())["ids"])
+        if a.native_roster
+        else set()
+    )
+    if native_ids and (not a.scope or not a.dataset or not native_ids <= ids):
+        raise ValueError("Native export requires the matching scoped study and dataset")
+    scopes = (
+        ("full", "target", "others", "target_without_gate") if a.scope else ("full",)
+    )
+    if a.scope:
+        if not fit:
+            raise ValueError("Scoped study requires the frozen bilateral fit")
+        arms = ("original", "median_all_four", "mixture_model")
+    if a.omit_target:
+        from fit_bilateral_sleeve_factors import OMITTED_ARMS
+
+        if not fit:
+            raise ValueError("Omission requires the trained bilateral model")
+        arms = ("original", "median_other_three", "mixture_model", *OMITTED_ARMS)
+
+    def arm_name(scope, arm):
+        return scope + "_" + arm if a.scope else arm
+
     if any(
         hashlib.sha256((a.archive / (name + ".pt")).read_bytes()).hexdigest()
         != study["predictors"][name]
@@ -73,8 +99,13 @@ def run(a):
         {
             "input": hashlib.sha256(a.selection.read_bytes()).hexdigest(),
             "source": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            "arms": list(arms),
+            "arms": [arm_name(scope, arm) for arm in arms for scope in scopes],
             "models": list(nets),
+            **(
+                {"native_ids": sorted(native_ids), "scopes": list(scopes)}
+                if a.scope
+                else {}
+            ),
         },
     )
     for view, source in [("clean", a.clean), ("sparse", a.sparse), ("broad", a.broad)]:
@@ -123,7 +154,14 @@ def run(a):
                     from sewable.core.constraints import GATHER_MIN
 
                     base = options["original"]
-                    for arm in arms[2:]:
+                    if a.omit_target:
+                        options.update({arm: base for arm in OMITTED_ARMS})
+                    for arm in (
+                        "median_all_four",
+                        "shared_model",
+                        "separate_model",
+                        "mixture_model",
+                    ):
                         options[arm] = base
                     sizes = oriented_lengths(geo)
                     if all(
@@ -138,6 +176,13 @@ def run(a):
                             obs, list(group).index(role), fit
                         )
                         factors["median_all_four"] = round(median(obs), 4)
+                        if a.omit_target:
+                            from fit_bilateral_sleeve_factors import omitted_factors
+
+                            omitted, _ = omitted_factors(
+                                obs, list(group).index(role), fit
+                            )
+                            factors.update(omitted)
                         for name, ratio in factors.items():
                             if ratio >= 1 + GATHER_MIN:
                                 options[name] = [*base[:3], ratio]
@@ -169,6 +214,29 @@ def run(a):
                     record_json(out, result)
                     continue
                 initial = samples(raw)
+                if a.scope:
+                    target_vertices = {
+                        (name, v)
+                        for name, idx in k
+                        for v in raw.panels[name].endpoints[idx]
+                    }
+                    adjacent = {
+                        seam
+                        for seam in dv
+                        if any(
+                            (name, v) in target_vertices
+                            for name, idx in seam
+                            for v in raw.panels[name].endpoints[idx]
+                        )
+                    }
+                    on_target_panel = np.array(
+                        [
+                            name in (edge[0][0], edge[1][0])
+                            for name in sorted(raw.panels)
+                            for _ in raw.panels[name].edges
+                            for _ in range(4)
+                        ]
+                    )
                 if not np.array_equal(initial, samples(rawref)):
                     raise ValueError(
                         "Learned and reference decoders reconstructed different outlines"
@@ -180,6 +248,25 @@ def run(a):
                 )
                 active = np.linalg.norm(samples(old) - initial, axis=1).max() > 1
                 result["active"] = bool(active)
+                export = rid in native_ids and view == "broad" and model == "paired"
+                if export:
+                    from export_repair_spec import native_edges
+
+                    batch, body, sid = rid.removesuffix(":geo2con").split("__")
+                    name = sid + "_specification.json"
+                    native = json.loads(
+                        (a.dataset / batch / body / sid / name).read_text()
+                    )
+
+                    def save_pattern(arm, pattern):
+                        spec, roundtrip = native_edges(native, pattern)
+                        dest = a.out / "variants" / sid / arm
+                        dest.mkdir(parents=True, exist_ok=True)
+                        record_json(dest / name, spec)
+                        return roundtrip
+
+                    save_pattern("pristine", pristine)
+                    save_pattern("raw", raw)
                 cache = {}
                 for arm in arms:
                     op = options[arm]
@@ -188,23 +275,71 @@ def run(a):
                         revised = dict(labels)
                         if op:
                             revised[k] = [op]
-                        q = old
-                        if active:
-                            q, _ = guarded_proposal(
-                                raw,
-                                choices(raw, geo, revised, models, 10, with_keys=True),
-                                revised,
-                                True,
-                            )
-                        valid, _ = valid_seams(q, oracle)
-                        diff = np.linalg.norm(samples(q) - cleanxy, axis=1)
-                        cache[key] = {
-                            "target_pass": k in valid,
-                            "lost": len(dv - valid),
-                            "untouched_over_1mm": int((diff[steady] > 1).sum()),
-                            "mean_boundary_error_mm": float(diff.mean()),
-                        }
-                    result["arms"][arm] = cache[key]
+                        candidates = (
+                            choices(raw, geo, revised, models, 10, with_keys=True)
+                            if active or a.scope
+                            else []
+                        )
+                        cache[key] = {}
+                        for scope in scopes:
+                            q = old if scope == "full" else raw
+                            if active or scope == "target_without_gate":
+                                subset = (
+                                    candidates
+                                    if scope == "full"
+                                    else [
+                                        c
+                                        for c in candidates
+                                        if (c[0] == k) == (scope != "others")
+                                    ]
+                                )
+                                if subset:
+                                    q, _ = guarded_proposal(raw, subset, revised, True)
+                                else:
+                                    q = raw
+                            valid, _ = valid_seams(q, oracle)
+                            diff = np.linalg.norm(samples(q) - cleanxy, axis=1)
+                            metrics = {
+                                "target_pass": k in valid,
+                                "lost": len(dv - valid),
+                                "untouched_over_1mm": int((diff[steady] > 1).sum()),
+                                "mean_boundary_error_mm": float(diff.mean()),
+                            }
+                            if a.scope:
+                                losses = dv - valid
+                                metrics.update(
+                                    lost_keys=sorted(
+                                        [[list(a), list(b)] for a, b in losses]
+                                    ),
+                                    lost_touching_target=len(losses & adjacent),
+                                    untouched_other_panels=int(
+                                        (steady & ~on_target_panel & (diff > 1)).sum()
+                                    ),
+                                    target_candidates=sum(
+                                        c[0] == k for c in candidates
+                                    ),
+                                    max_move_mm=float(
+                                        np.linalg.norm(
+                                            samples(q) - initial, axis=1
+                                        ).max()
+                                    ),
+                                )
+                            cache[key][scope] = (metrics, q)
+                    for scope, (metrics, q) in cache[key].items():
+                        name_arm = arm_name(scope, arm)
+                        result["arms"][name_arm] = metrics
+                        if export and scope in ("full", "target"):
+                            save_pattern(name_arm, q)
+                if export:
+                    record_json(
+                        a.out / "variants" / sid / "trace.json",
+                        {
+                            "id": rid,
+                            "edge": trace["edge"],
+                            "view": view,
+                            "arms": result["arms"],
+                        },
+                    )
                 record_json(out, result)
 
 
@@ -225,4 +360,9 @@ if __name__ == "__main__":
     p.add_argument("--limit", type=int)
     p.add_argument("--median-check", action="store_true")
     p.add_argument("--factor-model", type=Path)
+    p.add_argument("--scope", action="store_true")
+    p.add_argument("--omit-target", action="store_true")
+    p.add_argument("--only-model", choices=("paired", "invariant"))
+    p.add_argument("--native-roster", type=Path)
+    p.add_argument("--dataset", type=Path)
     run(p.parse_args())

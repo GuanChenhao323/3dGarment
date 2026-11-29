@@ -61,3 +61,7 @@ def test_bilateral_model_distinguishes_one_damaged_segment_from_side_specific_de
     factors, p = posterior_factors(observed, 0, fit)
     assert (p > 0.5) == asymmetric
     assert abs(factors["mixture_model"] - expected) < 0.02
+    withheld = posterior_factors(observed, 0, fit, omit_target=True)
+    changed = [1.12, *observed[1:]]
+    assert posterior_factors(changed, 0, fit, omit_target=True) == withheld
+    assert posterior_factors(changed, 0, fit) != (factors, p)

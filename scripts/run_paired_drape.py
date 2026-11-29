@@ -140,6 +140,9 @@ def run(args):
         arms = ("native", "raw", "generator", "quieter_peer", "sleeve_half_geometry")
     if getattr(args, "coherent_sleeve_study", False):
         arms = tuple(f"{method}_{delta}" for method in ("reference", "original", "coupled") for delta in (0, 5))
+    if getattr(args, "bilateral_scope_study", False):
+        from native_bilateral_repairs import ARMS
+        arms = ARMS
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:
@@ -205,6 +208,7 @@ def main():
     mode.add_argument("--repair-support-study", action="store_true", help="Compare two support masks on a fixed panel displacement with paired raw and native controls")
     mode.add_argument("--contextual-repair-study", action="store_true", help="Simulate motion-selected and same-sleeve gather repairs with matched controls")
     mode.add_argument("--coherent-sleeve-study", action="store_true", help="Compare edited sleeve caps with matched clean-program edits at both requested sizes")
+    mode.add_argument("--bilateral-scope-study", action="store_true", help="Compare registered targeted and whole-pattern sleeve repairs against native, pristine and damaged controls")
     parser.add_argument("--secondary-card", action="store_true",
                         help="Use only cards with 40 to under 48 GiB free at admission, outside predictor eligibility")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
