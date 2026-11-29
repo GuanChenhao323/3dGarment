@@ -42,7 +42,7 @@ def prepare(a):
         obs = json.loads(geom)
         lengths = oriented_lengths(canonical(plain))
         caps[gid] = [
-            {"long": long, "short": short, "short_mm": lengths[long, short][1]}
+            {"long": list(long), "short": list(short), "short_mm": lengths[long, short][1]}
             for long, short in cap_edges(obs).values()
         ]
         for i in range(2):
@@ -62,7 +62,7 @@ def prepare(a):
                             kind == "gather"
                             and (
                                 c[0][0] != "gather"
-                                or tuple(c[0][1]) != cap["long"]
+                                or c[0][1] != cap["long"]
                                 or abs(c[0][3] - 1.2) > 1e-4
                             )
                         )

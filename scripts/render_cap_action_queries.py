@@ -28,6 +28,9 @@ def run(a):
     from OpenGL import GL
     from pygarment.meshgen.render import pythonrender as native
 
+    # The upstream camera module changes this variable during import.
+    os.environ["PYOPENGL_PLATFORM"] = "osmesa"
+
     reg = read(a.references / "registration.json")
     study = read(a.candidates / "summary.json")
     prior = read(a.candidates / "protocol.json")
