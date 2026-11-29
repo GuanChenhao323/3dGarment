@@ -69,6 +69,49 @@ def costs(q, caps):
             for k, values in (("guides", guide_errors), ("seams", residuals))}
 
 
+def restored_guides(observed, caps, middle, direct, fraction):
+    """Recover guide alignments hidden by a mixture of centered and fixed-end expansion."""
+    if not fraction:
+        return direct
+    q = direct.copy()
+    for (name, idx), _ in caps:
+        p = q.panels[name]
+        ends = list(p.endpoints[idx])
+        mid_xy = middle.panels[name].vertices[ends]
+        original = observed.panels[name].vertices[ends]
+        rest = np.delete(p.vertices, ends, axis=0)
+        shift = np.zeros(2)
+        for axis in range(2):
+            proposals = []
+            for j in range(2):
+                implied = mid_xy[j, axis] + fraction * (original[j, axis] - mid_xy[j, axis])
+                nearest = rest[np.argmin(np.abs(rest[:, axis] - implied)), axis]
+                gap = abs(nearest - implied)
+                if gap <= 0.75:
+                    delta = nearest - p.vertices[ends[j], axis]
+                    proposals.append((gap, abs(delta), delta))
+            if proposals:
+                shift[axis] = min(proposals)[2]
+        p.vertices[ends] += shift
+        for pt in p.edges[idx].pts[1:-1]:
+            pt += shift
+        p.sync_edges()
+        if abs(q.edge((name, idx)).length() - direct.edge((name, idx)).length()) > 1e-6:
+            raise ValueError("Restoring a guide changed the intended cap length")
+    return q
+
+
+def grade_motion(q, native, ref, initial, stationary, caps, guards):
+    xyz = samples(q)
+    err = np.linalg.norm(xyz - ref, axis=1)
+    length = max(abs(q.edge(s).length() - native.edge(s).length()) for s, _ in caps)
+    lost = sum(abs(q.edge(s).length() - q.edge(v).length()) > 3 for s, v in guards)
+    moved = int(np.sum(np.linalg.norm(xyz - initial, axis=1)[stationary] > 1))
+    return {"mae_mm": float(err.mean()), "max_mm": float(err.max()),
+            "cap_error_mm": float(length), "lost": lost, "moved": moved,
+            "cad": bool(length <= 3 and not lost and not moved)}
+
+
 def trial(a, gid):
     sid = gid.split("__")[-1]
     src = a.dataset.joinpath(*gid.split("__"), sid + "_specification.json")
@@ -97,25 +140,35 @@ def trial(a, gid):
             truth = {}
             initial = samples(obs)
             for t, q in opts.items():
-                xyz = samples(q)
-                err = np.linalg.norm(xyz - ref, axis=1)
-                length = max(abs(q.edge(s).length() - native.edge(s).length()) for s, _ in caps)
-                lost = sum(abs(q.edge(s).length() - q.edge(v).length()) > 3 for s, v in guards)
-                moved = int(np.sum(np.linalg.norm(xyz - initial, axis=1)[stationary] > 1))
-                truth[str(t)] = {"mae_mm": float(err.mean()), "max_mm": float(err.max()),
-                                 "cap_error_mm": float(length), "lost": lost, "moved": moved,
-                                 "cad": bool(length <= 3 and not lost and not moved)}
+                truth[str(t)] = grade_motion(q, native, ref, initial, stationary, caps, guards)
+            if a.restore:
+                restored = {t: restored_guides(obs, caps, opts[0], q, t) for t, q in opts.items()}
+                for t, q in restored.items():
+                    tag = "restored/" + str(t)
+                    c = costs(q, caps)
+                    metrics[tag] = c
+                    truth[tag] = grade_motion(q, native, ref, initial, stationary, caps, guards)
+                candidates = list(opts) + ["restored/" + str(t) for t in opts]
+                def choose(k):
+                    fraction = float(str(k).split("/")[-1])
+                    return round(sum(metrics[k].values()), 8), -fraction, isinstance(k, str)
+                methods["augmented"] = min(candidates, key=choose)
+                methods["restored_only"] = min(candidates[len(opts):], key=choose)
             rows[f"{form}/{forward}"] = {"selection": methods, "costs": metrics, "truth": truth}
     return {"id": gid, "source": digest(src), "rows": rows}
 
 
 def run(a):
-    ids = sorted(read(a.registration)["cases"], key=lambda g: hashlib.sha256(g.encode()).digest())
-    if ids[:4] != read(a.first / "protocol.json")["ids"]:
+    roster = read(a.registration)
+    ids = sorted(roster["rows" if a.prospective else "cases"], key=lambda g: hashlib.sha256(g.encode()).digest())
+    if a.prospective and (not a.exclude or any(set(ids) & set(read(f)["cases"]) for f in a.exclude)):
+        raise ValueError("Prospective cohort must be disjoint from earlier anchor studies")
+    if not a.prospective and (not a.first or ids[:4] != read(a.first / "protocol.json")["ids"]):
         raise ValueError("Exploratory donors differ")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(a.out / "protocol.json", {"source": digest(Path(__file__)), "roster": digest(a.registration),
-                "exploratory": ids[:4], "heldout": ids[4:], "forward": [0, .5, 1],
+                "exploratory": [] if a.prospective else ids[:4], "heldout": ids if a.prospective else ids[4:],
+                "restore": a.restore, "forward": [0, .5, 1],
                 "inverse": [0, .25, .5, .75, 1], "threshold_mm": 3, "tie": "upper"})
     summary = {}
     for idx, gid in enumerate(ids):
@@ -127,18 +180,23 @@ def run(a):
             raise ValueError("Different saved garment")
         for case, row in rec["rows"].items():
             for method, t in row["selection"].items():
-                tag = "/".join(("first4" if idx < 4 else "heldout8", case.split("/")[0], method))
+                group = "prospective" if a.prospective else ("first4" if idx < 4 else "heldout8")
+                tag = "/".join((group, case.split("/")[0], method))
                 v = summary.setdefault(tag, {"cases": 0, "cad": 0, "anchor": 0, "mae_mm_sum": 0.0})
                 target = row["truth"][str(t)]
                 v["cases"] += 1
                 v["cad"] += target["cad"]
-                v["anchor"] += t == float(case.split("/")[1])
+                v["anchor"] += float(str(t).split("/")[-1]) == float(case.split("/")[1])
                 v["mae_mm_sum"] += target["mae_mm"]
     record_json(a.out / "summary.json", summary)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for k in ("dataset", "registration", "first", "out"):
+    for k in ("dataset", "registration", "out"):
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--first", type=Path)
+    p.add_argument("--exclude", type=Path, action="append")
+    p.add_argument("--prospective", action="store_true")
+    p.add_argument("--restore", action="store_true")
     run(p.parse_args())
