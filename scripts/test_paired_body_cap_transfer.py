@@ -83,7 +83,7 @@ def trial(a, gid, model, cut, old_decisions):
         ("default_body", "random_body"), params, measures, strict=True
     ):
         row = {
-            "id": "__".join((batch, label, sid)),
+            "id": f"{batch}__{label}__{sid}",
             "inputs": [digest(params_file), digest(bp)],
             "seed_id": gid,
         }
