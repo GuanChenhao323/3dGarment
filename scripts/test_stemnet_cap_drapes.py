@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import trimesh
-from run_chunked_validation import digest
+from run_chunked_validation import digest, select_card
 
 
 def read(path):
@@ -189,4 +189,12 @@ if __name__ == "__main__":
         p.add_argument("--" + key, type=lambda s: Path(s).resolve(), required=True)
     p.add_argument("--steps", type=int, choices=(0, 1000), default=0)
     p.add_argument("--limit", type=int)
-    run(p.parse_args())
+    p.add_argument("--idle-card", action="store_true")
+    args = p.parse_args()
+    if args.idle_card:
+        with select_card(min_free_gib=16, idle_only=True) as (uid, _):
+            os.environ["CUDA_VISIBLE_DEVICES"] = uid
+            print(f"Admitted idle GPU {uid}", flush=True)
+            run(args)
+    else:
+        run(args)
