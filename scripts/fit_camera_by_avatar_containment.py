@@ -71,8 +71,14 @@ def fit(a):
     base = read(a.views / "0/protocol.json")
     if (base["body"], base["config"]) != (digest(a.body), digest(a.config)):
         raise ValueError("Avatar or camera calibration differs from the experiment")
-    angles = list(range(-15, 16, 2))
-    if set(angles) & set(a.query):
+    angles = sorted(a.grid)
+    if (
+        len(angles) < 2
+        or len(set(angles)) != len(angles)
+        or set(angles) & set(a.query)
+        or min(a.query) <= angles[0]
+        or max(a.query) >= angles[-1]
+    ):
         raise ValueError("Query yaw must be between registered template views")
     masks, backend = body_projections(a.body, a.config, angles)
     if backend != base["backend"]:
@@ -129,6 +135,9 @@ if __name__ == "__main__":
             cmd.add_argument("--query", type=int, nargs="+", required=True)
             cmd.add_argument("--body", type=Path, required=True)
             cmd.add_argument("--config", type=Path, required=True)
+            cmd.add_argument(
+                "--grid", type=int, nargs="+", default=list(range(-15, 16, 2))
+            )
         else:
             cmd.add_argument("--out", type=Path, required=True)
     args = p.parse_args()

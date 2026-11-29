@@ -31,9 +31,11 @@ def errors(query, candidate):
 
 
 def run(a):
-    grid = (-15, 0, 15)
+    grid = tuple(a.grid)
     trials = (-10, 10)
-    folders = {y: a.views / str(y) for y in (*grid, *trials)}
+    if len(grid) != len(set(grid)) or not grid or set(grid).intersection(trials):
+        raise ValueError("Candidate camera grid must exclude the query views")
+    folders = {y: a.views / str(y) for y in (0, *grid, *trials)}
     docs = {k: read(v / "summary.json") for k, v in folders.items()}
     protocol = read(folders[0] / "protocol.json")
     for yaw, folder in folders.items():
@@ -95,4 +97,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--views", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--grid", nargs="+", type=int, default=[-15, 0, 15])
     run(p.parse_args())

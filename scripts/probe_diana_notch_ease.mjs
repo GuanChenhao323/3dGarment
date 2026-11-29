@@ -25,7 +25,7 @@ function armscye(part) {
   return { total: path.length(), lower }
 }
 
-function draft(scale, ease) {
+export function nativeSleeve(scale, ease) {
   const measurements = Object.fromEntries(Object.entries(base).map(([k, v]) => [k, v * scale]))
   measurements.shoulderSlope = 13
   const design = new Diana({ measurements, options: { sleevecapEase: ease }, expand: true, sa: 0 })
@@ -47,11 +47,13 @@ function draft(scale, ease) {
       uniformMinusMarkedSleeveMm: arm.lower * capMm / armholeMm - onSleeve,
     }
   }
-  return { scale, ease, capMm, armholeMm, excessMm: capMm - armholeMm, notches: reg }
+  return { cap, pieces, measurements: { scale, ease, capMm, armholeMm, excessMm: capMm - armholeMm, notches: reg } }
 }
 
-const rows = []
-for (const scale of [0.9, 1, 1.1]) {
-  for (const ease of [0, 0.02, 0.05, 0.1]) rows.push(draft(scale, ease))
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const rows = []
+  for (const scale of [0.9, 1, 1.1]) {
+    for (const ease of [0, 0.02, 0.05, 0.1]) rows.push(nativeSleeve(scale, ease).measurements)
+  }
+  console.log(JSON.stringify({ design: about.name, version: about.version, rows }, null, 2))
 }
-console.log(JSON.stringify({ design: about.name, version: about.version, rows }, null, 2))
