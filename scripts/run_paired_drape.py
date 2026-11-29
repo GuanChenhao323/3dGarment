@@ -100,6 +100,8 @@ def run(args):
     arms = EDIT_ARMS if args.edit_study else ("native", "raw", "model", "length")
     if args.routed_edit_study:
         arms = tuple(f"{method}_{delta}" for method in ROUTED_EDIT_METHODS for delta in (0, 5))
+    if getattr(args, "contextual_edit_study", False):
+        arms = tuple(f"{method}_{delta}" for method in ("reference", "original", "promotion") for delta in (0, 5))
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:
@@ -158,6 +160,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--edit-study", action="store_true", help="Simulate the paired zero and five mm edit arms")
     mode.add_argument("--routed-edit-study", action="store_true", help="Simulate the initial, routed and reference edits")
+    mode.add_argument("--contextual-edit-study", action="store_true", help="Compare a proposed gather with the unchanged graph and program edit")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
     mode.add_argument("--direct-shape-only", action="store_true", help="Simulate the common geometry-only panel repair once per garment")
     mode.add_argument("--repeat-selection", action="store_true", help="Repeat native, raw, first admissible and calibrated drapes in a fresh directory")

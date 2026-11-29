@@ -40,6 +40,21 @@ def replace_requested_seam(prediction, reference, short, long):
 def run(a):
     data = [by_id(p, 500) for p in (a.sparse, a.clean, a.predictions)]
     baseline = by_id(a.baseline_predictions, 500) if a.baseline_predictions else None
+    proposals = {}
+    if a.edit_length_evidence:
+        evidence = json.loads(a.edit_length_evidence.read_text())
+        if evidence["policy"] != "masked-length-ease-to-gather-v1":
+            raise ValueError("Unexpected seam intervention")
+        for change in evidence["changes"]:
+            edges = frozenset(map(tuple, change["edges"]))
+            key = (change["id"], edges)
+            if key in proposals or not all(
+                frozenset(map(tuple, change[name][1:3])) == edges
+                and change[name][0] == kind
+                for name, kind in (("before", "ease"), ("after", "gather"))
+            ):
+                raise ValueError("Ambiguous requested seam intervention")
+            proposals[key] = change
     regular = (
         set(json.loads(a.regular_panels.read_text())["supported"])
         if a.regular_panels
@@ -84,6 +99,17 @@ def run(a):
                 record_json(out / "factor_changes.json", changes)
         short, long = [tuple(x["request"][k]) for k in ("short", "long")]
         repair_prediction = None
+        change = proposals.get((key, frozenset((long, short))))
+        if change:
+            repair_prediction = inp[2]
+            graph = json.loads(inp[2])
+            (slot,) = [
+                i for i, c in enumerate(graph["constraints"]) if c == change["before"]
+            ]
+            graph["constraints"][slot] = change["after"]
+            inp[2] = json.dumps(graph)
+            revised = True
+            record_json(out / "edit_length_evidence.json", change)
         if a.oracle_requested_seam:
             corrected, intervention = replace_requested_seam(
                 inp[2], inp[1]["messages"][-1]["content"][0]["text"], short, long
@@ -253,7 +279,13 @@ if __name__ == "__main__":
     p.add_argument("--baseline-predictions", type=Path)
     p.add_argument("--primary-response", action="store_true")
     p.add_argument("--regular-panels", type=Path)
-    p.add_argument(
+    intervention = p.add_mutually_exclusive_group()
+    intervention.add_argument(
+        "--edit-length-evidence",
+        type=Path,
+        help="Apply a training-derived requested seam proposal during editing only.",
+    )
+    intervention.add_argument(
         "--oracle-requested-seam",
         nargs="?",
         choices=("repair", "edit", "both"),
