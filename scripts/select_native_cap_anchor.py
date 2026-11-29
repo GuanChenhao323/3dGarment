@@ -17,7 +17,7 @@ from transfer_sleeve_witnesses import cap_edges
 
 
 def family(cut, caps, multiplier, fractions):
-    lengths = {s: multiplier * cut.edge(s).length() for s, _ in caps}
+    lengths = multiplier if isinstance(multiplier, dict) else {s: multiplier * cut.edge(s).length() for s, _ in caps}
     mid = shrink_cap(cut, caps, target_lengths=lengths, deadband_mm=0)
     upper = anchored(cut, caps, True, True, span=(None, False), target_lengths=lengths, deadband_mm=0)
     result = {}
@@ -112,10 +112,10 @@ def grade_motion(q, native, ref, initial, stationary, caps, guards):
             "cad": bool(length <= 3 and not lost and not moved)}
 
 
-def invert_forward(observed, caps, estimate, fraction):
+def invert_forward(observed, caps, estimate, fraction, expansion=1.2):
     """Adjust cap translations until repeating the inferred expansion reproduces the observation."""
     def residual(q):
-        predicted = family(q, caps, 1.2, (fraction,))[fraction]
+        predicted = family(q, caps, expansion, (fraction,))[fraction]
         return np.array([
             (observed.edge(s).start + observed.edge(s).end - predicted.edge(s).start - predicted.edge(s).end) / 2
             for s, _ in caps
@@ -151,6 +151,20 @@ def invert_forward(observed, caps, estimate, fraction):
     if any(abs(q.edge(s).length() - estimate.edge(s).length()) > 1e-6 for s, _ in caps):
         raise ValueError("Forward inversion changed a cap length")
     return q, history
+
+
+def recover_native_anchor(observed, caps, reference_operator):
+    lengths = {s: reference_operator.edge(s).length() for s, _ in caps}
+    forward_lengths = {s: observed.edge(s).length() for s, _ in caps}
+    if all(abs(lengths[s] - forward_lengths[s]) < 1e-7 for s in lengths):
+        return reference_operator
+    opts = family(observed, caps, lengths, (0, .25, .5, .75, 1))
+    choices = []
+    for t, base in opts.items():
+        for restored, q in enumerate((base, restored_guides(observed, caps, opts[0], base, t))):
+            choices.append(((round(sum(costs(q, caps).values()), 8), -t, restored), t, q))
+    _, fraction, best = min(choices, key=lambda v: v[0])
+    return invert_forward(observed, caps, best, fraction, forward_lengths)[0]
 
 
 def trial(a, gid):

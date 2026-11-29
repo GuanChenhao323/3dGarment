@@ -19,7 +19,9 @@ from sewable.gen.schema import constraints_text
 from transfer_sleeve_witnesses import cap_edges
 
 
-def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False, project=False):
+def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False, project=False, inverse=False):
+    if inverse and not project:
+        raise ValueError("Native inverse comparison requires the deployed projected editor")
     if project and not chain:
         raise ValueError("Neighbor projection requires the guarded chained editor")
     gid = row["id"]
@@ -81,14 +83,30 @@ def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False, pro
             else ()
         ),
         *([("projected_chain", None)] if project else []),
+        *([("inverse_anchor", None), ("guarded_inverse", None)] if inverse else []),
     ):
-        if anchor == "projected_chain":
+        if anchor == "inverse_anchor":
+            from select_native_cap_anchor import recover_native_anchor
+
+            variants = {
+                task: {k: recover_native_anchor(raw, caps, pat) for k, pat in choices.items()}
+                for task, choices in candidates["projected_chain"].items()
+            }
+            candidates[anchor] = variants
+        elif anchor == "guarded_inverse":
+            variants = {
+                task: {k: select_span_candidate(raw, caps, [pat, candidates["projected_chain"][task][k]])
+                       for k, pat in choices.items()}
+                for task, choices in candidates["inverse_anchor"].items()
+            }
+        elif anchor == "projected_chain":
             from project_cap_neighbors import project_neighbors
 
             variants = {
                 task: {k: project_neighbors(raw, pat, caps) for k, pat in choices.items()}
                 for task, choices in candidates["guarded_chain"].items()
             }
+            candidates[anchor] = variants
         elif anchor in ("guarded", "guarded_chain"):
             preferred = "chain_cuff" if anchor == "guarded_chain" else "cuff_fraction"
             variants = {

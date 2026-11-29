@@ -18,7 +18,7 @@ def case(a, gid):
         raise ValueError("Different paired garment")
     actions = {f"{x}{y}": [x, y] for x, y in product((0, 1), repeat=2)}
     scores = trial(row, edits, read(a.decisions)["rows"][gid]["decisions"], a.dataset,
-                   actions, chain=True, project=True)
+                   actions, chain=True, project=True, inverse=bool(a.previous))
     binary = {}
     for key in actions:
         if old["binary_actions"][key] != scores[key + "/guarded_chain"]:
@@ -40,7 +40,17 @@ def case(a, gid):
         if method != "oracle" and before != scan["counts"][method]["cad"]:
             raise ValueError("Original scan-to-edit outcome changed")
         counts[method] = {"before": int(before), "after": int(after)}
-    return {"id": gid, "original": old["binary_actions"], "projected": binary, "counts": counts}
+    result = {"id": gid, "original": old["binary_actions"], "projected": binary, "counts": counts}
+    if a.previous:
+        previous = read(a.previous / file)
+        if result != previous:
+            raise ValueError("Original projection trial failed to replay")
+        for variant in ("inverse_anchor", "guarded_inverse"):
+            result[variant] = {key: scores[key + "/" + variant] for key in actions}
+            for method, keys in decisions.items():
+                counts[method + "/" + variant] = {"before": counts[method]["after"],
+                    "after": int(all(k is not None and result[variant][k]["joint"] for k in keys))}
+    return result
 
 
 def run(a):
@@ -51,6 +61,8 @@ def run(a):
     record_json(a.out / "protocol.json", {
         "registration": digest(a.registration), "cad": digest(a.cad / "summary.json"),
         "scan": digest(a.scan / "summary.json"), "decisions": digest(a.decisions),
+        "previous_projection": digest(a.previous / "summary.json") if a.previous else None,
+        "inverse": digest(Path(__file__).with_name("select_native_cap_anchor.py")) if a.previous else None,
         "cohort": digest(a.cohort / "summary.json"), "edits": digest(a.edits / "summary.json"),
         "scripts": {n: digest(Path(__file__).with_name(n + ".py")) for n in
                     ("evaluate_cap_projection", "project_cap_neighbors", "test_sleeve_span_edits")},
@@ -74,6 +86,7 @@ def run(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--previous", type=Path)
     for k in ("cad", "scan", "registration", "cohort", "edits", "decisions", "dataset", "out"):
         p.add_argument("--" + k, type=Path, required=True)
     run(p.parse_args())
