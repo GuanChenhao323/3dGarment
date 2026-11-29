@@ -1,0 +1,129 @@
+\documentclass[acmtog,anonymous,review,nonacm]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmDOI{}
+\acmJournal{TOG}
+\usepackage{tikz}
+\begin{document}
+\title{When Should Unequal Sewing Edges Stay Unequal?}
+\subtitle{Testing construction intent through repair and editing}
+\author{Anonymous}
+\begin{abstract}
+A long sleeve cap can be the material needed for a gather or a drafting error. The distinction matters when the next edit depends on the intended length. We construct pairs of executable garment histories with identical flat paper patterns and opposite answers. Across 83 matched pairs, increasing sleeve fullness by 10\% produced two different native targets per pair. Any common flat-only edit must miss a target sleeve length by at least 20.5\,mm on one history in every pair. We evaluate two sources of additional evidence. The original placement of the cut pieces distinguishes 76 pairs with a fitted linear classifier and 79 with a scalar clearance rule. Under the linear decisions, anchoring a length change to adjoining panel geometry and stitches improves joint repair and editing success from 56 to 65 pairs. On three missed designs, independently simulated target drapes support the correct choice between preserving and repairing the same cut in every nominal-camera comparison. The frozen vision-language generator sees the same images and predicts gathering for all four sleeve joins in both histories. These experiments distinguish the information present in a garment observation from a model's ability to use it.
+\end{abstract}
+\keywords{sewing patterns, garment design, geometric editing, cloth simulation}
+\maketitle
+
+\section{Introduction}
+Consider a 240\,mm sleeve cap sewn to a 200\,mm armhole. A pattern maker might ease the extra 40\,mm into a gather. The same cut might also have come from a plain sleeve that was enlarged in error. The instruction to increase fullness by 10\% makes the difference between the two histories measurable (Fig.~\ref{fig:example}). One requires a longer sleeve cap than the piece in hand. The other requires a shorter one. Repair must recover a relationship that will still make sense when the designer changes a dimension.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.079\columnwidth,y=0.49cm,font=\footnotesize]
+\definecolor{ordinary}{RGB}{44,85,128}
+\definecolor{gathered}{RGB}{152,72,33}
+\node[anchor=west] at (0,3.05) {Observed sleeve and armhole};
+\draw[line width=1.5pt] (0,2.52)--(8.4,2.52) node[right]{240 mm};
+\draw[line width=1.5pt,gray] (0,1.90)--(7,1.90) node[right]{200 mm};
+\node[anchor=west] at (0,1.06) {Requested sleeve after a 10\% increase in fullness};
+\draw[line width=2pt,gathered] (0,0.48)--(9.24,0.48) node[right]{264 mm};
+\draw[line width=2pt,ordinary] (0,-0.15)--(7.70,-0.15) node[right]{220 mm};
+\end{tikzpicture}
+\caption{An illustrative pair with the same incoming sewing lengths. The upper edit preserves a 1.20 gather ratio before applying the increase. The lower edit recovers the intended plain ratio of one and then applies the same increase.}
+\Description{Two incoming lengths of 240 and 200 millimetres permit a gathered and a plain history. Their edited sleeve lengths differ by 44 millimetres.}
+\label{fig:example}
+\end{figure}
+
+Construction programs expose the instruction that produced a cut. We use this facility twice. First we recover directed seam declarations for supervision. Second we execute the design again to specify the counterfactual outcome of an edit. A correct class prediction, a valid final seam and an edit that preserves the rest of the pattern thereby become independently measurable. We study supplied stitch topology. Our bilateral sleeve experiment concerns four identified sleeve-cap joins in a known garment family.
+
+\section{Relation to prior work}
+GarmentCode represents construction as operations on reusable components and sewing interfaces~\cite{gc}. GarmentCodeData supplies parametric outfits, body measurements and simulated drapes~\cite{gcd}. Automatic digital garment assembly predicts sewing operations and initial arrangement from flat geometry~\cite{assembly}. On two exactly equal flat observations any deterministic prediction of arrangement from that geometry is also equal. Here the original placement retained by a drafting tool can convey additional information.
+
+Dress Anyone uses differentiable simulation to refit a designed pattern to a new body~\cite{dressanyone}. DressAgent revises a garment program using simulated appearance and measurements against a reference image~\cite{dressagent}. We retain the incoming paper pattern and compare two executable edits of it to independent target observations. This makes it possible to test whether visible agreement selects the intended handling of a particular seam. True Seams models the overlap, folding and stitching of specified fabric assemblies~\cite{true}. Recovering an intended sewing-line ratio and reproducing a physical fold profile require different evidence.
+
+\section{Constructing opposite histories}
+For each donor we execute the native design with a plain sleeve ($r=1$) and with bilateral gathering ($r=1.2$). We generate a damaged plain draft by transplanting the gathered sleeve pieces while retaining the plain layout. Its ground truth comes from the original plain program. The gathered twin is already correct. We retain pairs whose complete serialized flat CAD agrees across histories, including panel geometry, stitch incidence and sewing lengths. We check the native long-side designation, decoded residual and corresponding torso edge. In particular, the measured lengths must agree under the declared gather within 3\,mm on the short side and must fail equality at that tolerance. These interventions give controlled ambiguities. They do not estimate the prevalence of sleeve substitution in production.
+
+We use 19 exact pairs for fitting placement decisions. The next three matched sets contain 21, 27 and 35 eligible pairs from three disjoint blocks of 50 hash-ranked donors. The first evaluation set was also used to develop the geometric anchoring rule. We froze that rule before the second block. All these donors use the same default avatar. Evaluating changes of pose requires a separate intervention.
+
+\paragraph{An edit with two native answers.}
+For each history we request a relative increase of 10\% in sleeve fullness. Native re-execution gives four target cap lengths $u\in\mathbb{R}^4$ on the gathered history and $v\in\mathbb{R}^4$ on the plain history, using ratios 1.32 and 1.10 respectively. Any editor restricted to flat CAD and the shared instruction must return the same lengths $z$ for both histories. The triangle inequality gives
+\begin{equation}
+\max\bigl(\|z-u\|_\infty,\|z-v\|_\infty\bigr)\geq \tfrac12\|u-v\|_\infty .
+\label{eq:bound}
+\end{equation}
+Over the three cohorts the lower bound ranges from 20.54 to 53.87\,mm with median 24.50\,mm. All 83 pairs retain comparable topology and native-valid edit targets. A single output cannot meet a 3\,mm tolerance for both histories in any pair.
+
+\section{Using placement to select the edit}
+We compute a placement point for each side of the left sleeve opening from its placed front and back cap segments. We sample 33 points per segment, form the joint bounding box, and use the horizontal and depth coordinates of its center and the height of its top. The difference between sleeve and torso points yields three offsets. We fit a unit-$L_2$ logistic model to standardized offsets on the 19 training pairs. For a scalar control we fit a threshold on the Euclidean distance between the two points to the same training pairs. Each test draft is classified separately. Its opposite-history twin is available only to the evaluator.
+
+For repair, a gathered prediction retains the cut. A plain prediction scales each observed sleeve-cap curve to the length of its torso partner. For the edit, predicted gathering supplies an initial ratio from the observed lengths; predicted equality supplies one. We apply the requested multiplier and rescale the cap about its chord midpoint. Translating the resulting cap leaves its arclength unchanged but changes the adjoining panel outline. Our anchor rule first retains endpoint coordinates that were aligned with stationary panel vertices, whenever their required translations agree. In the remaining directions it minimizes changes to adjoining stitch ratios. For sides of initial lengths $l_1,l_2$, the local residual is $\min(l_1,l_2)(l'_1/l_1-l'_2/l_2)$. Six linearized least-squares updates penalize translation with coefficient 0.1. The midpoint control uses the same requested lengths and leaves the curves at their scaled midpoint positions.
+
+\paragraph{Scoring the same designs.}
+A complete repair leaves the gathered twin unchanged, recovers all four broken joins on the damaged twin, preserves previously valid seams and displaces no previously unchanged sample by more than 1\,mm. A complete edit reaches all four native target lengths within 3\,mm on each history, preserves the other reference-valid seams and respects the same motion tolerance on samples unchanged by the intended edit. Each edge contributes samples at parameters 0, $1/4$, $1/2$ and $3/4$. We run repair and editing independently on the same incoming CAD and score their intersection on the same pair.
+
+\begin{table}[t]
+\caption{Garment pairs passing both histories. The lower three rows require complete repair and editing on the same pair.}
+\label{tab:pairs}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Eligible pairs & 21 & 27 & 35\\
+\midrule
+Intent, distance threshold & 21 & 23 & 35\\
+Intent, logistic model & 21 & 24 & 31\\
+\midrule
+Logistic decisions, midpoint & 16 & 17 & 23\\
+Logistic decisions, anchors & 18 & 21 & 26\\
+Distance decisions, anchors & 18 & 20 & 26\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Anchors added nine complete pairs and lost none relative to midpoint scaling at the same logistic decisions (Table~\ref{tab:pairs}). The difference was 10.84 percentage points over 83 pairs. A paired garment bootstrap interval was 4.82--18.07 points (20,000 draws). This pooled description includes the first development cohort. A simpler scalar rule classified three more pairs overall yet yielded one fewer complete downstream pair. On the third cohort it classified all 35 correctly, while only 26 passed both tasks even with supplied intent. The geometric operation determines which additional class successes reach the final pattern.
+
+\paragraph{Sensitivity to initial layout.}
+GarmentCode sets the sleeve clearance to $10+\theta$ millimetres, where $\theta$ is the numeric arm angle in degrees. We intervene on the angle while retaining each pair's flat geometry and native labels. Increasing the angle by $10^\circ$ reduced the original scalar rule to zero correct pairs in each cohort. Subtracting the pose-specific nominal gap and adding the original training median before using the same threshold recovered 21/21, 26/27 and 35/35. Decreasing the angle by $10^\circ$ gave 21/21, 24/27 and 32/35 after correction. This normalization depends on the upstream drafting system and access to the avatar pose.
+
+\paragraph{Which endpoint should stay fixed?}
+On three development pairs, the native program kept the shoulder-side endpoint stationary while midpoint-based translations moved it by about 4\,mm. We tested fixing this endpoint horizontally. All 21 development pairs then passed both tasks, but mean edit boundary error rose from 0.29 to 0.45\,mm. We also estimated how much of the available arm length the sleeve covers, adding the depth of a sewn cuff when present. Using this fraction to weight the two endpoints lowered mean error to 0.11\,mm and passed both tasks on 20 pairs. One design lost six previously valid repair seams under that rule. These results identify a tradeoff between preserving individual landmarks, preserving stitches and fitting the complete native outline.
+
+\section{Using a drape to choose a repair}
+We selected all three second-cohort pairs whose damaged sleeve the logistic classifier had preserved as gathered. For each garment we use one incoming gathered-twin CAD and the same initial layout for both candidate actions. One action retains its sleeve curves and the other applies the anchored repair. For evaluation we independently simulate the true plain and gathered constructions. Each candidate and each target has two simulation realizations. A comparison uses the same target image and one realization of each candidate. The target program and its sleeve geometry remain hidden from the candidate editor.
+
+All 24 simulations settled. One garment recorded self-collisions in candidate runs, ranging from four to 51. Native references and generated candidates were scored separately. Over all three garments and both histories, a front silhouette favored the intended generated candidate in all 24 repeat contrasts. We rendered the posed avatar and cloth with a fixed perspective camera, showing only visible cloth. Both visible-cloth mask overlap and whole-image luminance error again selected the intended action in 24/24. Gradient similarity succeeded in 21/24. These contrasts reuse three garments selected for placement failure.
+
+The final supervised vision-language generator received the same 12 target images. We ran each image with the gathered twin's original placement, then repeated the query with the damaged twin's placement. Both inputs preserve the same flat CAD. Across all 24 queries it classified every sleeve-cap join as gathered, including all four joins in every plain target. On these cases the correct choice can be retrieved from the image even when directly predicting a constraint graph gives the same answer for both designs.
+
+\begin{table}[t]
+\caption{Selecting an action at an unseen camera yaw. Counts are correct repeat contrasts out of 48 on three garments. Visible cloth masks are extracted from synthetic depth.}
+\label{tab:camera}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Candidate view & Mask overlap & Luminance & Gradient\\
+\midrule
+Front only & 30 & 24 & 28\\
+Search three views & 40 & 35 & 36\\
+Known query yaw & 48 & 48 & 46\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We rendered targets at $-10^\circ$ and $+10^\circ$ and gave each candidate access to renderings at $-15^\circ$, $0^\circ$ and $+15^\circ$. The search compares each candidate at its own best available view, separately for each score. Table~\ref{tab:camera} also includes the single nominal view and a control with the query yaw supplied. Camera uncertainty changes the action selected even though the cloth simulation is held fixed.
+
+\section{Scope and physical evidence}
+On more conventional sparse perturbations, a supervised generator using the observed pattern and a front rendering correctly recovered every evaluated relation, direction and numerical factor on 204 of 246 garments containing both a broken equal seam and a valid gather. A retrieval method fitted to the same domain succeeded on 152. The native-twin experiments isolate a different question by holding the entire flat input fixed. They also condition on a registered sleeve family, known stitch topology and independently supplied visual or placement evidence.
+
+A sewn seam further depends on how excess material is distributed between marks. A separate coupon test used published muslin seam dimensions and notch locations~\cite{muslin}. Registering paired marks in the mesh recovered the prescribed material correspondence. For a 180\,mm seam with 25\,mm excess and an 8\,mm allowance, two simulated stacking orders produced about 0.19 and 1.27\,mm of detrended relief at the measured section. The published scan showed about 15\,mm. Geometry-level and simulated action results therefore have a measurable physical validation gap. The present tests establish which repair and edit follow a specified synthetic design intention. Transfer to workshop patterns, photographs with unknown camera and material, and sewn finish calls for independent construction evidence.
+
+\begin{thebibliography}{9}
+\bibitem{gc} M. Korosteleva and O. Sorkine-Hornung. \href{https://arxiv.org/abs/2306.03642}{GarmentCode: Programming Parametric Sewing Patterns}. ACM Transactions on Graphics, 2023.
+\bibitem{gcd} M. Korosteleva et al. \href{https://igl.ethz.ch/projects/GarmentCodeData/}{GarmentCodeData: A Dataset of 3D Made-to-Measure Garments With Sewing Patterns}. ECCV, 2024.
+\bibitem{assembly} A. Rodriguez. \href{https://arxiv.org/abs/2610.20651}{Towards Automatic Digital Garment Assembly}. arXiv, 2026.
+\bibitem{dressanyone} H.-Y. Chen et al. \href{https://igl.ethz.ch/projects/dress_anyone/}{Dress Anyone: Automatic Physically-Based Garment Pattern Refitting}. SCA, 2025.
+\bibitem{dressagent} N. Jiang et al. \href{https://arxiv.org/abs/2610.15582}{Inverse Garment Design with Visual Agents}. arXiv, 2026.
+\bibitem{true} A. Rodr\'iguez and G. Cirio. \href{https://gabrielcirio.gitlab.io/projects/trueseams/trueseams.html}{True Seams: Modeling Seams in Digital Garments}. ACM Transactions on Graphics, 2022.
+\bibitem{muslin} H. Lee, S. Park and Y. Lee. \href{https://doi.org/10.1186/s40691-023-00364-6}{Quantitative analysis of 3D seam shape according to easing conditions for efficient sewing using muslin}. Fashion and Textiles, 2023.
+\end{thebibliography}
+\end{document}
