@@ -17,7 +17,53 @@ from sewable.gen.schema import constraints_text, text_to_pattern
 from transfer_sleeve_witnesses import cap_edges
 
 
-def anchored(raw, caps, axes, neighbors, *, target_lengths=None):
+def sleeve_span_weights(raw, cap, arm_length_mm, cuff):
+    """Weight cap endpoints across the sleeve span using its distal sewing edge."""
+    name, idx = cap
+    p = raw.panels[name]
+    ends = list(p.endpoints[idx])
+    x = p.vertices[ends, 0]
+    candidates = []
+    for j, edge in enumerate(p.edges):
+        if set(p.endpoints[j]) & set(ends):
+            continue
+        if abs(edge.start[0] - edge.end[0]) <= 1e-6:
+            reach = np.abs(x - edge.start[0])
+            if (x[0] - edge.start[0]) * (x[1] - edge.start[0]) > 0:
+                candidates.append((reach.min(), j, reach))
+    if not candidates:
+        return None
+    _, distal, reach = max(candidates, key=lambda v: v[0])
+    upper = int(np.argmax(reach))
+    fraction = 1.0
+    if arm_length_mm is not None:
+        available = arm_length_mm - np.ptp(reach)
+        if available <= 0:
+            return None
+        allowance = 0.0
+        if cuff:
+            for stitch in raw.stitches:
+                if (name, distal) not in (stitch.a, stitch.b):
+                    continue
+                ref = stitch.b if stitch.a == (name, distal) else stitch.a
+                if ref[0] == name:
+                    continue
+                edge = raw.edge(ref)
+                chord = edge.end - edge.start
+                if np.linalg.norm(chord) <= 1e-6:
+                    continue
+                normal = np.array([-chord[1], chord[0]]) / np.linalg.norm(chord)
+                depth = np.abs(
+                    (raw.panels[ref[0]].vertices - edge.start) @ normal
+                ).max()
+                allowance = max(allowance, depth)
+        fraction = np.clip((reach.min() + allowance) / available, 0, 1)
+    weights = np.full(2, 1.0 - fraction)
+    weights[upper] = fraction
+    return weights
+
+
+def anchored(raw, caps, axes, neighbors, *, target_lengths=None, span=None):
     mid = shrink_cap(raw, caps, target_lengths=target_lengths)
     changed = {}
     offsets = np.zeros((len(caps), 2))
@@ -43,6 +89,11 @@ def anchored(raw, caps, axes, neighbors, *, target_lengths=None):
             if axes and matches and np.ptp(matches) < 1e-6:
                 offsets[i, axis] = np.mean(matches)
                 locked[i, axis] = True
+        if span is not None and not locked[i, 0]:
+            weights = sleeve_span_weights(raw, (name, idx), *span)
+            if weights is not None:
+                offsets[i, 0] = weights @ delta[:, 0]
+                locked[i, 0] = True
 
     def apply(offsets):
         q = mid.copy()
