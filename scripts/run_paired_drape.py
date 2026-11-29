@@ -56,6 +56,9 @@ def compute(spec, reference, output, args, registration=None, topology_registrat
         "--texture",
         str(args.texture),
     ]
+    collider = getattr(args, "body_collider", None)
+    if collider is not None:
+        sim.extend(["--body-collider", str(collider), "--body-measurements", str(args.body_measurements)])
     if registration is not None:
         sim.extend(["--registration", str(registration)])
     if topology_registration is not None:
@@ -87,6 +90,10 @@ def compute(spec, reference, output, args, registration=None, topology_registrat
             if status:
                 return {"failure": "mesh_or_simulation", "returncode": status}
         drape = json.loads((output / "drape.json").read_text())
+        expected_body = json.loads(collider.read_text())["ply_sha256"] if collider else None
+        expected_mes = hashlib.sha256(args.body_measurements.read_bytes()).hexdigest() if collider else None
+        if drape.get("body_collider_sha256") != expected_body or drape.get("body_measurements_sha256") != expected_mes:
+            raise ValueError("Saved drape uses another body")
         if drape.get("invalid_face_metric", {}).get("policy") != face_policy:
             raise ValueError("Saved drape uses a different physical rest metric")
         expected_marks = hashlib.sha256(registration.read_bytes()).hexdigest() if registration is not None else None

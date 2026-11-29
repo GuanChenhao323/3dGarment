@@ -19,6 +19,8 @@ def main():
     for name in ("spec", "out", "config", "texture"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--body", default="mean_all")
+    parser.add_argument("--body-collider", type=Path)
+    parser.add_argument("--body-measurements", type=Path)
     parser.add_argument("--invalid-face-metric", choices=("face_chart", "metric_projection"),
                         help="Replace only impossible sewing-triangle rest metrics during cloth initialization")
     registration = parser.add_mutually_exclusive_group()
@@ -28,6 +30,8 @@ def main():
     parser.add_argument("--source-drape", type=Path, help="Use the material triangulation of this settled native OBJ")
     parser.add_argument("--continue-drape", action="store_true", help="Start the edited rest mesh in the source OBJ pose")
     args = parser.parse_args()
+    if bool(args.body_collider) != bool(args.body_measurements):
+        parser.error("Supply both the registered collider and body measurements")
     if args.topology_registration and not args.registration:
         parser.error("Topology control requires explicit target registration")
     if args.continue_drape and not args.source_drape:
@@ -46,6 +50,17 @@ def main():
     config = yaml.safe_load(args.config.read_text())
     sid = args.spec.name[: -len(suffix)]
     paths = PathCofig(args.spec.parent, args.out, sid, body_name=args.body)
+    if args.body_collider:
+        collider = json.loads(args.body_collider.read_text())
+        body = yaml.safe_load(args.body_measurements.read_text())["body"]
+        if body["body_sample"] != collider["body"] or collider["segmentation"] not in ("ggg", "smpl"):
+            raise ValueError("Body measurements and collider are not paired")
+        paths.in_body_obj = args.body_collider.with_suffix(".ply")
+        if hashlib.sha256(paths.in_body_obj.read_bytes()).hexdigest() != collider["ply_sha256"]:
+            raise ValueError("Changed body collider")
+        paths.in_body_mes = args.body_measurements
+        paths.use_smpl_seg = collider["segmentation"] == "smpl"
+        paths.body_seg = paths.body_seg.with_name("smpl_vert_segmentation.json" if paths.use_smpl_seg else "ggg_body_segmentation.json")
     uv = dict(
         config["render"]["config"]["uv_texture"], fabric_grain_texture_path=str(args.texture.resolve())
     )
@@ -112,6 +127,9 @@ def main():
     }
     if args.registration:
         report["registration_sha256"] = hashlib.sha256(raw_marks).hexdigest()
+    if args.body_collider:
+        report["body_collider_sha256"] = collider["ply_sha256"]
+        report["body_measurements_sha256"] = hashlib.sha256(args.body_measurements.read_bytes()).hexdigest()
     if metric_record is not None:
         report["invalid_face_metric"] = metric_record
     if args.topology_registration:
