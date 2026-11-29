@@ -17,8 +17,8 @@ from sewable.gen.schema import constraints_text, text_to_pattern
 from transfer_sleeve_witnesses import cap_edges
 
 
-def anchored(raw, caps, axes, neighbors):
-    mid = shrink_cap(raw, caps)
+def anchored(raw, caps, axes, neighbors, *, target_lengths=None):
+    mid = shrink_cap(raw, caps, target_lengths=target_lengths)
     changed = {}
     offsets = np.zeros((len(caps), 2))
     locked = np.zeros_like(offsets, dtype=bool)

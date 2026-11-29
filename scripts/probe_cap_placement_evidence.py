@@ -45,7 +45,7 @@ def alignment(geo):
     return boxes[0] - boxes[1]
 
 
-def program_twins(row, data, factor=1.2, require_exact=True):
+def native_draft(row, data, factor):
     gid = row["id"]
     batch, body, sid = gid.split("__")
     folder = data / batch / body / sid
@@ -55,18 +55,18 @@ def program_twins(row, data, factor=1.2, require_exact=True):
     if [digest(params), digest(bp)] != row["inputs"]:
         raise ValueError("Different drafting inputs")
 
-    def draft(value):
-        seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
-        random.seed(seed)
-        np.random.seed(seed)
-        d = yaml.safe_load(params.read_text())["design"]
-        for part in (d, d["left"]):
-            part["sleeve"]["connect_ruffle"]["v"] = value
-        return harvest_design(
-            d, bp, name=sid, pygarment="pygarment", fill_uncovered=False
-        )
+    seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
+    random.seed(seed)
+    np.random.seed(seed)
+    d = yaml.safe_load(params.read_text())["design"]
+    for part in (d, d["left"]):
+        part["sleeve"]["connect_ruffle"]["v"] = factor
+    return harvest_design(d, bp, name=sid, pygarment="pygarment", fill_uncovered=False)
 
-    (plain, plain_graph), (positive, gathered_graph) = draft(1.0), draft(factor)
+
+def program_twins(row, data, factor=1.2, require_exact=True):
+    plain, plain_graph = native_draft(row, data, 1.0)
+    positive, gathered_graph = native_draft(row, data, factor)
     negative = plain.copy()
     for e in cap_edges(canonical(positive)).values():
         name = e[0][0]
