@@ -119,7 +119,8 @@ def score_case(a, camera, gid, item, pixel_control):
                 if getattr(a, "rotation_control", None) and mode == "person" and q == 0:
                     from align_visible_sleeve_scan import rotated_scores
 
-                    for j, scores in rotated_scores(points, meshes, sites, body_mesh).items():
+                    for j, scores in rotated_scores(points, meshes, sites, body_mesh,
+                                                    bool(getattr(a, "avatar_control", None))).items():
                         rows.setdefault(f"{k}_vs_{j}", {}).update(scores)
                 if mode == "cloth" and q == 0:
                     errors = distances(points, geom)
@@ -160,6 +161,8 @@ def score_case(a, camera, gid, item, pixel_control):
     ]
     perturbations = ([f"yaw{sign}/{m}" for sign in (-1, 0, 1) for m in ("raw", "translation", "rigid")]
                      if getattr(a, "rotation_control", None) else [])
+    if getattr(a, "avatar_control", None):
+        perturbations += [f"yaw{sign}/avatar" for sign in (-1, 0, 1)]
     for m in methods + ["image_depth/local_0"] + perturbations:
         passed, correct = [], 0
         for i in range(2):
@@ -192,6 +195,11 @@ def score_case(a, camera, gid, item, pixel_control):
             if ((actual is None) != (expected is None) or
                 (actual is not None and not np.isclose(actual, expected, atol=1e-8, rtol=0))):
                 raise ValueError("Unshifted local distance failed replay")
+        if getattr(a, "avatar_control", None):
+            prior = read(a.avatar_control / (sid + ".json"))
+            if (prior["id"] != gid or any(counts[k] != v for k, v in prior["counts"].items())
+                or any(rows[k][m] != v for k, vals in prior["scores"].items() for m, v in vals.items())):
+                raise ValueError("Rigid and translation controls failed to replay")
     return {"id": gid, "scores": rows, "quality": qa, "counts": counts}
 
 
@@ -235,6 +243,9 @@ def run(a):
             "images": digest(a.images / "summary.json"),
             "primary": "cloth/0/local",
             "points": 2000,
+            **({"rigid_control": digest(a.avatar_control / "protocol.json"),
+                "avatar": "post-ICP fit to known exposed body beyond 100 mm; 20 mm garment and 8 mm body gates"}
+               if getattr(a, "avatar_control", None) else {}),
             **({"old": digest(a.rotation_control / "summary.json"),
                 "align": digest(Path(__file__).with_name("align_visible_sleeve_scan.py")),
                 "poses": "two signed 5 degree y rotations about observation centroid with signed 10 mm x,z shifts",
@@ -289,6 +300,7 @@ def run(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--rotation-control", type=Path)
+    p.add_argument("--avatar-control", type=Path)
     p.add_argument("--limit", type=int)
     for key in (
         "images",
@@ -303,4 +315,7 @@ if __name__ == "__main__":
         "out",
     ):
         p.add_argument("--" + key, type=Path, required=True)
-    run(p.parse_args())
+    args = p.parse_args()
+    if args.avatar_control and not args.rotation_control:
+        p.error("--avatar-control requires the unshifted --rotation-control")
+    run(args)
