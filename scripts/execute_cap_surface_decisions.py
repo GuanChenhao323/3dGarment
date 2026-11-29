@@ -1,0 +1,125 @@
+"""Execute both design histories using actions selected from global and local surfaces."""
+
+import argparse
+from collections import Counter
+from itertools import product
+from pathlib import Path
+
+from localize_sleeve_damage import digest
+from prepare_recovered_drapes import record_json
+from render_cap_action_queries import read
+from test_sleeve_span_edits import trial
+
+
+def choose(row):
+    a, b = (row.get(k) for k in ("keep", "repair"))
+    if a is None or b is None or a == b:
+        return None
+    return int(a < b)
+
+
+def run(a):
+    views = read(a.images / "summary.json")
+    placement = read(a.decisions)
+    if (
+        placement["cohort"] != digest(a.cohort / "summary.json")
+        or placement["placement"] != read(a.edits / "protocol.json")["decisions"]
+        or read(a.global_scores / "protocol.json")["images"]
+        != digest(a.images / "summary.json")
+        or read(a.local / "protocol.json")["global_control"]
+        != digest(a.global_scores / "protocol.json")
+    ):
+        raise ValueError("Incompatible observations, CAD or decisions")
+    a.out.mkdir(parents=True, exist_ok=True)
+    record_json(
+        a.out / "protocol.json",
+        {
+            "source": digest(Path(__file__)),
+            "geometry": digest(Path(__file__).with_name("test_sleeve_span_edits.py")),
+            "anchor": digest(Path(__file__).with_name("anchor_cap_repairs.py")),
+            "global": digest(a.global_scores / "summary.json"),
+            "local": digest(a.local / "protocol.json"),
+            "edits": digest(a.edits / "paired_tasks.json"),
+            "decisions": digest(a.decisions),
+        },
+    )
+    counts = Counter()
+    for gid in views:
+        file = gid.split("__")[-1] + ".json"
+        output = a.out / file
+        if not output.exists():
+            local = read(a.local / file)
+            whole = read(a.global_scores / file)
+            if local["id"] != gid or whole["id"] != gid:
+                raise ValueError("Surface geometry from another garment")
+            pairs = list(product((0, 1), repeat=2))
+            scores = trial(
+                read(a.cohort / file),
+                read(a.edits / file),
+                placement["rows"][gid]["decisions"],
+                a.dataset,
+                {f"pair{x}{y}": [x, y] for x, y in pairs},
+            )
+            selected = {}
+            for method in ("global", "25", "50", "100"):
+                choices = {}
+                for i, j in pairs:
+                    actions = []
+                    for kind in ("gather", "plain"):
+                        key = f"{kind}{i}_vs_{j}"
+                        if method == "global":
+                            costs = whole["distances_mm"].get(key, {})
+                        else:
+                            costs = {
+                                arm: v["cost_mm"]
+                                for arm, v in local["scores"]
+                                .get(key, {})
+                                .get(method, {})
+                                .items()
+                            }
+                        actions.append(choose(costs))
+                    passed = (
+                        None not in actions
+                        and scores[f"pair{actions[0]}{actions[1]}/guarded"]["joint"]
+                        == 1
+                    )
+                    choices[f"{i}/{j}"] = {"actions": actions, "joint": passed}
+                selected[method] = choices
+            record_json(
+                output,
+                {
+                    "id": gid,
+                    "selected": selected,
+                    "controls": {
+                        name: scores[name + "/guarded"]
+                        for name in ("oracle", "logistic", "distance")
+                    },
+                },
+            )
+        case = read(output)
+        if case["id"] != gid:
+            raise ValueError("Saved case differs")
+        for key, rows in case["selected"].items():
+            counts[key] += all(v["joint"] for v in rows.values())
+        for key, row in case["controls"].items():
+            counts[key] += row["joint"]
+    record_json(
+        a.out / "summary.json",
+        {"garments": len(views), "all_repeats_joint": dict(counts)},
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in (
+        "images",
+        "global-scores",
+        "local",
+        "cohort",
+        "edits",
+        "decisions",
+        "dataset",
+        "out",
+    ):
+        p.add_argument("--" + key, type=Path, required=True)
+    run(p.parse_args())
