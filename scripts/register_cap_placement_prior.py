@@ -94,6 +94,8 @@ def run(a):
                         secondary="both repairs leave all originally matched noncap seams within 3 mm")
         if a.reserve_block == 2:
             protocol["contrast"] = "distal endpoint candidate versus unchanged guide-then-seam selector; paired gains and losses"
+        if a.reserve_block == 3:
+            protocol["contrast"] = "retained near-uniform cubic controls versus distal and landmark/seam baseline on all donors"
     record_json(a.out, protocol)
 
 
@@ -103,5 +105,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--exclude", required=True, nargs="+", type=Path)
     parser.add_argument("--reserve-validation", type=Path)
-    parser.add_argument("--reserve-block", type=int, choices=(1,2), default=1)
+    parser.add_argument("--reserve-block", type=int, choices=(1,2,3), default=1)
     run(parser.parse_args())
