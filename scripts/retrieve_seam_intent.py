@@ -23,7 +23,7 @@ def observation(a, b, la, lb):
     return key, (log(x / y), (log(x) + log(y)) / 2)
 
 
-def build(train, held_out, limit):
+def build(train, held_out, limit, neutral_only=False):
     samples = defaultdict(lambda: array("d"))
     designs = {}
     count = 0
@@ -31,6 +31,11 @@ def build(train, held_out, limit):
         for record in map(json.loads, islice(stream, limit)):
             if record["split"] != "train" or record["design_id"] in held_out:
                 raise ValueError("Invalid training split or design overlap")
+            if neutral_only:
+                if record["meta"].get("perturb_geometry"):
+                    raise ValueError("Expected clean training for the matched comparison")
+                if "__default_body__" not in record["id"] or record["design_id"] in designs:
+                    continue
             design = designs.setdefault(record["design_id"], len(designs))
             labels = {
                 pair(*c[1:3]): c
@@ -103,17 +108,23 @@ def main():
     ap.add_argument("--view", type=Path, nargs=2, action="append", required=True, metavar=("VAL", "OUT"))
     ap.add_argument("--train-limit", type=int)
     ap.add_argument("--limit", type=int, default=500)
+    ap.add_argument("--roster", type=Path)
+    ap.add_argument("--neutral-only", action="store_true", help="Use one neutral clean pattern per distinct training design")
     args = ap.parse_args()
     views = []
     held_out = set()
     for path, out in args.view:
-        with path.open() as f:
-            rows = list(map(json.loads, islice(f, args.limit)))
+        if args.roster:
+            from evaluate_contextual_seam_lengths import selected_rows
+            rows = list(selected_rows(path, None, set(json.loads(args.roster.read_text())["ids"])).values())
+        else:
+            with path.open() as f:
+                rows = list(map(json.loads, islice(f, args.limit)))
         if len({r["id"] for r in rows}) != args.limit or any(r["split"] != "val" for r in rows):
             raise ValueError("Invalid validation view")
         held_out.update(r["design_id"] for r in rows)
         views.append((rows, out))
-    index = build(args.train, held_out, args.train_limit)
+    index = build(args.train, held_out, args.train_limit, args.neutral_only)
     for rows, out in views:
         counts = Counter()
         with out.open("x") as stream:

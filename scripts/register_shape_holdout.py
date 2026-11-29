@@ -118,6 +118,21 @@ def register(train, valid, previous, excluded_rosters=(), experiment="shape"):
             if experiment == "transfer"
             else {}
         ),
+        **(
+            {
+                "primary": "All newly failing equal seams and still-valid unequal gathers correct on the same garment, including the 3 mm gather sewing-line endpoint",
+                "preservation": "Count both falsely erased gathers and newly failing equal seams attributed to fullness",
+                "baselines": [
+                    "observed lengths",
+                    "unanimous named construction",
+                    "anonymous roles with all donors",
+                    "anonymous roles excluding the query layout",
+                ],
+                "donors": "At least 15 distinct clean training designs agree on operator and, when directed, the structural long side. Unsupported roles fall back to observed lengths.",
+            }
+            if experiment == "mixed"
+            else {}
+        ),
     }
 
 
@@ -128,7 +143,7 @@ if __name__ == "__main__":
     p.add_argument("--exclude-roster", type=Path, action="append", default=[])
     p.add_argument(
         "--experiment",
-        choices=("shape", "contextual", "operator", "transfer"),
+        choices=("shape", "contextual", "operator", "transfer", "mixed"),
         default="shape",
     )
     a = p.parse_args()

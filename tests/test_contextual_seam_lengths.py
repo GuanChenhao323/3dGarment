@@ -16,6 +16,23 @@ def test_operator_neighbors_hide_both_lengths_and_retain_distance_ties(monkeypat
         np.testing.assert_array_equal(donors(x, np.array(y), (1, 2), 2), [1, 1, 1, 0])
 
 
+def test_anonymous_operator_on_symmetric_sides_keeps_only_equality(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from predict_mixed_structural_seams import operator, switch_factor
+
+    edges = (("a", 0), ("b", 2))
+    equal = ["seam_equal", *map(list, edges)]
+    gather = ["gather", list(edges[1]), list(edges[0]), 1.1]
+    assert operator(equal, edges, ("h", "h")) == (("seam_equal", None), None)
+    assert operator(gather, edges, ("h", "h")) == (None, None)
+    assert operator(gather, edges, ("x", "y")) == (("gather", "y"), 1.1)
+    adjusted = [*gather[:3], 1.2]
+    assert switch_factor([gather], adjusted) == [adjusted]
+    assert switch_factor([equal], adjusted) == [equal]
+    assert switch_factor([gather], ["gather", *gather[2:0:-1], 1.2]) == [gather]
+    assert switch_factor([], adjusted) == []
+
+
 def test_structural_witness_is_invariant_to_identifier_and_loop_order(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
     from transfer_seam_topology import fingerprint, layout, seam_role

@@ -29,7 +29,7 @@ def prediction(text):
         return {}
 
 
-def cohort(clean, damaged):
+def cohort(clean, damaged, strata=None):
     target = clean["messages"][-1]
     if target != damaged["messages"][-1]:
         raise ValueError("Ground-truth program changed")
@@ -51,11 +51,16 @@ def cohort(clean, damaged):
         rel = labels[k][0]
         if rel[0] == "seam_equal" and v[k]["status"] == "fail":
             eq.append(k)
-        if rel[0] == "gather" and v[k]["status"] != "fail":
+        if rel[0] == "gather":
             a, b = tuple(rel[1]), tuple(rel[2])
             la, lb = p.edge(a).length(), p.edge(b).length()
-            if la - lb > 1 and abs(visible[k][0] - visible[k][1]) > 1:
-                gathers.append((k, a, la, lb))
+            if la - lb > 1:
+                case = (k, a, la, lb)
+                failed = v[k]["status"] == "fail"
+                if strata is not None:
+                    strata["newly_failed" if failed else "still_valid"].append(case)
+                if not failed and abs(visible[k][0] - visible[k][1]) > 1:
+                    gathers.append(case)
     return eq, gathers, visible
 
 
@@ -103,8 +108,24 @@ def main():
         metavar=("NAME", "PREDICTIONS"),
     )
     p.add_argument("--reference-arm", required=True)
+    p.add_argument(
+        "--damage-strata",
+        action="store_true",
+        help="Also score all previously valid unequal gathers by whether corruption invalidated the program check",
+    )
+    p.add_argument(
+        "--roster",
+        type=Path,
+        help="Score a separately registered set of 500 validation garments",
+    )
     a = p.parse_args()
-    clean, view = by_id(a.clean, 500), by_id(a.damaged, 500)
+    if a.roster:
+        from evaluate_contextual_seam_lengths import selected_rows
+
+        ids = set(json.loads(a.roster.read_text())["ids"])
+        clean, view = (selected_rows(p, None, ids) for p in (a.clean, a.damaged))
+    else:
+        clean, view = by_id(a.clean, 500), by_id(a.damaged, 500)
     arms = {k: by_id(Path(f)) for k, f in a.arm}
     if (
         len(arms) != len(a.arm)
@@ -117,14 +138,35 @@ def main():
         raise ValueError(
             "Expected matched 500-garment views and uniquely named comparators"
         )
-    cases = []
+    cases, stratified = [], []
     for gid, r in view.items():
-        eq, gathers, visible = cohort(clean[gid], r)
-        if not eq or not gathers:
+        strata = {"newly_failed": [], "still_valid": []} if a.damage_strata else None
+        eq, gathers, visible = cohort(clean[gid], r, strata)
+        if strata is None and (not eq or not gathers):
             continue
         tables = {k: prediction(v[gid]["text"]) for k, v in arms.items()}
         tables["program"] = relations(clean[gid]["messages"][-1]["content"][0]["text"])
         tables["length"] = {k: [length_relation(*k, *ll)] for k, ll in visible.items()}
+        if strata is not None:
+            stratified.append(
+                {
+                    "id": gid,
+                    "groups": {
+                        name: {
+                            "seams": len(seams),
+                            "numeric_correct": {
+                                method: score([], seams, rels)["seams"][
+                                    "gather_numeric_correct"
+                                ]
+                                for method, rels in tables.items()
+                            },
+                        }
+                        for name, seams in strata.items()
+                    },
+                }
+            )
+        if not eq or not gathers:
+            continue
         cases.append(
             {
                 "id": gid,
@@ -157,6 +199,7 @@ def main():
                 "reference_arm": a.reference_arm,
                 "reference_minus_arm": comparisons,
                 "cases": cases,
+                **({"damage_strata": stratified} if a.damage_strata else {}),
             },
             f,
             indent=2,
