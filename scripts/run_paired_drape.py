@@ -64,6 +64,9 @@ def compute(spec, reference, output, args, registration=None, topology_registrat
         sim.extend(["--source-drape", str(source_drape)])
         if continue_drape:
             sim.append("--continue-drape")
+    face_policy = getattr(args, "invalid_face_metric", None)
+    if face_policy:
+        sim.extend(["--invalid-face-metric", face_policy])
     with (output / "solver.log").open("a") as log:
         if not (output / "drape.json").is_file():
             secondary = getattr(args, "secondary_card", False)
@@ -84,6 +87,8 @@ def compute(spec, reference, output, args, registration=None, topology_registrat
             if status:
                 return {"failure": "mesh_or_simulation", "returncode": status}
         drape = json.loads((output / "drape.json").read_text())
+        if drape.get("invalid_face_metric", {}).get("policy") != face_policy:
+            raise ValueError("Saved drape uses a different physical rest metric")
         expected_marks = hashlib.sha256(registration.read_bytes()).hexdigest() if registration is not None else None
         if drape.get("registration_sha256") != expected_marks:
             raise ValueError("Saved drape uses different material registration")
@@ -153,6 +158,8 @@ def run(args):
     if getattr(args, "blind_cap_study", False):
         from native_localized_sleeves import ARMS
         arms = ARMS
+    if getattr(args, "blind_cap_repeat", False):
+        arms = ("pristine", "raw", "mixture")
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:
@@ -220,6 +227,7 @@ def main():
     mode.add_argument("--coherent-sleeve-study", action="store_true", help="Compare edited sleeve caps with matched clean-program edits at both requested sizes")
     mode.add_argument("--bilateral-scope-study", action="store_true", help="Compare registered targeted and whole-pattern sleeve repairs against native, pristine and damaged controls")
     mode.add_argument("--blind-cap-study", action="store_true", help="Drape registered automatically localized sleeve repairs")
+    mode.add_argument("--blind-cap-repeat", action="store_true", help="Independently repeat pristine, untreated, and localized drapes on the registered six designs")
     admission = parser.add_mutually_exclusive_group()
     admission.add_argument("--idle-card", action="store_true",
                            help="Use an idle card with at least 56 GiB free and monitor free memory during simulation")

@@ -19,6 +19,8 @@ def main():
     for name in ("spec", "out", "config", "texture"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--body", default="mean_all")
+    parser.add_argument("--invalid-face-metric", choices=("face_chart", "metric_projection"),
+                        help="Replace only impossible sewing-triangle rest metrics during cloth initialization")
     registration = parser.add_mutually_exclusive_group()
     registration.add_argument("--registration", type=Path, help="JSON mapping native stitch indices to paired interior arclength fractions in sewing order")
     registration.add_argument("--material-graph", type=Path, help="Constraint graph with notch pairs in canonical panel-edge coordinates")
@@ -89,7 +91,13 @@ def main():
         cfg.enable_body_smoothing = False
         cfg.min_sim_steps = 120
     start = time.monotonic()
-    garment = Cloth(sid, cfg, paths, caching=False)
+    metric_record = None
+    if args.invalid_face_metric:
+        from native_face_rest_metrics import use_material_metric
+        with use_material_metric(mesh, args.invalid_face_metric) as metric_record:
+            garment = Cloth(sid, cfg, paths, caching=False)
+    else:
+        garment = Cloth(sid, cfg, paths, caching=False)
     if args.continue_drape:
         initialize(garment, warm)
     sim_frame_sequence(garment, cfg, store_usd=False, verbose=False)
@@ -104,6 +112,8 @@ def main():
     }
     if args.registration:
         report["registration_sha256"] = hashlib.sha256(raw_marks).hexdigest()
+    if metric_record is not None:
+        report["invalid_face_metric"] = metric_record
     if args.topology_registration:
         report["topology_registration_sha256"] = hashlib.sha256(original).hexdigest()
         report["remapped_panel_quality"] = mesh.panel_quality

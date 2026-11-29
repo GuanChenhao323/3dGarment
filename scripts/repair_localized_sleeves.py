@@ -61,7 +61,16 @@ def solve(raw, geometry, labels, weights, keys, factors, selected, active):
 
 
 def evaluate_case(
-    r, cleanrow, row, cut, net, weights, fit, extra_cuts=None, export=None
+    r,
+    cleanrow,
+    row,
+    cut,
+    net,
+    weights,
+    fit,
+    extra_cuts=None,
+    export=None,
+    factor_overrides=None,
 ):
     cad = r["geometry_text"]
     geo = json.loads(cad)
@@ -134,15 +143,17 @@ def evaluate_case(
     if export:
         export("pristine", pristine)
         export("raw", raw)
-    for name in (*ARMS, *(extra_cuts or {})):
-        selected = masks[name]
-        if selected not in cache:
-            q = solve(raw, geo, labels, weights, keys, factors, selected, active)
+    for name in (*ARMS, *(extra_cuts or {}), *(factor_overrides or {})):
+        mask_name, estimates = (factor_overrides or {}).get(name, (name, factors))
+        selected = masks[mask_name]
+        signature = (selected, tuple(estimates[i] for i in selected))
+        if signature not in cache:
+            q = solve(raw, geo, labels, weights, keys, estimates, selected, active)
             if export:
-                patterns[selected] = q
+                patterns[signature] = q
             final, _ = valid_seams(q, graph) if q is not raw else (dv, None)
             moved = np.linalg.norm(samples(q) - before, axis=1)
-            cache[selected] = {
+            cache[signature] = {
                 "recovered": [
                     i for i, k in enumerate(keys) if broken[i] and k in final
                 ],
@@ -150,9 +161,9 @@ def evaluate_case(
                 "untouched_over_1mm": int((moved[steady] > 1).sum()),
                 "max_move_mm": float(moved.max()),
             }
-        outcomes[name] = {"selected": list(selected), **cache[selected]}
+        outcomes[name] = {"selected": list(selected), **cache[signature]}
         if export:
-            export(name, patterns[selected])
+            export(name, patterns[signature])
     return {
         "id": row["id"],
         "view": row["view"],

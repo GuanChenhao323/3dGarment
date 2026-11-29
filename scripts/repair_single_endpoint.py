@@ -47,7 +47,7 @@ def candidate(edge, endpoint, change, cap):
     return best
 
 
-def choices(raw, geo, labels, models, cap, with_keys=False):
+def choices(raw, geo, labels, models, cap, with_keys=False, *, decoded_gate=False):
     field = {}
     for name, key, xy, x, n in features(geo, {}):
         field[name] = (
@@ -63,6 +63,8 @@ def choices(raw, geo, labels, models, cap, with_keys=False):
         c = cs[0]
         if a != c[1]:
             a, b, la, lb = b, a, lb, la
+        if decoded_gate:
+            la, lb = (raw.edge(tuple(ref)).length() for ref in (a, b))
         if seam_line_residual(c[0], la, lb, c[3] if len(c) > 3 else None) <= 3:
             continue
         edges = [raw.edge(tuple(ref)) for ref in (a, b)]
