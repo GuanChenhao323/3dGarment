@@ -9,7 +9,12 @@ pytest.importorskip(
     "assets.bodies.body_params",
     reason="Requires native garment experiment dependencies",
 )
-from anchor_cap_repairs import anchored, select_span_candidate, sleeve_span_weights
+from anchor_cap_repairs import (
+    anchored,
+    cuff_depth,
+    select_span_candidate,
+    sleeve_span_weights,
+)
 from sewable.core.geometry import Line
 from sewable.core.pattern import Panel, Pattern, Stitch
 
@@ -18,6 +23,23 @@ def panel(name, span):
     xy = np.array([[0.0, 0.0], [span, 0.0], [0.0, 12.0]])
     ep = [(0, 1), (1, 2), (2, 0)]
     return Panel(name, xy, ep, [Line(xy[i], xy[j]) for i, j in ep])
+
+
+def test_two_part_cuff_counts_flare_only_beyond_the_opposite_join():
+    def strip(name, depth, flare):
+        xy = np.array([[0.0, 0.0], [20.0, 0.0], [20.0 + flare, depth], [-flare, depth]])
+        ends = [(0, 1), (1, 2), (2, 3), (3, 0)]
+        return Panel(name, xy, ends, [Line(xy[a], xy[b]) for a, b in ends])
+
+    pieces = {
+        "band": strip("band", 8, 0),
+        "skirt": strip("skirt", 12, 5),
+        "back": strip("back", 8, 0),
+    }
+    seams = [Stitch(("band", 2), ("skirt", 0)), Stitch(("band", 1), ("back", 3))]
+    raw = Pattern("cuff", pieces, seams)
+    assert cuff_depth(raw, ("band", 0), set(), False) == 8
+    assert cuff_depth(raw, ("band", 0), set(), True) == 20
 
 
 def test_anchoring_preserves_cap_length_and_stationary_panel():

@@ -1,4 +1,5 @@
 from itertools import combinations
+import json
 from pathlib import Path
 import sys
 
@@ -7,6 +8,26 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from trace_factor_repair_transfer import paired_ratio
+
+
+def test_local_region_excludes_a_cross_half_torso_join(tmp_path, monkeypatch):
+    local = pytest.importorskip("score_cap_local_surfaces")
+    pairs = [
+        (f"{s}_sleeve_{h}", f"{s}_{h}torso")
+        for s in ("left", "right")
+        for h in ("f", "b")
+    ]
+    pairs.append(("left_sleeve_b", "left_ftorso"))
+    stitches = [[{"panel": a}, {"panel": b}] for a, b in pairs]
+    spec = tmp_path / "spec.json"
+    spec.write_text(json.dumps({"pattern": {"stitches": stitches}}))
+    (tmp_path / "case_sim_segmentation.txt").write_text(
+        "\n".join(f"stitch_{i}" for i in range(5))
+    )
+    pts = np.arange(15).reshape(5, 3)
+    monkeypatch.setattr(local, "read_obj", lambda path: (pts, None))
+    chosen, _ = local.cap_sites(tmp_path / "mesh.obj", "case", spec)
+    assert np.array_equal(chosen, pts[:4])
 
 
 def test_paired_interval_counts_joins_but_resamples_whole_designs():
