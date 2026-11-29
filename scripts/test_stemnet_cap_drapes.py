@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import sys
 from pathlib import Path
 
@@ -51,21 +52,32 @@ def decode(model, params, latent):
     }
 
 
-def predict(model, params, normalizer, mesh_path, seed, steps):
+def encode_observation(model, normalizer, mesh_path, seed):
     from src.util.inference_common import PCD_PTS_NUM
 
     mesh = normalizer.normalize(trimesh.load(mesh_path, process=False))
     points, face = trimesh.sample.sample_surface(mesh, PCD_PTS_NUM, seed=seed)
     inputs = np.c_[points, mesh.face_normals[face], np.zeros(len(face))]
     samples = torch.as_tensor(inputs, device="cuda", dtype=torch.float32).unsqueeze(0)
+    torch.manual_seed(seed)
+    random.seed(seed)
+    np.random.seed(seed)
     with torch.no_grad():
         _, anchor = model.run_kl(model.garment_encoder(samples), deterministic=True)
+    return mesh, anchor
+
+
+def predict(model, params, normalizer, mesh_path, seed, steps):
+    mesh, anchor = encode_observation(model, normalizer, mesh_path, seed)
+    with torch.no_grad():
         initial = decode(model, params, anchor)
     if not steps:
         return {"initial": initial}
     from run_tto_delta_on_test_set import prepare_queries
 
     torch.manual_seed(42)
+    np.random.seed(42)
+    random.seed(42)
     q, udf = prepare_queries(mesh, 2048, "cuda", torch.float32)
     delta = torch.zeros_like(anchor, requires_grad=True)
     optim = torch.optim.Adam([delta], lr=0.001)
@@ -82,38 +94,24 @@ def predict(model, params, normalizer, mesh_path, seed, steps):
         return {"initial": initial, "optimized": decode(model, params, anchor + delta)}
 
 
-def run(a):
-    a.out.mkdir(parents=True, exist_ok=True)
-    views = read(a.images / "summary.json")
-    if read(a.images / "protocol.json")["reference"] != digest(
-        a.references / "summary.json"
-    ):
-        raise ValueError("Image and surface rosters differ")
+def weight_digest(a):
     with a.weights.open("rb") as f:
         h = hashlib.md5()
         for block in iter(lambda: f.read(8 * 1024**2), b""):
             h.update(block)
     if h.hexdigest() != "5f36efdd8ceeebb57a6b0ac9a841c3ff":
         raise ValueError("Unexpected StEm-Net checkpoint")
-    write_once(
-        a.out / "protocol.json",
-        {
-            "source": digest(Path(__file__)),
-            "weights_md5": h.hexdigest(),
-            "model_source": digest(a.source / "models.py"),
-            "body": digest(a.body),
-            "images": digest(a.images / "summary.json"),
-            "steps": a.steps,
-            "midpoint": 1.1,
-        },
-    )
+    return h.hexdigest()
+
+
+def model_context(a):
     os.chdir(a.source)
     sys.path[:0] = [
         str(a.source),
         str(a.source / "src/external/Hunyuan3D"),
         str(a.source / "src/external/GarmentCode"),
     ]
-    from models import load_model
+    from models import _strip_state_dict_keys, load_model
     from src.util.inference_common import (
         BOUNDARY_PERCENTAGE,
         DESIGN_PARAMS_PATH,
@@ -131,7 +129,29 @@ def run(a):
         DESIGN_PARAMS_PATH,
     )
     model.eval().requires_grad_(False)
-    normalizer = Normalizer(str(a.body))
+    metadata = torch.load(a.weights, map_location="meta", weights_only=False)
+    saved = _strip_state_dict_keys(metadata["state_dict"])
+    loaded = {id(p) for n, p in model.named_parameters(remove_duplicate=False)
+              if n in saved and p.shape == saved[n].shape}
+    params_missing = [n for n, p in model.named_parameters(remove_duplicate=False)
+                      if not n.startswith("box_encoder.") and id(p) not in loaded]
+    if params_missing:
+        raise ValueError(f"Unloaded inference parameters ({len(params_missing)}): {params_missing[:5]}")
+    return model, params, Normalizer(str(a.body))
+
+
+def run(a):
+    a.out.mkdir(parents=True, exist_ok=True)
+    views = read(a.images / "summary.json")
+    if read(a.images / "protocol.json")["reference"] != digest(a.references / "summary.json"):
+        raise ValueError("Image and surface rosters differ")
+    write_once(a.out / "protocol.json", {
+        "source": digest(Path(__file__)), "weights_md5": weight_digest(a),
+        "model_source": digest(a.source / "models.py"), "body": digest(a.body),
+        "images": digest(a.images / "summary.json"), "steps": a.steps, "midpoint": 1.1,
+        "encoder_seed": "first 32 bits of SHA256(donor/arm-and-repeat) for point samples and encoder",
+    })
+    model, params, normalizer = model_context(a)
     for gid in list(views)[: a.limit]:
         sid = gid.split("__")[-1]
         for label in ("plain", "gather"):
