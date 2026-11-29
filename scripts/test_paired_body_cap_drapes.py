@@ -110,6 +110,8 @@ def trial(a, gid, registered):
             k = label + str(i)
             if saved.get("failure"):
                 quality[k] = {"failure": saved["failure"]}
+                if a.smoke:
+                    raise RuntimeError(f"Paired-body smoke failed: {dest / 'solver.log'}")
                 continue
             drape = saved["drape"]
             if drape["body_collider_sha256"] != info["ply_sha256"] or drape[
@@ -117,6 +119,9 @@ def trial(a, gid, registered):
             ] != digest(bp):
                 raise ValueError("Unverified simulated body")
             mesh = Path(drape["final_mesh"])
+            if a.smoke:
+                read_surface(mesh, 10)
+                return
             quality[k] = {
                 p: drape[p] for p in ("static", "self_collisions", "body_collisions")
             }
@@ -191,6 +196,12 @@ def run(a):
     )
     if a.prepare_only:
         return
+    from pygarment.meshgen.garment import Cloth
+
+    if a.smoke:
+        if trial(a, ids[0], sources[ids[0]]) is not None:
+            raise ValueError("First registered target was excluded before the solver smoke")
+        return
     counts = {m: {"correct": 0, "intent": 0, "cad": 0} for m in ("global", "local")}
     for gid in ids[: a.limit]:
         f = a.out / (gid.split("__")[-1] + ".json")
@@ -221,5 +232,6 @@ if __name__ == "__main__":
     ):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--smoke", action="store_true", help="Verify the first registered target through meshing and simulation")
     p.add_argument("--limit", type=int)
     run(p.parse_args())
