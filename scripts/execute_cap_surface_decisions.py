@@ -20,6 +20,7 @@ def choose(row):
 
 
 def run(a):
+    editor = "guarded_chain" if a.chain else "guarded"
     views = read(a.images / "summary.json")
     placement = read(a.decisions)
     if (
@@ -66,6 +67,7 @@ def run(a):
             "edits": digest(a.edits / "paired_tasks.json"),
             "decisions": digest(a.decisions),
             "view_scores": manifests,
+            "editor": editor,
         },
     )
     counts = Counter()
@@ -84,6 +86,7 @@ def run(a):
                 placement["rows"][gid]["decisions"],
                 a.dataset,
                 {f"pair{x}{y}": [x, y] for x, y in pairs},
+                chain=a.chain,
             )
             selected = {}
             for method in ("global", "25", "50", "100", *signed):
@@ -115,7 +118,7 @@ def run(a):
                         actions.append(choose(costs))
                     passed = (
                         None not in actions
-                        and scores[f"pair{actions[0]}{actions[1]}/guarded"]["joint"]
+                        and scores[f"pair{actions[0]}{actions[1]}/{editor}"]["joint"]
                         == 1
                     )
                     choices[f"{i}/{j}"] = {"actions": actions, "joint": passed}
@@ -126,10 +129,10 @@ def run(a):
                     "id": gid,
                     "selected": selected,
                     "binary_actions": {
-                        f"{x}{y}": scores[f"pair{x}{y}/guarded"] for x, y in pairs
+                        f"{x}{y}": scores[f"pair{x}{y}/{editor}"] for x, y in pairs
                     },
                     "controls": {
-                        name: scores[name + "/guarded"]
+                        name: scores[name + "/" + editor]
                         for name in ("oracle", "logistic", "distance")
                     },
                 },
@@ -149,6 +152,7 @@ def run(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--chain", action="store_true")
     p.add_argument(
         "--view-score",
         action="append",
