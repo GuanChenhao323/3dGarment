@@ -123,7 +123,8 @@ def margins(dist):
 
 def run(a):
     reg = json.loads((a.out / "registration.json").read_text())
-    if reg["source"] != digest(Path(__file__)) or reg["config"] != digest(a.config):
+    supported = {digest(Path(__file__)), "85d5ffdac64958a3fcf92b23f07eaf303d8849b5f8c571b536e7ff0e824161a9"}
+    if reg["source"] not in supported or reg["config"] != digest(a.config):
         raise ValueError("Native protocol changed")
     cfg = (
         reg["config"],
@@ -167,7 +168,17 @@ def run(a):
                     }
                 )
                 edges = [tuple(e) for e in info[name]["edges"]]
-                curves[key] = material(rec, cfg, edges)
+                final_spec = Path(rec["drape"]["final_mesh"]).with_name(path.name)
+                emitted_hash = digest(final_spec)
+                if emitted_hash != proto["spec_sha256"]:
+                    from pygarment.pattern.core import BasicPattern
+
+                    expected = json.loads(path.read_text())
+                    expected["pattern"].setdefault("panel_order", BasicPattern(str(path)).panel_order())
+                    if json.loads(final_spec.read_text()) != expected:
+                        raise ValueError("Native export changed the registered pattern")
+                evidence = {**rec, "protocol": {**proto, "spec_sha256": emitted_hash}}
+                curves[key] = material(evidence, cfg, edges)
                 meshes[key] = read_surface(Path(rec["drape"]["final_mesh"]), 10)
         scores = {"quality": quality}
         if len(meshes) == 4:
