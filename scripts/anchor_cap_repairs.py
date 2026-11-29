@@ -154,6 +154,26 @@ def anchored(raw, caps, axes, neighbors, *, target_lengths=None, span=None):
     return apply(offsets)
 
 
+def select_span_candidate(raw, caps, candidates):
+    """Keep originally matched non-target stitches inside the 3 mm sewing tolerance."""
+    targets = {pair(*cap) for cap in caps}
+    matched = [
+        (s.a, s.b)
+        for s in raw.stitches
+        if pair(s.a, s.b) not in targets
+        and abs(raw.edge(s.a).length() - raw.edge(s.b).length()) <= 3
+    ]
+
+    def losses(pattern):
+        return sum(
+            abs(pattern.edge(a).length() - pattern.edge(b).length()) > 3
+            for a, b in matched
+        )
+
+    # The ordering supplies the tie-break and does not use the target graph or mesh.
+    return min(candidates, key=losses)
+
+
 def run(a):
     read = lambda f: json.loads(f.read_text())
     test = read(a.placement / "test.json")["rows"]

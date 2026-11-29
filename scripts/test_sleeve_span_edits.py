@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from anchor_cap_repairs import anchored
+from anchor_cap_repairs import anchored, select_span_candidate
 from attribute_repair_support import valid_seams
 from compare_visible_repairs import pair
 from edit_matched_cap_intents import decode, read
@@ -62,19 +62,41 @@ def trial(row, old, decisions, dataset):
                 )
             )
     result = {}
+    candidates = {}
     for anchor, span in (
         ("baseline", None),
         ("upper", (None, False)),
         ("fraction", (arm, False)),
         ("cuff_fraction", (arm, True)),
+        ("guarded", None),
     ):
-        variants = {
-            "repair": {True: raw, False: anchored(raw, caps, True, True, span=span)},
-            "edit": {
-                k: anchored(raw, caps, True, True, span=span, target_lengths=v)
-                for k, v in cap_lengths.items()
-            },
-        }
+        if anchor == "guarded":
+            variants = {
+                task: {
+                    k: select_span_candidate(
+                        raw,
+                        caps,
+                        [
+                            candidates[n][task][k]
+                            for n in ("cuff_fraction", "upper", "baseline")
+                        ],
+                    )
+                    for k in (True, False)
+                }
+                for task in ("repair", "edit")
+            }
+        else:
+            variants = {
+                "repair": {
+                    True: raw,
+                    False: anchored(raw, caps, True, True, span=span),
+                },
+                "edit": {
+                    k: anchored(raw, caps, True, True, span=span, target_lengths=v)
+                    for k, v in cap_lengths.items()
+                },
+            }
+            candidates[anchor] = variants
         measurements = {}
         for task in refs:
             for i, (ref, g, pts, steady, expected, before) in enumerate(refs[task]):
