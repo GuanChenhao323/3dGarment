@@ -38,7 +38,7 @@ def classify(dataset, gid):
                         "ratios": [cut.edge(s).length() / cut.edge(t).length() for s, t in caps]}
 
 
-def next_roster(source, path):
+def next_roster(source, path, block):
     frozen = source["source_sha256"]["freeze_v2_len/sft.val.jsonl"]
     h = hashlib.sha256()
     first, ranked = set(), []
@@ -56,7 +56,7 @@ def next_roster(source, path):
     n = len(source["ids"])
     if h.hexdigest() != frozen or [gid for _, gid in ranked[:n]] != source["ids"]:
         raise ValueError("Frozen source or previously ranked roster changed")
-    return [gid for _, gid in ranked[n:2*n]]
+    return [gid for _, gid in ranked[block*n:(block+1)*n]]
 
 
 def run(a):
@@ -65,7 +65,7 @@ def run(a):
         old = read(path)
         prior.update(old["exploratory"] + old["heldout"])
     source = read(a.source)
-    roster = next_roster(source, a.reserve_validation) if a.reserve_validation else source["ids"]
+    roster = next_roster(source, a.reserve_validation, a.reserve_block) if a.reserve_validation else source["ids"]
     ids = [item.split(":")[0] for item in roster]
     if len(ids) != len(set(ids)):
         raise ValueError("Non-unique source designs")
@@ -85,10 +85,15 @@ def run(a):
                         "contrast": "guide score alone versus guide then adjacent seam then upper; round to 8 decimals",
                         "secondary": "correct individual histories on donors with both exact pairs"}
     if a.reserve_validation:
-        protocol.update(rank_range=[len(roster)+1, 2*len(roster)],
+        size = len(source["ids"])
+        if len(roster) != size:
+            raise ValueError("Incomplete reserve block")
+        protocol.update(rank_range=[a.reserve_block*size+1, (a.reserve_block+1)*size],
                         primary="both inferred repairs recover native boundary within 3 mm in maximum distance on all eligible designs",
                         contrast="exact forward replay, then guide, seam, upper versus pure guide and pure seam",
                         secondary="both repairs leave all originally matched noncap seams within 3 mm")
+        if a.reserve_block == 2:
+            protocol["contrast"] = "distal endpoint candidate versus unchanged guide-then-seam selector; paired gains and losses"
     record_json(a.out, protocol)
 
 
@@ -98,4 +103,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--exclude", required=True, nargs="+", type=Path)
     parser.add_argument("--reserve-validation", type=Path)
+    parser.add_argument("--reserve-block", type=int, choices=(1,2), default=1)
     run(parser.parse_args())
