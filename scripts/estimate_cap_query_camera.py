@@ -94,9 +94,9 @@ def fit(a):
     )
 
 
-def grade(a):
+def grade(a, estimator_source=None):
     estimates = read(a.estimates)
-    if estimates["source"] != digest(Path(__file__)):
+    if estimates["source"] != digest(estimator_source or Path(__file__)):
         raise ValueError("Camera estimator changed")
     result = {}
     views = {}
