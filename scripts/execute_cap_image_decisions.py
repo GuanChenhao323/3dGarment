@@ -30,6 +30,10 @@ def emitted_action(ops):
 
 def run(a):
     images = read(a.images / "summary.json")
+    view = a.mask_images or a.images
+    masks = read(view / "summary.json")
+    if set(masks) != set(images):
+        raise ValueError("Mask and image rosters differ")
     decisions = read(a.decisions)
     if decisions["cohort"] != digest(a.cohort / "summary.json") or (
         decisions["placement"] != read(a.edits / "protocol.json")["decisions"]
@@ -58,6 +62,7 @@ def run(a):
             "evaluator": digest(Path(__file__).with_name("test_sleeve_span_edits.py")),
             "anchor": digest(Path(__file__).with_name("anchor_cap_repairs.py")),
             "images": digest(a.images / "summary.json"),
+            "masks": digest(view / "summary.json"),
             "decisions": digest(a.decisions),
             "edits": digest(a.edits / "paired_tasks.json"),
             "generators": [digest(f / "results.json") for f in a.generator],
@@ -69,9 +74,12 @@ def run(a):
         file = gid.split("__")[-1] + ".json"
         dest = a.out / file
         if not dest.exists():
-            renders = {
-                k: observation(a.images, gid, k, m) for k, m in group["renders"].items()
-            }
+            renders = {}
+            for k, m in group["renders"].items():
+                saved = masks[gid]["renders"][k]
+                if any(saved[n] != m[n] for n in ("image", "mesh", "visible_pixels")):
+                    raise ValueError("Mask was rendered from different observations")
+                renders[k] = observation(view, gid, k, saved)
             paths = {}
             for i in range(2):
                 keys = [kind + str(i) for kind in ("gather", "plain")]
@@ -139,4 +147,5 @@ if __name__ == "__main__":
     for key in ("images", "decisions", "cohort", "edits", "dataset", "out"):
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--generator", nargs="*", type=Path, default=[])
+    p.add_argument("--mask-images", type=Path)
     run(p.parse_args())
