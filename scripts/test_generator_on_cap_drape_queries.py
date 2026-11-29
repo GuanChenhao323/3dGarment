@@ -35,10 +35,11 @@ def prepare(a):
     caps = {}
     for gid, group in renders.items():
         sid = gid.split("__")[-1]
-        plain, pg, pos, gg, _ = program_twins(
+        plain, pg, pos, gg, negative = program_twins(
             read(a.cohort / (sid + ".json")), a.dataset
         )
-        geom = geometry_text(pos, stitch_lengths=True, include_placement=True)
+        source = pos if a.layout == "gathered" else negative
+        geom = geometry_text(source, stitch_lengths=True, include_placement=True)
         obs = json.loads(geom)
         lengths = oriented_lengths(canonical(plain))
         caps[gid] = [
@@ -110,7 +111,7 @@ def prepare(a):
             "cohort": digest(a.cohort / "summary.json"),
             "caps": caps,
             "n": len(rows),
-            "input": "one fixed gathered-twin CAD with native placement for every image of a template",
+            "input": f"one fixed {a.layout}-twin CAD with native placement for every image of a template",
             "endpoint": "all four relations correct in each history including gather direction; separately require ratio residual <=3 mm",
         },
     )
@@ -176,6 +177,8 @@ if __name__ == "__main__":
         ("score", ("pred", "out")),
     ):
         sp = sub.add_parser(name)
+        if name == "prepare":
+            sp.add_argument("--layout", choices=("gathered", "damaged"), default="gathered")
         for k in fields:
             sp.add_argument("--" + k, type=Path, required=True)
     a = p.parse_args()
