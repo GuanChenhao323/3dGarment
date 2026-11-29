@@ -44,8 +44,10 @@ def prepare(a):
         raise ValueError("Different eligibility")
     roster = sorted(
         eligible, key=lambda row: hashlib.sha256(row[0].encode()).hexdigest()
-    )[:2]
-    selection = "first two hash-ranked bilateral all-cap collisions with identical complete flat CAD"
+    )[:a.count]
+    selection = f"first {a.count} hash-ranked bilateral all-cap collisions with identical complete flat CAD"
+    if a.count == 2:
+        selection = "first two hash-ranked bilateral all-cap collisions with identical complete flat CAD"
     if a.missed_placement:
         results = json.loads(a.missed_placement.read_text())["rows"]
         if set(results) != {r[0] for r in eligible}:
@@ -149,7 +151,8 @@ def verified_material(rec, path, cfg, edges):
 
 def run(a):
     reg = json.loads((a.out / "registration.json").read_text())
-    supported = {digest(Path(__file__)), "91e43334e39c93f12b7df3f4f655960387f8ab370c8bbebe7a2064db23dba823",
+    supported = {digest(Path(__file__)), "306071f7cc985acc56e49cec9ea78b51e98578ae0f6a6ce4992b54142ee4f996",
+                 "91e43334e39c93f12b7df3f4f655960387f8ab370c8bbebe7a2064db23dba823",
                  "85d5ffdac64958a3fcf92b23f07eaf303d8849b5f8c571b536e7ff0e824161a9"}
     if reg["source"] not in supported or reg["config"] != digest(a.config):
         raise ValueError("Native protocol changed")
@@ -229,7 +232,10 @@ if __name__ == "__main__":
         )
     p.add_argument("--idle-card", action="store_true")
     p.add_argument("--missed-placement", type=Path)
+    p.add_argument("--count", type=int, default=2)
     args = p.parse_args()
+    if args.count < 1 or (args.missed_placement and args.count != 2):
+        p.error("Choose a positive count or use the full missed-placement roster")
     if args.phase == "prepare" and not args.pairs:
         p.error("Pass --pairs for registration")
     if args.phase == "run" and not (args.texture and args.system_dir):
