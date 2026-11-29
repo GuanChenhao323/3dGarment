@@ -11,7 +11,6 @@ import numpy as np
 import yaml
 from evaluate_contextual_seam_lengths import selected_rows
 from export_repair_spec import native_edges
-from measure_secondary_gather_edit import decode
 from prepare_recovered_drapes import record_json
 
 
@@ -46,12 +45,19 @@ def reopen(spec, size_mm):
 
 
 def native_mesh(path, resolution):
-    from pygarment.meshgen.boxmeshgen import BoxMesh
+    from pygarment.meshgen import boxmeshgen
 
     try:
-        mesh = BoxMesh(str(path), resolution)
+        mesh = boxmeshgen.BoxMesh(str(path), resolution)
         mesh.load()
-    except Exception as exc:
+    except (
+        Exception,
+        boxmeshgen.PatternLoadingError,
+        boxmeshgen.MultiStitchingError,
+        boxmeshgen.StitchingError,
+        boxmeshgen.DegenerateTrianglesError,
+        boxmeshgen.NormError,
+    ) as exc:
         last = traceback.extract_tb(exc.__traceback__)[-1]
         return {
             "success": False,
@@ -75,6 +81,7 @@ def has_zero_line(geometry):
 
 
 def run(a):
+    from measure_secondary_gather_edit import decode
     from tempfile import TemporaryDirectory
 
     ids = set(json.loads(a.roster.read_text())["ids"])

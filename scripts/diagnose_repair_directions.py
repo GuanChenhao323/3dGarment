@@ -6,12 +6,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-from attribute_repair_support import valid_seams
 from calibrate_seam_residuals import relations
 from evaluate_contextual_seam_lengths import selected_rows
 from infer_shared_construction_factors import view_identity
 from learn_paired_panel_repairs import bounded_step, coordinates, features, load
-from measure_secondary_gather_edit import decode
 from prepare_recovered_drapes import record_json
 from score_repair_geometry import samples
 from sewable.solver import SolverConfig
@@ -36,6 +34,9 @@ def oracle_steps(truth, predicted, covered):
 
 
 def evaluate(d, c, models, archive):
+    from attribute_repair_support import valid_seams
+    from measure_secondary_gather_edit import decode
+
     if d["messages"][-1] != c["messages"][-1]:
         raise ValueError("Different twin program")
     target = d["messages"][-1]["content"][0]["text"]
