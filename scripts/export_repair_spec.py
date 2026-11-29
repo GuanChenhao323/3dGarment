@@ -14,7 +14,7 @@ from sewable.gen.schema import schema_violations, text_to_pattern
 from sewable.solver import SolverConfig, accepted, solve
 
 
-def encode_curvature(edge, unit):
+def encode_curvature(edge, unit, original=None):
     if edge.kind == "line":
         return None
     if edge.kind == "arc":
@@ -25,7 +25,14 @@ def encode_curvature(edge, unit):
     delta = edge.pts[-1] - edge.pts[0]
     denom = np.dot(delta, delta)
     if denom == 0:
-        raise ValueError("Cannot encode relative curvature of zero chord")
+        if any(not np.array_equal(pt, edge.start) for pt in edge.pts[1:-1]):
+            raise ValueError("A zero chord cannot encode a displaced relative control point")
+        # Every finite relative control maps to this single point. Keep the author's parameters.
+        if isinstance(original, (list, tuple)) and edge.kind == "quadratic":
+            return original
+        if isinstance(original, dict) and original.get("type", "quadratic") == edge.kind:
+            return original
+        return {"type": edge.kind, "params": [[0., 0.] for _ in edge.pts[1:-1]]}
     perpendicular = np.array([-delta[1], delta[0]])
     params = []
     for point in edge.pts[1:-1]:
@@ -58,7 +65,7 @@ def native_edges(spec, pattern):
                 if idx in verts and not np.allclose(verts[idx], pos, atol=1e-8, rtol=0):
                     raise ValueError(f"Endpoint mismatch at {name}/{idx}")
                 verts[idx] = pos
-            curvature = encode_curvature(edge, unit)
+            curvature = encode_curvature(edge, unit, row.get("curvature"))
             if curvature is None:
                 row.pop("curvature", None)
             else:
