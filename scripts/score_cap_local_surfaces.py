@@ -13,8 +13,10 @@ from render_cap_action_queries import read
 from scipy.spatial import cKDTree
 from trace_draped_seams import read_obj
 
+from sewable.core.pattern import load_garmentcode
 
-def cap_sites(mesh, sid, spec):
+
+def registered_stitches(spec):
     stitches = read(spec)["pattern"]["stitches"]
     pairs = {
         frozenset((f"{side}_sleeve_{half}", f"{side}_{half}torso"))
@@ -33,7 +35,40 @@ def cap_sites(mesh, sid, spec):
             by_pair[pair] = "stitch_" + str(i)
     if by_pair.keys() != pairs:
         raise ValueError("Expected four sewn cap joins")
-    ids = set(by_pair.values())
+    return set(by_pair.values())
+
+
+def changed_stitches(keep, repair):
+    edits = [read(f) for f in (keep, repair)]
+    stitches = edits[0]["pattern"]["stitches"]
+    if stitches != edits[1]["pattern"]["stitches"]:
+        raise ValueError("Candidate stitch topology changed")
+    patterns = [load_garmentcode(data) for data in edits]
+    chosen = set()
+    for i, stitch in enumerate(stitches):
+        sides = [e for e in stitch if isinstance(e, dict)]
+        if len(sides) != 2:
+            raise ValueError("Expected two sides on candidate stitch")
+        ratios = []
+        for pattern in patterns:
+            lengths = []
+            for s in sides:
+                panel = pattern.panels[s["panel"]]
+                idx = s["edge"]
+                if panel.meta.get("reversed", False):
+                    idx = len(panel.edges) - 1 - idx
+                lengths.append(panel.edges[idx].length())
+            if min(lengths) <= 0:
+                raise ValueError("Nonpositive sewing length")
+            ratios.append(lengths[0] / lengths[1])
+        if abs(np.log(ratios[0] / ratios[1])) >= np.log(1.10):
+            chosen.add("stitch_" + str(i))
+    return chosen
+
+
+def cap_sites(mesh, sid, spec, ids=None):
+    if ids is None:
+        ids = registered_stitches(spec)
     path = mesh.with_name(sid + "_sim_segmentation.txt")
     labels = [set(line.split(",")) & ids for line in path.read_text().splitlines()]
     vertices, _ = read_obj(mesh)
@@ -48,6 +83,14 @@ def trial(a, gid, case):
     if baseline["id"] != gid:
         raise ValueError("Changed surface control")
     meshes, points, sites, hashes = {}, {}, {}, {}
+    chosen = None
+    if a.infer_joins:
+        chosen = changed_stitches(
+            *(
+                a.candidates / sid / arm / (sid + "_specification.json")
+                for arm in ("keep", "repair")
+            )
+        )
     for arm in ("keep", "repair", "plain", "gather"):
         candidate = arm in ("keep", "repair")
         parent = (a.candidates if candidate else a.references) / sid / arm
@@ -70,7 +113,8 @@ def trial(a, gid, case):
                 spec = parent / (sid + "_specification.json")
                 if digest(spec) != rec["protocol"]["spec_sha256"]:
                     raise ValueError("Unverified candidate pattern")
-                sites[k], hashes[k] = cap_sites(mesh, sid, spec)
+                if chosen is None or chosen:
+                    sites[k], hashes[k] = cap_sites(mesh, sid, spec, chosen)
     rows = {}
     for j in range(2):
         actions = ["keep" + str(j), "repair" + str(j)]
@@ -114,7 +158,12 @@ def trial(a, gid, case):
                             "cost_mm": cost,
                             "n": list(map(len, samples)),
                         }
-    return {"id": gid, "candidate_labels": hashes, "scores": rows}
+    return {
+        "id": gid,
+        "candidate_labels": hashes,
+        "scores": rows,
+        "ratio_selected": None if chosen is None else sorted(chosen),
+    }
 
 
 def run(a):
@@ -131,6 +180,7 @@ def run(a):
             "images": digest(a.images / "summary.json"),
             "global_control": digest(a.global_scores / "protocol.json"),
             "primary_radius_mm": 50,
+            "infer_joins": a.infer_joins,
         },
     )
     counts = {str(r): {"contrasts": 0, "garments": 0} for r in (25, 50, 100)}
@@ -156,6 +206,7 @@ def run(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--infer-joins", action="store_true")
     for key in ("images", "references", "candidates", "global-scores", "out"):
         p.add_argument("--" + key, type=Path, required=True)
     run(p.parse_args())
