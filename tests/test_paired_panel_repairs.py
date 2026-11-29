@@ -43,3 +43,22 @@ def test_bezier_slots_are_displaced_once_and_bounded(monkeypatch):
     np.testing.assert_array_equal(result.edges[1].pts[1], expected[6])
     np.testing.assert_array_equal(raw.panels[name].vertices, xy[:4])
     assert not info["degenerate"] and info["proposed_max_mm"] == 5
+
+    gated, _ = proposed(raw, geometry, {}, model, "intent", {(name, 1)})
+    selected = gated.panels[name]
+    np.testing.assert_array_equal(selected.vertices[[0, 3]], xy[[0, 3]])
+    np.testing.assert_array_equal(selected.vertices[[1, 2]], expected[[1, 2]])
+    np.testing.assert_array_equal(selected.edges[0].pts[1:3], xy[4:6])
+    np.testing.assert_array_equal(selected.edges[1].pts[1], expected[6])
+
+
+def test_gate_measures_residual_on_folded_side(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from compare_visible_repairs import pair
+    from learn_paired_panel_repairs import implicated_edges
+
+    a, b = ["front", 1], ["back", 2]
+    labels = {pair(a, b): [["gather", a, b, 2.0]]}
+    for length, expected in ((126, set()), (128, {tuple(a), tuple(b)})):
+        geometry = {"stitches": [[b, a, None, 60, length]]}
+        assert implicated_edges(geometry, labels) == expected

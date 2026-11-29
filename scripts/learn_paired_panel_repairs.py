@@ -13,6 +13,7 @@ from calibrate_seam_residuals import relations
 from compare_visible_repairs import length_relation, pair
 from panel_shape_prior import topology
 
+from sewable.check.seamline import seam_line_residual
 from sewable.solver import SolverConfig
 from sewable.solver.solve import _degenerate_edges
 
@@ -141,21 +142,23 @@ def fit(args):
             arrays[f"{i}/{arm}/w"], arrays[f"{i}/{arm}/b"] = parameters(x[:, :stop], y)
     if not keys:
         raise ValueError("No sufficiently frequent training topology")
-    meta = dict(
-        groups=keys,
-        designs=sorted(seen),
-        training_digest=digest.hexdigest(),
-        limit=args.limit,
-        minimum=args.minimum,
-        cap=args.cap,
-    )
+    meta = {
+        "groups": keys,
+        "designs": sorted(seen),
+        "training_digest": digest.hexdigest(),
+        "limit": args.limit,
+        "minimum": args.minimum,
+        "cap": args.cap,
+    }
     with args.out.open("xb") as f:
         np.savez_compressed(f, metadata=json.dumps(meta), **arrays)
     print(
         json.dumps(
-            dict(
-                designs=len(seen), groups=len(keys), training_digest=digest.hexdigest()
-            )
+            {
+                "designs": len(seen),
+                "groups": len(keys),
+                "training_digest": digest.hexdigest(),
+            }
         )
     )
 
@@ -173,7 +176,22 @@ def load(path):
     return models, meta
 
 
-def proposed(raw, geometry, labels, models, arm):
+def implicated_edges(geometry, predicted):
+    flagged = set()
+    for a, b, _, la, lb in geometry["stitches"]:
+        rows = predicted.get(pair(a, b), [])
+        if len(rows) != 1:
+            continue
+        declaration = rows[0]
+        if tuple(a) != tuple(declaration[1]):
+            la, lb = lb, la
+        factor = declaration[3] if len(declaration) > 3 else None
+        if seam_line_residual(declaration[0], la, lb, factor) > 3:
+            flagged.update((tuple(a), tuple(b)))
+    return flagged
+
+
+def proposed(raw, geometry, labels, models, arm, flagged=None):
     q = raw.copy()
     covered, maximum = 0, 0.0
     for name, key, xy, x, n in features(geometry, labels):
@@ -186,6 +204,18 @@ def proposed(raw, geometry, labels, models, arm):
             1, 5 / np.maximum(1e-12, np.linalg.norm(delta, axis=1, keepdims=True))
         )
         panel = q.panels[name]
+        if flagged is not None:
+            active = np.zeros(len(xy), dtype=bool)
+            pos = len(panel.vertices)
+            for i, (ends, edge) in enumerate(
+                zip(panel.endpoints, panel.edges, strict=True)
+            ):
+                nctrl = len(edge.pts) - 2 if edge.kind in ("quadratic", "cubic") else 0
+                if (name, i) in flagged:
+                    active[list(ends)] = True
+                    active[pos : pos + nctrl] = True
+                pos += nctrl
+            delta[~active] = 0
         inner = [
             (e, k)
             for e in panel.edges
@@ -202,12 +232,12 @@ def proposed(raw, geometry, labels, models, arm):
         panel.sync_edges()
         maximum = max(maximum, float(np.linalg.norm(delta, axis=1).max()))
     degenerate = bool(_degenerate_edges(q, SolverConfig().min_edge_mm, raw))
-    return (raw if degenerate else q), dict(
-        covered=covered,
-        panels=len(q.panels),
-        proposed_max_mm=maximum,
-        degenerate=degenerate,
-    )
+    return (raw if degenerate else q), {
+        "covered": covered,
+        "panels": len(q.panels),
+        "proposed_max_mm": maximum,
+        "degenerate": degenerate,
+    }
 
 
 if __name__ == "__main__":

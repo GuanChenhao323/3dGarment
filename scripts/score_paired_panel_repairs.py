@@ -10,7 +10,7 @@ from calibrate_seam_residuals import relations
 from compare_visible_repairs import pair, substituted_target
 from condition_gather_edit import dimension
 from evaluate_contextual_seam_lengths import selected_rows
-from learn_paired_panel_repairs import load, proposed
+from learn_paired_panel_repairs import implicated_edges, load, proposed
 from measure_secondary_gather_edit import applied, decode
 from prepare_recovered_drapes import record_json
 from score_repair_geometry import samples, score
@@ -34,23 +34,23 @@ def grade_edit(pattern, graph, oracle, raw, case, factor):
         )
         short_mm, long_mm = q.edge(short).length(), q.edge(long).length()
         reports.append(
-            dict(
-                delta=delta,
-                accepted=info["accepted"],
-                program_pass=info["checks"],
-                short_mm=short_mm,
-                long_mm=long_mm,
-                reason=info["solver_reason"],
-                meets=(
+            {
+                "delta": delta,
+                "accepted": info["accepted"],
+                "program_pass": info["checks"],
+                "short_mm": short_mm,
+                "long_mm": long_mm,
+                "reason": info["solver_reason"],
+                "meets": (
                     abs(short_mm - length) <= 0.1
                     and abs(long_mm / factor - short_mm) <= 3
                 ),
-            )
+            }
         )
     return reports
 
 
-def grade(view, ref, case, text, models, editing):
+def grade(view, ref, case, text, models, editing, local_gate):
     truth = ref["messages"][-1]["content"][0]["text"]
     if ref["messages"][-1] != view["messages"][-1] or ref["meta"].get("vocab") != view[
         "meta"
@@ -62,6 +62,7 @@ def grade(view, ref, case, text, models, editing):
     geo = json.loads(view["geometry_text"])
     program = relations(truth)
     predictions = relations(text)
+    flagged = implicated_edges(geo, predictions) if local_gate else None
     targets = (pair(case["long"], case["short"]), pair(*case["equal"]))
     initially = seam_checks(check_pattern(raw, oracle).to_json()["items"])
     if editing and any(initially[k]["status"] != "fail" for k in targets):
@@ -87,7 +88,12 @@ def grade(view, ref, case, text, models, editing):
             (raw, {})
             if arm == "raw"
             else proposed(
-                raw, geo, labels, models, "geometry" if arm == "geometry" else "intent"
+                raw,
+                geo,
+                labels,
+                models,
+                "geometry" if arm == "geometry" else "intent",
+                flagged,
             )
         )
         flags = assessment(q, oracle, targets, valid)
@@ -138,16 +144,17 @@ def run(a):
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
-        dict(
-            weights=hashlib.sha256(a.weights.read_bytes()).hexdigest(),
-            training_digest=meta["training_digest"],
-            cases=cases,
-            edit_graph="generator, fixed across arms",
-            sources={
+        {
+            "weights": hashlib.sha256(a.weights.read_bytes()).hexdigest(),
+            "training_digest": meta["training_digest"],
+            "cases": cases,
+            "edit_graph": "generator, fixed across arms",
+            "local_gate": a.local_gate,
+            "sources": {
                 k: hashlib.sha256(Path(__file__).with_name(k).read_bytes()).hexdigest()
                 for k in ("learn_paired_panel_repairs.py", Path(__file__).name)
             },
-        ),
+        },
     )
     for case in cases:
         gid = case["id"]
@@ -172,23 +179,32 @@ def run(a):
             if (previous["protocol"], previous["clean_input"]) != (signature, extra):
                 raise ValueError("Existing case uses different inputs")
             continue
-        scores = grade(noisy[gid], clean[gid], case, dirty_text, models, True)
-        pristine = grade(clean[gid], clean[gid], case, cp[gid]["text"], models, False)
+        scores = grade(
+            noisy[gid], clean[gid], case, dirty_text, models, True, a.local_gate
+        )
+        pristine = grade(
+            clean[gid], clean[gid], case, cp[gid]["text"], models, False, a.local_gate
+        )
         record_json(
             dest,
-            dict(
-                id=gid,
-                protocol=signature,
-                clean_input=extra,
-                damaged=scores,
-                clean=pristine,
-            ),
+            {
+                "id": gid,
+                "protocol": signature,
+                "clean_input": extra,
+                "damaged": scores,
+                "clean": pristine,
+            },
         )
         print(gid, flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--local-gate",
+        action="store_true",
+        help="Move only incident slots on seams with a predicted sewing-line residual over 3 mm, fixed for all arms.",
+    )
     for name in (
         "clean",
         "damaged",
