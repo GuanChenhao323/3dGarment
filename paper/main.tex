@@ -52,7 +52,7 @@ For each history we request a relative increase of 10\% in sleeve fullness. Nati
 \max\bigl(\|z-u\|_\infty,\|z-v\|_\infty\bigr)\geq \tfrac12\|u-v\|_\infty .
 \label{eq:bound}
 \end{equation}
-Over the three cohorts the lower bound ranges from 20.54 to 53.87\,mm with median 24.50\,mm. All 83 pairs retain comparable topology and native-valid edit targets. A single output cannot meet a 3\,mm tolerance for both histories in any pair.
+Across 83 pairs the bound ranges from 20.54 to 53.87\,mm. Its median is 24.50\,mm. All pairs have comparable topology and valid native edit targets. For every pair a shared output misses the 3\,mm tolerance on at least one history.
 
 \section{Using placement to select the edit}
 We compute a placement point for each side of the left sleeve opening from its placed front and back cap segments. We sample 33 points per segment, form the joint bounding box, and use the horizontal and depth coordinates of its center and the height of its top. The difference between sleeve and torso points yields three offsets. We fit a unit-$L_2$ logistic model to standardized offsets on the 19 training pairs. For a scalar control we fit a threshold on the Euclidean distance between the two points to the same training pairs. Each test draft is classified separately. Its opposite-history twin is available only to the evaluator.
@@ -88,6 +88,8 @@ GarmentCode sets the sleeve clearance to $10+\theta$ millimetres, where $\theta$
 \paragraph{Which endpoint should stay fixed?}
 On three development pairs, the native program kept the shoulder-side endpoint stationary while midpoint-based translations moved it by about 4\,mm. We tested fixing this endpoint horizontally. All 21 development pairs then passed both tasks, but mean edit boundary error rose from 0.29 to 0.45\,mm. We also estimated how much of the available arm length the sleeve covers, adding the depth of a sewn cuff when present. Using this fraction to weight the two endpoints lowered mean error to 0.11\,mm and passed both tasks on 20 pairs. One design lost six previously valid repair seams under that rule. These results identify a tradeoff between preserving individual landmarks, preserving stitches and fitting the complete native outline.
 
+We then chose among the cuff-aware, fixed-shoulder and original anchor rules by counting initially equal non-target stitches that would exceed 3\,mm under each action. Ties favor the cuff-aware rule. On the first 21 pairs this selector passed both tasks on all 21 and reduced mean edit boundary error to 0.113\,mm. We froze it before opening a fourth block of 50 donors. Of the 20 eligible pairs there, 18 passed both tasks, versus 17 for the original anchor and 16 for midpoint scaling. The fixed-shoulder rule also passed 18, with mean edit boundary error of 0.522\,mm versus 0.208\,mm for the selector. The original anchor scored 0.369\,mm. Each method used the same 19 correct placement decisions out of 20.
+
 \section{Using a drape to choose a repair}
 We selected all three second-cohort pairs whose damaged sleeve the logistic classifier had preserved as gathered. For each garment we use one incoming gathered-twin CAD and the same initial layout for both candidate actions. One action retains its sleeve curves and the other applies the anchored repair. For evaluation we independently simulate the true plain and gathered constructions. Each candidate and each target has two simulation realizations. A comparison uses the same target image and one realization of each candidate. The target program and its sleeve geometry remain hidden from the candidate editor.
 
@@ -105,12 +107,24 @@ Candidate view & Mask overlap & Luminance & Gradient\\
 \midrule
 Front only & 30 & 24 & 28\\
 Search three views & 40 & 35 & 36\\
+Fit body, three views & 40 & 35 & 36\\
+Search sixteen views & 48 & 47 & 48\\
+Fit body, sixteen views & 48 & 47 & 46\\
 Known query yaw & 48 & 48 & 46\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 We rendered targets at $-10^\circ$ and $+10^\circ$ and gave each candidate access to renderings at $-15^\circ$, $0^\circ$ and $+15^\circ$. The search compares each candidate at its own best available view, separately for each score. Table~\ref{tab:camera} also includes the single nominal view and a control with the query yaw supplied. Camera uncertainty changes the action selected even though the cloth simulation is held fixed.
+
+We also fitted the camera before selecting a garment. A known avatar should project inside the clothed person's outline. We thresholded the RGB image against its white background and minimized the fraction of projected body pixels outside that outline. On a grid from $-15^\circ$ to $+15^\circ$ in two-degree increments, every target selected a view one degree from its withheld yaw. At matched grid density, fitting the body and searching both garments gave the same mask and luminance accuracy. Fitting the body uses one shared angle for both candidate garment renders. This result assumes known body shape, pose and framing.
+
+\section{Which evidence do sewing notches supply?}
+FreeSewing's Diana instructions place intentional sleeve ease between two printed notches~\cite{diana}. We tested a fault that preserves the entire sleeve-cap length. We added 6 or 12\,mm between an underarm and its notch and removed the same amount from the crown. Both notch endpoints stayed fixed. The bounded deformation admitted 26 of 48 combinations on ten native drafts. On each we tested the original and damaged cut, then edited the requested ease by two percentage points within the design's supported range.
+
+Our repair matches the lower intervals to their corresponding bodice lengths and transfers the recovered amount back to the crown. It uses the sewing instructions, the observed curves and the printed marks. Against independent program redrafts, all three interval lengths passed a 3\,mm tolerance on both cuts in 26/26 repairs and 18/26 subsequent edits. Assuming uniform ease across the seam passed both tasks on 2/26. Preserving total length alone passed both on none. The eight failed edits shared two native drafts whose realized crown change differed from the requested change by over 3\,mm.
+
+The same marks leave a different fault undetected. We substituted a complete Diana sleeve from a second native ease setting, including both printed notches. The two bodice contours and corresponding notch coordinates agreed exactly across settings. The rule preserved all 12 genuine donor sleeves and accepted every substitution, although the two intended crown lengths differed by 4.22--10.56\,mm. The notches specify where ease belongs. Recovering how much belongs there requires another observation.
 
 \section{Scope and physical evidence}
 On more conventional sparse perturbations, a supervised generator using the observed pattern and a front rendering correctly recovered every evaluated relation, direction and numerical factor on 204 of 246 garments containing both a broken equal seam and a valid gather. A retrieval method fitted to the same domain succeeded on 152. The native-twin experiments isolate a different question by holding the entire flat input fixed. They also condition on a registered sleeve family, known stitch topology and independently supplied visual or placement evidence.
@@ -125,5 +139,6 @@ A sewn seam further depends on how excess material is distributed between marks.
 \bibitem{dressagent} N. Jiang et al. \href{https://arxiv.org/abs/2610.15582}{Inverse Garment Design with Visual Agents}. arXiv, 2026.
 \bibitem{true} A. Rodr\'iguez and G. Cirio. \href{https://gabrielcirio.gitlab.io/projects/trueseams/trueseams.html}{True Seams: Modeling Seams in Digital Garments}. ACM Transactions on Graphics, 2022.
 \bibitem{muslin} H. Lee, S. Park and Y. Lee. \href{https://doi.org/10.1186/s40691-023-00364-6}{Quantitative analysis of 3D seam shape according to easing conditions for efficient sewing using muslin}. Fashion and Textiles, 2023.
+\bibitem{diana} FreeSewing contributors. \href{https://freesewing.eu/docs/designs/diana/instructions/}{Diana draped top: attaching the sleeves}. Release 4.10.2.
 \end{thebibliography}
 \end{document}
