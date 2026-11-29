@@ -22,6 +22,7 @@ from scipy.spatial import cKDTree
 from score_cap_local_surfaces import cap_sites, changed_stitches
 from sewable.core.pattern import load_garmentcode
 from test_visible_cap_scan import distances
+from test_cap_placement_recovery import propose
 from transfer_sleeve_witnesses import cap_edges
 
 
@@ -42,6 +43,10 @@ def save(path, value):
             temp.unlink(missing_ok=True)
 
 
+class CandidateSimulationFailure(RuntimeError):
+    """The native solver could not produce this action surface."""
+
+
 def candidate_mesh(a, action, spec, cache):
     if cache is None:
         protocol = {"spec_sha256": digest(spec), "config_sha256": digest(a.config),
@@ -52,7 +57,7 @@ def candidate_mesh(a, action, spec, cache):
         if not cache.exists():
             r = compute(spec, None, dest, a)
             if r.get("failure"):
-                raise RuntimeError(f"{action} simulation failed: {r['failure']}. See {dest / 'solver.log'}")
+                raise CandidateSimulationFailure(f"{action} simulation failed: {r['failure']}. See {dest / 'solver.log'}")
             save(cache, {"protocol": protocol, **r})
     r = read(cache)
     if r.get("failure") or r["protocol"]["spec_sha256"] != digest(spec):
@@ -84,6 +89,19 @@ def cad_outputs(source, arm, keep, factor, precision):
     return repaired, edited
 
 
+def gather_candidates(source, arm, precision):
+    native = load_garmentcode(source)
+    raw = native if precision == "native" else decode(native)[0]
+    caps = list(cap_edges(canonical(raw)).values())
+    if len(caps) != 4:
+        raise ValueError("Expanded-sleeve inference requires four sleeve interfaces")
+    hypotheses, _, choices = propose(raw, distal_branch=True, cubic_guides=True)
+    kept = source if precision == "native" else native_edges(source, raw)[0]
+    equalized, _ = emit_edits(source, raw, caps, arm, False, 1.)
+    reduced = native_edges(source, hypotheses[choices["cubic_guides"]])[0]
+    return {"keep":kept, "repair":equalized, "reduce":reduced}
+
+
 def run(a):
     suffix = "_specification.json"
     if not a.pattern.name.endswith(suffix):
@@ -99,18 +117,20 @@ def run(a):
     arm = 10 * yaml.safe_load(a.body_measurements.read_text())["body"]["arm_length"]
     if not np.isfinite(arm) or arm <= 0:
         raise ValueError("Expected a positive native arm length in centimetres")
-    specs, _ = candidates(source)
+    three = getattr(a,"action_set","equal-seam") == "gather-and-error"
+    precision = getattr(a, "cad_precision", None) or ("native" if three else "printed")
+    specs = gather_candidates(source, arm, precision) if three else candidates(source)[0]
     paths = {}
     for action, spec in specs.items():
         paths[action] = a.work / action / a.pattern.name
         save(paths[action], spec)
-    joins = changed_stitches(paths["keep"], paths["repair"])
+    joins = set().union(*(changed_stitches(paths["keep"], path) for name,path in paths.items() if name != "keep"))
     records, costs, quality = {}, {}, {}
     region = np.zeros(len(points), bool)
     if joins:
         meshes, sites, configs = {}, [], []
-        for name in ("keep", "repair"):
-            record, cache = candidate_mesh(a, name, paths[name], getattr(a, name + "_simulation"))
+        for name in paths:
+            record, cache = candidate_mesh(a, name, paths[name], getattr(a, name + "_simulation", None))
             configs.append(record["protocol"]["config_sha256"])
             d = record["drape"]
             mesh = Path(d["final_mesh"])
@@ -124,20 +144,29 @@ def run(a):
         if region.any():
             costs = {name: float(distances(points[region], mesh).mean()) for name, mesh in meshes.items()}
     margin = costs.get("repair", 0.) - costs.get("keep", 0.) if costs else None
-    choice = None if margin in (0, None) else ("keep" if margin > 0 else "repair")
+    ranked = sorted(costs, key=costs.get)
+    choice = ranked[0] if len(ranked) >= 2 and costs[ranked[0]] < costs[ranked[1]] else None
     result = {"pattern": digest(a.pattern), "measurements": digest(a.body_measurements),
               "points": digest(a.points_mm), "point_count": len(points), "local_points": int(region.sum()),
               "changed_stitches": sorted(joins), "candidates": records, "quality": quality,
               "local_cost_mm": costs, "repair_minus_keep_mm": margin, "action": choice,
               "edit_factor": a.edit_factor, "coordinates": "millimetre-quantized incoming paper pattern"}
-    precision = getattr(a, "cad_precision", "printed")
     identity = {k:result[k] for k in ("pattern", "measurements", "points", "candidates", "edit_factor")}
+    if three:
+        identity["action_set"] = "gather-and-error"
+        result.update(action_set="gather-and-error", actions={"keep":"retain incoming fullness",
+                      "repair":"equalize to the torso", "reduce":"undo a 20 percent cap expansion"},
+                      winner_margin_mm=costs[ranked[1]]-costs[ranked[0]] if ranked else None)
     if precision == "native":
         identity["cad_precision"] = precision
         result["coordinates"] = "native incoming paper pattern"
     save(a.out / "input.json", identity)
     if choice is not None:
-        repaired, edited = cad_outputs(source, arm, choice == "keep", a.edit_factor, precision)
+        if three:
+            repaired = specs[choice]
+            _, edited = cad_outputs(repaired, arm, True, a.edit_factor, "native")
+        else:
+            repaired, edited = cad_outputs(source, arm, choice == "keep", a.edit_factor, precision)
         for name, pattern in (("repair", repaired), ("edit", edited)):
             path = a.out / name / a.pattern.name
             save(path, pattern)
@@ -150,14 +179,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("pattern", "body-measurements", "points-mm", "work", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
-    for name in ("keep-simulation", "repair-simulation", "config", "texture", "system-dir"):
+    for name in ("keep-simulation", "repair-simulation", "reduce-simulation", "config", "texture", "system-dir"):
         parser.add_argument("--" + name, type=lambda s: Path(s).resolve())
     parser.add_argument("--edit-factor", type=float, default=1.1)
-    parser.add_argument("--cad-precision", choices=("printed","native"), default="printed",
+    parser.add_argument("--action-set", choices=("equal-seam","gather-and-error"), default="equal-seam")
+    parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")
     args = parser.parse_args()
-    if bool(args.keep_simulation) != bool(args.repair_simulation):
-        parser.error("Supply both existing candidate simulation records or neither")
+    caches = [args.keep_simulation, args.repair_simulation]
+    if args.action_set == "gather-and-error":
+        caches.append(args.reduce_simulation)
+    elif args.reduce_simulation:
+        parser.error("--reduce-simulation requires the three-action candidate set")
+    if any(caches) and not all(caches):
+        parser.error("Supply an existing simulation record for every candidate or use fresh simulations")
     if not args.keep_simulation and not all((args.config, args.texture, args.system_dir)):
         parser.error("Fresh simulations require --config, --texture and --system-dir")
     args.idle_card = True
