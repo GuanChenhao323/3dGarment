@@ -45,7 +45,7 @@ def alignment(geo):
     return boxes[0] - boxes[1]
 
 
-def observe(row, data):
+def program_twins(row, data):
     gid = row["id"]
     batch, body, sid = gid.split("__")
     folder = data / batch / body / sid
@@ -62,12 +62,11 @@ def observe(row, data):
         d = yaml.safe_load(params.read_text())["design"]
         for part in (d, d["left"]):
             part["sleeve"]["connect_ruffle"]["v"] = value
-        p, _ = harvest_design(
+        return harvest_design(
             d, bp, name=sid, pygarment="pygarment", fill_uncovered=False
         )
-        return p
 
-    plain, positive = draft(1.0), draft(1.2)
+    (plain, plain_graph), (positive, gathered_graph) = draft(1.0), draft(1.2)
     negative = plain.copy()
     for e in cap_edges(canonical(positive)).values():
         name = e[0][0]
@@ -75,6 +74,11 @@ def observe(row, data):
         negative.panels[name].placement = copy.deepcopy(plain.panels[name].placement)
     if canonical(positive, False) != canonical(negative, False):
         raise ValueError("Flat observations no longer identical")
+    return plain, plain_graph, positive, gathered_graph, negative
+
+
+def observe(row, data):
+    _, _, positive, _, negative = program_twins(row, data)
     return {
         k: alignment(canonical(p)).tolist()
         for k, p in (("gather", positive), ("error", negative))
