@@ -46,11 +46,22 @@ def run(a):
     stamp = digest(a.references / "registration.json")
     if reg["config"] != digest(a.config) or read(a.references / "summary.json")["registration"] != stamp:
         raise ValueError("Reference cohort or simulation parameters changed")
+    archived = a.anchor_control is not None
+    if archived:
+        controls = read(a.anchor_control / "protocol.json")
+        if (controls["anchor_control"] != digest(a.raw_control / "summary.json")
+                or controls["reference"] != digest(a.references / "summary.json")
+                or controls["config"] != reg["config"]
+                or set(controls["ids"]) != set(reg["cases"])):
+            raise ValueError("Archived candidates refer to different observations")
     cfg = reg["config"], yaml.safe_load(a.config.read_text())["sim"]["config"]["resolution_scale"]
     record_json(a.out / "protocol.json", {
         "source": digest(Path(__file__)), "reference_registration": stamp,
         "anchor_code": digest(Path(__file__).with_name("anchor_cap_repairs.py")),
-        "input": "gathered twin flat cut with its native layout shared by both candidates",
+        "input": ("damaged twin with archived untreated and anchored simulations" if archived
+                  else "gathered twin flat cut with its native layout shared by both candidates"),
+        "archived_controls": ([digest(f / "summary.json") for f in (a.raw_control, a.anchor_control)]
+                              if archived else None),
         "endpoint": "compare keep vs anchored repair to both target program states with separate simulations; strict positive query margin",
     })
     summary = {}
@@ -61,24 +72,30 @@ def run(a):
         source = folder / "gather" / name
         if digest(source) != info["gather"]["hash"]:
             raise ValueError("Changed observation")
-        specs, edges = candidates(read(source))
-        if specs["keep"] == specs["repair"]:
-            raise ValueError("Identical candidate actions")
+        if archived:
+            edges = [tuple(e) for e in info["gather"]["edges"]]
+        else:
+            specs, edges = candidates(read(source))
+            if specs["keep"] == specs["repair"]:
+                raise ValueError("Identical candidate actions")
         curves, meshes, quality = {}, {}, {}
         for action in ("keep", "repair", "plain", "gather"):
-            candidate = action in specs
+            candidate = action in ("keep", "repair")
             base = (a.out / sid if candidate else folder) / action
+            if archived and candidate:
+                base = (a.raw_control / sid / "raw" if action == "keep"
+                        else a.anchor_control / sid / "edited")
             path = base / name
-            if candidate:
+            if candidate and not archived:
                 base.mkdir(parents=True, exist_ok=True)
                 record_json(path, specs[action])
-            elif digest(path) != info[action]["hash"]:
+            elif not candidate and digest(path) != info[action]["hash"]:
                 raise ValueError("Changed target specification")
             for i in range(2):
                 key = action + str(i)
                 result = base / str(i) / "result.json"
                 proto = {"id": gid, "spec_sha256": digest(path), "config_sha256": cfg[0], "repeat": i}
-                if candidate and not result.exists():
+                if candidate and not archived and not result.exists():
                     obs = a.dataset / batch / body / sid / (sid + "_sim.ply")
                     record_json(result, {**compute(path, obs, result.parent, a), "protocol": proto})
                 rec = read(result)
@@ -106,6 +123,7 @@ def run(a):
                         "local_material": float(np.mean(distal)),
                     }
         summary[gid] = {"quality": quality, "margins": margins}
+        (a.out / sid).mkdir(exist_ok=True)
         record_json(a.out / sid / "scores.json", summary[gid])
     record_json(a.out / "summary.json", summary)
 
@@ -115,4 +133,9 @@ if __name__ == "__main__":
     for field in ("references", "dataset", "config", "texture", "system-dir", "out"):
         p.add_argument("--" + field, type=Path, required=True)
     p.add_argument("--idle-card", action="store_true")
-    run(p.parse_args())
+    p.add_argument("--raw-control", type=Path)
+    p.add_argument("--anchor-control", type=Path)
+    args = p.parse_args()
+    if bool(args.raw_control) != bool(args.anchor_control):
+        p.error("Archived scoring requires both raw and anchor controls")
+    run(args)
