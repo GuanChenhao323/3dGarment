@@ -45,7 +45,7 @@ def alignment(geo):
     return boxes[0] - boxes[1]
 
 
-def native_draft(row, data, factor):
+def native_draft(row, data, factor, pose_delta=0):
     gid = row["id"]
     batch, body, sid = gid.split("__")
     folder = data / batch / body / sid
@@ -61,12 +61,18 @@ def native_draft(row, data, factor):
     d = yaml.safe_load(params.read_text())["design"]
     for part in (d, d["left"]):
         part["sleeve"]["connect_ruffle"]["v"] = factor
-    return harvest_design(d, bp, name=sid, pygarment="pygarment", fill_uncovered=False)
+    body_input = bp
+    if pose_delta:
+        from assets.bodies.body_params import BodyParameters
+
+        body_input = BodyParameters(str(bp))
+        body_input["arm_pose_angle"] += pose_delta
+    return harvest_design(d, body_input, name=sid, pygarment="pygarment", fill_uncovered=False)
 
 
-def program_twins(row, data, factor=1.2, require_exact=True):
-    plain, plain_graph = native_draft(row, data, 1.0)
-    positive, gathered_graph = native_draft(row, data, factor)
+def program_twins(row, data, factor=1.2, require_exact=True, pose_delta=0):
+    plain, plain_graph = native_draft(row, data, 1.0, pose_delta)
+    positive, gathered_graph = native_draft(row, data, factor, pose_delta)
     negative = plain.copy()
     for e in cap_edges(canonical(positive)).values():
         name = e[0][0]
