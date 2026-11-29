@@ -8,6 +8,7 @@ import yaml
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
 from export_repair_spec import NonrepresentableBezier, native_edges
+from fit_sleeve_length_interval import fit_length_interval
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_cap_placement_evidence import native_draft
@@ -62,6 +63,7 @@ def case(a,gid,owner):
             row["failure"] = str(exc)
             continue
         specs = {}
+        sources = {"direct": incoming}
         try:
             specs["direct"] = cad_outputs(incoming,arm,False,1.,"native")[0]
         except NonrepresentableBezier as exc:
@@ -69,12 +71,19 @@ def case(a,gid,owner):
         try:
             cuts, _, methods = propose(load_garmentcode(incoming),True,True)
             restored = native_edges(incoming,cuts[methods["cubic_guides"]])[0]
+            sources["staged"] = restored
             specs["staged"] = cad_outputs(restored,arm,False,1.,"native")[0]
         except NonrepresentableBezier as exc:
             row["staged_failure"] = str(exc)
         choices = {}
         for k,spec in specs.items():
             cut = load_garmentcode(spec)
+            if a.length_interval:
+                cut, bounds = fit_length_interval(load_garmentcode(sources[k]), cut, caps, arm)
+                row.setdefault("length_interval_mm", {})[k] = bounds
+                if bounds:
+                    spec = native_edges(spec,cut)[0]
+                    cut = load_garmentcode(spec)
             delta = np.linalg.norm(samples(cut)-target,axis=1)
             err = measure(spec,plain,1.)
             choices[k] = dict(err, upper_bound_pass=bool(err["cap_and_joins"] and delta.max()<=3),
@@ -97,6 +106,7 @@ def run(a):
     owners = {g:d for d in a.study for g in read(d/"references/registration.json")["cases"]}
     a.out.mkdir(parents=True,exist_ok=True)
     record_json(a.out/"protocol.json", {"source":digest(Path(__file__)), "development":ids, "independent":hold,
+                "length_interval":digest(Path(__file__).with_name("fit_sleeve_length_interval.py")) if a.length_interval else None,
                 "incoming":"same-seed authored-factor redraft" if a.paired_redraft else "original release",
                 "registration":digest(a.registration), "primary":"both affected cuts pass native cap and guard checks and all sampled boundaries are within 3mm of the independently redrafted plain garment",
                 "controls":"clean gather without added damage; direct only, staged only, two flat selectors and per-input best candidate"})
@@ -135,4 +145,5 @@ if __name__=="__main__":
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--study",type=Path,action="append",required=True)
     p.add_argument("--paired-redraft",action="store_true")
+    p.add_argument("--length-interval",action="store_true",help="Use the bounded sleeve-length construction on compatible uncuffed panels.")
     run(p.parse_args())
