@@ -3,6 +3,32 @@ from pathlib import Path
 import pytest
 
 
+def test_identifier_arms_reveal_only_the_requested_fields(monkeypatch):
+    torch = pytest.importorskip("torch")
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from learn_named_seam_context import IdentifierModel
+    from learn_panel_seam_context import Example
+
+    x = torch.ones(1, 2, 16)
+    x[0, 1, 14:] = torch.tensor([2.0, 3.0])
+
+    def scores(net, data):
+        batch = Example(
+            data, torch.tensor([[0, 1]]), 2, torch.tensor([0]), torch.tensor([0.0])
+        )
+        return net(batch)[0].detach()
+
+    for mode in ("anonymous", "named_panels", "named_edges"):
+        torch.manual_seed(8)
+        net = IdentifierModel(mode, 4)
+        base = scores(net, x)
+        names, edges = x.clone(), x.clone()
+        names[:, :, 14] += 1
+        edges[:, :, 15] += 1
+        assert torch.equal(base, scores(net, names)) == (mode == "anonymous")
+        assert torch.equal(base, scores(net, edges)) == (mode != "named_edges")
+
+
 def test_folded_length_gate_uses_visible_feature_and_preserves_factor_interval(
     monkeypatch,
 ):
