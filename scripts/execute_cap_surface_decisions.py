@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from itertools import product
+from math import isfinite
 from pathlib import Path
 
 from localize_sleeve_damage import digest
@@ -30,6 +31,29 @@ def run(a):
         != digest(a.global_scores / "protocol.json")
     ):
         raise ValueError("Incompatible observations, CAD or decisions")
+    signed, manifests = {}, {}
+    for name, folder, score_file, metric in a.view_score:
+        if (
+            name in {"global", "25", "50", "100", "oracle", "logistic", "distance"}
+            or name in signed
+        ):
+            raise ValueError("Repeated method name")
+        folder, score_file = Path(folder), Path(score_file)
+        images = read(folder / "summary.json")
+        scores = read(score_file)
+        if (
+            scores["images"] != digest(folder / "summary.json")
+            or set(images) != set(views)
+            or set(scores["cases"]) != set(views)
+        ):
+            raise ValueError("Changed view or query cohort")
+        for gid in views:
+            if {k: v["mesh"] for k, v in images[gid]["renders"].items()} != {
+                k: v["mesh"] for k, v in views[gid]["renders"].items()
+            }:
+                raise ValueError("View does not contain the registered meshes")
+        signed[name] = (scores["cases"], metric)
+        manifests[name] = [digest(score_file), metric]
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
@@ -41,6 +65,7 @@ def run(a):
             "local": digest(a.local / "protocol.json"),
             "edits": digest(a.edits / "paired_tasks.json"),
             "decisions": digest(a.decisions),
+            "view_scores": manifests,
         },
     )
     counts = Counter()
@@ -61,12 +86,22 @@ def run(a):
                 {f"pair{x}{y}": [x, y] for x, y in pairs},
             )
             selected = {}
-            for method in ("global", "25", "50", "100"):
+            for method in ("global", "25", "50", "100", *signed):
                 choices = {}
                 for i, j in pairs:
                     actions = []
                     for kind in ("gather", "plain"):
                         key = f"{kind}{i}_vs_{j}"
+                        if method in signed:
+                            data, metric = signed[method]
+                            observation = data[gid].get(key)
+                            v = None if observation is None else observation[metric]
+                            actions.append(
+                                None
+                                if v is None or not isfinite(v) or v == 0
+                                else int(v > 0)
+                            )
+                            continue
                         if method == "global":
                             costs = whole["distances_mm"].get(key, {})
                         else:
@@ -90,6 +125,9 @@ def run(a):
                 {
                     "id": gid,
                     "selected": selected,
+                    "binary_actions": {
+                        f"{x}{y}": scores[f"pair{x}{y}/guarded"] for x, y in pairs
+                    },
                     "controls": {
                         name: scores[name + "/guarded"]
                         for name in ("oracle", "logistic", "distance")
@@ -111,6 +149,13 @@ def run(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--view-score",
+        action="append",
+        nargs=4,
+        metavar=("NAME", "FOLDER", "SCORES", "METRIC"),
+        default=[],
+    )
     for key in (
         "images",
         "global-scores",
