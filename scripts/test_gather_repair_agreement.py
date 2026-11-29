@@ -48,6 +48,27 @@ def decide(g, peer, lengths):
     return vetoes
 
 
+def response_to_length(net, geo, index, op):
+    stitch = geo["stitches"][index]
+    side = 0 if stitch[0] == op[1] else 1
+    if stitch[side] != op[1] or stitch[1 - side] != op[2]:
+        raise ValueError("Unexpected target orientation")
+    long, short = stitch[3 + side], stitch[4 - side]
+    if long <= 1:
+        return None
+    values = []
+    for delta in (-1, 1):
+        rows = list(geo["stitches"])
+        item = list(stitch)
+        item[3 + side] = long + delta
+        rows[index] = item
+        estimated = predict(net, {**geo, "stitches": rows})[index]
+        if estimated[:3] != op[:3]:
+            return None
+        values.append(estimated[3])
+    return short * (values[1] - values[0]) / 2
+
+
 def run(a):
     meta, raw = load_completed(a.decoded)
     roster = read(a.grades / "summary.json")["designs"]
@@ -59,6 +80,7 @@ def run(a):
     )["paired"]
     reports = {}
     total = {}
+    sensitivity = []
     for rid in meta["ids"]:
         doc = read(a.grades / (rid.split("__")[-1].split(":")[0] + ".json"))
         if doc["id"] != rid:
@@ -69,6 +91,17 @@ def run(a):
         peer = relations(json.dumps({"constraints": predict(net, geo)}))
         decisions = {k: decide(v, peer.get(k, []), sizes) for k, v in model.items()}
         rows = doc["arms"]["generator"]["seams"]
+        if a.sensitivity:
+            truth = {pair(*k): (kind, bad) for k, kind, bad, *_ in rows}
+            for i, stitch in enumerate(geo["stitches"]):
+                k = pair(*stitch[:2])
+                if "peer_veto" not in decisions.get(k, ()):
+                    continue
+                slope = response_to_length(net, geo, i, peer[k][0])
+                if slope is not None and abs(slope) < 0.5:
+                    decisions[k].add("stable_peer")
+                if k in truth:
+                    sensitivity.append([rid, k, *truth[k], slope])
         reports[rid] = {}
         for name in (
             "generator",
@@ -78,6 +111,7 @@ def run(a):
             "peer_4mm",
             "tolerance_6mm",
             "peer_6mm",
+            *(("stable_peer",) if a.sensitivity else ()),
         ):
             c = Counter()
             exact = True
@@ -125,12 +159,14 @@ def run(a):
             "grades": digest(a.grades / "summary.json"),
             "counts": total,
             "cases": reports,
+            "length_response": sensitivity,
         },
     )
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sensitivity", action="store_true")
     for k in ("decoded", "grades", "archive", "training-clean", "out"):
         p.add_argument("--" + k, type=Path, required=True)
     run(p.parse_args())
