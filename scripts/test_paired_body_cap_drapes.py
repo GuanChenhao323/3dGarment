@@ -10,7 +10,7 @@ import numpy as np
 import yaml
 from compare_drape_surfaces import read_surface, sample_points
 from edit_matched_cap_intents import trial as edit_trial
-from estimate_cap_fullness_from_surface import native_spec
+from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from render_cap_action_queries import read
@@ -70,16 +70,22 @@ def trial(a, gid, registered):
     ):
         raise ValueError("Different native drafting measurements")
     base = a.out / sid
-    specs = {
-        k: native_spec(gid, folder, r) for k, r in (("plain", 1.0), ("gather", 1.2))
-    }
-    specs.update(candidates(specs["gather"])[0])
     paths = {}
-    for label, spec in specs.items():
+    pilot = a.pilot_source if a.pilot_source and a.pilot_source.name == sid else None
+
+    def freeze(label, spec):
         target = base / label / (sid + "_specification.json")
         target.parent.mkdir(parents=True, exist_ok=True)
-        record_json(target, spec)
+        if pilot:
+            spec = registered_spec(pilot / label / target.name, spec)
+        saved = registered_spec(target, spec, create=True)
         paths[label] = target
+        return saved
+
+    freeze("plain", native_spec(gid, folder, 1.0))
+    gathered = freeze("gather", native_spec(gid, folder, 1.2))
+    for label, spec in candidates(gathered)[0].items():
+        freeze(label, spec)
     joins = changed_stitches(paths["keep"], paths["repair"])
     args = SimpleNamespace(
         config=a.config,
@@ -94,6 +100,11 @@ def trial(a, gid, registered):
         for i in (0, 1):
             dest = path.parent / str(i)
             f = dest / "result.json"
+            if pilot and label == "plain" and i == 0:
+                dest = pilot / label / str(i)
+                f = dest / "result.json"
+                if not f.is_file() or read(f).get("failure"):
+                    raise ValueError("The prior smoke must have a successful solver result")
             proto = {
                 "id": row["row"]["id"],
                 "repeat": i,
@@ -119,6 +130,8 @@ def trial(a, gid, registered):
             ] != digest(bp):
                 raise ValueError("Unverified simulated body")
             mesh = Path(drape["final_mesh"])
+            if not mesh.is_relative_to(dest) or read(dest / "drape.json") != drape:
+                raise ValueError("Different recorded solver output")
             if a.smoke:
                 read_surface(mesh, 10)
                 return
@@ -177,11 +190,25 @@ def run(a):
     sources = {r["donor"]: r for members in reg["bodies"].values() for r in members}
     if not set(ids) <= sources.keys():
         raise ValueError("Missing previously registered body")
+    previous = None
+    if a.pilot_source:
+        f = a.pilot_source.parent / "protocol.json"
+        frozen = read(f)
+        if a.pilot_source.name != ids[0].split("__")[-1] or frozen["ids"] != ids:
+            raise ValueError("Previous pilot belongs to another registration")
+        for k, v in {"config": a.config, "texture": a.texture, "model": a.model,
+                     "selection": a.colliders / "protocol.json",
+                     "runner": Path(__file__).with_name("run_paired_drape.py"),
+                     "backend": Path(__file__).with_name("simulate_garmentcode_control.py")}.items():
+            if frozen[k] != digest(v):
+                raise ValueError(f"Previous pilot differs in {k}")
+        previous = {"protocol": digest(f), "smoke": digest(a.pilot_source / "plain/0/result.json")}
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
         {
             "source": digest(Path(__file__)),
+            "previous_pilot": previous,
             "ids": ids,
             "config": digest(a.config),
             "texture": digest(a.texture),
@@ -232,6 +259,7 @@ if __name__ == "__main__":
     ):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--pilot-source", type=Path, help="Verified donor folder from the prior one-mesh smoke")
     p.add_argument("--smoke", action="store_true", help="Verify the first registered target through meshing and simulation")
     p.add_argument("--limit", type=int)
     run(p.parse_args())

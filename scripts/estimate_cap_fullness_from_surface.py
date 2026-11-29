@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import random
 from pathlib import Path
 
@@ -56,6 +57,22 @@ def native_spec(gid, source, factor):
     return _plain(MetaGarment(sid, body, design).assembly().spec)
 
 
+def registered_spec(path, draft, *, create=False):
+    """Allow unordered native stitch enumeration; retain the registered solver input verbatim."""
+    if create and not path.exists():
+        record_json(path, draft)
+    saved = read(path)
+    if saved != draft:
+        def ordered(spec):
+            pattern = spec["pattern"]
+            stitches = sorted(pattern["stitches"], key=lambda s: json.dumps(s, sort_keys=True))
+            return {**spec, "pattern": {**pattern, "stitches": stitches}}
+
+        if ordered(saved) != ordered(draft):
+            raise ValueError(f"Native draft changed beyond stitch list order at {path}")
+    return saved
+
+
 def targets(a, gid, meshes):
     for ratio, name in ((1.0, "plain"), (1.2, "gather")):
         for i in range(2):
@@ -66,13 +83,12 @@ def targets(a, gid, meshes):
     source = a.dataset / batch / body / sid
     name = sid + "_specification.json"
     for ratio, arm in ((1.0, "plain"), (1.2, "gather")):
-        if native_spec(gid, source, ratio) != read(a.references / sid / arm / name):
-            raise ValueError("Endpoint draft differs from registered simulation")
+        registered_spec(a.references / sid / arm / name, native_spec(gid, source, ratio))
     for ratio in INTERIOR:
         folder = a.out / "targets" / sid / f"{ratio:.2f}"
         folder.mkdir(parents=True, exist_ok=True)
         spec = folder / name
-        record_json(spec, native_spec(gid, source, ratio))
+        registered_spec(spec, native_spec(gid, source, ratio), create=True)
         for i in range(2):
             trial = folder / str(i)
             protocol = {
