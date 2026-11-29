@@ -43,7 +43,7 @@ def estimate(first, last, observed):
     }
 
 
-def native_spec(gid, source, factor, *, multiplier=1.):
+def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1.):
     sid = gid.split("__")[-1]
     design = yaml.safe_load((source / (sid + "_design_params.yaml")).read_text())[
         "design"
@@ -52,6 +52,12 @@ def native_spec(gid, source, factor, *, multiplier=1.):
         for part in (design, design["left"]):
             leaf = part["sleeve"]["connect_ruffle"]
             leaf["v"] = (leaf["v"] if factor is None else factor) * multiplier
+    if length_multiplier != 1.:
+        effective = [design]
+        if design["left"]["enable_asym"]["v"]:
+            effective.append(design["left"])
+        for part in effective:
+            part["sleeve"]["length"]["v"] *= length_multiplier
     seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
     np.random.seed(seed)
     random.seed(seed)
