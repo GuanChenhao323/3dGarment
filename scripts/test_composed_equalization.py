@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 from edit_matched_cap_intents import read
+from estimate_cap_fullness_from_surface import native_spec
 from export_repair_spec import NonrepresentableBezier, native_edges
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
@@ -32,12 +33,18 @@ def case(a,gid,owner):
     sp = folder/(sid+"_specification.json")
     dp = folder/(sid+"_design_params.yaml")
     source = read(sp)
+    released = load_garmentcode(source)
+    if a.paired_redraft:
+        source = native_spec(gid,folder,None)
     native = load_garmentcode(source)
     if owner:
         plain = load_garmentcode(read(owner/"references"/sid/"plain"/sp.name))
     else:
         plain, _ = native_draft({"id":gid,"inputs":[digest(dp),digest(bp)]}, a.dataset, 1.)
-    result = {"id":gid, "input":digest(sp), "compatible":compatible(native,plain), "rows":{}}
+    result = {"id":gid, "release":digest(sp), "compatible":compatible(native,plain), "rows":{}}
+    if a.paired_redraft:
+        result["released_difference_mm"] = (float(np.linalg.norm(samples(native)-samples(released),axis=1).max())
+                                            if compatible(native,released) else None)
     if not result["compatible"]:
         return result
     caps = list(cap_edges(canonical(native)).values())
@@ -90,6 +97,7 @@ def run(a):
     owners = {g:d for d in a.study for g in read(d/"references/registration.json")["cases"]}
     a.out.mkdir(parents=True,exist_ok=True)
     record_json(a.out/"protocol.json", {"source":digest(Path(__file__)), "development":ids, "independent":hold,
+                "incoming":"same-seed authored-factor redraft" if a.paired_redraft else "original release",
                 "registration":digest(a.registration), "primary":"both affected cuts pass native cap and guard checks and all sampled boundaries are within 3mm of the independently redrafted plain garment",
                 "controls":"clean gather without added damage; direct only, staged only, two flat selectors and per-input best candidate"})
     for block,group in (("development",ids),("independent",hold)):
@@ -126,4 +134,5 @@ if __name__=="__main__":
     for key in ("confirmation","registration","dataset","out"):
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--study",type=Path,action="append",required=True)
+    p.add_argument("--paired-redraft",action="store_true")
     run(p.parse_args())

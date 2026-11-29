@@ -48,8 +48,9 @@ def native_spec(gid, source, factor):
     design = yaml.safe_load((source / (sid + "_design_params.yaml")).read_text())[
         "design"
     ]
-    for part in (design, design["left"]):
-        part["sleeve"]["connect_ruffle"]["v"] = factor
+    if factor is not None:
+        for part in (design, design["left"]):
+            part["sleeve"]["connect_ruffle"]["v"] = factor
     seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
     np.random.seed(seed)
     random.seed(seed)
