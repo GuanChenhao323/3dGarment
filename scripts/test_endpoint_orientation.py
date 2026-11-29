@@ -10,9 +10,9 @@ import numpy as np
 from calibrate_seam_residuals import relations
 from compare_visible_repairs import pair
 from evaluate_contextual_seam_lengths import selected_rows
-from learn_paired_panel_repairs import load
+from learn_paired_panel_repairs import load, residuals
 from prepare_recovered_drapes import record_json
-from repair_single_endpoint import choices, propose
+from repair_single_endpoint import candidate, choices, propose
 from score_repair_geometry import samples
 
 
@@ -55,6 +55,17 @@ def measured(raw, geo):
         s[3:] = [round(raw.edge(tuple(ref)).length(), 1) for ref in s[:2]]
 
 
+def known_site(raw, declaration, side, tip):
+    a, b = map(tuple, declaration[1:3])
+    changes = residuals(declaration, a, raw.edge(a).length(), raw.edge(b).length())
+    end = 0 if tip == "start" else -1
+    delta = candidate(raw.edge(side), end, changes[int(side == b)], 10)
+    if delta is None:
+        return []
+    vertex = raw.panels[side[0]].endpoints[side[1]][end]
+    return [[(side[0], vertex, end, delta, float(np.linalg.norm(delta)), 0.0)]]
+
+
 def run(a):
     import torch
     import learn_named_seam_context as named
@@ -88,6 +99,7 @@ def run(a):
             "network": hashlib.sha256(a.network.read_bytes()).hexdigest(),
             "regressor": hashlib.sha256(a.weights.read_bytes()).hexdigest(),
             "source": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "single_target": a.single_target,
         },
     )
     with torch.inference_mode():
@@ -146,9 +158,44 @@ def run(a):
                         ("named", relations(predict(geo))),
                         ("program", program),
                     ):
-                        proposals = choices(raw, geo, labels, models, 10)
-                        for policy in ("prior", "either", "minimum"):
-                            fixed, bad = propose(raw, proposals, policy)
+                        observed = labels.get(k, [])
+                        proposals = choices(
+                            raw,
+                            geo,
+                            {k: observed} if a.single_target else labels,
+                            models,
+                            10,
+                        )
+                        policies = (
+                            ("prior", "either", "minimum", "known_site")
+                            if a.single_target
+                            else ("prior", "either", "minimum")
+                        )
+                        for policy in policies:
+                            options = proposals
+                            chosen = None
+                            if a.single_target and proposals:
+                                if len(proposals) != 1:
+                                    raise ValueError("Expected one supplied seam")
+                                if policy == "known_site":
+                                    options = known_site(raw, observed[0], side, tip)
+                                elif policy in ("prior", "either"):
+                                    sides = [
+                                        s
+                                        for s in proposals[0]
+                                        if policy == "either" or s[2] == -1
+                                    ]
+                                    if sides:
+                                        s = max(sides, key=lambda opt: opt[5])
+                                        j = raw.panels[side[0]].endpoints[side[1]][
+                                            0 if tip == "start" else -1
+                                        ]
+                                        chosen = (s[0], s[1]) == (side[0], j)
+                            fixed, bad = propose(
+                                raw,
+                                options,
+                                "either" if policy == "known_site" else policy,
+                            )
                             valid, _ = valid_seams(fixed, graph)
                             err = np.linalg.norm(samples(fixed) - ref, axis=1)
                             row["arms"][provider + "_" + policy] = dict(
@@ -158,6 +205,14 @@ def run(a):
                                 fallback=bad,
                                 untouched=int((err[unchanged] > 1).sum()),
                                 mae=float(err.mean()),
+                                **(
+                                    {
+                                        "chosen_correct_vertex": chosen,
+                                        "active": bool(options),
+                                    }
+                                    if a.single_target
+                                    else {}
+                                ),
                             )
                     rows.append(row)
             record_json(dest, {"id": rid, "rows": rows})
@@ -177,4 +232,5 @@ if __name__ == "__main__":
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--designs", type=int, default=64)
     p.add_argument("--limit", type=int)
+    p.add_argument("--single-target", action="store_true")
     run(p.parse_args())

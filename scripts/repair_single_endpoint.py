@@ -47,7 +47,7 @@ def candidate(edge, endpoint, change, cap):
     return best
 
 
-def choices(raw, geo, labels, models, cap):
+def choices(raw, geo, labels, models, cap, with_keys=False):
     field = {}
     for name, key, xy, x, n in features(geo, {}):
         field[name] = (
@@ -80,7 +80,7 @@ def choices(raw, geo, labels, models, cap):
                 alignment = float(field[name][vertex] @ delta / mag)
                 options.append((name, vertex, tip, delta, mag, alignment))
         if options:
-            out.append(options)
+            out.append((pair(a, b), options) if with_keys else options)
     return out
 
 
@@ -88,7 +88,9 @@ def propose(raw, options, policy):
     moves = defaultdict(list)
     for all_sides in options:
         sides = (
-            all_sides if policy == "either" else [s for s in all_sides if s[2] == -1]
+            all_sides
+            if policy in ("either", "either_positive")
+            else [s for s in all_sides if s[2] == -1]
         )
         if not sides:
             continue
@@ -98,7 +100,11 @@ def propose(raw, options, policy):
             chosen = [min(sides, key=lambda s: s[4])]
         else:
             best = max(sides, key=lambda s: s[5])
-            chosen = [best] if policy != "positive" or best[5] > 0 else []
+            chosen = (
+                [best]
+                if policy not in ("positive", "either_positive") or best[5] > 0
+                else []
+            )
         for name, vertex, _, delta, _, _ in chosen:
             moves[name, vertex].append(delta / len(chosen))
     q = raw.copy()
@@ -112,7 +118,73 @@ def propose(raw, options, policy):
     return (raw if bad else q), bad
 
 
-def evaluate(d, c, text, models):
+def guarded_proposal(raw, options, labels, positive):
+    q = raw.copy()
+    relations_by_vertex = defaultdict(set)
+    declarations = {}
+    for s in q.stitches:
+        k = pair(s.a, s.b)
+        if len(labels.get(k, [])) != 1:
+            continue
+        declarations[k] = labels[k][0]
+        for name, index in k:
+            for vertex in q.panels[name].endpoints[index]:
+                relations_by_vertex[name, vertex].add(k)
+
+    def residual(k):
+        c = declarations[k]
+        return seam_line_residual(
+            c[0],
+            q.edge(tuple(c[1])).length(),
+            q.edge(tuple(c[2])).length(),
+            c[3] if len(c) > 3 else None,
+        )
+
+    used = set()
+    min_edge = SolverConfig().min_edge_mm
+    for target, sides in sorted(options, key=lambda item: -max(s[5] for s in item[1])):
+        if residual(target) <= 3:
+            continue
+        for name, vertex, _, delta, _, alignment in sorted(sides, key=lambda s: -s[5]):
+            if positive and alignment <= 0:
+                break
+            if (name, vertex) in used:
+                continue
+            incident = relations_by_vertex[name, vertex]
+            before = {k: residual(k) for k in incident}
+            panel = q.panels[name]
+            edges = [
+                e
+                for e, ends in zip(panel.edges, panel.endpoints, strict=True)
+                if vertex in ends
+            ]
+            stable = [e for e in edges if e.length() >= min_edge]
+            start = panel.vertices[vertex].copy()
+            panel.vertices[vertex] = start + delta
+            panel.sync_edges()
+            after = {k: residual(k) for k in incident}
+            better = after[target] < before[target] - 1e-6
+            intact = all(after[k] <= 3 + 1e-8 for k in incident if before[k] <= 3)
+            no_worse = (
+                sum(max(0, v - 3) for v in after.values())
+                <= sum(max(0, v - 3) for v in before.values()) + 1e-8
+            )
+            if (
+                better
+                and intact
+                and no_worse
+                and all(e.length() >= min_edge for e in stable)
+            ):
+                used.add((name, vertex))
+                break
+            panel.vertices[vertex] = start
+            panel.sync_edges()
+    if _degenerate_edges(q, min_edge, raw):
+        raise ValueError("Local endpoint checks missed a newly degenerate edge")
+    return q, False
+
+
+def evaluate(d, c, text, models, estimator="generator", guarded=False):
     from attribute_repair_support import valid_seams
     from measure_secondary_gather_edit import decode
 
@@ -140,19 +212,31 @@ def evaluate(d, c, text, models):
         for a, b, _, la, lb in geo["stitches"]
     }
     arms = {}
-    for source, declarations in (
-        ("generator", relations(text)),
-        ("length", length),
-        ("program", labels),
-    ):
-        opts = choices(raw, geo, declarations, models, 10)
+    sources = [(estimator, relations(text)), ("program", labels)]
+    if estimator == "generator":
+        sources.append(("length", length))
+    for source, declarations in sources:
+        opts = choices(raw, geo, declarations, models, 10, with_keys=guarded)
         policies = (
             ("split", "minimum", "prior", "positive", "either")
             if source == "generator"
-            else ("prior",)
+            else ("prior", "either") if estimator != "generator" else ("prior",)
         )
+        if guarded:
+            policies = (
+                ("either", "either_positive", "guarded", "guarded_positive")
+                if source == estimator
+                else ("guarded_positive",)
+            )
         for policy in policies:
-            q, fallback = propose(raw, opts, policy)
+            if policy.startswith("guarded"):
+                q, fallback = guarded_proposal(
+                    raw, opts, declarations, policy == "guarded_positive"
+                )
+            else:
+                q, fallback = propose(
+                    raw, [s for _, s in opts] if guarded else opts, policy
+                )
             valid, _ = valid_seams(q, graph)
             err = np.linalg.norm(samples(q) - truth, axis=1)
             arms[source + "_" + policy] = {
@@ -180,7 +264,7 @@ def run(a):
         json.dumps([(k, r["text"]) for k, r in sorted(preds.items())]).encode()
     ).hexdigest()
     if (
-        pred_digest != parent["predictions"]["generator"]
+        pred_digest != parent["predictions"][a.estimator]
         or view_identity(clean) != parent["clean"]
         or view_identity(damaged) != parent["damage"]
         or hashlib.sha256(a.weights.read_bytes()).hexdigest() != parent["weights"]
@@ -197,6 +281,8 @@ def run(a):
             "clean": parent["clean"],
             "damage": parent["damage"],
             "predictions": pred_digest,
+            "estimator": a.estimator,
+            "guarded": a.guarded,
             "source": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "cap_mm": 10,
         },
@@ -205,7 +291,15 @@ def run(a):
         f = a.out / (hashlib.sha256(rid.encode()).hexdigest()[:16] + ".json")
         if not f.exists():
             record_json(
-                f, evaluate(damaged[rid], clean[rid], preds[rid]["text"], models)
+                f,
+                evaluate(
+                    damaged[rid],
+                    clean[rid],
+                    preds[rid]["text"],
+                    models,
+                    a.estimator,
+                    a.guarded,
+                ),
             )
 
 
@@ -214,4 +308,10 @@ if __name__ == "__main__":
     for k in ("clean", "damaged", "predictions", "roster", "support", "weights", "out"):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--limit", type=int)
+    p.add_argument("--guarded", action="store_true")
+    p.add_argument(
+        "--estimator",
+        choices=["generator", "named_edges", "anonymous"],
+        default="generator",
+    )
     run(p.parse_args())
