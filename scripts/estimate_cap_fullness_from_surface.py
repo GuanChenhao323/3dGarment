@@ -99,8 +99,7 @@ def targets(a, gid, meshes):
             )
 
 
-def score(a, gid, item):
-    meshes, points, sites, _, _ = case_geometry(a, gid, item)
+def candidate_fields(meshes, points, sites):
     bases = {}
     for j in range(2):
         arms = ["repair" + str(j), "keep" + str(j)]
@@ -115,6 +114,12 @@ def score(a, gid, item):
         offsets = np.vstack((np.zeros(3), 10 * np.eye(3), -10 * np.eye(3)))
         probes = (anchors[:, None, :] + offsets).reshape(-1, 3)
         bases[j] = (probes, *(field(probes, meshes[k]) for k in arms))
+    return bases
+
+
+def score(a, gid, item):
+    meshes, points, sites, _, _ = case_geometry(a, gid, item)
+    bases = candidate_fields(meshes, points, sites)
     predictions = {}
     for ratio, i, mesh in targets(a, gid, meshes):
         for j, (probes, first, last) in bases.items():
@@ -125,9 +130,9 @@ def score(a, gid, item):
     return {"id": gid, "predictions": predictions}
 
 
-def summarize(cases, ratios):
+def summarize(cases, ratios, methods=("projected", "nearest", "midpoint")):
     out = {}
-    for method in ("projected", "nearest", "midpoint"):
+    for method in methods:
         errors, complete = [], 0
         for case in cases:
             local = []
