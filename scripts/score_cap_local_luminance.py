@@ -14,17 +14,26 @@ from score_cap_local_surfaces import cap_sites
 from score_rendered_appearance import features
 
 
-def camera_matrix(body, config, yaw):
+def calibrated_scene(body, config, yaw):
     import pyrender
     from pygarment.meshgen.render import pythonrender as native
 
     body = trimesh.load(body, process=False)
     body.vertices[:, 1] -= min(0, float(body.vertices[:, 1].min()))
     cam = yaml.safe_load(config.read_text())["render"]["config"]
-    scene = pyrender.Scene()
+    scene = pyrender.Scene(bg_color=(1.0, 1.0, 1.0, 0.0))
+    person = pyrender.Mesh.from_trimesh(
+        body,
+        material=pyrender.MetallicRoughnessMaterial(
+            baseColorFactor=(0.0, 0.0, 0.0, 1.0),
+            metallicFactor=0.658,
+            roughnessFactor=0.5,
+        ),
+    )
+    scene.add(person)
     native.create_camera(
         pyrender,
-        pyrender.Mesh.from_trimesh(body),
+        person,
         scene,
         "front",
         camera_location=cam["front_camera_location"],
@@ -34,7 +43,9 @@ def camera_matrix(body, config, yaw):
         np.deg2rad(yaw), [0, 1, 0], body.bounds.mean(axis=0)
     )
     proj = node.camera.get_projection_matrix(*cam["resolution"])
-    return proj @ np.linalg.inv(rotation @ scene.get_pose(node)), proj
+    scene.set_pose(node, rotation @ scene.get_pose(node))
+    native.create_lights(scene, intensity=80.0)
+    return scene, proj @ np.linalg.inv(scene.get_pose(node)), proj
 
 
 def region(points, size, matrix, proj, radius):
@@ -62,7 +73,7 @@ def run(a):
         or manifest["config"] != digest(a.config)
     ):
         raise ValueError("Different candidate or camera")
-    matrix, proj = camera_matrix(a.body, a.config, manifest["yaw_degrees"])
+    _, matrix, proj = calibrated_scene(a.body, a.config, manifest["yaw_degrees"])
     rows = {}
     groups = read(a.images / "summary.json")
     for gid, case in groups.items():
