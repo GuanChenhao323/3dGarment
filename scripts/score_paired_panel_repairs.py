@@ -7,7 +7,7 @@ from pathlib import Path
 
 from audit_broken_chain_feasibility import assessment
 from calibrate_seam_residuals import relations
-from compare_visible_repairs import pair, substituted_target
+from compare_visible_repairs import length_relation, pair, substituted_target
 from condition_gather_edit import dimension
 from evaluate_contextual_seam_lengths import selected_rows
 from learn_paired_panel_repairs import implicated_edges, load, proposed
@@ -50,7 +50,7 @@ def grade_edit(pattern, graph, oracle, raw, case, factor):
     return reports
 
 
-def grade(view, ref, case, text, models, editing, local_gate):
+def grade(view, ref, case, text, models, editing, local_gate, scaler=None):
     truth = ref["messages"][-1]["content"][0]["text"]
     if ref["messages"][-1] != view["messages"][-1] or ref["meta"].get("vocab") != view[
         "meta"
@@ -84,10 +84,20 @@ def grade(view, ref, case, text, models, editing, local_gate):
         ("generator", predictions),
         ("program", program),
     ):
-        q, details = (
-            (raw, {})
-            if arm == "raw"
-            else proposed(
+        if arm == "raw":
+            q, details = raw, {}
+        elif scaler is not None:
+            if arm == "length":
+                labels = {
+                    pair(a, b): [length_relation(a, b, x, y)]
+                    for a, b, _, x, y in geo["stitches"]
+                }
+            active = None if arm == "geometry" else implicated_edges(geo, labels)
+            q, details = proposed(
+                raw, geo, {}, models, "geometry", active, scaler=scaler
+            )
+        else:
+            q, details = proposed(
                 raw,
                 geo,
                 labels,
@@ -95,7 +105,6 @@ def grade(view, ref, case, text, models, editing, local_gate):
                 "geometry" if arm == "geometry" else "intent",
                 flagged,
             )
-        )
         flags = assessment(q, oracle, targets, valid)
         result = dict(**details, **flags, **score(q, clean, raw_points, oracle))
         if editing:
@@ -137,6 +146,16 @@ def run(a):
         for p in (a.clean, a.damaged, a.clean_predictions, a.predictions)
     )
     models, meta = load(a.weights)
+    scaler = None
+    if a.calibration:
+        from calibrate_repair_displacements import scales
+
+        cal = json.loads(a.calibration.read_text())
+        if cal["weights"] != hashlib.sha256(a.weights.read_bytes()).hexdigest() or set(
+            cal["designs"]
+        ) & (set(meta["designs"]) | {r["design_id"] for r in clean.values()}):
+            raise ValueError("Incompatible displacement calibration")
+        scaler = scales(cal["stats"])
     if set(meta["designs"]) & {
         r["design_id"] for r in [*clean.values(), *noisy.values()]
     }:
@@ -150,9 +169,16 @@ def run(a):
             "cases": cases,
             "edit_graph": "generator, fixed across arms",
             "local_gate": a.local_gate,
+            "calibration": hashlib.sha256(a.calibration.read_bytes()).hexdigest()
+            if a.calibration
+            else None,
             "sources": {
                 k: hashlib.sha256(Path(__file__).with_name(k).read_bytes()).hexdigest()
-                for k in ("learn_paired_panel_repairs.py", Path(__file__).name)
+                for k in (
+                    "learn_paired_panel_repairs.py",
+                    Path(__file__).name,
+                    *(["calibrate_repair_displacements.py"] if scaler else []),
+                )
             },
         },
     )
@@ -180,10 +206,17 @@ def run(a):
                 raise ValueError("Existing case uses different inputs")
             continue
         scores = grade(
-            noisy[gid], clean[gid], case, dirty_text, models, True, a.local_gate
+            noisy[gid], clean[gid], case, dirty_text, models, True, a.local_gate, scaler
         )
         pristine = grade(
-            clean[gid], clean[gid], case, cp[gid]["text"], models, False, a.local_gate
+            clean[gid],
+            clean[gid],
+            case,
+            cp[gid]["text"],
+            models,
+            False,
+            a.local_gate,
+            scaler,
         )
         record_json(
             dest,
@@ -200,7 +233,9 @@ def run(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--calibration", type=Path)
+    mode.add_argument(
         "--local-gate",
         action="store_true",
         help="Move only incident slots on seams with a predicted sewing-line residual over 3 mm, fixed for all arms.",

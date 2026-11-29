@@ -147,7 +147,8 @@ def run(args):
                 stage = Path(td)
                 shard = stage / "input.jsonl"
                 shard.write_text("".join(lines))
-                for attempt, (cap, min_free) in enumerate(((48, 56), (56, 60), (60, 64))):
+                # At first admission, 28 GiB remain after the 20 GiB reserve.
+                for attempt, (cap, min_free) in enumerate(((48, 48), (56, 60), (60, 64))):
                     output = stage / f"outputs-{attempt}"
                     cmd = [
                         sys.executable,

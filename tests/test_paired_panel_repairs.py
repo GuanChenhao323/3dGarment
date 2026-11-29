@@ -62,3 +62,29 @@ def test_gate_measures_residual_on_folded_side(monkeypatch):
     for length, expected in ((126, set()), (128, {tuple(a), tuple(b)})):
         geometry = {"stitches": [[b, a, None, 60, length]]}
         assert implicated_edges(geometry, labels) == expected
+
+
+def test_permuted_support_matches_count_in_each_slot_kind(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from learn_paired_panel_repairs import shuffle_slots
+
+    mask = np.asarray([True, False, False, True, False, True, True, False, False])
+    shuffled = shuffle_slots(mask, 5, "garment", "panel")
+    np.testing.assert_array_equal(shuffled, shuffle_slots(mask, 5, "garment", "panel"))
+    assert shuffled[:5].sum() == mask[:5].sum()
+    assert shuffled[5:].sum() == mask[5:].sum()
+
+
+def test_training_twins_calibrate_direction_with_and_without_intent(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from calibrate_repair_displacements import bins, scales
+
+    step = np.array([[2.0, 0.0], [0.0, 2.0]])
+    stats = np.zeros((15, 2, 2))
+    idx = bins(step)[0]
+    stats[idx, 0] = [0, 1000]
+    stats[idx, 1] = [1000, 1000]
+    scale = scales(stats)
+    np.testing.assert_allclose(scale(step, None), 0.5)
+    a, b = scale(step, np.array([False, True]))
+    assert 0 <= a < 0.02 and 0.98 < b <= 1

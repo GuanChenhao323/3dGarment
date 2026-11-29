@@ -31,23 +31,24 @@ def paired(model, comparator):
     }
 
 
-def analyze_case(study, dataset, gid, trace):
+def analyze_case(study, dataset, gid, trace, methods=ARMS, groups=None):
     batch, body, sid = gid.split("__")
     base = study / "simulations"
     native = dataset / batch / body / sid / f"{sid}_specification.json"
     _, indexed = load_indexed_native(native)
-    groups = {}
-    for s in trace["seams"]:
-        if s["truth"] == "gather" and s["before_status"] == "pass":
-            groups[pair(*s["pair"])] = "initially_passing_gather"
-        elif (
-            s["truth"] == "seam_equal"
-            and s["injected"]
-            and s["before_status"] == "fail"
-        ):
-            groups[pair(*s["pair"])] = "initially_failing_injected_equal"
+    if groups is None:
+        groups = {}
+        for s in trace["seams"]:
+            if s["truth"] == "gather" and s["before_status"] == "pass":
+                groups[pair(*s["pair"])] = "initially_passing_gather"
+            elif (
+                s["truth"] == "seam_equal"
+                and s["injected"]
+                and s["before_status"] == "fail"
+            ):
+                groups[pair(*s["pair"])] = "initially_failing_injected_equal"
     arms, curves = {}, {}
-    for arm in ARMS:
+    for arm in methods:
         result = json.loads((base / sid / arm / "result.json").read_text())
         if (result["protocol"]["id"], result["protocol"]["arm"]) != (gid, arm):
             raise ValueError("Drape record disagrees with the selection")
@@ -77,7 +78,7 @@ def analyze_case(study, dataset, gid, trace):
         seen.add(key)
         ref = curves["native"].get(i)
         record = {"native_stitch": i, "group": groups[key], "arms": {}}
-        for arm in ARMS[1:]:
+        for arm in methods[1:]:
             curve = curves[arm].get(i)
             if ref is None or curve is None:
                 continue
@@ -94,9 +95,14 @@ def analyze_case(study, dataset, gid, trace):
     return {"id": gid, "arms": arms, "seams": seams}
 
 
-def summarize(cases):
+def summarize(
+    cases,
+    methods=ARMS,
+    groups=("initially_passing_gather", "initially_failing_injected_equal"),
+):
     out = {"garments": len(cases), "arms": {}, "paired": {}}
-    for arm in ARMS:
+    _, raw, model, alternative = methods
+    for arm in methods:
         values = [r["arms"][arm] for r in cases]
         out["arms"][arm] = {
             "failures": dict(Counter(r["failure"] for r in values if r["failure"])),
@@ -109,22 +115,22 @@ def summarize(cases):
                 r.get("self_collisions", 0) > 0 for r in values
             ),
         }
-    for comp in ("raw", "length"):
+    for comp in (raw, alternative):
         rows = [
             r["arms"]
             for r in cases
-            if all("surface_mm" in r["arms"][a] for a in ("model", comp))
+            if all("surface_mm" in r["arms"][a] for a in (model, comp))
         ]
         comparisons = {
             "surface": paired(
-                [r["model"]["surface_mm"] for r in rows],
+                [r[model]["surface_mm"] for r in rows],
                 [r[comp]["surface_mm"] for r in rows],
             )
         }
-        for group in ("initially_passing_gather", "initially_failing_injected_equal"):
+        for group in groups:
             targets = [[s for s in r["seams"] if s["group"] == group] for r in cases]
             matches = [
-                [s for s in group_rows if all(a in s["arms"] for a in ("model", comp))]
+                [s for s in group_rows if all(a in s["arms"] for a in (model, comp))]
                 for group_rows in targets
             ]
             stats = {
@@ -138,7 +144,7 @@ def summarize(cases):
                         for rs in matches
                         if rs
                     ]
-                    for a in ("model", comp)
+                    for a in (model, comp)
                 ]
                 stats[metric] = paired(*means)
             comparisons[group] = stats

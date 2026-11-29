@@ -191,30 +191,61 @@ def implicated_edges(geometry, predicted):
     return flagged
 
 
-def proposed(raw, geometry, labels, models, arm, flagged=None):
+def shuffle_slots(active, nvertices, garment, panel):
+    """Match the active counts within each panel and slot kind."""
+    seed = hashlib.sha256(
+        json.dumps([garment, panel, "slot-mask-v1"]).encode()
+    ).digest()
+    rng = np.random.default_rng(int.from_bytes(seed[:8], "big"))
+    return np.r_[
+        rng.permutation(active[:nvertices]), rng.permutation(active[nvertices:])
+    ]
+
+
+def incident_slots(name, nvertices, endpoints, controls, flagged):
+    active = np.zeros(nvertices + sum(controls), dtype=bool)
+    pos = nvertices
+    for i, (ends, count) in enumerate(zip(endpoints, controls, strict=True)):
+        if (name, i) in flagged:
+            active[list(ends)] = True
+            active[pos : pos + count] = True
+        pos += count
+    return active
+
+
+def bounded_step(x, model):
+    w, b = model
+    delta = (x @ w + b).reshape(-1, 2)
+    return delta * np.minimum(
+        1, 5 / np.maximum(1e-12, np.linalg.norm(delta, axis=1, keepdims=True))
+    )
+
+
+def proposed(
+    raw, geometry, labels, models, arm, flagged=None, shuffle_id=None, scaler=None
+):
     q = raw.copy()
     covered, maximum = 0, 0.0
     for name, key, xy, x, n in features(geometry, labels):
         if key not in models:
             continue
         covered += 1
-        w, b = models[key][arm]
-        delta = ((x[:n] if arm == "geometry" else x) @ w + b).reshape(-1, 2)
-        delta *= np.minimum(
-            1, 5 / np.maximum(1e-12, np.linalg.norm(delta, axis=1, keepdims=True))
-        )
+        delta = bounded_step(x[:n] if arm == "geometry" else x, models[key][arm])
         panel = q.panels[name]
+        active = None
         if flagged is not None:
-            active = np.zeros(len(xy), dtype=bool)
-            pos = len(panel.vertices)
-            for i, (ends, edge) in enumerate(
-                zip(panel.endpoints, panel.edges, strict=True)
-            ):
-                nctrl = len(edge.pts) - 2 if edge.kind in ("quadratic", "cubic") else 0
-                if (name, i) in flagged:
-                    active[list(ends)] = True
-                    active[pos : pos + nctrl] = True
-                pos += nctrl
+            controls = [
+                len(edge.pts) - 2 if edge.kind in ("quadratic", "cubic") else 0
+                for edge in panel.edges
+            ]
+            active = incident_slots(
+                name, len(panel.vertices), panel.endpoints, controls, flagged
+            )
+            if shuffle_id is not None:
+                active = shuffle_slots(active, len(panel.vertices), shuffle_id, name)
+        if scaler is not None:
+            delta *= scaler(delta, active)[:, None]
+        elif active is not None:
             delta[~active] = 0
         inner = [
             (e, k)

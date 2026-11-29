@@ -71,6 +71,27 @@ We kept the first network's types and directions, and interpolated the two predi
 
 We also tested whether training directly on displacement from a damaged draft to its clean twin could turn operator predictions into better shapes. We fitted paired ridge regressions by panel topology on 8,884 training designs, predicting vertices and B\'ezier controls within a 5\,mm per-point budget. On 24 sparse drafts with both a broken equal seam and a broken gather, the geometry-only and v1-conditioned proposals each repaired both target seams without losing an initially valid seam on 11 garments. Supplying the program operators raised this to 14. Mean boundary error increased from 0.305\,mm on the input to 0.375, 0.403 and 0.394\,mm respectively. On 24 broad drafts the same proposals reduced mean error from 2.622\,mm to 1.845, 1.869 and 1.865\,mm, respectively. None passed the complete program checks. For this displacement model the operator features provide little help in locating which controls to move.
 
+We then fixed every predicted displacement and varied which points were allowed to move. A seam whose observed lengths missed the estimated relation by more than 3\,mm activated its endpoints and B\'ezier controls on both panels. Excluding the 39 distinct designs used by either displacement pilot left 461 designs per condition. A broken gather here passed the program check on the clean twin and failed on the damaged input. A lost seam passed before repair and failed afterward.
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr rrr}
+\toprule
+& \multicolumn{3}{c}{Sparse damage} & \multicolumn{3}{c}{Broad damage}\\
+Mask source & Error (mm) & Gathers fixed & Seams lost & Error (mm) & Gathers fixed & Seams lost\\
+\midrule
+No motion & 0.267 & 0 & 0 & 2.615 & 0 & 0\\
+All points & 0.368 & 88 & 71 & 1.790 & 492 & 325\\
+All seams equal & 0.279 & 90 & 71 & 1.954 & 491 & 407\\
+Named-edge network & 0.232 & 51 & 29 & 2.023 & 397 & 374\\
+Generator & 0.230 & 77 & 38 & 1.996 & 465 & 411\\
+Program & 0.228 & 87 & 37 & 1.991 & 484 & 406\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the 183 sparse and 1,048 broad broken gathers, the generator gained 14.2 and 6.5 percentage points over the named-edge network (paired garment bootstrap 95\% intervals 8.6--20.5 and 4.6--8.5). Shuffling the generator mask within each panel, separately for vertices and curve controls, increased mean boundary error from 0.230 to 0.285\,mm sparse and from 1.996 to 2.051\,mm broad. The unrestricted geometric correction remained the closest to the clean outline under broad damage. The choice of seam relation helps localize some errors, but a seam-only mask also excludes useful motion elsewhere on a broadly corrupted panel.
+
 \begin{center}
 \begin{tabular}{lrrr}
 \toprule
