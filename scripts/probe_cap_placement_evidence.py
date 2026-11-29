@@ -9,9 +9,8 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from scipy.optimize import minimize
+from scipy.special import expit
 
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
@@ -26,7 +25,7 @@ def alignment(geo):
     pat, _, issues = text_to_pattern(
         '{"constraints":[],"quantities":[]}', geometry_text=json.dumps(geo)
     )
-    if pat is None:
+    if pat.meta.get("rejected"):
         raise ValueError(issues)
     refs = cap_edges(geo)
     boxes = []
@@ -122,28 +121,47 @@ def run(a):
         },
     )
     train = collect(a.training, a.dataset, a.out)
-    model = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, random_state=323))
 
     def stack(rows):
         return np.asarray([[r["gather"], r["error"]] for r in rows.values()])
 
-    model.fit(stack(train).reshape(-1, 3), np.tile([1, 0], len(train)))
-    scale, logit = model.steps[0][1], model.steps[1][1]
+    data = stack(train).reshape(-1, 3)
+    targets = np.tile([1, 0], len(train))
+    center = data.mean(axis=0)
+    scale = data.std(axis=0)
+    scale[scale == 0] = 1
+    z = (data - center) / scale
+
+    def loss(theta):
+        w, bias = theta[:3], theta[3]
+        logits = z @ w + bias
+        residual = expit(logits) - targets
+        value = np.logaddexp(0, logits).sum() - targets @ logits + w @ w / 2
+        return value, np.r_[z.T @ residual + w, residual.sum()]
+
+    fit = minimize(loss, np.zeros(4), jac=True, method="L-BFGS-B")
+    if not fit.success:
+        raise RuntimeError(fit.message)
+    weights, bias = fit.x[:3], fit.x[3]
+
+    def predict(points):
+        return (((points - center) / scale @ weights + bias) > 0).astype(int)
+
     record_json(
         a.out / "model.json",
         {
             "ids": sorted(train),
-            "center": scale.mean_.tolist(),
-            "scale": scale.scale_.tolist(),
-            "weights": logit.coef_.tolist(),
-            "bias": logit.intercept_.tolist(),
+            "center": center.tolist(),
+            "scale": scale.tolist(),
+            "weights": weights.tolist(),
+            "bias": float(bias),
         },
     )
     test = collect(a.confirmation, a.dataset, a.out)
     if set(test) & set(train):
         raise ValueError("Training overlap")
     x = stack(test)
-    y = model.predict(x.reshape(-1, 3)).reshape(-1, 2)
+    y = predict(x)
     summary = {
         "designs": len(test),
         "positive_correct": int(y[:, 0].sum()),
@@ -155,7 +173,7 @@ def run(a):
     noise = rng.normal(size=(128, len(x), 1, 3))
     for sd in (0, 2, 5, 10):
         obs = x[None, :, :, :] + sd * noise
-        pred = model.predict(obs.reshape(-1, 3)).reshape(128, len(x), 2)
+        pred = predict(obs)
         summary[f"mean_both_fraction_{sd}mm"] = float(
             (pred[:, :, 0] > pred[:, :, 1]).mean()
         )
