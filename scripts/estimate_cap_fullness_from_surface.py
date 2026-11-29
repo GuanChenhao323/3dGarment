@@ -20,7 +20,6 @@ from score_cap_local_surfaces import case_geometry
 
 from sewable.harvest.reinstantiate import _plain
 
-
 INTERIOR = (1.05, 1.10, 1.15)
 
 
