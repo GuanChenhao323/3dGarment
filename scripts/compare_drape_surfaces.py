@@ -18,7 +18,7 @@ def read_surface(path, scale):
     return vertices, faces
 
 
-def directed(source, destination, samples, seed):
+def sample_points(source, samples, seed):
     v, f = source
     triangles = v[f]
     double_area = np.linalg.norm(
@@ -28,12 +28,15 @@ def directed(source, destination, samples, seed):
     selected = triangles[rng.choice(len(f), size=samples, p=double_area / double_area.sum())]
     uv = rng.uniform(size=(samples, 2))
     uv[uv.sum(axis=1) > 1] = 1.0 - uv[uv.sum(axis=1) > 1]
-    points = (
+    return (
         selected[:, 0]
         + uv[:, 0, None] * (selected[:, 1] - selected[:, 0])
         + uv[:, 1, None] * (selected[:, 2] - selected[:, 0])
     )
-    squared, _, _ = igl.point_mesh_squared_distance(points, *destination)
+
+
+def directed(source, destination, samples, seed):
+    squared, _, _ = igl.point_mesh_squared_distance(sample_points(source, samples, seed), *destination)
     dist = np.sqrt(np.maximum(squared, 0))
     return {
         "mean_mm": float(np.mean(dist)),
