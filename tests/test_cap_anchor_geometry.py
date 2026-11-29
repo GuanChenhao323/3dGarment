@@ -44,3 +44,8 @@ def test_anchoring_preserves_cap_length_and_stationary_panel():
         assert abs(q.edge(cap[0]).length() - 12) < 1e-8
         assert np.array_equal(q.panels["body"].vertices, raw.panels["body"].vertices)
     assert raw.edge(cap[0]).length() == 20
+    expanded = anchored(raw, [cap], True, True, target_lengths={cap[0]: 30.0})
+    assert expanded.edge(cap[0]).length() == pytest.approx(30.0)
+    assert error(expanded) < 1e-8
+    assert np.array_equal(expanded.panels["body"].vertices, raw.panels["body"].vertices)
+    assert raw.edge(cap[0]).length() == 20
