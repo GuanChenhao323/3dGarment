@@ -4,9 +4,8 @@ import argparse
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
-
 from localize_sleeve_damage import digest
+from PIL import Image
 from prepare_recovered_drapes import record_json
 from render_cap_action_queries import read
 from score_rendered_appearance import features

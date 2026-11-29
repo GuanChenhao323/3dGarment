@@ -43,7 +43,11 @@ def run(front, back, out):
                             if first is None or second is None
                             else (first + second) / 2
                         )
-                        rows[key][metric] = dict(front=first, back=second, both=paired)
+                        rows[key][metric] = {
+                            "front": first,
+                            "back": second,
+                            "both": paired,
+                        }
     counts = {}
     for metric in endpoints:
         counts[metric] = {}
@@ -52,18 +56,19 @@ def run(front, back, out):
                 [(row[metric][view] or 0) > 0 for row in rows.values()]
                 for rows in cases.values()
             ]
-            counts[metric][view] = dict(
-                contrasts=sum(map(sum, passes)), garments=sum(map(all, passes))
-            )
+            counts[metric][view] = {
+                "contrasts": sum(map(sum, passes)),
+                "garments": sum(map(all, passes)),
+            }
     record_json(
         out,
-        dict(
-            source=digest(Path(__file__)),
-            front=digest(front / "summary.json"),
-            back=digest(back / "summary.json"),
-            counts=counts,
-            cases=cases,
-        ),
+        {
+            "source": digest(Path(__file__)),
+            "front": digest(front / "summary.json"),
+            "back": digest(back / "summary.json"),
+            "counts": counts,
+            "cases": cases,
+        },
     )
 
 
