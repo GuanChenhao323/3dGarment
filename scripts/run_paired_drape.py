@@ -112,6 +112,13 @@ def run(args):
         arms = tuple(f"{method}_{delta}" for method in ("reference", "generator", "panel") for delta in (0, 5))
     if getattr(args, "repair_support_study", False):
         arms = ("native", "raw", "generator", "named_edges")
+        # Run different CAD inputs first. The analysis retains its original roster.
+        def same_export(gid):
+            sid = gid.split("__")[-1]
+            base = args.variants / sid
+            name = sid + "_specification.json"
+            return (base / "generator" / name).read_bytes() == (base / "named_edges" / name).read_bytes()
+        ids = sorted(ids, key=same_export)
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:

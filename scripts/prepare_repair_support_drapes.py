@@ -140,10 +140,31 @@ def prepare(a):
                 link(raw_path, d / name)
             else:
                 record_json(d / name, exported)
-            record_json(
-                d / "export.json",
-                {"id": gid, "arm": arm, "mae": mae, "roundtrip_max_mm": err, **details},
-            )
+            export = {
+                "id": gid,
+                "arm": arm,
+                "mae": mae,
+                "roundtrip_max_mm": err,
+                **details,
+            }
+            record_json(d / "export.json", export)
+            if exported == spec_raw:
+                parent = a.out / "simulations" / sid
+                archived_raw = json.loads((parent / "raw" / "result.json").read_text())
+                result = {
+                    **archived_raw,
+                    "protocol": {**archived_raw["protocol"], "arm": arm},
+                    "same_geometry_as": "raw",
+                    "export": export,
+                }
+                output = parent / arm
+                output.mkdir(exist_ok=True)
+                path = output / "result.json"
+                if path.exists():
+                    if json.loads(path.read_text())["protocol"] != result["protocol"]:
+                        raise ValueError("Conflicting archived raw-equivalent drape")
+                else:
+                    record_json(path, result)
 
 
 def score(a):
