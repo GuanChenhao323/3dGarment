@@ -1,0 +1,64 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz,booktabs,array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\vspace{2mm}{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries Plain and gathered seam pilot}\par
+{\large Physical reference for the 180\,mm digital seam}\par
+Measure whether localized gathering produces a reproducible shape in cloth. The two conditions have the same receiving seam. One adds 25\,mm of cloth between two registration marks. This pilot uses original straight-strip templates and tests the physical seam effect; a full sleeve needs a separate experiment.
+
+\sect{Prepare four independent seams}
+Print page 2 at actual size on A4. Measure both scale bars with a ruler. Reprint if either differs from 50\,mm by more than 0.5\,mm. Trace four A pieces, two B pieces and two C pieces on the same preshrunk woven cotton. Align the arrows with the warp. Transfer stitch endpoints and both internal marks to the fabric. Cut the solid outer borders.
+
+\begin{tabular}{@{}llll@{}}
+\toprule Sample & Receiving piece & Other piece & Between marks before sewing\\
+\midrule 01 & A & B & 120 and 120\,mm\\
+02 & A & C & 120 and 145\,mm\\
+03 & A & C & 120 and 145\,mm\\
+04 & A & B & 120 and 120\,mm\\
+\bottomrule\end{tabular}
+
+\sect{Sew under the same conditions}
+Record fabric, grain, machine, thread, presser-foot setting and stitch length. Use the same settings for all four seams. Place right sides together with A below. Match both endpoints and both internal marks. On C distribute its extra length evenly between the internal marks by basting. Keep the two 30\,mm outer intervals flat on every specimen. Stitch along the dashed line using an 8\,mm allowance. Remove temporary gathering threads. Leave specimens unpressed.
+
+\sect{Record the physical outcome}
+Measure the mismatch at each transferred mark along the seam after sewing. Photograph each relaxed specimen on the same flat surface, with A on the same side, under the same light, with a millimetre scale in view. Take a second photograph at table height. Between the marks record the greatest visible rise of the upper fabric above the table from the side view. Record the same quantity on each outer interval. Keep the originals and record any rework, slippage or unreadable measurement.
+
+\begin{tabular}{@{}lccccc@{}}
+\toprule & \multicolumn{2}{c}{Mark mismatch (mm)} & \multicolumn{3}{c}{Maximum rise (mm)}\\
+Sample & First & Second & First outer & Middle & Last outer\\
+\midrule 01 & & & & &\\[2mm]02 & & & & &\\[2mm]03 & & & & &\\[2mm]04 & & & & &\\
+\bottomrule\end{tabular}
+
+Compare the middle rise across conditions against the spread between independently sewn repeats within each condition. Report all four measurements and both outer controls. Two repeats per condition support a feasibility check.
+\newpage
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)},x=1mm,y=1mm]
+\node[anchor=west,font=\LARGE\bfseries] at (12,283){Full-size seam templates};
+\node[anchor=west,font=\small] at (12,274){Solid border: cut. Dashed line: stitch. Crosses: transfer to fabric. Arrow: warp.};
+\foreach \x/\len/\second/\tag/\title in {15/180/150/A/Receiving strip,69/180/150/B/Plain strip,123/205/175/C/Gathered strip}{
+  \begin{scope}[shift={(\x,34)}]
+    \draw[line width=.45pt] (0,0) rectangle (44,\len+16);
+    \draw[dashed] (8,8)--(8,\len+8);
+    \foreach \dist in {0,30,\second,\len}{
+      \draw (5,\dist+8)--(11,\dist+8);
+      \draw (8,\dist+6)--(8,\dist+10);
+    }
+    \node[font=\Large\bfseries] at (28,33){\tag};
+    \node[rotate=90,font=\small] at (28,66){\title};
+    \draw[->] (26,99)--(26,136);
+    \node[anchor=north,font=\small] at (22,-2){\len\,mm seam};
+  \end{scope}
+}
+\draw[|-|] (16,14)--(66,14);
+\node[anchor=west,font=\small] at (69,14){50\,mm horizontal};
+\draw[|-|] (184,42)--(184,92);
+\node[rotate=90,font=\small] at (189,67){50\,mm vertical};
+\end{scope}
+\end{tikzpicture}
+\end{document}
