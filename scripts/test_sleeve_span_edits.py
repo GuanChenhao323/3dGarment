@@ -19,7 +19,9 @@ from sewable.gen.schema import constraints_text
 from transfer_sleeve_witnesses import cap_edges
 
 
-def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False):
+def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False, project=False):
+    if project and not chain:
+        raise ValueError("Neighbor projection requires the guarded chained editor")
     gid = row["id"]
     batch, name, sid = gid.split("__")
     bp = dataset / batch / name / sid / (sid + "_body_measurements.yaml")
@@ -78,8 +80,16 @@ def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False):
             if chain
             else ()
         ),
+        *([("projected_chain", None)] if project else []),
     ):
-        if anchor in ("guarded", "guarded_chain"):
+        if anchor == "projected_chain":
+            from project_cap_neighbors import project_neighbors
+
+            variants = {
+                task: {k: project_neighbors(raw, pat, caps) for k, pat in choices.items()}
+                for task, choices in candidates["guarded_chain"].items()
+            }
+        elif anchor in ("guarded", "guarded_chain"):
             preferred = "chain_cuff" if anchor == "guarded_chain" else "cuff_fraction"
             variants = {
                 task: {
@@ -95,6 +105,7 @@ def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False):
                 }
                 for task in ("repair", "edit")
             }
+            candidates[anchor] = variants
         else:
             variants = {
                 "repair": {
