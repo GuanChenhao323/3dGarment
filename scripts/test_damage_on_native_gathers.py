@@ -95,7 +95,8 @@ def trial(a, gid, info):
         for i in range(2):
             ds, sites = {}, []
             for key, spec in specs.items():
-                dest = spec.parent / str(i)
+                sim_root = getattr(a, "simulations", None)
+                dest = (sim_root / sid / condition / key if sim_root else spec.parent) / str(i)
                 f = dest / "result.json"
                 proto = {"id": gid, "condition": condition, "action": key, "repeat": i,
                          "spec": digest(spec), "config": digest(a.config)}
