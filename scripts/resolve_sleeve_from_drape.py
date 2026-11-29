@@ -72,6 +72,18 @@ def emit_edits(source, raw, caps, arm, keep, factor):
     return native_edges(source, repaired)[0], native_edges(source, edited)[0]
 
 
+def cad_outputs(source, arm, keep, factor, precision):
+    native = load_garmentcode(source)
+    raw = native if precision == "native" else decode(native)[0]
+    caps = list(cap_edges(canonical(native)).values())
+    repaired, edited = emit_edits(source, raw, caps, arm, keep, factor)
+    if precision == "native" and keep:
+        repaired = source
+        if factor == 1:
+            edited = source
+    return repaired, edited
+
+
 def run(a):
     suffix = "_specification.json"
     if not a.pattern.name.endswith(suffix):
@@ -118,13 +130,14 @@ def run(a):
               "changed_stitches": sorted(joins), "candidates": records, "quality": quality,
               "local_cost_mm": costs, "repair_minus_keep_mm": margin, "action": choice,
               "edit_factor": a.edit_factor, "coordinates": "millimetre-quantized incoming paper pattern"}
-    # Reserve the query identity before writing either CAD output.
-    save(a.out / "input.json", {k:result[k] for k in ("pattern", "measurements", "points", "candidates", "edit_factor")})
+    precision = getattr(a, "cad_precision", "printed")
+    identity = {k:result[k] for k in ("pattern", "measurements", "points", "candidates", "edit_factor")}
+    if precision == "native":
+        identity["cad_precision"] = precision
+        result["coordinates"] = "native incoming paper pattern"
+    save(a.out / "input.json", identity)
     if choice is not None:
-        native = load_garmentcode(source)
-        raw, _ = decode(native)
-        caps = list(cap_edges(canonical(native)).values())
-        repaired, edited = emit_edits(source, raw, caps, arm, choice == "keep", a.edit_factor)
+        repaired, edited = cad_outputs(source, arm, choice == "keep", a.edit_factor, precision)
         for name, pattern in (("repair", repaired), ("edit", edited)):
             path = a.out / name / a.pattern.name
             save(path, pattern)
@@ -140,6 +153,8 @@ if __name__ == "__main__":
     for name in ("keep-simulation", "repair-simulation", "config", "texture", "system-dir"):
         parser.add_argument("--" + name, type=lambda s: Path(s).resolve())
     parser.add_argument("--edit-factor", type=float, default=1.1)
+    parser.add_argument("--cad-precision", choices=("printed","native"), default="printed",
+                        help="Apply the selected action to printed coordinates or to the original native cut.")
     args = parser.parse_args()
     if bool(args.keep_simulation) != bool(args.repair_simulation):
         parser.error("Supply both existing candidate simulation records or neither")

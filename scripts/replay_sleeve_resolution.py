@@ -22,8 +22,8 @@ from sewable.gen.schema import constraints_text
 from transfer_sleeve_witnesses import cap_edges
 
 
-def grade(raw, cut, target, graph, caps, task, history):
-    ref, g = decode(target, constraints_text(target, graph))
+def grade(raw, cut, target, graph, caps, task, history, *, native_target=False):
+    ref, g = (target, graph) if native_target else decode(target, constraints_text(target, graph))
     keys = {pair(*k) for k in caps}
     initial, xyz, desired = [samples(q) for q in (raw, cut, ref)]
     move = np.linalg.norm(xyz - initial, axis=1)
