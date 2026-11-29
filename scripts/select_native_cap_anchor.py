@@ -112,6 +112,47 @@ def grade_motion(q, native, ref, initial, stationary, caps, guards):
             "cad": bool(length <= 3 and not lost and not moved)}
 
 
+def invert_forward(observed, caps, estimate, fraction):
+    """Adjust cap translations until repeating the inferred expansion reproduces the observation."""
+    def residual(q):
+        predicted = family(q, caps, 1.2, (fraction,))[fraction]
+        return np.array([
+            (observed.edge(s).start + observed.edge(s).end - predicted.edge(s).start - predicted.edge(s).end) / 2
+            for s, _ in caps
+        ])
+
+    q = estimate
+    diff = residual(q)
+    err = float(np.linalg.norm(diff, axis=1).max())
+    history = [err]
+    for _ in range(8):
+        if err <= 0.75:
+            break
+        for alpha in (1.0, 0.5, 0.25):
+            cand = q.copy()
+            for (s, _), delta in zip(caps, diff):
+                panel = cand.panels[s[0]]
+                ends = list(panel.endpoints[s[1]])
+                others = np.delete(panel.vertices, ends, axis=0)
+                aligned = np.any(np.abs(panel.vertices[ends, None] - others[None, :]) < 1e-7, axis=(0, 1))
+                shift = np.where(aligned, 0, alpha * delta)
+                panel.vertices[ends] += shift
+                for ctrl in panel.edges[s[1]].pts[1:-1]:
+                    ctrl += shift
+                panel.sync_edges()
+            new_diff = residual(cand)
+            new_err = float(np.linalg.norm(new_diff, axis=1).max())
+            if new_err < err - 1e-4:
+                q, diff, err = cand, new_diff, new_err
+                history.append(err)
+                break
+        else:
+            break
+    if any(abs(q.edge(s).length() - estimate.edge(s).length()) > 1e-6 for s, _ in caps):
+        raise ValueError("Forward inversion changed a cap length")
+    return q, history
+
+
 def trial(a, gid):
     sid = gid.split("__")[-1]
     src = a.dataset.joinpath(*gid.split("__"), sid + "_specification.json")
@@ -154,21 +195,40 @@ def trial(a, gid):
                     return round(sum(metrics[k].values()), 8), -fraction, isinstance(k, str)
                 methods["augmented"] = min(candidates, key=choose)
                 methods["restored_only"] = min(candidates[len(opts):], key=choose)
-            rows[f"{form}/{forward}"] = {"selection": methods, "costs": metrics, "truth": truth}
+            cycles = {}
+            if a.cycle:
+                for base in ("upper", "joint", "augmented"):
+                    key = methods[base]
+                    t = float(str(key).split("/")[-1])
+                    initial_cut = restored[t] if isinstance(key, str) else opts[t]
+                    tag = "cycle/" + str(key)
+                    if tag not in truth:
+                        q, trace = invert_forward(obs, caps, initial_cut, t)
+                        truth[tag] = grade_motion(q, native, ref, initial, stationary, caps, guards)
+                        cycles[tag] = trace
+                    methods[base + "_cycle"] = tag
+            rows[f"{form}/{forward}"] = {"selection": methods, "costs": metrics, "truth": truth, "cycles": cycles}
     return {"id": gid, "source": digest(src), "rows": rows}
 
 
 def run(a):
     roster = read(a.registration)
     ids = sorted(roster["rows" if a.prospective else "cases"], key=lambda g: hashlib.sha256(g.encode()).digest())
-    if a.prospective and (not a.exclude or any(set(ids) & set(read(f)["cases"]) for f in a.exclude)):
+    prior = set()
+    for f in a.exclude or ():
+        record = read(f)
+        prior.update(record["cases"] if "cases" in record else record["rows"])
+    if a.omit_registered:
+        ids = [gid for gid in ids if gid not in prior]
+    if a.prospective and (not a.exclude or not ids or set(ids) & prior):
         raise ValueError("Prospective cohort must be disjoint from earlier anchor studies")
     if not a.prospective and (not a.first or ids[:4] != read(a.first / "protocol.json")["ids"]):
         raise ValueError("Exploratory donors differ")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(a.out / "protocol.json", {"source": digest(Path(__file__)), "roster": digest(a.registration),
                 "exploratory": [] if a.prospective else ids[:4], "heldout": ids if a.prospective else ids[4:],
-                "restore": a.restore, "forward": [0, .5, 1],
+                "restore": a.restore, "cycle": a.cycle, "exclude": [digest(f) for f in a.exclude or ()],
+                "forward": [0, .5, 1],
                 "inverse": [0, .25, .5, .75, 1], "threshold_mm": 3, "tie": "upper"})
     summary = {}
     for idx, gid in enumerate(ids):
@@ -199,4 +259,9 @@ if __name__ == "__main__":
     p.add_argument("--exclude", type=Path, action="append")
     p.add_argument("--prospective", action="store_true")
     p.add_argument("--restore", action="store_true")
-    run(p.parse_args())
+    p.add_argument("--cycle", action="store_true")
+    p.add_argument("--omit-registered", action="store_true")
+    a = p.parse_args()
+    if a.cycle and not a.restore or a.omit_registered and not a.prospective:
+        p.error("Cycle refinement needs --restore; omitting registered donors needs --prospective")
+    run(a)
