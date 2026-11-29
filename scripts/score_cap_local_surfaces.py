@@ -77,11 +77,8 @@ def cap_sites(mesh, sid, spec, ids=None):
     return vertices[[bool(s) for s in labels]], digest(path)
 
 
-def trial(a, gid, case):
+def case_geometry(a, gid, case):
     sid = gid.split("__")[-1]
-    baseline = read(a.global_scores / (sid + ".json"))
-    if baseline["id"] != gid:
-        raise ValueError("Changed surface control")
     meshes, points, sites, hashes = {}, {}, {}, {}
     chosen = None
     if a.infer_joins:
@@ -115,6 +112,14 @@ def trial(a, gid, case):
                     raise ValueError("Unverified candidate pattern")
                 if chosen is None or chosen:
                     sites[k], hashes[k] = cap_sites(mesh, sid, spec, chosen)
+    return meshes, points, sites, hashes, chosen
+
+
+def trial(a, gid, case):
+    baseline = read(a.global_scores / (gid.split("__")[-1] + ".json"))
+    if baseline["id"] != gid:
+        raise ValueError("Changed surface control")
+    meshes, points, sites, hashes, chosen = case_geometry(a, gid, case)
     rows = {}
     for j in range(2):
         actions = ["keep" + str(j), "repair" + str(j)]

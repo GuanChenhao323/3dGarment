@@ -10,6 +10,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from trace_factor_repair_transfer import paired_ratio
 
 
+def test_common_alignment_recovers_translation_without_edited_region():
+    scan = pytest.importorskip("test_cap_scan_translation")
+    from scipy.spatial import cKDTree
+
+    xyz = np.array(
+        [[x, y, z] for x in (150, 180, 210) for y in (0, 30, 60) for z in (0, 30, 60)],
+        dtype=float,
+    )
+    changed = np.array([[0.0, 0.0, 0.0]])
+    keep, repair = (cKDTree(np.vstack((xyz, changed + t))) for t in (-2, 2))
+    displacement = np.array([3.0, 0.0, -2.0])
+    observed = np.vstack((xyz, changed + 8)) + displacement
+    assert np.allclose(
+        scan.align_translation(observed, cKDTree(changed), [keep, repair]),
+        -displacement,
+    )
+
+
 def test_local_region_excludes_a_cross_half_torso_join(tmp_path, monkeypatch):
     local = pytest.importorskip("score_cap_local_surfaces")
     pairs = [
