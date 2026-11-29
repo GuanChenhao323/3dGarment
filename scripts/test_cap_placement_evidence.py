@@ -1,0 +1,169 @@
+"""Classify opposite intents on matched flat cuts using the placed sleeve and torso openings."""
+
+import argparse
+import copy
+import hashlib
+import json
+import random
+from pathlib import Path
+
+import numpy as np
+import yaml
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from localize_sleeve_damage import digest
+from prepare_recovered_drapes import record_json
+from probe_program_cap_ambiguity import canonical
+from sewable.core.pattern import panel_point_3d
+from sewable.gen.schema import text_to_pattern
+from sewable.harvest.reinstantiate import harvest_design
+from transfer_sleeve_witnesses import cap_edges
+
+
+def alignment(geo):
+    pat, _, issues = text_to_pattern(
+        '{"constraints":[],"quantities":[]}', geometry_text=json.dumps(geo)
+    )
+    if pat is None:
+        raise ValueError(issues)
+    refs = cap_edges(geo)
+    boxes = []
+    for member in (0, 1):
+        coords = []
+        for half in ("f", "b"):
+            name, idx = refs["left", half][member]
+            edge = pat.panels[name].edges[idx]
+            coords.extend(
+                panel_point_3d(pat.panels[name], edge.point(t))
+                for t in np.linspace(0, 1, 33)
+            )
+        pts = np.asarray(coords)
+        center = (pts.min(axis=0) + pts.max(axis=0)) / 2
+        center[1] = pts[:, 1].max()
+        boxes.append(center)
+    return boxes[0] - boxes[1]
+
+
+def observe(row, data):
+    gid = row["id"]
+    batch, body, sid = gid.split("__")
+    folder = data / batch / body / sid
+    params, bp = [
+        folder / (sid + s) for s in ("_design_params.yaml", "_body_measurements.yaml")
+    ]
+    if [digest(params), digest(bp)] != row["inputs"]:
+        raise ValueError("Different drafting inputs")
+
+    def draft(value):
+        seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
+        random.seed(seed)
+        np.random.seed(seed)
+        d = yaml.safe_load(params.read_text())["design"]
+        for part in (d, d["left"]):
+            part["sleeve"]["connect_ruffle"]["v"] = value
+        p, _ = harvest_design(
+            d, bp, name=sid, pygarment="pygarment", fill_uncovered=False
+        )
+        return p
+
+    plain, positive = draft(1.0), draft(1.2)
+    negative = plain.copy()
+    for e in cap_edges(canonical(positive)).values():
+        name = e[0][0]
+        negative.panels[name] = positive.panels[name].copy()
+        negative.panels[name].placement = copy.deepcopy(plain.panels[name].placement)
+    if canonical(positive, False) != canonical(negative, False):
+        raise ValueError("Flat observations no longer identical")
+    return {
+        k: alignment(canonical(p)).tolist()
+        for k, p in (("gather", positive), ("error", negative))
+    }
+
+
+def collect(folder, data, out):
+    members = {}
+    for p in sorted(folder.glob("rand*.json")):
+        row = json.loads(p.read_text())
+        if not any(
+            r["condition"] == "bilateral"
+            and r["mask"] == "all_caps"
+            and r["same_flat_input"]
+            for r in row["cases"]
+        ):
+            continue
+        path = out / p.name
+        if not path.exists():
+            record_json(path, {"id": row["id"], "observations": observe(row, data)})
+        result = json.loads(path.read_text())
+        if result["id"] != row["id"]:
+            raise ValueError("Changed design")
+        members[result["id"]] = result["observations"]
+    expected = json.loads((folder / "summary.json").read_text())["groups"][
+        "bilateral/all_caps"
+    ]["same_flat_input"]
+    if len(members) != expected:
+        raise ValueError("Incomplete exact collisions")
+    return members
+
+
+def run(a):
+    a.out.mkdir(exist_ok=True, parents=True)
+    record_json(
+        a.out / "protocol.json",
+        {
+            "source": digest(Path(__file__)),
+            "training": digest(a.training / "summary.json"),
+            "confirmation": digest(a.confirmation / "summary.json"),
+            "endpoint": "both classes correct per exact bilateral flat-input pair; three placed bounding-box offsets, unit L2 logistic classifier",
+            "translation_noise_mm": [0, 2, 5, 10],
+            "noise_repeats": 128,
+        },
+    )
+    train = collect(a.training, a.dataset, a.out)
+    model = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, random_state=323))
+
+    def stack(rows):
+        return np.asarray([[r["gather"], r["error"]] for r in rows.values()])
+
+    model.fit(stack(train).reshape(-1, 3), np.tile([1, 0], len(train)))
+    scale, logit = model.steps[0][1], model.steps[1][1]
+    record_json(
+        a.out / "model.json",
+        {
+            "ids": sorted(train),
+            "center": scale.mean_.tolist(),
+            "scale": scale.scale_.tolist(),
+            "weights": logit.coef_.tolist(),
+            "bias": logit.intercept_.tolist(),
+        },
+    )
+    test = collect(a.confirmation, a.dataset, a.out)
+    if set(test) & set(train):
+        raise ValueError("Training overlap")
+    x = stack(test)
+    y = model.predict(x.reshape(-1, 3)).reshape(-1, 2)
+    summary = {
+        "designs": len(test),
+        "positive_correct": int(y[:, 0].sum()),
+        "negative_correct": int((1 - y[:, 1]).sum()),
+        "both": int((y[:, 0] > y[:, 1]).sum()),
+        "rows": dict(zip(test, y.tolist())),
+    }
+    rng = np.random.default_rng(323)
+    noise = rng.normal(size=(128, len(x), 1, 3))
+    for sd in (0, 2, 5, 10):
+        obs = x[None, :, :, :] + sd * noise
+        pred = model.predict(obs.reshape(-1, 3)).reshape(128, len(x), 2)
+        summary[f"mean_both_fraction_{sd}mm"] = float(
+            (pred[:, :, 0] > pred[:, :, 1]).mean()
+        )
+    record_json(a.out / "test.json", summary)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ("training", "confirmation", "dataset", "out"):
+        p.add_argument("--" + k, type=Path, required=True)
+    run(p.parse_args())
