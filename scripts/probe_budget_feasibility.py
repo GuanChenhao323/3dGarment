@@ -30,6 +30,11 @@ def probe(record, prediction, budget, rule):
     require_topology(reference, p)
     cfg = SolverConfig(max_move_mm=budget, move_budget="fail")
     original = solve(p, graph, cfg)
+    return probe_pattern(p, graph, oracle, cfg, original)
+
+
+def probe_pattern(p, graph, oracle, cfg, original):
+    budget = cfg.max_move_mm
     if original.reason != "moved_too_much":
         raise ValueError(f"Original budget rejection did not reproduce: {original.reason}")
     prob = Problem(p, graph, cfg.replace(eliminate_mirror=False))

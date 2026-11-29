@@ -68,3 +68,46 @@ def test_sleeve_amount_uses_only_other_half_of_same_sleeve():
         answer = sleeve_halves(geometry, labels)
         assert answer["sleeve_half_geometry"][target] == 1.5
         assert answer["sleeve_half_prediction"][target] == 1.49
+
+
+def test_gather_transfer_requires_two_mapped_edges_and_respects_direction():
+    from propagate_mirrored_gather import mirrored_edges, propagate
+    from sewable.core import Constraint, ConstraintGraph
+    from sewable.solver.fixtures import mirror_case
+
+    pattern, support = mirror_case()
+    edges = mirrored_edges(pattern, support)
+    left = [e for e in sorted(edges) if e[0] == "front"]
+    target = tuple(left[:2])
+    peer = tuple(edges[e] for e in target)
+    assert all(edges[b] == a for a, b in zip(target, peer, strict=True))
+    graph = ConstraintGraph()
+    graph.add(Constraint("gather", {"a": peer[0], "b": peer[1], "r": 1.2}, "predicted"))
+    revised, change = propagate(pattern, support, graph, target, 1.4)
+    assert change["old"] == graph.by_type("gather")[0].args["r"] == 1.2
+    assert revised.by_type("gather")[0].args["r"] == 1.4
+    assert propagate(pattern, support, graph, target[::-1], 1.4)[1] is None
+    assert propagate(pattern, ConstraintGraph(), graph, target, 1.4)[1] is None
+
+
+def test_corroborated_sleeve_uses_independent_seams_and_rejects_disagreement():
+    from repair_with_contextual_amounts import corroborated_sleeve
+
+    stitches = []
+    declared = []
+    for side, half, ratio in (
+        ("left", "f", 1.7),
+        ("left", "b", 1.5),
+        ("right", "f", 1.7),
+        ("right", "b", 1.5),
+    ):
+        a, b = [side + "_sleeve_" + half, 0], [side + "_" + half + "torso", 0]
+        stitches.append([a, b, False, 100 * ratio, 100])
+        declared.append(["gather", a, b, ratio])
+    labels = relations(json.dumps({"constraints": declared}))
+    target = (("left_sleeve_f", 0), ("left_ftorso", 0))
+    assert corroborated_sleeve({"stitches": stitches}, labels)[target] == 1.5
+    stitches[0][3] = 250
+    assert corroborated_sleeve({"stitches": stitches}, labels)[target] == 1.5
+    stitches[3][3] = 170
+    assert target not in corroborated_sleeve({"stitches": stitches}, labels)

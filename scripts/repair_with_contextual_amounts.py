@@ -83,6 +83,36 @@ def sleeve_halves(geo, labels):
     return updates
 
 
+def corroborated_sleeve(geo, labels):
+    """Support the opposite-side estimate with a separately sewn half of the target sleeve."""
+    local = sleeve_halves(geo, labels)["sleeve_half_geometry"]
+    lengths = oriented_lengths(geo)
+    peers = counterparts(lengths)
+    updates = {}
+    for target, same_side in local.items():
+        peer = peers.get(target)
+        if peer is None:
+            continue
+        dc = labels.get(pair(*peer), [])
+        if len(dc) != 1 or dc[0][:3] != ["gather", list(peer[0]), list(peer[1])]:
+            continue
+        la, lb = lengths[peer]
+        if min(la, lb) <= 0:
+            continue
+        # Both tests are in sewn millimetres at the scale of the opposite seam.
+        direct = la / lb
+        matching = [
+            v
+            for v in (direct, local.get(peer))
+            if v is not None
+            and v >= 1 + GATHER_MIN
+            and abs(lb * v / same_side - lb) <= 3
+        ]
+        if matching:
+            updates[target] = round(float(np.median([same_side, *matching])), 4)
+    return updates
+
+
 def bilateral(geo, labels, models):
     lengths = oriented_lengths(geo)
     peers = counterparts(lengths)

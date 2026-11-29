@@ -39,6 +39,9 @@ def run(a):
     ids = {s["id"] + ":geo2con" for s in cases}
     damaged, pred = (selected_rows(p, None, ids) for p in (a.damaged, a.predictions))
     results = []
+    diagnostics = []
+    mirrored = []
+    predicted_trials = []
     if any((a.drape_case, a.drape_out, a.donor)):
         if not all((a.drape_case, a.drape_out, a.donor)) or a.drape_case not in {
             s["id"] for s in cases
@@ -137,6 +140,123 @@ def run(a):
                         error = repr(exc)
                     if scope == "original" and edit != arm.get("edit", []):
                         raise ValueError("Frozen common-graph edit replay differs")
+                    if (
+                        a.mirror_trials
+                        and name == method
+                        and scope == "target"
+                        and error is None
+                    ):
+                        from propagate_mirrored_gather import propagate
+
+                        observed = relations(json.dumps(revised)).get(k, [])
+                        _, predicted = decode(text, r["geometry_text"])
+                        for label, support in (
+                            ("edit_graph", eg),
+                            ("predicted", predicted),
+                        ):
+                            new_graph, change = eg, None
+                            if len(observed) == 1 and observed[0][0] == "gather":
+                                edge = tuple(map(tuple, observed[0][1:3]))
+                                if edge in updates:
+                                    new_graph, change = propagate(
+                                        pattern, support, eg, edge, observed[0][3]
+                                    )
+                            updated = (
+                                grade_edit(
+                                    pattern, new_graph, oracle, raw, case, decl[3]
+                                )
+                                if change
+                                else edit
+                            )
+                            mirrored.append(
+                                {
+                                    "id": gid,
+                                    "method": method,
+                                    "support": label,
+                                    "change": change,
+                                    "original": edit,
+                                    "edit": updated,
+                                }
+                            )
+                        if a.predicted_trials:
+                            from diagnose_propagated_edit import diagnose
+                            from propagate_mirrored_gather import propagate_sleeve_cap
+
+                            _, target_graph = decode(
+                                json.dumps(revised), r["geometry_text"]
+                            )
+                            for route, template in (
+                                ("base", predicted),
+                                ("target_only", target_graph),
+                                ("mirrored", target_graph),
+                                ("sleeve_cap", target_graph),
+                                ("mirrored_sleeve_cap", target_graph),
+                            ):
+                                edited, change = template, None
+                                if (
+                                    route
+                                    in ("mirrored", "sleeve_cap", "mirrored_sleeve_cap")
+                                    and len(observed) == 1
+                                    and observed[0][0] == "gather"
+                                ):
+                                    edge = tuple(map(tuple, observed[0][1:3]))
+                                    if edge in updates:
+                                        if route == "mirrored":
+                                            edited, change = propagate(
+                                                pattern,
+                                                predicted,
+                                                template,
+                                                edge,
+                                                observed[0][3],
+                                            )
+                                        else:
+                                            edited, change = propagate_sleeve_cap(
+                                                pattern,
+                                                predicted,
+                                                template,
+                                                edge,
+                                                observed[0][3],
+                                                route == "mirrored_sleeve_cap",
+                                            )
+                                grades = grade_edit(
+                                    pattern, edited, oracle, raw, case, decl[3]
+                                )
+                                attempts = diagnose(
+                                    pattern,
+                                    edited,
+                                    oracle,
+                                    raw,
+                                    case,
+                                    decl[3],
+                                    grades,
+                                    frozen_only=True,
+                                    budget_retry=True,
+                                )
+                                predicted_trials.append(
+                                    {
+                                        "id": gid,
+                                        "method": method,
+                                        "route": route,
+                                        "change": change,
+                                        "trials": attempts,
+                                    }
+                                )
+                    if (
+                        a.diagnostics
+                        and method == name == "quieter_peer"
+                        and scope == "target"
+                        and error is None
+                    ):
+                        from diagnose_propagated_edit import diagnose
+
+                        diagnostics.append(
+                            {
+                                "id": gid,
+                                "trials": diagnose(
+                                    pattern, eg, oracle, raw, case, decl[3], edit
+                                ),
+                            }
+                        )
                     results.append(
                         {
                             "id": gid,
@@ -153,6 +273,12 @@ def run(a):
                         }
                     )
     record_json(a.out, {"designs": len(cases), "trials": results})
+    if a.diagnostics:
+        record_json(a.diagnostics, json.loads(json.dumps(diagnostics)))
+    if a.mirror_trials:
+        record_json(a.mirror_trials, mirrored)
+    if a.predicted_trials:
+        record_json(a.predicted_trials, json.loads(json.dumps(predicted_trials)))
 
 
 if __name__ == "__main__":
@@ -162,4 +288,10 @@ if __name__ == "__main__":
     p.add_argument("--drape-case")
     p.add_argument("--drape-out", type=Path)
     p.add_argument("--donor", type=Path)
-    run(p.parse_args())
+    p.add_argument("--diagnostics", type=Path)
+    p.add_argument("--mirror-trials", type=Path)
+    p.add_argument("--predicted-trials", type=Path)
+    a = p.parse_args()
+    if a.predicted_trials and not a.mirror_trials:
+        p.error("--predicted-trials requires --mirror-trials")
+    run(a)
