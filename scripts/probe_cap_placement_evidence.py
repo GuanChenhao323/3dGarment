@@ -55,7 +55,7 @@ def native_draft(row, data, factor, pose_delta=0):
     if [digest(params), digest(bp)] != row["inputs"]:
         raise ValueError("Different drafting inputs")
 
-    seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
+    seed = int(hashlib.sha256(row.get("seed_id", gid).encode()).hexdigest()[:8], 16)
     random.seed(seed)
     np.random.seed(seed)
     d = yaml.safe_load(params.read_text())["design"]
