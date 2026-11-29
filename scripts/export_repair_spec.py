@@ -14,6 +14,10 @@ from sewable.gen.schema import schema_violations, text_to_pattern
 from sewable.solver import SolverConfig, accepted, solve
 
 
+class NonrepresentableBezier(ValueError):
+    """Relative control coordinates cannot describe this absolute curve."""
+
+
 def encode_curvature(edge, unit, original=None):
     if edge.kind == "line":
         return None
@@ -26,7 +30,7 @@ def encode_curvature(edge, unit, original=None):
     denom = np.dot(delta, delta)
     if denom == 0:
         if any(not np.array_equal(pt, edge.start) for pt in edge.pts[1:-1]):
-            raise ValueError("A zero chord cannot encode a displaced relative control point")
+            raise NonrepresentableBezier("A zero chord cannot encode a displaced relative control point")
         # Every finite relative control maps to this single point. Keep the author's parameters.
         if isinstance(original, (list, tuple)) and edge.kind == "quadratic":
             return original

@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from edit_matched_cap_intents import read
-from export_repair_spec import native_edges
+from export_repair_spec import NonrepresentableBezier, native_edges
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_cap_anchor_ambiguity import infer_preimages, max_difference, replay_difference
@@ -29,7 +29,11 @@ def case(gid, data, out, expected_hash):
     result = {}
     for t, observation in family(native, caps, 1.2, (0, 1)).items():
         inferred = infer_preimages(observation, caps)[t]
-        encoded = native_edges(source, inferred)[0]
+        try:
+            encoded = native_edges(source, inferred)[0]
+        except NonrepresentableBezier as e:
+            result[str(t)] = {"witness": False, "native_export_failure": str(e)}
+            continue
         alt = load_garmentcode(encoded)
         replay = family(alt, caps, 1.2, [t])[t]
         err = replay_difference(observation, replay)
