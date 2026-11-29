@@ -39,6 +39,14 @@ def trial(row, data, previous):
     raw, _ = decode(damaged)
     caps = list(cap_edges(canonical(gathered)).values())
     initial = samples(raw)
+    locations = [(name, edge, t) for name in sorted(raw.panels)
+                 for edge in range(len(raw.panels[name].edges)) for t in (0, .25, .5, .75)]
+    adjacent = set()
+    for (name, cap), _ in caps:
+        endpoints = raw.panels[name].endpoints
+        adjacent.update((name, j) for j, ends in enumerate(endpoints)
+                        if set(ends).intersection(endpoints[cap]))
+    region = np.array([(name, edge) in adjacent for name, edge, _ in locations])
     totals = {}
     for history, incoming, repair, edit_ratio, keep in (
         ("gather", gathered, gathered, 1.2 * 1.1, True),
@@ -79,9 +87,17 @@ def trial(row, data, previous):
                     "quantization_hidden_motion_mm": [[int(i), float(np.linalg.norm(native_delta[i])),
                                                         float(np.linalg.norm(delta[i]))] for i in hidden],
                 }
+                if "inverse_anchor" in previous:
+                    native_move = np.linalg.norm(native_delta, axis=1)
+                    residual = np.linalg.norm(delta - native_delta, axis=1)
+                    small = region & (native_move <= 1)
+                    totals[f"{method}/{task}/{history}"]["sleeve"] = {
+                        "points": int(region.sum()), "mean_error_mm": float(residual[region].mean()),
+                        "max_error_mm": float(residual[region].max()), "small_moves": int(small.sum()),
+                        "over_1mm_error_small_moves": int(np.sum(small & (residual > 1))),
+                        "max_error_location": locations[np.flatnonzero(region)[np.argmax(residual[region])]],
+                    }
                 if method in ("inverse_anchor", "guarded_inverse"):
-                    locations = [(name, edge, t) for name in sorted(raw.panels)
-                                 for edge in range(len(raw.panels[name].edges)) for t in (0, .25, .5, .75)]
                     totals[f"{method}/{task}/{history}"]["native_violations"] = [
                         {"location": locations[i], "candidate_mm": float(np.linalg.norm(delta[i])),
                          "reference_mm": float(np.linalg.norm(native_delta[i]))}
