@@ -10,9 +10,22 @@ from prepare_recovered_drapes import record_json
 from trace_sparse_repairs import by_id
 
 
-def register(train, valid, previous):
+def register(train, valid, previous, excluded_rosters=(), experiment="shape"):
     excluded = {r["design_id"] for r in by_id(previous).values()}
     excluded.update(r["design_id"] for r in by_id(valid, 500).values())
+    reserved = {
+        gid for path in excluded_rosters for gid in json.loads(path.read_text())["ids"]
+    }
+    if reserved:
+        with valid.open() as f:
+            found = {
+                r["id"]: r["design_id"]
+                for r in map(json.loads, f)
+                if r["id"] in reserved
+            }
+        if found.keys() != reserved or len(set(found.values())) != len(reserved):
+            raise ValueError("Unrecognized or duplicate design in reserved roster")
+        excluded.update(found.values())
     training = set()
     digest = hashlib.sha256()
     with train.open("rb") as f:
@@ -52,6 +65,59 @@ def register(train, valid, previous):
             "attributed sewn neighbor",
             "shuffled opposite-panel training pairs",
         ],
+        **(
+            {
+                "excluded_rosters_sha256": [
+                    hashlib.sha256(path.read_bytes()).hexdigest()
+                    for path in excluded_rosters
+                ],
+            }
+            if excluded_rosters
+            else {}
+        ),
+        **(
+            {
+                "primary": "Directed ease-to-gather changes supported by both possible restored edge lengths",
+                "preservation": "Promoted non-gathers on clean, sparse and broad views",
+                "baselines": [
+                    "observed length",
+                    "one-sided agreement",
+                    "two-sided agreement",
+                ],
+            }
+            if experiment == "contextual"
+            else {}
+        ),
+        **(
+            {
+                "primary": "Directed gather recovery and false promotions among observed ease seams in the frozen borderline ratio band",
+                "preservation": "Clean-view gains and losses under the same operator decision",
+                "baselines": [
+                    "unchanged length rule",
+                    "two-edge agreement",
+                    "unanimous topology",
+                    "unanimous masked neighbors",
+                ],
+                "comparison": "Compare each operator prior alone and intersected with two-edge agreement. Use at least 15 distinct clean training designs. Use median donor factor for each prior alone.",
+            }
+            if experiment in ("operator", "transfer")
+            else {}
+        ),
+        **(
+            {
+                "primary": "Compare named topology with anonymous structural gather votes on all borderline observed ease seams",
+                "transfer": "Three rounds of typed boundary and stitch adjacency. Require 15 distinct unanimous training designs. Exclude all donors with the query's anonymous whole-garment fingerprint in the transfer arm.",
+                "endpoints": [
+                    "coverage",
+                    "correct direction",
+                    "false gather",
+                    "graded gains and losses",
+                    "garment-paired interval",
+                ],
+            }
+            if experiment == "transfer"
+            else {}
+        ),
     }
 
 
@@ -59,5 +125,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("train", "valid", "previous", "out"):
         p.add_argument("--" + key, type=Path, required=True)
+    p.add_argument("--exclude-roster", type=Path, action="append", default=[])
+    p.add_argument(
+        "--experiment",
+        choices=("shape", "contextual", "operator", "transfer"),
+        default="shape",
+    )
     a = p.parse_args()
-    record_json(a.out, register(a.train, a.valid, a.previous))
+    record_json(
+        a.out, register(a.train, a.valid, a.previous, a.exclude_roster, a.experiment)
+    )

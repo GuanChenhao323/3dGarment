@@ -4,6 +4,72 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
+
+
+def test_operator_neighbors_hide_both_lengths_and_retain_distance_ties(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from audit_contextual_operator_support import donors
+
+    x = np.array([[4, 10, 100], [5, 12, 102], [5, 10, 999], [6, 10, 100]])
+    for y in ([4, 12, 102], [4, 500, 1000]):
+        np.testing.assert_array_equal(donors(x, np.array(y), (1, 2), 2), [1, 1, 1, 0])
+
+
+def test_structural_witness_is_invariant_to_identifier_and_loop_order(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from transfer_seam_topology import fingerprint, layout, seam_role
+
+    def obj(a, b, rotate):
+        parts = []
+        for name, types in ((a, ["line", "quad", "line"]), (b, ["line"] * 4)):
+            kinds = types[rotate:] + types[:rotate]
+            parts.append(
+                {
+                    "name": name,
+                    "verts": [[0, 0]] * len(kinds),
+                    "edges": [[k] for k in kinds],
+                }
+            )
+        i, j = (1 - rotate) % 3, -rotate % 4
+        return {
+            "panels": parts[::-1] if rotate else parts,
+            "stitches": [[[a, i], [b, j], 1, 110, 100]],
+        }, ((a, i), (b, j))
+
+    x, ex = obj("skirt", "waist", 0)
+    y, ey = obj("z", "a", 1)
+    h, cx = fingerprint(layout(x))
+    g, cy = fingerprint(layout(y))
+    assert h == g and [cx[e] for e in ex] == [cy[e] for e in ey]
+    assert seam_role(cx, ex) == seam_role(cy, ey[::-1])
+    y["stitches"] = []
+    assert fingerprint(layout(y))[0] != h
+
+
+def test_transition_checks_the_unreplaced_side(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from evaluate_contextual_seam_lengths import stable_transition
+
+    short, long = ["p", 0], ["q", 0]
+    ref = ["ease", long, short, 0.077]
+    obs = np.array([84.1, 90.6])
+    pred = np.array([81.84, 90.6])
+    args = ([short, long], obs, pred, [-2.19, -4.99], [True, False], ref)
+    single, _ = stable_transition(*args, "replaced")
+    joint, info = stable_transition(*args, "both")
+    assert single[0] == "gather" and joint == ref
+    assert info["ratio_range"][0] < 1.10 < info["ratio_range"][1]
+    accepted, info = stable_transition(
+        [short, long],
+        np.array([391.4, 426.0]),
+        np.array([391.4, 432.97]),
+        [0, 5.21],
+        [False, True],
+        ref,
+        "both",
+    )
+    assert accepted[0] == "gather" and info["ratio_range"][0] > 1.10
 
 
 def test_hidden_lengths_ignore_both_observed_target_values(monkeypatch):
@@ -107,3 +173,17 @@ def test_registered_generator_confirmation_counts_abstentions(monkeypatch):
             "lost": 0,
             "false_promotions": 0,
         }
+        subset = root / "subset"
+        subset.mkdir()
+        sub = SimpleNamespace(**{**vars(args), "out": subset, "superset": root})
+        proposal = json.loads(sub.evidence.read_text())
+        proposal["changes"] = proposal["changes"][:1]
+        sub.evidence.write_text(json.dumps(proposal))
+        register(sub)
+        score(sub)
+        assert json.loads((subset / "score.json").read_text())["counts"]["gained"] == 1
+        modified = json.loads((subset / "protocol.json").read_text())
+        modified["proposals"]["a"][0]["after"][3] += 0.01
+        (subset / "protocol.json").write_text(json.dumps(modified))
+        with pytest.raises(ValueError, match="outside"):
+            score(sub)

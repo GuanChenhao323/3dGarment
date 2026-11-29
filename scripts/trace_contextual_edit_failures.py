@@ -48,7 +48,10 @@ def run(a):
     bands = training_bands(a.bands, "keyed")
     confirmed = json.loads(a.corroborated.read_text())["changes"]
     output, selected = [], []
-    for change in json.loads(a.proposals.read_text())["changes"]:
+    changes = json.loads(a.proposals.read_text())["changes"]
+    if a.one_seam_per_garment:
+        changes.sort(key=lambda c: (c["id"], pair(*c["edges"])))
+    for change in changes:
         gid = change["id"]
         row, raw = inputs[gid], original[gid]["text"]
         geom = row["geometry_text"]
@@ -62,9 +65,22 @@ def run(a):
         start, repair_info = repair(geom, raw, "model", model, bands)
         long, short = map(tuple, change["after"][1:3])
         graph = json.loads(raw)
-        (slot,) = [
-            i for i, c in enumerate(graph["constraints"]) if c == change["before"]
-        ]
+        if a.ablate_target:
+            # Keep the generated repair and every other edit declaration fixed.
+            (slot,) = [
+                i
+                for i, c in enumerate(graph["constraints"])
+                if c[0] in ("seam_equal", "ease", "gather")
+                and pair(*c[1:3]) == pair(long, short)
+            ]
+            generated = graph["constraints"][slot]
+            graph["constraints"][slot] = change["before"]
+            original_edit = json.dumps(graph)
+        else:
+            (slot,) = [
+                i for i, c in enumerate(graph["constraints"]) if c == change["before"]
+            ]
+            original_edit = raw
         graph["constraints"][slot] = change["after"]
         result = {
             "id": gid,
@@ -76,14 +92,22 @@ def run(a):
             "variants": {},
         }
         patterns = {}
-        arms = [("original", raw), ("promotion", json.dumps(graph))]
-        if a.export:
+        arms = [("original", original_edit), ("promotion", json.dumps(graph))]
+        if a.ablate_target:
+            result["generated_relation"] = generated
+            arms.append(("generator", raw))
+        if a.diagnose:
+            arms.append(("program_on_repair", truth))
+        if a.export or a.diagnose:
             arms.append(("reference", truth))
         for name, text in arms:
             trial = {}
             for delta in (0, 5):
                 if name == "reference":
                     seed, g = decode(text, clean[gid]["geometry_text"])
+                elif name == "program_on_repair":
+                    _, g = decode(text, geom)
+                    seed = start
                 else:
                     _, g = decode(
                         json.dumps(full_prediction(text, obj["stitches"], "model")),
@@ -97,10 +121,23 @@ def run(a):
                     oracle,
                     dimension("observed_short_dimension", short, target),
                     None,
+                    diagnose=a.diagnose,
                 )
                 trial[str(delta)] = {
                     **state(p, oracle, short, long),
                     "accepted": meta["accepted"],
+                    **(
+                        {
+                            k: meta[k]
+                            for k in (
+                                "solver_reason",
+                                "exceeded_move_budget",
+                                "unsolvable",
+                            )
+                        }
+                        if a.diagnose
+                        else {}
+                    ),
                     "budget_mm": meta["budget_mm"],
                     "dimension_error_mm": p.edge(short).length() - target,
                 }
@@ -115,6 +152,12 @@ def run(a):
         ):
             stable = gid.split(":")[0]
             if stable in selected:
+                if a.one_seam_per_garment:
+                    result["export"] = (
+                        "another accepted seam was selected in canonical edge order"
+                    )
+                    output.append(result)
+                    continue
                 raise ValueError("Multiple selected seam requests on one garment")
             selected.append(stable)
             batch, body, sid = stable.split("__")
@@ -170,6 +213,21 @@ if __name__ == "__main__":
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--export", type=Path)
     p.add_argument("--dataset", type=Path)
+    p.add_argument(
+        "--diagnose",
+        action="store_true",
+        help="Compare the same absolute request with program labels on the repaired and clean outlines and record solver rejection reasons.",
+    )
+    p.add_argument(
+        "--one-seam-per-garment",
+        action="store_true",
+        help="Export the first eligible seam in canonical order and score every request in 2D.",
+    )
+    p.add_argument(
+        "--ablate-target",
+        action="store_true",
+        help="Replace only the target edit relation by its geometric or transferred prediction; also evaluate the unmodified generator.",
+    )
     args = p.parse_args()
     if bool(args.export) != bool(args.dataset):
         p.error("Supply native dataset and export directory together")

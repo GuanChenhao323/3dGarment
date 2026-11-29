@@ -5,7 +5,7 @@ import hashlib
 import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from itertools import islice
+from itertools import islice, product
 from pathlib import Path
 
 import numpy as np
@@ -192,6 +192,68 @@ def agreed_promotion(original, updated, raw):
     )
 
 
+def stable_transition(
+    edges, observed, restored, shape_shift_mm, replaced, original, mode, witnesses=None
+):
+    """Check whether both edge-length proposals imply the same directed change."""
+    raw = length_relation(*edges, *observed)
+    proposed = length_relation(*edges, *restored)
+    if (
+        original is None
+        or original[:3] != raw[:3]
+        or {original[0], proposed[0]} != {"ease", "gather"}
+        or original[1:3] != proposed[1:3]
+    ):
+        return original, None
+    shape = np.asarray(observed, dtype=float) + np.asarray(shape_shift_mm, dtype=float)
+    if mode == "replaced":
+        shape = np.where(replaced, shape, restored)
+    lo, hi = np.minimum(shape, restored), np.maximum(shape, restored)
+    if witnesses:
+        for i, w in enumerate(witnesses):
+            if w:
+                lo[i] = min(lo[i], w["range_mm"][0])
+                hi[i] = max(hi[i], w["range_mm"][1])
+    if np.min(lo) <= 0:
+        return original, None
+    corners = list(product(*zip(lo, hi, strict=True)))
+    long_side = edges.index(proposed[1])
+    ratios = [v[long_side] / v[1 - long_side] for v in corners]
+    stable = all(length_relation(*edges, *v)[:3] == proposed[:3] for v in corners)
+    return (proposed if stable else original), {
+        "lower_mm": lo.tolist(),
+        "upper_mm": hi.tolist(),
+        "ratio_range": [min(ratios), max(ratios)],
+        "stable": stable,
+        "proposed": proposed,
+        **({"witnesses": witnesses} if witnesses else {}),
+    }
+
+
+def independent_witnesses(geometry_text, refs, replaced, estimate, regular):
+    panels = {p["name"]: p for p in json.loads(geometry_text)["panels"]}
+    result = []
+    for i, (name, edge) in enumerate(refs):
+        panel = panels[name]
+        if topology(panel) in regular:
+            xy = np.array(panel["verts"])
+            ends = panel.get("ep", [(j, (j + 1) % 4) for j in range(4)])
+            a, b = ends[(edge + 2) % 4]
+            other = float(np.linalg.norm(xy[a] - xy[b]))
+            result.append(
+                {
+                    "source": "opposite_straight_edge",
+                    "range_mm": [other - 1.0, other + 1.0],
+                }
+            )
+        elif not replaced[i]:
+            value = float(estimate[i])
+            result.append({"source": "masked_estimate", "range_mm": [value, value]})
+        else:
+            result.append(None)
+    return result
+
+
 def paired_changes(trace, ids):
     gids = list(ids)
     offsets = {gid: i for i, gid in enumerate(gids)}
@@ -221,6 +283,11 @@ def paired_changes(trace, ids):
 def run(a):
     # Register topology and candidate indices from inputs, before reading any targets.
     requests, forbidden = defaultdict(set), set()
+    regular = (
+        set(json.loads(a.regular_witness.read_text())["supported"])
+        if a.regular_witness
+        else set()
+    )
     roster = set(json.loads(a.roster.read_text())["ids"]) if a.roster else None
     base, partners = (
         (load_models(a.prior)["conditional"], read_pairs(a.pairs))
@@ -287,6 +354,21 @@ def run(a):
         {
             "band": [1.05, 1.15],
             "whole_seam_masked": True,
+            **({"test_unreplaced_estimates": True} if a.test_unreplaced else {}),
+            **(
+                {
+                    "regular_witness": hashlib.sha256(
+                        a.regular_witness.read_bytes()
+                    ).hexdigest()
+                }
+                if a.regular_witness
+                else {}
+            ),
+            **(
+                {"transition_agreement": a.transition_agreement}
+                if a.transition_agreement
+                else {}
+            ),
             **({"unstitched_edge_chords": True} if a.outline_context else {}),
             "robust_context": a.robust_context,
             **(
@@ -366,6 +448,26 @@ def run(a):
                     estimate = length_relation(*map(list, refs), *corrected)
                     if use.any() and original is not None:
                         updated = estimate
+                        if a.transition_agreement:
+                            witnesses = (
+                                independent_witnesses(
+                                    row["geometry_text"], refs, use, est, regular
+                                )
+                                if a.test_unreplaced
+                                else None
+                            )
+                            updated, sensitivity = stable_transition(
+                                list(map(list, refs)),
+                                obs,
+                                corrected,
+                                local,
+                                use,
+                                original,
+                                a.transition_agreement,
+                                witnesses,
+                            )
+                            if sensitivity is not None:
+                                item["sensitivity"] = sensitivity
                     item.update(
                         estimate=est.tolist(),
                         radius=radius.tolist(),
@@ -414,7 +516,14 @@ def run(a):
         record_json(a.out / (name + "_paired.json"), paired_changes(trace, truth_rows))
         record_json(
             a.out / (name + "_edits.json"),
-            {"policy": "masked-length-ease-to-gather-v1", "changes": interventions},
+            {
+                "policy": (
+                    "masked-length-ease-to-gather-v1"
+                    if not a.transition_agreement
+                    else a.transition_agreement + "-edge-agreement-v1"
+                ),
+                "changes": interventions,
+            },
         )
         print(name, dict(count), flush=True)
 
@@ -432,6 +541,21 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--limit", type=int, default=500)
     p.add_argument("--roster", type=Path)
+    p.add_argument(
+        "--test-unreplaced",
+        action="store_true",
+        help="Include the masked estimate as a sensitivity test for an unreplaced edge.",
+    )
+    p.add_argument(
+        "--regular-witness",
+        type=Path,
+        help="Use a separately trained opposite-edge constraint where the panel topology supports it.",
+    )
+    p.add_argument(
+        "--transition-agreement",
+        choices=("replaced", "both"),
+        help="Change a directed ease/gather type only if corroborating length combinations agree.",
+    )
     p.add_argument(
         "--outline-context",
         action="store_true",
@@ -454,4 +578,10 @@ if __name__ == "__main__":
     args = p.parse_args()
     if bool(args.prior) != bool(args.pairs):
         p.error("Supply the panel and sewn-neighbor priors together")
+    if args.transition_agreement and not args.prior:
+        p.error("Transition agreement requires the panel-shape proposals")
+    if args.test_unreplaced and args.transition_agreement != "both":
+        p.error("Testing the unreplaced edge requires two-sided agreement")
+    if args.regular_witness and not args.test_unreplaced:
+        p.error("A regular-panel witness requires testing the unreplaced edge")
     run(args)

@@ -19,7 +19,12 @@ def register(a):
         raise ValueError("Duplicate source design")
     inputs = selected_rows(a.records, None, set(roster))
     changes = json.loads(a.evidence.read_text())
-    if changes["policy"] != "masked-length-ease-to-gather-v1":
+    if changes["policy"] not in (
+        "masked-length-ease-to-gather-v1",
+        "both-edge-agreement-v1",
+        "unanimous-construction-v1",
+        "anonymous-other-layouts-v1",
+    ):
         raise ValueError("Unexpected proposal protocol")
     selected = defaultdict(list)
     for change in changes["changes"]:
@@ -65,6 +70,26 @@ def score(a):
         raise ValueError("Registered records changed")
     rows = by_id(records)
     predictions = by_id(a.raw) if rows else {}
+    if rows and getattr(a, "superset", None):
+        parent = json.loads((a.superset / "protocol.json").read_text())
+        source = a.superset / "records.jsonl"
+        if (
+            p["roster_sha256"] != parent["roster_sha256"]
+            or list(predictions) != parent["candidates"]
+            or hashlib.sha256(source.read_bytes()).hexdigest()
+            != parent["records_sha256"]
+        ):
+            raise ValueError("Invalid enclosing candidate generation")
+        enclosing = by_id(source)
+        for gid, row in rows.items():
+            if enclosing.get(gid) != row or not all(
+                proposal in parent["proposals"].get(gid, [])
+                for proposal in p["proposals"][gid]
+            ):
+                raise ValueError(
+                    "Candidate or proposed substitution outside the enclosing study"
+                )
+        predictions = {gid: predictions[gid] for gid in rows}
     if list(rows) != p["candidates"] or list(predictions) != list(rows):
         raise ValueError("Different registered generator outputs")
     counts, trace = Counter(), []
@@ -114,6 +139,11 @@ if __name__ == "__main__":
     for name in ("roster", "records", "evidence", "out"):
         reg.add_argument("--" + name, required=True, type=Path)
     sc = subs.add_parser("score")
+    sc.add_argument(
+        "--superset",
+        type=Path,
+        help="Reuse predictions for a verified enclosing candidate registry on the same roster.",
+    )
     for name in ("out", "raw"):
         sc.add_argument("--" + name, required=True, type=Path)
     args = p.parse_args()

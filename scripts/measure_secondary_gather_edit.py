@@ -106,6 +106,7 @@ def applied(
     adapt_ease=False,
     primary_slopes=None,
     regular_panels=(),
+    diagnose=False,
 ):
     cfg = SolverConfig(max_move_mm=5.0, move_budget="fail")
     if extra is not None:
@@ -151,6 +152,15 @@ def applied(
     checks = check_pattern(chosen, oracle).to_json()["summary"]
     return chosen, {
         "accepted": bool(accepted(r)),
+        **(
+            {
+                "solver_reason": r.reason,
+                "exceeded_move_budget": bool(r.exceeded_move_budget),
+                "unsolvable": list(r.unsolvable),
+            }
+            if diagnose
+            else {}
+        ),
         "shape_initialization_used": bool(used),
         "budget_mm": info["budget_mm"],
         **({"adapted_ease": changed} if slopes and extra is not None else {}),

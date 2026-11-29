@@ -33,7 +33,20 @@ class Table:
         )
 
 
-def strip_mesh(short, excess, mode, spacing, seed, band=None):
+def strip_mesh(
+    short,
+    excess,
+    mode,
+    spacing,
+    seed,
+    band=None,
+    *,
+    allowance=0.0,
+    layer_gap=0.0,
+    upper="short",
+    stitch_pitch=None,
+    stitch_stride=1,
+):
     long = short + excess
     knots = np.array([0.0, 30.0, short - 30.0, short])
     middle = np.array([0.0, 30.0, long - 30.0, long])
@@ -42,6 +55,8 @@ def strip_mesh(short, excess, mode, spacing, seed, band=None):
     counts = np.ceil(
         np.maximum(np.diff(middle), np.diff(proportional)) / spacing
     ).astype(int)
+    if stitch_pitch is not None:
+        counts = np.maximum(1, np.rint(np.diff(knots) / stitch_pitch).astype(int))
 
     def grid(points):
         return np.r_[
@@ -63,6 +78,10 @@ def strip_mesh(short, excess, mode, spacing, seed, band=None):
             np.linspace(0, band, int(np.ceil(band / spacing)) + 1),
             np.linspace(band, 100, int(np.ceil((100 - band) / spacing)) + 1)[1:],
         ]
+    # Both panels keep the same 100 mm of material on the measured side of the seam.
+    extra_rows = int(np.ceil(allowance / spacing))
+    if extra_rows:
+        width = np.r_[np.linspace(-allowance, 0, extra_rows + 1)[:-1], width]
     ny = len(width) - 1
     nx = len(xs)
     blocks = []
@@ -79,8 +98,18 @@ def strip_mesh(short, excess, mode, spacing, seed, band=None):
         )[alternate]
         face_sets.append(f.reshape(-1, 3) + k * index.size)
     rest = np.concatenate(blocks)
-    short_ids = index[-1]
-    long_ids = index[0] + index.size
+    short_ids = index[-1 - extra_rows]
+    long_ids = index[extra_rows] + index.size
+    # Choose punctures on an unchanged fine mesh, retaining both notches in either arm.
+    stitch_nodes = [0]
+    for count in counts:
+        intervals = max(1, round(count / stitch_stride))
+        stitch_nodes.extend(
+            (
+                stitch_nodes[-1]
+                + np.rint(np.linspace(0, count, intervals + 1)[1:]).astype(int)
+            ).tolist()
+        )
     mesh = GarmentMesh(
         ["short", "long"],
         rest,
@@ -89,7 +118,7 @@ def strip_mesh(short, excess, mode, spacing, seed, band=None):
         np.repeat([0, 1], len(face_sets[0])),
         {},
         {},
-        [np.column_stack([short_ids, long_ids])],
+        [np.column_stack([short_ids[stitch_nodes], long_ids[stitch_nodes]])],
         [(("short", 0), ("long", 0), False)],
         spacing,
     )
@@ -103,6 +132,8 @@ def strip_mesh(short, excess, mode, spacing, seed, band=None):
         [np.interp(block[:, 0], t, noise[i]) for i, block in enumerate(blocks)]
     )
     mesh.x = np.column_stack([rest[:, 0], 2.5 + z, lateral])
+    if layer_gap:
+        mesh.x[mesh.vertex_panel == int(upper == "long"), 1] += layer_gap
     mark_ids = np.cumsum(counts)[:2]
     return mesh, short_ids, long_ids, mark_ids
 
@@ -136,18 +167,16 @@ def set_sewn_metric(mesh, si, li, target, band):
                     1,
                 )
             )
-        bounds.append(
-            np.clip(
-                np.divide(
-                    (band if side else -band) - xy[a, 1],
-                    dy,
-                    out=np.zeros_like(dy),
-                    where=dy != 0,
-                ),
-                0,
-                1,
+        for boundary in (-band, 0.0, band):
+            bounds.append(
+                np.clip(
+                    np.divide(
+                        boundary - xy[a, 1], dy, out=np.zeros_like(dy), where=dy != 0
+                    ),
+                    0,
+                    1,
+                )
             )
-        )
         bounds = np.sort(bounds, axis=0)
         dist = np.zeros_like(orig)
         for lo, hi in pairwise(bounds):
@@ -291,6 +320,11 @@ def planform(points):
 
 
 def run(args):
+    allowance = getattr(args, "allowance_mm", 0.0)
+    layer_gap = getattr(args, "layer_gap_mm", 0.0)
+    upper = getattr(args, "upper_panel", "short")
+    pitch = getattr(args, "stitch_pitch_mm", None)
+    stride = getattr(args, "stitch_stride", 1)
     mesh, si, li, marks = strip_mesh(
         args.length,
         args.excess,
@@ -298,10 +332,17 @@ def run(args):
         args.spacing,
         args.seed,
         args.metric_band_mm,
+        allowance=allowance,
+        layer_gap=layer_gap,
+        upper=upper,
+        stitch_pitch=pitch,
+        stitch_stride=stride,
     )
     set_sewn_metric(mesh, si, li, args.metric, args.metric_band_mm)
     preform(mesh, args.length, args.length + args.excess, args.waves)
     long_faces = mesh.faces[mesh.face_panel == 1]
+    if allowance:
+        long_faces = long_faces[(mesh.rest_2d[long_faces, 1] >= 0).all(axis=1)]
     initial = profile(mesh.x, long_faces, si, li)
     cfg = XPBDConfig.from_yaml(
         str(args.config),
@@ -362,7 +403,25 @@ def run(args):
         "mode": args.mode,
         "spacing_mm": args.spacing,
         "seed": args.seed,
+        **(
+            {
+                "allowance_mm": allowance,
+                "upper_panel": upper,
+                "initial_layer_gap_mm": layer_gap,
+            }
+            if allowance or layer_gap
+            else {}
+        ),
         "initial_waves": args.waves,
+        **(
+            {
+                "stitch_pitch_mm": pitch,
+                "stitch_stride": stride,
+                "thread_pairs": len(mesh.seam_pairs[0]),
+            }
+            if pitch is not None
+            else {}
+        ),
         "initial_sections": initial,
         "assembly": assembly,
         "metric": args.metric,
@@ -402,6 +461,30 @@ def main():
     p.add_argument("--mode", choices=("uniform", "marked"), required=True)
     p.add_argument("--backend", choices=("numpy", "warp"), default="warp")
     p.add_argument("--spacing", type=float, default=10.0)
+    p.add_argument(
+        "--stitch-pitch-mm",
+        type=float,
+        help="Target receiving-side longitudinal mesh spacing, with both notches fixed.",
+    )
+    p.add_argument(
+        "--stitch-stride",
+        type=int,
+        default=1,
+        help="Approximate longitudinal mesh intervals between consecutive thread ties.",
+    )
+    p.add_argument(
+        "--allowance-mm",
+        type=float,
+        default=0.0,
+        help="Extend each cut strip past its sewing line, keeping the measured side fixed.",
+    )
+    p.add_argument(
+        "--layer-gap-mm",
+        type=float,
+        default=0.0,
+        help="Initial vertical layer separation before thread closure.",
+    )
+    p.add_argument("--upper-panel", choices=("short", "long"), default="short")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--waves", type=int, choices=(0, 2, 4), default=0)
     p.add_argument("--frames", type=int, default=0)
@@ -417,6 +500,22 @@ def main():
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
+    if (
+        (a.stitch_pitch_mm is not None and a.stitch_pitch_mm <= 0)
+        or a.stitch_stride < 1
+        or (a.stitch_pitch_mm is None and a.stitch_stride != 1)
+    ):
+        p.error(
+            "Use a positive pitch and stride for the registered puncture-spacing comparison"
+        )
+    if (
+        a.allowance_mm < 0
+        or a.layer_gap_mm < 0
+        or (a.allowance_mm and not a.layer_gap_mm)
+    ):
+        p.error(
+            "Use nonnegative lengths and separate the initial layers for overlapping allowances"
+        )
     if a.metric_band_mm is not None and not 0 < a.metric_band_mm < 100:
         p.error("Expected metric-band width strictly between 0 and 100 mm")
     if a.metric != "cut" and a.metric_band_mm is None:

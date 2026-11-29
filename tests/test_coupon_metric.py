@@ -76,6 +76,31 @@ def test_free_receiving_line_preserves_bends_and_mass_center():
         free_line_data(mesh, build_constraints(mesh, XPBDConfig(), [short[0]]), short)
 
 
+def test_coupon_allowance_and_stitch_density_keep_the_measured_panels_and_notches():
+    setup = (180, 25, "marked", 10, 0)
+    opts = {"allowance": 8, "layer_gap": 4, "stitch_pitch": 2.54}
+    dense, si, li, marks = strip_mesh(*setup, **opts)
+    sparse, _, _, _ = strip_mesh(*setup, **opts, stitch_stride=4)
+    other, _, _, _ = strip_mesh(*setup, **opts, upper="long")
+    for m in (sparse, other):
+        np.testing.assert_array_equal(m.faces, dense.faces)
+        np.testing.assert_array_equal(m.rest_2d, dense.rest_2d)
+    np.testing.assert_array_equal(sparse.x, dense.x)
+    np.testing.assert_allclose(
+        other.x[:, 1] - dense.x[:, 1], np.where(dense.vertex_panel == 1, 4, -4)
+    )
+    for p, ids, extent in [(0, si, (-100, 8)), (1, li, (-8, 100))]:
+        pieces = dense.rest_2d[dense.vertex_panel == p]
+        np.testing.assert_allclose([pieces[:, 1].min(), pieces[:, 1].max()], extent)
+        np.testing.assert_allclose(dense.rest_2d[ids, 1], 0)
+        x = dense.rest_2d[ids, 0]
+        np.testing.assert_allclose([x[marks[0]] - x[0], x[-1] - x[marks[1]]], 30)
+        for m in (dense, sparse):
+            assert set(ids[[0, *marks, -1]]).issubset(m.seam_pairs[0][:, p])
+    assert len(dense.seam_pairs[0]) == len(si) > len(sparse.seam_pairs[0])
+    np.testing.assert_array_equal(dense.seam_pairs[0], np.column_stack((si, li)))
+
+
 def test_free_line_warp_cpu_matches_numpy_on_bent_segments():
     wp = pytest.importorskip("warp")
     from sewable.pipeline.xpbd_warp import k_project_free_line

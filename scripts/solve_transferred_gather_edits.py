@@ -43,7 +43,10 @@ def run(a):
     proposals = {}
     if a.edit_length_evidence:
         evidence = json.loads(a.edit_length_evidence.read_text())
-        if evidence["policy"] != "masked-length-ease-to-gather-v1":
+        if evidence["policy"] not in (
+            "masked-length-ease-to-gather-v1",
+            "both-edge-agreement-v1",
+        ):
             raise ValueError("Unexpected seam intervention")
         for change in evidence["changes"]:
             edges = frozenset(map(tuple, change["edges"]))
