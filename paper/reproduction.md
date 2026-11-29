@@ -467,3 +467,38 @@ infer_native_gather_material.py at 3aa712e accepts both --prepared natural-gathe
 score_cap_anchor_witnesses.py at 3d7f833 takes --witness, --dataset and --out to compare landmark, seam, deployed-editor and least-motion choices on the exact paired candidates. --drapes also grades opposite-repeat targets from both constructed histories against the same candidate geometry. At 84b4c4e add --coarse-control (the full-precision exposed-body results) to the single-view run to test millimetre-scale quantization of depth before the pose perturbation. score_stemnet_cap_actions.py at 12144df requires --initial pointing to the matching zero-step output for optimized-head evaluation, verifying the latent initialization and sleeve readout before grading.
 
 The matched sparse baseline at 1a16897 reuses the 5,120 oriented surface points of the official StEm-Net encoder (same sampling order and seed per target and candidate). compare_cap_oriented_samples.py compares nearest-point distance, distance to oriented disks and the frozen learned field on identical 50 mm sleeve neighborhoods and 10 mm truncation. Each disk has half the radius to the fourth other sample and uses its encoder input normal. Point-to-disk distance takes the best of eight nearest centers. Both the continuous mesh control and the learned action scores must replay per garment.
+
+## Sleeve recovery at native and printed precision
+
+The current manuscript is `paper/main.tex`. Compile it twice with pdfLaTeX. The earlier generator-focused manuscript is `paper/seam_intent.tex`.
+
+On the research server, the following CPU replays use the four registered, nonoverlapping sleeve rosters and the two cohorts with archived drapes. Output paths may be set to any writable location under the experimenter's home. Native GarmentCode data stay in the shared read-only directory.
+
+```bash
+root="$HOME/sim_outputs/gen_v2_val"
+paired="$root/contextual_seam_lengths/both_edges/paired_repairs"
+study="$paired/independent_action12"
+dataset=/home/nvme04/datasets/garment/garmentcode-v2/data
+py="$HOME/venvs/sewable/bin/python"
+out="$HOME/sim_outputs/sleeve_precision_reproduction"
+export PYTHONPATH="$PWD:$HOME/GarmentCode" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for block in independent_anchor_prior128 reserve_anchor_prior128 distal_anchor_prior128 cubic_anchor_prior128; do
+    "$py" scripts/test_cap_placement_recovery.py --registration "$study/$block/registration.json" \
+        --dataset "$dataset" --distal-branch --cubic-guides --out "$out/$block/native"
+    "$py" scripts/test_printed_cap_recovery.py --registration "$study/$block/registration.json" \
+        --dataset "$dataset" --control "$out/$block/native" --out "$out/$block/printed"
+done
+for cohort in third fourth; do
+    block="$study"
+    if [ "$cohort" = fourth ]; then block="$paired/fourth_action12"; fi
+    "$py" scripts/compare_native_cad_execution.py --study "$block" --dataset "$dataset" \
+        --cohort "$paired/cap_collision_$cohort" --out "$out/$cohort/editor"
+done
+"$py" scripts/test_composed_equalization.py --confirmation "$study/natural_material_confirmation" \
+    --registration "$study/cubic_anchor_prior128/registration.json" --dataset "$dataset" \
+    --study "$study" --study "$paired/fourth_action12" --out "$out/composed"
+```
+
+The four rosters contain 22, 22, 31 and 20 designs. Registration uses the frozen validation ordering and excludes every donor in the six earlier anchor protocols. Each intact design and its two fault histories remain together. In the printed stress test, the original unrounded target serves as reference for both precisions. In the executed editor test, the archived decisions and hashes of all old output patterns must replay. In the composition test the target is an independent plain program draft. Add `--paired-redraft` and use its own output directory to regenerate the source with the target program seed.
+
+The three-action simulation entry point is `scripts/test_three_sleeve_actions.py`. Supply the two study roots, the natural-material confirmation, shared dataset path, pinned simulation configuration, texture and system directory. The default prepares all eight flat controls and simulates the original development donor. Use `--flat-only` for the geometric controls. The reference observations are the released garment and independent plain-program simulations at release-matched material. The staged test accepts `--extend-from` with the three-action study; it verifies the earlier cuts and reuses the three candidate records and plain targets at the same repeat and material.

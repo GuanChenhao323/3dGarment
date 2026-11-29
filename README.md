@@ -31,6 +31,8 @@ Use `--cad-precision native` to apply the two-action decision directly to the or
 
 Use `--action-set gather-and-error` when all four sleeve-cap halves may have received a further 20% length increase on top of the intended gathering. This experiment simulates three actual cuts from the common input. The output action `keep` retains the cut, `repair` equalizes the cap to the armhole, and `reduce` removes the added fraction by dividing the observed cap lengths by 1.20. The requested fullness edit is relative to the selected repaired cut. This mode uses native coordinates by default. For a fresh trial, choose a separate work directory for its candidate patterns. To reuse all three simulations, also supply `--reduce-simulation`.
 
+Adding `--staged-equality` includes a second way to reach equality. It first removes the suspected expansion, then fits the cap to the armhole. This can change the outline even when the two final sewing lengths agree. The result records the selected candidate in `action` and the corresponding keep, reduce or equality decision in `seam_action`. A fully cached comparison also takes `--staged-simulation`.
+
 ## Layout
 | path | content |
 |---|---|
