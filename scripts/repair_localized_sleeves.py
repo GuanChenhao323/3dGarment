@@ -60,7 +60,7 @@ def solve(raw, geometry, labels, weights, keys, factors, selected, active):
     return guarded_proposal(raw, options, revised, True)[0] if options else raw
 
 
-def evaluate_case(r, cleanrow, row, cut, net, weights, fit):
+def evaluate_case(r, cleanrow, row, cut, net, weights, fit, extra_cuts=None):
     cad = r["geometry_text"]
     geo = json.loads(cad)
     edges = list(cap_edges(geo).values())
@@ -120,9 +120,15 @@ def evaluate_case(r, cleanrow, row, cut, net, weights, fit):
         raise ValueError("Predicted decoder changed the baseline")
     steady = np.linalg.norm(before - reference, axis=1) <= 1e-6
     masks = selections(row["scores"], cut, broken)
+    for arm, (method, threshold) in (extra_cuts or {}).items():
+        masks[arm] = tuple(
+            i
+            for i, score in enumerate(row["scores"].get(method, []))
+            if score > threshold
+        )
     outcomes = {}
     cache = {}
-    for name in ARMS:
+    for name in (*ARMS, *(extra_cuts or {})):
         selected = masks[name]
         if selected not in cache:
             q = solve(raw, geo, labels, weights, keys, factors, selected, active)
