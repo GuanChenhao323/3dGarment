@@ -35,6 +35,15 @@ def run(a):
     a.out.mkdir(exist_ok=True, parents=True)
     config = yaml.safe_load(a.config.read_text())
     cases = reg["cases"]
+    if a.anchor_control:
+        control = read(a.anchor_control / "protocol.json")
+        if (
+            control["reference"] != digest(a.reference / "summary.json")
+            or control["cad"] != digest(a.repairs / "summary.json")
+            or control["decisions"] != digest(a.placement / "test.json")
+            or set(read(a.anchor_control / "summary.json")) != set(cases)
+        ):
+            raise ValueError("Different midpoint control")
     if a.extend_unsettled:
         baseline = read(a.extend_unsettled / "summary.json")
         prior = read(a.extend_unsettled / "protocol.json")
@@ -62,6 +71,9 @@ def run(a):
             "cad": digest(a.repairs / "summary.json"),
             "decisions": digest(a.placement / "test.json"),
             "ids": list(cases),
+            "anchor_control": (
+                digest(a.anchor_control / "summary.json") if a.anchor_control else None
+            ),
             "config": cfg[0],
             "previous": (
                 digest(a.extend_unsettled / "summary.json")
@@ -83,7 +95,14 @@ def run(a):
         )
         if raw.meta.get("rejected"):
             raise ValueError(issues)
-        edited = raw if decisions[gid][1] else shrink_cap(raw, caps)
+        if decisions[gid][1]:
+            edited = raw
+        elif a.anchor_control:
+            from anchor_cap_repairs import anchored
+
+            edited = anchored(raw, caps, True, True)
+        else:
+            edited = shrink_cap(raw, caps)
         tpl = a.reference / sid / "plain" / (sid + "_specification.json")
         if digest(tpl) != info["plain"]["hash"]:
             raise ValueError("Different CAD template")
@@ -108,6 +127,13 @@ def run(a):
             for i in range(2):
                 folder = base / str(i)
                 file = folder / "result.json"
+                if a.anchor_control and arm == "raw":
+                    control_dir = a.anchor_control / sid / arm
+                    if digest(control_dir / path.name) != digest(path):
+                        raise ValueError("Archived untreated geometry differs")
+                    file = control_dir / str(i) / "result.json"
+                    if not file.is_file():
+                        raise ValueError("Missing registered untreated trial")
                 proto = {
                     "id": gid,
                     "spec_sha256": digest(path),
@@ -180,5 +206,7 @@ if __name__ == "__main__":
     ):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--idle-card", action="store_true")
-    p.add_argument("--extend-unsettled", type=Path)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--extend-unsettled", type=Path)
+    mode.add_argument("--anchor-control", type=Path)
     run(p.parse_args())
