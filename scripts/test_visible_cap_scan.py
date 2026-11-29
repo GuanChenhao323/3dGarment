@@ -116,12 +116,14 @@ def score_case(a, camera, gid, item, pixel_control):
             for q in (0, 5):
                 measured = d if q == 0 else np.rint(d * 1000 / q) * q / 1000
                 points = backproject(indices, measured, depth.shape, matrix, proj)
-                if getattr(a, "rotation_control", None) and mode == "person" and q == 0:
+                if (getattr(a, "rotation_control", None) and mode == "person" and
+                    (q == 0 or getattr(a, "coarse_control", None))):
                     from align_visible_sleeve_scan import rotated_scores
 
                     for j, scores in rotated_scores(points, meshes, sites, body_mesh,
                                                     bool(getattr(a, "avatar_control", None))).items():
-                        rows.setdefault(f"{k}_vs_{j}", {}).update(scores)
+                        prefix = f"q{q}/" if q else ""
+                        rows.setdefault(f"{k}_vs_{j}", {}).update({prefix + m: v for m, v in scores.items()})
                 if mode == "cloth" and q == 0:
                     errors = distances(points, geom)
                     qa[k] = {
@@ -163,6 +165,8 @@ def score_case(a, camera, gid, item, pixel_control):
                      if getattr(a, "rotation_control", None) else [])
     if getattr(a, "avatar_control", None):
         perturbations += [f"yaw{sign}/avatar" for sign in (-1, 0, 1)]
+    if getattr(a, "coarse_control", None):
+        perturbations += ["q5/" + name for name in perturbations]
     for m in methods + ["image_depth/local_0"] + perturbations:
         passed, correct = [], 0
         for i in range(2):
@@ -195,8 +199,15 @@ def score_case(a, camera, gid, item, pixel_control):
             if ((actual is None) != (expected is None) or
                 (actual is not None and not np.isclose(actual, expected, atol=1e-8, rtol=0))):
                 raise ValueError("Unshifted local distance failed replay")
+            if getattr(a, "coarse_control", None):
+                x, y = rows[key]["q5/yaw0/raw"], recorded["person/5/local"]
+                u, v = x["margin_mm"], y["margin_mm"]
+                if (x["points"] != y["points"] or (u is None) != (v is None) or
+                    (u is not None and not np.isclose(u, v, atol=1e-8, rtol=0))):
+                    raise ValueError("Rounded zero-offset observation failed replay")
         if getattr(a, "avatar_control", None):
-            prior = read(a.avatar_control / (sid + ".json"))
+            path = getattr(a, "coarse_control", None) or a.avatar_control
+            prior = read(path / (sid + ".json"))
             if (prior["id"] != gid or any(counts[k] != v for k, v in prior["counts"].items())
                 or any(rows[k][m] != v for k, vals in prior["scores"].items() for m, v in vals.items())):
                 raise ValueError("Rigid and translation controls failed to replay")
@@ -243,6 +254,8 @@ def run(a):
             "images": digest(a.images / "summary.json"),
             "primary": "cloth/0/local",
             "points": 2000,
+            **({"avatar_control": digest(a.coarse_control / "protocol.json"), "quantized_depth_mm": 5}
+               if getattr(a, "coarse_control", None) else {}),
             **({"rigid_control": digest(a.avatar_control / "protocol.json"),
                 "avatar": "post-ICP fit to known exposed body beyond 100 mm; 20 mm garment and 8 mm body gates"}
                if getattr(a, "avatar_control", None) else {}),
@@ -301,6 +314,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--rotation-control", type=Path)
     p.add_argument("--avatar-control", type=Path)
+    p.add_argument("--coarse-control", type=Path)
     p.add_argument("--limit", type=int)
     for key in (
         "images",
@@ -318,4 +332,6 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.avatar_control and not args.rotation_control:
         p.error("--avatar-control requires the unshifted --rotation-control")
+    if args.coarse_control and not args.avatar_control:
+        p.error("--coarse-control requires the full-precision exposed-body fit")
     run(args)
