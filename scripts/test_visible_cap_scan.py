@@ -116,6 +116,11 @@ def score_case(a, camera, gid, item, pixel_control):
             for q in (0, 5):
                 measured = d if q == 0 else np.rint(d * 1000 / q) * q / 1000
                 points = backproject(indices, measured, depth.shape, matrix, proj)
+                if getattr(a, "rotation_control", None) and mode == "person" and q == 0:
+                    from align_visible_sleeve_scan import rotated_scores
+
+                    for j, scores in rotated_scores(points, meshes, sites, body_mesh).items():
+                        rows.setdefault(f"{k}_vs_{j}", {}).update(scores)
                 if mode == "cloth" and q == 0:
                     errors = distances(points, geom)
                     qa[k] = {
@@ -153,7 +158,9 @@ def score_case(a, camera, gid, item, pixel_control):
         for q in (0, 5)
         for area in ("global", "local")
     ]
-    for m in methods + ["image_depth/local_0"]:
+    perturbations = ([f"yaw{sign}/{m}" for sign in (-1, 0, 1) for m in ("raw", "translation", "rigid")]
+                     if getattr(a, "rotation_control", None) else [])
+    for m in methods + ["image_depth/local_0"] + perturbations:
         passed, correct = [], 0
         for i in range(2):
             for j in range(2):
@@ -173,6 +180,18 @@ def score_case(a, camera, gid, item, pixel_control):
                     and bool(cad["binary_actions"]["".join(map(str, actions))]["joint"])
                 )
         counts[m] = {"correct": correct, "intent": correct == 8, "cad": all(passed)}
+    if perturbations:
+        old = read(a.rotation_control / (sid + ".json"))
+        if old["id"] != gid or old["quality"] != qa or any(v != counts[k] for k, v in old["counts"].items()):
+            raise ValueError("Original single-view trial changed")
+        for key, recorded in old["scores"].items():
+            if any(rows[key][m] != v for m, v in recorded.items()):
+                raise ValueError("Unshifted depth score changed")
+            actual = rows[key].get("yaw0/raw", {}).get("margin_mm")
+            expected = recorded["person/0/local"]["margin_mm"]
+            if ((actual is None) != (expected is None) or
+                (actual is not None and not np.isclose(actual, expected, atol=1e-8, rtol=0))):
+                raise ValueError("Unshifted local distance failed replay")
     return {"id": gid, "scores": rows, "quality": qa, "counts": counts}
 
 
@@ -216,6 +235,11 @@ def run(a):
             "images": digest(a.images / "summary.json"),
             "primary": "cloth/0/local",
             "points": 2000,
+            **({"old": digest(a.rotation_control / "summary.json"),
+                "align": digest(Path(__file__).with_name("align_visible_sleeve_scan.py")),
+                "poses": "two signed 5 degree y rotations about observation centroid with signed 10 mm x,z shifts",
+                "pose_primary": "all person points, fit beyond 100 mm and grade within 50 mm; no target mesh in fit"}
+               if getattr(a, "rotation_control", None) else {}),
         },
     )
     scene, matrix, proj = calibrated_scene(a.body, a.config, proto["yaw_degrees"])
@@ -246,7 +270,7 @@ def run(a):
             proj,
         )
         totals = {}
-        for gid, item in ids.items():
+        for gid, item in list(ids.items())[:getattr(a, "limit", None)]:
             f = a.out / (gid.split("__")[-1] + ".json")
             if not f.exists():
                 record_json(f, score_case(a, camera, gid, item, control["cases"][gid]))
@@ -255,16 +279,17 @@ def run(a):
                 raise ValueError("Different saved trial")
             for m, counts in rec["counts"].items():
                 totals.setdefault(m, Counter()).update(counts)
-        record_json(
-            a.out / "summary.json",
-            {"garments": len(ids), "methods": {k: dict(v) for k, v in totals.items()}},
-        )
+        if getattr(a, "limit", None) is None or a.limit >= len(ids):
+            record_json(a.out / "summary.json",
+                        {"garments": len(ids), "methods": {k: dict(v) for k, v in totals.items()}})
     finally:
         renderer.delete()
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--rotation-control", type=Path)
+    p.add_argument("--limit", type=int)
     for key in (
         "images",
         "front",
