@@ -14,6 +14,11 @@ def test_projection_and_cap_separate_direction_from_range():
     s = oracle_steps(truth, proposal, True)
     np.testing.assert_equal(s["exact_ray_scale"], [[0, 0], [4, 0], [0, 0], [1, 0]])
     np.testing.assert_equal(s["exact_direction_all"][1], [5, 0])
+    np.testing.assert_equal(s["exact_distance_on_predicted_ray"][1], [5, 0])
+    np.testing.assert_equal(s["exact_distance_on_predicted_ray"][2], [0, 0])
+    np.testing.assert_allclose(
+        np.linalg.norm(s["exact_heading_with_predicted_budget"][2]), 1
+    )
     np.testing.assert_equal(s["exact_support"][0], [0, 0])
     uncovered = oracle_steps(truth, np.zeros_like(proposal), False)
     np.testing.assert_equal(uncovered["exact_direction_covered"], 0)
