@@ -11,6 +11,7 @@ from prepare_recovered_drapes import record_json
 from render_cap_action_queries import read
 from scipy.spatial import cKDTree
 from score_cap_local_surfaces import case_geometry
+from test_cap_scan_translation import mean_distance
 
 
 def point_choices(a, gid, item):
@@ -33,6 +34,18 @@ def point_choices(a, gid, item):
             if target not in pts:
                 continue
             for name, samples in (("local_cloud", near), ("global_cloud", pts)):
+                key = f"{target}_vs_{j}"
+                if a.sparse_control and len(samples[target]):
+                    for kind in ("one_way_points", "one_way_mesh"):
+                        costs = [
+                            trees[k].query(samples[target])[0].mean()
+                            if kind == "one_way_points"
+                            else mean_distance(samples[target], meshes[k])
+                            for k in actions
+                        ]
+                        choices.setdefault(name + "/" + kind, {})[key] = (
+                            None if costs[0] == costs[1] else int(costs[1] < costs[0])
+                        )
                 if any(not len(samples[k]) for k in [target, *actions]):
                     continue
                 ds = [
@@ -73,6 +86,9 @@ def run(a):
             "cad": digest(a.cad / "summary.json"),
             "nt": digest(a.nt / "summary.json"),
             "points": 2000,
+            "sparse_control": digest(a.sparse_control / "summary.json")
+            if a.sparse_control
+            else None,
         },
     )
     summary = {}
@@ -84,6 +100,13 @@ def run(a):
             if pred["id"] != gid or cad["id"] != gid:
                 raise ValueError("Different reconstructed garment")
             choices = point_choices(a, gid, item)
+            if a.sparse_control:
+                prev = read(a.sparse_control / name)
+                if prev["id"] != gid or any(
+                    choices[k] != prev["choices"][k]
+                    for k in ("local_cloud", "global_cloud")
+                ):
+                    raise ValueError("Original matched point sets did not replay")
             choices["learned_outlines"] = pred["comparisons"]
             choices["learned_direct"] = {
                 f"{k}_vs_{j}": v["decision"]
@@ -128,6 +151,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("images", "references", "candidates", "control", "cad", "nt", "out"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--sparse-control", type=Path)
     args = parser.parse_args()
     args.infer_joins = True
     run(args)
