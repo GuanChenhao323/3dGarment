@@ -10,11 +10,33 @@ import sys
 import time
 from pathlib import Path
 
-from run_chunked_validation import select_card
+from run_chunked_validation import gpu_readings, select_card
 
 EDIT_METHODS = ("reference", "model_bounded", "length_bounded", "model_localized", "length_localized")
 EDIT_ARMS = tuple(f"{method}_{delta}" for method in EDIT_METHODS for delta in (0, 5))
 ROUTED_EDIT_METHODS = ("reference", "raw_edit", "original", "attributed", "length")
+
+
+def run_native_command(cmd, uid, system_dir, log, monitor):
+    params = dict(cwd=system_dir, env=dict(os.environ, CUDA_VISIBLE_DEVICES=uid),
+                  stdout=log, stderr=subprocess.STDOUT)
+    if not monitor:
+        return subprocess.run(cmd, check=False, **params).returncode
+    minimum = gpu_readings()[uid][1]
+    with subprocess.Popen(cmd, **params) as worker:
+        while worker.poll() is None:
+            free = gpu_readings()[uid][1]
+            minimum = min(minimum, free)
+            if free < 20 * 1024:
+                worker.terminate()
+                worker.wait()
+                raise RuntimeError(f"Native pilot yielded at {free} MiB free; incomplete drape")
+            try:
+                worker.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                pass
+        print(f"Minimum sampled free device memory: {minimum} MiB", file=log, flush=True)
+        return worker.returncode
 
 
 def compute(spec, reference, output, args, registration=None, topology_registration=None,
@@ -44,21 +66,16 @@ def compute(spec, reference, output, args, registration=None, topology_registrat
             sim.append("--continue-drape")
     with (output / "solver.log").open("a") as log:
         if not (output / "drape.json").is_file():
-            with select_card() as (uid, shared):
+            secondary = getattr(args, "secondary_card", False)
+            admission = select_card(40, 48) if secondary else select_card()
+            with admission as (uid, shared):
                 start = time.monotonic()
                 print(f"Native backend {uid}, shared={shared}", file=log, flush=True)
-                res = subprocess.run(
-                    sim,
-                    check=False,
-                    cwd=args.system_dir,
-                    env=dict(os.environ, CUDA_VISIBLE_DEVICES=uid),
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                )
+                status = run_native_command(sim, uid, args.system_dir, log, secondary)
             if shared:
                 time.sleep(time.monotonic() - start)
-            if res.returncode:
-                return {"failure": "mesh_or_simulation", "returncode": res.returncode}
+            if status:
+                return {"failure": "mesh_or_simulation", "returncode": status}
         drape = json.loads((output / "drape.json").read_text())
         expected_marks = hashlib.sha256(registration.read_bytes()).hexdigest() if registration is not None else None
         if drape.get("registration_sha256") != expected_marks:
@@ -182,6 +199,8 @@ def main():
     mode.add_argument("--target-panel-study", action="store_true", help="Change the starting outline of the sewn panels or the remaining panels at fixed reference motion")
     mode.add_argument("--broken-gather-study", action="store_true", help="Simulate feasible generator, geometry model and clean reference edits on broken gathers")
     mode.add_argument("--repair-support-study", action="store_true", help="Compare two support masks on a fixed panel displacement with paired raw and native controls")
+    parser.add_argument("--secondary-card", action="store_true",
+                        help="Use only cards with 40 to under 48 GiB free at admission, outside predictor eligibility")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
     mode.add_argument("--direct-shape-only", action="store_true", help="Simulate the common geometry-only panel repair once per garment")
     mode.add_argument("--repeat-selection", action="store_true", help="Repeat native, raw, first admissible and calibrated drapes in a fresh directory")
