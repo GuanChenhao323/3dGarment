@@ -133,6 +133,48 @@ def register(train, valid, previous, excluded_rosters=(), experiment="shape"):
             if experiment == "mixed"
             else {}
         ),
+        **(
+            {
+                "primary": "All newly failing equal seams and still-valid unequal gathers correct within 3 mm on the same garment",
+                "preservation": "Score all formerly valid unequal gathers stratified by new program failure",
+                "baselines": [
+                    "length",
+                    "local neural predictor",
+                    "sewn-panel neural predictor",
+                    "training-matched retrieval",
+                ],
+                "training": "First 16000 mixed training records, five epochs, fixed weights after the last epoch, anonymous features. Identical batches and seeds for both neural arms.",
+            }
+            if experiment == "learned"
+            else {}
+        ),
+        **(
+            {
+                "primary": "Directed gather recovery within 3 mm on all initially valid, unequal program gathers newly broken by corruption",
+                "preservation": "Recovery of still-valid gathers and joint same-garment success",
+                "baselines": [
+                    "same network and paired supervised examples without consistency",
+                    "observed length",
+                ],
+                "training": "First 16000 aligned clean training rows plus one sparse or broad twin per row, selected by ID hash. Five epochs with seed zero. Compare a detached clean-output teacher to ordinary joint supervision at identical batch order and update count.",
+            }
+            if experiment == "invariance"
+            else {}
+        ),
+        **(
+            {
+                "primary": "Directed factor within 3 mm across all clean-valid unequal gathers, separately reporting newly failed and still valid",
+                "preservation": "Whole-garment joint outcome; evaluate changes in both strata and both views",
+                "baselines": [
+                    "paired coefficients",
+                    "invariant coefficients on paired directions",
+                    "constant learned blend",
+                ],
+                "training": "Freeze both paired models. Use calibration designs after the 16000-row prefix, excluded by design. Fit a constant and a conditional mixture of reciprocal factors on clean and damaged training twins. Keep the original paired types and side assignments.",
+            }
+            if experiment == "factor_gate"
+            else {}
+        ),
     }
 
 
@@ -143,7 +185,16 @@ if __name__ == "__main__":
     p.add_argument("--exclude-roster", type=Path, action="append", default=[])
     p.add_argument(
         "--experiment",
-        choices=("shape", "contextual", "operator", "transfer", "mixed"),
+        choices=(
+            "shape",
+            "contextual",
+            "operator",
+            "transfer",
+            "mixed",
+            "learned",
+            "invariance",
+            "factor_gate",
+        ),
         default="shape",
     )
     a = p.parse_args()

@@ -117,7 +117,7 @@ def extract(r, config, geometry_cache):
     return features
 
 
-def garment(study, repeat, gid, methods, config, control=None, reference_results=None):
+def garment(study, repeat, gid, methods, config, control=None, reference_results=None, method_results=None):
     sid = gid.split("__")[-1]
     cache, fields, quality = {}, {}, {}
     sources = [(m, m, study / "simulations") for m in ("reference", *methods)] + [
@@ -127,6 +127,10 @@ def garment(study, repeat, gid, methods, config, control=None, reference_results
         sources[2] = (methods[1], control[1], control[0] / "simulations")
     if reference_results is not None:
         sources[0] = ("reference", "reference", reference_results)
+    if method_results:
+        if not method_results.keys() <= set(methods):
+            raise ValueError("Unexpected method simulation source")
+        sources = [(label, method, method_results.get(label, folder)) for label, method, folder in sources]
     first = {}
     for label, method, folder in sources:
         for delta in (0, 5):

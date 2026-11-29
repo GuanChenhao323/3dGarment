@@ -35,7 +35,11 @@ def cohort(clean, damaged, strata=None):
         raise ValueError("Ground-truth program changed")
     truth = target["content"][0]["text"]
     p, c = grades(clean, truth)
-    _, v = grades(damaged, truth)
+    v = (
+        c
+        if clean["geometry_text"] == damaged["geometry_text"]
+        else grades(damaged, truth)[1]
+    )
     visible = lengths(damaged)
     if (
         set(visible) != set(lengths(clean))
@@ -109,6 +113,11 @@ def main():
     )
     p.add_argument("--reference-arm", required=True)
     p.add_argument(
+        "--verify-view",
+        type=Path,
+        help="Match damaged geometry and clean-reference vocabulary to the prediction input digest",
+    )
+    p.add_argument(
         "--damage-strata",
         action="store_true",
         help="Also score all previously valid unequal gathers by whether corruption invalidated the program check",
@@ -127,6 +136,15 @@ def main():
     else:
         clean, view = by_id(a.clean, 500), by_id(a.damaged, 500)
     arms = {k: by_id(Path(f)) for k, f in a.arm}
+    if a.verify_view:
+        from infer_shared_construction_factors import view_identity
+
+        source = json.loads(a.verify_view.read_text())
+        if source != view_identity(view) or any(
+            row["meta"].get("vocab", "sgsl-1") != source["vocab"]
+            for row in clean.values()
+        ):
+            raise ValueError("Prediction input geometry or reference encoding differs")
     if (
         len(arms) != len(a.arm)
         or {"length", "program"} & arms.keys()
@@ -175,11 +193,13 @@ def main():
                 "arms": {k: score(eq, gathers, v) for k, v in tables.items()},
             }
         )
-    if not cases:
+    if not cases and not (a.damage_strata and a.clean.samefile(a.damaged)):
         raise ValueError("No garments contain both challenges")
     table, comparisons = {}, {}
-    draws = np.random.default_rng(0).integers(len(cases), size=(5000, len(cases)))
-    for arm in cases[0]["arms"]:
+    draws = np.random.default_rng(0).integers(
+        max(1, len(cases)), size=(5000, len(cases))
+    )
+    for arm in cases[0]["arms"] if cases else ():
         seam_counts = Counter()
         for r in cases:
             seam_counts.update(r["arms"][arm]["seams"])
