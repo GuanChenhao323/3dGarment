@@ -112,7 +112,7 @@ def run(a):
                     node = scene.add(pyrender.Mesh.from_trimesh(shape, material=cloth))
                     rgb, depth = renderer.render(scene)
                     scene.remove_node(node)
-                    rgb[depth <= 0] = 255
+                    rgb = np.where(depth[:, :, None] > 0, rgb, np.uint8(255))
                     visible = (depth > 0) & (
                         (background == 0) | (depth < background - 1e-5)
                     )
