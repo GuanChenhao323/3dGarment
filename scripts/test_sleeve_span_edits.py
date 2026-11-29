@@ -19,7 +19,7 @@ from sewable.gen.schema import constraints_text
 from transfer_sleeve_witnesses import cap_edges
 
 
-def trial(row, old, decisions, dataset, extra_policies=None):
+def trial(row, old, decisions, dataset, extra_policies=None, *, chain=False):
     gid = row["id"]
     batch, name, sid = gid.split("__")
     bp = dataset / batch / name / sid / (sid + "_body_measurements.yaml")
@@ -73,8 +73,14 @@ def trial(row, old, decisions, dataset, extra_policies=None):
         ("fraction", (arm, False)),
         ("cuff_fraction", (arm, True)),
         ("guarded", None),
+        *(
+            (("chain_cuff", (arm, True, True)), ("guarded_chain", None))
+            if chain
+            else ()
+        ),
     ):
-        if anchor == "guarded":
+        if anchor in ("guarded", "guarded_chain"):
+            preferred = "chain_cuff" if anchor == "guarded_chain" else "cuff_fraction"
             variants = {
                 task: {
                     k: select_span_candidate(
@@ -82,7 +88,7 @@ def trial(row, old, decisions, dataset, extra_policies=None):
                         caps,
                         [
                             candidates[n][task][k]
-                            for n in ("cuff_fraction", "upper", "baseline")
+                            for n in (preferred, "upper", "baseline")
                         ],
                     )
                     for k in (True, False)
@@ -173,6 +179,7 @@ def run(a):
             "anchor": digest(Path(__file__).with_name("anchor_cap_repairs.py")),
             "decisions": digest(a.decisions),
             "joined": digest(a.edits / "paired_tasks.json"),
+            "chained_cuff": a.chain,
             "primary": "fraction of remaining arm length including attached cuff depth; midpoint anchors as baseline, upper-only and fraction without cuff as controls",
         },
     )
@@ -186,6 +193,7 @@ def run(a):
                 read(a.edits / f),
                 p["rows"][gid]["decisions"],
                 a.dataset,
+                chain=a.chain,
             )
             record_json(path, {"id": gid, "methods": rows})
         r = read(path)
@@ -205,6 +213,7 @@ def run(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--chain", action="store_true")
     for k in ("decisions", "edits", "cohort", "dataset", "out"):
         p.add_argument("--" + k, type=Path, required=True)
     run(p.parse_args())

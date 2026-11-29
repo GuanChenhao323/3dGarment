@@ -17,7 +17,38 @@ from sewable.gen.schema import constraints_text, text_to_pattern
 from transfer_sleeve_witnesses import cap_edges
 
 
-def sleeve_span_weights(raw, cap, arm_length_mm, cuff):
+def cuff_depth(raw, ref, seen, follow):
+    name, index = ref
+    if name in seen:
+        return 0.0
+    panel = raw.panels[name]
+    edge = raw.edge(ref)
+    chord = edge.end - edge.start
+    length = np.linalg.norm(chord)
+    if length <= 1e-6:
+        return 0.0
+    normal = np.array([-chord[1], chord[0]]) / length
+    offsets = np.abs((panel.vertices - edge.start) @ normal)
+    depth = float(offsets.max())
+    if follow and len(panel.edges) == 4:
+        incoming = set(panel.endpoints[index])
+        distal = [
+            (name, j)
+            for j, ends in enumerate(panel.endpoints)
+            if incoming.isdisjoint(ends) and np.all(depth - offsets[list(ends)] <= 1)
+        ]
+        if len(distal) == 1:
+            next_edges = [
+                s.b if s.a == distal[0] else s.a
+                for s in raw.stitches
+                if distal[0] in (s.a, s.b)
+            ]
+            if len(next_edges) == 1:
+                depth += cuff_depth(raw, next_edges[0], seen | {name}, follow)
+    return depth
+
+
+def sleeve_span_weights(raw, cap, arm_length_mm, cuff, follow=False):
     """Weight cap endpoints across the sleeve span using its distal sewing edge."""
     name, idx = cap
     p = raw.panels[name]
@@ -46,17 +77,7 @@ def sleeve_span_weights(raw, cap, arm_length_mm, cuff):
                 if (name, distal) not in (stitch.a, stitch.b):
                     continue
                 ref = stitch.b if stitch.a == (name, distal) else stitch.a
-                if ref[0] == name:
-                    continue
-                edge = raw.edge(ref)
-                chord = edge.end - edge.start
-                if np.linalg.norm(chord) <= 1e-6:
-                    continue
-                normal = np.array([-chord[1], chord[0]]) / np.linalg.norm(chord)
-                depth = np.abs(
-                    (raw.panels[ref[0]].vertices - edge.start) @ normal
-                ).max()
-                allowance = max(allowance, depth)
+                allowance = max(allowance, cuff_depth(raw, ref, {name}, follow))
         fraction = np.clip((reach.min() + allowance) / available, 0, 1)
     weights = np.full(2, 1.0 - fraction)
     weights[upper] = fraction
