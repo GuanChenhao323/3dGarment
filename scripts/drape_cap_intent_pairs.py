@@ -45,6 +45,15 @@ def prepare(a):
     roster = sorted(
         eligible, key=lambda row: hashlib.sha256(row[0].encode()).hexdigest()
     )[:2]
+    selection = "first two hash-ranked bilateral all-cap collisions with identical complete flat CAD"
+    if a.missed_placement:
+        results = json.loads(a.missed_placement.read_text())["rows"]
+        if set(results) != {r[0] for r in eligible}:
+            raise ValueError("Placement and collision cohorts differ")
+        roster = sorted(r for r in eligible if results[r[0]] == [1, 1])
+        if not roster:
+            raise ValueError("No missed damaged drafts in the supplied cohort")
+        selection = "all damaged twins retained as gathered by frozen placement classifier " + digest(a.missed_placement)
     a.out.mkdir(parents=True, exist_ok=True)
     meta = {}
     for gid, lens, hashes in roster:
@@ -87,7 +96,7 @@ def prepare(a):
             "source": digest(Path(__file__)),
             "pairs": digest(a.pairs / "summary.json"),
             "config": digest(a.config),
-            "selection": "first two hash-ranked bilateral all-cap collisions with identical complete flat CAD",
+            "selection": selection,
             "cases": meta,
             "endpoint": "independent-repeat nearest reference by front silhouette (2 mm pixels, body frame) and mean normalized chord error on both target material edges",
         },
@@ -140,7 +149,8 @@ def verified_material(rec, path, cfg, edges):
 
 def run(a):
     reg = json.loads((a.out / "registration.json").read_text())
-    supported = {digest(Path(__file__)), "85d5ffdac64958a3fcf92b23f07eaf303d8849b5f8c571b536e7ff0e824161a9"}
+    supported = {digest(Path(__file__)), "91e43334e39c93f12b7df3f4f655960387f8ab370c8bbebe7a2064db23dba823",
+                 "85d5ffdac64958a3fcf92b23f07eaf303d8849b5f8c571b536e7ff0e824161a9"}
     if reg["source"] not in supported or reg["config"] != digest(a.config):
         raise ValueError("Native protocol changed")
     cfg = (
@@ -218,6 +228,7 @@ if __name__ == "__main__":
             "--" + name, type=Path, required=name in ("dataset", "config", "out")
         )
     p.add_argument("--idle-card", action="store_true")
+    p.add_argument("--missed-placement", type=Path)
     args = p.parse_args()
     if args.phase == "prepare" and not args.pairs:
         p.error("Pass --pairs for registration")
