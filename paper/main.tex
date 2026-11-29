@@ -9,7 +9,7 @@
 \subtitle{Testing construction intent through repair and editing}
 \author{Anonymous}
 \begin{abstract}
-A long sleeve cap can be the material needed for a gather or a drafting error. The distinction matters when the next edit depends on the intended length. We construct pairs of executable garment histories with identical flat paper patterns and opposite answers. Across 83 matched pairs, increasing sleeve fullness by 10\% produced two different native targets per pair. Any common flat-only edit must miss a target sleeve length by at least 20.5\,mm on one history in every pair. We evaluate two sources of additional evidence. The original placement of the cut pieces distinguishes 76 pairs with a fitted linear classifier and 79 with a scalar clearance rule. Under the linear decisions, anchoring a length change to adjoining panel geometry and stitches improves joint repair and editing success from 56 to 65 pairs. On three placement failures, a simulated target image supports the correct choice between preserving and repairing the same cut in every nominal-camera comparison. On twelve independently selected designs, front-view cloth masks drove successful repairs and edits on six, versus nine for a scalar placement rule. The frozen vision-language generator sees the same images and predicts gathering for all four sleeve joins in both histories. These experiments distinguish the information present in a garment observation from a model's ability to use it.
+A gathered sleeve and a damaged plain sleeve can have the same flat paper pattern but require opposite repairs. We construct pairs of executable garment histories with this property and use native redrafts to grade a subsequent edit. On 83 matched pairs, any common flat-only response to a 10\% increase in fullness must miss at least one target sleeve length by 20.5\,mm or more in each pair. Original panel placement distinguished 76 pairs with a linear classifier and 79 with a scalar clearance rule. We also simulate two executable actions on the incoming cut and compare their drapes to an independent observation near the sewing lines changed by the action. On twelve hash-selected designs, 2,000 unmarked points from a registered, simulated front depth view selected the intended action in 95 of 96 repeat comparisons. Whole-garment distance selected it in 84. Executing the local decisions passed both the repair and the subsequent edit on ten of twelve designs, matching supplied intent. On nine designs that retained their ambiguity after redrafting on individual bodies, the scalar placement rule distinguished both histories on only three. Our results locate design information in placement and local drape, and quantify where correct intent still fails to produce a faithful edit.
 \end{abstract}
 \keywords{sewing patterns, garment design, geometric editing, cloth simulation}
 \maketitle
@@ -94,6 +94,11 @@ We then chose among the cuff-aware, fixed-shoulder and original anchor rules by 
 
 Across the four blocks the selector passed both tasks on 91/103 garments, compared with 82/103 for the original anchor. Ten garments gained and one lost the joint outcome. With native intent supplied the selector passed 98/103. Only the fourth block was reserved prospectively for this selector.
 
+\paragraph{Changing the body while retaining the design.}
+The release supplies an individually sampled body for each of our twelve third-block garments. We verified equality of all twelve design parameter dictionaries and held the drafting seed fixed. Nine designs retained identical flat observations across the two histories on both bodies. The other three lost the exact collision after redrafting. On the matched nine, the original distance rule identified both histories on nine default-body drafts and three individual-body drafts. It removed four intentional gathers and retained two damaged sleeves on the individual bodies. The unchanged linear classifier went from seven to four pairs. Under supplied intent, the chained cuff editor passed both CAD tasks on seven default-body drafts and eight individual-body drafts.
+
+Using the measured arm angle to predict clearance resolved six individual-body pairs and passed both CAD tasks on five. Permuting angles gave two and one; using the training median gave two and two. Even at the measured angle, two damaged sleeves lay closer to the expected clearance than their intentional gathers, reversing both decisions. Shape and pose vary together across body pairs.
+
 \section{Using a drape to choose a repair}
 We selected all three second-cohort pairs whose damaged sleeve the logistic classifier had preserved as gathered. For each garment we use one incoming gathered-twin CAD and the same initial layout for both candidate actions. One action retains its sleeve curves and the other applies the anchored repair. For evaluation we independently simulate the true plain and gathered constructions. Each candidate and each target has two simulation realizations. A comparison uses the same target image and one realization of each candidate. The target program and its sleeve geometry remain hidden from the candidate editor.
 
@@ -112,10 +117,41 @@ We displaced each complete synthetic target surface by 10\,mm in either directio
 \paragraph{Recovering the amount of gathering.}
 We supplied ratios 1.00, 1.05, 1.10, 1.15 and 1.20 in turn to the same twelve incoming cuts. For each ratio we regenerated the native repair and a 10\% fullness edit. Requiring all four cap lengths to agree within 3\,mm, retention of native-valid non-cap seams and preservation of stationary samples gave 11, 11, 9, 12 and 12 joint passes. Two failures occurred when editing 1.10 to 1.21 from the observed 1.20 cut. The editor skipped small changes using the same 3\,mm threshold used for evaluation. Applying the requested changes reduced maximum cap errors from 3.16 and 3.21\,mm to 0.30 and 1.03\,mm and recovered both cases with no lost passes. Inferring the ratio is harder: projecting the target's local unsigned-distance field onto the line between the two candidate fields yielded only 49/96 estimates within 0.025 of the true endpoint. Binary success alone gives insufficient evidence for accurate fullness estimation.
 
+We used the second simulation of each candidate to estimate how much of the first pair's field difference repeated. On the same probes we projected each target and the two independent candidate repeats onto the first pair's difference. Rescaling by the interval spanned by those repeats reduced endpoint coefficient MAE from 0.0290 to 0.0148 and brought 79/96 estimates within 0.025. Discrete nearest-field selection reached 94/96 on these endpoint targets. Intermediate native targets are needed to test continuous accuracy.
+
 \paragraph{Sparse target observations.}
 We sampled 2,000 unmarked points from each registered drape. With symmetric nearest-point distances, global comparisons selected the intended action in 79/96 contrasts and local comparisons in 86/96. The local rule incorrectly removed intentional gathers in eight contrasts and retained damaged cuts in two. Holding the target points fixed and measuring their distances to the continuous candidate surfaces gave 89/96 globally and 96/96 locally. The local advantage therefore persisted with sparse targets when the candidate meshes were available. Tracing the cuff across connected pattern pieces recovered one additional garment; with this editor the local point-to-surface decisions passed both CAD tasks on ten of twelve garments, equal to supplied intent and scalar placement. The observations sample the entire simulated surface in its registered body frame.
 
 We ran the released NeuralTailor panel and stitch networks on these point samples. To read an action from the reconstructed cut, we required a front and back torso connection on each sleeve and agreement between the two sleeve-to-torso ratios at threshold 1.10. We corrected an indexing error in the public stitch decoder that paired accepted scores with consecutive edges. On three author-supplied patterns, the corrected decoder recovered 36 of 40 known joins from their exact panels. On the 48 target drapes, two bilateral decisions were available and one was correct. We also gave the network both candidate drapes and compared all its predicted panel outlines in the normalized decoder coordinates. This adaptation produced a decision on all 96 contrasts and selected the intended action in 51. The network transfers from another pattern family and avatar pose. These experiments evaluate the sleeve decision, a different endpoint from whole-garment reconstruction.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.32cm,y=0.40cm,font=\scriptsize]
+\newcommand{\scanrow}[3]{%
+  \node[anchor=east] at (0.45,#1) {#2};
+  \foreach \kind [count=\i] in {#3}{
+    \ifnum\kind=2
+      \fill[black!75] (\i,#1) circle [radius=1.15mm];
+    \else\ifnum\kind=1
+      \draw (\i,#1) circle [radius=1.05mm];
+    \else
+      \node[inner sep=0pt] at (\i,#1) {$\times$};
+    \fi\fi}}
+\foreach \i in {1,...,12}{\node at (\i,0.93) {\i};}
+\scanrow{0}{Front, all cloth}{0,2,0,0,0,2,2,1,2,2,2,0}
+\scanrow{-1}{Front, local cloth}{2,2,0,2,2,2,2,1,2,2,2,2}
+\scanrow{-2}{Front, local person}{2,2,1,2,2,2,2,1,2,2,2,0}
+\scanrow{-3.3}{Rear, all cloth}{0,2,1,0,0,2,2,1,2,2,2,2}
+\scanrow{-4.3}{Rear, local cloth}{2,2,1,2,2,2,2,1,2,2,2,2}
+\scanrow{-5.3}{Rear, local person}{2,2,1,2,0,2,2,1,2,2,2,2}
+\end{tikzpicture}
+\caption{Each column tracks one design across six observations. A filled circle means both histories pass every action decision, repair and edit. An open circle means the decisions pass and the editor fails. A cross means at least one action is wrong. Cloth rows sample 2,000 visible garment pixels. Person rows sample the visible avatar and garment together. Local comparisons retain points within 50\,mm of the candidate sleeve seams.}
+\Description{Six rows trace the same twelve designs in hash order. Front local cloth passes ten designs. On the rear local cloth passes the same ten, with two remaining editor failures.}
+\label{fig:singleview}
+\end{figure}
+
+\paragraph{Single-view transfer.}
+We back-projected 2,000 depth pixels per observation into the shared body frame. Front-view cloth points near the candidate seams selected the intended action in 95/96 contrasts and passed both CAD tasks on ten designs (Fig.~\ref{fig:singleview}). The one wrong decision retained a damaged sleeve; the editor also failed that design with native intent supplied. Rear cloth points selected every action correctly. The median front observation retained 194 points in the local region. Sampling from all visible person pixels removes the need for a cloth mask and requires a calibrated avatar: we measured distance to the union of the avatar and each candidate garment. Under this condition local comparisons passed both tasks on nine garments in either view. Rounding depth to 5\,mm preserved the cloth-only results. These are single simulated views with known body and camera.
 
 \begin{table}[t]
 \caption{Selecting an action at an unseen camera yaw. Counts are correct repeat contrasts out of 48 on three garments. Visible cloth masks are extracted from synthetic depth.}
@@ -156,6 +192,8 @@ We tracked seams that kept the same status under both perturbations. Among 170 g
 On an earlier sparse-perturbation benchmark, the v1 supervised generator using the observed pattern and a front rendering correctly recovered every evaluated relation, direction and numerical factor on 204 of 246 garments containing both a broken equal seam and a valid gather. A retrieval method fitted to the same domain succeeded on 152. The native-twin experiments isolate a different question by holding the entire flat input fixed. They also condition on a registered sleeve family, known stitch topology and independently supplied visual or placement evidence.
 
 A sewn seam further depends on how excess material is distributed between marks. A separate coupon test used published muslin seam dimensions and notch locations~\cite{muslin}. Registering paired marks in the mesh recovered the prescribed material correspondence. For a 180\,mm seam with 25\,mm excess and an 8\,mm allowance, two simulated stacking orders produced about 0.19 and 1.27\,mm of detrended relief at the measured section. The published scan showed about 15\,mm. Geometry-level and simulated action results therefore have a measurable physical validation gap. The present tests establish which repair and edit follow a specified synthetic design intention. Transfer to workshop patterns, photographs with unknown camera and material, and sewn finish calls for independent construction evidence.
+
+The same physical study also constrains continuous amount estimation. Within each straight-seam condition, the summed cross-sectional area of the middle ease sample lay between the two endpoint areas. For two of the three curved-seam radii it lay outside that interval~\cite{muslin}. Thus a scalar area interpolant calibrated at the two endpoints would miss the physical middle setting even if the areas were measured without numerical error. These are previously published condition summaries; the paired garment retrieval trials use simulated depth.
 
 \begin{thebibliography}{12}
 \bibitem{nt} M. Korosteleva and S.-H. Lee. \href{https://github.com/maria-korosteleva/Garment-Pattern-Estimation}{NeuralTailor: Reconstructing Sewing Pattern Structures from 3D Point Clouds of Garments}. ACM Transactions on Graphics, 2022.
