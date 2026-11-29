@@ -5,10 +5,27 @@ and its research extension, **sewing patterns as constrained sketches**, targeti
 
 A vision–language model draws rough panel geometry and states the tailoring rules as a constraint graph
 (`seam_equal, ease, gather, mirror, dart, dimension, tangent, notch_pair, grain, fold`). A geometric solver
-projects the geometry onto the constraints, so every accepted pattern is sewable by construction. A compiler
+projects the geometry onto the constraints and tests the resulting pattern against the declared tolerances. A compiler
 derives seam allowance, notches and grain and exports ASTM D6673 DXF. SewCheck verifies every stage. An XPBD
 pipeline drapes the result and reports seam-alignment error. Constraint labels are harvested from the pygarment
 programs behind GarmentCodeData.
+
+## Sleeve repair from a draped observation
+
+The research branch tests when a longer sleeve cap expresses gathering and when the cap should be shortened to match its armhole. A native pattern and an independent observation of the intended garment are the inputs. The method simulates two actions, compares their drapes near the affected seams, then exports the selected repair and a requested fullness edit. The study covers registered, bilateral GarmentCode sleeve patterns. The [manuscript](paper/main.tex) and [experiment instructions](paper/reproduction.md) report the supported cases and failures.
+
+On the research server, use the pinned GarmentCode and Warp environment described in the experiment instructions. Supply cloth points in the shared body frame as a NumPy array with shape `(N, 3)` in millimetres. The reported sparse experiments sample 2,000 points. The body measurement file uses GarmentCode's native centimetres. Keep the work and output directories on private writable storage.
+
+```bash
+python scripts/resolve_sleeve_from_drape.py \
+  --pattern /path/to/garment_specification.json --body-measurements /path/to/body.yaml \
+  --points-mm /path/to/cloth_points.npy --edit-factor 1.1 \
+  --config /path/to/native_sim.yaml --texture /path/to/fabric_texture.png \
+  --system-dir /path/to/native_system --work ~/sim_outputs/sleeve_candidates \
+  --out ~/sim_outputs/sleeve_query
+```
+
+For cached runs, supply `--keep-simulation` and `--repair-simulation` with their native `result.json` files in place of the three simulation options. The resolver checks each candidate pattern hash and the shared material configuration. It scores the original keep and anchored-equality candidates, then applies the selected intent with the cuff-aware, neighbor-preserving editor to the millimetre-rounded paper geometry. The output contains the candidate distances, number of points in the 50 mm sleeve region, solver diagnostics, and native patterns under `repair/` and `edit/`. A tie or an empty observation region yields an undecided result. Simulated shapes and geometric checks provide different evidence from a sewn sample.
 
 ## Layout
 | path | content |

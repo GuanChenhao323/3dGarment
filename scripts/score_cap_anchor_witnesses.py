@@ -43,6 +43,8 @@ def flat_case(a, gid):
         modes["least_motion"] = [max_difference(q, observed) for q in candidates]
         selected = {k: int(round(v[1], 8) <= round(v[0], 8)) for k, v in modes.items()}
         selected.update(always_mid=0, always_upper=1)
+        ranked = [(round(c["guides"], 8), round(c["seams"], 8), -i) for i, c in enumerate(cue)]
+        selected["seams_on_guide_tie"] = int(ranked[1] < ranked[0])
         pairs[str(t)] = {"costs": modes, "choices": selected}
     return pairs
 
