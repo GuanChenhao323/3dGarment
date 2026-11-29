@@ -41,7 +41,7 @@ def gpu_readings():
 
 
 @contextmanager
-def select_card(min_free_gib=56, max_free_gib=None):
+def select_card(min_free_gib=56, max_free_gib=None, *, idle_only=False):
     while True:
         readings = []
         for i in range(4):
@@ -57,6 +57,8 @@ def select_card(min_free_gib=56, max_free_gib=None):
                 continue
             utils = [v[3] for v in values]
             idle = all(v[2] < 1000 and v[3] <= 5 for v in values)
+            if idle_only and not idle:
+                continue
             if min(v[1] for v in values) >= min_free_gib * 1024 and median(utils) <= 35 and max(utils) <= 75:
                 candidates.append((not idle, median(utils), idx, uid))
         for shared, _, idx, uid in sorted(candidates):

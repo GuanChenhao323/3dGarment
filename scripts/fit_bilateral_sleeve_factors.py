@@ -108,7 +108,7 @@ def fit(a):
     )
 
 
-def posterior_factors(observed, target_index, fit, *, omit_target=False):
+def factor_densities(observed, target_index, fit, *, omit_target=False):
     grid = np.array(fit["grid"])
     prior = np.array(fit["prior"])
     shared = np.zeros_like(grid)
@@ -129,6 +129,14 @@ def posterior_factors(observed, target_index, fit, *, omit_target=False):
         separate += prior * local * np.dot(prior, other)
     prob = fit["p_shared"]
     mixed = prob * shared + (1 - prob) * separate
+    return grid, shared, separate, mixed
+
+
+def posterior_factors(observed, target_index, fit, *, omit_target=False):
+    grid, shared, separate, mixed = factor_densities(
+        observed, target_index, fit, omit_target=omit_target
+    )
+    prob = fit["p_shared"]
 
     def median(density):
         total = density.sum()

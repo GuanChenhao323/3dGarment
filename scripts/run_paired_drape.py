@@ -67,11 +67,18 @@ def compute(spec, reference, output, args, registration=None, topology_registrat
     with (output / "solver.log").open("a") as log:
         if not (output / "drape.json").is_file():
             secondary = getattr(args, "secondary_card", False)
-            admission = select_card(40, 48) if secondary else select_card()
+            idle_only = getattr(args, "idle_card", False)
+            if secondary:
+                admission = select_card(40, 48)
+            elif idle_only:
+                admission = select_card(idle_only=True)
+            else:
+                admission = select_card()
             with admission as (uid, shared):
                 start = time.monotonic()
                 print(f"Native backend {uid}, shared={shared}", file=log, flush=True)
-                status = run_native_command(sim, uid, args.system_dir, log, secondary)
+                status = run_native_command(sim, uid, args.system_dir, log,
+                                            secondary or idle_only)
             if shared:
                 time.sleep(time.monotonic() - start)
             if status:
@@ -209,7 +216,10 @@ def main():
     mode.add_argument("--contextual-repair-study", action="store_true", help="Simulate motion-selected and same-sleeve gather repairs with matched controls")
     mode.add_argument("--coherent-sleeve-study", action="store_true", help="Compare edited sleeve caps with matched clean-program edits at both requested sizes")
     mode.add_argument("--bilateral-scope-study", action="store_true", help="Compare registered targeted and whole-pattern sleeve repairs against native, pristine and damaged controls")
-    parser.add_argument("--secondary-card", action="store_true",
+    admission = parser.add_mutually_exclusive_group()
+    admission.add_argument("--idle-card", action="store_true",
+                           help="Use an idle card with at least 56 GiB free and monitor free memory during simulation")
+    admission.add_argument("--secondary-card", action="store_true",
                         help="Use only cards with 40 to under 48 GiB free at admission, outside predictor eligibility")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
     mode.add_argument("--direct-shape-only", action="store_true", help="Simulate the common geometry-only panel repair once per garment")
