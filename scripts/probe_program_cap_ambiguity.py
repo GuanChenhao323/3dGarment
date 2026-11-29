@@ -156,11 +156,12 @@ def run(a):
 
     original = {r.split(":")[0] for r in roster["ids"]}
     ids = sorted(original, key=rank)
-    if a.confirmation:
+    if a.confirmation or a.second_confirmation:
         pool = {
             r["id"].split(":")[0] for r in det["rows"] if r["cohort"] == "test"
         } - original
-        ids = sorted(pool, key=rank)[:50]
+        start = 50 if a.second_confirmation else 0
+        ids = sorted(pool, key=rank)[start : start + 50]
     elif a.asymmetric_replication:
         pool = {
             r["id"].split(":")[0]
@@ -184,6 +185,7 @@ def run(a):
             "predictor": digest(a.archive / "paired.pt"),
             "ids": ids,
             "confirmation": a.confirmation,
+            "second_confirmation": a.second_confirmation,
             "asymmetric_replication": a.asymmetric_replication,
             "native_source": digest(a.native / "assets/garment_programs/sleeves.py"),
             "factor": 1.2,
@@ -233,5 +235,6 @@ if __name__ == "__main__":
     p.add_argument("--limit", type=int)
     cohort = p.add_mutually_exclusive_group()
     cohort.add_argument("--confirmation", action="store_true")
+    cohort.add_argument("--second-confirmation", action="store_true")
     cohort.add_argument("--asymmetric-replication", action="store_true")
     run(p.parse_args())
