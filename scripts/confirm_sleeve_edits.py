@@ -73,10 +73,26 @@ def run(a):
     identity = hashlib.sha256(
         json.dumps([(k, v["text"]) for k, v in sorted(pred.items())]).encode()
     ).hexdigest()
+    prediction_match = identity == parent["predictions"]
+    if a.official_decoded:
+        from evaluate_frozen_repair import load_completed
+
+        official, decoded = load_completed(a.official_decoded)
+        raw = a.official_decoded / "raw.jsonl"
+        prediction_match = (
+            raw.resolve() == a.predictions.resolve()
+            and hashlib.sha256(raw.read_bytes()).hexdigest() == parent["predictions"]
+            and hashlib.sha256(
+                (a.official_decoded / "batch_protocol.json").read_bytes()
+            ).hexdigest()
+            == parent["decoder"]
+            and official["adapter_sha256"] == parent["adapter"]
+            and set(decoded) == full
+        )
     if (
         view_identity(clean) != parent["clean"]
         or view_identity(dam) != parent["damage"]
-        or identity != parent["predictions"]
+        or not prediction_match
         or hashlib.sha256(a.weights.read_bytes()).hexdigest() != parent["weights"]
     ):
         raise ValueError("Unmatched frozen development inputs")
@@ -96,6 +112,15 @@ def run(a):
             "arms": ["original", "target_only", "mirrored_sleeve_cap"],
             "edits": [0, 5],
             "native_budget": True,
+            **(
+                {
+                    "official_decoder": parent["decoder"],
+                    "adapter": parent["adapter"],
+                    "restricted_policy": "original unless group_updates exceeds one",
+                }
+                if a.official_decoded
+                else {}
+            ),
         },
     )
     for rid in ids[: a.limit]:
@@ -201,4 +226,5 @@ if __name__ == "__main__":
     ):
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--limit", type=int)
+    p.add_argument("--official-decoded", type=Path)
     run(p.parse_args())
