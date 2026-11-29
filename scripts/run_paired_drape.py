@@ -108,6 +108,8 @@ def run(args):
     if getattr(args, "target_panel_study", False):
         from cross_target_panel_bases import MIXED
         arms = tuple(f"{method}_{delta}" for method in MIXED for delta in (0, 5))
+    if getattr(args, "broken_gather_study", False):
+        arms = tuple(f"{method}_{delta}" for method in ("reference", "generator", "panel") for delta in (0, 5))
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:
@@ -169,6 +171,7 @@ def main():
     mode.add_argument("--contextual-edit-study", action="store_true", help="Compare a proposed gather with the unchanged graph and program edit")
     mode.add_argument("--crossed-response-study", action="store_true", help="Cross two starting outlines and two finite edit displacements")
     mode.add_argument("--target-panel-study", action="store_true", help="Change the starting outline of the sewn panels or the remaining panels at fixed reference motion")
+    mode.add_argument("--broken-gather-study", action="store_true", help="Simulate feasible generator, geometry model and clean reference edits on broken gathers")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")
     mode.add_argument("--direct-shape-only", action="store_true", help="Simulate the common geometry-only panel repair once per garment")
     mode.add_argument("--repeat-selection", action="store_true", help="Repeat native, raw, first admissible and calibrated drapes in a fresh directory")

@@ -44,7 +44,7 @@ def select(clean, damaged, count):
     return json.loads(json.dumps(out))
 
 
-def evaluate(row, case, text, truth, retry=False, target_only=False):
+def evaluate(row, case, text, truth, retry=False, target_only=False, patterns=None):
     geometry = row["geometry_text"]
     target, stitches = json.loads(truth), json.loads(geometry)["stitches"]
     raw, oracle = decode(truth, geometry)
@@ -103,6 +103,8 @@ def evaluate(row, case, text, truth, retry=False, target_only=False):
             diagnose=True,
         )
         la, lb = q.edge(long).length(), q.edge(short).length()
+        if patterns is not None:
+            patterns[delta] = q
         meets = abs(lb - target_mm) <= 0.1 and abs(la / reference[3] - lb) <= 3
         out["edit"][str(delta)] = {
             "short_mm": lb,
