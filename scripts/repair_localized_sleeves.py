@@ -60,7 +60,9 @@ def solve(raw, geometry, labels, weights, keys, factors, selected, active):
     return guarded_proposal(raw, options, revised, True)[0] if options else raw
 
 
-def evaluate_case(r, cleanrow, row, cut, net, weights, fit, extra_cuts=None):
+def evaluate_case(
+    r, cleanrow, row, cut, net, weights, fit, extra_cuts=None, export=None
+):
     cad = r["geometry_text"]
     geo = json.loads(cad)
     edges = list(cap_edges(geo).values())
@@ -128,10 +130,16 @@ def evaluate_case(r, cleanrow, row, cut, net, weights, fit, extra_cuts=None):
         )
     outcomes = {}
     cache = {}
+    patterns = {}
+    if export:
+        export("pristine", pristine)
+        export("raw", raw)
     for name in (*ARMS, *(extra_cuts or {})):
         selected = masks[name]
         if selected not in cache:
             q = solve(raw, geo, labels, weights, keys, factors, selected, active)
+            if export:
+                patterns[selected] = q
             final, _ = valid_seams(q, graph) if q is not raw else (dv, None)
             moved = np.linalg.norm(samples(q) - before, axis=1)
             cache[selected] = {
@@ -143,6 +151,8 @@ def evaluate_case(r, cleanrow, row, cut, net, weights, fit, extra_cuts=None):
                 "max_move_mm": float(moved.max()),
             }
         outcomes[name] = {"selected": list(selected), **cache[selected]}
+        if export:
+            export(name, patterns[selected])
     return {
         "id": row["id"],
         "view": row["view"],

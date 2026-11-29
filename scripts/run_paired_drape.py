@@ -150,6 +150,9 @@ def run(args):
     if getattr(args, "bilateral_scope_study", False):
         from native_bilateral_repairs import ARMS
         arms = ARMS
+    if getattr(args, "blind_cap_study", False):
+        from native_localized_sleeves import ARMS
+        arms = ARMS
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:
@@ -216,6 +219,7 @@ def main():
     mode.add_argument("--contextual-repair-study", action="store_true", help="Simulate motion-selected and same-sleeve gather repairs with matched controls")
     mode.add_argument("--coherent-sleeve-study", action="store_true", help="Compare edited sleeve caps with matched clean-program edits at both requested sizes")
     mode.add_argument("--bilateral-scope-study", action="store_true", help="Compare registered targeted and whole-pattern sleeve repairs against native, pristine and damaged controls")
+    mode.add_argument("--blind-cap-study", action="store_true", help="Drape registered automatically localized sleeve repairs")
     admission = parser.add_mutually_exclusive_group()
     admission.add_argument("--idle-card", action="store_true",
                            help="Use an idle card with at least 56 GiB free and monitor free memory during simulation")
