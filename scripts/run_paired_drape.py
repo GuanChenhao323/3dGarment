@@ -136,6 +136,8 @@ def run(args):
             name = sid + "_specification.json"
             return (base / "generator" / name).read_bytes() == (base / "named_edges" / name).read_bytes()
         ids = sorted(ids, key=same_export)
+    if getattr(args, "contextual_repair_study", False):
+        arms = ("native", "raw", "generator", "quieter_peer", "sleeve_half_geometry")
     if args.edit_reference_only:
         arms = ("reference_0", "reference_5")
     if args.direct_shape_only:
@@ -199,6 +201,7 @@ def main():
     mode.add_argument("--target-panel-study", action="store_true", help="Change the starting outline of the sewn panels or the remaining panels at fixed reference motion")
     mode.add_argument("--broken-gather-study", action="store_true", help="Simulate feasible generator, geometry model and clean reference edits on broken gathers")
     mode.add_argument("--repair-support-study", action="store_true", help="Compare two support masks on a fixed panel displacement with paired raw and native controls")
+    mode.add_argument("--contextual-repair-study", action="store_true", help="Simulate motion-selected and same-sleeve gather repairs with matched controls")
     parser.add_argument("--secondary-card", action="store_true",
                         help="Use only cards with 40 to under 48 GiB free at admission, outside predictor eligibility")
     mode.add_argument("--edit-reference-only", action="store_true", help="Repeat just the two clean edit references in a new output directory")

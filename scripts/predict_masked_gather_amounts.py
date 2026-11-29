@@ -161,7 +161,10 @@ def run(a):
                     counts[group, arm, "fit"] += int(abs(la / value - lb) <= 3)
         record_json(
             a.out / (hashlib.sha256(rid.encode()).hexdigest()[:16] + ".json"),
-            {"id": rid, "updates": [[k[0], k[1], v] for k, v in updates.items()]},
+            {
+                "id": rid,
+                "updates": [[list(k[0]), list(k[1]), v] for k, v in updates.items()],
+            },
         )
     record_json(
         a.out / ("counts_" + str(len(archive["ids"][: a.limit])) + ".json"),

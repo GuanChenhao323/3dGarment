@@ -20,6 +20,8 @@ def run(a):
         or g["threshold_mm"] != c["threshold_mm"]
     ):
         raise ValueError("Unmatched traces")
+    if a.native_arm and any(meta.get("treated_arm") != a.native_arm for meta in (g, c)):
+        raise ValueError("Native treatment differs from the archived gate")
     totals = defaultdict(Counter)
     rows = []
     for gid in p["ids"]:
@@ -30,12 +32,15 @@ def run(a):
         if src["id"] != gid or gate["id"] != rid or clean["id"] != rid:
             raise ValueError("Unexpected garment")
         entry = {"id": gid, "active": gate["active"], "target": src["pair"], "arms": {}}
-        for arm, variant in (
+        selections = (
             ("old", "hard_generator"),
             ("guarded", "generator"),
             ("otherwise_old", "generator" if gate["active"] else "hard_generator"),
             ("otherwise_raw", "generator" if gate["active"] else "raw"),
-        ):
+        )
+        if a.native_arm:
+            selections = (("otherwise_old", a.native_arm),)
+        for arm, variant in selections:
             v = src["arms"][variant]
             gm, cm = gate["arms"][arm], clean["arms"][arm]
             if gm["lost"] != v["lost"] or not np.isclose(gm["mae"], v["mae"]):
@@ -73,4 +78,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("trace", "gate", "clean", "out"):
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--native-arm")
     run(p.parse_args())
