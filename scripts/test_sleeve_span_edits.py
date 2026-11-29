@@ -19,7 +19,7 @@ from sewable.gen.schema import constraints_text
 from transfer_sleeve_witnesses import cap_edges
 
 
-def trial(row, old, decisions, dataset):
+def trial(row, old, decisions, dataset, extra_policies=None):
     gid = row["id"]
     batch, name, sid = gid.split("__")
     bp = dataset / batch / name / sid / (sid + "_body_measurements.yaml")
@@ -36,6 +36,10 @@ def trial(row, old, decisions, dataset):
         "distance": decisions["distance"],
         "oracle": [1, 0],
     }
+    if extra_policies:
+        if policies.keys() & extra_policies.keys():
+            raise ValueError("An additional decision policy shadows a frozen control")
+        policies.update(extra_policies)
     cap_lengths = {
         keep: {s: 1.1 * raw.edge(s if keep else t).length() for s, t in caps}
         for keep in (True, False)
