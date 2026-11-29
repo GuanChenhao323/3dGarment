@@ -16,15 +16,24 @@ from trace_draped_seams import read_obj
 
 def cap_sites(mesh, sid, spec):
     stitches = read(spec)["pattern"]["stitches"]
-    ids = set()
+    pairs = {
+        frozenset((f"{side}_sleeve_{half}", f"{side}_{half}torso"))
+        for side in ("left", "right")
+        for half in ("f", "b")
+    }
+    by_pair = {}
     for i, stitch in enumerate(stitches):
         panel_names = {e["panel"] for e in stitch if isinstance(e, dict)}
-        if any("sleeve" in n for n in panel_names) and any(
-            "torso" in n for n in panel_names
-        ):
-            ids.add("stitch_" + str(i))
-    if len(ids) != 4:
+        pair = frozenset(panel_names)
+        if pair in pairs:
+            if pair in by_pair:
+                raise ValueError(
+                    "Multiple candidate joins for one registered sleeve role"
+                )
+            by_pair[pair] = "stitch_" + str(i)
+    if by_pair.keys() != pairs:
         raise ValueError("Expected four sewn cap joins")
+    ids = set(by_pair.values())
     path = mesh.with_name(sid + "_sim_segmentation.txt")
     labels = [set(line.split(",")) & ids for line in path.read_text().splitlines()]
     vertices, _ = read_obj(mesh)
