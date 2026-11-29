@@ -60,7 +60,15 @@ def trial(row, data, previous):
                     anchored(raw, caps, True, True, target_lengths=lengths, span=s)
                     for s in ((arm, True, True), (None, False), None)
                 ])
-            for method, result in (("original", cut), ("projected", project_neighbors(raw, cut, caps))):
+            projected = project_neighbors(raw, cut, caps)
+            variants = {"original": cut, "projected": projected}
+            if "inverse_anchor" in previous:
+                from select_native_cap_anchor import recover_native_anchor
+
+                inverse = recover_native_anchor(raw, caps, projected)
+                variants["inverse_anchor"] = inverse
+                variants["guarded_inverse"] = select_span_candidate(raw, caps, [inverse, projected])
+            for method, result in variants.items():
                 delta = samples(result) - initial
                 moved = np.linalg.norm(delta, axis=1) > 1
                 hidden = np.where(moved & quant_still & ~native_still)[0]
@@ -71,7 +79,14 @@ def trial(row, data, previous):
                     "quantization_hidden_motion_mm": [[int(i), float(np.linalg.norm(native_delta[i])),
                                                         float(np.linalg.norm(delta[i]))] for i in hidden],
                 }
-    for name in ("original", "projected"):
+                if method in ("inverse_anchor", "guarded_inverse"):
+                    locations = [(name, edge, t) for name in sorted(raw.panels)
+                                 for edge in range(len(raw.panels[name].edges)) for t in (0, .25, .5, .75)]
+                    totals[f"{method}/{task}/{history}"]["native_violations"] = [
+                        {"location": locations[i], "candidate_mm": float(np.linalg.norm(delta[i])),
+                         "reference_mm": float(np.linalg.norm(native_delta[i]))}
+                        for i in np.flatnonzero(moved & native_still)]
+    for name in variants:
         for task in ("repair", "edit"):
             replay = sum(totals[f"{name}/{task}/{h}"]["quantized_static_violations"] for h in ("plain", "gather"))
             if replay != previous[name]["10"][task + "_unchanged_samples_moved"]:
@@ -101,7 +116,7 @@ def run(a):
         case = read(f)
         if case["id"] != gid:
             raise ValueError("Different saved donor")
-        for method in ("original", "projected"):
+        for method in sorted({k.split("/")[0] for k in case["rows"]}):
             rows = [v for k, v in case["rows"].items() if k.split("/")[0] == method]
             t = totals.setdefault(method, {})
             for key in ("quantized_static_violations", "native_static_violations"):
