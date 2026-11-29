@@ -74,7 +74,32 @@ def read_action(ratios):
 
 
 @torch.inference_mode()
-def predict(mesh, seed, shift, shape, stitch, names):
+def apply_stitches(p, tm, stats, mapped):
+    if not mapped:
+        p.stitches_from_pair_classifier(tm, stats)
+        return
+    p.pattern["stitches"] = []
+    edges, mapping, _ = p.all_edge_pairs(device="cpu")
+    features = (edges - torch.tensor(stats["f_shift"])) / torch.tensor(stats["f_scale"])
+    logits = tm(features).flatten()
+    indices = torch.round(logits.sigmoid()).nonzero().flatten().tolist()
+    # As upstream, an edge shared across predictions retains its highest-scoring pair.
+    # Both the pair and its score must use the original classifier row.
+    best = {}
+    for i in indices:
+        for edge in mapping[i]:
+            if edge not in best or logits[i] > logits[best[edge]]:
+                best[edge] = i
+    for i in indices:
+        first, second = mapping[i]
+        if best[first] == best[second] == i:
+            p.pattern["stitches"].append(
+                p._stitch_entry(*first, *second, score=logits[i].item())
+            )
+
+
+@torch.inference_mode()
+def predict(mesh, seed, shift, shape, stitch, names, mapped):
     sm, cfg = shape
     tm, scfg = stitch
     stats = cfg["standardize"]
@@ -91,7 +116,7 @@ def predict(mesh, seed, shift, shape, stitch, names):
     p = NNSewingPattern(view_ids=False, panel_classifier=names)
     try:
         p.pattern_from_tensors(*vals, padded=True)
-        p.stitches_from_pair_classifier(tm, scfg["standardize"])
+        apply_stitches(p, tm, scfg["standardize"], mapped)
         ratios = aggregate(p.spec)
         decision = read_action(ratios)
         quality = {
@@ -116,8 +141,32 @@ def run(a):
     torch.manual_seed(0)
     shape, stitch = (model(a.upstream, x) for x in WEIGHTS)
     names = PanelClasses(str(a.upstream / shape[1]["panel_classification"]))
+    if a.native_pattern:
+        p = NNSewingPattern(str(a.native_pattern))
+
+        def pairs():
+            return {
+                frozenset((e["panel"], e["edge"]) for e in s[:2])
+                for s in p.pattern["stitches"]
+            }
+
+        actual = pairs()
+        apply_stitches(p, stitch[0], stitch[1]["standardize"], a.mapped_stitches)
+        inferred = pairs()
+        print(
+            json.dumps(
+                {
+                    "native": len(actual),
+                    "predicted": len(inferred),
+                    "overlap": len(actual & inferred),
+                }
+            )
+        )
+        return
     if a.native_mesh:
-        _, q = predict(a.native_mesh, 0, np.zeros(3), shape, stitch, names)
+        _, q = predict(
+            a.native_mesh, 0, np.zeros(3), shape, stitch, names, a.mapped_stitches
+        )
         print(json.dumps(q))
         return
     manifest = json.loads((a.images / "summary.json").read_text())
@@ -134,6 +183,7 @@ def run(a):
         {
             "source": digest(Path(__file__)),
             "weights": WEIGHTS,
+            "mapped_stitches": a.mapped_stitches,
             "images": digest(a.images / "summary.json"),
             "body": digest(a.body),
             "translation_cm": shift.tolist(),
@@ -165,7 +215,7 @@ def run(a):
                         hashlib.sha256((gid + "/" + k).encode()).digest()[:4], "big"
                     )
                     features[k], recon[k] = predict(
-                        mesh, seed, shift, shape, stitch, names
+                        mesh, seed, shift, shape, stitch, names, a.mapped_stitches
                     )
             for arm in ("plain", "gather"):
                 for i in range(2):
@@ -231,6 +281,8 @@ if __name__ == "__main__":
         "out",
         "body",
         "native-mesh",
+        "native-pattern",
     ):
         p.add_argument("--" + key, type=Path, required=key == "upstream")
+    p.add_argument("--mapped-stitches", action="store_true")
     run(p.parse_args())
