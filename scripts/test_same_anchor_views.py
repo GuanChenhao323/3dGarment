@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import os
 from pathlib import Path
 
 import numpy as np
@@ -47,8 +48,11 @@ def run(a):
     size = yaml.safe_load(a.config.read_text())["render"]["config"]["resolution"]
     material = pyrender.MetallicRoughnessMaterial(doubleSided=True)
     result = {}
+    backend = os.environ.get("PYOPENGL_PLATFORM", "osmesa")
     for yaw in (0,180):
         scene, matrix, proj = calibrated_scene(a.body, a.config, yaw)
+        # The upstream camera module sets EGL on import. Restore the selected rendering backend.
+        os.environ["PYOPENGL_PLATFORM"] = backend
         renderer = pyrender.OffscreenRenderer(*size)
         try:
             _, avatar = renderer.render(scene)
