@@ -10,8 +10,9 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_cap_placement_evidence import program_twins
 from probe_program_cap_ambiguity import canonical
-from sewable.gen.schema import constraints_text
 from transfer_sleeve_witnesses import cap_edges
+
+from sewable.gen.schema import constraints_text
 
 
 def audit(row, dataset):
