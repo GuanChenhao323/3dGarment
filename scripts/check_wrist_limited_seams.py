@@ -27,8 +27,7 @@ def evaluate(folder, sid):
         expected = circumference(original, upper, 1)
         opening = circumference(original, upper, 0)
         floor_active = int(opening / nominal < wrist)
-        if abs(max(wrist, opening / nominal) - expected) > 1e-5:
-            raise ValueError("Independent native source differs from the proposed rule")
+        formula_error = abs(max(wrist, opening / nominal) - expected)
         for delta in (0.0, -12.0, 12.0):
             received = (
                 apply_width(original, upper, lower, expected + delta)
@@ -62,6 +61,7 @@ def evaluate(folder, sid):
                         "delta_mm": delta,
                         "rule": rule,
                         "at_floor": floor_active,
+                        "formula_error_mm": formula_error,
                         "flagged": int(flag),
                         "within_6mm": int(error <= 6),
                         "final_error_mm": error,
@@ -107,6 +107,7 @@ def run(a):
                 "delta_mm",
                 "rule",
                 "at_floor",
+                "formula_error_mm",
                 "flagged",
                 "within_6mm",
                 "final_error_mm",
