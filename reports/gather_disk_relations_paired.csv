@@ -1,0 +1,10 @@
+group,designs,arm,comparator,arm_only_restored,other_only_restored,arm_only_harmed,other_only_harmed,arm_bits,other_bits,net_restored,lo95,hi95,gathers,gathers_lo95,gathers_hi95,harm,harm_lo95,harm_hi95
+replication,128,disk_model,disk_equal,0,2,0,0,9002,9002,-2,-5.0,0.0,0,0.0,0.0,0,0.0,0.0
+replication,128,disk_model,disk_declared,0,1,0,0,9002,9002,-1,-3.0,0.0,0,0.0,0.0,0,0.0,0.0
+replication,128,disk_model,v2,6,0,0,0,9002,9002,6,2.0,11.0,0,0.0,0.0,0,0.0,0.0
+broad,500,disk_model,disk_equal,9,192,0,18,35466,35466,-183,-236.0,-131.97500000000014,-30,-46.0,-14.0,-18,-27.025,-10.0
+broad,500,disk_model,disk_declared,22,33,2,0,35466,35466,-11,-27.025,5.0,-5,-12.024999999999999,2.0249999999998636,2,0.0,5.0
+broad,500,disk_model,v2,125,70,3,5,35466,35466,55,20.0,90.0,-23,-38.025,-9.0,-2,-9.0,4.0
+remaining,499,disk_model,disk_equal,9,189,0,17,35334,35334,-180,-234.025,-129.0,-30,-47.0,-14.0,-17,-27.0,-9.0
+remaining,499,disk_model,disk_declared,22,33,2,0,35334,35334,-11,-28.0,5.0,-5,-13.0,3.0,2,0.0,5.0
+remaining,499,disk_model,v2,122,66,3,3,35334,35334,56,21.0,91.0,-22,-37.0,-7.0,0,-5.0,5.0

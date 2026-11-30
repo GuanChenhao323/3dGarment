@@ -18,6 +18,10 @@ from test_vertex_check_records import apply, blocks, checks, coords
 from sewable.gen.schema import text_to_pattern
 
 
+class IncompatibleRecord(ValueError):
+    """The archive belongs to a different design or cut representation."""
+
+
 def context(geom, design):
     raw = text_to_pattern("{}", geometry_text=json.dumps(geom))[0]
     if raw.meta["rejected"] or not raw.panels or not design:
@@ -37,7 +41,7 @@ def context(geom, design):
     return raw, groups, order, marks, b"RCR1" + hashlib.sha256(frame).digest()[:16]
 
 
-def encode(geom, design):
+def encode_with_cost(geom, design):
     raw, groups, order, marks, header = context(geom, design)
     value = 0
     if order:
@@ -47,14 +51,18 @@ def encode(geom, design):
     for n in sorted(marks):
         value = (value << 1) + int(marks[n])
     bits = 10 * len(groups) * order + len(marks)
-    return header + value.to_bytes((bits + 7) // 8, "big")
+    return header + value.to_bytes((bits + 7) // 8, "big"), bits
+
+
+def encode(geom, design):
+    return encode_with_cost(geom, design)[0]
 
 
 def receive(geom, design, record, prediction, editor):
     raw, groups, order, eligible, header = context(geom, design)
     nbits = 10 * order * len(groups) + len(eligible)
     if not record.startswith(header) or len(record) != len(header) + (nbits + 7) // 8:
-        raise ValueError("Different design, topology or record length")
+        raise IncompatibleRecord("Different design, topology or record length")
     payload = int.from_bytes(record[len(header) :], "big")
     if payload.bit_length() > nbits:
         raise ValueError("Nonzero padding")
@@ -117,8 +125,8 @@ def main(args=None):
     a = p.parse_args(args)
     geom = json.loads(a.geometry.read_bytes())
     if a.mode == "record":
-        data = encode(geom, a.design)
-        info = {"record_bytes": len(data)}
+        data, bits = encode_with_cost(geom, a.design)
+        info = {"record_bytes": len(data), "payload_bits": bits}
     else:
         pattern, info = receive(
             geom, a.design, a.record.read_bytes(), a.prediction.read_text(), a.editor

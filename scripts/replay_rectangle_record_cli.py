@@ -12,7 +12,7 @@ from attribute_repair_support import valid_seams
 from fit_rectangle_seam_constraints import disk_editor
 from measure_secondary_gather_edit import decode
 from project_marked_rectangle import project_panels
-from receive_rectangle_repair import main as command
+from receive_rectangle_repair import IncompatibleRecord, main as command
 from score_repair_geometry import samples
 from test_seams_after_coordinate_repair import assess, manifests
 from sewable.core.pattern import Pattern
@@ -52,22 +52,26 @@ def run(root, study, out, cohort, limit):
             src.unlink()
             saved = {}
             for arm in totals:
-                meta = command(
-                    [
-                        "repair",
-                        str(raw),
-                        "--design",
-                        design,
-                        "--record",
-                        str(rec),
-                        "--prediction",
-                        str(pr),
-                        "--editor",
-                        arm,
-                        "-o",
-                        str(output),
-                    ]
-                )
+                try:
+                    meta = command(
+                        [
+                            "repair",
+                            str(raw),
+                            "--design",
+                            design,
+                            "--record",
+                            str(rec),
+                            "--prediction",
+                            str(pr),
+                            "--editor",
+                            arm,
+                            "-o",
+                            str(output),
+                        ]
+                    )
+                except IncompatibleRecord:
+                    saved[arm] = None
+                    continue
                 saved[arm] = (meta, Pattern.from_json(json.loads(output.read_bytes())))
                 output.unlink()
             if pos == 1:
@@ -109,7 +113,19 @@ def run(root, study, out, cohort, limit):
                 other_editors={"fit": disk_editor()},
                 collect=projected,
             )
-            for arm, (meta, disk) in saved.items():
+            if len({value is None for value in saved.values()}) != 1:
+                raise ValueError("Editors disagreed on archive compatibility")
+            for arm, value in saved.items():
+                if value is None:
+                    # Retain the original input on rejection, contributing zero changes.
+                    totals[arm].update(
+                        designs=1,
+                        rejected_records=1,
+                        record_bytes=info["record_bytes"],
+                        payload_bits=info["payload_bits"],
+                    )
+                    continue
+                meta, disk = value
                 expected = (
                     projected["fit"]
                     if arm == "fit"
@@ -130,6 +146,7 @@ def run(root, study, out, cohort, limit):
                 peaks[arm] = max(peaks[arm], error)
                 totals[arm].update(
                     designs=1,
+                    rejected_records=0,
                     record_bytes=info["record_bytes"],
                     payload_bits=meta["payload_bits"],
                     repaired_in_memory=len((valid - start) & before),

@@ -1,0 +1,4 @@
+cohort,arm,position,injury,declared,predicted,scope,before_mm,after_mm,excess_mm
+broad,disk_model,81,1,gather,gather,outside_band,2.4654094098946473,3.4165525708917244,0.41655257089172437
+broad,disk_model,163,1,ease,seam_equal,different_type,1.1688917924544455,3.1656694249099644,0.1656694249099644
+broad,disk_model,463,1,ease,ease,different_ease,3.708718408151924,6.053856727123019,3.0538567271230193
