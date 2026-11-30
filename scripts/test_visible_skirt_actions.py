@@ -14,7 +14,7 @@ from resolve_sleeve_from_drape import save
 from score_cap_local_luminance import calibrated_scene
 
 
-def render(camera, result, expected):
+def render(camera, result, expected, raw_depth=False):
     import pyrender
 
     path = Path(result["drape"]["final_mesh"])
@@ -31,7 +31,7 @@ def render(camera, result, expected):
     mask = (depth > 0) & ((body_depth == 0) | (depth < body_depth-1e-5))
     if not mask.any():
         raise ValueError("No visible cloth")
-    return mask, np.rint(depth * 1000 / 5) * 5
+    return mask, depth * 1000 if raw_depth else np.rint(depth * 1000 / 5) * 5
 
 
 def envelope(mask):
