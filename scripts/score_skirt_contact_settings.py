@@ -9,8 +9,7 @@ from resolve_sleeve_from_drape import save
 from test_selective_skirt_measurement import choose_lower
 
 
-def run(root):
-    replay = root / "vertex_contacts"
+def run(root, replay):
     sid = read(replay / "protocol.json")["id"]
     original = root / "independent_triangles.json"
     changed = replay / "triangles.json"
@@ -55,6 +54,7 @@ def run(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--study", type=Path, required=True)
+    p.add_argument("--replay", type=Path, help="Per-design replay directory for a multi-design study")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    save(a.out, run(a.study))
+    save(a.out, run(a.study, a.replay or a.study / "vertex_contacts"))
