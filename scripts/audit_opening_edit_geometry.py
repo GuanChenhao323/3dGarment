@@ -23,8 +23,10 @@ from transfer_sleeve_witnesses import cap_edges
 def case(args, gid, archived):
     folder = args.dataset.joinpath(*gid.split("__"))
     filename = folder.name + "_specification.json"
-    src = read(folder / filename)
+    release = read(folder / filename)
+    src = native_spec(gid, folder, None) if args.program_source else release
     original = load_garmentcode(src)
+    release_error = max_difference(original, load_garmentcode(release))
     caps = list(cap_edges(canonical(original)).values())
     sleeves = sorted({s[0] for s, _ in caps})
     arm = 10 * yaml.safe_load((folder / (folder.name + "_body_measurements.yaml")).read_text())["body"]["arm_length"]
@@ -52,7 +54,8 @@ def case(args, gid, archived):
                 row = rows[f"{task}/{method}"]
                 row["panels"] = bounds
                 row["certified_pass"] = bool(row["pass"] and max(v["upper_mm"] for v in bounds.values()) <= 3.)
-    return {"id": gid, "source": digest(folder / filename), "verified_against_simulator_inputs": bool(archived), "rows": rows}
+    return {"id": gid, "release": digest(folder / filename), "release_to_source_sampled_mm": release_error,
+            "verified_against_simulator_inputs": bool(archived), "rows": rows}
 
 
 if __name__ == "__main__":
@@ -61,16 +64,17 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--drape", action="append", default=[], type=Path)
     parser.add_argument("--native-predecessor", action="store_true", help="Supply the original undamaged gathered cut")
+    parser.add_argument("--program-source", action="store_true", help="Use the unchanged seeded redraft as the starting cut")
     parser.add_argument("--bound", action="store_true", help="Bound continuous parametric outline displacement to 0.001 mm")
     args = parser.parse_args()
     ids = read(args.registration)["cases"]
     drapes = {read(d / "protocol.json")["id"]: d for d in args.drape}
-    if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids) or (drapes and args.native_predecessor):
+    if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids) or (drapes and (args.native_predecessor or args.program_source)):
         raise ValueError("Invalid drape controls")
     save(args.out / "protocol.json", {"source": digest(Path(__file__)), "registration": digest(args.registration),
          "reference": "same staged 20% midpoint fault and supplied plain intent as the native drape transfer",
          "drapes": {k: digest(v / "protocol.json") for k, v in drapes.items()},
-         "native_predecessor": args.native_predecessor, "bound": args.bound,
+         "native_predecessor": args.native_predecessor, "program_source": args.program_source, "bound": args.bound,
          "primary": "both complete outlines and cap lengths within 3mm, preserve target-valid joins, no proper sleeve-outline crossings",
          "intersection_test": "all four sleeve panels; subdivide curves at 0.1mm chord tolerance"})
     results = []
