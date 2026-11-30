@@ -82,6 +82,29 @@ def opening(raw, name, torso, arm):
                 fraction=k,sign=np.sign(xy[near,0]-origin))
 
 
+def plain_reference_interval(raw, caps, arm, reach_mm):
+    """A right-front dimension rounded to millimetres bounds a latent sleeve length."""
+    if not isinstance(reach_mm, int) or reach_mm < 50:
+        raise ValueError("Expected a right-front plain sleeve dimension of at least 50 whole millimetres")
+    torso = {t[0] for s,t in caps}
+    name = "right_sleeve_f"
+    if name not in {s[0] for s,t in caps}:
+        return None
+    fit = opening(raw,name,torso,arm)
+    if not fit:
+        return None
+    length = sum(raw.panels[name].edges[i].length() for i in fit["edges"])
+    plain_length = sum(raw.edge(fit["partners"][i]).length() for i in fit["edges"])
+    if length <= 0:
+        return None
+    span = fit["span"] * plain_length / length
+    if span >= arm:
+        return None
+    low = 0. if reach_mm == 50 else (reach_mm - .5 + fit["allowance"]) / (arm - span)
+    high = (reach_mm + .5 + fit["allowance"]) / (arm - span)
+    return low, high
+
+
 def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False, primary_only=False,
                    length_evidence=None, program_bounds=False):
     """Use unchanged paper and stitch topology. Fall back per unsupported panel."""

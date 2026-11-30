@@ -8,7 +8,7 @@ from bound_outline_correspondence import panel_bounds
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from export_repair_spec import native_edges
-from fit_whole_sleeve_opening import opening, whole_openings
+from fit_whole_sleeve_opening import opening, plain_reference_interval, whole_openings
 from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
 from probe_program_cap_ambiguity import canonical
@@ -48,14 +48,7 @@ def case(args, gid, archived):
             if ref_fit:
                 # Only this one scalar passes from the native reference to the editor.
                 measured = int(round(abs(ref.panels[name].vertices[ref_fit["near"],0] - ref_fit["hem_x"])))
-                total = sum(raw.panels[name].edges[i].length() for i in fit["edges"])
-                plain_total = sum(raw.edge(fit["partners"][i]).length() for i in fit["edges"])
-                span = fit["span"] * plain_total / total
-                if arm > span:
-                    # At the drafting floor the measurement gives an upper bound.
-                    lo = 0. if measured <= 50.5 else (measured - .5 + fit["allowance"]) / (arm - span)
-                    hi = (measured + .5 + fit["allowance"]) / (arm - span)
-                    length_evidence = (lo, hi)
+                length_evidence = plain_reference_interval(raw, caps, arm, measured)
     rows = {}
     for task, prior, ratio in (("repair", repair, 1.), ("edit", edit, 1.1)):
         q, _ = whole_openings(raw, load_garmentcode(prior), caps, arm, plain=True, factor=ratio,

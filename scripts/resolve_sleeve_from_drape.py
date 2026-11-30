@@ -14,7 +14,7 @@ from compare_drape_surfaces import read_surface
 from edit_matched_cap_intents import decode, read
 from export_repair_spec import native_edges
 from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
-from fit_whole_sleeve_opening import choose_segment_order, whole_openings
+from fit_whole_sleeve_opening import choose_segment_order, plain_reference_interval, whole_openings
 from localize_sleeve_damage import digest
 from probe_program_cap_ambiguity import canonical
 from project_cap_neighbors import project_neighbors
@@ -107,7 +107,8 @@ def gather_candidates(source, arm, precision, staged=False):
     return result
 
 
-def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, whole_opening=None, segment_order=False):
+def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, whole_opening=None, segment_order=False,
+                         plain_reach_mm=None):
     """Use the draped choice for intent and the intermediate gather to place an uncuffed sleeve."""
     prior = {"direct": load_garmentcode(specs["keep"]), "staged": load_garmentcode(specs["reduce"])}
     caps = list(cap_edges(canonical(prior["direct"])).values())
@@ -126,12 +127,17 @@ def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, 
     repaired = specs[action]
     repair_bounds = {}
     opening_details = {}
+    length_evidence = None
+    apply_dimension = choice in ("repair", "staged") and plain_reach_mm is not None
+    if apply_dimension:
+        length_evidence = plain_reference_interval(base, caps, arm, plain_reach_mm)
     if choice in ("repair", "staged"):
         cut,repair_bounds = fit_length_interval(base,load_garmentcode(repaired),caps,arm)
         if repair_bounds:
             repaired = native_edges(repaired,cut)[0]
         if whole_opening:
-            cut,opening_details["repair"] = whole_openings(base,cut,caps,arm,keep_floor=whole_opening=="floor")
+            cut,opening_details["repair"] = whole_openings(base,cut,caps,arm,keep_floor=whole_opening=="floor",
+                                                           length_evidence=length_evidence,program_bounds=apply_dimension)
             repaired = native_edges(repaired,cut)[0]
     edit_bounds = repair_bounds
     edited = repaired
@@ -142,12 +148,15 @@ def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, 
             edited = native_edges(edited,cut)[0]
         if whole_opening:
             cut,opening_details["edit"] = whole_openings(base,cut,caps,arm,plain=choice in ("staged","repair"),
-                                                         factor=factor,keep_floor=whole_opening=="floor")
+                                                         factor=factor,keep_floor=whole_opening=="floor",
+                                                         length_evidence=length_evidence,program_bounds=apply_dimension)
             edited = native_edges(edited,cut)[0]
     details = {"cad_action":action,"source_order_scores":scores,
                "sleeve_length_intervals_mm":{"repair":repair_bounds,"edit":edit_bounds}}
     if whole_opening:
         details["opening_geometry"] = opening_details
+    if apply_dimension:
+        details["reference_length_fraction_interval"] = list(length_evidence) if length_evidence else None
     if segment_order:
         details["segment_fraction_errors"] = fractions
     return repaired,edited,details
@@ -174,6 +183,9 @@ def run(a):
     construction = getattr(a,"construction_editor",False)
     preserve = getattr(a,"preserve_admissible",False)
     opening_mode = getattr(a,"whole_opening",None)
+    plain_reach = getattr(a,"plain_reach_mm",None)
+    if plain_reach is not None and (not opening_mode or plain_reach < 50):
+        raise ValueError("A plain reference dimension requires a connected opening and at least 50 mm")
     segment_order = getattr(a,"segment_order",False)
     if segment_order and (not construction or preserve):
         raise ValueError("Segment order requires the construction editor with the geometric fallback")
@@ -235,12 +247,14 @@ def run(a):
             identity["preserve_admissible"] = result["preserve_admissible"] = True
         if opening_mode:
             identity["whole_opening"] = result["whole_opening"] = opening_mode
+        if plain_reach is not None:
+            identity["plain_reach_mm"] = result["plain_reach_mm"] = plain_reach
         if segment_order:
             identity["segment_order"] = result["segment_order"] = True
     save(a.out / "input.json", identity)
     if choice is not None:
         if construction:
-            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve,opening_mode,segment_order)
+            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve,opening_mode,segment_order,plain_reach)
             result.update(details)
         elif three:
             repaired = specs[choice]
@@ -271,6 +285,7 @@ if __name__ == "__main__":
     parser.add_argument("--preserve-admissible",action="store_true",
                         help="Keep the observed predecessor when all four simple sleeves admit the draft.")
     parser.add_argument("--whole-opening",choices=("midpoint","floor"),help="Redraft connected cap edges, including cross-shoulder seams.")
+    parser.add_argument("--plain-reach-mm",type=int,help="Right-front plain reference sleeve: longitudinal distance from hem to near end of opening, rounded to millimetres.")
     parser.add_argument("--segment-order",action="store_true",help="Choose the gathered predecessor using sleeve-to-bodice segment fractions.")
     parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")
