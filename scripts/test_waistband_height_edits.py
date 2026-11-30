@@ -63,7 +63,7 @@ def compare(actual, goal, encoded, graph):
     err = np.linalg.norm(samples(a) - samples(b), axis=1)
     place = []
     scale = 1000 / goal["properties"]["units_in_meter"]
-    for name in PANELS:
+    for name in actual["pattern"]["panels"]:
         p, q = [s["pattern"]["panels"][name] for s in (actual, goal)]
         if not np.allclose(p["rotation"], q["rotation"], rtol=0, atol=1e-8):
             raise ValueError("Panel rotation changed")
@@ -111,7 +111,8 @@ def run(args):
                     if cr["id"] != rid or dr["id"] != rid:
                         raise ValueError("Unmatched designs")
                     cg, dg = [json.loads(r["geometry_text"]) for r in (cr, dr)]
-                    if {p["name"] for p in cg["panels"]} != PANELS:
+                    names = {p["name"] for p in cg["panels"]}
+                    if not BANDS <= names or (not args.all_bottoms and names != PANELS):
                         continue
                     batch, shape, sid = rid.split(":")[0].split("__")
                     folder = args.dataset / batch / shape / sid
@@ -119,12 +120,14 @@ def run(args):
                         (folder / (sid + "_design_params.yaml")).read_text()
                     )["design"]
                     roster[(view, "panel_match")] += 1
-                    if [design["meta"][k]["v"] for k in ("wb", "bottom", "upper")] != [
-                        "StraightWB",
-                        "Skirt2",
-                        None,
-                    ]:
+                    wb, bottom, upper = [
+                        design["meta"][k]["v"] for k in ("wb", "bottom", "upper")
+                    ]
+                    if wb != "StraightWB" or upper is not None or bottom is None:
                         continue
+                    if not args.all_bottoms and bottom != "Skirt2":
+                        continue
+                    roster[(view, "family_match")] += 1
                     body = BodyParameters(
                         str(folder / (sid + "_body_measurements.yaml"))
                     )
@@ -164,13 +167,21 @@ def run(args):
                     encoded, graph = decode(
                         cr["messages"][-1]["content"][0]["text"], cr["geometry_text"]
                     )
-                    zero = compare(spec, draft(design, body, sid, 0), encoded, graph)
+                    try:
+                        zero = compare(
+                            spec, draft(design, body, sid, 0), encoded, graph
+                        )
+                    except (ValueError, KeyError) as exc:
+                        roster[(view, "source_incompatible")] += 1
+                        cases.write(
+                            json.dumps(dict(id=rid, source_incompatible=str(exc)))
+                            + "\n"
+                        )
+                        continue
                     if not zero["exact"]:
                         roster[(view, "source_drift")] += 1
                         cases.write(json.dumps(dict(id=rid, source_drift=zero)) + "\n")
                         continue
-                    roster[(view, "graded")] += 1
-                    roster[(view, "rejected")] += rejected
                     result = dict(
                         id=rid,
                         group=group,
@@ -178,18 +189,29 @@ def run(args):
                         identical=repaired == spec,
                         targets={},
                     )
-                    for delta in (-10, 10):
-                        goal = draft(design, body, sid, delta)
-                        trial = {}
-                        for arm, paper in (
-                            ("clean_edit", spec),
-                            ("raw_edit", received),
-                            ("marked_edit", repaired),
-                        ):
-                            row = compare(edit(paper, delta), goal, encoded, graph)
+                    try:
+                        for delta in (-10, 10):
+                            goal = draft(design, body, sid, delta)
+                            result["targets"][delta] = {
+                                arm: compare(edit(paper, delta), goal, encoded, graph)
+                                for arm, paper in (
+                                    ("clean_edit", spec),
+                                    ("raw_edit", received),
+                                    ("marked_edit", repaired),
+                                )
+                            }
+                    except (ValueError, KeyError) as exc:
+                        roster[(view, "target_incompatible")] += 1
+                        cases.write(
+                            json.dumps(dict(id=rid, target_incompatible=str(exc)))
+                            + "\n"
+                        )
+                        continue
+                    roster[(view, "graded")] += 1
+                    roster[(view, "rejected")] += rejected
+                    for delta, trial in result["targets"].items():
+                        for arm, row in trial.items():
                             totals[(group, delta, arm)].append(row)
-                            trial[arm] = row
-                        result["targets"][delta] = trial
                     cases.write(json.dumps(result) + "\n")
     rows = []
     for (group, delta, arm), values in totals.items():
@@ -214,6 +236,7 @@ def run(args):
         json.dumps(
             dict(
                 script=sha(Path(__file__)),
+                all_bottoms=args.all_bottoms,
                 selection={str(k): v for k, v in roster.items()},
             ),
             indent=2,
@@ -223,6 +246,11 @@ def run(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--all-bottoms",
+        action="store_true",
+        help="Include all straight-band bottoms with no top",
+    )
     for name in ("root", "dataset", "out"):
         cli.add_argument(name, type=Path)
     run(cli.parse_args())
