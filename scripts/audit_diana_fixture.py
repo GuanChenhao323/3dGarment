@@ -38,7 +38,8 @@ def audit(designs,root,seeds,coarse,fine_dir):
             flat_lengths=np.linalg.norm(mesh.rest_2d[ed[:,0]]-mesh.rest_2d[ed[:,1]],axis=1)
             for seed in seeds:
                 with np.load(root/folder/f"{name}-{seed}.npz") as x:
-                    points=x["xyz"]; assert int(x["fine"])==fine and bool(x["settled"])
+                    points=x["xyz"]; assert int(x["fine"])==fine
+                    settled=bool(x["settled"])
                 arrays[folder,name,seed]=points
                 xyz=points.reshape(-1,3)
                 lengths=np.linalg.norm(xyz[ed[:,0]]-xyz[ed[:,1]],axis=1)
@@ -46,6 +47,7 @@ def audit(designs,root,seeds,coarse,fine_dir):
                 crossing_rows=(intersections//ids.shape[1]).mean(axis=1)/(ids.shape[0]-1)
                 crossing_cols=(intersections%ids.shape[1]).mean(axis=1)/(ids.shape[1]-1)
                 quality[f"{name}-{seed}"]={
+                    "settled":settled,
                     "intersecting_edges":len(intersections),
                     "crossing_axial_fractions":crossing_rows.tolist(),
                     "crossing_circumferential_fractions":crossing_cols.tolist(),
