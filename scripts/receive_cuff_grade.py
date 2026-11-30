@@ -42,7 +42,7 @@ def encode(source, calibration, wrist):
     return bytes([0x90 | code]) + tag
 
 
-def grade(source, packet, wrist, change):
+def grade(source, packet, wrist, change, *, follow_sleeve=False):
     if (
         len(packet) != 17
         or packet[0] >> 2 != 0x90 >> 2
@@ -64,6 +64,10 @@ def grade(source, packet, wrist, change):
     result, _ = changed_geometry(source, cut)
     if abs(dimensions(result)[1] - width) > 1e-5:
         raise ValueError("Native export failed to attain its requested circumference")
+    if follow_sleeve:
+        from place_graded_cuff import align_flounces, move_sleeves
+
+        return move_sleeves(source, align_flounces(source, result))
     return result
 
 
@@ -85,13 +89,25 @@ def main(argv=None):
         else:
             cli.add_argument("--record", required=True, type=Path)
             cli.add_argument("--change", required=True, type=float)
+            cli.add_argument(
+                "--follow-sleeve",
+                action="store_true",
+                help="Reposition the flounce and sleeve using the original attachment gap",
+            )
     a = p.parse_args(argv)
     source = json.loads(a.source.read_bytes())
     if a.mode == "record":
         data = encode(source, json.loads(a.calibration.read_bytes()), a.wrist_mm)
     else:
         data = json.dumps(
-            grade(source, a.record.read_bytes(), a.wrist_mm, a.change), allow_nan=False
+            grade(
+                source,
+                a.record.read_bytes(),
+                a.wrist_mm,
+                a.change,
+                follow_sleeve=a.follow_sleeve,
+            ),
+            allow_nan=False,
         ).encode()
     with a.o.open("xb") as f:
         f.write(data)

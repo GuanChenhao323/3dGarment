@@ -20,14 +20,16 @@ from test_hidden_sleeve_length import solver_hash
 from sewable.core.pattern import load_garmentcode
 
 
-def full_placement_scores(source, actual, goal):
+def full_placement_scores(source, actual, goal, exported):
     relative = align_flounces(source, actual)
-    moved = move_sleeves(source, relative)
+    moved = move_sleeves(source, relative) if actual != source else source
+    if solver_hash(moved) != solver_hash(exported):
+        raise ValueError("Exported placement differs from the in-memory transformation")
     scores = {}
     for arm, spec in (
         ("frozen", actual),
         ("relative", relative),
-        ("sleeve_gap", moved),
+        ("sleeve_gap", exported),
     ):
         for frame, axes in (("draft", "XYZ"), ("mesh", "xyz")):
             errors = {"band": 0.0, "flounce": 0.0, "sleeve": 0.0, "other": 0.0}
@@ -95,22 +97,25 @@ def verify(folder, sid, workspace, follow_sleeve=False):
             )
             cal.unlink()
             for change in (1.0, 0.95, MIN_CHANGE):
-                command(
-                    [
-                        "grade",
-                        str(source),
-                        "--record",
-                        str(packet),
-                        "--wrist-mm",
-                        str(w),
-                        "--change",
-                        str(change),
-                        "-o",
-                        str(output),
-                    ]
-                )
+                args = [
+                    "grade",
+                    str(source),
+                    "--record",
+                    str(packet),
+                    "--wrist-mm",
+                    str(w),
+                    "--change",
+                    str(change),
+                    "-o",
+                    str(output),
+                ]
+                command(args)
                 actual = json.loads(output.read_bytes())
                 output.unlink()
+                if follow_sleeve:
+                    command([*args, "--follow-sleeve"])
+                    exported = json.loads(output.read_bytes())
+                    output.unlink()
                 if change == 1.0 and solver_hash(actual) != solver_hash(original):
                     raise ValueError("Identity edit changed the original")
                 goal = (
@@ -149,7 +154,9 @@ def verify(folder, sid, workspace, follow_sleeve=False):
                         "max_placement_mm": placement,
                         **compare_placements(original, actual, goal, names),
                         **(
-                            full_placement_scores(original, actual, goal)
+                            full_placement_scores(
+                                json.loads(source.read_bytes()), actual, goal, exported
+                            )
                             if follow_sleeve
                             else {}
                         ),

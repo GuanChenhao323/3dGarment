@@ -1,0 +1,3 @@
+repair_state,designs,wrists,targets,model_pass,geometry_pass,model_only_pass,geometry_only_pass,model_mae_mm,geometry_mae_mm
+broken_both_valid,3,3,6,6,6,0,0,0.927909163654841,1.0680832935891733
+intact_both_valid,52,101,188,169,169,0,0,2.3960569581902096,2.3960569581902096
