@@ -55,6 +55,31 @@ def costs(target, candidate):
             "person_depth": float((matches+50*(union.sum()-intersection.sum()))/union.sum())}
 
 
+def library_margins(target, libraries, upper_stop):
+    """Match an unknown material jointly, or estimate it from the upper body before ranking edits."""
+    full, upper = {}, {}
+    for name, images in libraries.items():
+        full[name] = {arm:costs(target, image) for arm,image in images.items()}
+        upper[name] = np.mean([upper_depth_loss(target[1][:upper_stop], image[1][:upper_stop])
+                               for image in images.values()])
+    values = {}
+    for label, subset in (("all",list(libraries)), ("alternatives",[k for k in libraries if k!="original"])):
+        best = min(subset, key=upper.get)
+        for metric in full[best]["keep"]:
+            distance = {arm:min(full[k][arm][metric] for k in subset) for arm in ("keep","undo")}
+            values[label+"/minimum/"+metric] = float(distance["undo"]-distance["keep"])
+            values[label+"/upper_fit/"+metric] = float(full[best]["undo"][metric]-full[best]["keep"][metric])
+    return values, {k:float(v) for k,v in upper.items()}
+
+
+def upper_depth_loss(a,b):
+    # Head and upper torso of the registered person. Include pixels visible in just one image.
+    valid = (a>0) & (b>0)
+    support = (a>0) | (b>0)
+    error = np.minimum(50.,np.abs(a[valid]-b[valid])).sum() + 50*(support.sum()-valid.sum())
+    return float(error/support.sum())
+
+
 def run(a):
     if os.environ.get("PYOPENGL_PLATFORM") != "osmesa":
         raise ValueError("Use the registered software renderer")
@@ -63,10 +88,19 @@ def run(a):
     if old["body"] != digest(a.body) or old["config"] != digest(a.config):
         raise ValueError("Unexpected camera config or avatar")
     ids = read(a.study/"protocol.json")["ids"]
-    save(a.out/"protocol.json", {"ids": ids, "source":digest(Path(__file__)), "study":digest(a.study/"protocol.json"),
+    protocol = {"ids": ids, "source":digest(Path(__file__)), "study":digest(a.study/"protocol.json"),
          "camera":digest(a.camera_protocol), "yaw":a.yaw, "observations":"single registered view, garment mask or unsegmented person",
          "primary":"mean absolute difference of the column-wise lower garment silhouette; both CAD tasks and correct action",
-         "controls":"garment IoU, whole-person IoU, whole-person 5mm depth with capped 50mm loss"})
+         "controls":"garment IoU, whole-person IoU, whole-person 5mm depth with capped 50mm loss"}
+    if a.extra_library:
+        if len({path.name for path in a.extra_library}) != len(a.extra_library):
+            raise ValueError("Material libraries must have distinct names")
+        for path in a.extra_library:
+            if read(path/"protocol.json")["ids"] != ids:
+                raise ValueError("Material libraries use different rosters")
+        protocol["extra_libraries"] = {p.name:digest(p/"protocol.json") for p in a.extra_library}
+        protocol["material_rule"] = "minimum discrepancy or mean candidate discrepancy in top 40 percent of avatar height in pixels"
+    save(a.out/"protocol.json", protocol)
     scene, _, _ = calibrated_scene(a.body, a.config, a.yaw)
     # Importing the native camera sets the platform to EGL.
     os.environ["PYOPENGL_PLATFORM"] = "osmesa"
@@ -75,12 +109,24 @@ def run(a):
     material = pyrender.MetallicRoughnessMaterial(doubleSided=True)
     try:
         body = renderer.render(scene,flags=pyrender.RenderFlags.DEPTH_ONLY)
+        body_y = np.where(body>0)[0]
+        upper_stop = int(body_y.min()+0.4*(body_y.max()-body_y.min()))
         camera = (scene, renderer, body, material)
         all_rows = []
         for gid in ids:
             sid = gid.split("__")[-1]
             full = read(a.study/sid/"scores.json")
             refs = {k:render(camera,read(a.study/sid/k/"result.json"),r["sha256"]) for k,r in full["candidates"].items()}
+            libraries = {"original":refs}
+            for path in a.extra_library:
+                extra = read(path/sid/"scores.json")
+                images = {}
+                for arm, desc in extra["candidates"].items():
+                    for check in (a.study,path):
+                        if digest(check/sid/arm/(sid+"_specification.json")) != read(a.study/sid/arm/"result.json")["stamp"]["cut"]:
+                            raise ValueError("Executable cut differs across material libraries")
+                    images[arm] = render(camera,read(path/sid/arm/"result.json"),desc["sha256"])
+                libraries[path.name] = images
             cad = read(a.targets[0]/sid/"trace.json")
             grades = {(r["truth"],str(r["repeat"])): r["supplied_joint"] for r in cad["observations"]}
             rows = []
@@ -91,8 +137,12 @@ def run(a):
                 target = render(camera,read(path),row["observed"]["sha256"])
                 errors = {k:costs(target,v) for k,v in refs.items()}
                 margins = {k:float(errors["undo"][k]-v) for k,v in errors["keep"].items()}
+                upper = {}
+                if a.extra_library:
+                    extra, upper = library_margins(target, libraries, upper_stop)
+                    margins.update(extra)
                 predictions = {k:("keep" if v>0 else "undo" if v<0 else None) for k,v in margins.items()}
-                rows.append({"truth":truth, "repeat":repeat,"signed_margin":margins, "choices":predictions,
+                rows.append({"truth":truth, "repeat":repeat,"signed_margin":margins, "choices":predictions,"upper_cost":upper,
                              "joint":{k:pred==truth and grades[(truth,repeat)] for k,pred in predictions.items()}})
             save(a.out/(sid+".json"),{"id":gid,"rows":rows})
             all_rows.extend(rows)
@@ -106,5 +156,6 @@ if __name__=="__main__":
     for name in ("body","config","camera-protocol","study","out"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--targets",type=Path,nargs="+",required=True)
+    parser.add_argument("--extra-library",type=Path,nargs="+",default=[],help="Additional candidate sets for unknown-material ranking")
     parser.add_argument("--yaw",type=float,default=0)
     run(parser.parse_args())
