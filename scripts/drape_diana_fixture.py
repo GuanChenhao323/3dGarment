@@ -12,7 +12,7 @@ from sewable.pipeline.mesh import GarmentMesh
 from sewable.pipeline.xpbd import XPBDConfig, simulate
 
 
-def make_mesh(design, fine):
+def make_mesh(design, fine, placement=None):
     # The ring arc between successive notches is the corresponding native bodice interval.
     counts = np.array([8, 16, 8]) * fine
     axial = 24 * fine
@@ -46,15 +46,20 @@ def make_mesh(design, fine):
     bottom = np.column_stack([wrist_radius*np.sin(theta), np.full_like(theta,cap[0,1]+ring[0,1]),
                               wrist_radius*np.cos(theta)])
     initial = (1-t)*ring + t*bottom
+    if placement is not None:
+        reference=np.asarray(placement).reshape(initial.shape)
+        np.testing.assert_allclose(initial[0],reference[0],rtol=0,atol=1e-9)
+        initial=reference
     pairs = np.stack([ids[:,0],ids[:,-1]],axis=1)
     mesh = GarmentMesh(["sleeve"],flat,np.zeros(len(flat),int),faces,np.zeros(len(faces),int),
                        {},{},[pairs],[(("sleeve",0),("sleeve",1),True)],x=initial.reshape(-1,3))
     return mesh, ids
 
 
-def run(data, out, fine, backend, seeds, iterations):
+def run(data, out, fine, backend, seeds, iterations, common_placement):
     data_hash = hashlib.sha256(data.read_bytes()).hexdigest()
     designs = json.loads(data.read_text())["designs"]
+    placement=make_mesh(designs["source"],fine)[0].x if common_placement else None
     out.mkdir(parents=True,exist_ok=True)
     for seed,name in product(seeds,designs):
         dst = out/f"{name}-{seed}.npz"
@@ -62,8 +67,9 @@ def run(data, out, fine, backend, seeds, iterations):
             with np.load(dst) as x:
                 assert (str(x["data"]), int(x["fine"]), str(x["backend"])) == (data_hash,fine,backend)
                 assert int(x.get("iterations",1)) == iterations
+                assert bool(x.get("common_placement",False)) == common_placement
             continue
-        mesh,ids = make_mesh(designs[name],fine)
+        mesh,ids = make_mesh(designs[name],fine,placement)
         cfg = XPBDConfig(backend=backend, fabric="cotton",seed=seed,jitter_mm=1.,frame_cap=600,
                          time_cap_s=180,damping=6.,static_consecutive=12,record_every=120,iterations=iterations)
         r = simulate(mesh,None,cfg,pinned=ids[0].tolist())
@@ -74,7 +80,7 @@ def run(data, out, fine, backend, seeds, iterations):
         with dst.with_suffix(".partial").open("wb") as f:
             np.savez_compressed(f,xyz=r.final[ids],data=data_hash,fine=fine,backend=backend,
                                 frames=r.frames_simulated,settled=r.converged,gap=max(r.seam_alignment_max_mm),
-                                iterations=iterations)
+                                iterations=iterations,common_placement=common_placement)
         dst.with_suffix(".partial").replace(dst)
         print(name,seed,r.frames_simulated,r.converged,round(max(r.seam_alignment_max_mm),3),flush=True)
 
@@ -111,7 +117,8 @@ if __name__ == "__main__":
     p.add_argument("--fine",type=int,choices=[1,2],default=1)
     p.add_argument("--backend",choices=["numpy","warp"],default="warp")
     p.add_argument("--iterations",type=int,choices=[1,4],default=1)
+    p.add_argument("--common-placement",action="store_true")
     p.add_argument("--seeds",type=int,nargs="+",default=[101,211,307])
     args=p.parse_args()
-    run(args.input,args.out,args.fine,args.backend,args.seeds,args.iterations)
+    run(args.input,args.out,args.fine,args.backend,args.seeds,args.iterations,args.common_placement)
     (args.out/"scores.json").write_text(json.dumps(score(args.out,args.seeds),indent=2))
