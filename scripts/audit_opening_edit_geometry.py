@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 import yaml
+from bound_outline_correspondence import panel_bounds
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from export_repair_spec import native_edges
@@ -28,7 +29,7 @@ def case(args, gid, archived):
     sleeves = sorted({s[0] for s, _ in caps})
     arm = 10 * yaml.safe_load((folder / (folder.name + "_body_measurements.yaml")).read_text())["body"]["arm_length"]
     fault = native_edges(src, family(original, caps, 1.2, (0,))[0])[0]
-    base = gather_candidates(fault, arm, "native")["reduce"]
+    base = src if args.native_predecessor else gather_candidates(fault, arm, "native")["reduce"]
     raw = load_garmentcode(base)
     repair, _ = cad_outputs(base, arm, False, 1., "native")
     _, edit = cad_outputs(repair, arm, True, 1.1, "native")
@@ -46,6 +47,11 @@ def case(args, gid, archived):
             boundary = max_difference(pattern, ref)
             rows[f"{task}/{method}"] = {"crossings": crossings, "boundary_mm": boundary, **checks,
                   "pass": bool(not any(crossings.values()) and boundary <= 3. and checks["cap_and_joins"])}
+            if args.bound:
+                bounds = panel_bounds(pattern, ref)
+                row = rows[f"{task}/{method}"]
+                row["panels"] = bounds
+                row["certified_pass"] = bool(row["pass"] and max(v["upper_mm"] for v in bounds.values()) <= 3.)
     return {"id": gid, "source": digest(folder / filename), "verified_against_simulator_inputs": bool(archived), "rows": rows}
 
 
@@ -54,14 +60,17 @@ if __name__ == "__main__":
     for name in ("dataset", "registration", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--drape", action="append", default=[], type=Path)
+    parser.add_argument("--native-predecessor", action="store_true", help="Supply the original undamaged gathered cut")
+    parser.add_argument("--bound", action="store_true", help="Bound continuous parametric outline displacement to 0.001 mm")
     args = parser.parse_args()
     ids = read(args.registration)["cases"]
     drapes = {read(d / "protocol.json")["id"]: d for d in args.drape}
-    if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids):
+    if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids) or (drapes and args.native_predecessor):
         raise ValueError("Invalid drape controls")
     save(args.out / "protocol.json", {"source": digest(Path(__file__)), "registration": digest(args.registration),
          "reference": "same staged 20% midpoint fault and supplied plain intent as the native drape transfer",
          "drapes": {k: digest(v / "protocol.json") for k, v in drapes.items()},
+         "native_predecessor": args.native_predecessor, "bound": args.bound,
          "primary": "both complete outlines and cap lengths within 3mm, preserve target-valid joins, no proper sleeve-outline crossings",
          "intersection_test": "all four sleeve panels; subdivide curves at 0.1mm chord tolerance"})
     results = []
