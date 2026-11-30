@@ -415,6 +415,26 @@ A local depth reading exposes the precision needed on these examples. Before vie
 \paragraph{Changing the support.}
 We held the cuts, seam topology and fabric parameters fixed and changed the diagnostic form. At the original waist height the form retains its size; over the next 100\,mm a linear taper reduces both horizontal dimensions, leaving the arms untouched. We re-draped both intended histories twice on each form. An unchanged form exported through the same pipeline gave six joint action and CAD passes in twelve observations across the three flagged designs. At 80\% scale, the centimetre hem reading and the same flat reference rule gave twelve. Requiring a static diagnostic assembly free of native self and body collisions changed the counts to four and one respectively. On the first two designs an independent triangle-pair detector found 707 intersecting pairs on the narrow form, all involving skirt or waistband panels. The intervention exposed cut width but also introduced folds with invalid geometry at the region being measured.
 
+At a fixed 90\% scale, one of the three designs passed on both histories and both repeats with valid assemblies (Table~\ref{tab:support}). We also selected a form size from the nominal body section, requiring 5\,mm clearance inside the shorter paper hem. This chose 83\%, 94\% and 89\% on the three designs. It recovered fewer valid decisions than the fixed 90\% form. All incorrect tape choices on these supports retained erroneous width.
+
+\begin{table}[t]
+\caption{Effect of the diagnostic form using one centimetre-rounded hem measurement and two flat candidate lengths. Twelve observations come from three designs. A complete design passes both histories twice with valid native assemblies.}
+\label{tab:support}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Form & CAD & Valid & Both & Designs\\
+\midrule
+Original & 6 & 10 & 4 & 0\\
+Fixed 90\% & 8 & 9 & 7 & 1\\
+Clearance-selected & 8 & 7 & 4 & 0\\
+Fixed 80\% & 12 & 1 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We next generated each executable candidate on the same 90\% form, independently of the two target repeats. In the first two designs the candidate hem pairs measured 923 versus 894\,mm and 943 versus 915\,mm. One centimetre-rounded target reading selected the intended action in 8/8 trials, including under an additional signed 10\,mm error. All eight target drapes and both candidate libraries passed the native assembly checks. On the third design the soft candidate library gave 4/4 nominal decisions, but both candidate drapes failed assembly and no strict successes remained. On the first two designs, transferring already assembled garments onto the 80\% form instead of reassembling them still gave 8/8 nominal and zero strict successes.
+
 For a physical check on using a scalar appearance cue, Tsuji et al.~\cite{physicalgathers} report projected hem areas for five sewn fabrics at waist gathering ratios of two, three and four in their Fig.~4. The three- and four-fold versions both have three seams. Four-fold gathering decreased the footprint on two fabrics and increased it on three. A nearest-mean area classifier trained on four fabrics and evaluated on the fifth distinguished three- from four-fold gathering on five of ten measurements over all folds. Normalizing by a separate two-fold skirt of the held-out fabric gave six. This is a retrieval test on published physical measurements. The source provides no repaired garments.
 
 We also simulated these cuts directly. We used the reported 620\,mm waist, 900\,mm hip circumference, 190\,mm waist-to-hip drop, 680\,mm length, textile mass, and bending rigidity. Our circular-section stand approximates the missing mannequin geometry. We initialized twelve folds, pinned the gathered waist, and used 25\,mm nominal mesh spacing. Of fifteen runs, fourteen reached the static criterion and eleven retained intersecting edges. Ranking the 3x and 4x cuts by simulated footprint identified five of ten sewn specimens. Normalizing by each fabric's separate 2x footprint also gave five. No material passed the strict assembly checks for both candidate cuts. All five simulated footprints increased from 3x to 4x (Fig.~\ref{fig:sewnfootprint}). On A1 at 3x, halving mesh spacing changed the footprint from 1147 to 802\,cm$^2$, across the physical reference of 914\,cm$^2$. Changing only the footprint raster from 1 to 0.5\,mm affected the fifteen coarse-mesh estimates by less than 0.25\,cm$^2$.
