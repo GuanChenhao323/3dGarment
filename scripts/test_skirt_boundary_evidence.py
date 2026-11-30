@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from bound_outline_correspondence import panel_bounds
 from compare_drape_surfaces import read_surface
 from edit_matched_cap_intents import read
@@ -46,12 +48,13 @@ def change_width(pattern, links, factor, mode="sides"):
     return updated
 
 
-def open_length(pattern):
+def open_length(pattern, skirts_only=False):
     sewn = {s for st in pattern.stitches for s in (st.a, st.b)}
-    return sum(e.length() for n,p in pattern.panels.items() for i,e in enumerate(p.edges) if (n,i) not in sewn)
+    return sum(e.length() for n,p in pattern.panels.items() if not skirts_only or n in ("skirt_front","skirt_back")
+               for i,e in enumerate(p.edges) if (n,i) not in sewn)
 
 
-def mesh_boundary(mesh, weld_exact=False):
+def mesh_edges(mesh, weld_exact):
     vertices, faces = mesh
     if weld_exact:
         vertices, index = np.unique(vertices, axis=0, return_inverse=True)
@@ -59,9 +62,33 @@ def mesh_boundary(mesh, weld_exact=False):
     edges = np.sort(np.concatenate([faces[:, [0,1]], faces[:, [1,2]], faces[:, [2,0]]]), axis=1)
     unique, counts = np.unique(edges, axis=0, return_counts=True)
     boundary = unique[counts==1]
+    return vertices, boundary
+
+
+def mesh_boundary(mesh, weld_exact=False):
+    vertices,boundary = mesh_edges(mesh,weld_exact)
+    return float(np.linalg.norm(vertices[boundary[:,0]] - vertices[boundary[:,1]], axis=1).sum()) if len(boundary) else None
+
+
+def boundary_loops(mesh):
+    vertices,boundary = mesh_edges(mesh,True)
     if not len(boundary):
-        return None
-    return float(np.linalg.norm(vertices[boundary[:,0]] - vertices[boundary[:,1]], axis=1).sum())
+        return []
+    used,index = np.unique(boundary,return_inverse=True)
+    edge = index.reshape(-1,2)
+    graph = coo_matrix((np.ones(len(edge)),edge.T),shape=(len(used),len(used))).tocsr()
+    _,labels = connected_components(graph,directed=False)
+    lengths = np.linalg.norm(vertices[boundary[:,0]]-vertices[boundary[:,1]],axis=1)
+    heights = vertices[boundary,1].mean(axis=1)
+    degrees = np.bincount(edge.ravel(),minlength=len(used))
+    loops = []
+    for k in np.unique(labels):
+        mask = labels[edge[:,0]]==k
+        length = lengths[mask].sum()
+        if length > 0:
+            loops.append({"length_mm": float(length), "height_mm": float(np.average(heights[mask],weights=lengths[mask])),
+                          "simple": bool(np.all(degrees[labels==k]==2))})
+    return sorted(loops,key=lambda r:r["height_mm"])
 
 
 def grade(spec, target, links, canonical=False):
@@ -93,7 +120,7 @@ def grade(spec, target, links, canonical=False):
     return result
 
 
-def case(gid, folder, canonical=False):
+def case(gid, folder, canonical=False, local=False):
     sid = folder.name
     path = folder / (sid + "_specification.json")
     source = read(path)
@@ -102,16 +129,18 @@ def case(gid, folder, canonical=False):
     release = folder / (sid + "_sim.ply")
     mesh = read_surface(release, 10)
     observed = mesh_boundary(mesh, canonical)
+    loops = boundary_loops(mesh) if local else []
     target_edit = load_garmentcode(native_spec(gid, folder, None, skirt_multiplier=1.1))
     same = load_garmentcode(native_spec(gid, folder, None))
     rows = {}
     for condition, incoming in (("intact", source), ("damaged", native_edges(source, change_width(raw, links, 1.2))[0])):
         actual = load_garmentcode(incoming)
         cuts = {"keep": incoming, "undo": native_edges(incoming, change_width(actual, links, 1/1.2))[0]}
-        lengths, mismatch, actions = {}, {}, {}
+        lengths, hems, mismatch, actions = {}, {}, {}, {}
         for arm, spec in cuts.items():
             q = load_garmentcode(spec)
             lengths[arm] = open_length(q)
+            hems[arm] = open_length(q,skirts_only=True)
             mismatch[arm] = sum(abs(q.edge(s).length()-q.edge(t).length()) for s,t in links.values())
             results = actions[arm] = {"repair": grade(spec, raw, links, canonical)}
             for mode in ("sides", "uniform", "waist_only"):
@@ -120,10 +149,20 @@ def case(gid, folder, canonical=False):
         choices = {"keep": "keep", "nearest_equal": min(mismatch, key=mismatch.get),
                    "boundary": min(lengths, key=lambda arm: abs(lengths[arm]-observed)) if observed is not None else None,
                    "supplied": "keep" if condition == "intact" else "undo"}
+        if local:
+            choices.update(hem=None,calibrated_hem=None)
+            if loops and loops[0]["simple"]:
+                observed_hem = loops[0]["length_mm"]
+                choices["hem"] = min(hems,key=lambda arm:abs(hems[arm]-observed_hem))
+                paper_other = lengths["keep"] - hems["keep"]
+                observed_other = observed - observed_hem
+                if min(paper_other,observed_other) > 1e-6:
+                    scale = observed_other / paper_other
+                    choices["calibrated_hem"] = min(hems,key=lambda arm:abs(scale*hems[arm]-observed_hem))
         rows[condition] = {"actions": actions, "flat_boundary_mm": lengths, "choices": choices,
-                           "truth": choices["supplied"]}
+                           "skirt_boundary_mm": hems, "truth": choices["supplied"]}
     return {"id": gid, "source": digest(path), "release": digest(release), "observed_boundary_mm": observed,
-            "raw_boundary_mm": mesh_boundary(mesh),
+            "raw_boundary_mm": mesh_boundary(mesh), "boundary_components": loops,
             "unchanged_redraft_mm": max(v["lower_mm"] for v in panel_bounds(raw, same).values()), "rows": rows}
 
 
@@ -133,7 +172,10 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--block", type=int, required=True)
     parser.add_argument("--canonical",action="store_true",help="Weld coincident release vertices and register the skirt waist midpoint for flat shape comparisons")
+    parser.add_argument("--hem",action="store_true",help="Rank on the lowest observed boundary loop, optionally calibrating scale on all remaining openings")
     args = parser.parse_args()
+    if args.hem and not args.canonical:
+        parser.error("--hem requires --canonical")
     ids = [s.split(":")[0] for s in next_roster(read(args.source), args.frozen, args.block)]
     if len(ids) != 128 or len(set(ids)) != 128:
         raise ValueError("Expected a disjoint ranked block of 128 designs")
@@ -154,7 +196,7 @@ if __name__ == "__main__":
         if interfaces(raw):
             chosen.append(gid)
     save(args.out / "protocol.json", {"source": digest(Path(__file__)), "order": digest(args.frozen), "block": args.block,
-         "screened": len(ids), "ids": chosen, "out_of_range_edit": unsupported_edit, "canonical": args.canonical,
+         "screened": len(ids), "ids": chosen, "out_of_range_edit": unsupported_edit, "canonical": args.canonical, "hem": args.hem,
          "eligibility": "declared gathered Skirt2 attached to waistband with two straight waist interfaces and line-only skirt sides; legal 10% increase",
          "conditions": "released original; extra bilateral 20% waist width shifted down both sides while holding flare constant",
          "observation": "sum of all topological boundary edge lengths on the same released mesh, unlabelled, matched body",
@@ -164,10 +206,10 @@ if __name__ == "__main__":
     for gid in chosen:
         dest = args.out / (gid.split("__")[-1] + ".json")
         if not dest.exists():
-            save(dest, case(gid, args.dataset.joinpath(*gid.split("__")), args.canonical))
+            save(dest, case(gid, args.dataset.joinpath(*gid.split("__")), args.canonical, args.hem))
         donors.append(read(dest))
     summary = {}
-    for rule in ("keep", "nearest_equal", "boundary", "supplied"):
+    for rule in ("keep", "nearest_equal", "boundary", "supplied", *(("hem","calibrated_hem") if args.hem else ())):
         scores = summary[rule] = {}
         for mode in ("sides", "uniform", "waist_only"):
             counts = []
