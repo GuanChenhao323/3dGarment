@@ -45,7 +45,7 @@ def summarize(root):
     for epoch in ("registered","one_second","metric_relaxed"):
         s = scored["extended_endpoint"] if epoch == "one_second" else scored
         for m in ("correct","common","swapped","original"):
-            height,surface,hits,radii = [],[],[],[]
+            height,surface,hits,radii,query_radii = [],[],[],[],[]
             for q in s["queries"]:
                 if not q["all_valid"]:
                     continue
@@ -69,6 +69,7 @@ def summarize(root):
                 height.append(abs(y-t))
                 hits.append(abs(y-t)<abs(y-a))
                 radii.append(cuff_error_radius(y,t,a))
+                query_radii.append(max(0.,np.sign(a-t)*((a+t)/2-y)))
             gaps = [k["cuff"] for k in s["native_cross_seed"]]
             within = s["native_within_seed_pairs_mm"]
             if epoch == "metric_relaxed":
@@ -85,6 +86,8 @@ def summarize(root):
                        queries_total=len(s["queries"]),queries_valid=len(hits),height_hits=int(sum(hits)),
                        guaranteed_half_mm=int(sum(rv>.5)),guaranteed_one_mm=int(sum(rv>1.)),
                        guaranteed_two_mm=int(sum(rv>2.)),height_mae_mm=mean_or_blank(height),
+                       fixed_refs_half_mm=int(sum(np.asarray(query_radii)>.5)),
+                       fixed_refs_one_mm=int(sum(np.asarray(query_radii)>1.)),
                        sleeve_mae_mm=mean_or_blank(surface),a_minus_b_min_mm=min(gaps,default=None),
                        a_minus_b_max_mm=max(gaps,default=None),max_repeat_mm=max(within,default=None))
 
