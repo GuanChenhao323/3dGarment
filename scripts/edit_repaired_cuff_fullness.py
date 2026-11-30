@@ -113,6 +113,29 @@ def model_ratio(model, upper):
     return float(np.mean(ratios))
 
 
+def received_cuts(cr, dr, pred, rid, workspace, editors=("single", "four", "fit")):
+    geom = json.loads(dr["geometry_text"])
+    raw = text_to_pattern("{}", geometry_text=dr["geometry_text"])[0]
+    cuts = {"raw": raw}
+    packet = encode(json.loads(cr["geometry_text"]), rid)
+    with TemporaryDirectory(dir=workspace) as work:
+        for editor in editors:
+            repaired, _ = receive(geom, rid, packet, pred["text"], editor)
+            fp = Path(work) / (editor + ".json")
+            repaired.save(fp)
+            cuts[editor] = Pattern.from_json(json.loads(fp.read_text()))
+    return raw, cuts
+
+
+def ratio_estimates(cut, upper, model, nominal):
+    return {
+        "geometry": circumference(cut, upper, 0) / circumference(cut, upper, 1),
+        "model": model_ratio(model, upper),
+        "equal": 1.0,
+        "declared": nominal,
+    }
+
+
 def evaluate_case(a, rank, rid, cr, dr, pred):
     rows = []
     batch, shape, sid = rid.split(":")[0].split("__")
@@ -125,16 +148,7 @@ def evaluate_case(a, rank, rid, cr, dr, pred):
     body = BodyParameters(str(folder / (sid + "_body_measurements.yaml")))
     nominal = design["sleeve"]["cuff"]["top_ruffle"]["v"]
     wrist = 10 * body["wrist"]
-    geom = json.loads(dr["geometry_text"])
-    raw = text_to_pattern("{}", geometry_text=dr["geometry_text"])[0]
-    cuts = {"raw": raw}
-    packet = encode(json.loads(cr["geometry_text"]), rid)
-    with TemporaryDirectory(dir=a.out.parent) as work:
-        for editor in ("single", "four", "fit"):
-            repaired, _ = receive(geom, rid, packet, pred["text"], editor)
-            fp = Path(work) / (editor + ".json")
-            repaired.save(fp)
-            cuts[editor] = Pattern.from_json(json.loads(fp.read_text()))
+    raw, cuts = received_cuts(cr, dr, pred, rid, a.out.parent)
     release = frozen_geometry(
         load_garmentcode(
             json.loads((folder / (sid + "_specification.json")).read_text())
@@ -156,12 +170,7 @@ def evaluate_case(a, rank, rid, cr, dr, pred):
                 raise ValueError("Native target disagrees with measured wrist/opening")
             for editor, cut in cuts.items():
                 length = circumference(cut, upper, 0)
-                ratios = {
-                    "geometry": length / circumference(cut, upper, 1),
-                    "model": model_ratio(parsed(pred), upper),
-                    "equal": 1.0,
-                    "declared": nominal,
-                }
+                ratios = ratio_estimates(cut, upper, parsed(pred), nominal)
                 for rule, ratio in ratios.items():
                     w = max(wrist, length / (ratio * c))
                     output = apply_width(cut, upper, lower, w)
