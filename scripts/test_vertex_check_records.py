@@ -14,6 +14,7 @@ from compare_visible_repairs import require_topology
 from measure_secondary_gather_edit import decode
 from score_repair_geometry import samples
 from test_frozen_seam_memory import sha
+
 from sewable.gen.schema import text_to_pattern
 
 PRIME = 31
@@ -77,6 +78,24 @@ def apply(received, stored, groups, order):
     return out, changed
 
 
+def correct_imported_vertices(clean_geometry, received, mode):
+    groups = blocks(received.panels, mode.startswith("panel"))
+    nverts = sum(map(len, groups))
+    if mode == "untouched":
+        target, changed, bits = received, set(), 0
+    else:
+        order = 0 if mode == "full_vertices" else int(mode[-1])
+        stored = [
+            checks(coords(clean_geometry, refs), order)
+            if order
+            else coords(clean_geometry, refs)
+            for refs in groups
+        ]
+        target, changed = apply(received, stored, groups, order)
+        bits = 10 * order * len(groups) if order else 64 * nverts
+    return target, changed, bits, nverts
+
+
 def score(cr, dr):
     if cr["messages"][-1] != dr["messages"][-1]:
         raise ValueError("Different evaluation declarations")
@@ -105,20 +124,9 @@ def score(cr, dr):
         "panel3",
         "full_vertices",
     ]:
-        groups = blocks(received.panels, mode.startswith("panel"))
-        nverts = sum(map(len, groups))
-        if mode == "untouched":
-            target, changed, bits = received, set(), 0
-        else:
-            order = 0 if mode == "full_vertices" else int(mode[-1])
-            stored = [
-                checks(coords(clean_geometry, refs), order)
-                if order
-                else coords(clean_geometry, refs)
-                for refs in groups
-            ]
-            target, changed = apply(received, stored, groups, order)
-            bits = 10 * order * len(groups) if order else 64 * nverts
+        target, changed, bits, nverts = correct_imported_vertices(
+            clean_geometry, received, mode
+        )
         passed = valid_seams(target, graph)[0] if changed else rv
         recovered, lost = (cv - rv) & passed, (cv & rv) - passed
         clean_moves = sum(

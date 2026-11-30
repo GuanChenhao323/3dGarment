@@ -44,7 +44,7 @@ def distances(mesh, release, reference, ids):
     return dict(curves=out, release_surface_mm=surface_mm)
 
 
-def run(root, dataset, out, retain_native=False):
+def run(root, dataset, out, retain_native=False, vertex_checks=False):
     cm, cp = read_view(root / "pred_clean", 128)
     dm, dp = read_view(root / "pred_sparse", 128)
     if any(cm[k] != dm[k] for k in ("ids", "revision", "config_sha256", "adapter_sha256")):
@@ -67,6 +67,8 @@ def run(root, dataset, out, retain_native=False):
         raise ValueError("Unexpected outcome-blind roster")
     protocol = dict(ids=[r[1] for r in selected], source=sha(Path(__file__)), retain_native=retain_native,
                     predictions=[sha(root / d / "raw.jsonl") for d in ("pred_clean", "pred_sparse")])
+    if vertex_checks:
+        protocol["vertex_checks"] = sha(Path(__file__).with_name("test_vertex_check_records.py"))
     (out / "protocol.json").write_text(json.dumps(protocol, indent=2))
     for idx, rid, cr, dr, pred, history, arms, flagged in selected:
         batch, body, sid = rid.split(":")[0].split("__")
@@ -91,11 +93,21 @@ def run(root, dataset, out, retain_native=False):
             results[name] = distances(mesh, released, target[1], ids)
         incoming, _, _ = text_to_pattern(pred["text"], geometry_text=dr["geometry_text"])
         source, _, _ = text_to_pattern(cp[idx]["text"], geometry_text=cr["geometry_text"])
-        patterns = rank_repairs(incoming, arms, history)
+        if vertex_checks:
+            from test_vertex_check_records import correct_imported_vertices
+            plain = text_to_pattern("{}", geometry_text=dr["geometry_text"])[0]
+            prior = text_to_pattern("{}", geometry_text=cr["geometry_text"])[0]
+            patterns = {mode: correct_imported_vertices(prior, plain, mode)[0]
+                        for mode in ("global2", "global3", "panel2", "panel3", "full_vertices")}
+            incoming, source = plain, prior
+        else:
+            patterns = rank_repairs(incoming, arms, history)
         patterns.update(clean=source, raw=incoming)
         receipt = test_receipt(native, cr, dr) if retain_native else None
         cached = {}
-        for arm in ("clean", "raw", "fixed", "four_guarded", "current_labels", "all_marks"):
+        actions = ("global2", "global3", "panel2", "panel3", "full_vertices") if vertex_checks else (
+            "fixed", "four_guarded", "current_labels", "all_marks")
+        for arm in ("clean", "raw", *actions):
             if retain_native:
                 variant, error = (native, 0.) if arm == "clean" else apply_moves(receipt, incoming, patterns[arm])
             else:
@@ -126,5 +138,7 @@ if __name__ == "__main__":
     for arg in ("root", "dataset", "out"):
         cli.add_argument(arg, type=Path)
     cli.add_argument("--retain-native", action="store_true")
+    cli.add_argument("--vertex-checks", action="store_true",
+                     help="Apply coordinate check records to the full-precision received CAD.")
     args = cli.parse_args()
-    run(args.root, args.dataset, args.out, args.retain_native)
+    run(args.root, args.dataset, args.out, args.retain_native or args.vertex_checks, args.vertex_checks)
