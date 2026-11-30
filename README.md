@@ -45,6 +45,17 @@ sewable band-receive received.json --operation substitution --record band.bin --
 
 An authorized edit preserves the input bytes. For a substitution the receiver reconstructs the earlier height from its half-millimetre residue, uses a stored pivot bit for placement, and reads the attached skirt or trouser panels to recover the grade. Pair the record and avatar with the same design. The replay covers straight native bands, fixed panel correspondence and height changes up to 10 mm in either direction. The operation history comes from the caller.
 
+## Repairing a received pattern from an import record
+
+The rectangle-repair experiment accepts the generator's observed geometry JSON (integer millimetres, stable panel and vertex addresses). At import, give the source geometry and a design identifier. At receipt, use the same identifier, the received geometry and the predicted constraint program. The receiving command writes a new `gslm-lite` pattern in millimetres.
+
+```sh
+python scripts/receive_rectangle_repair.py record source_geometry.json --design garment_01 -o import.bin
+python scripts/receive_rectangle_repair.py repair received_geometry.json --design garment_01 --record import.bin --prediction program.json -o repaired.json
+```
+
+By default the receiver chooses single-corner recovery or a four-corner fit from the stored coordinate checks and rectangle marks. Use `--editor fit` to fit rectangular side lengths while protecting the model's compatible gather ratios within a factor of 1.05. This option applies to cuts with stable stitching topology and the same panel coordinate frame. The record carries a 20-byte version and design/topology header plus the packed checks and marks. The command reports actual bytes and the selected editor.
+
 ## Layout
 | path | content |
 |---|---|
