@@ -91,6 +91,13 @@ function cover(cells,costs) {
     return best
   }
   const reps = solve(bit(distinct.length)-1n)
+  let diameter = 0, pair = null
+  for (const i of distinct) for (const j of distinct) {
+    if (costs[i][j] <= diameter) continue
+    diameter = costs[i][j]
+    const u = menu.findIndex((_,k)=>distance(cells[i].futures[k],cells[j].futures[k])===diameter)
+    pair = {steps:[cells[i].step,cells[j].step],request:menu[u],distance:diameter}
+  }
   let triple = null
   for (const i of distinct) for (const j of distinct) {
     if (j<=i || costs[i][j]<=6) continue
@@ -98,7 +105,7 @@ function cover(cells,costs) {
     if (k!==undefined && !triple) triple = {steps:[i,j,k].map(n => cells[n].step),
       distances:[costs[i][j],costs[i][k],costs[j][k]]}
   }
-  return {reps,triple}
+  return {reps,pair,triple}
 }
 
 // The original trace covers [0,80] and also records the edited branches on [20,100].
@@ -128,14 +135,14 @@ const policies = {}
 for (const [key,group] of groups) {
   const costs=group.map(a=>group.map(b=>maximum(a.futures,b.futures)))
   const rule=orderedPartition(group,costs)
-  const {reps,triple}=cover(group,costs)
+  const {reps,pair,triple}=cover(group,costs)
   const bins=rule.bins.map((bin,i)=>{
     const last=group[bin.last], next=group[rule.bins[i+1]?.first]
     return {center:group[bin.center].step, threshold:next ? (last.hi+next.lo)/2 : null,
       equalityLeft:last.lo===last.hi,radius:bin.radius}
   })
   policies[key]={common:group[rule.common.center].step,commonRadius:rule.common.radius,bins,
-    unrestricted:reps.map(i=>group[i].step),triple}
+    unrestricted:reps.map(i=>group[i].step),pair,triple}
 }
 function score(step, state) {
   const rule=policies[state.source]
