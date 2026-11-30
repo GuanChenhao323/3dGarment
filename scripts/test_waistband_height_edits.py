@@ -154,7 +154,9 @@ def independent_level(spec, body, mode):
         )
         if len(depths) < 2:
             return None
-        if np.ptp(depths) <= 1:
+        if mode in ("mean", "median"):
+            selected = np.mean(depths) if mode == "mean" else np.median(depths)
+        elif np.ptp(depths) <= 1:
             selected = np.median(depths)
         else:
             pairs = [(x, y) for x, y in zip(depths, depths[1:]) if y - x <= 1]

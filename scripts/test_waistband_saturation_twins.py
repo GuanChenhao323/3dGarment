@@ -79,6 +79,46 @@ def faults(spec, body=None):
                         sign * shift
                     )
             yield label, stretched
+        dart_cut = deepcopy(spec)
+        changed = 0
+        unit = 1000 / spec["properties"]["units_in_meter"]
+        for name in ("skirt_front", "skirt_back"):
+            panel = pattern.panels[name]
+            found = []
+            for stitch in pattern.stitches:
+                (left, i), (right, j) = stitch.a, stitch.b
+                if left != name or right != name:
+                    continue
+                a, b = set(panel.endpoints[i]), set(panel.endpoints[j])
+                if (
+                    len(a & b) != 1
+                    or panel.edges[i].kind != "line"
+                    or panel.edges[j].kind != "line"
+                ):
+                    continue
+                (tip,) = a & b
+                mouth = sorted(a ^ b)
+                found.append((panel.edges[i].length(), tip, mouth))
+            coeffs = (0.8, 0.8) if name == "skirt_front" else (0.81, 0.81, 0.9, 0.9)
+            if len(found) != len(coeffs):
+                continue
+            for (length, tip, mouth), coeff in zip(sorted(found), coeffs):
+                ends = panel.vertices[mouth]
+                center = ends.mean(axis=0)
+                normal = panel.vertices[tip] - center
+                half = np.linalg.norm(ends[1] - ends[0]) / 2
+                new_leg = length - 6 * coeff
+                if new_leg <= half or np.linalg.norm(normal) == 0:
+                    raise ValueError("Invalid perturbed dart triangle")
+                new = center + normal / np.linalg.norm(normal) * np.sqrt(
+                    new_leg**2 - half**2
+                )
+                dart_cut["pattern"]["panels"][name]["vertices"][tip] = (
+                    new / unit
+                ).tolist()
+                changed += 1
+        if changed:
+            yield "darts", dart_cut
 
 
 def grade(actual, goal):
@@ -199,7 +239,15 @@ def run(args):
                     ):
                         for delta in (-10, 10):
                             arms = (
-                                ("band", "three", "opening", "darts", "consensus")
+                                (
+                                    "band",
+                                    "three",
+                                    "opening",
+                                    "darts",
+                                    "mean",
+                                    "median",
+                                    "consensus",
+                                )
                                 if args.independent
                                 else ("band", "four", "three")
                             )
@@ -211,7 +259,14 @@ def run(args):
                                     use_skirt=arm != "band",
                                     allow_one_outlier=arm == "three",
                                     depth_evidence=arm
-                                    if arm in ("opening", "darts", "consensus")
+                                    if arm
+                                    in (
+                                        "opening",
+                                        "darts",
+                                        "mean",
+                                        "median",
+                                        "consensus",
+                                    )
                                     else None,
                                 )
                                 result = grade(action, targets[margin, delta])
