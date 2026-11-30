@@ -54,12 +54,13 @@ def score(study):
         for i in range(2):
             r=rows[f"{j}/{i}"]={}
             for arm,repeat in (("previous",i),("connected",i),("target_repeat",1-j)):
+                source = "target" if arm=="target_repeat" else arm
                 errors={"primary":[],"cross":[]}
                 for k in sorted(keys):
                     ref=traces["target",j,"repair"][k]
                     expected=register(ref,traces["target",j,"edit"][k])[0]-ref[1]
-                    base=register(ref,traces[arm,repeat,"repair"][k])[0]
-                    edit=register(ref,traces[arm,repeat,"edit"][k])[0]
+                    base=register(ref,traces[source,repeat,"repair"][k])[0]
+                    edit=register(ref,traces[source,repeat,"edit"][k])[0]
                     errors["primary" if k in primary else "cross"].append(
                         float(np.mean(np.square(np.linalg.norm(edit-base-expected,axis=1)))))
                 r[arm]={label:float(np.sqrt(np.mean(vals))) for label,vals in
@@ -110,7 +111,8 @@ def marker_motion(study):
         for i in range(2):
             row=rows[f"{j}/{i}"]={}
             for arm,repeat in (("previous",i),("connected",i),("target_repeat",1-j)):
-                errors={k:float(np.sum((motions[arm,repeat][k]-v)**2)) for k,v in motions["target",j].items()}
+                source = "target" if arm=="target_repeat" else arm
+                errors={k:float(np.sum((motions[source,repeat][k]-v)**2)) for k,v in motions["target",j].items()}
                 row[arm]={label:float(np.sqrt(np.mean([errors[k] for k in group]))) for label,group in
                           (("all",expected),("primary",primary),("cross",expected-primary)) if group}
     return {"complete":True,"marker_counts":counts,"rows":rows}
