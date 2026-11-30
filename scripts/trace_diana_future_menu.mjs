@@ -198,4 +198,4 @@ for (let step=20.25; step<80; step+=0.25) {
   checks.push(score(step,state))
 }
 console.log(JSON.stringify({scale,shape,menu,archive:hash(bytes),edgeCount:edges.length,cellCount:cells.length,
-  toleranceMm:3,boundaryMergeTolerance,policies,checks}))
+  toleranceMm:3,boundaryMergeTolerance,policies,checks,...(process.argv[3]==='--with-cells'?{cells}:{})}))
