@@ -121,13 +121,18 @@ class SewnStep:
         return np.ascontiguousarray(proposed[self.inverse])
 
 
-def run(root, local, paired_seed=None):
+def run(root, local, paired_seed=None, grid=None):
     ipctk.set_num_threads(2)
     raw = (root / "input.json").read_bytes()
-    factory, pins, cap, wrist = assemble(json.loads(raw), 1)
+    factory, pins, cap, wrist = assemble(json.loads(raw), grid or 1)
     seed = paired_seed if paired_seed is not None else 101
     cfg = XPBDConfig(backend="warp", fabric="cotton", seed=seed, jitter_mm=1., damping=6.,
                      frame_cap=600, time_cap_s=240, static_consecutive=12, iterations=1, closed_seams=True)
+    if grid is not None:
+        local = True
+        cfg.jitter_mm = 0.
+        cfg.time_cap_s = 900
+        cfg.stop_at_static = False
     source = None
     names = ("targetA", "targetB")
     if paired_seed is not None:
@@ -164,7 +169,7 @@ def run(root, local, paired_seed=None):
                 if outcome is None and len(recent) == 30 and all(
                         requested > .1 and moved < .001 for _, requested, moved in recent):
                     outcome = "blocked"
-                if paired_seed is not None and frame >= settle_frame(cfg):
+                if (paired_seed is not None or grid is not None) and frame >= settle_frame(cfg):
                     consecutive = consecutive + 1 if info["moving_fraction"] < cfg.static_fraction else 0
                     if consecutive == cfg.static_consecutive and primary is None:
                         primary, primary_frame = x.copy(), frame
@@ -200,6 +205,16 @@ def run(root, local, paired_seed=None):
                         tmp.unlink(missing_ok=True)
                         raise
                 tmp.replace(path)
+            elif grid is not None:
+                path = root / f"ccd_grid{grid}_{name}.npz"
+                x = primary if primary is not None else sim.final
+                row["registered_static_frame"] = primary_frame
+                row["primary_cuff_y"] = float(x[wrist][:,:,1].mean())
+                row["late_cuff_y"] = float(sim.final[wrist][:,:,1].mean())
+                row["faces"] = len(mesh.faces)
+                with path.with_suffix(".partial").open("wb") as f:
+                    np.savez_compressed(f,xyz=x,late_xyz=sim.final,row=json.dumps(row))
+                path.with_suffix(".partial").replace(path)
             else:
                 filename = "ccd_local.json" if local else "ccd_global.json"
                 (root / filename).write_text(json.dumps(rows, indent=2))
@@ -210,6 +225,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("--local", action="store_true")
-    p.add_argument("--paired-seed", type=int, choices=[101, 211, 307])
+    protocol = p.add_mutually_exclusive_group()
+    protocol.add_argument("--paired-seed", type=int, choices=[101, 211, 307])
+    protocol.add_argument("--grid", type=int, choices=[1,2])
     args = p.parse_args()
-    run(args.root, args.local, args.paired_seed)
+    run(args.root, args.local, args.paired_seed, args.grid)
