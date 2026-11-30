@@ -399,7 +399,7 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
     """Warp backend with the numpy reference's schedule. Returns xpbd.SimResult."""
     if wp is None:
         raise ImportError("warp is not installed: pip install warp-lang>=1.7 (see docs/pipeline.md)")
-    from .xpbd import (build_constraints, gravity_scale_at, sew_alpha_at, settle_frame, seam_alignment, _finish)
+    from .xpbd import (build_constraints, gravity_scale_at, material_compliance_scale, sew_alpha_at, settle_frame, seam_alignment, _finish)
     t_start = time.time()
     wp.init()
     device = cfg.device or wp.get_preferred_device()
@@ -473,6 +473,7 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
     for frame in range(cfg.frame_cap):
         gs = gravity_scale_at(frame, cfg)
         sew_a = sew_alpha_at(frame, cfg)
+        material_scale = material_compliance_scale(frame,cfg)
         clamp = cfg.sew_max_step_mm * 1e-3 if frame < cfg.sew_ramp_frames else -1.0
         for sub in range(cfg.substeps):
             wp.launch(k_integrate, N, [x, v, w, wp.vec3(*(np.asarray(cfg.gravity) * gs)), damp, cfg.max_speed, h, xs],
@@ -481,7 +482,7 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
                 lam.zero_()
             for it in range(cfg.iterations):
                 for name, kind, ids, rest, alpha, lam in groups:
-                    mul = (sew_a if name == "sew" else 1.0) / (h * h)
+                    mul = (sew_a if name == "sew" else material_scale) / (h * h)
                     if kind == "dist":
                         wp.launch(k_solve_distance, len(rest), [x, w, ids[0], ids[1], rest, alpha, mul,
                                                                 clamp if name == "sew" else -1.0, lam, delta, count],

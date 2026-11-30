@@ -100,6 +100,7 @@ class XPBDConfig:
     device: Optional[str] = None        # warp device, e.g. "cuda:0"
     strain_bins: Tuple[float, ...] = tuple(np.round(np.linspace(-0.1, 0.2, 31), 4).tolist())
     closed_seams: bool = False        # keep initially sewn material-point copies coincident after contact
+    material_ramp_frames: int = 0     # optional log-linear loading of native stretch, shear and bend stiffness
 
     def __post_init__(self):
         if self.fabric not in FABRIC_PRESETS:
@@ -618,7 +619,13 @@ def gravity_scale_at(frame: int, cfg: XPBDConfig) -> float:
 
 def settle_frame(cfg: XPBDConfig) -> int:
     """First frame at which the static criterion may be evaluated."""
-    return max(cfg.sew_ramp_frames, cfg.zero_gravity_frames + cfg.gravity_ramp_frames)
+    return max(cfg.sew_ramp_frames, cfg.zero_gravity_frames + cfg.gravity_ramp_frames, cfg.material_ramp_frames)
+
+
+def material_compliance_scale(frame, cfg):
+    if frame >= cfg.material_ramp_frames:
+        return 1.0
+    return 10.0 ** (12.0 * (1.0 - frame / cfg.material_ramp_frames))
 
 
 def closed_seam_groups(cs):
@@ -712,6 +719,7 @@ def _simulate_numpy(mesh: GarmentMesh, body, cfg: XPBDConfig, callback=None, pin
     for frame in range(cfg.frame_cap):
         gs = gravity_scale_at(frame, cfg)
         sew_a = sew_alpha_at(frame, cfg)
+        material_scale = material_compliance_scale(frame,cfg)
         sew_clamp = clamp if frame < cfg.sew_ramp_frames else None
         n_body = n_self = 0
         for sub in range(cfg.substeps):
@@ -727,7 +735,7 @@ def _simulate_numpy(mesh: GarmentMesh, body, cfg: XPBDConfig, callback=None, pin
             lams = {name: np.zeros(len(idx)) for name, _, idx, _, _ in groups}
             for it in range(cfg.iterations):
                 for name, kind, idx, rest, alpha in groups:
-                    a_t = (np.full(len(idx), sew_a) if name == "sew" else alpha) / (h * h)
+                    a_t = (np.full(len(idx), sew_a) if name == "sew" else alpha * material_scale) / (h * h)
                     for bidx in batches[name]:
                         acc = np.zeros_like(x)
                         cnt = np.zeros(N)

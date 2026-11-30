@@ -150,6 +150,7 @@ def run(a):
               "initial_crossing_edges":initial_hits,"pinned_vertices":len(pins[a.support]),
               "vertices":initial.n_vertices,"faces":initial.n_faces}
     protocol["closed_seams"]=a.closed_seams
+    protocol["material_ramp_frames"]=a.material_ramp
     meta=a.out/"protocol.json"
     if meta.exists() and json.loads(meta.read_text())!=protocol:
         raise ValueError("Saved assembly belongs to another protocol")
@@ -160,7 +161,8 @@ def run(a):
             continue
         mesh=mesh_for(name)
         cfg=XPBDConfig(backend="warp",fabric="cotton",seed=seed,jitter_mm=1.,damping=6.,
-                       frame_cap=600,time_cap_s=180,static_consecutive=12,iterations=a.iterations,closed_seams=a.closed_seams)
+                       frame_cap=600,time_cap_s=180,static_consecutive=12,iterations=a.iterations,
+                       closed_seams=a.closed_seams,material_ramp_frames=a.material_ramp)
         sim=simulate(mesh,None,cfg,pinned=pins[a.support])
         x=sim.final
         assert np.isfinite(x).all()
@@ -180,6 +182,7 @@ if __name__=="__main__":
     p.add_argument("--fine",type=int,choices=[1,2],default=1)
     p.add_argument("--iterations",type=int,choices=[1,4],default=1)
     p.add_argument("--closed-seams",action="store_true")
+    p.add_argument("--material-ramp",type=int,choices=[0,40],default=0)
     p.add_argument("--seeds",type=int,nargs="+",default=[101,211,307])
     p.add_argument("--designs",nargs="+",choices=["source","targetA","targetB","decodedA","decodedB","geometryOnly"])
     run(p.parse_args())
