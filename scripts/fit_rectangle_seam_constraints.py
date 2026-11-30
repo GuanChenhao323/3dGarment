@@ -49,7 +49,7 @@ def seam_limits(a, b, op, tol):
     return [limit(diff, tol), limit(-diff, tol)]
 
 
-def resize_for_seams(out, name, fitted, local, before, targets, *, uncertainty):
+def resize_for_seams(out, name, fitted, local, before, targets, *, uncertainty, clearance=1e-6):
     axes = np.array([fitted[1] - fitted[0], fitted[3] - fitted[0]])
     size = np.linalg.norm(axes, axis=1)
     axes /= size[:, None]
@@ -74,7 +74,7 @@ def resize_for_seams(out, name, fitted, local, before, targets, *, uncertainty):
                 lo, hi = protected
                 common.extend([limit(hi * a - b, 3.0), limit(b - lo * a, 3.0)])
         if key in targets:
-            proposals.append(seam_limits(a, b, op, 3.0 - 1e-6))
+            proposals.append(seam_limits(a, b, op, 3.0 - clearance))
     best = None
     for target in proposals:
         v = nearest_feasible(size, common + target)
@@ -86,6 +86,15 @@ def resize_for_seams(out, name, fitted, local, before, targets, *, uncertainty):
         return None
     uv = np.array([[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]])
     return fitted.mean(axis=0) + (uv * (0.5 * best)) @ axes
+
+
+def disk_editor():
+    return partial(
+        project_panels,
+        resize=partial(resize_for_seams, uncertainty=0.05, clearance=0.001),
+        factor_guard=partial(guard_factors, uncertainty=0.05),
+        decimals=4,
+    )
 
 
 def editors():

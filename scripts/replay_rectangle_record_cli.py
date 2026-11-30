@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 from attribute_repair_support import valid_seams
-from fit_rectangle_seam_constraints import editors
+from fit_rectangle_seam_constraints import disk_editor
 from measure_secondary_gather_edit import decode
 from project_marked_rectangle import project_panels
 from receive_rectangle_repair import main as command
@@ -106,7 +106,7 @@ def run(root, study, out, cohort, limit):
                 dr,
                 pred,
                 editor=project_panels,
-                other_editors={"fit": editors()["size_five"]},
+                other_editors={"fit": disk_editor()},
                 collect=projected,
             )
             for arm, (meta, disk) in saved.items():

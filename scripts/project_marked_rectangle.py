@@ -22,7 +22,7 @@ def fit_rectangle(xy):
     return fitted if is_rectangle(fitted) else None
 
 
-def project_panels(received, decisions, marks, *, shape_only=False, factor_guard=None, resize=None):
+def project_panels(received, decisions, marks, *, shape_only=False, factor_guard=None, resize=None, decimals=None):
     out = received.copy()
     accepted = []
     for name in sorted(marks):
@@ -48,6 +48,10 @@ def project_panels(received, decisions, marks, *, shape_only=False, factor_guard
         if resize is not None:
             fitted = resize(out, name, fitted, local, before, targets)
             if fitted is None or np.linalg.norm(fitted - xy, axis=1).max() > 10 + 1e-8:
+                continue
+        if decimals is not None:
+            fitted = np.round(fitted, decimals)
+            if not is_rectangle(fitted) or np.linalg.norm(fitted-xy, axis=1).max() > 10 + 1e-8:
                 continue
         guard = factor_guard(out, local) if factor_guard else None
         panel.vertices[cycle] = fitted

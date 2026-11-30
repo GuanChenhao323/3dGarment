@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from compare_visible_repairs import pair, require_topology
-from fit_rectangle_seam_constraints import editors
+from fit_rectangle_seam_constraints import disk_editor
 from project_marked_rectangle import project_panels
 from repair_rectangular_panels import repair, save_panel_marks
 from route_rectangle_projection import receipt_signals
@@ -85,7 +85,7 @@ def receive(geom, design, record, prediction, editor):
     keys = {pair(s.a, s.b) for s in raw.stitches}
     decisions = outcomes(mid, parsed({"text": prediction}), keys)
     method = ("four" if routed else "single") if editor == "routed" else editor
-    action = {"single": repair, "four": project_panels, "fit": editors()["size_five"]}[
+    action = {"single": repair, "four": project_panels, "fit": disk_editor()}[
         method
     ]
     result, moves = action(mid, decisions, marks)
