@@ -4,20 +4,25 @@ import { createHash } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import { heldOutShapes, nativeSleeve } from './probe_diana_notch_ease.mjs'
 
-export function output(scale, settings, step) {
-  const { cap, pieces, measurements: m } = nativeSleeve(scale, step / 1000, settings)
+function xy(p) {
+  assert.ok(Number.isFinite(p.x) && Number.isFinite(p.y))
+  return [p.x, p.y]
+}
+
+export function cutSignature(pieces) {
   const visible = Object.entries(pieces).filter(([, part]) => !part.hidden)
   assert.deepEqual(visible.map(([k]) => k).sort(), ['diana.back', 'diana.front', 'diana.sleeve'])
-  function xy(p) {
-    assert.ok(Number.isFinite(p.x) && Number.isFinite(p.y))
-    return [p.x, p.y]
-  }
   const cut = visible.map(([k, part]) => ({
     part: k, seam: part.paths.seam.ops.map(op => [op.type, ...[op.to, op.cp1, op.cp2].filter(Boolean).map(xy)]),
     notches: Object.entries(part.snippets).filter(([, s]) => s.def.includes('notch')).map(([key, s]) =>
       [key, s.def, xy(s.anchor), s.attributes.list]),
   }))
-  const signature = JSON.stringify(cut)
+  return JSON.stringify(cut)
+}
+
+export function output(scale, settings, step) {
+  const { cap, pieces, measurements: m } = nativeSleeve(scale, step / 1000, settings)
+  const signature = cutSignature(pieces)
   const fore = m.notches.front.sleeveUnderarmToNotchMm
   const aft = m.notches.back.sleeveUnderarmToNotchMm
   const intervals = [fore, m.capMm - fore - aft, aft]
