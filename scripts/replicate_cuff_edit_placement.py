@@ -23,6 +23,12 @@ ARMS = ("repeat", "fixed", "midpoint", "repair_anchor", "repair_gap")
 
 
 def placement(arm, receipt, repaired, graded):
+    if arm == "gap_only":
+        from place_graded_cuff import align_flounces, move_sleeves
+
+        if repaired == graded:
+            return graded
+        return move_sleeves(repaired, align_flounces(repaired, graded))
     if arm == "fixed":
         return graded
     if arm == "midpoint" or graded == repaired:
@@ -30,7 +36,7 @@ def placement(arm, receipt, repaired, graded):
     return carry_repair_placement(receipt, repaired, graded, arm == "repair_gap")
 
 
-def case(clean, damaged, dataset, tmp):
+def case(clean, damaged, dataset, tmp, arms=ARMS):
     parts = clean["id"].split(":")[0].split("__")
     folder = dataset.joinpath(*parts)
     sid = parts[-1]
@@ -73,7 +79,7 @@ def case(clean, damaged, dataset, tmp):
                 error = str(exc)
         if error:
             for side in ("left", "right"):
-                for arm in ARMS:
+                for arm in arms:
                     yield {"side": side, "change": c, "arm": arm, "failure": error}
             continue
         cut = repair
@@ -86,7 +92,7 @@ def case(clean, damaged, dataset, tmp):
                 )
         graded = apply_moves(receipt, raw, cut)[0]
         cache = {}
-        for arm in ARMS:
+        for arm in arms:
             try:
                 spec = (
                     reference
@@ -132,7 +138,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("fresh", "data", "out"):
         p.add_argument(n, type=Path)
+    p.add_argument("--gap-only", action="store_true")
     a = p.parse_args()
+    arms = ("repeat", "gap_only") if a.gap_only else ARMS
     manifest = json.loads((a.fresh / "protocol.json").read_text())
     ids = manifest["ids"]
     if len(set(ids)) != 128 or len(ids) != 128:
@@ -177,6 +185,6 @@ if __name__ == "__main__":
             if pos not in ranks:
                 continue
             with TemporaryDirectory(dir=a.out) as tmp:
-                for r in case(cr, dr, a.data, Path(tmp)):
+                for r in case(cr, dr, a.data, Path(tmp), arms):
                     w.writerow({"position": pos, **r})
             f.flush()
