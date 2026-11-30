@@ -22,8 +22,7 @@ def binding(source, wrist):
     ]
 
 
-def encode(source, calibration, wrist):
-    tag = binding(source, wrist)
+def calibration_width(source, calibration, wrist):
     a, b = (s["pattern"]["panels"] for s in (source, calibration))
     if a.keys() != b.keys() or any(
         a[n][k] != b[n][k]
@@ -38,7 +37,14 @@ def encode(source, calibration, wrist):
         raise ValueError(
             "Expected a wrist-limited original and its fixed-opening calibration"
         )
-    code = quantize(calibrated, wrist, wrist / MIN_CHANGE, 2)
+    return calibrated
+
+
+def encode(source, calibration, wrist):
+    tag = binding(source, wrist)
+    code = quantize(
+        calibration_width(source, calibration, wrist), wrist, wrist / MIN_CHANGE, 2
+    )
     return bytes([0x90 | code]) + tag
 
 

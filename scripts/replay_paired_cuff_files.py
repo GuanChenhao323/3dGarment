@@ -2,7 +2,9 @@
 
 import argparse
 import csv
+import io
 import json
+from contextlib import redirect_stdout
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,7 +18,7 @@ from test_cuff_wrist_memory import dimensions, roster
 from test_hidden_sleeve_length import solver_hash
 
 
-def replay(dirs, sid, output):
+def replay(dirs, sid, output, probe_calibration=False):
     cfgs = [
         yaml.safe_load((d / (sid + "_design_params.yaml")).read_text())["design"]
         for d in dirs
@@ -58,7 +60,32 @@ def replay(dirs, sid, output):
                     file.write_text(json.dumps(original, allow_nan=False))
                 if solver_hash(original) != solver_hash(json.loads(file.read_bytes())):
                     raise ValueError("Common incoming file differs across histories")
-            command(["record", *shared, "--fullness", str(1 / z), "-o", str(packet)])
+            if probe_calibration:
+                response = io.StringIO()
+                with redirect_stdout(response):
+                    command(["probe", *shared])
+                request = json.loads(response.getvalue())
+                b, change = request["body"], request["change"]
+                if b not in (0, 1) or change != MIN_CHANGE:
+                    raise ValueError("Invalid native calibration request")
+                calibration = tmp / "calibration.json"
+                native = redraft_spec(sid, bodies[b], cfg, change)
+                calibration.write_text(json.dumps(native, allow_nan=False))
+                command(
+                    [
+                        "record",
+                        *shared,
+                        "--calibration",
+                        str(calibration),
+                        "-o",
+                        str(packet),
+                    ]
+                )
+                calibration.unlink()
+            else:
+                command(
+                    ["record", *shared, "--fullness", str(1 / z), "-o", str(packet)]
+                )
             if packet.stat().st_size != 17:
                 raise ValueError("Wrong on-disk packet size")
             for b, body in enumerate(bodies):
@@ -101,6 +128,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("root", "assembly", "fresh", "data", "out"):
         p.add_argument(n, type=Path)
+    p.add_argument("--probe-calibration", action="store_true")
     a = p.parse_args()
     a.out.mkdir(exist_ok=False, parents=True)
     with (a.out / "scores.csv").open("x", newline="") as f:
@@ -114,6 +142,7 @@ if __name__ == "__main__":
                     [a.data / batch / s / sid for s in (shape, "random_body")],
                     sid,
                     a.out,
+                    probe_calibration=a.probe_calibration,
                 )
                 if not rows:
                     continue

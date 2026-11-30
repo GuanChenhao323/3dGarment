@@ -71,6 +71,33 @@ def codebook(lo, hi, profiles, bits, arm):
     return [partition(x, y, profiles, 0)[0][0] for x, y in itertools.pairwise(ordered)]
 
 
+def domain_error(cells, profiles):
+    return max(
+        abs(width(z, p) - width(m, p))
+        for a, m, b in cells
+        for z in (a, b)
+        for p in profiles
+    )
+
+
+def best_probe(lo, hi, profiles, bits):
+    candidates = [
+        (i, codebook(lo, hi, profiles, bits, f"response{i}")) for i in range(2)
+    ]
+    return min(candidates, key=lambda candidate: domain_error(candidate[1], profiles))
+
+
+def encode_response(value, cells, profile):
+    first, last = width(cells[0][0], profile), width(cells[-1][2], profile)
+    if not first - 1e-5 <= value <= last + 1e-5:
+        raise ValueError("Observed calibration is outside the common response range")
+    return next(
+        i
+        for i, (_, _, hi) in enumerate(cells)
+        if value <= width(hi, profile) + 1e-8 or i == len(cells) - 1
+    )
+
+
 def encode(z, cells):
     if not cells or not cells[0][0] - 1e-12 <= z <= cells[-1][2] + 1e-12:
         raise ValueError("History outside the registered encoding domain")

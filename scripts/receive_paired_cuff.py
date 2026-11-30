@@ -6,8 +6,15 @@ import json
 import math
 from pathlib import Path
 
-from cuff_profile_code import MIN_CHANGE, codebook, encode, width
-from receive_cuff_grade import write_width
+from cuff_profile_code import (
+    MIN_CHANGE,
+    best_probe,
+    codebook,
+    encode,
+    encode_response,
+    width,
+)
+from receive_cuff_grade import calibration_width, write_width
 from test_cuff_wrist_memory import dimensions
 from test_hidden_sleeve_length import solver_hash
 
@@ -34,20 +41,24 @@ def context(drawings, wrists, fullness_range):
     tag = hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).digest()[
         :16
     ]
-    return profiles, codebook(lo, hi, profiles, 2, "joint"), tag
+    return profiles, lo, hi, tag
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="mode", required=True)
-    for name in ("record", "grade"):
+    for name in ("probe", "record", "grade"):
         s = sub.add_parser(name)
         s.add_argument("drawings", nargs=2, type=Path)
         s.add_argument("--wrists-mm", nargs=2, type=float, required=True)
         s.add_argument("--fullness-range", nargs=2, type=float, required=True)
+        if name == "probe":
+            continue
         s.add_argument("-o", type=Path, required=True)
         if name == "record":
-            s.add_argument("--fullness", type=float, required=True)
+            src = s.add_mutually_exclusive_group(required=True)
+            src.add_argument("--fullness", type=float)
+            src.add_argument("--calibration", type=Path)
         else:
             s.add_argument("--record", type=Path, required=True)
             s.add_argument("--body", choices=(0, 1), type=int, required=True)
@@ -55,20 +66,40 @@ def main(argv=None):
             s.add_argument("--follow-sleeve", action="store_true")
     a = p.parse_args(argv)
     drawings = [json.loads(path.read_bytes()) for path in a.drawings]
-    profiles, cells, tag = context(drawings, a.wrists_mm, a.fullness_range)
+    profiles, lo, hi, tag = context(drawings, a.wrists_mm, a.fullness_range)
+    if a.mode == "probe":
+        body, _ = best_probe(lo, hi, profiles, 2)
+        print(json.dumps({"body": body, "change": MIN_CHANGE}))
+        return
     if a.mode == "record":
-        if not math.isfinite(a.fullness) or a.fullness <= 0:
-            raise ValueError("Invalid authored fullness")
-        data = bytes([0x94 | encode(1 / a.fullness, cells)]) + tag
+        if a.calibration is not None:
+            b, cells = best_probe(lo, hi, profiles, 2)
+            observed = calibration_width(
+                drawings[b], json.loads(a.calibration.read_bytes()), a.wrists_mm[b]
+            )
+            prefix = 0x98
+            symbol = encode_response(observed, cells, profiles[b])
+        else:
+            if not math.isfinite(a.fullness) or a.fullness <= 0:
+                raise ValueError("Invalid authored fullness")
+            cells = codebook(lo, hi, profiles, 2, "joint")
+            prefix = 0x94
+            symbol = encode(1 / a.fullness, cells)
+        data = bytes([prefix | symbol]) + tag
     else:
         packet = a.record.read_bytes()
         if (
             len(packet) != 17
-            or packet[0] & 0xFC != 0x94
             or packet[1:] != tag
-            or packet[0] & 3 >= len(cells)
+            or packet[0] & 0xFC not in (0x94, 0x98)
         ):
             raise ValueError("Wrong record or pair of native drawings")
+        if packet[0] & 0xFC == 0x98:
+            _, cells = best_probe(lo, hi, profiles, 2)
+        else:
+            cells = codebook(lo, hi, profiles, 2, "joint")
+        if packet[0] & 3 >= len(cells):
+            raise ValueError("Unknown symbol in matching record")
         if not MIN_CHANGE <= a.change <= 1.0:
             raise ValueError("Expected a multiplier from 0.90 to 1.00")
         z = cells[packet[0] & 3][1]
