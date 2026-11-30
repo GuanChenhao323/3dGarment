@@ -168,6 +168,42 @@ def split_level(spec, body):
 
 
 def independent_level(spec, body, mode):
+    if mode == "trousers":
+        pattern = load_garmentcode(spec)
+        depths = []
+        for side, scale in (("f", 1.0), ("b", 1.1)):
+            for leg, opposite in (("r", "l"), ("l", "r")):
+                name, partner = (
+                    "pant_" + side + "_" + leg,
+                    "pant_" + side + "_" + opposite,
+                )
+                if name not in pattern.panels:
+                    return None
+                panel = pattern.panels[name]
+                waist, crotch = set(), set()
+                for stitch in pattern.stitches:
+                    for (p, i), (q, _) in ((stitch.a, stitch.b), (stitch.b, stitch.a)):
+                        if p == name and q in BANDS:
+                            waist.update(panel.endpoints[i])
+                        if p == name and q == partner and panel.edges[i].kind == "line":
+                            crotch.add(i)
+                edges = [
+                    i
+                    for i in crotch
+                    if len(waist.intersection(panel.endpoints[i])) == 1
+                ]
+                if len(edges) != 1:
+                    return None
+                a, b = panel.endpoints[edges[0]]
+                top, bottom = (a, b) if a in waist else (b, a)
+                depths.append(
+                    (panel.vertices[top, 1] - panel.vertices[bottom, 1])
+                    / (0.55 * scale)
+                )
+        if min(depths) <= 0 or np.ptp(depths) > 1:
+            return None
+        h = np.median([np.ptp(pattern.panels[n].vertices[:, 1]) for n in BANDS])
+        return (h + np.median(depths)) / (10 * body["hips_line"])
     if mode == "splits":
         return split_level(spec, body)
     if not skirt_sides(spec):
