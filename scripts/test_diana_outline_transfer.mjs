@@ -1,5 +1,6 @@
 // Transfer a notch-registered sleeve edit from independent sizes of Diana 4.10.2.
 import assert from 'node:assert/strict'
+import { pathToFileURL } from 'node:url'
 import { heldOutShapes as shapes } from './probe_diana_notch_ease.mjs'
 import { changeLength, editCrown, registeredRepair, sample } from './test_diana_registered_repairs.mjs'
 
@@ -8,7 +9,7 @@ const length = points => points.slice(1).reduce((sum, p, i) => sum + distance(p,
 const sum = values => values.reduce((a, b) => a + b, 0)
 const levels = [0, 0.02, 0.05, 0.10]
 
-function uniform(points) {
+export function uniform(points) {
   const arc = [0]
   for (let i = 1; i < points.length; i++) arc.push(arc.at(-1) + distance(points[i-1], points[i]))
   let j = 1
@@ -81,7 +82,7 @@ function transferred(sleeve, cap, donor) {
   }), wrists: sleeve.wrists.map((p, i) => move(p, donor.before.wrists[i], donor.after.wrists[i])) }
 }
 
-function grade(proposal, truth) {
+export function grade(proposal, truth) {
   if (!proposal?.cap) return { pass: false }
   const segmentError = Math.max(...proposal.cap.map((s, i) => Math.abs(length(s) - length(truth.cap[i]))))
   const errors = proposal.wrists.map((p, i) => distance(p, truth.wrists[i]))
@@ -94,53 +95,57 @@ function grade(proposal, truth) {
   return { pass: segmentError <= 3 && outlineError <= 3, segmentError, outlineError }
 }
 
-const library = []
-for (const scale of [0.9, 1, 1.1]) {
-  for (const ease of levels) {
-    const before = draft(scale, ease)
-    for (const delta of [-0.02, 0.02]) {
-      if (ease + delta < 0 || ease + delta > 0.1) continue
-      const after = draft(scale, ease + delta)
-      library.push({ scale, ease, delta, before, after, features: features(before) })
+function run() {
+  const library = []
+  for (const scale of [0.9, 1, 1.1]) {
+    for (const ease of levels) {
+      const before = draft(scale, ease)
+      for (const delta of [-0.02, 0.02]) {
+        if (ease + delta < 0 || ease + delta > 0.1) continue
+        const after = draft(scale, ease + delta)
+        library.push({ scale, ease, delta, before, after, features: features(before) })
+      }
     }
   }
-}
-const rows = []
-for (const scale of [0.95, 1.05]) {
-  for (const [shape, proportions] of Object.entries(shapes)) {
-    for (const ease of levels) {
-      const source = draft(scale, ease, proportions)
-      const delta = ease === 0.1 ? -0.02 : 0.02
-      const target = draft(scale, ease + delta, proportions)
-      assert.deepEqual(source.bodice, target.bodice)
-      for (const side of [0, 2]) {
-        for (const mm of [6, 12]) {
-          const damaged = [...source.cap]
-          damaged[side] = changeLength(damaged[side], length(damaged[side]) + mm, true)
-          damaged[1] = changeLength(damaged[1], length(damaged[1]) - mm, true)
-          const row = { scale, shape, ease, side, mm, delta, admissible: damaged.every(Boolean) }
-          if (row.admissible) {
-            assert.ok(Math.abs(sum(damaged.map(length)) - sum(source.cap.map(length))) < 1e-4)
-            row.results = {}
-            for (const [state, cap] of [['clean', source.cap], ['damaged', damaged]]) {
-              const observed = { ...source, cap }
-              const donor = selectDonor(observed, library.filter(d => d.delta === delta))
-              const registered = registeredRepair(cap, observed.cuts)
-              const projected = repairFromDonor(observed, donor, registered)
-              const methods = {}
-              for (const [repair, recovered] of [['registered', registered], ['projected', projected]]) {
-                const fixed = grade({cap: recovered, wrists: observed.wrists}, source)
-                const crown = editCrown(recovered, observed.armhole * delta)
-                methods[repair] = { repair: fixed, crown: grade({cap: crown, wrists: observed.wrists}, target),
-                  transfer: grade(transferred(observed, recovered, donor), target) }
+  const rows = []
+  for (const scale of [0.95, 1.05]) {
+    for (const [shape, proportions] of Object.entries(shapes)) {
+      for (const ease of levels) {
+        const source = draft(scale, ease, proportions)
+        const delta = ease === 0.1 ? -0.02 : 0.02
+        const target = draft(scale, ease + delta, proportions)
+        assert.deepEqual(source.bodice, target.bodice)
+        for (const side of [0, 2]) {
+          for (const mm of [6, 12]) {
+            const damaged = [...source.cap]
+            damaged[side] = changeLength(damaged[side], length(damaged[side]) + mm, true)
+            damaged[1] = changeLength(damaged[1], length(damaged[1]) - mm, true)
+            const row = { scale, shape, ease, side, mm, delta, admissible: damaged.every(Boolean) }
+            if (row.admissible) {
+              assert.ok(Math.abs(sum(damaged.map(length)) - sum(source.cap.map(length))) < 1e-4)
+              row.results = {}
+              for (const [state, cap] of [['clean', source.cap], ['damaged', damaged]]) {
+                const observed = { ...source, cap }
+                const donor = selectDonor(observed, library.filter(d => d.delta === delta))
+                const registered = registeredRepair(cap, observed.cuts)
+                const projected = repairFromDonor(observed, donor, registered)
+                const methods = {}
+                for (const [repair, recovered] of [['registered', registered], ['projected', projected]]) {
+                  const fixed = grade({cap: recovered, wrists: observed.wrists}, source)
+                  const crown = editCrown(recovered, observed.armhole * delta)
+                  methods[repair] = { repair: fixed, crown: grade({cap: crown, wrists: observed.wrists}, target),
+                    transfer: grade(transferred(observed, recovered, donor), target) }
+                }
+                row.results[state] = { donorSize: donor.scale, donorEase: donor.ease, methods }
               }
-              row.results[state] = { donorSize: donor.scale, donorEase: donor.ease, methods }
             }
+            rows.push(row)
           }
-          rows.push(row)
         }
       }
     }
   }
+  console.log(JSON.stringify({ design: 'Diana', version: '4.10.2', shapes, rows }))
 }
-console.log(JSON.stringify({ design: 'Diana', version: '4.10.2', shapes, rows }))
+
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) run()
