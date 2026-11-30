@@ -18,6 +18,25 @@ from test_band_height_record import (
 )
 from test_waistband_height_edits import draft, fit_edit
 
+from sewable.core.pattern import load_garmentcode, panel_point_3d
+
+
+def placed_outline(spec):
+    pattern = load_garmentcode(spec)
+    return np.array(
+        [
+            panel_point_3d(panel, edge.point(t))
+            for name, panel in sorted(pattern.panels.items())
+            for edge in panel.edges
+            for t in (0, 0.25, 0.5, 0.75)
+        ]
+    )
+
+
+def aligned_error(first, second):
+    diff = first - second
+    return np.linalg.norm(diff - diff.mean(axis=0), axis=1).max()
+
 
 def run(cases, data, output):
     ids = [
@@ -52,9 +71,12 @@ def run(cases, data, output):
         cur = height(new)
         delta = undo_distance(cur, codes[0], 0.5, 61) + 0.5 * quantize(cur, 0.5) - cur
         outline_gap, place_gap = metrics(left, right)
+        placed = [placed_outline(s) for s in (left, right)]
+        centered_gap = aligned_error(*placed)
         for mode in ("height_only", "height_parity", "swapped_parity"):
             errors = []
-            for original in (left, right):
+            centered = []
+            for original, reference in zip((left, right), placed, strict=True):
                 parity = int(height(original) // 10) % 2
                 if mode == "swapped_parity":
                     parity = 1 - parity
@@ -74,11 +96,16 @@ def run(cases, data, output):
                         correction * candidate["properties"]["units_in_meter"] / 1000
                     )
                 errors.append(max(metrics(candidate, original)))
-            rows[mode].append((outline_gap, place_gap, *errors))
+                centered.append(aligned_error(placed_outline(candidate), reference))
+            rows[mode].append(
+                (outline_gap, place_gap, *errors, centered_gap, max(centered))
+            )
     with (output / "aggregate.csv").open("x", newline="") as f:
         writer = None
         for mode, results in rows.items():
-            outline, place, low, high = np.array(results).T
+            outline, place, low, high, relative_gap, relative_error = np.array(
+                results
+            ).T
             worst = np.maximum(low, high)
             row = {
                 "arm": mode,
@@ -91,6 +118,9 @@ def run(cases, data, output):
                 "both_within_halfmm": int((worst <= 0.5 + 1e-8).sum()),
                 "both_within_3mm": int((worst <= 3 + 1e-8).sum()),
                 "max_error_mm": worst.max(),
+                "max_translation_aligned_target_gap_mm": relative_gap.max(),
+                "max_translation_aligned_action_error_mm": relative_error.max(),
+                "aligned_both_within_halfmm": int((relative_error <= 0.5 + 1e-8).sum()),
             }
             if writer is None:
                 writer = csv.DictWriter(f, list(row))
