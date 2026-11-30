@@ -30,8 +30,9 @@ def case(args, gid, archived):
     caps = list(cap_edges(canonical(original)).values())
     sleeves = sorted({s[0] for s, _ in caps})
     arm = 10 * yaml.safe_load((folder / (folder.name + "_body_measurements.yaml")).read_text())["body"]["arm_length"]
-    fault = native_edges(src, family(original, caps, 1.2, (0,))[0])[0]
-    base = src if args.native_predecessor else gather_candidates(fault, arm, "native")["reduce"]
+    anchor = getattr(args, "anchor", 0)
+    fault = native_edges(src, family(original, caps, 1.2, (anchor,))[anchor])[0]
+    base = src if args.native_predecessor else gather_candidates(fault, arm, "native", inverse_rule=getattr(args,"inverse_rule","guides"))["reduce"]
     raw = load_garmentcode(base)
     repair, _ = cad_outputs(base, arm, False, 1., "native")
     _, edit = cad_outputs(repair, arm, True, 1.1, "native")
@@ -70,6 +71,7 @@ def case(args, gid, archived):
                 row["panels"] = bounds
                 row["certified_pass"] = bool(row["pass"] and max(v["upper_mm"] for v in bounds.values()) <= 3.)
     return {"id": gid, "release": digest(folder / filename), "release_to_source_sampled_mm": release_error,
+            "predecessor_sampled_mm": max_difference(raw, original),
             "reference_reach_mm": measured, "length_fraction_interval": length_evidence,
             "verified_against_simulator_inputs": bool(archived), "rows": rows}
 
@@ -84,13 +86,17 @@ if __name__ == "__main__":
     parser.add_argument("--bound", action="store_true", help="Bound continuous parametric outline displacement to 0.001 mm")
     parser.add_argument("--reference-reach", action="store_true", help="Give clamped openings one right-front longitudinal dimension from the plain reference")
     parser.add_argument("--program-bounds", action="store_true", help="Constrain clamped sleeves by legal length fractions and observed cuff depth")
+    parser.add_argument("--anchor", type=int, choices=(0,1), default=0, help="Inject midpoint (0) or upper (1) damage")
+    parser.add_argument("--inverse-rule", choices=("guides","seams","fractions"), default="guides")
     args = parser.parse_args()
     ids = read(args.registration)["cases"]
+    if args.drape and (args.anchor != 0 or args.inverse_rule != "guides"):
+        raise ValueError("The archived drape used midpoint damage and the original inverse rule")
     drapes = {read(d / "protocol.json")["id"]: d for d in args.drape}
     if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids) or (drapes and any((args.native_predecessor, args.program_source, args.reference_reach, args.program_bounds))):
         raise ValueError("Invalid drape controls")
     save(args.out / "protocol.json", {"source": digest(Path(__file__)), "registration": digest(args.registration),
-         "reference": "same staged 20% midpoint fault and supplied plain intent as the native drape transfer",
+         "reference": "staged 20% fault; supplied plain intent", "anchor": args.anchor, "inverse_rule": args.inverse_rule,
          "drapes": {k: digest(v / "protocol.json") for k, v in drapes.items()},
          "native_predecessor": args.native_predecessor, "program_source": args.program_source, "bound": args.bound,
          "reference_reach": args.reference_reach, "program_bounds": args.program_bounds or args.reference_reach,

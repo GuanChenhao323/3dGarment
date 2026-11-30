@@ -12,9 +12,9 @@ import yaml
 from anchor_cap_repairs import anchored, select_span_candidate
 from compare_drape_surfaces import read_surface
 from edit_matched_cap_intents import decode, read
-from export_repair_spec import native_edges
+from export_repair_spec import NonrepresentableBezier, native_edges
 from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
-from fit_whole_sleeve_opening import choose_segment_order, plain_reference_interval, whole_openings
+from fit_whole_sleeve_opening import choose_segment_order, plain_reference_interval, segment_fraction_error, whole_openings
 from localize_sleeve_damage import digest
 from probe_program_cap_ambiguity import canonical
 from project_cap_neighbors import project_neighbors
@@ -91,16 +91,35 @@ def cad_outputs(source, arm, keep, factor, precision):
     return repaired, edited
 
 
-def gather_candidates(source, arm, precision, staged=False):
+def gather_candidates(source, arm, precision, staged=False, inverse_rule="guides"):
     native = load_garmentcode(source)
     raw = native if precision == "native" else decode(native)[0]
     caps = list(cap_edges(canonical(raw)).values())
     if len(caps) != 4:
         raise ValueError("Expanded-sleeve inference requires four sleeve interfaces")
-    hypotheses, _, choices = propose(raw, distal_branch=True, cubic_guides=True)
+    hypotheses, info, choices = propose(raw, distal_branch=True, cubic_guides=True)
     kept = source if precision == "native" else native_edges(source, raw)[0]
     equalized, _ = emit_edits(source, raw, caps, arm, False, 1.)
-    reduced = native_edges(source, hypotheses[choices["cubic_guides"]])[0]
+    baseline = choices["cubic_guides"]
+    if inverse_rule not in ("guides", "seams", "fractions"):
+        raise ValueError("Unknown sleeve inverse rule")
+    order = [baseline]
+    if inverse_rule != "guides":
+        limit = max(1e-6, info[baseline]["replay_mm"] + 1e-8)
+        scores = {}
+        for index, cut in hypotheses.items():
+            if info[index]["replay_mm"] <= limit:
+                value = info[index]["seams"] if inverse_rule == "seams" else segment_fraction_error(cut, caps)
+                if value is not None:
+                    scores[index] = round(value, 8)
+        order = sorted(scores, key=lambda index: (scores[index], index != baseline, index)) + [baseline]
+    for position, index in enumerate(order):
+        try:
+            reduced = native_edges(source, hypotheses[index])[0]
+            break
+        except NonrepresentableBezier:
+            if position == len(order) - 1:
+                raise
     result = {"keep":kept, "repair":equalized, "reduce":reduced}
     if staged:
         result["staged"] = cad_outputs(reduced,arm,False,1.,"native")[0]
@@ -195,7 +214,10 @@ def run(a):
         raise ValueError("Preserving an admissible predecessor requires the construction editor")
     if construction and not (three and staged and precision=="native"):
         raise ValueError("The construction editor requires native four-candidate inference")
-    specs = gather_candidates(source, arm, precision, staged) if three else candidates(source)[0]
+    inverse_rule = getattr(a,"inverse_rule","guides")
+    if inverse_rule != "guides" and not three:
+        raise ValueError("Selecting the sleeve inverse requires gather-and-error actions")
+    specs = gather_candidates(source, arm, precision, staged, inverse_rule) if three else candidates(source)[0]
     paths = {}
     for action, spec in specs.items():
         paths[action] = a.work / action / a.pattern.name
@@ -229,6 +251,8 @@ def run(a):
               "edit_factor": a.edit_factor, "coordinates": "millimetre-quantized incoming paper pattern"}
     identity = {k:result[k] for k in ("pattern", "measurements", "points", "candidates", "edit_factor")}
     if three:
+        if inverse_rule != "guides":
+            identity["inverse_rule"] = result["inverse_rule"] = inverse_rule
         identity["action_set"] = "gather-and-error"
         result.update(action_set="gather-and-error", actions={"keep":"retain incoming fullness",
                       "repair":"equalize to the torso", "reduce":"undo a 20 percent cap expansion"},
@@ -286,6 +310,8 @@ if __name__ == "__main__":
                         help="Keep the observed predecessor when all four simple sleeves admit the draft.")
     parser.add_argument("--whole-opening",choices=("midpoint","floor"),help="Redraft connected cap edges, including cross-shoulder seams.")
     parser.add_argument("--plain-reach-mm",type=int,help="Right-front plain reference sleeve: longitudinal distance from hem to near end of opening, rounded to millimetres.")
+    parser.add_argument("--inverse-rule",choices=("guides","seams","fractions"),default="guides",
+                        help="Rank possible undamaged sleeves using placement guides, adjacent seam lengths, or stitch fractions.")
     parser.add_argument("--segment-order",action="store_true",help="Choose the gathered predecessor using sleeve-to-bodice segment fractions.")
     parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")

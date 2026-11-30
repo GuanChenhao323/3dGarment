@@ -112,6 +112,10 @@ def run(a):
             protocol.update(primary="continuous native outline, cap lengths, joins and simple sleeves pass after both repair and edit on a same-seed source",
                             contrast="connected-opening baseline, legal length and cuff bounds, and one rounded reference dimension when a sleeve is at the drafting floor",
                             secondary="record how often a dimension is read, whether it resolves both tasks and any paired losses")
+        if a.reserve_block == 10:
+            protocol.update(primary="same design succeeds on repair and edit for both midpoint and upper damage; continuous outlines, cap lengths, joins and simple sleeves",
+                            contrast="geometric placement baseline, adjacent seam mismatch and subdivision fractions rank the same inverse candidates",
+                            secondary="trace gains and losses from recovered predecessor to emitted patterns; one rounded plain dimension available to each policy when clamped")
         if a.reserve_block == 6:
             protocol.update(primary="all three histories recover the native plain cut, cap lengths and protected joins",
                             contrast="fraction of the opening assigned to each stitch versus flat predecessor ranking; same two exported cuts",
@@ -129,5 +133,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--exclude", required=True, nargs="+", type=Path)
     parser.add_argument("--reserve-validation", type=Path)
-    parser.add_argument("--reserve-block", type=int, choices=range(1,10), default=1)
+    parser.add_argument("--reserve-block", type=int, choices=range(1,11), default=1)
     run(parser.parse_args())
