@@ -37,6 +37,22 @@ def residual(cut,groups):
     return float(np.mean(errors)),max(peaks)
 
 
+def proportional_amount(cut,groups,caps):
+    """Treat the auxiliary sleeve edges as intact rulers for the primary cap."""
+    primary = {s for s,t in caps}
+    ratios = []
+    for group in groups:
+        observed = [(cut.edge(s).length(),cut.edge(t).length()) for s,t in group if s in primary]
+        auxiliary = [(cut.edge(s).length(),cut.edge(t).length()) for s,t in group if s not in primary]
+        if len(observed)!=1 or not auxiliary:
+            continue
+        obs,body = observed[0]
+        aux,aux_body = np.sum(auxiliary,axis=0)
+        if min(body,aux)>1e-8:
+            ratios.append(obs*aux_body/(body*aux))
+    return float(np.clip(np.median(ratios),1.,1.35)) if ratios else 1.
+
+
 def infer(observed,caps,groups):
     cache = {}
     def at(ratio):
@@ -74,7 +90,10 @@ def case(gid,dataset):
             prediction,at = infer(observed,caps,groups)
             row = rows[f"{factor}/{t}"] = {}
             guard = residual(observed,groups)[1] if groups else None
-            for method,trial in (("estimated",prediction),("keep",at(1.)),("fixed20",at(1.2)),("known_amount",at(factor))):
+            ruler = 1. if guard is None or guard<=3. else proportional_amount(observed,groups,caps)
+            supplied = observed if factor==1. else family(observed,caps,1/factor,(t,))[t]
+            for method,trial in (("estimated",prediction),("keep",at(1.)),("fixed20",at(1.2)),("known_amount",at(factor)),
+                                 ("proportional",at(ruler)),("known_amount_anchor",(0.,factor,t,supplied))):
                 _,scale,anchor,q = trial
                 try:
                     exported = native_edges(incoming,q)[0] if scale!=1. else incoming
@@ -109,7 +128,7 @@ if __name__=="__main__":
     summary={}
     for group,subset in (("all",records),("subdivided",[r for r in records if r["split_panels"]])):
         summary[group]={"n":len(subset)}
-        for m in ("estimated","keep","fixed20","known_amount"):
+        for m in ("estimated","keep","fixed20","known_amount","proportional","known_amount_anchor"):
             summary[group][m]={"all_geometry":sum(all(x[m]["pass_geometry"] for x in r["rows"].values()) for r in subset),
                                "all_amount":sum(all(abs(x[m]["estimated"]-float(k.split("/")[0]))<=.0200001 for k,x in r["rows"].items()) for r in subset)}
     save(a.out/"summary.json",summary)
