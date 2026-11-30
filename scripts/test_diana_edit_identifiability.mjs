@@ -1,9 +1,10 @@
 // Enumerate distinct design settings yielding identical visible cut curves and sewing notches.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { pathToFileURL } from 'node:url'
 import { heldOutShapes, nativeSleeve } from './probe_diana_notch_ease.mjs'
 
-function output(scale, settings, step) {
+export function output(scale, settings, step) {
   const { cap, pieces, measurements: m } = nativeSleeve(scale, step / 1000, settings)
   const visible = Object.entries(pieces).filter(([, part]) => !part.hidden)
   assert.deepEqual(visible.map(([k]) => k).sort(), ['diana.back', 'diana.front', 'diana.sleeve'])
@@ -29,16 +30,17 @@ function output(scale, settings, step) {
     for (let j = 0; j <= 64; j++) points.push(xy(cap.shiftAlong(Math.min(m.capMm, start + v*j/64))))
     start += v
   }
-  return { signature, intervals, points: points.map(([x, y]) => [x - center[0], y - center[1]]) }
+  return { signature, intervals, nominalFromLength: 1000 * (m.capMm/m.armholeMm - 1),
+    points: points.map(([x, y]) => [x - center[0], y - center[1]]) }
 }
 
-function errors(a, b) {
+export function errors(a, b) {
   const interval = Math.max(...a.intervals.map((v, i) => Math.abs(v-b.intervals[i])))
   const outline = Math.max(...a.points.map(([x,y],i) => Math.hypot(x-b.points[i][0], y-b.points[i][1])))
   return { interval, outline, maximum: Math.max(interval, outline) }
 }
 
-function classify(steps, drafts) {
+export function classify(steps, drafts) {
   const futures = new Map()
   for (const step of steps) {
     const future = drafts[step + 20]
@@ -62,18 +64,22 @@ function classify(steps, drafts) {
     steps, distinctFutures: reps.length, diameter, radius, center, witness }
 }
 
-const rows = []
-for (const scale of [0.95, 1.05]) {
-  for (const [shape, settings] of Object.entries(heldOutShapes)) {
-    const drafts = Array.from({length: 101}, (_, i) => output(scale, settings, i))
-    const classes = new Map()
-    for (let step=0; step<=80; step++) {
-      const signature = drafts[step].signature
-      if (!classes.has(signature)) classes.set(signature, [])
-      classes.get(signature).push(step)
+function run() {
+  const rows = []
+  for (const scale of [0.95, 1.05]) {
+    for (const [shape, settings] of Object.entries(heldOutShapes)) {
+      const drafts = Array.from({length: 101}, (_, i) => output(scale, settings, i))
+      const classes = new Map()
+      for (let step=0; step<=80; step++) {
+        const signature = drafts[step].signature
+        if (!classes.has(signature)) classes.set(signature, [])
+        classes.get(signature).push(step)
+      }
+      for (const steps of classes.values()) rows.push({scale, shape, ...classify(steps, drafts)})
     }
-    for (const steps of classes.values()) rows.push({scale, shape, ...classify(steps, drafts)})
   }
+  console.log(JSON.stringify({ design: 'Diana', version: '4.10.2', shapes: heldOutShapes, rows,
+    stepUnits: '0.1 percentage point', editSteps: 20, toleranceMm: 3 }))
 }
-console.log(JSON.stringify({ design: 'Diana', version: '4.10.2', shapes: heldOutShapes, rows,
-  stepUnits: '0.1 percentage point', editSteps: 20, toleranceMm: 3 }))
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run()
