@@ -97,7 +97,84 @@ def skirt_level(spec, body, allow_one_outlier=False):
     return (np.median(depths) + np.median(band_heights)) / (10 * body["hips_line"])
 
 
-def fit_edit(spec, delta_mm, body, *, use_skirt=False, allow_one_outlier=False):
+def opening_and_dart_depths(pattern, body):
+    opening = 0.0
+    darts = {"skirt_front": [], "skirt_back": []}
+    for stitch in pattern.stitches:
+        a, b = stitch.a, stitch.b
+        for side, other in ((a, b), (b, a)):
+            if side[0] in darts and other[0] in BANDS:
+                opening += pattern.edge(side).length()
+        name = a[0]
+        if name not in darts or b[0] != name:
+            continue
+        panel = pattern.panels[name]
+        ea, eb = panel.edges[a[1]], panel.edges[b[1]]
+        if (
+            ea.kind == eb.kind == "line"
+            and len(set(panel.endpoints[a[1]]) & set(panel.endpoints[b[1]])) == 1
+            and abs(ea.length() - eb.length()) <= 1
+        ):
+            darts[name].append((ea.length() + eb.length()) / 2)
+    span = body["hips"] - body["waist"]
+    from_opening = (
+        body["hips_line"] * (10 * body["hips"] - opening) / span
+        if span > 0 and opening > 0
+        else None
+    )
+    candidates = []
+    for name, lengths in darts.items():
+        if name == "skirt_front" and len(lengths) == 2:
+            candidates.extend(x / 0.8 for x in lengths)
+        elif name == "skirt_back" and len(lengths) == 4:
+            candidates.extend(
+                x / k for x, k in zip(sorted(lengths), (0.81, 0.81, 0.9, 0.9))
+            )
+    from_darts = (
+        float(np.median(candidates)) if candidates and np.ptp(candidates) <= 1 else None
+    )
+    return from_opening, from_darts
+
+
+def independent_level(spec, body, mode):
+    if not skirt_sides(spec):
+        return None
+    pattern = load_garmentcode(spec)
+    height = np.median([np.ptp(pattern.panels[n].vertices[:, 1]) for n in BANDS])
+    hip = 10 * body["hips_line"]
+    opening, darts = opening_and_dart_depths(pattern, body)
+    if mode in ("opening", "darts"):
+        selected = opening if mode == "opening" else darts
+    else:
+        side = skirt_level(spec, body, True)
+        depths = sorted(
+            v
+            for v in (opening, darts, None if side is None else side * hip - height)
+            if v is not None
+        )
+        if len(depths) < 2:
+            return None
+        if np.ptp(depths) <= 1:
+            selected = np.median(depths)
+        else:
+            pairs = [(x, y) for x, y in zip(depths, depths[1:]) if y - x <= 1]
+            selected = np.mean(pairs[0]) if len(pairs) == 1 else None
+    return (
+        (selected + height) / hip
+        if selected is not None and 0 < selected <= hip + 1e-6
+        else None
+    )
+
+
+def fit_edit(
+    spec,
+    delta_mm,
+    body,
+    *,
+    use_skirt=False,
+    allow_one_outlier=False,
+    depth_evidence=None,
+):
     """Change band height along the fitted waist-to-hip profile visible in the cuts."""
     out = edit(spec, delta_mm)
     panels = spec["pattern"]["panels"]
@@ -116,11 +193,14 @@ def fit_edit(spec, delta_mm, body, *, use_skirt=False, allow_one_outlier=False):
     # At the waist the unobserved, unclamped rise is ambiguous. Hold circumference.
     unclamped = level
     if level >= 1 - 1e-8:
-        unclamped = (
-            skirt_level(spec, body, allow_one_outlier)
-            if use_skirt and delta_mm < 0
-            else None
-        )
+        if depth_evidence is not None and delta_mm < 0:
+            unclamped = independent_level(spec, body, depth_evidence)
+        else:
+            unclamped = (
+                skirt_level(spec, body, allow_one_outlier)
+                if use_skirt and delta_mm < 0
+                else None
+            )
         if unclamped is None or unclamped < 1 - 1e-8:
             return out
     new_level = float(np.clip(unclamped + delta_mm / (10 * body["hips_line"]), 0, 1))

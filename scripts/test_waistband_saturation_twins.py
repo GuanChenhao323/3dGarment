@@ -25,7 +25,7 @@ def widths(spec):
     return np.array(result)
 
 
-def faults(spec):
+def faults(spec, body=None):
     yield "clean", spec
     sides = skirt_sides(spec)
     if sides and len({(p, i) for p, i, _ in sides}) == 4:
@@ -38,6 +38,47 @@ def faults(spec):
                     1.05 if name == "skirt_back" else 1
                 )
             yield ("one_side" if count == 1 else "four_sides"), modified
+        if body is None:
+            return
+        pattern = load_garmentcode(spec)
+        outer = {}
+        for name, partner in (
+            ("skirt_front", "skirt_back"),
+            ("skirt_back", "skirt_front"),
+        ):
+            panel = pattern.panels[name]
+            waist = set()
+            side = set()
+            for st in pattern.stitches:
+                for a, b in ((st.a, st.b), (st.b, st.a)):
+                    if a[0] != name:
+                        continue
+                    if b[0] in BANDS:
+                        waist.update(panel.endpoints[a[1]])
+                    if b[0] == partner:
+                        side.update(panel.endpoints[a[1]])
+            outer[name] = sorted(waist & side, key=lambda i: panel.vertices[i, 0])
+        if any(len(v) != 2 for v in outer.values()):
+            return
+        for label, source in (("opening", spec), ("sides_opening", modified)):
+            stretched = deepcopy(source)
+            for name, indices in outer.items():
+                hip = body["hip_back_width"]
+                waist = body["waist_back_width"]
+                if name == "skirt_front":
+                    hip, waist = body["hips"] - hip, body["waist"] - waist
+                shift = (
+                    3
+                    * (hip - waist)
+                    / body["hips_line"]
+                    * spec["properties"]["units_in_meter"]
+                    / 1000
+                )
+                for i, sign in zip(indices, (-1, 1)):
+                    stretched["pattern"]["panels"][name]["vertices"][i][0] += (
+                        sign * shift
+                    )
+            yield label, stretched
 
 
 def grade(actual, goal):
@@ -153,15 +194,25 @@ def run(args):
                     raise ValueError("Matched upper waistband widths differ")
                 counts["matched_" + avatar] += 1
                 for margin, cut in cuts.items():
-                    for fault, receipt in faults(cut):
+                    for fault, receipt in faults(
+                        cut, body if args.independent else None
+                    ):
                         for delta in (-10, 10):
-                            for arm in ("band", "four", "three"):
+                            arms = (
+                                ("band", "three", "opening", "darts", "consensus")
+                                if args.independent
+                                else ("band", "four", "three")
+                            )
+                            for arm in arms:
                                 action = fit_edit(
                                     receipt,
                                     delta,
                                     body,
                                     use_skirt=arm != "band",
                                     allow_one_outlier=arm == "three",
+                                    depth_evidence=arm
+                                    if arm in ("opening", "darts", "consensus")
+                                    else None,
                                 )
                                 result = grade(action, targets[margin, delta])
                                 result.update(
@@ -229,6 +280,7 @@ def run(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--independent", action="store_true")
     for name in ("roster", "dataset", "out"):
         cli.add_argument(name, type=Path)
     run(cli.parse_args())
