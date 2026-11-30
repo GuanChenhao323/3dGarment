@@ -139,7 +139,11 @@ for (let step=20.5;step<80;step++) {
     const row={step,...meta,admissible:Boolean(cap)}
     if (cap) {
       const incoming=observed(source,cap)
-      if (useSourceMeasure) row.measure=evaluateMeasure(incoming,bit,dimensions(source.cap),truth,targets)
+      if (useSourceMeasure) {
+        row.observedGeometry=hash(JSON.stringify(incoming))
+        row.state=bit
+        row.measure=evaluateMeasure(incoming,bit,dimensions(source.cap),truth,targets)
+      }
       else Object.assign(row,evaluate(incoming,bit,truth,targets))
     }
     rows.push(row)
