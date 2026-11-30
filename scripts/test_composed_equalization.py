@@ -11,10 +11,9 @@ from export_repair_spec import NonrepresentableBezier, native_edges
 from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
 from fit_whole_sleeve_opening import whole_openings
 from localize_sleeve_damage import digest
-from prepare_recovered_drapes import record_json
 from probe_cap_placement_evidence import native_draft
 from probe_program_cap_ambiguity import canonical
-from resolve_sleeve_from_drape import cad_outputs
+from resolve_sleeve_from_drape import cad_outputs, save as record_json
 from score_repair_geometry import samples
 from select_native_cap_anchor import costs, family
 from sewable.core.pattern import load_garmentcode

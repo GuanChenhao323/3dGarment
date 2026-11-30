@@ -50,7 +50,7 @@ def opening(raw, name, torso, arm):
     allowance = cuff_depth(raw,partners[hem],{name},True) if hem in partners else 0.
     k = (reach+allowance)/(arm-span)
     return dict(edges=edges,partners=partners,vertices=list(used),top=top,near=near,
-                ledge=ledge,hem_x=origin,span=span,allowance=allowance,clamped=reach<=50+1e-4,
+                ledge=ledge,hem_x=origin,span=span,allowance=allowance,clamped=bool(reach<=50+1e-4),
                 fraction=k,sign=np.sign(xy[near,0]-origin))
 
 
