@@ -27,6 +27,13 @@ def segment_fraction_error(raw, caps):
     return float(np.mean(discrepancies)) if discrepancies else None
 
 
+def choose_segment_order(predecessors, caps, fallback):
+    errors = {k:segment_fraction_error(cut,caps) for k,cut in predecessors.items()}
+    if any(v is None for v in errors.values()):
+        return fallback,errors
+    return min(errors,key=lambda k:(round(errors[k],8),k!=fallback)),errors
+
+
 def opening(raw, name, torso, arm):
     panel = raw.panels[name]
     partners = {s[1]: t for stitch in raw.stitches for s,t in ((stitch.a,stitch.b),(stitch.b,stitch.a))

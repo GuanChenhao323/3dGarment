@@ -14,7 +14,7 @@ from compare_drape_surfaces import read_surface
 from edit_matched_cap_intents import decode, read
 from export_repair_spec import native_edges
 from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
-from fit_whole_sleeve_opening import whole_openings
+from fit_whole_sleeve_opening import choose_segment_order, whole_openings
 from localize_sleeve_damage import digest
 from probe_program_cap_ambiguity import canonical
 from project_cap_neighbors import project_neighbors
@@ -107,14 +107,17 @@ def gather_candidates(source, arm, precision, staged=False):
     return result
 
 
-def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, whole_opening=None):
+def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, whole_opening=None, segment_order=False):
     """Use the draped choice for intent and the intermediate gather to place an uncuffed sleeve."""
     prior = {"direct": load_garmentcode(specs["keep"]), "staged": load_garmentcode(specs["reduce"])}
     caps = list(cap_edges(canonical(prior["direct"])).values())
     scores = {}
+    fractions = {}
     if choice in ("repair", "staged"):
         ranked,preserved,scores = choose_equalization_order(prior,caps,arm)
         order = preserved if preserve_admissible else ranked
+        if segment_order:
+            order,fractions = choose_segment_order(prior,caps,ranked)
         action = "repair" if order=="direct" else "staged"
         base = prior[order]
     else:
@@ -145,6 +148,8 @@ def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, 
                "sleeve_length_intervals_mm":{"repair":repair_bounds,"edit":edit_bounds}}
     if whole_opening:
         details["opening_geometry"] = opening_details
+    if segment_order:
+        details["segment_fraction_errors"] = fractions
     return repaired,edited,details
 
 
@@ -169,6 +174,9 @@ def run(a):
     construction = getattr(a,"construction_editor",False)
     preserve = getattr(a,"preserve_admissible",False)
     opening_mode = getattr(a,"whole_opening",None)
+    segment_order = getattr(a,"segment_order",False)
+    if segment_order and (not construction or preserve):
+        raise ValueError("Segment order requires the construction editor with the geometric fallback")
     if opening_mode and not construction:
         raise ValueError("Connected sleeve openings require the construction editor")
     if preserve and not construction:
@@ -227,10 +235,12 @@ def run(a):
             identity["preserve_admissible"] = result["preserve_admissible"] = True
         if opening_mode:
             identity["whole_opening"] = result["whole_opening"] = opening_mode
+        if segment_order:
+            identity["segment_order"] = result["segment_order"] = True
     save(a.out / "input.json", identity)
     if choice is not None:
         if construction:
-            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve,opening_mode)
+            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve,opening_mode,segment_order)
             result.update(details)
         elif three:
             repaired = specs[choice]
@@ -261,6 +271,7 @@ if __name__ == "__main__":
     parser.add_argument("--preserve-admissible",action="store_true",
                         help="Keep the observed predecessor when all four simple sleeves admit the draft.")
     parser.add_argument("--whole-opening",choices=("midpoint","floor"),help="Redraft connected cap edges, including cross-shoulder seams.")
+    parser.add_argument("--segment-order",action="store_true",help="Choose the gathered predecessor using sleeve-to-bodice segment fractions.")
     parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")
     args = parser.parse_args()

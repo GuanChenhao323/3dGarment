@@ -9,7 +9,7 @@ from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
 from export_repair_spec import NonrepresentableBezier, native_edges
 from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
-from fit_whole_sleeve_opening import segment_fraction_error, whole_openings
+from fit_whole_sleeve_opening import choose_segment_order, whole_openings
 from localize_sleeve_damage import digest
 from probe_cap_placement_evidence import native_draft
 from probe_program_cap_ambiguity import canonical
@@ -104,11 +104,7 @@ def case(a,gid,owner):
             if a.source_order:
                 prior = {k:load_garmentcode(sources[k]) for k in choices}
                 row["source_order"], row["preserve_admissible"], row["source_scores"] = choose_equalization_order(prior,caps,arm)
-                fractions = {k:segment_fraction_error(cut,caps) for k,cut in prior.items()}
-                ranked = row["source_order"]
-                row["segment_order"] = (min(fractions,key=lambda k:(round(fractions[k],8),k!=ranked))
-                                        if all(v is not None for v in fractions.values()) else ranked)
-                row["fraction_errors"] = fractions
+                row["segment_order"],row["fraction_errors"] = choose_segment_order(prior,caps,row["source_order"])
     return result
 
 

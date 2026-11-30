@@ -23,7 +23,7 @@ def peak(displacement):
     return float(np.linalg.norm(displacement, axis=1).max())
 
 
-def replay_construction(folder, source, gid, summary, prior, dest, preserve, opening_mode):
+def replay_construction(folder, source, gid, summary, prior, dest, preserve, opening_mode, segment_order):
     sid = gid.split("__")[-1]
     for key,row in summary["rows"].items():
         if not row.get("action") or row.get("duplicate"):
@@ -43,6 +43,7 @@ def replay_construction(folder, source, gid, summary, prior, dest, preserve, ope
                                    staged_equality=True,construction_editor=True,action_set="gather-and-error")
             args.preserve_admissible = preserve
             args.whole_opening = opening_mode
+            args.segment_order = segment_order
             for k in ("keep","reduce","repair","staged"):
                 lib = folder if k=="staged" else history
                 setattr(args,k+"_simulation",lib/"candidates"/condition/repeat/k/"simulation/result.json")
@@ -114,9 +115,10 @@ if __name__ == "__main__":
     parser.add_argument("--construction-from",type=Path,help="Replay the four-action study using its preceding three-action simulation library.")
     parser.add_argument("--preserve-admissible",action="store_true")
     parser.add_argument("--whole-opening",choices=("midpoint","floor"))
+    parser.add_argument("--segment-order",action="store_true")
     parser.add_argument("--garment",help="Score another named garment in the frozen study roster.")
     args = parser.parse_args()
-    if (args.preserve_admissible or args.whole_opening) and not args.construction_from:
+    if (args.preserve_admissible or args.whole_opening or args.segment_order) and not args.construction_from:
         parser.error("Construction edit options require --construction-from")
     registration = read(args.study / "protocol.json")
     gid = args.garment or registration["pilot"]
@@ -128,7 +130,7 @@ if __name__ == "__main__":
         if registration["reuse"] != digest(args.construction_from/"protocol.json"):
             raise ValueError("Different three-action study")
         replay_construction(folder,args.dataset.joinpath(*gid.split("__")),gid,read(folder/"summary.json"),
-                            args.construction_from,args.out,args.preserve_admissible,args.whole_opening)
+                            args.construction_from,args.out,args.preserve_admissible,args.whole_opening,args.segment_order)
     result = grade(folder, gid, args.dataset,args.out if args.construction_from else None)
     record_json(args.out / "summary.json", dict(result, study=digest(args.study / "protocol.json"),
                 scorer=digest(Path(__file__)), draft_source=digest(Path(__file__).with_name("estimate_cap_fullness_from_surface.py"))))
