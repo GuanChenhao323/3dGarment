@@ -22,7 +22,7 @@ def fit_rectangle(xy):
     return fitted if is_rectangle(fitted) else None
 
 
-def project_panels(received, decisions, marks, *, shape_only=False):
+def project_panels(received, decisions, marks, *, shape_only=False, factor_guard=None):
     out = received.copy()
     accepted = []
     for name in sorted(marks):
@@ -45,12 +45,14 @@ def project_panels(received, decisions, marks, *, shape_only=False):
         targets = {k for k in local if decisions[k][1] and before[k] > 3}
         if not shape_only and not targets:
             continue
+        guard = factor_guard(out, local) if factor_guard else None
         panel.vertices[cycle] = fitted
         panel.sync_edges()
         after = {k: residual(out, op) for k, op in local.items()}
         if shape_only or (
             any(after[k] <= 3 for k in targets)
             and all(after[k] <= 3 + 1e-8 for k in local if before[k] <= 3)
+            and (guard is None or guard(out))
         ):
             accepted.append(name)
         else:

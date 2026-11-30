@@ -41,7 +41,7 @@ def outcomes(pattern, labels, keys):
     }
 
 
-def assess(cr, dr, pred, allocation=False, editor=repair, collect=None):
+def assess(cr, dr, pred, allocation=False, editor=repair, collect=None, other_editors=None):
     truth = cr["messages"][-1]
     if truth != dr["messages"][-1]:
         raise ValueError("Unmatched declarations")
@@ -79,6 +79,8 @@ def assess(cr, dr, pred, allocation=False, editor=repair, collect=None):
         "v2": outcomes(mid, parsed(pred), keys) if same else {},
         "declared": outcomes(mid, labels, keys),
     }
+    for name in other_editors or {}:
+        detectors[name] = detectors["v2"]
     extra_cost = {}
     if allocation:
         from budget_seam_ratios import (
@@ -121,10 +123,11 @@ def assess(cr, dr, pred, allocation=False, editor=repair, collect=None):
     trace = {}
     for arm in ("stop", "shape", *detectors):
         dec = detectors.get(arm, {})
+        apply_editor = (other_editors or {}).get(arm, editor)
         final, moves = (
             (mid, [])
             if arm == "stop"
-            else editor(mid, dec, marks, shape_only=arm == "shape")
+            else apply_editor(mid, dec, marks, shape_only=arm == "shape")
         )
         if collect is not None:
             collect[arm] = final
@@ -219,7 +222,7 @@ def manifests(root, fresh, cohort):
     return current["ids"], preds, paths
 
 
-def run(root, fresh, out, cohort, allocation=False, editor=repair):
+def run(root, fresh, out, cohort, allocation=False, editor=repair, other_editors=None):
     ids, preds, paths = manifests(root, fresh, cohort)
     out.mkdir(exist_ok=False, parents=True)
     allrows = []
@@ -239,7 +242,7 @@ def run(root, fresh, out, cohort, allocation=False, editor=repair):
             ):
                 raise ValueError("Design mismatch or overlap")
             seen.add(cr["design_id"])
-            rows, trace = assess(cr, dr, pred, allocation, editor)
+            rows, trace = assess(cr, dr, pred, allocation, editor, other_editors=other_editors)
             f.write(
                 json.dumps({"id": rid, "arms": rows, "stage_two_changes": trace}) + "\n"
             )
@@ -280,7 +283,7 @@ def run(root, fresh, out, cohort, allocation=False, editor=repair):
                 "all_geometry",
             )
             if allocation
-            else ("stop", "shape", "equal", "declared")
+            else ("stop", "shape", "equal", "declared", *(other_editors or {}))
         ):
             for metric in ("recovered", "recovered_gathers", "lost", "abs_mm"):
                 delta = np.array([r["v2"][metric] - r[other][metric] for r in allrows])
