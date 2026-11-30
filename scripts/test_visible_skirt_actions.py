@@ -68,6 +68,8 @@ def run(a):
          "primary":"mean absolute difference of the column-wise lower garment silhouette; both CAD tasks and correct action",
          "controls":"garment IoU, whole-person IoU, whole-person 5mm depth with capped 50mm loss"})
     scene, _, _ = calibrated_scene(a.body, a.config, a.yaw)
+    # Importing the native camera sets the platform to EGL.
+    os.environ["PYOPENGL_PLATFORM"] = "osmesa"
     size = yaml.safe_load(a.config.read_text())["render"]["config"]["resolution"]
     renderer = pyrender.OffscreenRenderer(*size)
     material = pyrender.MetallicRoughnessMaterial(doubleSided=True)
