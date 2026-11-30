@@ -30,7 +30,7 @@ def changed_geometry(spec, pattern):
     return out, error
 
 
-def test_receipt(spec, clean_record, sparse_record, *, replay_harvest=False, precision=None):
+def test_receipt(spec, clean_record, sparse_record, *, replay_harvest=False, precision=None, all_curves=False):
     pristine = load_garmentcode(spec)
     raw, audit = perturb_pattern(pristine, sparse_record["meta"]["perturb_geometry"], sparse_record["id"])
     if audit["seam_errors"] != sparse_record["meta"]["perturb_geometry"]["seam_errors"]:
@@ -57,6 +57,8 @@ def test_receipt(spec, clean_record, sparse_record, *, replay_harvest=False, pre
         saved = json.loads(row["geometry_text"])
         if any(encoded[k] != saved[k] for k in ("panels", "stitches")):
             raise ValueError("Native fixture does not reproduce frozen model input")
+    if all_curves:
+        return native_edges(spec, raw)[0]
     return changed_geometry(spec, raw)[0]
 
 

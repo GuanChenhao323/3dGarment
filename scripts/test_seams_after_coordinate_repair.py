@@ -41,7 +41,7 @@ def outcomes(pattern, labels, keys):
     }
 
 
-def assess(cr, dr, pred, allocation=False, editor=repair):
+def assess(cr, dr, pred, allocation=False, editor=repair, collect=None):
     truth = cr["messages"][-1]
     if truth != dr["messages"][-1]:
         raise ValueError("Unmatched declarations")
@@ -126,6 +126,8 @@ def assess(cr, dr, pred, allocation=False, editor=repair):
             if arm == "stop"
             else editor(mid, dec, marks, shape_only=arm == "shape")
         )
+        if collect is not None:
+            collect[arm] = final
         passed = valid_seams(final, graph)[0] if moves else first
         recovered = (clean - start) & passed
         lost = (clean & start) - passed
