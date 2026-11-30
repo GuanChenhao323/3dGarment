@@ -9,7 +9,7 @@ from statistics import mean
 import numpy as np
 
 
-def summarize(cohort, directory):
+def summarize(cohort, directory, comparator=None):
     with (directory / "conditions.csv").open() as f:
         rows = list(csv.DictReader(f))
     with (directory / "roster.csv").open() as f:
@@ -28,7 +28,7 @@ def summarize(cohort, directory):
     for (method, guard), records in by_arm.items():
         if set(records) != {(pos, side) for pos in ids for side in ("left", "right")}:
             raise ValueError("Incomplete registered wrist pairs")
-        baseline = by_arm[(method, "0")]
+        baseline = by_arm[(comparator, guard) if comparator else (method, "0")]
         per_design = defaultdict(list)
         counts = Counter()
         for k, r in records.items():
@@ -50,6 +50,7 @@ def summarize(cohort, directory):
         reports.append(
             dict(
                 cohort=cohort,
+                comparator=comparator or (method + "_without_floor"),
                 selected=len(roster),
                 designs=len(ids),
                 wrists=len(records),
@@ -77,9 +78,12 @@ if __name__ == "__main__":
     p.add_argument(
         "--source", nargs=2, action="append", required=True, metavar=("COHORT", "DIR")
     )
+    p.add_argument("--comparator")
     a = p.parse_args()
     rows = [
-        r for cohort, directory in a.source for r in summarize(cohort, Path(directory))
+        r
+        for cohort, directory in a.source
+        for r in summarize(cohort, Path(directory), a.comparator)
     ]
     with a.output.open("x", newline="") as f:
         writer = csv.DictWriter(f, list(rows[0]))
