@@ -42,6 +42,37 @@ def edit(spec, delta_mm):
     return out
 
 
+def fit_edit(spec, delta_mm, body):
+    """Change band height along the fitted waist-to-hip profile visible in the cuts."""
+    out = edit(spec, delta_mm)
+    panels = spec["pattern"]["panels"]
+    spans = {}
+    for name in sorted(BANDS):
+        vertices = np.asarray(panels[name]["vertices"], dtype=float)
+        upper = np.argsort(vertices[:, 1])[-2:]
+        spans[name] = float(np.ptp(vertices[upper, 0]))
+    total = sum(spans.values())
+    f0 = body["hip_back_width"] / body["hips"]
+    f1 = body["waist_back_width"] / body["waist"]
+    if abs(f1 - f0) < 1e-8 or min(spans.values()) <= 0:
+        return out
+    fraction = spans["wb_back"] / total
+    level = float(np.clip((fraction - f0) / (f1 - f0), 0, 1))
+    # At the waist the unobserved, unclamped rise is ambiguous. Hold circumference.
+    if level >= 1 - 1e-8:
+        return out
+    new_level = float(np.clip(level + delta_mm / (10 * body["hips_line"]), 0, 1))
+    circumference = lambda u: body["hips"] + u * (body["waist"] - body["hips"])
+    new_total = total * circumference(new_level) / circumference(level)
+    new_back = new_total * (f0 + new_level * (f1 - f0))
+    for name, width in (("wb_back", new_back), ("wb_front", new_total - new_back)):
+        panel = out["pattern"]["panels"][name]
+        for vertex in panel["vertices"]:
+            vertex[0] *= width / spans[name]
+        panel["translation"][0] -= (width - spans[name]) / 2
+    return out
+
+
 def draft(design, body, sid, delta):
     params = deepcopy(design)
     params["waistband"]["width"]["v"] += delta / (10 * body["hips_line"])
@@ -222,6 +253,18 @@ def run(args):
                                     ("marked_edit", repaired),
                                 )
                             }
+                            if args.fit_profile:
+                                for arm, paper in (
+                                    ("clean_fit", spec),
+                                    ("raw_fit", received),
+                                    ("marked_fit", repaired),
+                                ):
+                                    result["targets"][delta][arm] = compare(
+                                        fit_edit(paper, delta, body),
+                                        goal,
+                                        encoded,
+                                        graph,
+                                    )
                     except (ValueError, KeyError) as exc:
                         roster[(view, "target_incompatible")] += 1
                         cases.write(
@@ -260,6 +303,7 @@ def run(args):
             dict(
                 script=sha(Path(__file__)),
                 all_bottoms=args.all_bottoms,
+                fit_profile=args.fit_profile,
                 selection={str(k): v for k, v in roster.items()},
             ),
             indent=2,
@@ -269,6 +313,11 @@ def run(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--fit-profile",
+        action="store_true",
+        help="Also follow the supplied avatar's waist-to-hip profile",
+    )
     cli.add_argument(
         "--all-bottoms",
         action="store_true",
