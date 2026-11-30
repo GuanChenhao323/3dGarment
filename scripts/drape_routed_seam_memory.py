@@ -20,6 +20,8 @@ from trace_draped_seams import directed, extract_curves
 def run(args):
     protocol = json.loads((args.assembly / "protocol.json").read_text())
     ids = protocol["ids"][:2]
+    if args.case_number:
+        ids = [ids[args.case_number - 1]]
     cm, cp = read_view(args.root / "pred_clean", 128)
     dm, dp = read_view(args.root / "pred_sparse", 128)
     if protocol["predictions"] != [sha(args.root / d / "raw.jsonl") for d in ("pred_clean", "pred_sparse")]:
@@ -29,7 +31,8 @@ def run(args):
     args.out.mkdir(parents=True, exist_ok=True)
     summary = []
     record_json(args.out / "protocol.json", dict(assembly=sha(args.assembly / "protocol.json"),
-                ids=ids, source=sha(Path(__file__)), system=sha(args.system_dir / "system.json")))
+                ids=ids, source=sha(Path(__file__)), system=sha(args.system_dir / "system.json"),
+                controls=sha(args.reuse_controls / "protocol.json") if args.reuse_controls else None))
     with Path(cm["records"]).open() as clean, Path(dm["records"]).open() as sparse:
         for i, rid in enumerate(cm["ids"]):
             cr, dr = json.loads(next(clean)), json.loads(next(sparse))
@@ -81,8 +84,19 @@ def run(args):
                     output = case / arm
                     output.mkdir(exist_ok=True)
                     stamp = output / "input.json"
-                    record_json(stamp, dict(spec=identity, config=sha(config), release=sha(release)))
-                    run_record = compute(path, release, output, args)
+                    inputs = dict(spec=identity, config=sha(config), release=sha(release))
+                    record_json(stamp, inputs)
+                    if args.reuse_controls and arm in ("native", "native_repeat"):
+                        prior = args.reuse_controls / str(i+1) / arm
+                        old_protocol = json.loads((args.reuse_controls / "protocol.json").read_text())
+                        if (json.loads((prior / "input.json").read_text()) != inputs
+                                or old_protocol["system"] != sha(args.system_dir / "system.json")):
+                            raise ValueError("Requested control is from a different experiment")
+                        run_record = json.loads((prior / "result.json").read_text())
+                        if not Path(run_record["drape"]["final_mesh"]).is_file():
+                            raise ValueError("The matched control mesh is unavailable")
+                    else:
+                        run_record = compute(path, release, output, args)
                     record_json(output / "result.json", run_record)
                     cached[identity] = run_record
                 data = run_record.get("drape", {})
@@ -116,4 +130,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "dataset", "assembly", "out", "system-dir", "texture"):
         cli.add_argument("--" + name, required=True, type=Path)
+    cli.add_argument("--case-number", type=int, choices=(1, 2))
+    cli.add_argument("--reuse-controls", type=Path)
     run(cli.parse_args())
