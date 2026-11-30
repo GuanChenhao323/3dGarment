@@ -111,6 +111,7 @@ def run(a):
                    bend_compliance=1/(bending*9.80665e-5),frame_cap=a.frames,time_cap_s=a.time_cap,
                    substeps=a.substeps,damping=4.,self_thickness_mm=1.,zero_gravity_frames=5,
                    gravity_ramp_frames=20,record_every=60)
+    cfg.shear_compliance /= a.cross_hinge_stiffness_scale
     save(a.out/"protocol.json",{"source":digest(Path(__file__)),"fabric":a.fabric,"ratio":a.ratio,"folds":a.folds,
          "spacing_mm":a.spacing,"initial_transition_mm":a.init_depth,"config":cfg.to_dict(),
          "stand":"620mm waist, 900mm hip at 190mm below waist, ideal circular sections",
@@ -141,7 +142,11 @@ if __name__=="__main__":
     p.add_argument("--frames",type=int,default=360)
     p.add_argument("--substeps",type=int,default=10)
     p.add_argument("--init-depth",type=float,default=100.,help="Distance below waist where the initial contour reaches its full material length")
+    p.add_argument("--cross-hinge-stiffness-scale",type=float,default=1.,help="Scale the cross-face distance spring for a numerical ablation")
     p.add_argument("--time-cap",type=float,default=240.)
     p.add_argument("--geometry-audit",action="store_true",help="Localize nonadjacent triangle intersections by distance from waist")
     p.add_argument("--out",type=Path,required=True)
-    run(p.parse_args())
+    args=p.parse_args()
+    if min(args.cross_hinge_stiffness_scale,args.init_depth,args.spacing,args.substeps)<=0:
+        p.error("Positive stiffness scale, transition depth, spacing and substeps are required")
+    run(args)
