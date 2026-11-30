@@ -60,8 +60,8 @@ def run(a):
             decisions = {}
             for bias in (-10,0,10):
                 tape = 10*round(measured/10)+bias if measured is not None else None
-                decisions[bias] = choose_lower({k:abs(v-tape) for k,v in lengths.items()}) if tape is not None and None not in lengths.values() else None
-            joint = decisions[0]==truth and eligible[truth,str(obs["repeat"])]
+                decisions[str(bias)] = choose_lower({k:abs(v-tape) for k,v in lengths.items()}) if tape is not None and None not in lengths.values() else None
+            joint = decisions["0"]==truth and eligible[truth,str(obs["repeat"])]
             valid = obs["clean"] and all(quality.values())
             rows.append({"id":gid,"truth":truth,"repeat":obs["repeat"],"refs_mm":lengths,"clean_refs":quality,
                          "observed_mm":measured,"choices":decisions,"joint":joint,"strict":valid and joint,
