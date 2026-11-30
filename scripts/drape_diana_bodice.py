@@ -130,7 +130,7 @@ def assemble(data,fine):
     all_faces=np.vstack([faces[0],faces[1]+offset,src.faces+torso_n,src.faces+torso_n+len(src.rest_2d)])
     xyz=np.vstack(pose)
     assert max(np.linalg.norm(xyz[p[:,0]]-xyz[p[:,1]],axis=1).max() for p in seams)<1e-6
-    pins={"free":sorted(set(anchor)),"fixed":sorted(set(np.r_[anchor,*caps,*rings.values()]))}
+    pins={"free":sorted(set(anchor)),"fixed":sorted(set(np.concatenate([anchor,*caps,*rings.values()])))}
     def mesh_for(name):
         slee,_=make_mesh(data["designs"][name],fine,crown_fraction=fraction)
         return GarmentMesh(["front","back","sleeve_R","sleeve_L"],np.vstack([*rest,slee.rest_2d,slee.rest_2d]),
@@ -179,5 +179,5 @@ if __name__=="__main__":
     p.add_argument("--fine",type=int,choices=[1,2],default=1)
     p.add_argument("--iterations",type=int,choices=[1,4],default=1)
     p.add_argument("--seeds",type=int,nargs="+",default=[101,211,307])
-    p.add_argument("--designs",nargs="+",choices=["source","targetA","targetB","decodedA","decodedB"])
+    p.add_argument("--designs",nargs="+",choices=["source","targetA","targetB","decodedA","decodedB","geometryOnly"])
     run(p.parse_args())

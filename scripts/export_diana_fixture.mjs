@@ -21,14 +21,17 @@ if (process.argv[3]==='--widest') {
 const draft=step=>output(scale,heldOutShapes[shape],step)
 const original=draft(settings[0])
 assert.equal(original.signature,draft(settings[1]).signature)
-const bins=archive.policies[hash(original.signature)].bins
+const policy=archive.policies[hash(original.signature)]
+const bins=policy.bins
 assert.equal(bins.length,2)
 const states=settings.map(step=>bins.findIndex(b=>b.threshold===null || step<b.threshold ||
   (step===b.threshold && b.equalityLeft)))
 assert.deepEqual(states,[0,1])
 const designs={}
-for (const [name,step] of Object.entries({source:settings[0],targetA:settings[0]+edit,targetB:settings[1]+edit,
-    decodedA:bins[0].center+edit,decodedB:bins[1].center+edit})) {
+const steps={source:settings[0],targetA:settings[0]+edit,targetB:settings[1]+edit,
+    decodedA:bins[0].center+edit,decodedB:bins[1].center+edit}
+if (process.argv.includes('--bodice')) steps.geometryOnly=policy.common+edit
+for (const [name,step] of Object.entries(steps)) {
   const d=draft(step), m=nativeSleeve(scale,step/1000,heldOutShapes[shape]).measurements
   const lengths=[m.notches.front.bodiceUnderarmToNotchMm,m.notches.back.bodiceUnderarmToNotchMm]
   designs[name]={step,cut:hash(d.signature),points:d.points,
