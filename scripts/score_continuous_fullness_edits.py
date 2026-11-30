@@ -20,7 +20,7 @@ from test_three_sleeve_actions import measure
 from transfer_sleeve_witnesses import cap_edges
 
 
-def case(a,gid):
+def editing_functions(a,gid):
     sid=gid.split("__")[-1];folder=a.dataset.joinpath(*gid.split("__"))
     f=a.references/sid/"gather"/(sid+"_specification.json")
     src=registered_spec(f,native_spec(gid,folder,1.2))
@@ -44,6 +44,27 @@ def case(a,gid):
             path=a.fields/"targets"/sid/f"{ratio:.2f}"/(sid+"_specification.json")
             draft=registered_spec(path,draft)
         return load_garmentcode(draft)
+    return execute,target,digest(f)
+
+
+def grade_tasks(execute,target,value,ratio):
+    score={"estimated":value,"joint":False}
+    if value is None:
+        return score
+    for task,m in (("repair",1.),("edit",1.1)):
+        spec,sha=execute(value*m)
+        ref=target(ratio*m)
+        grade=measure(spec,ref,1.)
+        grade["boundary_mm"]=max_difference(load_garmentcode(spec),ref)
+        grade["pass"]=bool(grade["cap_and_joins"] and grade["boundary_mm"]<=3.)
+        score[task]=dict(grade,sha256=sha)
+    score["joint"]=score["repair"]["pass"] and score["edit"]["pass"]
+    return score
+
+
+def case(a,gid):
+    sid=gid.split("__")[-1]
+    execute,target,source_hash=editing_functions(a,gid)
     predictions=read(a.estimates/(sid+".json"))
     original=read(a.fields/(sid+".json"))
     if gid!=predictions["id"] or gid!=original["id"] or predictions["predictions"].keys()!=original["predictions"].keys():
@@ -60,18 +81,9 @@ def case(a,gid):
             raise ValueError("Archived field predictions changed")
         for method in ("nearest","midpoint","projected","calibrated","supplied"):
             value=ratio if method=="supplied" else est.get(method)
-            score=row[method]={"estimated":value,"joint":False}
-            if value is None:continue
-            for task,m in (("repair",1.),("edit",1.1)):
-                spec,sha=execute(value*m)
-                ref=target(ratio*m)
-                grade=measure(spec,ref,1.)
-                grade["boundary_mm"]=max_difference(load_garmentcode(spec),ref)
-                grade["pass"]=bool(grade["cap_and_joins"] and grade["boundary_mm"]<=3.)
-                score[task]=dict(grade,sha256=sha)
-            score["joint"]=score["repair"]["pass"] and score["edit"]["pass"]
+            row[method]=grade_tasks(execute,target,value,ratio)
     if len(rows)!=12:raise ValueError("Expected three intermediate targets with four comparisons each")
-    return dict(id=gid,cut=digest(f),predictions=digest(a.estimates/(sid+".json")),rows=rows)
+    return dict(id=gid,cut=source_hash,predictions=digest(a.estimates/(sid+".json")),rows=rows)
 
 
 if __name__=="__main__":
