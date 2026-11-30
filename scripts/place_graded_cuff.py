@@ -1,12 +1,12 @@
 """Place resized cuff flounces relative to their bands and replay the sleeve gap."""
 
 from copy import deepcopy
-from functools import lru_cache
+from functools import cache
 
 import numpy as np
+from measure_cuff_placement import coords
 from scipy.spatial.transform import Rotation
 
-from measure_cuff_placement import coords
 from sewable.core.pattern import load_garmentcode
 
 
@@ -46,7 +46,7 @@ def move_sleeves(source, relative):
     pa, pb = [load_garmentcode(s, derive_flip=False) for s in (source, relative)]
     unit = 1000 / source["properties"]["units_in_meter"]
 
-    @lru_cache(maxsize=None)
+    @cache
     def points(which, name, index):
         panel = (pa, pb)[which].panels[name]
         xy = np.array([panel.edges[index].point(t) for t in np.linspace(0, 1, 33)])
