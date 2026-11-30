@@ -25,6 +25,7 @@ def run(a):
         third = a.three / sid / "summary.json"
         s4, s3 = read(fourth), read(third)
         sources = {"old_geometry": a.study / "connected_program_edits" / sid / "previous" / "summary.json",
+                   "connected_same_order_rule": a.study / "connected_program_edits" / sid / "midpoint" / "summary.json",
                    "connected": a.study / "segment_program_edits" / sid / "geometric" / "summary.json",
                    "segment_order": a.study / "segment_program_edits" / sid / "segments" / "summary.json"}
         grades = {m: read(p) for m,p in sources.items()}
@@ -55,7 +56,7 @@ def run(a):
 
     def aggregate(rows):
         summary = {}
-        for m in ("three", "three_common", "four", "old_geometry", "connected", "segment_order", "repair", "edit"):
+        for m in ("three", "three_common", "four", "old_geometry", "connected_same_order_rule", "connected", "segment_order", "repair", "edit"):
             counts = [sum(v[m] for v in design.values()) for design in rows.values()]
             summary[m] = {"passes": sum(counts), "complete_designs": sum(c == len(design) for c,design in zip(counts,rows.values()))}
         return summary

@@ -127,7 +127,7 @@ def gather_candidates(source, arm, precision, staged=False, inverse_rule="guides
 
 
 def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, whole_opening=None, segment_order=False,
-                         plain_reach_mm=None):
+                         plain_reach_mm=None, surface_order=False):
     """Use the draped choice for intent and the intermediate gather to place an uncuffed sleeve."""
     prior = {"direct": load_garmentcode(specs["keep"]), "staged": load_garmentcode(specs["reduce"])}
     caps = list(cap_edges(canonical(prior["direct"])).values())
@@ -138,6 +138,8 @@ def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, 
         order = preserved if preserve_admissible else ranked
         if segment_order:
             order,fractions = choose_segment_order(prior,caps,ranked)
+        if surface_order:
+            order = "direct" if choice == "repair" else "staged"
         action = "repair" if order=="direct" else "staged"
         base = prior[order]
     else:
@@ -206,6 +208,9 @@ def run(a):
     if plain_reach is not None and (not opening_mode or plain_reach < 50):
         raise ValueError("A plain reference dimension requires a connected opening and at least 50 mm")
     segment_order = getattr(a,"segment_order",False)
+    surface_order = getattr(a,"surface_order",False)
+    if surface_order and (not construction or segment_order or preserve):
+        raise ValueError("Surface order requires the construction editor and a single order rule")
     if segment_order and (not construction or preserve):
         raise ValueError("Segment order requires the construction editor with the geometric fallback")
     if opening_mode and not construction:
@@ -275,10 +280,12 @@ def run(a):
             identity["plain_reach_mm"] = result["plain_reach_mm"] = plain_reach
         if segment_order:
             identity["segment_order"] = result["segment_order"] = True
+        if surface_order:
+            identity["surface_order"] = result["surface_order"] = True
     save(a.out / "input.json", identity)
     if choice is not None:
         if construction:
-            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve,opening_mode,segment_order,plain_reach)
+            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve,opening_mode,segment_order,plain_reach,surface_order)
             result.update(details)
         elif three:
             repaired = specs[choice]
@@ -310,6 +317,7 @@ if __name__ == "__main__":
                         help="Keep the observed predecessor when all four simple sleeves admit the draft.")
     parser.add_argument("--whole-opening",choices=("midpoint","floor"),help="Redraft connected cap edges, including cross-shoulder seams.")
     parser.add_argument("--plain-reach-mm",type=int,help="Right-front plain reference sleeve: longitudinal distance from hem to near end of opening, rounded to millimetres.")
+    parser.add_argument("--surface-order",action="store_true",help="Use the direct or staged candidate chosen by the observed drape as the CAD edit order.")
     parser.add_argument("--inverse-rule",choices=("guides","seams","fractions"),default="guides",
                         help="Rank possible undamaged sleeves using placement guides, adjacent seam lengths, or stitch fractions.")
     parser.add_argument("--segment-order",action="store_true",help="Choose the gathered predecessor using sleeve-to-bodice segment fractions.")
