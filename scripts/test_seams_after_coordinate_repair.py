@@ -41,7 +41,7 @@ def outcomes(pattern, labels, keys):
     }
 
 
-def assess(cr, dr, pred):
+def assess(cr, dr, pred, allocation=False):
     truth = cr["messages"][-1]
     if truth != dr["messages"][-1]:
         raise ValueError("Unmatched declarations")
@@ -79,13 +79,47 @@ def assess(cr, dr, pred):
         "v2": outcomes(mid, parsed(pred), keys) if same else {},
         "declared": outcomes(mid, labels, keys),
     }
+    extra_cost = {}
+    if allocation:
+        from budget_seam_ratios import (
+            decode as read_ratios,
+        )
+        from budget_seam_ratios import (
+            encode as store_ratios,
+        )
+        from budget_seam_ratios import (
+            refine,
+        )
+        from infer_shared_construction_factors import oriented_lengths
+
+        remaining = 3 * len(raw.stitches) - bits
+        sizes = oriented_lengths(json.loads(cr["geometry_text"]))
+        import_keys = {pair(s.a, s.b) for s in source.stitches}
+        if import_keys != keys:
+            raise ValueError("Different import and receipt addresses")
+        for allocation_rule in ("fixed", "adaptive", "all"):
+            packet, cost = store_ratios(
+                sizes, import_keys, marks, remaining, allocation_rule
+            )
+            if packet.bit_length() > cost or (
+                allocation_rule != "all" and cost > remaining
+            ):
+                raise ValueError("Unaccounted import bits")
+            records = read_ratios(keys, marks, remaining, allocation_rule, packet)
+            for geometry in (False, True):
+                arm = allocation_rule + ("_geometry" if geometry else "_model")
+                assigned = refine(mid, keys, parsed(pred), records, geometry)
+                detectors[arm] = (
+                    outcomes(mid, assigned, keys) if same or geometry else {}
+                )
+                extra_cost[arm] = cost
     clean = valid_seams(native, graph)[0]
     start = valid_seams(raw, graph)[0]
     first = valid_seams(mid, graph)[0] if changed else start
     ref = samples(native)
     rows = {}
     trace = {}
-    for arm in ("stop", "shape", "equal", "v2", "declared"):
+    for arm in ("stop", "shape", *detectors):
         dec = detectors.get(arm, {})
         final, moves = (
             (mid, [])
@@ -141,6 +175,8 @@ def assess(cr, dr, pred):
             "abs_mm": float(err.sum()),
         }
         trace[arm] = {"restored": sorted(new), "harmed": sorted(harmed)}
+        if allocation:
+            rows[arm]["ratio_bits"] = extra_cost.get(arm, 0)
     return rows, trace
 
 
@@ -180,7 +216,7 @@ def manifests(root, fresh, cohort):
     return current["ids"], preds, paths
 
 
-def run(root, fresh, out, cohort):
+def run(root, fresh, out, cohort, allocation=False):
     ids, preds, paths = manifests(root, fresh, cohort)
     out.mkdir(exist_ok=False, parents=True)
     allrows = []
@@ -200,7 +236,7 @@ def run(root, fresh, out, cohort):
             ):
                 raise ValueError("Design mismatch or overlap")
             seen.add(cr["design_id"])
-            rows, trace = assess(cr, dr, pred)
+            rows, trace = assess(cr, dr, pred, allocation)
             f.write(
                 json.dumps({"id": rid, "arms": rows, "stage_two_changes": trace}) + "\n"
             )
@@ -231,7 +267,18 @@ def run(root, fresh, out, cohort):
         writer.writerow(
             ["cohort", "comparator", "metric", "v2_minus_comparator", "lo95", "hi95"]
         )
-        for other in ("stop", "shape", "equal", "declared"):
+        for other in (
+            (
+                "fixed_model",
+                "adaptive_model",
+                "fixed_geometry",
+                "adaptive_geometry",
+                "all_model",
+                "all_geometry",
+            )
+            if allocation
+            else ("stop", "shape", "equal", "declared")
+        ):
             for metric in ("recovered", "recovered_gathers", "lost", "abs_mm"):
                 delta = np.array([r["v2"][metric] - r[other][metric] for r in allrows])
                 boot = delta[draws].sum(axis=1)
@@ -256,5 +303,6 @@ if __name__ == "__main__":
     cli.add_argument("cohort", choices=["replication", "original", "broad", "fresh"])
     for arg in ("root", "fresh", "out"):
         cli.add_argument(arg, type=Path)
+    cli.add_argument("--allocation", action="store_true")
     a = cli.parse_args()
-    run(a.root, a.fresh, a.out, a.cohort)
+    run(a.root, a.fresh, a.out, a.cohort, a.allocation)

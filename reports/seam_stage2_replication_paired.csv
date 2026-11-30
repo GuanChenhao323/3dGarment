@@ -1,0 +1,17 @@
+cohort,comparator,metric,v2_minus_comparator,lo95,hi95
+replication,stop,recovered,5,1.0,10.0
+replication,stop,recovered_gathers,0,0.0,0.0
+replication,stop,lost,0,0.0,0.0
+replication,stop,mae_mm,-0.00427696220090163,-0.008069600118812165,-0.0009259045122828658
+replication,shape,recovered,5,1.0,10.0
+replication,shape,recovered_gathers,0,0.0,0.0
+replication,shape,lost,0,0.0,0.0
+replication,shape,mae_mm,-0.00427696220090163,-0.008069600118812165,-0.0009259045122828658
+replication,equal,recovered,0,0.0,0.0
+replication,equal,recovered_gathers,0,0.0,0.0
+replication,equal,lost,0,0.0,0.0
+replication,equal,mae_mm,0.0,0.0,0.0
+replication,declared,recovered,-1,-3.0,0.0
+replication,declared,recovered_gathers,-1,-3.0,0.0
+replication,declared,lost,0,0.0,0.0
+replication,declared,mae_mm,0.0009247485839787308,0.0,0.0024564276523570006
