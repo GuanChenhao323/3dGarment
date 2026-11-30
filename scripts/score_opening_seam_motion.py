@@ -10,7 +10,7 @@ from native_stitch_indices import load_indexed_native
 from probe_program_cap_ambiguity import canonical
 from resolve_sleeve_from_drape import save
 from trace_draped_edit_displacement import register, sample
-from trace_draped_seams import extract_curves
+from trace_draped_seams import extract_curves, read_obj
 from transfer_sleeve_witnesses import cap_edges
 
 
@@ -68,9 +68,59 @@ def score(study):
     return {"complete":True,"n_seams":len(keys),"n_cross":len(keys-primary),"rows":rows}
 
 
+def marker_motion(study):
+    """Use labelled vertex centroids even when a segment is represented by a single point."""
+    sid=read(study/"protocol.json")["id"].split("__")[-1]
+    motions={}; counts={}; primary=None; expected=None
+    for arm in ("target","previous","connected"):
+        for j in range(2):
+            centers={}
+            for task in ("repair","edit"):
+                folder=study/task/arm
+                spec=folder/(sid+"_specification.json")
+                r=read(folder/str(j)/"result.json")
+                if r["protocol"]["pattern"]!=digest(spec) or r["protocol"]["repeat"]!=j:
+                    raise ValueError("Different simulation inputs")
+                if r.get("failure"):return {"complete":False,"failure":r["failure"]}
+                mesh=Path(r["drape"]["final_mesh"])
+                pts,_=read_obj(mesh)
+                labels=[set(line.split(",")) for line in (mesh.parent/(sid+"_sim_segmentation.txt")).read_text().splitlines()]
+                if len(labels)!=len(pts):raise ValueError("Segmentation and native mesh differ")
+                pattern,index=load_indexed_native(spec)
+                caps=list(cap_edges(canonical(pattern)).values())
+                main={tuple(sorted((s,t))) for s,t in caps}
+                if primary is not None and main!=primary:raise ValueError("Primary stitch topology changed")
+                primary=main
+                sleeves={s[0] for s,t in caps};torso={t[0] for s,t in caps}
+                centers[task]={}; counts[f"{arm}/{j}/{task}"]={}
+                for k,st in index.items():
+                    if not any(s[0] in sleeves and t[0] in torso for s,t in ((st.a,st.b),(st.b,st.a))):continue
+                    key=tuple(sorted((st.a,st.b)))
+                    tag="stitch_"+str(k)
+                    selected=pts[[tag in v for v in labels]]
+                    if not len(selected):return {"complete":False,"missing":[arm,j,task,k]}
+                    counts[f"{arm}/{j}/{task}"][str(key)]=len(selected)
+                    centers[task][key]=selected.mean(axis=0)
+                keys=set(centers[task])
+                if expected is not None and keys!=expected:raise ValueError("Sleeve topology changed")
+                expected=keys
+            motions[arm,j]={k:centers["edit"][k]-v for k,v in centers["repair"].items()}
+    rows={}
+    for j in range(2):
+        for i in range(2):
+            row=rows[f"{j}/{i}"]={}
+            for arm,repeat in (("previous",i),("connected",i),("target_repeat",1-j)):
+                errors={k:float(np.sum((motions[arm,repeat][k]-v)**2)) for k,v in motions["target",j].items()}
+                row[arm]={label:float(np.sqrt(np.mean([errors[k] for k in group]))) for label,group in
+                          (("all",expected),("primary",primary),("cross",expected-primary)) if group}
+    return {"complete":True,"marker_counts":counts,"rows":rows}
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--study",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--marker-centers",action="store_true",help="Compare motion of labelled vertex centroids at each named join.")
     a=p.parse_args()
-    save(a.out,dict(score(a.study),study=digest(a.study/"summary.json"),scorer=digest(Path(__file__))))
+    result=marker_motion(a.study) if a.marker_centers else score(a.study)
+    save(a.out,dict(result,marker_centers=a.marker_centers,study=digest(a.study/"summary.json"),scorer=digest(Path(__file__))))
