@@ -18,6 +18,9 @@ def aligned_sleeve(x, rest, coarse_rest, level):
     for side in range(2):
         for j in range(25):
             curve = src[side,j*level]
+            positions = values[side,j*level]
+            if curve[-1,0] < curve[0,0]:
+                curve,positions = curve[::-1],positions[::-1]
             source_x = curve[:,0]
             target = coarse_rest[side,j]
             target_x = target[:,0]
@@ -26,7 +29,7 @@ def aligned_sleeve(x, rest, coarse_rest, level):
             y = np.interp(target_x,source_x,curve[:,1])
             max_paper_error = max(max_paper_error,float(np.max(np.abs(y-target[:,1]))))
             for k in range(3):
-                out[side,j,:,k] = np.interp(target_x,source_x,values[side,j*level,:,k])
+                out[side,j,:,k] = np.interp(target_x,source_x,positions[:,k])
     return out[:,:,:-1],max_paper_error
 
 
