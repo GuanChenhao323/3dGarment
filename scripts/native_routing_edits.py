@@ -6,6 +6,7 @@ import json
 import numpy as np
 from check_native_edit_alternatives import frozen_geometry
 from export_repair_spec import native_edges
+from score_repair_geometry import samples
 from sewable.core.pattern import load_garmentcode
 from sewable.gen.data import perturb_pattern
 from sewable.gen.schema import geometry_text
@@ -23,6 +24,9 @@ def changed_geometry(spec, pattern):
         for i, row in enumerate(updated["edges"]):
             if changed.intersection(row["endpoints"]):
                 dest["edges"][i] = row
+    error = max(error, float(np.linalg.norm(samples(load_garmentcode(out)) - samples(pattern), axis=1).max()))
+    if error > 1e-5:
+        raise ValueError("Native edit changed unselected geometry during export")
     return out, error
 
 
