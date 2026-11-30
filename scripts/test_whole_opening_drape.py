@@ -27,6 +27,7 @@ from transfer_sleeve_witnesses import cap_edges
 
 def run(a):
     # Select in registration order using only the incoming cut and body.
+    eligible = 0
     for gid in read(a.registration)["cases"]:
         sid = gid.split("__")[-1]
         folder = a.dataset.joinpath(*gid.split("__"))
@@ -39,13 +40,15 @@ def run(a):
         torso = {t[0] for s,t in caps}
         if any(fit and len(fit["edges"])>1 for fit in
                (opening(native,s[0],torso,arm) for s,t in caps)):
-            break
+            if eligible == a.eligible_index:
+                break
+            eligible += 1
     else:
-        raise ValueError("Roster contains no supported cross-shoulder cap")
+        raise ValueError("Requested compatible garment exceeds the registered roster")
     a.out.mkdir(parents=True,exist_ok=True)
     save(a.out/"protocol.json",{"id":gid,"registration":digest(a.registration),"source":digest(Path(__file__)),
          "input":digest(folder/filename),"simulation":digest(a.config),"texture":digest(a.texture),
-         "selection":"first registered donor with a supported multi-edge opening",
+         "selection":"registered order among supported multi-edge openings","eligible_index":a.eligible_index,
          "primary":"connected candidate has lower mean local target-to-surface distance for both repeats of repair and edit",
          "given":"plain intent and order supplied; extra 20 percent midpoint damage; same inferred predecessor for both editors"})
     cfg = yaml.safe_load(a.config.read_text())
@@ -109,4 +112,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("registration","dataset","config","texture","system-dir","out"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--eligible-index",type=int,default=0,help="Zero-based index among the compatible registered donors.")
     run(p.parse_args())
