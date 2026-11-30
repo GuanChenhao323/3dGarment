@@ -2,9 +2,38 @@
 from itertools import combinations, permutations, product
 from pathlib import Path
 import argparse
+import csv
 import json
+import sys
 
 import numpy as np
+
+
+def summary(parent):
+    for body,mode,closed in product(["0.96-narrowArm","1.04-deepChest"],["fixed","free"],[False,True]):
+        folder=parent/body/(mode+("-closed" if closed else ""))
+        r=json.loads((folder/"scored.json").read_text())
+        pairs=r["native_cross_seed"];queries=r["queries"];quality=r["quality"].values()
+        out={"body":body,"armhole":mode,"closed":int(closed),"min_height":min(v["cuff"] for v in pairs),
+             "max_height":max(v["cuff"] for v in pairs),"repeat":max(r["native_within_seed_pairs_mm"]),
+             "mean_cap":np.mean([v["cap"] for v in pairs]),"mean_relative":np.mean([v["relative"] for v in pairs]),
+             "height_pass":int(r["passes_registered_height"]),"settled":sum(v["settled"] for v in quality),
+             "edge_clean":sum(not v["crossings"] for v in quality),"max_gap":max(v["gap"] for v in quality)}
+        for k in ["height","surface"]:
+            for m in ["correct","common","swapped"]:
+                out[m+"_"+k+"_error"]=np.mean([q[m][k] for q in queries])
+            for m in ["correct","common"]:
+                out[m+"_"+k+"_hits"]=sum(q[m][k+"_hit"] for q in queries)
+        out.update(face_clean_settled=None,valid_comparisons=None)
+        if closed:
+            audit=json.loads((folder/"contact_audit.json").read_text())
+            assert not audit["initial"]["pairs"]
+            good={k for k,v in audit["results"].items() if v["pairs"]==0 and v["settled"]}
+            out["face_clean_settled"]=len(good)
+            out["valid_comparisons"]=sum({f"decoded{q['intent']}-{q['decoder_seed']}",
+                                          f"targetA-{q['reference_seed']}",f"targetB-{q['reference_seed']}"}<=good
+                                         for q in queries)
+        yield out
 
 
 def condition(root):
@@ -54,7 +83,13 @@ def condition(root):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory",type=Path)
+    p.add_argument("--summary",action="store_true")
     a=p.parse_args()
+    if a.summary:
+        rows=list(summary(a.directory))
+        w=csv.DictWriter(sys.stdout,fieldnames=rows[0],lineterminator="\n")
+        w.writeheader();w.writerows(rows)
+        sys.exit()
     result=condition(a.directory)
     (a.directory/"scored.json").write_text(json.dumps(result,indent=2))
     r=result["native_cross_seed"];q=result["queries"];quality=result["quality"].values()
