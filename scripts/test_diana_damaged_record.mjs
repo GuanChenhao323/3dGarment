@@ -9,6 +9,7 @@ import { changeLength, editCrown, registeredRepair } from './test_diana_register
 
 const bytes=readFileSync(process.argv[2]), archive=JSON.parse(bytes)
 const {scale,shape,menu,policies}=archive
+const useSourceMeasure = process.argv[3] === '--source-measure'
 const hash=s=>createHash('sha256').update(s).digest('hex')
 const cache=new Map()
 function at(step) {
@@ -29,22 +30,54 @@ function witness(cap,method) {
   if (method==='surface') return cap.flatMap(uniform)
   return anchors(cap)
 }
+function dimensions(cap) {
+  return {chord:dist(cap[0][0],cap[2].at(-1)),tape:cap.reduce((s,c)=>s+length(c),0)}
+}
 const bank=Object.entries(policies).map(([id,rule])=>{
   const sleeve=at(rule.common)
   assert.equal(sleeve.id,id)
-  return {rule,anchors:anchors(sleeve.cap),surface:witness(sleeve.cap,'surface')}
+  return {rule,anchors:anchors(sleeve.cap),surface:witness(sleeve.cap,'surface'),dimensions:dimensions(sleeve.cap)}
 })
-function match(incoming,method) {
+function match(incoming,method,candidates=bank) {
   const original=witness(incoming.cap,method)
   const points=method==='rounded'?original.map(p=>({x:Math.round(p.x),y:Math.round(p.y)})):original
   let best=Infinity, selected=null
-  for (const donor of bank) {
+  for (const donor of candidates) {
     const q=method==='surface'?donor.surface:donor.anchors
     const loss=points.reduce((s,p,i)=>s+(p.x-q[i].x)**2+(p.y-q[i].y)**2,0)/q.length
     if (loss < best-1e-10) { best=loss; selected=donor.rule }
     else if (Math.abs(loss-best)<=1e-10) selected=null
   }
   return selected
+}
+
+function evaluateMeasure(incoming,bit,sourceReading,truth,targets) {
+  const lowerMismatch=[0,2].some((s,i)=>Math.abs(length(incoming.cap[s])-lower[i])>3)
+  const measured=dimensions(incoming.cap), scores=new Map(), out={}
+  for (const field of ['chord','tape']) for (const grid of [10,1]) {
+    const results=[]
+    for (const bias of [-1,0,1]) {
+      const reading=grid*Math.round((sourceReading[field]+bias)/grid)
+      const limit=grid/2+1
+      const candidates=bank.filter(c=>Math.abs(c.dimensions[field]-reading)<=limit)
+      const rule=match(incoming,'rounded',candidates)
+      const flagged=lowerMismatch || Math.abs(measured[field]-reading)>limit
+      if (!rule) {
+        results.push({bias,reading,flagged,unresolved:true,all:false})
+        continue
+      }
+      const selected=rule.bins[rule.bins.length===1?0:bit].center, key=[selected,flagged].join('/')
+      if (!scores.has(key)) {
+        const s=at(selected), repair={cap:flagged?s.cap:incoming.cap,wrists:incoming.wrists}
+        const fixed=grade(repair,truth).pass
+        const edits=menu.map((u,i)=>grade(transfer(repair,s,at(selected+u)),targets[i]).pass)
+        scores.set(key,{repair:fixed,all:fixed && edits.every(Boolean)})
+      }
+      results.push({bias,reading,flagged,candidateCount:candidates.length,...scores.get(key)})
+    }
+    out[field+grid]=results
+  }
+  return out
 }
 const move=(p,a,b)=>({x:p.x+b.x-a.x,y:p.y+b.y-a.y})
 function transfer(current,from,to) {
@@ -103,8 +136,13 @@ for (let step=20.5;step<80;step++) {
   const substitution=at(step<=60?step+20:step-20)
   cases.push({kind:'substitution',cap:substitution.id!==source.id?substitution.cap:null})
   for (const {cap,...meta} of cases) {
-    rows.push({step,...meta,admissible:Boolean(cap),
-      ...(cap?evaluate(observed(source,cap),bit,truth,targets):{})})
+    const row={step,...meta,admissible:Boolean(cap)}
+    if (cap) {
+      const incoming=observed(source,cap)
+      if (useSourceMeasure) row.measure=evaluateMeasure(incoming,bit,dimensions(source.cap),truth,targets)
+      else Object.assign(row,evaluate(incoming,bit,truth,targets))
+    }
+    rows.push(row)
   }
 }
-console.log(JSON.stringify({scale,shape,archive:hash(bytes),menu,rows}))
+console.log(JSON.stringify({scale,shape,archive:hash(bytes),menu,useSourceMeasure,rows}))
