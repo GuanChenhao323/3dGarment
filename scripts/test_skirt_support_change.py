@@ -45,14 +45,39 @@ def form(a, percent):
 
 def run(a):
     reg = read(a.targets/"protocol.json")
+    schedule = [(percent,gid) for percent in (100,80) for gid in reg["ids"]]
+    if a.clearance:
+        prediction = read(a.clearance)
+        if prediction["body"] != digest(a.body) or prediction["labels"] != digest(a.labels):
+            raise ValueError("Clearance was computed on another form")
+        registered = {r["id"]:r for r in prediction["rows"]}
+        schedule = []
+        for gid in reg["ids"]:
+            r = registered[gid]
+            sid = gid.split("__")[-1]
+            flat = read(a.targets/sid/"trace.json")["candidate_hems_mm"]
+            if any(abs(r["flat_mm"][arm] - v) > .01 for arm,v in flat.items()):
+                raise ValueError("Clearance and target cuts differ")
+            taper = np.clip((r["waist_mm"]-r["hem_height_mm"])/100,0,1)
+            if not taper or not r["body_section_mm"]:
+                raise ValueError("Body section outside the support intervention")
+            # Leave half a centimetre of room below the shorter material edge.
+            reduction = max(0., 1-(flat["undo"]-5)/r["body_section_mm"])/taper
+            percent = int(np.floor(100*(1-reduction)))
+            if percent <= 0:
+                raise ValueError("No positive scale can realize the requested clearance")
+            schedule.append((percent,gid))
+        if a.fixed_control:
+            schedule.extend((90,gid) for gid in reg["ids"] if (90,gid) not in schedule)
     save(a.out/"protocol.json", {"source":digest(Path(__file__)), "targets":digest(a.targets/"protocol.json"),
          "body":digest(a.body),"labels":digest(a.labels),"measurements":digest(a.measurements),
-         "forms":[100,80], "primary":"same target cut and material; round simulated hem to ten mm and choose closest flat candidate",
-         "intervention":"shrink horizontal coordinates 20 percent below waist minus 100mm, linear transition; arms and upper body fixed"})
+         "schedule":[list(pair) for pair in schedule],"clearance":digest(a.clearance) if a.clearance else None,
+         "primary":"same target cut and material; round simulated hem to ten mm and choose closest flat candidate",
+         "intervention":"scale horizontal coordinates below waist minus 100mm, linear transition; arms and upper body fixed"})
     rows = []
-    for percent in (100,80):
+    for percent in sorted({p for p,_ in schedule}, reverse=True):
         collider, measurements = form(a,percent)
-        for gid in reg["ids"]:
+        for gid in [g for p,g in schedule if p == percent]:
             sid = gid.split("__")[-1]
             base = a.targets/sid
             setup = SimpleNamespace(config=base/"material.yaml", texture=a.texture, system_dir=a.system_dir,
@@ -85,4 +110,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("targets","body","labels","measurements","texture","system-dir","out"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--clearance",type=Path,help="Choose each support scale from the pre-simulation body section and shorter flat hem")
+    p.add_argument("--fixed-control",action="store_true",help="Also simulate a fixed 90 percent form with adaptive selection")
     run(p.parse_args())
