@@ -8,7 +8,7 @@ from bound_outline_correspondence import panel_bounds
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from export_repair_spec import native_edges
-from fit_whole_sleeve_opening import whole_openings
+from fit_whole_sleeve_opening import opening, whole_openings
 from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
 from probe_program_cap_ambiguity import canonical
@@ -35,10 +35,32 @@ def case(args, gid, archived):
     raw = load_garmentcode(base)
     repair, _ = cad_outputs(base, arm, False, 1., "native")
     _, edit = cad_outputs(repair, arm, True, 1.1, "native")
+    length_evidence = None
+    measured = None
+    plain = native_spec(gid, folder, 1.)
+    if args.reference_reach:
+        name = "right_sleeve_f"
+        torso = {t[0] for s, t in caps}
+        fit = opening(raw, name, torso, arm)
+        if fit and any((q := opening(raw, n, torso, arm)) and q["clamped"] for n in sleeves):
+            ref = load_garmentcode(plain)
+            ref_fit = opening(ref, name, torso, arm)
+            if ref_fit:
+                # Only this one scalar passes from the native reference to the editor.
+                measured = int(round(abs(ref.panels[name].vertices[ref_fit["near"],0] - ref_fit["hem_x"])))
+                total = sum(raw.panels[name].edges[i].length() for i in fit["edges"])
+                plain_total = sum(raw.edge(fit["partners"][i]).length() for i in fit["edges"])
+                span = fit["span"] * plain_total / total
+                if arm > span:
+                    # At the drafting floor the measurement gives an upper bound.
+                    lo = 0. if measured <= 50.5 else (measured - .5 + fit["allowance"]) / (arm - span)
+                    hi = (measured + .5 + fit["allowance"]) / (arm - span)
+                    length_evidence = (lo, hi)
     rows = {}
     for task, prior, ratio in (("repair", repair, 1.), ("edit", edit, 1.1)):
-        q, _ = whole_openings(raw, load_garmentcode(prior), caps, arm, plain=True, factor=ratio)
-        target = native_spec(gid, folder, ratio)
+        q, _ = whole_openings(raw, load_garmentcode(prior), caps, arm, plain=True, factor=ratio,
+                              length_evidence=length_evidence, program_bounds=args.reference_reach or args.program_bounds)
+        target = plain if ratio == 1. else native_spec(gid, folder, ratio)
         ref = load_garmentcode(target)
         for method, spec in (("target", target), ("previous", prior), ("connected", native_edges(prior, q)[0])):
             if archived:
@@ -55,6 +77,7 @@ def case(args, gid, archived):
                 row["panels"] = bounds
                 row["certified_pass"] = bool(row["pass"] and max(v["upper_mm"] for v in bounds.values()) <= 3.)
     return {"id": gid, "release": digest(folder / filename), "release_to_source_sampled_mm": release_error,
+            "reference_reach_mm": measured, "length_fraction_interval": length_evidence,
             "verified_against_simulator_inputs": bool(archived), "rows": rows}
 
 
@@ -66,15 +89,18 @@ if __name__ == "__main__":
     parser.add_argument("--native-predecessor", action="store_true", help="Supply the original undamaged gathered cut")
     parser.add_argument("--program-source", action="store_true", help="Use the unchanged seeded redraft as the starting cut")
     parser.add_argument("--bound", action="store_true", help="Bound continuous parametric outline displacement to 0.001 mm")
+    parser.add_argument("--reference-reach", action="store_true", help="Give clamped openings one right-front longitudinal dimension from the plain reference")
+    parser.add_argument("--program-bounds", action="store_true", help="Constrain clamped sleeves by legal length fractions and observed cuff depth")
     args = parser.parse_args()
     ids = read(args.registration)["cases"]
     drapes = {read(d / "protocol.json")["id"]: d for d in args.drape}
-    if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids) or (drapes and (args.native_predecessor or args.program_source)):
+    if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids) or (drapes and any((args.native_predecessor, args.program_source, args.reference_reach, args.program_bounds))):
         raise ValueError("Invalid drape controls")
     save(args.out / "protocol.json", {"source": digest(Path(__file__)), "registration": digest(args.registration),
          "reference": "same staged 20% midpoint fault and supplied plain intent as the native drape transfer",
          "drapes": {k: digest(v / "protocol.json") for k, v in drapes.items()},
          "native_predecessor": args.native_predecessor, "program_source": args.program_source, "bound": args.bound,
+         "reference_reach": args.reference_reach, "program_bounds": args.program_bounds or args.reference_reach,
          "primary": "both complete outlines and cap lengths within 3mm, preserve target-valid joins, no proper sleeve-outline crossings",
          "intersection_test": "all four sleeve panels; subdivide curves at 0.1mm chord tolerance"})
     results = []

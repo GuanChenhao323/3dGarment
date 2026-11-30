@@ -82,7 +82,8 @@ def opening(raw, name, torso, arm):
                 fraction=k,sign=np.sign(xy[near,0]-origin))
 
 
-def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False, primary_only=False):
+def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False, primary_only=False,
+                   length_evidence=None, program_bounds=False):
     """Use unchanged paper and stitch topology. Fall back per unsupported panel."""
     torso = {t[0] for s,t in caps}
     fits = {s[0]:opening(raw,s[0],torso,arm) for s,t in caps}
@@ -109,6 +110,16 @@ def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floo
                 if other and not other["clamped"] and other["fraction"]<=high+1e-6:
                     low = high = min(high,other["fraction"])
                     break
+            if program_bounds:
+                # Published sleeve fraction range and the cuff's 70% length cap.
+                lo = max(low, .1, fit["allowance"] / (.7 * arm))
+                hi = min(high, 1.15)
+                if lo <= hi:
+                    low, high = lo, hi
+                if length_evidence is not None:
+                    lo, hi = max(low,length_evidence[0]), min(high,length_evidence[1])
+                    if lo <= hi:
+                        low, high = lo, hi
         lower,upper = sorted(max(50.,v*available-fit["allowance"]) for v in (low,high))
         reach = lower if keep_floor and fit["clamped"] else (lower+upper)/2
         near,top = fit["near"],fit["top"]
