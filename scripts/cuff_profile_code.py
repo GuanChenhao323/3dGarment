@@ -1,7 +1,8 @@
 """Quantize one authored inverse fullness for a known family of avatar wrist edits."""
 
-from test_cuff_wrist_memory import MIN_CHANGE
 import itertools
+
+from test_cuff_wrist_memory import MIN_CHANGE
 
 
 def width(z, profile, change=MIN_CHANGE):

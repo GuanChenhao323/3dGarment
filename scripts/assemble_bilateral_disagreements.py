@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import yaml
 from assemble_edited_cuffs import compare, sew
 from assets.bodies.body_params import BodyParameters
-from cuff_seam_placement import preserve_midpoints, shape_scores
+from cuff_seam_placement import carry_repair_placement, preserve_midpoints, shape_scores
 from edit_repaired_cuff_fullness import circumference, joints, redraft_spec
 from grade_after_bilateral_repair import band_edge_estimate, edit, repair_first
 from native_routing_edits import apply_moves, test_receipt
@@ -116,7 +116,7 @@ def study(a):
         "exported_width_error_mm",
         "archive_width_error_mm",
     ]
-    if a.placement_study:
+    if a.placement_study or a.repair_placement:
         fields.extend(("center_mm", "centered_mm"))
     with (
         paths[0].open() as fc,
@@ -201,16 +201,23 @@ def study(a):
                             )
                         output.flush()
                         continue
-                    variants = [("repeat", False), *((arm, False) for arm in arms)]
+                    variants = [("repeat", ""), *((arm, "") for arm in arms)]
                     if a.placement_study:
-                        variants.extend((arm, True) for arm in arms)
-                    for method, pinned in variants:
-                        label = f"{method}_midpoint" if pinned else method
+                        variants.extend((arm, "midpoint") for arm in arms)
+                    if a.repair_placement:
+                        variants.extend(
+                            (arm, placement)
+                            for arm in arms
+                            for placement in ("repair_anchor", "repair_gap")
+                        )
+                    for method, placement in variants:
+                        label = f"{method}_{placement}" if placement else method
                         errors = {}
                         if method == "repeat":
                             candidate = spec
                         else:
                             cut = raw
+                            repair_only = raw
                             for side, (top, low) in groups.items():
                                 cut, _ = repair_first(
                                     cut, top, low, wrist, estimates[method], method
@@ -229,6 +236,15 @@ def study(a):
                                 ):
                                     raise ValueError("Repair changed")
                                 if c != 1.0:
+                                    if placement in ("repair_anchor", "repair_gap"):
+                                        repair_only, _ = repair_first(
+                                            repair_only,
+                                            top,
+                                            low,
+                                            wrist,
+                                            estimates[method],
+                                            method,
+                                        )
                                     reference = futures[pos, side, c, method]
                                     cut, _ = edit(cut, top, low, max(wrist, w0 / c))
                                     truth = circumference(
@@ -242,8 +258,18 @@ def study(a):
                                         raise ValueError("Future width changed")
                                 errors[side] = err
                             candidate = apply_moves(receipt, raw, cut)[0]
-                            if pinned:
+                            if placement == "midpoint" or (placement and c == 1.0):
                                 candidate = preserve_midpoints(receipt, candidate)
+                            elif placement:
+                                repaired_spec = apply_moves(receipt, raw, repair_only)[
+                                    0
+                                ]
+                                candidate = carry_repair_placement(
+                                    receipt,
+                                    repaired_spec,
+                                    candidate,
+                                    placement == "repair_gap",
+                                )
                         try:
                             mesh = sew(candidate, tmp, scale)
                         except MESH_ERRORS as exc:
@@ -265,7 +291,7 @@ def study(a):
                             top, low = groups[side]
                             score = compare(mesh, goal, top, low)
                             del score["width_mae_mm"]
-                            if a.placement_study:
+                            if a.placement_study or a.repair_placement:
                                 score.update(shape_scores(mesh, goal, top))
                             width = abs(
                                 circumference(mesh[1], joints(mesh[1], side)[0], 1)
@@ -298,4 +324,5 @@ if __name__ == "__main__":
         default="four_measured",
     )
     p.add_argument("--placement-study", action="store_true")
+    p.add_argument("--repair-placement", action="store_true")
     study(p.parse_args())

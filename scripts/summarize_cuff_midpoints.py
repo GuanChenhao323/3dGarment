@@ -19,14 +19,16 @@ def index(folder):
     }
 
 
-def summarize(original, trial):
+def summarize(original, trial, placement):
     selection = json.loads((original / "selection.json").read_text())
     if json.loads((trial / "selection.json").read_text()) != selection:
         raise ValueError("Different assembly roster")
     old, new = index(original), index(trial)
     methods = ("two_predicted", "eight_measured")
-    expected = set(old) | {(*k[:3], k[3] + "_midpoint") for k in old if k[3] in methods}
-    if set(new) != expected:
+    expected = set(old) | {
+        (*k[:3], k[3] + "_" + placement) for k in old if k[3] in methods
+    }
+    if not expected.issubset(new):
         raise ValueError("Incomplete attachment experiment")
     pairs = []
     for k, baseline in old.items():
@@ -45,7 +47,7 @@ def summarize(original, trial):
                 raise ValueError("Frozen assembly replay changed")
         if k[3] not in methods:
             continue
-        pin = new[k[:3] + (k[3] + "_midpoint",)]
+        pin = new[k[:3] + (k[3] + "_" + placement,)]
         both = not fixed["failure"] and not pin["failure"]
         if (
             both
@@ -80,6 +82,7 @@ def summarize(original, trial):
                     for i in range(2)
                 ]
                 yield {
+                    "placement": placement,
                     "phase": phase,
                     "method": method,
                     "metric": metric,
@@ -87,9 +90,9 @@ def summarize(original, trial):
                     "paired": len(changes),
                     "designs": len(by_design),
                     "fixed_failure": sum(bool(f["failure"]) for f, p in cases),
-                    "midpoint_failure": sum(bool(p["failure"]) for f, p in cases),
+                    "adjusted_failure": sum(bool(p["failure"]) for f, p in cases),
                     "fixed_mm": scores[0],
-                    "midpoint_mm": scores[1],
+                    "adjusted_mm": scores[1],
                     "improved": sum(v < -1e-6 for v in changes),
                     "worsened": sum(v > 1e-6 for v in changes),
                 }
@@ -99,8 +102,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("original", "trial", "out"):
         p.add_argument(n, type=Path)
+    p.add_argument(
+        "--placement",
+        choices=("midpoint", "repair_anchor", "repair_gap"),
+        default="midpoint",
+    )
     a = p.parse_args()
-    rows = list(summarize(a.original, a.trial))
+    rows = list(summarize(a.original, a.trial, a.placement))
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]))
         w.writeheader()

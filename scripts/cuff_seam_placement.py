@@ -54,6 +54,26 @@ def preserve_midpoints(receipt, candidate):
     return out
 
 
+def carry_repair_placement(receipt, repaired, edited, follow_gap):
+    from place_graded_cuff import align_flounces, move_sleeves
+
+    anchored = preserve_midpoints(receipt, repaired)
+    out = deepcopy(edited)
+    base = repaired["pattern"]["panels"]
+    for name, panel in out["pattern"]["panels"].items():
+        panel["translation"] = deepcopy(
+            anchored["pattern"]["panels"][name]["translation"]
+        )
+        if (
+            edited["pattern"]["panels"][name]["translation"]
+            != base[name]["translation"]
+        ):
+            raise ValueError("Cut editor has already changed the native placement")
+    if follow_gap and edited != repaired:
+        return move_sleeves(anchored, align_flounces(anchored, out))
+    return out
+
+
 def arc_center(points):
     spans = np.linalg.norm(np.diff(points, axis=0), axis=1)
     return np.average((points[:-1] + points[1:]) / 2, weights=spans, axis=0)
