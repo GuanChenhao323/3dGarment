@@ -78,6 +78,25 @@ function loss(a,b) {
   }
   return costs.get(k)
 }
+if (process.argv[3]==='--coding-table') {
+  const entries=[...histories.values()], index=new Map(entries.map((h,i)=>[h.key,i]))
+  const candidates=bank.map(c=>({id:index.get(c.h.key),bit:c.bit,tape:c.source.tape}))
+  const losses=entries.map(a=>entries.map(b=>loss(a,b)))
+  // The author can select a code by looking up the drafting cell, before any later edit or damage.
+  const midpoints=[]
+  for (let step=20.5;step<80;step++) {
+    const c=cells.findIndex(c=>c.lo===step && c.hi===step)
+    const row=c>=0?c:cells.findIndex(c=>c.lo<step && step<c.hi)
+    assert.ok(row>=0)
+    const src=at(step), h=history([src.id,...menu.map(u=>at(step+u).id)])
+    assert.equal(index.get(h.key),candidates[row].id)
+    const points=candidates[row]
+    assert.equal(points.bit,bitFor(src.id,step))
+    midpoints.push({step,id:points.id,bit:points.bit,tape:src.tape})
+  }
+  console.log(JSON.stringify({scale,shape,menu,archive:hash(bytes),cells:candidates,losses,midpoints}))
+  process.exitCode=0
+} else {
 const decisions=new Map()
 function decode(visible,bit,reading,mode) {
   const key=[mode,mode==='two'?visible:'',bit,reading].join('/')
@@ -111,3 +130,4 @@ for (let step=20.5;step<80;step++) {
   }
 }
 console.log(JSON.stringify({scale,shape,menu,archive:hash(bytes),rows}))
+}
