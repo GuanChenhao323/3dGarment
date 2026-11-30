@@ -12,7 +12,7 @@ from resolve_sleeve_from_drape import save
 from sewable.eval.metrics import _scanline_mask
 from sewable.pipeline.body import SDFGrid
 from sewable.pipeline.mesh import GarmentMesh
-from sewable.pipeline.xpbd import XPBDConfig, simulate
+from sewable.pipeline.xpbd import XPBDConfig, build_constraints, simulate
 from test_sewn_skirt_area import MEASUREMENTS
 
 
@@ -93,6 +93,18 @@ def footprint(positions, hem):
             "hem_mm":float(np.linalg.norm(np.diff(points,axis=0),axis=1).sum())}
 
 
+def intersection_zones(mesh, positions, nodes):
+    from igl.copyleft.cgal import remesh_self_intersections
+    _,_,pairs,_,_=remesh_self_intersections(positions.astype(float),mesh.faces.astype(np.int64),detect_only=True)
+    left,right=mesh.faces[pairs[:,0]],mesh.faces[pairs[:,1]]
+    # Faces that meet topologically along a sewn interface share a logical node.
+    adjacent=(nodes[left][:,:,None]==nodes[right][:,None,:]).any(axis=(1,2))
+    pairs=pairs[~adjacent]
+    depth=-mesh.rest_2d[mesh.faces[pairs],1].mean(axis=(1,2))
+    return {"raw_pairs":len(adjacent),"nonadjacent_pairs":len(pairs),"waist_band_0_20":int(np.sum(depth<=20)),
+            "upper_20_190":int(np.sum((depth>20)&(depth<=190))),"below_hip":int(np.sum(depth>190))}
+
+
 def run(a):
     _,mass,bending,percent=next(x for x in MEASUREMENTS if x[0]==a.fabric)
     cfg=XPBDConfig(backend="warp",device="cpu",density_kg_m2=mass*.1,
@@ -108,10 +120,15 @@ def run(a):
     final=footprint(result.final,hem)
     # The target measurement enters only after simulation.
     expected=(62.*a.ratio)**2/(4*pi)*percent[a.ratio-2]/100
-    save(a.out/"result.json",{"source":"https://doi.org/10.11428/jhej1951.32.463","initial":initial,
+    report={"source":"https://doi.org/10.11428/jhej1951.32.463","initial":initial,
          "final":final,"measured_cm2":expected,"relative_area_error":(final["area_cm2"]-expected)/expected,
          "relative_hem_change":final["hem_mm"]/(620*a.ratio)-1,"run":result.summary(),
-         "last_moving_fraction":float(result.history["moving_fraction"][-1])})
+         "last_moving_fraction":float(result.history["moving_fraction"][-1])}
+    if a.geometry_audit:
+        nodes=build_constraints(mesh,cfg,pins).node
+        report["tria_initial"]=intersection_zones(mesh,mesh.x,nodes)
+        report["tria_final"]=intersection_zones(mesh,result.final,nodes)
+    save(a.out/"result.json",report)
 
 
 if __name__=="__main__":
@@ -122,5 +139,6 @@ if __name__=="__main__":
     p.add_argument("--spacing",type=float,default=25.)
     p.add_argument("--frames",type=int,default=360)
     p.add_argument("--time-cap",type=float,default=240.)
+    p.add_argument("--geometry-audit",action="store_true",help="Localize nonadjacent triangle intersections by distance from waist")
     p.add_argument("--out",type=Path,required=True)
     run(p.parse_args())
