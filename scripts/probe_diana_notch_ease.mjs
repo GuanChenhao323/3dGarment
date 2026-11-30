@@ -54,7 +54,7 @@ export function nativeSleeve(scale, ease, proportions = {}) {
       uniformMinusMarkedSleeveMm: arm.lower * capMm / armholeMm - onSleeve,
     }
   }
-  return { design, cap, pieces, measurements: { scale, ease, capMm, armholeMm, excessMm: capMm - armholeMm, notches: reg } }
+  return { cap, pieces, measurements: { scale, ease, capMm, armholeMm, excessMm: capMm - armholeMm, notches: reg } }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

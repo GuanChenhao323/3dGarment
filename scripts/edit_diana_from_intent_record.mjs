@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { heldOutShapes, nativeSleeve } from './probe_diana_notch_ease.mjs'
 import { cutSignature } from './test_diana_edit_identifiability.mjs'
+import { renderCut } from './render_diana_cut.mjs'
 
 const [mode, archivePath, text, format = 'json'] = process.argv.slice(2)
 if (!['save','edit'].includes(mode) || !archivePath || text === undefined ||
@@ -49,5 +50,6 @@ if (mode === 'save') {
   const center = rule.bins[state].center
   if (signature(center)!==cut) throw Error('Source-state representative has a different paper pattern')
   const edited = native(center+value)
-  console.log(format==='svg' ? edited.design.render() : cutSignature(edited.pieces))
+  const vector = cutSignature(edited.pieces)
+  console.log(format==='svg' ? renderCut(JSON.parse(vector)) : vector)
 }
