@@ -108,6 +108,14 @@ def condition(root, late=False):
                               | {(k,j) for k in ("targetA","targetB")}) <= valid
         result["valid_assemblies"] = len(valid)
         result["comparable_queries"] = sum(q["all_valid"] for q in rows)
+        if all((n,i) in valid for n in ("targetA","targetB") for i in seeds):
+            sides = np.asarray([r["sides"] for r in paired])
+            repeats = np.asarray([np.abs(values[n,i]["side"] - values[n,j]["side"])
+                                  for n in ("targetA","targetB") for i,j in combinations(seeds,2)])
+            result["separate_wrists"] = {"min_A_minus_B":sides.min(axis=0).tolist(),
+                                         "max_A_minus_B":sides.max(axis=0).tolist(),
+                                         "max_repeat":repeats.max(axis=0).tolist(),
+                                         "passes":(sides.max(axis=0) < -repeats.max(axis=0)).tolist()}
         if not late:
             result["extended_endpoint"] = condition(root, late=True)
     return result
