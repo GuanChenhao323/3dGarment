@@ -33,6 +33,18 @@ Use `--action-set gather-and-error` when all four sleeve-cap halves may have rec
 
 Adding `--staged-equality` includes a second way to reach equality. It first removes the suspected expansion, then fits the cap to the armhole. This can change the outline even when the two final sewing lengths agree. The result records the selected candidate in `action` and the corresponding keep, reduce or equality decision in `seam_action`. A fully cached comparison also takes `--staged-simulation`.
 
+## Preserving or reversing a native waistband grade
+
+At import, save a one-byte record from the native GarmentCode pattern. At receipt, provide the operation history and, for a mistaken substitution, the original avatar measurements. Use a new destination for each output.
+
+```sh
+sewable band-record source.json -o band.bin
+sewable band-receive received.json --operation authorized -o kept.json
+sewable band-receive received.json --operation substitution --record band.bin --body body.yaml -o restored.json
+```
+
+An authorized edit preserves the input bytes. For a substitution the receiver reconstructs the earlier height from its half-millimetre residue, uses a stored pivot bit for placement, and reads the attached skirt or trouser panels to recover the grade. Pair the record and avatar with the same design. The replay covers straight native bands, fixed panel correspondence and height changes up to 10 mm in either direction. The operation history comes from the caller.
+
 ## Layout
 | path | content |
 |---|---|

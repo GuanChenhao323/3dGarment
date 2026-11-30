@@ -1,0 +1,6 @@
+cohort,arm,garments,coordinate_bits,rectangle_bits,model_usable,broken,remaining,recovered,recovered_gathers,lost,lost_gathers,second_restored,second_restored_gathers,second_harmed,reversed_first_stage,harmed_originally_intact,second_harmed_gathers,moves,intact_gathers,residual_broken_equal,flagged_intact_gathers,flagged_intact_gathers_called_equal,missed_residual_equal,missed_residual_equal_called_gather,points,abs_mm,mae_mm
+original,stop,500,34520,946,500,1216,818,405,83,7,0,0,0,0,0,0,0,0,2032,648,,,,,138268,22895.245713487562,0.1655860048130266
+original,shape,500,34520,946,500,1216,818,406,83,7,0,1,0,0,0,0,0,1,2032,648,,,,,138268,22889.932065369703,0.16554757474881898
+original,equal,500,34520,946,500,1216,818,428,83,7,0,23,0,0,0,0,0,23,2032,648,1968,1968,0,0,138268,22301.932065369703,0.1612949638771784
+original,v2,500,34520,946,500,1216,818,431,86,7,0,26,3,0,0,0,0,26,2032,648,98,2,1,0,138268,22237.932065369703,0.1608320946666597
+original,declared,500,34520,946,500,1216,818,437,91,7,0,32,8,0,0,0,0,32,2032,648,7,0,0,0,138268,22081.932065369703,0.15970385096602036
