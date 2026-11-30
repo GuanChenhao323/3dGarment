@@ -6,7 +6,7 @@ from functools import partial
 from pathlib import Path
 
 from project_marked_rectangle import project_panels
-from test_seams_after_coordinate_repair import run
+
 from sewable.core.constraints import GATHER_MIN
 
 
@@ -59,6 +59,8 @@ def editors():
 
 
 if __name__ == "__main__":
+    from test_seams_after_coordinate_repair import run
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "cohort", choices=["broad", "original", "replication", "fresh", "fresh-broad"]
