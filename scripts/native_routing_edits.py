@@ -7,7 +7,7 @@ import numpy as np
 from check_native_edit_alternatives import frozen_geometry
 from export_repair_spec import native_edges
 from score_repair_geometry import samples
-from sewable.core.pattern import load_garmentcode
+from sewable.core.pattern import Pattern, load_garmentcode
 from sewable.gen.data import perturb_pattern
 from sewable.gen.schema import geometry_text
 
@@ -30,12 +30,23 @@ def changed_geometry(spec, pattern):
     return out, error
 
 
-def test_receipt(spec, clean_record, sparse_record):
+def test_receipt(spec, clean_record, sparse_record, *, replay_harvest=False):
     pristine = load_garmentcode(spec)
     raw, audit = perturb_pattern(pristine, sparse_record["meta"]["perturb_geometry"], sparse_record["id"])
     if audit["seam_errors"] != sparse_record["meta"]["perturb_geometry"]["seam_errors"]:
         raise ValueError("Native fixture replay differs from archived injection")
-    for pat, row in ((pristine, clean_record), (raw, sparse_record)):
+    reference_clean, reference_raw = pristine, raw
+    if replay_harvest:
+        reference_clean = Pattern.from_json(pristine.to_json())
+        reference_raw, stored_audit = perturb_pattern(
+            reference_clean, sparse_record["meta"]["perturb_geometry"], sparse_record["id"]
+        )
+        if stored_audit != audit:
+            raise ValueError("Harvest and native injections differ")
+        for full, stored in ((pristine,reference_clean),(raw,reference_raw)):
+            if np.max(np.linalg.norm(samples(full)-samples(stored),axis=1))>0.001:
+                raise ValueError("Harvest round trip differs by more than one micron")
+    for pat, row in ((reference_clean, clean_record), (reference_raw, sparse_record)):
         encoded = json.loads(geometry_text(pat, stitch_lengths=True, include_roles=False))
         saved = json.loads(row["geometry_text"])
         if any(encoded[k] != saved[k] for k in ("panels", "stitches")):

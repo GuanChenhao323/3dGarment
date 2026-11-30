@@ -65,7 +65,8 @@ def compare(actual, goal, encoded, graph):
     scale = 1000 / goal["properties"]["units_in_meter"]
     for name in actual["pattern"]["panels"]:
         p, q = [s["pattern"]["panels"][name] for s in (actual, goal)]
-        if not np.allclose(p["rotation"], q["rotation"], rtol=0, atol=1e-8):
+        rotation_delta = (np.subtract(p["rotation"], q["rotation"]) + 180) % 360 - 180
+        if not np.allclose(rotation_delta, 0, rtol=0, atol=1e-8):
             raise ValueError("Panel rotation changed")
         place.append(
             scale * np.linalg.norm(np.subtract(p["translation"], q["translation"]))
@@ -149,27 +150,28 @@ def run(args):
                         (folder / (sid + "_specification.json")).read_text()
                     )
                     base_draft = draft(design, body, sid, 0)
-                    source_kind = "release"
-                    try:
-                        received = test_receipt(spec, cr, dr)
-                    except ValueError as release_error:
+                    errors = {}
+                    for source_kind, candidate, harvest in (
+                        ("release", spec, False),
+                        ("release_harvest", spec, True),
+                        ("redraft", base_draft, False),
+                        ("redraft_harvest", base_draft, True),
+                    ):
                         try:
-                            received = test_receipt(base_draft, cr, dr)
-                        except ValueError as draft_error:
-                            roster[(view, "receipt_unmatched")] += 1
-                            cases.write(
-                                json.dumps(
-                                    dict(
-                                        id=rid,
-                                        release_error=str(release_error),
-                                        draft_error=str(draft_error),
-                                    )
-                                )
-                                + "\n"
+                            received = test_receipt(
+                                candidate, cr, dr, replay_harvest=harvest
                             )
+                        except ValueError as exc:
+                            errors[source_kind] = str(exc)
                             continue
-                        spec = base_draft
-                        source_kind = "redraft"
+                        spec = candidate
+                        break
+                    else:
+                        roster[(view, "receipt_unmatched")] += 1
+                        cases.write(
+                            json.dumps(dict(id=rid, input_errors=errors)) + "\n"
+                        )
+                        continue
                     observed = text_to_pattern(
                         dp[i]["text"], geometry_text=dr["geometry_text"]
                     )[0]
