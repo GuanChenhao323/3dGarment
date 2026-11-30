@@ -104,6 +104,10 @@ def run(a):
             protocol.update(primary="recover native boundary, cap and guarded joins on clean and six hidden-amount faults",
                             contrast="subdivision estimator versus retaining input, fixed 20 percent and supplied amount",
                             secondary="recover the unknown factor within 0.02 across both placements and three magnitudes")
+        if a.reserve_block == 8:
+            protocol.update(primary="both repair and 10 percent edit within 3mm of native outlines and cap lengths, retain guarded joins, no proper sleeve crossings",
+                            contrast="four primary-interface editor versus connected-opening editor; supplied plain intent and same staged 20 percent midpoint predecessor",
+                            secondary="paired gains and losses and any proper sleeve boundary crossings on either operation")
         if a.reserve_block == 6:
             protocol.update(primary="all three histories recover the native plain cut, cap lengths and protected joins",
                             contrast="fraction of the opening assigned to each stitch versus flat predecessor ranking; same two exported cuts",
@@ -121,5 +125,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--exclude", required=True, nargs="+", type=Path)
     parser.add_argument("--reserve-validation", type=Path)
-    parser.add_argument("--reserve-block", type=int, choices=(1,2,3,4,5,6,7), default=1)
+    parser.add_argument("--reserve-block", type=int, choices=range(1,9), default=1)
     run(parser.parse_args())
