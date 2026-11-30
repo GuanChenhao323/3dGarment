@@ -71,9 +71,9 @@ def run(a):
     save(a.out/"protocol.json", {"ids": ids, "source": digest(Path(__file__)), "camera": digest(a.camera_protocol),
          "renderer": digest(Path(__file__).with_name("test_visible_skirt_actions.py")),
          "study": digest(a.study/"protocol.json"), "targets": digest(a.targets/"protocol.json"),
-         "measurement": "unquantized registered frontal person depth; median of 5x5 pixels; target shift up to one pixel on each axis",
+         "yaw": a.yaw, "measurement": "unquantized registered person depth; median of 5x5 pixels; target shift up to one pixel on each axis",
          "selection": "36-52 percent of avatar image height; maximize worst-reference interval gap; compare maximum nominal separation"})
-    scene, _, _ = calibrated_scene(a.body, a.config, 0)
+    scene, _, _ = calibrated_scene(a.body, a.config, a.yaw)
     os.environ["PYOPENGL_PLATFORM"] = "osmesa"
     renderer = pyrender.OffscreenRenderer(*yaml.safe_load(a.config.read_text())["render"]["config"]["resolution"])
     try:
@@ -120,4 +120,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("body","config","camera-protocol","study","targets","out"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--yaw",type=int,choices=(0,90,180,270),default=0)
     run(p.parse_args())
