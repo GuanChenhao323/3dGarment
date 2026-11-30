@@ -5,7 +5,7 @@ from pathlib import Path
 
 import ipctk
 import numpy as np
-from scipy.sparse import coo_matrix, diags, vstack
+from scipy.sparse import coo_matrix, diags, eye, triu, vstack
 from scipy.sparse.linalg import spsolve
 
 from diana_ccd import SewnStep
@@ -22,7 +22,46 @@ def jacobian(ids, gradients, n):
                       shape=(m, 3*n)).tocsr()
 
 
-def solve(mesh, pins, wrist, start, contact):
+def contact_step(guard, x, hessian, gradient, free):
+    import osqp
+    contacts = ipctk.NormalCollisions()
+    contacts.build(guard.collision_mesh, x, .002)
+    ids, normals, limits = [], [], []
+    for group in (contacts.vv_collisions, contacts.ev_collisions, contacts.ee_collisions, contacts.fv_collisions):
+        for stencil in group:
+            nodes = np.asarray(stencil.vertex_ids(guard.edges, guard.triangles))
+            active = nodes >= 0
+            xyz = x[nodes[active]].ravel()
+            distance = np.sqrt(stencil.compute_distance(xyz))
+            if distance <= 1e-14:
+                continue
+            g = np.zeros((4,3))
+            g[active] = stencil.compute_distance_gradient(xyz).reshape(-1,3)/(2*distance)
+            ids.append(np.maximum(nodes, 0))
+            normals.append(g)
+            limits.append(min(0., .2-1000*distance))
+    count = len(gradient)
+    mat = eye(count, format="csc")
+    if ids:
+        mat = vstack([jacobian(np.array(ids), np.array(normals), len(x))[:,free], mat], format="csc")
+    lower = np.r_[limits, np.full(count, -5.)]
+    upper = np.r_[np.full(len(limits), np.inf), np.full(count, 5.)]
+    model = osqp.OSQP()
+    model.setup(P=triu(hessian*1e-6, format="csc"), q=.001*gradient, A=mat, l=lower, u=upper,
+                eps_abs=1e-5, eps_rel=1e-5, max_iter=4000, time_limit=30, verbose=False)
+    solution = model.solve(raise_error=False)
+    meta = dict(qp_status=solution.info.status, qp_iterations=solution.info.iter, contacts=len(ids))
+    if solution.x is None:
+        return None, meta
+    projected = mat @ solution.x
+    violation = float(max(np.max(lower-projected), np.max(projected-upper), 0))
+    meta["violation_mm"] = violation
+    if solution.info.status_val not in (1,2) or violation > .0001:
+        return None, meta
+    return .001*solution.x, meta
+
+
+def solve(mesh, pins, wrist, start, contact, use_qp=False):
     cs = build_constraints(mesh, XPBDConfig(), pins)
     reps, weld = np.unique(cs.node, return_inverse=True)
     x = start[reps].copy()
@@ -70,12 +109,21 @@ def solve(mesh, pins, wrist, start, contact):
         if i == 50:
             break
         step = np.zeros_like(x)
-        step.ravel()[free] = spsolve((j.T @ j + shift).tocsc(), -gradient)
+        hessian = (j.T @ j + shift).tocsc()
+        if use_qp:
+            direction, meta = contact_step(guard, x, hessian, gradient, free)
+            item.update(meta)
+            if direction is None:
+                stop = "qp_incomplete"
+                break
+            step.ravel()[free] = direction
+        else:
+            step.ravel()[free] = spsolve(hessian, -gradient)
         if np.max(np.linalg.norm(step,axis=1)) < 1e-9:
             stop = "small_unconstrained_step"
             break
         step *= min(1., .005/np.max(np.linalg.norm(step,axis=1)))
-        if guard:
+        if guard and not use_qp:
             step = guard.resolve_normals(x, step)
             step *= min(1., .005/max(np.max(np.linalg.norm(step,axis=1)),1e-25))
         np.testing.assert_allclose(step[fixed], 0, atol=1e-12)
@@ -98,7 +146,7 @@ def solve(mesh, pins, wrist, start, contact):
     return x[weld], dict(stop=stop, history=history)
 
 
-def run(root):
+def run(root, use_qp=False):
     calib = {}
     for spacing in (20,10):
         mesh, pins, hem = strip(spacing)
@@ -108,15 +156,20 @@ def run(root):
         drop = 1000*(cs.x0[hem,1]-x[hem,1]).mean()
         np.testing.assert_allclose(drop, ref, atol=.001, rtol=0)
         calib[spacing] = dict(reference_mm=ref, global_mm=drop, stop=trace["stop"])
-    out = root/"global-equilibrium-pilot"
+    pilot = root/"global-equilibrium-pilot"
+    out = root/"global-equilibrium-qp" if use_qp else pilot
     out.mkdir(exist_ok=True)
     (out/"calibration.json").write_text(json.dumps(calib))
     factory, pins, _, wrist = assemble(json.loads((root/"input.json").read_text()),1)
     for name in ("targetA", "targetB"):
-        with np.load(root/"free-ccd-local"/f"{name}-101.npz") as z:
-            assert json.loads(str(z["row"]))["outcome"] == "static"
+        path = pilot/f"{name}.npz" if use_qp else root/"free-ccd-local"/f"{name}-101.npz"
+        with np.load(path) as z:
+            if use_qp:
+                assert json.loads(str(z["trace"]))["stop"] == "no_feasible_descent"
+            else:
+                assert json.loads(str(z["row"]))["outcome"] == "static"
             start = z["xyz"].astype(float)/1000
-        x, trace = solve(factory(name), pins["free"], wrist, start, True)
+        x, trace = solve(factory(name), pins["free"], wrist, start, True, use_qp)
         np.savez_compressed(out/f"{name}.npz", xyz=1000*x, trace=json.dumps(trace))
         print(name, trace["stop"], trace["history"][-1], flush=True)
 
@@ -124,5 +177,7 @@ def run(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
+    p.add_argument("--contact-qp", action="store_true")
     ipctk.set_num_threads(2)
-    run(p.parse_args().root)
+    args = p.parse_args()
+    run(args.root, args.contact_qp)
