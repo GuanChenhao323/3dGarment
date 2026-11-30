@@ -9,6 +9,15 @@ import sys
 import numpy as np
 
 
+def cuff_error_radius(query, target, alternative):
+    """Largest uniform independent height error preserving the strict nearest target."""
+    separation = alternative - target
+    margin = np.sign(separation) * ((target + alternative) / 2 - query)
+    if margin <= 0:
+        return 0.
+    return float(min(abs(separation) / 2, margin / 2))
+
+
 def summary(parent):
     for body,mode,closed in product(["0.96-narrowArm","1.04-deepChest"],["fixed","free"],[False,True]):
         folder=parent/body/(mode+("-closed" if closed else ""))
@@ -75,6 +84,8 @@ def condition(root, late=False):
                 v=values[n,i];alt=values["target"+other,j]
                 row[method]["height_hit"]=bool(row[method]["height"]<abs(v["height"]-alt["height"]))
                 row[method]["surface_hit"]=bool(row[method]["surface"]<np.linalg.norm(v["surface"]-alt["surface"],axis=-1).mean())
+                if "contact" in meta:
+                    row[method]["cuff_radius_mm"] = cuff_error_radius(v["height"],target["height"],alt["height"])
             rows.append(row)
     result = {"protocol":meta,"native_cross_seed":paired,"native_within_seed_pairs_mm":within,
             "passes_registered_height":bool(max(r["cuff"] for r in paired)<-max(within)),
