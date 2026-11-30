@@ -22,7 +22,7 @@ def fit_rectangle(xy):
     return fitted if is_rectangle(fitted) else None
 
 
-def project_panels(received, decisions, marks, *, shape_only=False, factor_guard=None):
+def project_panels(received, decisions, marks, *, shape_only=False, factor_guard=None, resize=None):
     out = received.copy()
     accepted = []
     for name in sorted(marks):
@@ -45,6 +45,10 @@ def project_panels(received, decisions, marks, *, shape_only=False, factor_guard
         targets = {k for k in local if decisions[k][1] and before[k] > 3}
         if not shape_only and not targets:
             continue
+        if resize is not None:
+            fitted = resize(out, name, fitted, local, before, targets)
+            if fitted is None or np.linalg.norm(fitted - xy, axis=1).max() > 10 + 1e-8:
+                continue
         guard = factor_guard(out, local) if factor_guard else None
         panel.vertices[cycle] = fitted
         panel.sync_edges()
