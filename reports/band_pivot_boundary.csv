@@ -1,0 +1,4 @@
+arm,design_pairs,min_target_placement_gap_mm,max_target_outline_gap_mm,incompatible_3mm,low_within_3mm,high_within_3mm,both_within_halfmm,both_within_3mm,max_error_mm,max_translation_aligned_target_gap_mm,max_translation_aligned_action_error_mm,aligned_both_within_halfmm
+height_only,53,10.0,0.2562493623751525,53,0,53,0,0,10.000080204767777,0.20487829949221145,0.10243972718956043,53
+height_parity,53,10.0,0.2562493623751525,53,53,53,53,53,0.12812652790615595,0.20487829949221145,0.10243972718956187,53
+swapped_parity,53,10.0,0.2562493623751525,53,0,0,0,0,10.000080204767777,0.20487829949221145,0.10243972718956043,53
