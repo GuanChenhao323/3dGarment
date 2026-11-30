@@ -10,7 +10,7 @@ import ipctk
 import numpy as np
 
 from drape_diana_bodice import assemble
-from sewable.pipeline.xpbd import XPBDConfig, build_constraints, closed_seam_groups
+from sewable.pipeline.xpbd import XPBDConfig, build_constraints, closed_seam_groups, settle_frame
 from sewable.pipeline.xpbd_warp import simulate_warp
 
 
@@ -132,6 +132,7 @@ def run(root, local, paired_seed=None):
     names = ("targetA", "targetB")
     if paired_seed is not None:
         local = True
+        cfg.stop_at_static = False
         names = ("targetA", "targetB", "decodedA", "decodedB", "geometryOnly", "source")
         source = build_constraints(factory("source"), cfg, pins["free"])
         outdir = root / "free-ccd-local"
@@ -152,14 +153,23 @@ def run(root, local, paired_seed=None):
             mesh = factory(name)
             guard = SewnStep(mesh, mode, source)
             outcome = None
+            primary = None
+            primary_frame = None
+            consecutive = 0
             def observe(frame, x, info):
-                nonlocal outcome
+                nonlocal outcome, primary, primary_frame, consecutive
                 if guard.intersections(guard.last):
                     outcome = "intersection"
                 recent = guard.steps[-30:]
                 if outcome is None and len(recent) == 30 and all(
                         requested > .1 and moved < .001 for _, requested, moved in recent):
                     outcome = "blocked"
+                if paired_seed is not None and frame >= settle_frame(cfg):
+                    consecutive = consecutive + 1 if info["moving_fraction"] < cfg.static_fraction else 0
+                    if consecutive == cfg.static_consecutive and primary is None:
+                        primary, primary_frame = x.copy(), frame
+                    if outcome is None and primary_frame is not None and frame == primary_frame + 60:
+                        outcome = "static"
                 return outcome is not None
 
             sim = simulate_warp(mesh, None, cfg, pinned=pins["free"], callback=observe, step_filter=guard)
@@ -173,12 +183,16 @@ def run(root, local, paired_seed=None):
                        max_seam_mm=max(sim.seam_alignment_max_mm), runtime_s=sim.runtime_s)
             rows.append(row)
             if paired_seed is not None:
-                x = sim.final
+                x = primary if primary is not None else sim.final
+                row["registered_static_frame"] = primary_frame
+                row["extra_frames"] = sim.frames_simulated - 1 - primary_frame if primary_frame is not None else 0
+                row["extra_cuff_drift_mm"] = float((sim.final[wrist] - x[wrist])[:, :, 1].mean())
                 np.testing.assert_allclose(x[pins["free"]], mesh.x[pins["free"]], rtol=0, atol=.001)
                 with NamedTemporaryFile(dir=outdir, delete=False) as f:
                     tmp = Path(f.name)
                     try:
                         np.savez_compressed(f, xyz=x, cuff=x[wrist].mean(axis=1), cap=x[cap].mean(axis=1),
+                                            late_cuff=sim.final[wrist].mean(axis=1), late_xyz=sim.final,
                                             frames=sim.frames_simulated, settled=row["outcome"] == "static",
                                             gaps=sim.seam_alignment_max_mm, crossings=sim.penetration["self_intersecting_edges"],
                                             start=sha256(guard.initial.tobytes()).hexdigest(), row=json.dumps(row))
