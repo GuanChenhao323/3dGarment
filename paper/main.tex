@@ -667,6 +667,25 @@ On 128 disjoint designs with sparse damage, the compact record reduced false ala
 
 We then moved actual endpoints on the same 128 patterns, capping displacement at 10\,mm. With v2 alone, 29 broken seams passed after repair and 31 previously valid seams failed. The compact record yielded 42 repairs and 21 new failures. The additional 13 recoveries came from 12 designs (paired 95\% interval in counts $[6,21]$); the interval for the change in new failures was $[-24,2]$. Mean outline error over 34,604 sampled positions was 0.250\,mm for the untouched input, 0.298\,mm for v2 and 0.295\,mm for the compact record. In the first garment where the record gained both a repair and a new failure, the torso edge had shortened by 4.857\,mm while the long sleeve edge retained its length. Moving the long edge reduced the gather residual from 4.272 to 0.622\,mm but raised the residual on an adjacent equal seam from 1.133 to 4.273\,mm. Both detectors had correctly left the adjacent seam unflagged. This failure identifies the choice of moving edge as a separate problem from detecting the damaged join.
 
+\paragraph{Choosing the moving endpoint.}
+We held the detected gather and 10\,mm movement budget fixed. At each candidate endpoint we tested the sewing residuals of incident joins. A move had to improve its target, keep previously passing predicted joins within tolerance, and avoid increasing the total local excess beyond tolerance. We tried admissible endpoints in order of increasing movement. Table~\ref{tab:memoryroute} separates the design used to identify the failure from the two evaluation sets by excluding it. On the 500-pattern set, the change in recoveries from the fixed endpoint to the guarded choice among four endpoints had a paired 95\% interval of $[-12,19]$. The change in new failures had interval $[-86,-48]$. Even with the guard, 250 initially unchanged vertices moved on those garments, compared with 68 vertices that had changed in the input.
+
+\begin{table}[t]
+\centering
+\caption{Actual endpoint repairs on sparse inputs. Each entry counts previously broken joins that pass after repair and previously passing joins that fail. All but the first row use the same three-bit record per stitch.}
+\label{tab:memoryroute}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr@{\hspace{1em}}rr}\toprule
+&\multicolumn{2}{c}{127 designs}&\multicolumn{2}{c}{500 designs}\\
+Moving endpoint & Repaired & Lost & Repaired & Lost\\\midrule
+Four, guarded (v2) &34&15&147&49\\
+Long-side end &41&20&170&87\\
+Long-side end, guarded &28&1&126&17\\
+Least motion of four &44&13&165&65\\
+Four, guarded &48&1&174&20\\\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Discussion}
 The examples separate two reasons why sewing intent can be lost. Damage can make different garments share a paper pattern. In that case a draped observation near the affected join can select between repairs, provided the candidate drapes are valid and separated at the precision of the observation. A drafting program can also map several nominal settings to the very same pristine curves and notches. An observation of those curves cannot recover which setting to edit. A source file can preserve this distinction by carrying a comparison of nominal settings alongside the geometry. The amount of information required depends on the future edit, the construction family and the error tolerance. Published measurements on sewn skirts and muslin coupons test the forward link from cut to drape. A paired sewing trial of the selected repairs remains open.
 
