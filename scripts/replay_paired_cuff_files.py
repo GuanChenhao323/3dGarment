@@ -18,7 +18,7 @@ from test_cuff_wrist_memory import dimensions, roster
 from test_hidden_sleeve_length import solver_hash
 
 
-def replay(dirs, sid, output, probe_calibration=False):
+def replay(dirs, sid, output, probe_calibration=False, policy="uniform-response"):
     cfgs = [
         yaml.safe_load((d / (sid + "_design_params.yaml")).read_text())["design"]
         for d in dirs
@@ -63,7 +63,7 @@ def replay(dirs, sid, output, probe_calibration=False):
             if probe_calibration:
                 response = io.StringIO()
                 with redirect_stdout(response):
-                    command(["probe", *shared])
+                    command(["probe", *shared, "--policy", policy])
                 request = json.loads(response.getvalue())
                 b, change = request["body"], request["change"]
                 if b not in (0, 1) or change != MIN_CHANGE:
@@ -75,6 +75,8 @@ def replay(dirs, sid, output, probe_calibration=False):
                     [
                         "record",
                         *shared,
+                        "--policy",
+                        policy,
                         "--calibration",
                         str(calibration),
                         "-o",
@@ -82,6 +84,16 @@ def replay(dirs, sid, output, probe_calibration=False):
                     ]
                 )
                 calibration.unlink()
+                if policy == "first-release":
+                    oracle = tmp / "audit-only.bin"
+                    command(
+                        ["record", *shared, "--fullness", str(1 / z), "-o", str(oracle)]
+                    )
+                    if packet.read_bytes() != oracle.read_bytes():
+                        raise ValueError(
+                            "Single native probe disagrees with the authored symbol"
+                        )
+                    oracle.unlink()
             else:
                 command(
                     ["record", *shared, "--fullness", str(1 / z), "-o", str(packet)]
@@ -129,6 +141,11 @@ if __name__ == "__main__":
     for n in ("root", "assembly", "fresh", "data", "out"):
         p.add_argument(n, type=Path)
     p.add_argument("--probe-calibration", action="store_true")
+    p.add_argument(
+        "--policy",
+        choices=("uniform-response", "first-release"),
+        default="uniform-response",
+    )
     a = p.parse_args()
     a.out.mkdir(exist_ok=False, parents=True)
     with (a.out / "scores.csv").open("x", newline="") as f:
@@ -143,6 +160,7 @@ if __name__ == "__main__":
                     sid,
                     a.out,
                     probe_calibration=a.probe_calibration,
+                    policy=a.policy,
                 )
                 if not rows:
                     continue

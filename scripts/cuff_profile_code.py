@@ -87,6 +87,16 @@ def best_probe(lo, hi, profiles, bits):
     return min(candidates, key=lambda candidate: domain_error(candidate[1], profiles))
 
 
+def probe_codebook(lo, hi, profiles, bits, policy):
+    if policy == "uniform-response":
+        return best_probe(lo, hi, profiles, bits)
+    if policy != "first-release":
+        raise ValueError("Unknown calibration policy")
+    # At the earliest release threshold all other supported cuffs are still flat.
+    body = min(range(len(profiles)), key=lambda i: profiles[i][1] / profiles[i][0])
+    return body, codebook(lo, hi, profiles, bits, "joint")
+
+
 def encode_response(value, cells, profile):
     first, last = width(cells[0][0], profile), width(cells[-1][2], profile)
     if not first - 1e-5 <= value <= last + 1e-5:

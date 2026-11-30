@@ -8,10 +8,10 @@ from pathlib import Path
 
 from cuff_profile_code import (
     MIN_CHANGE,
-    best_probe,
     codebook,
     encode,
     encode_response,
+    probe_codebook,
     width,
 )
 from receive_cuff_grade import calibration_width, write_width
@@ -52,6 +52,12 @@ def main(argv=None):
         s.add_argument("drawings", nargs=2, type=Path)
         s.add_argument("--wrists-mm", nargs=2, type=float, required=True)
         s.add_argument("--fullness-range", nargs=2, type=float, required=True)
+        if name in ("probe", "record"):
+            s.add_argument(
+                "--policy",
+                choices=("uniform-response", "first-release"),
+                default="uniform-response",
+            )
         if name == "probe":
             continue
         s.add_argument("-o", type=Path, required=True)
@@ -68,16 +74,16 @@ def main(argv=None):
     drawings = [json.loads(path.read_bytes()) for path in a.drawings]
     profiles, lo, hi, tag = context(drawings, a.wrists_mm, a.fullness_range)
     if a.mode == "probe":
-        body, _ = best_probe(lo, hi, profiles, 2)
+        body, _ = probe_codebook(lo, hi, profiles, 2, a.policy)
         print(json.dumps({"body": body, "change": MIN_CHANGE}))
         return
     if a.mode == "record":
         if a.calibration is not None:
-            b, cells = best_probe(lo, hi, profiles, 2)
+            b, cells = probe_codebook(lo, hi, profiles, 2, a.policy)
             observed = calibration_width(
                 drawings[b], json.loads(a.calibration.read_bytes()), a.wrists_mm[b]
             )
-            prefix = 0x98
+            prefix = 0x94 if a.policy == "first-release" else 0x98
             symbol = encode_response(observed, cells, profiles[b])
         else:
             if not math.isfinite(a.fullness) or a.fullness <= 0:
@@ -95,7 +101,7 @@ def main(argv=None):
         ):
             raise ValueError("Wrong record or pair of native drawings")
         if packet[0] & 0xFC == 0x98:
-            _, cells = best_probe(lo, hi, profiles, 2)
+            _, cells = probe_codebook(lo, hi, profiles, 2, "uniform-response")
         else:
             cells = codebook(lo, hi, profiles, 2, "joint")
         if packet[0] & 3 >= len(cells):
