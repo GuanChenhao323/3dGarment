@@ -1,0 +1,3 @@
+cohort,policy,designs,rejected_records,record_bytes,payload_bits,repaired_in_memory,repaired_on_disk,damaged_in_memory,damaged_on_disk,pass_to_fail_on_write,fail_to_pass_on_write,max_roundtrip_mm
+broad,routed,500,1,14609,35466,156,156,10,10,0,0,6.768197366397066e-05
+broad,fit,500,1,14609,35466,211,211,8,8,0,0,0
