@@ -33,7 +33,7 @@ class CircularStand:
         return SDFGrid(origin,step,self.sdf(xyz.reshape(-1,3)).reshape(xyz.shape[:3]))
 
 
-def make_mesh(ratio, folds, spacing):
+def make_mesh(ratio, folds, spacing, init_depth=100.):
     panels=2 if ratio==2 else 3
     width=620.*ratio/panels
     nx=int(np.ceil(width/spacing))
@@ -61,7 +61,7 @@ def make_mesh(ratio, folds, spacing):
             xy=np.column_stack([r*np.cos(theta),r*np.sin(theta)])
             s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(xy,axis=0),axis=1))]
             return xy,s
-        circumference=620*(1+(ratio-1)*min(1.,depth/100))
+        circumference=620*(1+(ratio-1)*min(1.,depth/init_depth))
         amplitude=brentq(lambda amp:ring(amp)[1][-1]-circumference,0,200) if circumference>ring(0)[1][-1] else 0.
         xy,s=ring(amplitude)
         xpos,zpos=[np.interp(fractions*s[-1],s,coord) for coord in xy.T]
@@ -109,12 +109,13 @@ def run(a):
     _,mass,bending,percent=next(x for x in MEASUREMENTS if x[0]==a.fabric)
     cfg=XPBDConfig(backend="warp",device="cpu",density_kg_m2=mass*.1,
                    bend_compliance=1/(bending*9.80665e-5),frame_cap=a.frames,time_cap_s=a.time_cap,
-                   substeps=10,damping=4.,self_thickness_mm=1.,zero_gravity_frames=5,
+                   substeps=a.substeps,damping=4.,self_thickness_mm=1.,zero_gravity_frames=5,
                    gravity_ramp_frames=20,record_every=60)
     save(a.out/"protocol.json",{"source":digest(Path(__file__)),"fabric":a.fabric,"ratio":a.ratio,"folds":a.folds,
-         "spacing_mm":a.spacing,"config":cfg.to_dict(),"stand":"620mm waist, 900mm hip at 190mm below waist, ideal circular sections",
+         "spacing_mm":a.spacing,"initial_transition_mm":a.init_depth,"config":cfg.to_dict(),
+         "stand":"620mm waist, 900mm hip at 190mm below waist, ideal circular sections",
          "unmeasured":"actual mannequin surface, fold initialization, stretching/shear, friction, and seam-band material uptake"})
-    mesh,pins,hem=make_mesh(a.ratio,a.folds,a.spacing)
+    mesh,pins,hem=make_mesh(a.ratio,a.folds,a.spacing,a.init_depth)
     initial=footprint(mesh.x,hem)
     result=simulate(mesh,CircularStand(),cfg,pinned=pins)
     final=footprint(result.final,hem)
@@ -138,6 +139,8 @@ if __name__=="__main__":
     p.add_argument("--folds",type=int,default=12)
     p.add_argument("--spacing",type=float,default=25.)
     p.add_argument("--frames",type=int,default=360)
+    p.add_argument("--substeps",type=int,default=10)
+    p.add_argument("--init-depth",type=float,default=100.,help="Distance below waist where the initial contour reaches its full material length")
     p.add_argument("--time-cap",type=float,default=240.)
     p.add_argument("--geometry-audit",action="store_true",help="Localize nonadjacent triangle intersections by distance from waist")
     p.add_argument("--out",type=Path,required=True)
