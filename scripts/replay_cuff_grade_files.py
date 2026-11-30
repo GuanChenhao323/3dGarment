@@ -11,7 +11,8 @@ import numpy as np
 import yaml
 from assets.bodies.body_params import BodyParameters
 from edit_repaired_cuff_fullness import joints, outline, redraft_spec
-from measure_cuff_placement import compare_placements
+from measure_cuff_placement import compare_placements, coords
+from place_graded_cuff import align_flounces, move_sleeves
 from receive_cuff_grade import main as command
 from test_cuff_wrist_memory import MIN_CHANGE, dimensions, roster
 from test_hidden_sleeve_length import solver_hash
@@ -19,7 +20,42 @@ from test_hidden_sleeve_length import solver_hash
 from sewable.core.pattern import load_garmentcode
 
 
-def verify(folder, sid, workspace):
+def full_placement_scores(source, actual, goal):
+    relative = align_flounces(source, actual)
+    moved = move_sleeves(source, relative)
+    scores = {}
+    for arm, spec in (
+        ("frozen", actual),
+        ("relative", relative),
+        ("sleeve_gap", moved),
+    ):
+        for frame, axes in (("draft", "XYZ"), ("mesh", "xyz")):
+            errors = {"band": 0.0, "flounce": 0.0, "sleeve": 0.0, "other": 0.0}
+            for name, p in spec["pattern"]["panels"].items():
+                q = goal["pattern"]["panels"][name]
+                delta = coords(p, axes) - coords(q, axes)
+                k = (
+                    "flounce"
+                    if "_cuff_skirt_" in name
+                    else "band"
+                    if "_cuff_" in name
+                    else "sleeve"
+                    if "_sleeve_" in name
+                    else "other"
+                )
+                errors[k] = max(
+                    errors[k],
+                    1000
+                    / spec["properties"]["units_in_meter"]
+                    * np.linalg.norm(delta, axis=1).max(),
+                )
+            for k, v in errors.items():
+                scores[f"{arm}_{frame}_{k}_mm"] = v
+            scores[f"{arm}_{frame}_whole_mm"] = max(errors.values())
+    return scores
+
+
+def verify(folder, sid, workspace, follow_sleeve=False):
     cfg = yaml.safe_load((folder / (sid + "_design_params.yaml")).read_text())["design"]
     body = BodyParameters(str(folder / (sid + "_body_measurements.yaml")))
     w = 10 * body["wrist"]
@@ -112,6 +148,11 @@ def verify(folder, sid, workspace):
                         "max_outline_mm": outline(m, t, names),
                         "max_placement_mm": placement,
                         **compare_placements(original, actual, goal, names),
+                        **(
+                            full_placement_scores(original, actual, goal)
+                            if follow_sleeve
+                            else {}
+                        ),
                     }
                 )
             packet.unlink()
@@ -132,7 +173,9 @@ def run(a):
             for rank, parts in roster(a.root, c, a.assembly, a.fresh):
                 if (c, rank) not in eligible:
                     continue
-                for r in verify(a.dataset.joinpath(*parts), parts[-1], a.out):
+                for r in verify(
+                    a.dataset.joinpath(*parts), parts[-1], a.out, a.follow_sleeve
+                ):
                     row = {"cohort": c, "position": rank, **r}
                     if writer is None:
                         writer = csv.DictWriter(f, list(row))
@@ -145,4 +188,5 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("root", "assembly", "fresh", "dataset", "cases", "out"):
         cli.add_argument(field, type=Path)
+    cli.add_argument("--follow-sleeve", action="store_true")
     run(cli.parse_args())
