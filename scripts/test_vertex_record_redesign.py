@@ -39,11 +39,11 @@ def run(cases, data, dest):
     dest.mkdir(parents=True, exist_ok=False)
     (dest / "protocol.json").write_text(
         json.dumps(
-            dict(
-                roster_sha256=hashlib.sha256(cases.read_bytes()).hexdigest(),
-                cases=len(roster),
-                increments_mm=[-10, 10],
-            )
+            {
+                "roster_sha256": hashlib.sha256(cases.read_bytes()).hexdigest(),
+                "cases": len(roster),
+                "increments_mm": [-10, 10],
+            }
         )
     )
     groups = defaultdict(Counter)
@@ -78,18 +78,18 @@ def run(cases, data, dest):
                 auth = np.linalg.norm(observed - new_points, axis=1).max()
                 mistake = np.linalg.norm(observed - old_points, axis=1).max()
                 groups[(delta, mode)].update(
-                    dict(
-                        designs=1,
-                        bits=bits,
-                        moved_vertices=len(moved),
-                        incompatible_3mm=int(gap > 6 + 1e-8),
-                        auth_pass=int(auth <= 3 + 1e-8),
-                        substituted_pass=int(mistake <= 3 + 1e-8),
-                        both_pass=int(max(auth, mistake) <= 3 + 1e-8),
-                        origin_gated_both=int(mistake <= 3 + 1e-8),
-                        sum_auth_max_mm=float(auth),
-                        sum_substituted_max_mm=float(mistake),
-                    )
+                    {
+                        "designs": 1,
+                        "bits": bits,
+                        "moved_vertices": len(moved),
+                        "incompatible_3mm": int(gap > 6 + 1e-8),
+                        "auth_pass": int(auth <= 3 + 1e-8),
+                        "substituted_pass": int(mistake <= 3 + 1e-8),
+                        "both_pass": int(max(auth, mistake) <= 3 + 1e-8),
+                        "origin_gated_both": int(mistake <= 3 + 1e-8),
+                        "sum_auth_max_mm": float(auth),
+                        "sum_substituted_max_mm": float(mistake),
+                    }
                 )
     with (dest / "aggregate.csv").open("x", newline="") as f:
         writer = None
