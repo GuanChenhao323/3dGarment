@@ -26,8 +26,12 @@ export function output(scale, settings, step) {
   assert.ok(Math.abs(p.wristLeft.y - p.wristRight.y) < 1e-6)
   const points = [xy(p.wristLeft), xy(p.wristRight)]
   let start = 0
-  for (const v of intervals) {
-    for (let j = 0; j <= 64; j++) points.push(xy(cap.shiftAlong(Math.min(m.capMm, start + v*j/64))))
+  for (const [i,v] of intervals.entries()) {
+    for (let j = 0; j <= 64; j++) {
+      const p = i === 0 && j === 0 ? cap.start() : i === 2 && j === 64 ? cap.end()
+        : cap.shiftAlong(start + v*j/64)
+      points.push(xy(p))
+    }
     start += v
   }
   return { signature, intervals, nominalFromLength: 1000 * (m.capMm/m.armholeMm - 1),
