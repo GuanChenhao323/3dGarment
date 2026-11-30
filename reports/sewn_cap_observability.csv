@@ -1,0 +1,11 @@
+fabric,height_error_mm,pairs,separable,incompatible_3mm,unresolved_incompatible,worst_ease_error_bound_mm,witness_low_mm,witness_high_mm,one_bit_mm,two_bits_mm,oracle_states
+cotton_knit,0.0,10,7,6,1,5.0,10,20,5.0,2.5,2
+cotton_knit,0.1,10,3,6,3,8.0,10,26,5.0,2.5,2
+cotton_knit,0.25,10,0,6,6,10.5,10,31,5.0,2.5,3
+cotton_knit,0.5,10,0,6,6,10.5,10,31,5.0,2.5,3
+cotton_knit,1.0,10,0,6,6,10.5,10,31,5.0,2.5,3
+wool_knit,0.0,10,9,6,0,2.5,30,35,0.0,0.0,1
+wool_knit,0.1,10,7,6,1,5.0,25,35,2.5,0.0,2
+wool_knit,0.25,10,7,6,1,5.0,25,35,2.5,0.0,2
+wool_knit,0.5,10,3,6,3,7.5,25,40,2.5,2.5,2
+wool_knit,1.0,10,0,6,6,10.0,25,45,5.0,2.5,3
