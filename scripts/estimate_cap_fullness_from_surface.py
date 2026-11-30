@@ -188,6 +188,14 @@ def run(a):
     ]:
         raise ValueError("Incompatible endpoint simulation")
     ids = sorted(views, key=lambda k: hashlib.sha256(k.encode()).digest())
+    after = getattr(a, "after_roster", None)
+    if after:
+        prior = read(after)
+        if not a.interior or prior["images"] != digest(a.images / "summary.json") or prior["cases"] != ids[:4]:
+            raise ValueError("Expected the registered first four designs of this same observation cohort")
+        ids = ids[4:]
+        if len(ids) < 4:
+            raise ValueError("Not enough unused designs for a second four-design cohort")
     if a.interior:
         ids = ids[:4]
     a.out.mkdir(parents=True, exist_ok=True)
@@ -202,6 +210,8 @@ def run(a):
             "config": digest(a.config),
             "texture": digest(a.texture),
             "tolerance": 0.025,
+            **({"after_roster": digest(after), "selection": "next four designs in original hash order",
+                "downstream": "executable midpoint versus executable endpoints; both CAD tasks at 1.05 and 1.15, pooled libraries"} if after else {}),
         },
     )
     if a.prepare_only:
@@ -236,6 +246,7 @@ if __name__ == "__main__":
     ):
         p.add_argument("--" + key, required=True, type=Path)
     p.add_argument("--interior", action="store_true")
+    p.add_argument("--after-roster", type=Path, help="Evaluate the next four designs after the registered initial interior cohort")
     p.add_argument("--prepare-only", action="store_true")
     a = p.parse_args()
     a.infer_joins = a.idle_card = True
