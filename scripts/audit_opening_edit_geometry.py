@@ -1,0 +1,79 @@
+"""Trace native drafting accuracy and crossed sleeve boundaries through repair and editing."""
+
+import argparse
+from pathlib import Path
+
+import yaml
+from edit_matched_cap_intents import read
+from estimate_cap_fullness_from_surface import native_spec, registered_spec
+from export_repair_spec import native_edges
+from fit_whole_sleeve_opening import whole_openings
+from localize_sleeve_damage import digest
+from probe_cap_anchor_ambiguity import max_difference
+from probe_program_cap_ambiguity import canonical
+from resolve_sleeve_from_drape import cad_outputs, gather_candidates, save
+from select_native_cap_anchor import family
+from sewable.compile.geom import self_intersections
+from sewable.core.pattern import load_garmentcode
+from test_three_sleeve_actions import measure
+from transfer_sleeve_witnesses import cap_edges
+
+
+def case(args, gid, archived):
+    folder = args.dataset.joinpath(*gid.split("__"))
+    filename = folder.name + "_specification.json"
+    src = read(folder / filename)
+    original = load_garmentcode(src)
+    caps = list(cap_edges(canonical(original)).values())
+    sleeves = sorted({s[0] for s, _ in caps})
+    arm = 10 * yaml.safe_load((folder / (folder.name + "_body_measurements.yaml")).read_text())["body"]["arm_length"]
+    fault = native_edges(src, family(original, caps, 1.2, (0,))[0])[0]
+    base = gather_candidates(fault, arm, "native")["reduce"]
+    raw = load_garmentcode(base)
+    repair, _ = cad_outputs(base, arm, False, 1., "native")
+    _, edit = cad_outputs(repair, arm, True, 1.1, "native")
+    rows = {}
+    for task, prior, ratio in (("repair", repair, 1.), ("edit", edit, 1.1)):
+        q, _ = whole_openings(raw, load_garmentcode(prior), caps, arm, plain=True, factor=ratio)
+        target = native_spec(gid, folder, ratio)
+        ref = load_garmentcode(target)
+        for method, spec in (("target", target), ("previous", prior), ("connected", native_edges(prior, q)[0])):
+            if archived:
+                registered_spec(archived / task / method / filename, spec)
+            pattern = load_garmentcode(spec)
+            checks = measure(spec, ref, 1.)
+            crossings = {n: len(self_intersections(pattern.panels[n].outline(.1))) for n in sleeves}
+            boundary = max_difference(pattern, ref)
+            rows[f"{task}/{method}"] = {"crossings": crossings, "boundary_mm": boundary, **checks,
+                  "pass": bool(not any(crossings.values()) and boundary <= 3. and checks["cap_and_joins"])}
+    return {"id": gid, "source": digest(folder / filename), "verified_against_simulator_inputs": bool(archived), "rows": rows}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("dataset", "registration", "out"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--drape", action="append", default=[], type=Path)
+    args = parser.parse_args()
+    ids = read(args.registration)["cases"]
+    drapes = {read(d / "protocol.json")["id"]: d for d in args.drape}
+    if len(drapes) != len(args.drape) or not drapes.keys() <= set(ids):
+        raise ValueError("Invalid drape controls")
+    save(args.out / "protocol.json", {"source": digest(Path(__file__)), "registration": digest(args.registration),
+         "reference": "same staged 20% midpoint fault and supplied plain intent as the native drape transfer",
+         "drapes": {k: digest(v / "protocol.json") for k, v in drapes.items()},
+         "primary": "both complete outlines and cap lengths within 3mm, preserve target-valid joins, no proper sleeve-outline crossings",
+         "intersection_test": "all four sleeve panels; subdivide curves at 0.1mm chord tolerance"})
+    results = []
+    for gid in ids:
+        path = args.out / (gid.split("__")[-1] + ".json")
+        if not path.exists():
+            save(path, case(args, gid, drapes.get(gid)))
+        results.append(read(path))
+    summary = {}
+    for method in ("target", "previous", "connected"):
+        pairs = [[item["rows"][f"{task}/{method}"] for task in ("repair", "edit")] for item in results]
+        summary[method] = {"complete": sum(all(r["pass"] for r in pair) for pair in pairs),
+                           "with_crossing": sum(any(any(r["crossings"].values()) for r in pair) for pair in pairs),
+                           "joint_by_design": [all(r["pass"] for r in pair) for pair in pairs]}
+    save(args.out / "summary.json", {"n": len(results), "methods": summary})
