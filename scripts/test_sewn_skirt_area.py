@@ -49,7 +49,23 @@ def evaluate():
                 order_stable = abs(center[3]-center[4]) > radius[3]+radius[4]
                 midpoint_stable = abs(2*observed-center[3]-center[4]) > 2*radius[g]+radius[3]+radius[4]
                 certain[rule] = choices[rule]==g and order_stable and midpoint_stable
-            rows.append({"fabric":name,"ratio":g,"material_neighbor":neighbor,"choices":choices,"certain":certain})
+            compatible = {}
+            for mode in ("area", "anchor"):
+                def reading(n, k):
+                    return area[n][k] if mode == "area" else Fraction(str(ANCHORS[n][k-3]))
+                # The query's gather ratio is hidden. Allow the larger of the
+                # two possible rounding errors when comparing reported areas.
+                query_error = Fraction(16,20) if mode == "area" else Fraction(1,200)
+                fits = []
+                for k in (3,4):
+                    refs = [reading(n,k) for n in others]
+                    ref_error = Fraction(k*k,20) if mode == "area" else Fraction(1,200)
+                    error = query_error + ref_error
+                    if min(refs)-error <= reading(name,g) <= max(refs)+error:
+                        fits.append(k)
+                compatible[mode] = fits
+            rows.append({"fabric":name,"ratio":g,"material_neighbor":neighbor,"choices":choices,"certain":certain,
+                         "compatible_ratios":compatible})
     # L_proj^2 >= 4*pi*A for an enclosing curve. The area variable below is
     # scaled by 400*pi/62², so it directly compares to 100*(candidate ratio)².
     bounds = {}
