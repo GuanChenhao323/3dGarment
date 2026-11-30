@@ -1,0 +1,228 @@
+"""Change the height of a received straight band and grade against independent redrafts."""
+
+import argparse
+import csv
+import hashlib
+import json
+import random
+from collections import Counter, defaultdict
+from copy import deepcopy
+from pathlib import Path
+
+import numpy as np
+import yaml
+from assets.bodies.body_params import BodyParameters
+from assets.garment_programs.meta_garment import MetaGarment
+from attribute_repair_support import valid_seams
+from check_native_edit_alternatives import frozen_geometry
+from infer_shared_construction_factors import oriented_lengths
+from measure_secondary_gather_edit import decode
+from native_routing_edits import changed_geometry, test_receipt
+from repair_rectangular_panels import repair, save_panel_marks
+from score_repair_geometry import samples
+from sewable.core.pattern import load_garmentcode
+from sewable.gen.schema import text_to_pattern
+from sewable.harvest.reinstantiate import _plain
+from test_frozen_seam_memory import evaluate_view, parsed, read_view, sha, write_records
+
+BANDS = {"wb_front", "wb_back"}
+PANELS = BANDS | {"skirt_front", "skirt_back"}
+
+
+def edit(spec, delta_mm):
+    out = deepcopy(spec)
+    distance = delta_mm * spec["properties"]["units_in_meter"] / 1000
+    for name, panel in out["pattern"]["panels"].items():
+        panel["translation"][1] -= distance
+        if name in BANDS:
+            ys = [v[1] for v in panel["vertices"]]
+            top = np.argsort(ys)[-2:]
+            for i in top:
+                panel["vertices"][i][1] += distance
+    return out
+
+
+def draft(design, body, sid, delta):
+    params = deepcopy(design)
+    params["waistband"]["width"]["v"] += delta / (10 * body["hips_line"])
+    seed = int(hashlib.sha256(sid.encode()).hexdigest()[:8], 16)
+    np.random.seed(seed)
+    random.seed(seed)
+    return _plain(MetaGarment(sid, body, params).assembly().spec)
+
+
+def compare(actual, goal, encoded, graph):
+    def stitches(spec):
+        return sorted(
+            json.dumps(s, sort_keys=True) for s in spec["pattern"]["stitches"]
+        )
+
+    if stitches(actual) != stitches(goal):
+        raise ValueError("Stitch topology changed")
+    a, b = [frozen_geometry(load_garmentcode(s), encoded) for s in (actual, goal)]
+    err = np.linalg.norm(samples(a) - samples(b), axis=1)
+    place = []
+    scale = 1000 / goal["properties"]["units_in_meter"]
+    for name in PANELS:
+        p, q = [s["pattern"]["panels"][name] for s in (actual, goal)]
+        if not np.allclose(p["rotation"], q["rotation"], rtol=0, atol=1e-8):
+            raise ValueError("Panel rotation changed")
+        place.append(
+            scale * np.linalg.norm(np.subtract(p["translation"], q["translation"]))
+        )
+    va, vb = [valid_seams(p, graph)[0] for p in (a, b)]
+    return dict(
+        mae=float(err.mean()),
+        max_outline=float(err.max()),
+        max_place=max(place),
+        missing_seams=len(vb - va),
+        exact=int(max(err.max(), max(place)) < 1e-5),
+    )
+
+
+def run(args):
+    args.out.mkdir(parents=True, exist_ok=False)
+    totals = defaultdict(list)
+    roster = Counter()
+    with (args.out / "cases.jsonl").open("x", buffering=1) as cases:
+        for view, base, cd, dd, n in (
+            (
+                "replication",
+                args.root / "paired_replication128",
+                "pred_clean",
+                "pred_sparse",
+                128,
+            ),
+            ("original", args.root, "clean", "sparse", 500),
+        ):
+            cm, cp = read_view(base / cd, n)
+            dm, dp = read_view(base / dd, n)
+            if any(
+                cm[k] != dm[k]
+                for k in ("ids", "revision", "adapter_sha256", "config_sha256")
+            ):
+                raise ValueError("Views differ")
+            with (
+                Path(cm["records"]).open() as clean,
+                Path(dm["records"]).open() as damaged,
+            ):
+                for i, rid in enumerate(cm["ids"]):
+                    cr, dr = json.loads(next(clean)), json.loads(next(damaged))
+                    if cr["id"] != rid or dr["id"] != rid:
+                        raise ValueError("Unmatched designs")
+                    cg, dg = [json.loads(r["geometry_text"]) for r in (cr, dr)]
+                    if {p["name"] for p in cg["panels"]} != PANELS:
+                        continue
+                    batch, shape, sid = rid.split(":")[0].split("__")
+                    folder = args.dataset / batch / shape / sid
+                    design = yaml.safe_load(
+                        (folder / (sid + "_design_params.yaml")).read_text()
+                    )["design"]
+                    roster[(view, "panel_match")] += 1
+                    if [design["meta"][k]["v"] for k in ("wb", "bottom", "upper")] != [
+                        "StraightWB",
+                        "Skirt2",
+                        None,
+                    ]:
+                        continue
+                    body = BodyParameters(
+                        str(folder / (sid + "_body_measurements.yaml"))
+                    )
+                    width = design["waistband"]["width"]
+                    if any(
+                        not width["range"][0]
+                        <= width["v"] + delta / (10 * body["hips_line"])
+                        <= width["range"][1]
+                        for delta in (-10, 10)
+                    ):
+                        roster[(view, "out_of_range")] += 1
+                        continue
+                    group = (
+                        ("development" if i in (0, 4) else "other")
+                        if view == "replication"
+                        else view
+                    )
+                    spec = json.loads(
+                        (folder / (sid + "_specification.json")).read_text()
+                    )
+                    received = test_receipt(spec, cr, dr)
+                    observed = text_to_pattern(
+                        dp[i]["text"], geometry_text=dr["geometry_text"]
+                    )[0]
+                    rejected = bool(observed.meta["rejected"])
+                    repaired = received
+                    moves = []
+                    if not rejected:
+                        source = write_records(oriented_lengths(cg), parsed(cp[i]))
+                        decisions = evaluate_view(
+                            oriented_lengths(dg), parsed(dp[i]), source
+                        )["geometry_mod"]
+                        high = frozen_geometry(load_garmentcode(received), observed)
+                        p, moves = repair(high, decisions, save_panel_marks(cg))
+                        if moves:
+                            repaired, _ = changed_geometry(received, p)
+                    encoded, graph = decode(
+                        cr["messages"][-1]["content"][0]["text"], cr["geometry_text"]
+                    )
+                    zero = compare(spec, draft(design, body, sid, 0), encoded, graph)
+                    if not zero["exact"]:
+                        roster[(view, "source_drift")] += 1
+                        cases.write(json.dumps(dict(id=rid, source_drift=zero)) + "\n")
+                        continue
+                    roster[(view, "graded")] += 1
+                    roster[(view, "rejected")] += rejected
+                    result = dict(
+                        id=rid,
+                        group=group,
+                        moves=moves,
+                        identical=repaired == spec,
+                        targets={},
+                    )
+                    for delta in (-10, 10):
+                        goal = draft(design, body, sid, delta)
+                        trial = {}
+                        for arm, paper in (
+                            ("clean_edit", spec),
+                            ("raw_edit", received),
+                            ("marked_edit", repaired),
+                        ):
+                            row = compare(edit(paper, delta), goal, encoded, graph)
+                            totals[(group, delta, arm)].append(row)
+                            trial[arm] = row
+                        result["targets"][delta] = trial
+                    cases.write(json.dumps(result) + "\n")
+    rows = []
+    for (group, delta, arm), values in totals.items():
+        rows.append(
+            dict(
+                group=group,
+                delta_mm=delta,
+                arm=arm,
+                designs=len(values),
+                mean_outline_mm=np.mean([v["mae"] for v in values]),
+                worst_outline_mm=max(v["max_outline"] for v in values),
+                worst_placement_mm=max(v["max_place"] for v in values),
+                missing_seams=sum(v["missing_seams"] for v in values),
+                exact=sum(v["exact"] for v in values),
+            )
+        )
+    with (args.out / "aggregate.csv").open("x", newline="") as f:
+        w = csv.DictWriter(f, list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    (args.out / "protocol.json").write_text(
+        json.dumps(
+            dict(
+                script=sha(Path(__file__)),
+                selection={str(k): v for k, v in roster.items()},
+            ),
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "dataset", "out"):
+        cli.add_argument(name, type=Path)
+    run(cli.parse_args())
