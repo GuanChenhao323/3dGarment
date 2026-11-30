@@ -91,6 +91,13 @@ def inspect(folder, sid):
             # the symbol, shared avatar wrist, edit multiplier and fixed protocol.
             symbol = quantize(measured[MIN_CHANGE], wrist, wrist / MIN_CHANGE, bits)
             pcode = quantize(r, rmin, rmax, bits)
+            domain_code = quantize(r, lo, hi, bits)
+            domain_ratio = center(domain_code, lo, hi, bits)
+            min_width, max_width = (
+                max(wrist, length / (MIN_CHANGE * q)) for q in (hi, lo)
+            )
+            range_code = quantize(measured[MIN_CHANGE], min_width, max_width, bits)
+            endpoint = center(range_code, min_width, max_width, bits)
             for c in (0.95, MIN_CHANGE):
                 score = abs(width_response(symbol, wrist, c, bits) - measured[c])
                 bound = (
@@ -106,6 +113,12 @@ def inspect(folder, sid):
                         "bits": bits,
                         "symbol": symbol,
                         "response_error_mm": score,
+                        "admissible_ratio_error_mm": abs(
+                            max(wrist, length / (domain_ratio * c)) - measured[c]
+                        ),
+                        "admissible_response_error_mm": abs(
+                            max(wrist, endpoint * MIN_CHANGE / c) - measured[c]
+                        ),
                         "bound_mm": bound,
                         "ratio_error_mm": abs(
                             max(wrist, length / (rhat * c)) - measured[c]

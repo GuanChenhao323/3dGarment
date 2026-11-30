@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from itertools import islice
 from pathlib import Path
 
 import yaml
@@ -79,7 +80,8 @@ def original_roster(root):
         raise ValueError("Different clean cohort")
     with records.open() as f:
         for rank, (rid, row) in enumerate(
-            zip(meta["ids"], map(json.loads, f), strict=True), 1
+            zip(meta["ids"], map(json.loads, islice(f, len(meta["ids"]))), strict=True),
+            1,
         ):
             if rid != row["id"]:
                 raise ValueError("Unmatched clean record")
