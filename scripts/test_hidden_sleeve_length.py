@@ -31,7 +31,7 @@ def solver_hash(spec):
     return hashlib.sha256(json.dumps(record, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
-def case(gid, dataset):
+def case(gid, dataset, multipliers=MULTIPLIERS):
     sid = gid.split("__")[-1]
     folder = dataset.joinpath(*gid.split("__"))
     params = folder / (sid + "_design_params.yaml")
@@ -39,7 +39,7 @@ def case(gid, dataset):
     sides = [design] + ([design["left"]] if design["left"]["enable_asym"]["v"] else [])
     lengths = [side["sleeve"]["length"] for side in sides]
     entries, drafts = {}, {}
-    for ratio in MULTIPLIERS:
+    for ratio in multipliers:
         values = [p["v"] * ratio for p in lengths]
         if any(not p["range"][0] <= x <= p["range"][1] for p, x in zip(lengths, values)):
             continue
