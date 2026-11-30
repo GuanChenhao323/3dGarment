@@ -26,6 +26,7 @@ def editing_functions(a,gid):
     src=registered_spec(f,native_spec(gid,folder,1.2))
     raw=load_garmentcode(src); caps=list(cap_edges(canonical(raw)).values())
     arm=10*yaml.safe_load((folder/(sid+"_body_measurements.yaml")).read_text())["body"]["arm_length"]
+    registered_ratios=read(a.fields/"protocol.json")["ratios"]
     @lru_cache(None)
     def execute(ratio):
         if abs(ratio-1.2)<1e-12:
@@ -40,7 +41,7 @@ def editing_functions(a,gid):
     @lru_cache(None)
     def target(ratio):
         draft=native_spec(gid,folder,ratio)
-        if ratio in INTERIOR:
+        if ratio in registered_ratios:
             path=a.fields/"targets"/sid/f"{ratio:.2f}"/(sid+"_specification.json")
             draft=registered_spec(path,draft)
         return load_garmentcode(draft)
