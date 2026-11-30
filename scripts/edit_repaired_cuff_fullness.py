@@ -25,7 +25,7 @@ from sewable.gen.schema import text_to_pattern
 from sewable.harvest.reinstantiate import _plain
 
 
-def redraft(sid, body, design, change):
+def redraft_spec(sid, body, design, change):
     parameters = deepcopy(design)
     ratio = parameters["sleeve"]["cuff"]["top_ruffle"]
     ratio["v"] *= change
@@ -34,7 +34,11 @@ def redraft(sid, body, design, change):
     seed = int(hashlib.sha256(sid.encode()).hexdigest()[:8], 16)
     np.random.seed(seed)
     random.seed(seed)
-    return load_garmentcode(_plain(MetaGarment(sid, body, parameters).assembly().spec))
+    return _plain(MetaGarment(sid, body, parameters).assembly().spec)
+
+
+def redraft(sid, body, design, change):
+    return load_garmentcode(redraft_spec(sid, body, design, change))
 
 
 def joints(pattern, side):
@@ -192,16 +196,21 @@ def evaluate_case(a, rank, rid, cr, dr, pred):
     return rows
 
 
-def run(a):
-    if a.cohort == "broad":
-        manifest = json.loads((a.assembly / "protocol.json").read_text())
+def cuff_roster(cohort, directory):
+    if cohort == "broad":
+        manifest = json.loads((directory / "protocol.json").read_text())
         ranks = {rank: rid for rank, rid, _ in manifest["cases"] if rank in (7, 10)}
         if set(ranks) != {7, 10}:
             raise ValueError("Missing previously selected cuff assemblies")
-    elif a.cohort == "replication":
+    elif cohort == "replication":
         ranks = dict.fromkeys([25, 31, 33, 43, 58, 63, 65, 79, 88, 90, 104, 109])
     else:
         ranks = dict.fromkeys([1, 3, 12, 16, 21, 32, 41, 93, 100, 101, 112, 122, 126])
+    return ranks
+
+
+def run(a):
+    ranks = cuff_roster(a.cohort, a.assembly)
     ids, preds, paths = manifests(a.root, a.assembly, a.cohort)
     rows, failed = [], []
     with paths[0].open() as fc, paths[1].open() as fd:
