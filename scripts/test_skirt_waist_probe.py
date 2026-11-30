@@ -68,7 +68,7 @@ def run(a):
          "study": digest(a.study/"protocol.json"), "targets": digest(a.targets/"protocol.json"),
          "measurement": "unquantized registered frontal person depth; median of 5x5 pixels; target shift up to one pixel on each axis",
          "selection": "36-52 percent of avatar image height; maximize worst-reference interval gap; compare maximum nominal separation"})
-    scene, _, _, material = calibrated_scene(a.body, a.config, 0)
+    scene, _, _ = calibrated_scene(a.body, a.config, 0)
     os.environ["PYOPENGL_PLATFORM"] = "osmesa"
     renderer = pyrender.OffscreenRenderer(*yaml.safe_load(a.config.read_text())["render"]["config"]["resolution"])
     try:
