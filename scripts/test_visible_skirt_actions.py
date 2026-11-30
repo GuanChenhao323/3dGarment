@@ -88,7 +88,20 @@ def shifted_image(image, dy, dx):
 
 
 def registration_checks(target, refs, truth, cad_pass):
-    results = {}
+    from scipy.ndimage import binary_dilation, binary_erosion
+
+    # Foreground area survives an integer translation when the person is fully in frame.
+    # Every admissible one-pixel annotation contains the erosion and lies inside the dilation.
+    mask = target[0]
+    size = int(mask.sum())
+    areas = {arm: int(image[0].sum()) for arm, image in refs.items()}
+    other = "undo" if truth == "keep" else "keep"
+    def area_pass(n):
+        return bool(cad_pass and abs(n - areas[truth]) < abs(n - areas[other]))
+    neighborhood = np.ones((3, 3), dtype=bool)
+    lo = int(binary_erosion(mask, structure=neighborhood).sum())
+    hi = int(binary_dilation(mask, structure=neighborhood).sum())
+    results = {"garment_area": area_pass(size), "garment_area_band1": area_pass(lo) and area_pass(hi)}
     for radius in (1, 3):
         trials = []
         for dy in (-radius, 0, radius):
@@ -97,7 +110,6 @@ def registration_checks(target, refs, truth, cad_pass):
                     continue
                 shifted = tuple(shifted_image(im, dy, dx) for im in target)
                 err = {arm: costs(shifted, ref) for arm, ref in refs.items()}
-                other = "undo" if truth == "keep" else "keep"
                 trials.append({k: cad_pass and val < err[other][k] for k, val in err[truth].items()})
         results.update({f"shift{radius}/{k}": all(row[k] for row in trials) for k in trials[0]})
     return results
