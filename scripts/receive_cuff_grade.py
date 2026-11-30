@@ -55,6 +55,10 @@ def grade(source, packet, wrist, change, *, follow_sleeve=False):
     if abs(wrist - current) > 1e-5:
         raise ValueError("Original circumference differs from the wrist limit")
     width = width_response(packet[0] & 3, wrist, change, 2)
+    return write_width(source, current, width, follow_sleeve)
+
+
+def write_width(source, current, width, follow_sleeve):
     if abs(width - current) <= 1e-8:
         return source
     cut = load_garmentcode(source)

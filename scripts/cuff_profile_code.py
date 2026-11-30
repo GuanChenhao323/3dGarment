@@ -2,7 +2,7 @@
 
 import itertools
 
-from test_cuff_wrist_memory import MIN_CHANGE
+MIN_CHANGE = 0.9
 
 
 def width(z, profile, change=MIN_CHANGE):

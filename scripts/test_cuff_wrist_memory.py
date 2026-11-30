@@ -8,13 +8,12 @@ from pathlib import Path
 
 import yaml
 from assets.bodies.body_params import BodyParameters
+from cuff_profile_code import MIN_CHANGE
 from edit_repaired_cuff_fullness import circumference, cuff_roster, joints, redraft_spec
 from test_frozen_seam_memory import sha
 from test_hidden_sleeve_length import solver_hash
 
 from sewable.core.pattern import load_garmentcode
-
-MIN_CHANGE = 0.9
 
 
 def quantize(value, lo, hi, bits):
