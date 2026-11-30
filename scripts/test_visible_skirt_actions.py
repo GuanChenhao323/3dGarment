@@ -80,6 +80,29 @@ def upper_depth_loss(a,b):
     return float(error/support.sum())
 
 
+def shifted_image(image, dy, dx):
+    moved = np.zeros_like(image)
+    h, w = image.shape
+    moved[max(0,dy):min(h,h+dy), max(0,dx):min(w,w+dx)] = image[max(0,-dy):min(h,h-dy), max(0,-dx):min(w,w-dx)]
+    return moved
+
+
+def registration_checks(target, refs, truth, cad_pass):
+    results = {}
+    for radius in (1, 3):
+        trials = []
+        for dy in (-radius, 0, radius):
+            for dx in (-radius, 0, radius):
+                if dy == dx == 0:
+                    continue
+                shifted = tuple(shifted_image(im, dy, dx) for im in target)
+                err = {arm: costs(shifted, ref) for arm, ref in refs.items()}
+                other = "undo" if truth == "keep" else "keep"
+                trials.append({k: cad_pass and val < err[other][k] for k, val in err[truth].items()})
+        results.update({f"shift{radius}/{k}": all(row[k] for row in trials) for k in trials[0]})
+    return results
+
+
 def run(a):
     if os.environ.get("PYOPENGL_PLATFORM") != "osmesa":
         raise ValueError("Use the registered software renderer")
@@ -92,6 +115,8 @@ def run(a):
          "camera":digest(a.camera_protocol), "yaw":a.yaw, "observations":"single registered view, garment mask or unsegmented person",
          "primary":"mean absolute difference of the column-wise lower garment silhouette; both CAD tasks and correct action",
          "controls":"garment IoU, whole-person IoU, whole-person 5mm depth with capped 50mm loss"}
+    if getattr(a, "registration_checks", False):
+        protocol["registration_checks"] = "joint pass at all eight horizontal, vertical and diagonal target shifts at each radius; zero padding"
     if a.extra_library:
         if len({path.name for path in a.extra_library}) != len(a.extra_library):
             raise ValueError("Material libraries must have distinct names")
@@ -144,6 +169,8 @@ def run(a):
                 predictions = {k:("keep" if v>0 else "undo" if v<0 else None) for k,v in margins.items()}
                 rows.append({"truth":truth, "repeat":repeat,"signed_margin":margins, "choices":predictions,"upper_cost":upper,
                              "joint":{k:pred==truth and grades[(truth,repeat)] for k,pred in predictions.items()}})
+                if getattr(a, "registration_checks", False):
+                    rows[-1]["joint"].update(registration_checks(target, refs, truth, grades[(truth,repeat)]))
             save(a.out/(sid+".json"),{"id":gid,"rows":rows})
             all_rows.extend(rows)
         save(a.out/"summary.json",{k:sum(r["joint"][k] for r in all_rows) for k in all_rows[0]["joint"]})
@@ -158,4 +185,5 @@ if __name__=="__main__":
     parser.add_argument("--targets",type=Path,nargs="+",required=True)
     parser.add_argument("--extra-library",type=Path,nargs="+",default=[],help="Additional candidate sets for unknown-material ranking")
     parser.add_argument("--yaw",type=float,default=0)
+    parser.add_argument("--registration-checks", action="store_true", help="Score robustness to uncorrected 1 and 3 pixel registration errors")
     run(parser.parse_args())
