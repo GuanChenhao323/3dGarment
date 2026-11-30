@@ -1,6 +1,7 @@
 """Recover the range of length fractions allowed by a capped, uncuffed sleeve draft."""
 
 import numpy as np
+from select_native_cap_anchor import costs
 
 
 def panel_measurement(raw, cap, arm):
@@ -54,7 +55,7 @@ def fit_length_interval(raw, candidate, caps, arm):
         available = arm - abs(xy[0,0]-xy[1,0])
         if available <= 0:
             continue
-        limits = np.maximum(50.,np.array([lo,hi])*available)
+        limits = np.maximum(50.,np.array([min(lo,hi),hi])*available)
         # The midpoint minimizes the largest longitudinal placement error over the interval.
         x = m["hem_x"] + m["sign"] * limits.mean()
         shift = np.array([x-xy[near,0], m["top_y"]-xy[1-near,1]])
@@ -64,3 +65,13 @@ def fit_length_interval(raw, candidate, caps, arm):
         panel.sync_edges()
         intervals[name] = limits.tolist()
     return cut, intervals
+
+
+def choose_equalization_order(predecessors, caps, arm):
+    """Rank putative intact gathers before equalizing; prefer direct editing on exact ties."""
+    scores = {}
+    for action, raw in predecessors.items():
+        admissible = sum(panel_measurement(raw,s,arm) is not None for s,t in caps)
+        residual = costs(raw,caps)
+        scores[action] = [-admissible, round(residual["guides"],8), round(residual["seams"],8)]
+    return min(scores, key=lambda k:(scores[k], k!="direct")), scores

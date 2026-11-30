@@ -13,6 +13,7 @@ from anchor_cap_repairs import anchored, select_span_candidate
 from compare_drape_surfaces import read_surface
 from edit_matched_cap_intents import decode, read
 from export_repair_spec import native_edges
+from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
 from localize_sleeve_damage import digest
 from probe_program_cap_ambiguity import canonical
 from project_cap_neighbors import project_neighbors
@@ -105,6 +106,35 @@ def gather_candidates(source, arm, precision, staged=False):
     return result
 
 
+def construction_outputs(specs, choice, arm, factor):
+    """Use the draped choice for intent and the intermediate gather to place an uncuffed sleeve."""
+    prior = {"direct": load_garmentcode(specs["keep"]), "staged": load_garmentcode(specs["reduce"])}
+    caps = list(cap_edges(canonical(prior["direct"])).values())
+    scores = {}
+    if choice in ("repair", "staged"):
+        order,scores = choose_equalization_order(prior,caps,arm)
+        action = "repair" if order=="direct" else "staged"
+        base = prior[order]
+    else:
+        action = choice
+        base = prior["direct" if action=="keep" else "staged"]
+    repaired = specs[action]
+    repair_bounds = {}
+    if choice in ("repair", "staged"):
+        cut,repair_bounds = fit_length_interval(base,load_garmentcode(repaired),caps,arm)
+        if repair_bounds:
+            repaired = native_edges(repaired,cut)[0]
+    edit_bounds = repair_bounds
+    edited = repaired
+    if factor != 1.:
+        _,edited = cad_outputs(repaired,arm,True,factor,"native")
+        cut,edit_bounds = fit_length_interval(base,load_garmentcode(edited),caps,arm)
+        if edit_bounds:
+            edited = native_edges(edited,cut)[0]
+    return repaired,edited,{"cad_action":action,"source_order_scores":scores,
+                           "sleeve_length_intervals_mm":{"repair":repair_bounds,"edit":edit_bounds}}
+
+
 def run(a):
     suffix = "_specification.json"
     if not a.pattern.name.endswith(suffix):
@@ -123,6 +153,9 @@ def run(a):
     three = getattr(a,"action_set","equal-seam") == "gather-and-error"
     precision = getattr(a, "cad_precision", None) or ("native" if three else "printed")
     staged = getattr(a,"staged_equality",False)
+    construction = getattr(a,"construction_editor",False)
+    if construction and not (three and staged and precision=="native"):
+        raise ValueError("The construction editor requires native four-candidate inference")
     specs = gather_candidates(source, arm, precision, staged) if three else candidates(source)[0]
     paths = {}
     for action, spec in specs.items():
@@ -168,9 +201,15 @@ def run(a):
     if precision == "native":
         identity["cad_precision"] = precision
         result["coordinates"] = "native incoming paper pattern"
+    if construction:
+        identity["construction_editor"] = True
+        result["construction_editor"] = True
     save(a.out / "input.json", identity)
     if choice is not None:
-        if three:
+        if construction:
+            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor)
+            result.update(details)
+        elif three:
             repaired = specs[choice]
             _, edited = cad_outputs(repaired, arm, True, a.edit_factor, "native")
         else:
@@ -194,6 +233,8 @@ if __name__ == "__main__":
     parser.add_argument("--action-set", choices=("equal-seam","gather-and-error"), default="equal-seam")
     parser.add_argument("--staged-equality", action="store_true",
                         help="Also simulate removing the added fullness before matching the armhole.")
+    parser.add_argument("--construction-editor", action="store_true",
+                        help="Use the preceding gathered cut to select and place the equal-length CAD edit.")
     parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")
     args = parser.parse_args()

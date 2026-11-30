@@ -1,14 +1,19 @@
 """Compare actual selected native cuts and their subsequent edits to paired program redrafts."""
 
 import argparse
+import hashlib
+import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 from edit_matched_cap_intents import read
+from compare_drape_surfaces import read_surface, sample_points
 from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from replay_native_gather_edits import topology
+from resolve_sleeve_from_drape import run as resolve
 from score_repair_geometry import samples
 from sewable.core.pattern import load_garmentcode
 from test_three_sleeve_actions import measure
@@ -18,7 +23,34 @@ def peak(displacement):
     return float(np.linalg.norm(displacement, axis=1).max())
 
 
-def grade(folder, gid, dataset):
+def replay_construction(folder, source, gid, summary, prior, dest):
+    sid = gid.split("__")[-1]
+    for key,row in summary["rows"].items():
+        if not row.get("action") or row.get("duplicate"):
+            continue
+        condition,target,repeat = key.split("/")
+        history = prior/sid
+        work = folder/"candidates"/condition/repeat
+        mesh = (source/(sid+"_sim.ply") if target=="release" else
+                Path(read(history/"plain_target"/repeat/"result.json")["drape"]["final_mesh"]))
+        pattern = (source if condition=="clean" else folder/"damaged")/(sid+"_specification.json")
+        with tempfile.TemporaryDirectory(dir=dest) as tmp:
+            points = Path(tmp)/"points.npy"
+            seed = int.from_bytes(hashlib.sha256((gid+"/"+target).encode()).digest()[:4],"big")
+            np.save(points,sample_points(read_surface(mesh,10),2000,seed))
+            args = SimpleNamespace(pattern=pattern, body_measurements=source/(sid+"_body_measurements.yaml"),
+                                   points_mm=points,work=work,out=dest/"queries"/key,edit_factor=1.1,
+                                   staged_equality=True,construction_editor=True,action_set="gather-and-error")
+            for k in ("keep","reduce","repair","staged"):
+                lib = folder if k=="staged" else history
+                setattr(args,k+"_simulation",lib/"candidates"/condition/repeat/k/"simulation/result.json")
+            decision = resolve(args)
+        old = read(folder/"queries"/key/"decision.json")
+        if any(decision[k]!=old[k] for k in ("action","points","candidates","local_cost_mm")):
+            raise ValueError("The construction replay changed the drape evidence or action")
+
+
+def grade(folder, gid, dataset, replay_dir=None):
     sid = gid.split("__")[-1]
     source = dataset.joinpath(*gid.split("__"))
     filename = sid + "_specification.json"
@@ -40,7 +72,7 @@ def grade(folder, gid, dataset):
         row = rows[key] = {"correct": prior["correct"], "joint": False}
         if not prior.get("action") or prior.get("duplicate"):
             continue
-        query = folder / "queries" / condition / target / repeat
+        query = (replay_dir or folder) / "queries" / condition / target / repeat
         decision = read(query / "decision.json")
         if decision["action"] != prior["action"] or decision["edit_factor"] != 1.1:
             raise ValueError("Archived action or requested factor differs")
@@ -60,12 +92,14 @@ def grade(folder, gid, dataset):
             err["pass"] = err["cap_and_joins"] and err["max_boundary_mm"] <= 3.
             row[task] = err
         expected = flat["grades"][condition + "/" + decision["action"]][target]["boundary_mm"]
-        if not np.isclose(row["repair"]["max_boundary_mm"], expected, atol=1e-5, rtol=0):
+        if replay_dir is None and not np.isclose(row["repair"]["max_boundary_mm"], expected, atol=1e-5, rtol=0):
             raise ValueError("Independent redraft changed the archived repair target")
         # Subtract paired motions to isolate edit behavior from any initial repair error.
         motion = (cuts[1] - cuts[0]) - (samples(target_edit) - samples(program_base))
         row.update(action=decision["action"], edit_motion_max_mm=peak(motion),
                    joint=row["correct"] and row["repair"]["pass"] and row["edit"]["pass"])
+        if replay_dir:
+            row["cad_action"] = decision["cad_action"]
     return {"id": gid, "pilot_summary": digest(folder / "summary.json"),
             "source_redraft_max_mm": peak(samples(targets["release"][1]) - samples(release)),
             "joint": sum(r["joint"] for r in rows.values()), "queries": len(rows), "rows": rows}
@@ -75,10 +109,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("study", "dataset", "out"):
         parser.add_argument("--" + key, required=True, type=Path)
+    parser.add_argument("--construction-from",type=Path,help="Replay the four-action study using its preceding three-action simulation library.")
     args = parser.parse_args()
     registration = read(args.study / "protocol.json")
     gid = registration["pilot"]
-    result = grade(args.study / gid.split("__")[-1], gid, args.dataset)
     args.out.mkdir(parents=True, exist_ok=True)
+    folder = args.study / gid.split("__")[-1]
+    if args.construction_from:
+        if registration["reuse"] != digest(args.construction_from/"protocol.json"):
+            raise ValueError("Different three-action study")
+        replay_construction(folder,args.dataset.joinpath(*gid.split("__")),gid,read(folder/"summary.json"),
+                            args.construction_from,args.out)
+    result = grade(folder, gid, args.dataset,args.out if args.construction_from else None)
     record_json(args.out / "summary.json", dict(result, study=digest(args.study / "protocol.json"),
                 scorer=digest(Path(__file__)), draft_source=digest(Path(__file__).with_name("estimate_cap_fullness_from_surface.py"))))

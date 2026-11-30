@@ -8,7 +8,7 @@ import yaml
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
 from export_repair_spec import NonrepresentableBezier, native_edges
-from fit_sleeve_length_interval import fit_length_interval
+from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_cap_placement_evidence import native_draft
@@ -94,6 +94,9 @@ def case(a,gid,owner):
         if choices:
             row["guide_seam"] = min(choices,key=lambda k:(round(choices[k]["guides"],8),round(choices[k]["seams"],8)))
             row["seam_guide"] = min(choices,key=lambda k:(round(choices[k]["seams"],8),round(choices[k]["guides"],8)))
+            if a.source_order:
+                prior = {k:load_garmentcode(sources[k]) for k in choices}
+                row["source_order"], row["source_scores"] = choose_equalization_order(prior,caps,arm)
     return result
 
 
@@ -107,6 +110,7 @@ def run(a):
     a.out.mkdir(parents=True,exist_ok=True)
     record_json(a.out/"protocol.json", {"source":digest(Path(__file__)), "development":ids, "independent":hold,
                 "length_interval":digest(Path(__file__).with_name("fit_sleeve_length_interval.py")) if a.length_interval else None,
+                "source_order":a.source_order,
                 "incoming":"same-seed authored-factor redraft" if a.paired_redraft else "original release",
                 "registration":digest(a.registration), "primary":"both affected cuts pass native cap and guard checks and all sampled boundaries are within 3mm of the independently redrafted plain garment",
                 "controls":"clean gather without added damage; direct only, staged only, two flat selectors and per-input best candidate"})
@@ -121,7 +125,10 @@ def run(a):
             r=read(f)
             if r["id"]!=gid:
                 raise ValueError("Different stored donor")
-            for method in ("direct","staged","guide_seam","seam_guide","best"):
+            methods = ["direct","staged","guide_seam","seam_guide","best"]
+            if a.source_order:
+                methods.append("source_order")
+            for method in methods:
                 v=totals.setdefault(method,dict.fromkeys(("clean","mid","upper","both_faults","all"),0))
                 passed={}
                 for hist in ("clean","mid","upper"):
@@ -146,4 +153,5 @@ if __name__=="__main__":
     p.add_argument("--study",type=Path,action="append",required=True)
     p.add_argument("--paired-redraft",action="store_true")
     p.add_argument("--length-interval",action="store_true",help="Use the bounded sleeve-length construction on compatible uncuffed panels.")
+    p.add_argument("--source-order",action="store_true",help="Choose the edit order that yields the most consistent intermediate gathered cut.")
     run(p.parse_args())
