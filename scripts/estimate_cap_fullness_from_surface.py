@@ -43,11 +43,13 @@ def estimate(first, last, observed):
     }
 
 
-def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1.):
+def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1., skirt_multiplier=1.):
     sid = gid.split("__")[-1]
     design = yaml.safe_load((source / (sid + "_design_params.yaml")).read_text())[
         "design"
     ]
+    if skirt_multiplier != 1.:
+        design["skirt"]["ruffle"]["v"] *= skirt_multiplier
     if factor is not None or multiplier != 1.:
         for part in (design, design["left"]):
             leaf = part["sleeve"]["connect_ruffle"]
