@@ -600,3 +600,7 @@ For the A1 threefold numerical checks, run `simulate_published_waist_gathers.py`
 
 
 Run `audit_skirt_tape.py --targets TARGETS --out DEST` on each of the two 5% target cohorts. The audit checks that the measured loop equals the registered tape reading, maps it to the original material using native vertex indices and the locally generated mesher's rest lengths, and sums its edges by panel label. It uses the original garments on the server.
+
+For the body-clearance screen, register the eligible designs from rank blocks 19–21, then use `test_skirt_body_clearance.py register` with the default avatar mesh and its GGG panel segmentation. Use the first two unflagged designs. Repeat on blocks 22–24 with `--risk-only` and use the first two flagged designs. Use each output protocol as the registration for `test_identical_skirt_histories.py` at 1.05, then generate independent soft references with batch 0 material and run the clearance scorer. For the pixel-displacement control add `--registration-checks` to the frontal camera scorer. Its robust counts require passing every one of eight directions separately for each observation.
+
+The same switch also scores garment foreground area and checks both endpoints of its one-pixel silhouette uncertainty interval (square 3×3 erosion and dilation). A strict pass requires the correct cut to remain closer at both endpoints.
