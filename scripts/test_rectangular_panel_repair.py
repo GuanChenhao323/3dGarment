@@ -40,8 +40,12 @@ def geometry_decisions(original, incoming, mode):
         z = math.log2(x / y)
         if mode == "equal_geometry":
             z = 0
-        elif mode == "ratio_3bit_geometry":
-            z = nearest_cell(math.log2(a / b), mark(z))
+        elif mode in ("ratio_3bit_geometry", "indicate_equal_geometry"):
+            # Code 7 is available because residues span 0..6. A record needs three bits.
+            code = (
+                7 if mode == "indicate_equal_geometry" and abs(x - y) <= 3 else mark(z)
+            )
+            z = 0.0 if code == 7 else nearest_cell(math.log2(a / b), code)
         if z == 0:
             op = ["seam_equal", *key]
         else:
@@ -96,6 +100,7 @@ def evaluate(cr, dr, cp, dp, *, controls=False):
             "marked",
             "equal_geometry",
             "ratio_3bit_geometry",
+            "indicate_equal_geometry",
             "ratio_full_geometry",
         )
         if controls
