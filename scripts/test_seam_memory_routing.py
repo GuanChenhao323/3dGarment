@@ -63,7 +63,7 @@ def vertex_motion(received, clean, result):
     return int(np.sum(dirty & moved)), int(np.sum(~dirty & moved))
 
 
-def evaluate(cr, dr, cp, dp, witness=False):
+def evaluate(cr, dr, cp, dp, witness=False, ranker=None):
     g = dr["geometry_text"]
     source = write_records(oriented_lengths(json.loads(cr["geometry_text"])), parsed(cp))
     arms = evaluate_view(oriented_lengths(json.loads(g)), parsed(dp), source)
@@ -82,11 +82,14 @@ def evaluate(cr, dr, cp, dp, witness=False):
             comparable = False
         else:
             comparable = np.allclose(samples(native), received, atol=1e-6, rtol=0)
-    keys = ("untouched", "v2_guarded", "fixed", "fixed_guarded", "four_minimum", "four_guarded")
+    keys = (("untouched", "v2_guarded", "fixed", "fixed_guarded", "four_minimum", "four_guarded")
+            if ranker is None else ranker.ARMS)
     patterns = dict.fromkeys(keys, raw)
-    if comparable:
+    if comparable and ranker is None:
         patterns.update(routed(native, arms["v2"], True))
         patterns.update(routed(native, arms["geometry_mod"]))
+    elif comparable:
+        patterns.update(ranker.rank_repairs(native, arms, source))
     cv, dv = [valid_seams(p, graph)[0] for p in (clean, raw)]
     intact = np.linalg.norm(received - ref, axis=1) <= 1e-6
     metrics, trace = {}, {}
@@ -104,7 +107,7 @@ def evaluate(cr, dr, cp, dp, witness=False):
     return metrics, trace
 
 
-def summarize(view, rows):
+def summarize(view, rows, reference):
     rng = np.random.default_rng(20261201)
     if len({r["design"] for r in rows}) != len(rows):
         raise ValueError("Design bootstrap requires one record per design")
@@ -113,15 +116,15 @@ def summarize(view, rows):
         total = Counter()
         for r in rows:
             total.update(r["arms"][arm])
-        rec = dict(view=view, arm=arm, **total, mae_mm=total["error_sum_mm"] / total["points"])
+        rec = dict(view=view, arm=arm, reference=reference, **total, mae_mm=total["error_sum_mm"] / total["points"])
         for k in ("recovered", "lost", "intact_over_1mm", "error_sum_mm"):
-            delta = np.array([r["arms"][arm][k] - r["arms"]["fixed"][k] for r in rows])
+            delta = np.array([r["arms"][arm][k] - r["arms"][reference][k] for r in rows])
             lo, hi = np.percentile(delta[draws].sum(axis=1), [2.5, 97.5])
             rec[k + "_delta_lo"], rec[k + "_delta_hi"] = round(lo, 3), round(hi, 3)
         yield rec
 
 
-def run(root, out, cohort, limit):
+def run(root, out, cohort, limit, ranker=None):
     replica = cohort == "replication"
     clean_dir, sparse_dir, n = ((root / "paired_replication128/pred_clean",
                                   root / "paired_replication128/pred_sparse", 128)
@@ -138,20 +141,23 @@ def run(root, out, cohort, limit):
             cr, dr = json.loads(next(c)), json.loads(next(d))
             if rid != cr["id"] or rid != dr["id"]:
                 raise ValueError("Mismatched roster")
-            metrics, trace = evaluate(cr, dr, cp[i], dp[i], replica and i == 0)
+            metrics, trace = evaluate(cr, dr, cp[i], dp[i], replica and i == 0, ranker)
             if trace:
                 (out / "witness.json").write_text(json.dumps(trace, indent=2))
             row = dict(id=rid, design=cr["design_id"], arms=metrics)
             stream.write(json.dumps(row) + "\n")
             rows.append(row)
-    parts = [("witness", rows[:1]), ("other127", rows[1:])] if replica else [("original500", rows)]
-    summary = [r for view, group in parts if group for r in summarize(view, group)]
+    parts = ([("witness", rows[:1]), (f"other{len(rows)-1}", rows[1:])] if replica
+             else [(f"original{len(rows)}", rows)])
+    reference = "four_guarded" if ranker else "fixed"
+    summary = [r for view, group in parts if group for r in summarize(view, group, reference)]
     with (out / "aggregate.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(summary[0]))
         writer.writeheader()
         writer.writerows(summary)
     (out / "protocol.json").write_text(json.dumps(dict(cohort=cohort, limit=limit,
-        source=sha(Path(__file__)), manifests=[sha(f / "batch_protocol.json") for f in (clean_dir, sparse_dir)],
+        source=sha(Path(__file__)), ranker=sha(Path(ranker.__file__)) if ranker else None,
+        manifests=[sha(f / "batch_protocol.json") for f in (clean_dir, sparse_dir)],
         predictions=[sha(f / "raw.jsonl") for f in (clean_dir, sparse_dir)]), indent=2))
 
 
@@ -161,5 +167,10 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("cohort", choices=("original", "replication"))
     cli.add_argument("--limit", type=int)
+    cli.add_argument("--rank-by-history", action="store_true")
     args = cli.parse_args()
-    run(args.root, args.out, args.cohort, args.limit)
+    if args.rank_by_history:
+        import rank_endpoint_history as ranker
+    else:
+        ranker = None
+    run(args.root, args.out, args.cohort, args.limit, ranker)
