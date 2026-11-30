@@ -29,6 +29,15 @@ def edit(cut, top, bottom, width):
         return cut, str(exc)
 
 
+def repair_first(raw, top, bottom, wrist, estimate, method):
+    if estimate is None:
+        return raw, "" if method == "untouched" else "unidentified_fullness"
+    target = max(wrist, estimate)
+    if abs(circumference(raw, top, 1) - target) > 6:
+        return edit(raw, top, bottom, target)
+    return raw, ""
+
+
 def lower_ratio(cut, bottom):
     return circumference(cut, bottom, 0) / circumference(cut, bottom, 1)
 
@@ -94,12 +103,9 @@ def run(a):
                 truth = circumference(clean, top, 1)
                 names = {b[0] for _, b in top} | {s[0] for s, _ in bottom}
                 for method, estimate in {"untouched": None, **estimates}.items():
-                    repaired = raw
-                    reason = ""
-                    if estimate is not None and abs(start - max(wrist, estimate)) > 6:
-                        repaired, reason = edit(raw, top, bottom, max(wrist, estimate))
-                    elif estimate is None and method != "untouched":
-                        reason = "unidentified_fullness"
+                    repaired, reason = repair_first(
+                        raw, top, bottom, wrist, estimate, method
+                    )
                     width = circumference(repaired, top, 1)
                     if method != "untouched":
                         archived = lookup[pos, hand, method]

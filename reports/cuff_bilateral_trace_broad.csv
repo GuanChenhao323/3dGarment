@@ -1,0 +1,8 @@
+repair_state,designs,wrists,targets,model_pass,geometry_pass,model_only_pass,geometry_only_pass,model_mae_mm,geometry_mae_mm
+broken_both_invalid,5,5,10,2,2,0,0,7.463858214662136,7.463858214662136
+broken_both_valid,7,8,14,9,9,0,0,7.427902748032762,7.975864096305661
+broken_geometry_only_valid,1,1,2,1,2,0,1,3.533227146600197,1.3457069052840183
+broken_model_only_valid,9,9,18,18,3,15,0,1.7615682023715697,8.350504710727332
+intact_both_valid,50,79,146,131,128,4,1,3.5714779082379553,3.6037410016588045
+intact_geometry_only_valid,1,1,2,1,1,0,0,14.560046841246475,8.711458976388627
+intact_model_only_valid,1,1,2,2,2,0,0,1.935646271239193,4.93565616964645
