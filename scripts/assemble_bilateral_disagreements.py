@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import yaml
 from assemble_edited_cuffs import compare, sew
 from assets.bodies.body_params import BodyParameters
+from cuff_seam_placement import preserve_midpoints, shape_scores
 from edit_repaired_cuff_fullness import circumference, joints, redraft_spec
 from grade_after_bilateral_repair import band_edge_estimate, edit, repair_first
 from native_routing_edits import apply_moves, test_receipt
@@ -115,6 +116,8 @@ def study(a):
         "exported_width_error_mm",
         "archive_width_error_mm",
     ]
+    if a.placement_study:
+        fields.extend(("center_mm", "centered_mm"))
     with (
         paths[0].open() as fc,
         paths[1].open() as fd,
@@ -198,7 +201,11 @@ def study(a):
                             )
                         output.flush()
                         continue
-                    for method in ("repeat", *arms):
+                    variants = [("repeat", False), *((arm, False) for arm in arms)]
+                    if a.placement_study:
+                        variants.extend((arm, True) for arm in arms)
+                    for method, pinned in variants:
+                        label = f"{method}_midpoint" if pinned else method
                         errors = {}
                         if method == "repeat":
                             candidate = spec
@@ -235,6 +242,8 @@ def study(a):
                                         raise ValueError("Future width changed")
                                 errors[side] = err
                             candidate = apply_moves(receipt, raw, cut)[0]
+                            if pinned:
+                                candidate = preserve_midpoints(receipt, candidate)
                         try:
                             mesh = sew(candidate, tmp, scale)
                         except MESH_ERRORS as exc:
@@ -245,7 +254,7 @@ def study(a):
                                         "side": s,
                                         "change": c,
                                         "repair_state": decisions[pos, s],
-                                        "method": method,
+                                        "method": label,
                                         "source": kind,
                                         "failure": str(exc),
                                     }
@@ -256,6 +265,8 @@ def study(a):
                             top, low = groups[side]
                             score = compare(mesh, goal, top, low)
                             del score["width_mae_mm"]
+                            if a.placement_study:
+                                score.update(shape_scores(mesh, goal, top))
                             width = abs(
                                 circumference(mesh[1], joints(mesh[1], side)[0], 1)
                                 - circumference(goal[1], joints(goal[1], side)[0], 1)
@@ -266,7 +277,7 @@ def study(a):
                                     side=side,
                                     repair_state=decisions[pos, side],
                                     change=c,
-                                    method=method,
+                                    method=label,
                                     source=kind,
                                     failure="",
                                     exported_width_error_mm=width,
@@ -286,4 +297,5 @@ if __name__ == "__main__":
         choices=("four_measured", "eight_measured"),
         default="four_measured",
     )
+    p.add_argument("--placement-study", action="store_true")
     study(p.parse_args())
