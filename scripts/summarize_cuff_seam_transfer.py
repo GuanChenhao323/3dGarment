@@ -7,7 +7,6 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-ARMS = ("two_predicted", "four_measured", "repeat")
 METRICS = ("exported_width_error_mm", "upper_curve_mm", "lower_curve_mm", "surface_mm")
 
 
@@ -16,7 +15,8 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def summarize(folder, grade):
+def summarize(folder, grade, geometry):
+    arms = ("two_predicted", geometry, "repeat")
     selected = {
         (str(p), s): group
         for p, s, group in json.loads((folder / "selection.json").read_text())
@@ -49,7 +49,7 @@ def summarize(folder, grade):
         else:
             rows = cases[p, s, c]
             failure = rows.get("target", {}).get("failure", "")
-            if not failure and set(rows) != set(ARMS):
+            if not failure and set(rows) != set(arms):
                 raise ValueError("Incomplete assembly arms")
         for m in METRICS:
             row = {
@@ -60,7 +60,7 @@ def summarize(folder, grade):
                 "metric": m,
                 "target_or_receipt_failure": failure,
             }
-            for arm in ARMS:
+            for arm in arms:
                 result = rows.get(arm, {})
                 row[arm] = result.get(m, "")
                 row[arm + "_failure"] = result.get("failure", "")
@@ -76,7 +76,7 @@ def summarize(folder, grade):
                     and r["metric"] == m
                     and (r["change"] == 1.0) == (phase == "repair")
                 ]
-                good = [r for r in rs if all(r[arm] != "" for arm in ARMS)]
+                good = [r for r in rs if all(r[arm] != "" for arm in arms)]
                 by_design = defaultdict(list)
                 for r in good:
                     by_design[r["position"]].append(r)
@@ -86,7 +86,7 @@ def summarize(folder, grade):
                     )
                     if good
                     else ""
-                    for arm in ARMS
+                    for arm in arms
                 }
                 results.append(
                     {
@@ -98,14 +98,14 @@ def summarize(folder, grade):
                         "paired_designs": len(by_design),
                         "failed_target_or_arm": sum(
                             bool(r["target_or_receipt_failure"])
-                            or any(r[a + "_failure"] for a in ARMS)
+                            or any(r[a + "_failure"] for a in arms)
                             for r in rs
                         ),
                         "model_closer": sum(
-                            float(r[ARMS[0]]) + 1e-6 < float(r[ARMS[1]]) for r in good
+                            float(r[arms[0]]) + 1e-6 < float(r[arms[1]]) for r in good
                         ),
                         "geometry_closer": sum(
-                            float(r[ARMS[1]]) + 1e-6 < float(r[ARMS[0]]) for r in good
+                            float(r[arms[1]]) + 1e-6 < float(r[arms[0]]) for r in good
                         ),
                         **scores,
                     }
@@ -117,9 +117,14 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("grade", type=Path)
+    cli.add_argument(
+        "--geometry",
+        choices=("four_measured", "eight_measured"),
+        default="four_measured",
+    )
     a = cli.parse_args()
     for name, rows in zip(
-        ("summary", "trace"), summarize(a.folder, a.grade), strict=True
+        ("summary", "trace"), summarize(a.folder, a.grade, a.geometry), strict=True
     ):
         with (a.folder / (name + ".csv")).open("x", newline="") as f:
             w = csv.DictWriter(f, list(rows[0]))

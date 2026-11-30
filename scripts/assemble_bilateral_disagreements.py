@@ -11,7 +11,7 @@ import yaml
 from assemble_edited_cuffs import compare, sew
 from assets.bodies.body_params import BodyParameters
 from edit_repaired_cuff_fullness import circumference, joints, redraft_spec
-from grade_after_bilateral_repair import edit, repair_first
+from grade_after_bilateral_repair import band_edge_estimate, edit, repair_first
 from native_routing_edits import apply_moves, test_receipt
 from pygarment.meshgen.boxmeshgen import (
     DegenerateTrianglesError,
@@ -26,7 +26,6 @@ from test_seams_after_coordinate_repair import manifests
 
 from sewable.gen.schema import text_to_pattern
 
-ARMS = ("two_predicted", "four_measured")
 # Upstream mesh exceptions inherit directly from BaseException.
 MESH_ERRORS = (
     Exception,
@@ -38,15 +37,30 @@ MESH_ERRORS = (
 )
 
 
-def select(repairs):
+def select(repairs, grade, arms):
     paired = defaultdict(dict)
     with (repairs / "conditions.csv").open() as f:
         for r in csv.DictReader(f):
-            if r["rule"] in ARMS and r["with_floor"] == "1":
+            if r["rule"] in arms and r["with_floor"] == "1":
                 paired[int(r["position"]), r["side"]][r["rule"]] = r
+    if "eight_measured" in arms:
+        with (grade / "cases.csv").open() as f:
+            for r in csv.DictReader(f):
+                if r["method"] != "eight_measured":
+                    continue
+                key = int(r["position"]), r["side"]
+                outcome = {
+                    "initial_error_mm": r["initial_error_mm"],
+                    "final_error_mm": r["repair_error_mm"],
+                }
+                if (
+                    key not in paired
+                    or paired[key].setdefault("eight_measured", outcome) != outcome
+                ):
+                    raise ValueError("Changed eight-edge first-stage result")
     decisions = {}
     for key, group in paired.items():
-        a, b = [group[n] for n in ARMS]
+        a, b = [group[n] for n in arms]
         if a["initial_error_mm"] != b["initial_error_mm"]:
             raise ValueError("Different incoming widths")
         statuses = [float(r["final_error_mm"]) <= 6 for r in (a, b)]
@@ -70,12 +84,13 @@ def received(source, original, cr, dr):
 
 
 def study(a):
-    decisions, prev = select(a.repair)
+    arms = ("two_predicted", a.geometry)
+    decisions, prev = select(a.repair, a.grade, arms)
     with (a.grade / "cases.csv").open() as f:
         futures = {
             (int(r["position"]), r["side"], float(r["change"]), r["method"]): r
             for r in csv.DictReader(f)
-            if r["method"] in ARMS
+            if r["method"] in arms
         }
     ids, preds, paths = manifests(a.root, None, "broad")
     a.out.mkdir(parents=True, exist_ok=False)
@@ -158,10 +173,12 @@ def study(a):
                 parsed(pred),
                 cfg["sleeve"]["cuff"]["top_ruffle"]["v"],
             )
+            if "eight_measured" in arms:
+                estimates["eight_measured"] = band_edge_estimate(raw, groups.values())
             with TemporaryDirectory(dir=a.out) as td:
                 tmp = Path(td)
                 for c in (1.0, 0.9, 1.1):
-                    if c != 1.0 and (pos, selected[0], c, ARMS[0]) not in futures:
+                    if c != 1.0 and (pos, selected[0], c, arms[0]) not in futures:
                         continue
                     spec = native0 if c == 1.0 else redraft_spec(sid, body, cfg, c)
                     try:
@@ -181,7 +198,7 @@ def study(a):
                             )
                         output.flush()
                         continue
-                    for method in ("repeat", *ARMS):
+                    for method in ("repeat", *arms):
                         errors = {}
                         if method == "repeat":
                             candidate = spec
@@ -264,4 +281,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "repair", "grade", "data", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument(
+        "--geometry",
+        choices=("four_measured", "eight_measured"),
+        default="four_measured",
+    )
     study(p.parse_args())
