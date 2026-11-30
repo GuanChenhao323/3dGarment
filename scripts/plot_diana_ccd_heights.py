@@ -28,7 +28,7 @@ def plot(rows, dst):
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
-    fig, axes = plt.subplots(1,2,sharex=True,sharey=True,figsize=(6.7,2.65))
+    fig, axes = plt.subplots(1,2,sharex=True,sharey=True,figsize=(3.5,1.95))
     colors = ("#27536d","#27536d","#656565","#a14f2c","#a14f2c")
     for ax,b,title in zip(axes,BODIES,("Narrow arm","Deep chest")):
         sub = [r for r in rows if r["body"]==b and int(r["valid"])]
@@ -42,16 +42,17 @@ def plot(rows, dst):
                 height,late = [float(r[key])-center for key in ("height_mm","late_mm")]
                 ax.plot([height,late],[y,y],color=colors[j],lw=.9)
                 ax.plot(late,y,"|",color=colors[j],ms=6)
-                ax.scatter(height,y,s=16,marker=("o","s","^")[k],color=colors[j],zorder=3)
+                ax.scatter(height,y,s=10,marker=("o","s","^")[k],color=colors[j],zorder=3)
         ax.axvline(0,color="#a8afb3",lw=.7,zorder=0)
         ax.grid(axis="x",color="#e3e7e9",lw=.6)
-        ax.set_title(title,fontsize=10)
+        ax.set_title(title,fontsize=8)
         ax.set_yticks(range(5),("Native B","Decoded B","Common edit","Decoded A","Native A"),fontsize=8)
         ax.set_ylim(-.5,4.5)
         ax.spines[["right","top","left"]].set_visible(False)
-        ax.tick_params(axis="both",length=2,labelsize=8)
-    fig.supxlabel("Mean cuff height relative to native targets (mm)",fontsize=9)
-    fig.subplots_adjust(left=.17,right=.98,bottom=.22,top=.86,wspace=.13)
+        ax.tick_params(axis="x",length=2,labelsize=7)
+        ax.tick_params(axis="y",length=0,labelsize=7)
+    fig.supxlabel("Mean cuff height relative to native targets (mm)",fontsize=7)
+    fig.subplots_adjust(left=.23,right=.98,bottom=.24,top=.87,wspace=.18)
     fig.savefig(dst,bbox_inches="tight",pad_inches=.04)
     plt.close(fig)
 
