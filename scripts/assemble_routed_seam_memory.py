@@ -13,6 +13,7 @@ from compare_visible_repairs import pair
 from export_repair_spec import native_edges
 from infer_shared_construction_factors import oriented_lengths
 from native_stitch_indices import load_indexed_native
+from native_routing_edits import apply_moves, test_receipt
 from pygarment.meshgen.boxmeshgen import BoxMesh
 from rank_endpoint_history import rank_repairs
 from sewable.gen.schema import text_to_pattern
@@ -43,7 +44,7 @@ def distances(mesh, release, reference, ids):
     return dict(curves=out, release_surface_mm=surface_mm)
 
 
-def run(root, dataset, out):
+def run(root, dataset, out, retain_native=False):
     cm, cp = read_view(root / "pred_clean", 128)
     dm, dp = read_view(root / "pred_sparse", 128)
     if any(cm[k] != dm[k] for k in ("ids", "revision", "config_sha256", "adapter_sha256")):
@@ -64,7 +65,7 @@ def run(root, dataset, out):
                 break
     if len(selected) != 4 or selected[0][0] != 0:
         raise ValueError("Unexpected outcome-blind roster")
-    protocol = dict(ids=[r[1] for r in selected], source=sha(Path(__file__)),
+    protocol = dict(ids=[r[1] for r in selected], source=sha(Path(__file__)), retain_native=retain_native,
                     predictions=[sha(root / d / "raw.jsonl") for d in ("pred_clean", "pred_sparse")])
     (out / "protocol.json").write_text(json.dumps(protocol, indent=2))
     for idx, rid, cr, dr, pred, history, arms, flagged in selected:
@@ -92,9 +93,13 @@ def run(root, dataset, out):
         source, _, _ = text_to_pattern(cp[idx]["text"], geometry_text=cr["geometry_text"])
         patterns = rank_repairs(incoming, arms, history)
         patterns.update(clean=source, raw=incoming)
+        receipt = test_receipt(native, cr, dr) if retain_native else None
         cached = {}
         for arm in ("clean", "raw", "fixed", "four_guarded", "current_labels", "all_marks"):
-            variant, error = native_edges(native, patterns[arm])
+            if retain_native:
+                variant, error = (native, 0.) if arm == "clean" else apply_moves(receipt, incoming, patterns[arm])
+            else:
+                variant, error = native_edges(native, patterns[arm])
             with tempfile.TemporaryDirectory(dir=out) as temporary:
                 path = Path(temporary) / spec.name
                 path.write_text(json.dumps(variant))
@@ -120,5 +125,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "dataset", "out"):
         cli.add_argument(arg, type=Path)
+    cli.add_argument("--retain-native", action="store_true")
     args = cli.parse_args()
-    run(args.root, args.dataset, args.out)
+    run(args.root, args.dataset, args.out, args.retain_native)

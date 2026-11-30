@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from export_repair_spec import native_edges
 from infer_shared_construction_factors import oriented_lengths
+from native_routing_edits import apply_moves, test_receipt
 from prepare_recovered_drapes import record_json
 from rank_endpoint_history import rank_repairs
 from run_paired_drape import compute
@@ -51,13 +52,18 @@ def run(args):
             incoming = text_to_pattern(dp[i]["text"], geometry_text=dr["geometry_text"])[0]
             patterns = rank_repairs(incoming, arms, history)
             patterns.update(raw=incoming, clean=text_to_pattern(cp[i]["text"], geometry_text=cr["geometry_text"])[0])
+            retain_native = protocol.get("retain_native", False)
+            receipt = test_receipt(native, cr, dr) if retain_native else None
             case = args.out / str(i+1)
             case.mkdir(exist_ok=True)
             cached, curves, scores = {}, {}, {}
             for arm in ("native", "native_repeat", "clean", "raw", "fixed", "four_guarded", "current_labels", "all_marks"):
                 path = spec
                 if arm in patterns:
-                    native_variant, _ = native_edges(native, patterns[arm])
+                    if retain_native:
+                        native_variant = native if arm == "clean" else apply_moves(receipt, incoming, patterns[arm])[0]
+                    else:
+                        native_variant, _ = native_edges(native, patterns[arm])
                     dest = case / "specs" / arm
                     dest.mkdir(exist_ok=True, parents=True)
                     path = dest / spec.name
