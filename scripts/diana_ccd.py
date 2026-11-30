@@ -28,6 +28,10 @@ class SewnStep:
         self.last = cs.x0[reps].astype(np.float32)
         np.testing.assert_allclose(self.last[self.inverse], cs.x0, atol=1e-7, rtol=0)
         self.collision_mesh = ipctk.CollisionMesh(self.last.astype(float), edges, self.faces)
+        self.edges = np.asfortranarray(edges, dtype=np.int32)
+        self.triangles = np.asfortranarray(self.faces, dtype=np.int32)
+        self.mobility = 1 / np.bincount(self.inverse, weights=cs.mass)
+        self.mobility[self.inverse[self.fixed]] = 0
         if self.intersections(self.last):
             raise ValueError("CCD requires a clean input")
         ids, offsets, weights = closed_seam_groups(cs)
@@ -44,13 +48,56 @@ class SewnStep:
     def intersections(self, welded):
         return len(remesh_self_intersections(welded.astype(float), self.faces, detect_only=True)[2])
 
+    def resolve_normals(self, start, displacement):
+        contacts = ipctk.NormalCollisions()
+        contacts.build(self.collision_mesh, start, .002)
+        nodes, gradients, margins = [], [], []
+        for group in (contacts.vv_collisions, contacts.ev_collisions, contacts.ee_collisions, contacts.fv_collisions):
+            for stencil in group:
+                ids = np.asarray(stencil.vertex_ids(self.edges, self.triangles))
+                active = ids >= 0
+                xyz = start[ids[active]].ravel()
+                distance = np.sqrt(stencil.compute_distance(xyz))
+                if distance <= 1e-14:
+                    continue
+                grad = np.zeros((4, 3))
+                grad[active] = stencil.compute_distance_gradient(xyz).reshape(-1, 3) / (2 * distance)
+                nodes.append(np.maximum(ids, 0))
+                gradients.append(grad)
+                margins.append(.0002 - distance)
+        if not nodes:
+            return displacement
+        ids = np.asarray(nodes)
+        grad = np.asarray(gradients)
+        weighted = self.mobility[ids, None] * grad
+        denom = np.einsum("ijk,ijk->i", grad, weighted)
+        movable = denom > 1e-12
+        result = displacement.copy()
+        for _ in range(8):
+            deficit = margins - np.einsum("ijk,ijk->i", grad, result[ids])
+            active = movable & (deficit > 1e-8)
+            if not np.any(active):
+                break
+            rows = ids[active]
+            weights = weighted[active]
+            impulses = (deficit[active] / denom[active])[:, None, None] * weights
+            delta = np.zeros_like(result)
+            np.add.at(delta, rows, impulses)
+            count = np.bincount(rows.ravel(), weights=np.any(weights != 0, axis=2).ravel(), minlength=len(start))
+            result += delta / np.maximum(count, 1)[:, None]
+        return result
+
     def accept(self, positions, initial=False):
         proposed = positions[self.reps].copy()
         proposed[self.inverse[self.fixed]] = self.pin_pos
         start, end = self.last.astype(float), proposed.astype(float)
         displacement = end - start
         alpha = 1.
-        if initial or self.mode == "global":
+        request = float(1000 * np.linalg.norm(displacement, axis=1).max())
+        if not initial and self.mode == "local":
+            displacement = self.resolve_normals(start, displacement)
+            end = start + displacement
+        if initial or self.mode != "control":
             alpha = ipctk.compute_collision_free_stepsize(self.collision_mesh, start, end)
             if alpha < 1.:
                 alpha *= .9
@@ -60,7 +107,6 @@ class SewnStep:
                     self.collision_mesh, start, proposed.astype(float)):
                 alpha *= .5
                 proposed = (start + alpha * displacement).astype(np.float32)
-        request = float(1000 * np.linalg.norm(displacement, axis=1).max())
         motion = float(1000 * np.linalg.norm(proposed.astype(float) - start, axis=1).max())
         if initial:
             self.jitter_alpha = alpha
@@ -70,12 +116,12 @@ class SewnStep:
         return np.ascontiguousarray(proposed[self.inverse])
 
 
-def run(root):
+def run(root, local):
     ipctk.set_num_threads(2)
     factory, pins, _, wrist = assemble(json.loads((root / "input.json").read_text()), 1)
     rows = []
     for name in ("targetA", "targetB"):
-        for mode in ("control", "global"):
+        for mode in (("local",) if local else ("control", "global")):
             mesh = factory(name)
             cfg = XPBDConfig(backend="warp", fabric="cotton", seed=101, jitter_mm=1., damping=6.,
                              frame_cap=600, time_cap_s=240, static_consecutive=12, iterations=1, closed_seams=True)
@@ -101,11 +147,14 @@ def run(root):
                        last_request_mm=float(steps[-1, 1]), last_accepted_mm=float(steps[-1, 2]),
                        max_seam_mm=max(sim.seam_alignment_max_mm), runtime_s=sim.runtime_s)
             rows.append(row)
-            (root / "ccd_global.json").write_text(json.dumps(rows, indent=2))
+            filename = "ccd_local.json" if local else "ccd_global.json"
+            (root / filename).write_text(json.dumps(rows, indent=2))
             print(root.name, row, flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    run(p.parse_args().root)
+    p.add_argument("--local", action="store_true")
+    args = p.parse_args()
+    run(args.root, args.local)
