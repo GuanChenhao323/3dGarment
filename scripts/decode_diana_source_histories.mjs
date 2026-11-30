@@ -78,7 +78,7 @@ function loss(a,b) {
   }
   return costs.get(k)
 }
-if (process.argv[3]==='--coding-table') {
+if (['--coding-table','--coding-geometry'].includes(process.argv[3])) {
   const entries=[...histories.values()], index=new Map(entries.map((h,i)=>[h.key,i]))
   const candidates=bank.map(c=>({id:index.get(c.h.key),bit:c.bit,tape:c.source.tape}))
   const losses=entries.map(a=>entries.map(b=>loss(a,b)))
@@ -94,7 +94,12 @@ if (process.argv[3]==='--coding-table') {
     assert.equal(points.bit,bitFor(src.id,step))
     midpoints.push({step,id:points.id,bit:points.bit,tape:src.tape})
   }
-  console.log(JSON.stringify({scale,shape,menu,archive:hash(bytes),cells:candidates,losses,midpoints}))
+  const extra={}
+  if(process.argv[3]==='--coding-geometry') {
+    extra.geometries=Object.fromEntries([...drafts].map(([id,p])=>[id,{cap:p.cap,wrists:p.wrists}]))
+    extra.sequences=entries.map(h=>h.ids)
+  }
+  console.log(JSON.stringify({scale,shape,menu,archive:hash(bytes),cells:candidates,losses,midpoints,...extra}))
   process.exitCode=0
 } else {
 const decisions=new Map()

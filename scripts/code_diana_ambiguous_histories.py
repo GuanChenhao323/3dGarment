@@ -65,6 +65,22 @@ def binary_minimax(groups, loss):
     return marks,radius
 
 
+def direct_record(loss):
+    # With no measurement at the receiving end, select an executable covering family.
+    n=len(loss)
+    cover=(loss<=3).astype(float)
+    opt=milp(np.ones(n),integrality=np.ones(n),bounds=Bounds(0,1),
+             constraints=LinearConstraint(cover,1,np.inf),options={"mip_rel_gap":0,"time_limit":90})
+    if opt.status!=0 or abs(opt.fun-opt.mip_dual_bound)>.001:
+        raise RuntimeError("No exact direct-record cardinality")
+    centers=np.flatnonzero(opt.x>.5)
+    choices=np.argmin(loss[:,centers],axis=1)
+    radius=float(loss[np.arange(n),centers[choices]].max())
+    assert radius<=3
+    return dict(centers=centers.tolist(),marks=choices.tolist(),radius_mm=radius,
+                alphabet=len(centers),bits=int(math.ceil(math.log2(len(centers)))))
+
+
 def run(data):
     loss=np.array(data["losses"])
     np.testing.assert_allclose(loss,loss.T)
@@ -121,7 +137,8 @@ def run(data):
     assert reports["joint"]["worst_radius"]<=3
     return dict(body=data["shape"],scale=data["scale"],archive=data["archive"],histories=len(loss),
                 marks=marks,binary_marks=binary,binary_minimax_mm=binary_radius,
-                alphabet=size,infeasible=rejected,two_center_witnesses=witnesses,methods=reports)
+                alphabet=size,infeasible=rejected,two_center_witnesses=witnesses,
+                direct=direct_record(loss),methods=reports)
 
 
 if __name__=="__main__":
