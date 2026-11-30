@@ -1,0 +1,186 @@
+"""Replicate the placement intervention on the preselected disjoint broad cohort using geometry alone."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import yaml
+from assemble_bilateral_disagreements import MESH_ERRORS, received
+from assemble_edited_cuffs import compare, sew
+from assets.bodies.body_params import BodyParameters
+from cuff_seam_placement import carry_repair_placement, preserve_midpoints, shape_scores
+from edit_repaired_cuff_fullness import circumference, cuff_roster, joints, redraft_spec
+from grade_after_bilateral_repair import band_edge_estimate, edit, repair_first
+from native_routing_edits import apply_moves
+from test_frozen_seam_memory import sha
+from test_hidden_sleeve_length import solver_hash
+
+from sewable.gen.schema import text_to_pattern
+
+ARMS = ("repeat", "fixed", "midpoint", "repair_anchor", "repair_gap")
+
+
+def candidates(receipt, repaired, graded):
+    yield "fixed", graded
+    pin = preserve_midpoints(receipt, graded)
+    yield "midpoint", pin
+    if graded == repaired:
+        yield "repair_anchor", pin
+        yield "repair_gap", pin
+    else:
+        for k in ("repair_anchor", "repair_gap"):
+            yield (
+                k,
+                carry_repair_placement(receipt, repaired, graded, k == "repair_gap"),
+            )
+
+
+def case(clean, damaged, dataset, tmp):
+    parts = clean["id"].split(":")[0].split("__")
+    folder = dataset.joinpath(*parts)
+    sid = parts[-1]
+    cfg = yaml.safe_load((folder / (sid + "_design_params.yaml")).read_text())["design"]
+    body = BodyParameters(str(folder / (sid + "_body_measurements.yaml")))
+    original = redraft_spec(sid, body, cfg, 1)
+    scale = yaml.safe_load(
+        (folder.parent / ("dataset_properties_" + parts[1] + ".yaml")).read_text()
+    )["sim"]["config"]["resolution_scale"]
+    factor = cfg["sleeve"]["cuff"]["top_ruffle"]
+    wrist = body["wrist"] * 10
+    setup = ""
+    try:
+        if cfg["left"]["enable_asym"]["v"]:
+            raise ValueError("Asymmetric garment")
+        _, receipt = received(
+            json.loads((folder / (sid + "_specification.json")).read_bytes()),
+            original,
+            clean,
+            damaged,
+        )
+        raw = text_to_pattern("{}", geometry_text=damaged["geometry_text"])[0]
+        groups = {side: joints(raw, side) for side in ("left", "right")}
+        estimate = band_edge_estimate(raw, groups.values())
+        repair = raw
+        for up, low in groups.values():
+            repair, _ = repair_first(repair, up, low, wrist, estimate, "eight_measured")
+        repaired = apply_moves(receipt, raw, repair)[0]
+    except ValueError as exc:
+        setup = str(exc)
+    for c in (1.0, 0.9, 1.1):
+        error = setup
+        if not factor["range"][0] <= factor["v"] * c <= factor["range"][1]:
+            error = "outside_native_range"
+        if not error:
+            try:
+                goal = sew(
+                    original if c == 1 else redraft_spec(sid, body, cfg, c), tmp, scale
+                )
+            except MESH_ERRORS as exc:
+                error = str(exc)
+        if error:
+            for side in ("left", "right"):
+                for arm in ARMS:
+                    yield {"side": side, "change": c, "arm": arm, "failure": error}
+            continue
+        cut = repair
+        notes = {}
+        for side, (up, low) in groups.items():
+            notes[side] = ""
+            if c != 1:
+                cut, notes[side] = edit(
+                    cut, up, low, max(wrist, circumference(repair, up, 1) / c)
+                )
+        graded = apply_moves(receipt, raw, cut)[0]
+        cache = {}
+        ordered = [
+            ("repeat", original if c == 1 else redraft_spec(sid, body, cfg, c)),
+            *candidates(receipt, repaired, graded),
+        ]
+        for arm, spec in ordered:
+            key = solver_hash(spec)
+            if key not in cache:
+                try:
+                    cache[key] = sew(spec, tmp, scale), ""
+                except MESH_ERRORS as exc:
+                    cache[key] = None, str(exc)
+            mesh, error = cache[key]
+            for side, (up, low) in groups.items():
+                row = {
+                    "side": side,
+                    "arm": arm,
+                    "change": c,
+                    "failure": error,
+                    "edit_abstention": notes[side] if arm != "repeat" else "",
+                    "repaired": int(
+                        abs(circumference(repair, up, 1) - circumference(raw, up, 1))
+                        > 1e-6
+                    ),
+                }
+                if mesh is not None:
+                    s = compare(mesh, goal, up, low)
+                    del s["width_mae_mm"]
+                    v = circumference(mesh[1], joints(mesh[1], side)[0], 1)
+                    truth = circumference(goal[1], joints(goal[1], side)[0], 1)
+                    row.update(
+                        **s,
+                        **shape_scores(mesh, goal, up),
+                        width_mm=v,
+                        width_error_mm=abs(v - truth),
+                    )
+                yield row
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for n in ("fresh", "data", "out"):
+        p.add_argument(n, type=Path)
+    a = p.parse_args()
+    manifest = json.loads((a.fresh / "protocol.json").read_text())
+    ids = manifest["ids"]
+    if len(set(ids)) != 128 or len(ids) != 128:
+        raise ValueError("Expected the registered independent 128")
+    files = [a.fresh / (k + ".jsonl") for k in ("clean", "broad")]
+    if any(sha(f) != manifest["subsets"][f.stem] for f in files):
+        raise ValueError("Different frozen replication input")
+    ranks = cuff_roster("fresh", a.fresh)
+    a.out.mkdir(exist_ok=False, parents=True)
+    with (
+        files[0].open() as fc,
+        files[1].open() as fd,
+        (a.out / "placement.csv").open("x", newline="") as f,
+    ):
+        fields = (
+            "position",
+            "side",
+            "arm",
+            "change",
+            "failure",
+            "edit_abstention",
+            "repaired",
+            "width_mm",
+            "width_error_mm",
+            "upper_matches",
+            "upper_total",
+            "upper_curve_mm",
+            "lower_matches",
+            "lower_total",
+            "lower_curve_mm",
+            "center_mm",
+            "centered_mm",
+            "surface_mm",
+        )
+        w = csv.DictWriter(f, fields)
+        w.writeheader()
+        for pos, (rid, cr, dr) in enumerate(
+            zip(ids, map(json.loads, fc), map(json.loads, fd), strict=True), 1
+        ):
+            if not rid == cr["id"] == dr["id"]:
+                raise ValueError("Mismatched frozen row")
+            if pos not in ranks:
+                continue
+            with TemporaryDirectory(dir=a.out) as tmp:
+                for r in case(cr, dr, a.data, Path(tmp)):
+                    w.writerow({"position": pos, **r})
+            f.flush()
