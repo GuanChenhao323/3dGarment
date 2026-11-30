@@ -309,7 +309,7 @@ def _euler_xyz_matrix(rot_deg) -> np.ndarray:
     Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
     Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
     Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
-    return Rz @ Ry @ Rx  # pygarment uses scipy Rotation.from_euler('XYZ') == Rz*Ry*Rx for extrinsic xyz
+    return Rz @ Ry @ Rx  # GarmentCode BoxMesh reads native files with rotation.euler_xyz_to_R.
 
 
 def panel_point_3d(panel: Panel, p2d: np.ndarray) -> Optional[np.ndarray]:

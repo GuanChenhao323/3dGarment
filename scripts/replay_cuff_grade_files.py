@@ -11,6 +11,7 @@ import numpy as np
 import yaml
 from assets.bodies.body_params import BodyParameters
 from edit_repaired_cuff_fullness import joints, outline, redraft_spec
+from measure_cuff_placement import compare_placements
 from receive_cuff_grade import main as command
 from test_cuff_wrist_memory import MIN_CHANGE, dimensions, roster
 from test_hidden_sleeve_length import solver_hash
@@ -110,6 +111,7 @@ def verify(folder, sid, workspace):
                         ),
                         "max_outline_mm": outline(m, t, names),
                         "max_placement_mm": placement,
+                        **compare_placements(original, actual, goal, names),
                     }
                 )
             packet.unlink()
