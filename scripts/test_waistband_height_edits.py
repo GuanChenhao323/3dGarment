@@ -42,7 +42,43 @@ def edit(spec, delta_mm):
     return out
 
 
-def fit_edit(spec, delta_mm, body):
+def skirt_level(spec, body):
+    """Read rise from the two upper side joins on both fitted skirt pieces."""
+    pattern = load_garmentcode(spec)
+    if not {"skirt_front", "skirt_back"} <= pattern.panels.keys():
+        return None
+    depths = []
+    for name, partner, scale in (
+        ("skirt_front", "skirt_back", 1.0),
+        ("skirt_back", "skirt_front", 1.05),
+    ):
+        panel = pattern.panels[name]
+        waist = set()
+        sides = set()
+        for stitch in pattern.stitches:
+            for (p, i), (q, _) in ((stitch.a, stitch.b), (stitch.b, stitch.a)):
+                if p == name:
+                    if q in BANDS:
+                        waist.update(panel.endpoints[i])
+                    elif q == partner:
+                        sides.add(i)
+        local = []
+        for i in sides:
+            a, b = panel.endpoints[i]
+            if panel.edges[i].kind != "quadratic" or (a in waist) == (b in waist):
+                continue
+            top, bottom = (a, b) if a in waist else (b, a)
+            local.append((panel.vertices[top, 1] - panel.vertices[bottom, 1]) / scale)
+        if len(local) != 2:
+            return None
+        depths.extend(local)
+    if min(depths) <= 0 or np.ptp(depths) > 1:
+        return None
+    band_heights = [np.ptp(pattern.panels[n].vertices[:, 1]) for n in BANDS]
+    return (np.median(depths) + np.median(band_heights)) / (10 * body["hips_line"])
+
+
+def fit_edit(spec, delta_mm, body, *, use_skirt=False):
     """Change band height along the fitted waist-to-hip profile visible in the cuts."""
     out = edit(spec, delta_mm)
     panels = spec["pattern"]["panels"]
@@ -59,9 +95,14 @@ def fit_edit(spec, delta_mm, body):
     fraction = spans["wb_back"] / total
     level = float(np.clip((fraction - f0) / (f1 - f0), 0, 1))
     # At the waist the unobserved, unclamped rise is ambiguous. Hold circumference.
+    unclamped = level
     if level >= 1 - 1e-8:
+        unclamped = skirt_level(spec, body) if use_skirt and delta_mm < 0 else None
+        if unclamped is None or unclamped < 1 - 1e-8:
+            return out
+    new_level = float(np.clip(unclamped + delta_mm / (10 * body["hips_line"]), 0, 1))
+    if new_level == level:
         return out
-    new_level = float(np.clip(level + delta_mm / (10 * body["hips_line"]), 0, 1))
     circumference = lambda u: body["hips"] + u * (body["waist"] - body["hips"])
     new_total = total * circumference(new_level) / circumference(level)
     new_back = new_total * (f0 + new_level * (f1 - f0))
@@ -271,6 +312,17 @@ def run(args):
                                         encoded,
                                         graph,
                                     )
+                                    if args.skirt_context:
+                                        result["targets"][delta][
+                                            arm.replace("_fit", "_skirt")
+                                        ] = compare(
+                                            fit_edit(
+                                                paper, delta, body, use_skirt=True
+                                            ),
+                                            goal,
+                                            encoded,
+                                            graph,
+                                        )
                     except (ValueError, KeyError) as exc:
                         roster[(view, "target_incompatible")] += 1
                         cases.write(
@@ -319,6 +371,11 @@ def run(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--skirt-context",
+        action="store_true",
+        help="Also recover saturated rise from adjacent upper skirt sides",
+    )
     cli.add_argument(
         "--fit-profile",
         action="store_true",
