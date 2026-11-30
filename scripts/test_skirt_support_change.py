@@ -45,7 +45,8 @@ def form(a, percent):
 
 def run(a):
     reg = read(a.targets/"protocol.json")
-    schedule = [(percent,gid) for percent in (100,80) for gid in reg["ids"]]
+    scales = (a.percent,) if a.percent is not None else (100,80)
+    schedule = [(percent,gid) for percent in scales for gid in reg["ids"]]
     if a.clearance:
         prediction = read(a.clearance)
         if prediction["body"] != digest(a.body) or prediction["labels"] != digest(a.labels):
@@ -118,4 +119,8 @@ if __name__ == "__main__":
     p.add_argument("--clearance",type=Path,help="Choose each support scale from the pre-simulation body section and shorter flat hem")
     p.add_argument("--fixed-control",action="store_true",help="Also simulate a fixed 90 percent form with adaptive selection")
     p.add_argument("--from-worn",action="store_true",help="Place the already assembled target on the diagnostic form with its native material correspondence")
-    run(p.parse_args())
+    p.add_argument("--percent",type=int,choices=range(1,101),help="Run a single frozen diagnostic support")
+    args = p.parse_args()
+    if args.percent is not None and (args.clearance or args.fixed_control):
+        p.error("Single-percent and adaptive registration are separate study modes")
+    run(args)
