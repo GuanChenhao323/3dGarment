@@ -53,7 +53,7 @@ def run(args):
         if digest(study/(sid+"_specification.json")) != trace["incoming_sha256"]:
             raise ValueError("Frozen input changed")
         cut = load_garmentcode(incoming)
-        undo = native_edges(incoming, change_width(cut, interfaces(cut), 1/1.2))[0]
+        undo = native_edges(incoming, change_width(cut, interfaces(cut), 1/registration.get("gather_ratio",1.2)))[0]
         body = args.dataset.joinpath(*gid.split("__"), sid+"_body_measurements.yaml")
         material = study/"material.yaml"
         if args.material_reference:

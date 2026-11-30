@@ -28,7 +28,8 @@ def run_case(args, gid):
     dest = args.out / sid
     dest.mkdir(parents=True, exist_ok=True)
     leaf = yaml.safe_load((folder / (sid + "_design_params.yaml")).read_text())["design"]["skirt"]["ruffle"]
-    if not (leaf["range"][0] <= 1. and 1.32 <= leaf["range"][1]):
+    gather = args.gather_ratio
+    if not (leaf["range"][0] <= 1. and gather*1.1 <= leaf["range"][1]):
         return {"failure": "native parameter range"}
 
     def native(ratio):
@@ -36,18 +37,18 @@ def run_case(args, gid):
 
     filename = sid + "_specification.json"
     incoming_path = dest / filename
-    incoming = registered_spec(incoming_path, native(1.2), create=True)
+    incoming = registered_spec(incoming_path, native(gather), create=True)
     cut = load_garmentcode(incoming)
     links = interfaces(cut)
     plain_spec = native(1.)
     plain = load_garmentcode(plain_spec)
-    widened = native_edges(plain_spec, change_width(plain, links, 1.2))[0]
+    widened = native_edges(plain_spec, change_width(plain, links, gather))[0]
     overlap = grade(widened, cut, links, canonical=True)
     result = {"incoming_sha256": digest(incoming_path), "overlap": overlap,
               "same_stitches": topology(plain) == topology(cut), "observations": []}
     if not (result["same_stitches"] and overlap["pass"]):
         return dict(result, failure="alternative history does not reproduce flat paper")
-    cuts = {"keep": incoming, "undo": native_edges(incoming, change_width(cut, links, 1/1.2))[0]}
+    cuts = {"keep": incoming, "undo": native_edges(incoming, change_width(cut, links, 1/gather))[0]}
     hems = {k: open_length(load_garmentcode(v), skirts_only=True) for k, v in cuts.items()}
     result["candidate_hems_mm"] = hems
     cfg = yaml.safe_load(args.config.read_text())
@@ -59,7 +60,7 @@ def run_case(args, gid):
     save(material, cfg)
     setup = SimpleNamespace(config=material, texture=args.texture, system_dir=args.system_dir,
                             body_measurements=folder/(sid+"_body_measurements.yaml"), idle_card=True)
-    for truth, ratio in (("keep", 1.2), ("undo", 1.)):
+    for truth, ratio in (("keep", gather), ("undo", 1.)):
         target_dir = dest / truth
         target_dir.mkdir(exist_ok=True)
         path = target_dir / filename
@@ -80,7 +81,7 @@ def run_case(args, gid):
             record = trial / "result.json"
             if args.reuse_simulations:
                 previous = args.reuse_simulations / sid / truth / str(repeat) / "result.json"
-                if previous.is_file():
+                if previous.is_file() and read(previous)["stamp"] == stamp:
                     record = previous
             if not record.exists():
                 save(record, dict(stamp=stamp, **compute(path, None, trial, setup)))
@@ -111,14 +112,18 @@ if __name__ == "__main__":
     for name in ("dataset", "registration", "out", "config", "texture", "system-dir"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--count", type=int, default=2)
+    parser.add_argument("--gather-ratio", type=float, default=1.2)
     parser.add_argument("--reuse-simulations", type=Path, help="Reuse solver results only when registered input hashes match")
     args = parser.parse_args()
+    if not 1. < args.gather_ratio < float("inf"):
+        parser.error("Gather ratio must be finite and above one")
     ids = read(args.registration)["ids"][:args.count]
     if len(ids) != args.count or not ids:
         parser.error("Insufficient registered designs")
     args.out.mkdir(parents=True, exist_ok=True)
     protocol = {"registration": digest(args.registration), "source": digest(Path(__file__)), "ids": ids,
-                "conditions": "identical native 1.20 cut; true plain or gathered surface; two native repeats each",
+                "gather_ratio": args.gather_ratio,
+                "conditions": "identical native gathered cut; true plain or gathered surface; two native repeats each",
                 "primary": "lowest hem identifies action, repair and +10% edit pass 3mm flat grade and joins",
                 "flat_alone": "either fixed action can identify exactly one of two balanced histories"}
     saved = args.out / "protocol.json"
