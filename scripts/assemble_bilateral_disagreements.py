@@ -13,6 +13,13 @@ from assets.bodies.body_params import BodyParameters
 from edit_repaired_cuff_fullness import circumference, joints, redraft_spec
 from grade_after_bilateral_repair import edit, repair_first
 from native_routing_edits import apply_moves, test_receipt
+from pygarment.meshgen.boxmeshgen import (
+    DegenerateTrianglesError,
+    MultiStitchingError,
+    NormError,
+    PatternLoadingError,
+    StitchingError,
+)
 from repair_received_cuff_ring import paired_widths
 from test_frozen_seam_memory import parsed
 from test_seams_after_coordinate_repair import manifests
@@ -20,6 +27,15 @@ from test_seams_after_coordinate_repair import manifests
 from sewable.gen.schema import text_to_pattern
 
 ARMS = ("two_predicted", "four_measured")
+# Upstream mesh exceptions inherit directly from BaseException.
+MESH_ERRORS = (
+    Exception,
+    DegenerateTrianglesError,
+    MultiStitchingError,
+    NormError,
+    PatternLoadingError,
+    StitchingError,
+)
 
 
 def select(repairs):
@@ -150,7 +166,7 @@ def study(a):
                     spec = native0 if c == 1.0 else redraft_spec(sid, body, cfg, c)
                     try:
                         goal = sew(spec, tmp, scale)
-                    except Exception as exc:  # noqa: BLE001 -- count native mesher failures
+                    except MESH_ERRORS as exc:
                         for s in selected:
                             w.writerow(
                                 {
@@ -204,7 +220,7 @@ def study(a):
                             candidate = apply_moves(receipt, raw, cut)[0]
                         try:
                             mesh = sew(candidate, tmp, scale)
-                        except Exception as exc:  # noqa: BLE001 -- count native mesher failures
+                        except MESH_ERRORS as exc:
                             for s in selected:
                                 w.writerow(
                                     {
