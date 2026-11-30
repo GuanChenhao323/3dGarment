@@ -31,7 +31,14 @@ def summarize(folder):
         arms[r["method"]][k] = r
     if (
         len(ledger) != 2 * len({r["position"] for r in ledger})
-        or len(arms) != 5
+        or (set(arms) - {"eight_measured"})
+        != {
+            "untouched",
+            "four_measured",
+            "two_predicted",
+            "mixed_model",
+            "mixed_declared",
+        }
         or any(set(a) != expected for a in arms.values())
     ):
         raise ValueError("Incomplete frozen cases")
@@ -71,6 +78,15 @@ def summarize(folder):
                     else "_both_invalid"
                 )
                 events[population].append((k, x, y))
+        wrists = {(k[0], k[1]): r for k, r in rs.items()}
+        restored = sum(
+            float(r["initial_error_mm"]) > 6 >= float(r["repair_error_mm"])
+            for r in wrists.values()
+        )
+        injured = sum(
+            float(r["initial_error_mm"]) <= 6 < float(r["repair_error_mm"])
+            for r in wrists.values()
+        )
         delta = np.array([mean(x) for x in deltas.values()])
         limits = np.quantile(
             np.random.default_rng(20261201)
@@ -83,6 +99,11 @@ def summarize(folder):
                 method=method,
                 designs=len(vals),
                 targets=len(rs),
+                repair_restored=restored,
+                repair_injured=injured,
+                repair_abstentions=sum(
+                    bool(r["repair_abstention"]) for r in wrists.values()
+                ),
                 unavailable_directions=len(ledger) - len(avail),
                 **counts,
                 width_mae_mm=mean(map(mean, vals.values())),

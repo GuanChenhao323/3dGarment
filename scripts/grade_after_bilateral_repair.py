@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from statistics import median
 
 import yaml
 from assets.bodies.body_params import BodyParameters
@@ -36,6 +37,17 @@ def repair_first(raw, top, bottom, wrist, estimate, method):
     if abs(circumference(raw, top, 1) - target) > 6:
         return edit(raw, top, bottom, target)
     return raw, ""
+
+
+def band_edge_estimate(cut, groups):
+    widths = []
+    for upper, _ in groups:
+        for _, (name, i) in upper:
+            panel = cut.panels[name]
+            if len(panel.edges) != 4 or any(e.kind != "line" for e in panel.edges):
+                return None
+            widths.extend(2 * panel.edges[j].length() for j in (i, (i + 2) % 4))
+    return median(widths)
 
 
 def lower_ratio(cut, bottom):
@@ -87,6 +99,8 @@ def run(a):
             ]
             groups = [joints(raw, s) for s in ("left", "right")]
             estimates = paired_widths(raw, groups, parsed(pred), factor["v"])
+            if a.opposite_edges:
+                estimates["eight_measured"] = band_edge_estimate(raw, groups)
             goals = {}
             for c in (0.9, 1.1):
                 if not factor["range"][0] <= factor["v"] * c <= factor["range"][1]:
@@ -107,7 +121,7 @@ def run(a):
                         raw, top, bottom, wrist, estimate, method
                     )
                     width = circumference(repaired, top, 1)
-                    if method != "untouched":
+                    if method not in ("untouched", "eight_measured"):
                         archived = lookup[pos, hand, method]
                         if (
                             abs(float(archived["final_error_mm"]) - abs(width - truth))
@@ -158,4 +172,5 @@ if __name__ == "__main__":
     )
     for field in ("root", "fresh", "data", "repair", "out"):
         p.add_argument(field, type=Path)
+    p.add_argument("--opposite-edges", action="store_true")
     run(p.parse_args())
