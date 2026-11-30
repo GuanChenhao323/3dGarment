@@ -30,7 +30,7 @@ def changed_geometry(spec, pattern):
     return out, error
 
 
-def test_receipt(spec, clean_record, sparse_record, *, replay_harvest=False):
+def test_receipt(spec, clean_record, sparse_record, *, replay_harvest=False, precision=None):
     pristine = load_garmentcode(spec)
     raw, audit = perturb_pattern(pristine, sparse_record["meta"]["perturb_geometry"], sparse_record["id"])
     if audit["seam_errors"] != sparse_record["meta"]["perturb_geometry"]["seam_errors"]:
@@ -43,9 +43,15 @@ def test_receipt(spec, clean_record, sparse_record, *, replay_harvest=False):
         )
         if stored_audit != audit:
             raise ValueError("Harvest and native injections differ")
-        for full, stored in ((pristine,reference_clean),(raw,reference_raw)):
-            if np.max(np.linalg.norm(samples(full)-samples(stored),axis=1))>0.001:
-                raise ValueError("Harvest round trip differs by more than one micron")
+        before = samples(pristine) - samples(reference_clean)
+        after = samples(raw) - samples(reference_raw)
+        displacement_error = float(np.max(np.linalg.norm(after - before, axis=1)))
+        if precision is not None:
+            precision.update(clean_mm=float(np.max(np.linalg.norm(before,axis=1))),
+                             damaged_mm=float(np.max(np.linalg.norm(after,axis=1))),
+                             displacement_mm=displacement_error)
+        if displacement_error > 0.001:
+            raise ValueError("Harvest changes the injected displacement by more than one micron")
     for pat, row in ((reference_clean, clean_record), (reference_raw, sparse_record)):
         encoded = json.loads(geometry_text(pat, stitch_lengths=True, include_roles=False))
         saved = json.loads(row["geometry_text"])

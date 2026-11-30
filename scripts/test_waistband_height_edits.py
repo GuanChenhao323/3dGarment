@@ -188,9 +188,14 @@ def run(args):
                         ("redraft", base_draft, False),
                         ("redraft_harvest", base_draft, True),
                     ):
+                        precision = {}
                         try:
                             received = test_receipt(
-                                candidate, cr, dr, replay_harvest=harvest
+                                candidate,
+                                cr,
+                                dr,
+                                replay_harvest=harvest,
+                                precision=precision,
                             )
                         except ValueError as exc:
                             errors[source_kind] = str(exc)
@@ -238,6 +243,7 @@ def run(args):
                         id=rid,
                         group=group,
                         source_kind=source_kind,
+                        harvest_precision=precision,
                         moves=moves,
                         identical=repaired == spec,
                         targets={},
