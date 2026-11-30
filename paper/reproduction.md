@@ -716,3 +716,28 @@ Use the pinned GarmentCode and native meshing environment. The paired cuff check
 - Run `scripts/test_cuff_wrist_memory.py FROZEN_ROOT ASSEMBLY_PROTOCOL_DIR FRESH_STUDY DATA OUT` for the three authored settings and native future targets. `scripts/summarize_cuff_wrist_tests.py codec OUT/errors.csv SUMMARY.csv` reports worst and mean errors; the faults mode reads conditions.csv from the controlled study.
 - `scripts/receive_cuff_grade.py record SOURCE --calibration REDRAFT_AT_0.9 --wrist-mm W -o RECORD` writes 17 bytes. Grade the same clean native file with `scripts/receive_cuff_grade.py grade SOURCE --record RECORD --wrist-mm W --change 0.95 -o EDITED.json`. The response symbol occupies two bits. A six-bit format tag shares its byte and a 16-byte digest binds the source geometry and supplied wrist. The method assumes a symmetric, wrist-limited band, a fixed sleeve opening and a requested multiplier in [0.90, 1.00].
 - `scripts/replay_cuff_grade_files.py FROZEN_ROOT ASSEMBLY_PROTOCOL_DIR FRESH_STUDY DATA OUT/cohorts.csv NEW_OUT` reuses one actual incoming file across the three histories and deletes the calibration file before grading. `scripts/assemble_edited_cuffs.py FROZEN_ROOT ASSEMBLY_PROTOCOL_DIR DATA NEW_OUT` measures the two previously selected broad-input bilateral grades against their native redrafts, using original received placements.
+
+### Same-wrist repair, future edits and native assembly
+
+Use the frozen v2 predictions and the registered GarmentCode checkout above. The commands below replay the original 500 broad inputs, assess both sides of every eligible symmetric cuff, and select assembly cases from first-stage disagreements. Run in the research checkout. Set `OUT` to a new persistent results directory in your own home.
+
+```bash
+set -eu
+p="$HOME/sim_outputs"
+data=/home/nvme04/datasets/garment/garmentcode-v2/data
+py="$HOME/venvs/sewable/bin/python"
+export PYTHONPATH="$HOME/cache/garment-warp-src-63baf6855efdd89b2834b74640f84b3bb0d86b50:$HOME/GarmentCode:$PWD/scripts:$PWD"
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+: "${OUT:?Set OUT to a new results directory in your home}"
+mkdir "$OUT"
+"$py" scripts/repair_received_cuff_ring.py broad "$p/gen_v2_val" "$p/fresh_rectangle_31c90d2" "$data" "$OUT/repair" --bilateral
+"$py" scripts/grade_after_bilateral_repair.py broad "$p/gen_v2_val" "$p/fresh_rectangle_31c90d2" "$data" "$OUT/repair" "$OUT/edit" --opposite-edges
+"$py" scripts/summarize_bilateral_grade.py "$OUT/edit" --reference eight_measured
+"$py" scripts/assemble_bilateral_disagreements.py "$p/gen_v2_val" "$OUT/repair" "$OUT/edit" "$data" "$OUT/mesh" --geometry eight_measured
+"$py" scripts/summarize_cuff_seam_transfer.py "$OUT/mesh" "$OUT/edit" --geometry eight_measured
+"$py" scripts/plot_cuff_repair_transfer.py "$OUT/mesh/trace.csv" "$OUT/transfer.pdf"
+```
+
+To test the attachment intervention, repeat the assembly command with a fresh destination and `--placement-study`. Compare that destination to the unmodified assembly with `scripts/summarize_cuff_midpoints.py ORIGINAL_ASSEMBLY PLACEMENT_STUDY OUTPUT.csv`. The scorer verifies identical frozen results and equal exported circumferences before comparing native seam and surface distances. For the sparse cohorts use `original` or `replication` for the first two commands. The seven-wrist assembly selection uses broad inputs.
+
+For native response coding, repeat the matched-avatar study with `scripts/test_cuff_avatar_transfer.py FROZEN_ROOT ASSEMBLY_PROTOCOL_DIR FRESH_STUDY DATA OUT` and summarize `OUT/errors.csv` with the codec command above. The fixed-length lower bound is in `scripts/certify_cuff_response_bits.py`. The file-based grade also accepts `--follow-sleeve` to reposition the flounce and update the sleeve attachment. Use the same flag on `replay_cuff_grade_files.py` to verify the exported geometry against the in-memory transform, and run `summarize_cuff_placements.py SCORES.csv SUMMARY.csv` to separate the development and held-out garments.
