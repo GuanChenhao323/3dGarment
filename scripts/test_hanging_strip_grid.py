@@ -21,7 +21,7 @@ def strip(spacing):
     faces = np.vstack((np.column_stack((a, b, d)), np.column_stack((a, d, c))))
     mesh = GarmentMesh(["strip"], xy, np.zeros(len(xy), int), faces, np.zeros(len(faces), int),
                        {}, {}, [], [], x=np.column_stack((xy, np.zeros(len(xy)))))
-    return mesh, nodes[-1], nodes[0]
+    return mesh, nodes[-1].tolist(), nodes[0]
 
 
 def equilibrium(cs):
