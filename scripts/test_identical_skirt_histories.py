@@ -112,12 +112,15 @@ if __name__ == "__main__":
     for name in ("dataset", "registration", "out", "config", "texture", "system-dir"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--count", type=int, default=2)
+    parser.add_argument("--offset", type=int, default=0, help="Skip this many previously registered designs")
     parser.add_argument("--gather-ratio", type=float, default=1.2)
     parser.add_argument("--reuse-simulations", type=Path, help="Reuse solver results only when registered input hashes match")
     args = parser.parse_args()
     if not 1. < args.gather_ratio < float("inf"):
         parser.error("Gather ratio must be finite and above one")
-    ids = read(args.registration)["ids"][:args.count]
+    if args.offset < 0:
+        parser.error("Offset must be nonnegative")
+    ids = read(args.registration)["ids"][args.offset:args.offset + args.count]
     if len(ids) != args.count or not ids:
         parser.error("Insufficient registered designs")
     args.out.mkdir(parents=True, exist_ok=True)
