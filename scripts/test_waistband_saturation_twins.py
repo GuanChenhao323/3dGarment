@@ -1,0 +1,234 @@
+"""Compare indistinguishable upper-band widths on opposite sides of the next grade."""
+
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict
+from copy import deepcopy
+from pathlib import Path
+
+import numpy as np
+import yaml
+from assets.bodies.body_params import BodyParameters
+from score_repair_geometry import samples
+from sewable.core.pattern import load_garmentcode
+from test_frozen_seam_memory import sha
+from test_waistband_height_edits import BANDS, draft, fit_edit, skirt_sides
+
+
+def widths(spec):
+    unit = 1000 / spec["properties"]["units_in_meter"]
+    result = []
+    for name in sorted(BANDS):
+        xy = np.asarray(spec["pattern"]["panels"][name]["vertices"])
+        result.append(unit * np.ptp(xy[np.argsort(xy[:, 1])[-2:], 0]))
+    return np.array(result)
+
+
+def faults(spec):
+    yield "clean", spec
+    sides = skirt_sides(spec)
+    if sides and len({(p, i) for p, i, _ in sides}) == 4:
+        for count in (1, 4):
+            modified = deepcopy(spec)
+            for name, i, _ in sides[:count]:
+                # Move the hip landmark 6 mm toward the waist on the front-depth scale.
+                cm = 6 * spec["properties"]["units_in_meter"] / 1000
+                modified["pattern"]["panels"][name]["vertices"][i][1] += cm * (
+                    1.05 if name == "skirt_back" else 1
+                )
+            yield ("one_side" if count == 1 else "four_sides"), modified
+
+
+def grade(actual, goal):
+    a, b = map(load_garmentcode, (actual, goal))
+
+    def joins(pattern):
+        return sorted((tuple(sorted((st.a, st.b))), st.flip) for st in pattern.stitches)
+
+    if set(a.panels) != set(b.panels) or joins(a) != joins(b):
+        raise ValueError("Unmatched target topology")
+    for name in a.panels:
+        if a.panels[name].endpoints != b.panels[name].endpoints:
+            raise ValueError("Changed panel correspondence")
+        rotation = np.subtract(
+            actual["pattern"]["panels"][name]["rotation"],
+            goal["pattern"]["panels"][name]["rotation"],
+        )
+        if np.max(abs((rotation + 180) % 360 - 180)) > 1e-8:
+            raise ValueError("Unexpected panel rotation")
+    outline = np.linalg.norm(samples(a) - samples(b), axis=1)
+    width = float(np.max(abs(widths(actual) - widths(goal))))
+    placement = (
+        max(
+            float(
+                np.linalg.norm(
+                    np.subtract(
+                        p["translation"], goal["pattern"]["panels"][n]["translation"]
+                    )
+                )
+            )
+            for n, p in actual["pattern"]["panels"].items()
+        )
+        * 1000
+        / goal["properties"]["units_in_meter"]
+    )
+    return dict(
+        band_mm=width,
+        outline_mm=float(outline.mean()),
+        placement_mm=placement,
+        band_exact=int(width < 1e-5),
+        whole_exact=int(max(width, outline.max(), placement) < 1e-5),
+    )
+
+
+def run(args):
+    args.out.mkdir(parents=True, exist_ok=False)
+    manifest = json.loads((args.roster / "protocol.json").read_text())
+    if sha(args.roster / "clean.jsonl") != manifest["subsets"]["clean"]:
+        raise ValueError("Roster digest mismatch")
+    totals = defaultdict(list)
+    counts = Counter()
+    with (
+        (args.roster / "clean.jsonl").open() as records,
+        (args.out / "cases.jsonl").open("x", buffering=1) as cases,
+    ):
+        for rid, line in zip(manifest["ids"], records, strict=True):
+            row = json.loads(line)
+            if row["id"] != rid:
+                raise ValueError("Roster order changed")
+            if not {"skirt_front", "skirt_back"} <= {
+                p["name"] for p in json.loads(row["geometry_text"])["panels"]
+            }:
+                continue
+            batch, shape, sid = rid.split(":")[0].split("__")
+            directory = args.dataset / batch / shape / sid
+            design = yaml.safe_load(
+                (directory / (sid + "_design_params.yaml")).read_text()
+            )["design"]
+            if design["meta"]["bottom"]["v"] != "PencilSkirt":
+                continue
+            counts["donors"] += 1
+            design["meta"]["upper"]["v"] = None
+            design["meta"]["wb"]["v"] = "StraightWB"
+            design["waistband"]["width"]["v"] = 0.4
+            for avatar in ("default_body", "random_body"):
+                body_file = (
+                    args.dataset
+                    / batch
+                    / avatar
+                    / sid
+                    / (sid + "_body_measurements.yaml")
+                )
+                if not body_file.exists():
+                    counts["missing_body"] += 1
+                    continue
+                body = BodyParameters(str(body_file))
+                hips = 10 * body["hips_line"]
+                if not all(
+                    design["pencil-skirt"]["rise"]["range"][0]
+                    <= 0.6 + margin / hips
+                    <= design["pencil-skirt"]["rise"]["range"][1]
+                    for margin in (2, 14)
+                ):
+                    counts["illegal_rise"] += 1
+                    continue
+                if not all(
+                    design["waistband"]["width"]["range"][0]
+                    <= 0.4 + d / hips
+                    <= design["waistband"]["width"]["range"][1]
+                    for d in (-10, 10)
+                ):
+                    counts["illegal_height"] += 1
+                    continue
+                cuts = {}
+                targets = {}
+                rows = []
+                for margin in (2, 14):
+                    design["pencil-skirt"]["rise"]["v"] = 0.6 + margin / hips
+                    cuts[margin] = draft(design, body, sid, 0)
+                    for d in (-10, 10):
+                        targets[margin, d] = draft(design, body, sid, d)
+                if np.max(abs(widths(cuts[2]) - widths(cuts[14]))) > 1e-6:
+                    raise ValueError("Matched upper waistband widths differ")
+                counts["matched_" + avatar] += 1
+                for margin, cut in cuts.items():
+                    for fault, receipt in faults(cut):
+                        for delta in (-10, 10):
+                            for arm in ("band", "four", "three"):
+                                action = fit_edit(
+                                    receipt,
+                                    delta,
+                                    body,
+                                    use_skirt=arm != "band",
+                                    allow_one_outlier=arm == "three",
+                                )
+                                result = grade(action, targets[margin, delta])
+                                result.update(
+                                    avatar=avatar,
+                                    margin_mm=margin,
+                                    fault=fault,
+                                    delta_mm=delta,
+                                    arm=arm,
+                                )
+                                rows.append(result)
+                                totals[(avatar, margin, fault, delta, arm)].append(
+                                    result
+                                )
+                cases.write(
+                    json.dumps(
+                        dict(
+                            id=rid,
+                            avatar=avatar,
+                            body_sha256=sha(body_file),
+                            rows=rows,
+                            target_separation_mm=float(
+                                max(
+                                    abs(
+                                        widths(targets[2, -10])
+                                        - widths(targets[14, -10])
+                                    )
+                                )
+                            ),
+                        )
+                    )
+                    + "\n"
+                )
+    rows = []
+    for (avatar, margin, fault, delta, arm), vs in totals.items():
+        rows.append(
+            dict(
+                avatar=avatar,
+                margin_mm=margin,
+                fault=fault,
+                delta_mm=delta,
+                arm=arm,
+                designs=len(vs),
+                band_exact=sum(r["band_exact"] for r in vs),
+                whole_exact=sum(r["whole_exact"] for r in vs),
+                band_mm=np.mean([r["band_mm"] for r in vs]),
+                outline_mm=np.mean([r["outline_mm"] for r in vs]),
+            )
+        )
+    with (args.out / "aggregate.csv").open("x", newline="") as f:
+        writer = csv.DictWriter(f, list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    (args.out / "protocol.json").write_text(
+        json.dumps(
+            dict(
+                counts=counts,
+                roster=sha(args.roster / "protocol.json"),
+                script=sha(Path(__file__)),
+                editor=sha(Path(__file__).with_name("test_waistband_height_edits.py")),
+            ),
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for name in ("roster", "dataset", "out"):
+        cli.add_argument(name, type=Path)
+    run(cli.parse_args())

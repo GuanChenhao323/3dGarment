@@ -42,8 +42,8 @@ def edit(spec, delta_mm):
     return out
 
 
-def skirt_level(spec, body):
-    """Read rise from the two upper side joins on both fitted skirt pieces."""
+def skirt_sides(spec):
+    """Find the four hip-line endpoints and their waist-to-hip depths in millimetres."""
     pattern = load_garmentcode(spec)
     if not {"skirt_front", "skirt_back"} <= pattern.panels.keys():
         return None
@@ -63,22 +63,41 @@ def skirt_level(spec, body):
                     elif q == partner:
                         sides.add(i)
         local = []
-        for i in sides:
+        for i in sorted(sides):
             a, b = panel.endpoints[i]
             if panel.edges[i].kind != "quadratic" or (a in waist) == (b in waist):
                 continue
             top, bottom = (a, b) if a in waist else (b, a)
-            local.append((panel.vertices[top, 1] - panel.vertices[bottom, 1]) / scale)
+            local.append(
+                (
+                    name,
+                    bottom,
+                    (panel.vertices[top, 1] - panel.vertices[bottom, 1]) / scale,
+                )
+            )
         if len(local) != 2:
             return None
         depths.extend(local)
+    return depths
+
+
+def skirt_level(spec, body, allow_one_outlier=False):
+    sides = skirt_sides(spec)
+    if sides is None:
+        return None
+    depths = sorted(s[2] for s in sides)
+    if allow_one_outlier and np.ptp(depths) > 1:
+        compatible = [d for d in (depths[:-1], depths[1:]) if np.ptp(d) <= 1]
+        if len(compatible) == 1:
+            depths = compatible[0]
     if min(depths) <= 0 or np.ptp(depths) > 1:
         return None
+    pattern = load_garmentcode(spec)
     band_heights = [np.ptp(pattern.panels[n].vertices[:, 1]) for n in BANDS]
     return (np.median(depths) + np.median(band_heights)) / (10 * body["hips_line"])
 
 
-def fit_edit(spec, delta_mm, body, *, use_skirt=False):
+def fit_edit(spec, delta_mm, body, *, use_skirt=False, allow_one_outlier=False):
     """Change band height along the fitted waist-to-hip profile visible in the cuts."""
     out = edit(spec, delta_mm)
     panels = spec["pattern"]["panels"]
@@ -97,7 +116,11 @@ def fit_edit(spec, delta_mm, body, *, use_skirt=False):
     # At the waist the unobserved, unclamped rise is ambiguous. Hold circumference.
     unclamped = level
     if level >= 1 - 1e-8:
-        unclamped = skirt_level(spec, body) if use_skirt and delta_mm < 0 else None
+        unclamped = (
+            skirt_level(spec, body, allow_one_outlier)
+            if use_skirt and delta_mm < 0
+            else None
+        )
         if unclamped is None or unclamped < 1 - 1e-8:
             return out
     new_level = float(np.clip(unclamped + delta_mm / (10 * body["hips_line"]), 0, 1))
