@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -15,10 +16,46 @@ from measure_secondary_gather_edit import decode
 from repair_rectangular_panels import repair, save_panel_marks
 from score_repair_geometry import samples
 from sewable.gen.schema import text_to_pattern
-from test_frozen_seam_memory import evaluate_view, parsed, read_view, sha, write_records
+from sewable.check.seamline import seam_line_residual
+from test_frozen_seam_memory import (
+    evaluate_view,
+    mark,
+    nearest_cell,
+    parsed,
+    read_view,
+    sha,
+    write_records,
+)
 
 
-def evaluate(cr, dr, cp, dp):
+def geometry_decisions(original, incoming, mode):
+    """Give each observed join a target from geometry alone, in short-side units."""
+    out = {}
+    for key, (a, b) in incoming.items():
+        if key[0] >= key[1]:
+            continue
+        x, y = original[key]
+        if min(x, y, a, b) <= 0:
+            continue
+        z = math.log2(x / y)
+        if mode == "equal_geometry":
+            z = 0
+        elif mode == "ratio_3bit_geometry":
+            z = nearest_cell(math.log2(a / b), mark(z))
+        if z == 0:
+            op = ["seam_equal", *key]
+        else:
+            sides = key if z > 0 else key[::-1]
+            op = ["gather", *sides, 2 ** abs(z)]
+        la, lb = incoming[tuple(op[1]), tuple(op[2])]
+        out[key] = (
+            op,
+            seam_line_residual(op[0], la, lb, op[3] if len(op) > 3 else None) > 3,
+        )
+    return out
+
+
+def evaluate(cr, dr, cp, dp, *, controls=False):
     cg, dg = [json.loads(r["geometry_text"]) for r in (cr, dr)]
     marks = save_panel_marks(cg)
     assumed = dict.fromkeys(save_panel_marks(dg), True)
@@ -46,9 +83,30 @@ def evaluate(cr, dr, cp, dp):
     }
     intact = np.linalg.norm(incoming - original, axis=1) <= 1e-6
     rows = {}
-    for name in ("untouched", "shape_only", "all_quads", "v2", "marked"):
+    if controls:
+        plain = text_to_pattern("{}", geometry_text=dr["geometry_text"])[0]
+        require_topology(raw, plain)
+        if plain.meta["rejected"] or not np.allclose(
+            samples(plain), incoming, rtol=0, atol=1e-6
+        ):
+            raise ValueError("Geometry-only decoder changed received paper")
+    arms = (
+        (
+            "untouched",
+            "marked",
+            "equal_geometry",
+            "ratio_3bit_geometry",
+            "ratio_full_geometry",
+        )
+        if controls
+        else ("untouched", "shape_only", "all_quads", "v2", "marked")
+    )
+    for name in arms:
         p, moves = raw, []
-        if name != "untouched" and same:
+        if name.endswith("_geometry"):
+            dec = geometry_decisions(oriented_lengths(cg), oriented_lengths(dg), name)
+            p, moves = repair(plain, dec, marks)
+        elif name != "untouched" and same:
             dec = decisions["v2" if name == "v2" else "geometry_mod"]
             p, moves = repair(
                 received,
@@ -110,7 +168,7 @@ def aggregate(group, rows):
         )
 
 
-def run(root, out, limit):
+def run(root, out, limit, controls=False):
     out.mkdir(exist_ok=False, parents=True)
     summary, provenance = [], {}
     previous = set()
@@ -154,7 +212,7 @@ def run(root, out, limit):
                     if view == "replication"
                     else view
                 )
-                rows = evaluate(cr, dr, cp[i], dp[i])
+                rows = evaluate(cr, dr, cp[i], dp[i], controls=controls)
                 f.write(json.dumps(dict(id=rid, group=group, arms=rows)) + "\n")
                 groups.setdefault(group, []).append(rows)
         previous.update(designs)
@@ -168,6 +226,7 @@ def run(root, out, limit):
         json.dumps(
             dict(
                 limit=limit,
+                geometry_controls=controls,
                 source=sha(Path(__file__)),
                 editor=sha(Path(__file__).with_name("repair_rectangular_panels.py")),
                 views=provenance,
@@ -186,5 +245,6 @@ if __name__ == "__main__":
     cli.add_argument("root", type=Path)
     cli.add_argument("out", type=Path)
     cli.add_argument("--limit", type=int)
+    cli.add_argument("--geometry-controls", action="store_true")
     args = cli.parse_args()
-    run(args.root, args.out, args.limit)
+    run(args.root, args.out, args.limit, args.geometry_controls)
