@@ -84,7 +84,7 @@ def retrieve(images):
     return rows
 
 
-def run(root):
+def run(root, patches=False):
     if os.environ.get("PYOPENGL_PLATFORM")!="osmesa":
         raise ValueError("use the pinned software renderer")
     factory,_,_,_ = assemble(json.loads((root/"input.json").read_text()),1)
@@ -108,15 +108,22 @@ def run(root):
                         if not np.any(surface) or np.any(surface[:2]) or np.any(surface[-2:]) or np.any(surface[:,:2]) or np.any(surface[:,-2:]):
                             raise ValueError("empty or clipped view")
                         images[name,seed] = surface
-                ys,xs = np.where(np.logical_or.reduce([im>0 for im in images.values()]))
-                limits = np.s_[ys.min()-2:ys.max()+3,xs.min()-2:xs.max()+3]
-                results[view+"_"+key] = retrieve({k:v[limits] for k,v in images.items()})
+                if patches:
+                    from diana_visible_patch import evaluate
+                    results[view+"_"+key] = evaluate(images)
+                else:
+                    ys,xs = np.where(np.logical_or.reduce([im>0 for im in images.values()]))
+                    limits = np.s_[ys.min()-2:ys.max()+3,xs.min()-2:xs.max()+3]
+                    results[view+"_"+key] = retrieve({k:v[limits] for k,v in images.items()})
     finally:
         renderer.delete()
-    (root/"visible_edits.json").write_text(json.dumps(results))
+    out = "visible_edit_patches.json" if patches else "visible_edits.json"
+    (root/out).write_text(json.dumps(results,allow_nan=False))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
-    run(p.parse_args().root)
+    p.add_argument("--patches",action="store_true")
+    args=p.parse_args()
+    run(args.root,args.patches)
