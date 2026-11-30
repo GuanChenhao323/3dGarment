@@ -14,6 +14,7 @@ from compare_drape_surfaces import read_surface
 from edit_matched_cap_intents import decode, read
 from export_repair_spec import native_edges
 from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
+from fit_whole_sleeve_opening import whole_openings
 from localize_sleeve_damage import digest
 from probe_program_cap_ambiguity import canonical
 from project_cap_neighbors import project_neighbors
@@ -106,7 +107,7 @@ def gather_candidates(source, arm, precision, staged=False):
     return result
 
 
-def construction_outputs(specs, choice, arm, factor, preserve_admissible=False):
+def construction_outputs(specs, choice, arm, factor, preserve_admissible=False, whole_opening=None):
     """Use the draped choice for intent and the intermediate gather to place an uncuffed sleeve."""
     prior = {"direct": load_garmentcode(specs["keep"]), "staged": load_garmentcode(specs["reduce"])}
     caps = list(cap_edges(canonical(prior["direct"])).values())
@@ -121,9 +122,13 @@ def construction_outputs(specs, choice, arm, factor, preserve_admissible=False):
         base = prior["direct" if action=="keep" else "staged"]
     repaired = specs[action]
     repair_bounds = {}
+    opening_details = {}
     if choice in ("repair", "staged"):
         cut,repair_bounds = fit_length_interval(base,load_garmentcode(repaired),caps,arm)
         if repair_bounds:
+            repaired = native_edges(repaired,cut)[0]
+        if whole_opening:
+            cut,opening_details["repair"] = whole_openings(base,cut,caps,arm,keep_floor=whole_opening=="floor")
             repaired = native_edges(repaired,cut)[0]
     edit_bounds = repair_bounds
     edited = repaired
@@ -132,8 +137,15 @@ def construction_outputs(specs, choice, arm, factor, preserve_admissible=False):
         cut,edit_bounds = fit_length_interval(base,load_garmentcode(edited),caps,arm)
         if edit_bounds:
             edited = native_edges(edited,cut)[0]
-    return repaired,edited,{"cad_action":action,"source_order_scores":scores,
-                           "sleeve_length_intervals_mm":{"repair":repair_bounds,"edit":edit_bounds}}
+        if whole_opening:
+            cut,opening_details["edit"] = whole_openings(base,cut,caps,arm,plain=choice in ("staged","repair"),
+                                                         factor=factor,keep_floor=whole_opening=="floor")
+            edited = native_edges(edited,cut)[0]
+    details = {"cad_action":action,"source_order_scores":scores,
+               "sleeve_length_intervals_mm":{"repair":repair_bounds,"edit":edit_bounds}}
+    if whole_opening:
+        details["opening_geometry"] = opening_details
+    return repaired,edited,details
 
 
 def run(a):
@@ -156,6 +168,9 @@ def run(a):
     staged = getattr(a,"staged_equality",False)
     construction = getattr(a,"construction_editor",False)
     preserve = getattr(a,"preserve_admissible",False)
+    opening_mode = getattr(a,"whole_opening",None)
+    if opening_mode and not construction:
+        raise ValueError("Connected sleeve openings require the construction editor")
     if preserve and not construction:
         raise ValueError("Preserving an admissible predecessor requires the construction editor")
     if construction and not (three and staged and precision=="native"):
@@ -210,10 +225,12 @@ def run(a):
         result["construction_editor"] = True
         if preserve:
             identity["preserve_admissible"] = result["preserve_admissible"] = True
+        if opening_mode:
+            identity["whole_opening"] = result["whole_opening"] = opening_mode
     save(a.out / "input.json", identity)
     if choice is not None:
         if construction:
-            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve)
+            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve,opening_mode)
             result.update(details)
         elif three:
             repaired = specs[choice]
@@ -243,6 +260,7 @@ if __name__ == "__main__":
                         help="Use the preceding gathered cut to select and place the equal-length CAD edit.")
     parser.add_argument("--preserve-admissible",action="store_true",
                         help="Keep the observed predecessor when all four simple sleeves admit the draft.")
+    parser.add_argument("--whole-opening",choices=("midpoint","floor"),help="Redraft connected cap edges, including cross-shoulder seams.")
     parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")
     args = parser.parse_args()
