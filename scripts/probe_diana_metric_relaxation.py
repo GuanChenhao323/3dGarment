@@ -31,13 +31,13 @@ def rotations(op, x):
     return (u @ vh).reshape(-1,3), np.sum((s-1)**2,axis=1)
 
 
-def probe(root, name):
+def probe(root, name, seed=101):
     factory,pins,_,wrists = assemble(json.loads((root/"input.json").read_text()),1)
     mesh = factory(name)
     cs = build_constraints(mesh,XPBDConfig(),pins["free"])
     guard = SewnStep(mesh,"local")
     guard.initialize(cs,cs.x0)
-    with np.load(root/"free-ccd-local"/f"{name}-101.npz") as record:
+    with np.load(root/"free-ccd-local"/f"{name}-{seed}.npz") as record:
         if json.loads(str(record["row"]))["outcome"] != "static":
             raise ValueError("a clean, fully audited seed is required")
         start = (record["xyz"] / 1000).astype(np.float32)
@@ -86,14 +86,38 @@ def probe(root, name):
         if np.max(np.linalg.norm(guard.last-previous,axis=1)) < 1e-6:
             stop = "small_step"
             break
-    return dict(design=name,seed=101,fidelity_length_mm=30,stop=stop,history=history)
+    return dict(design=name,seed=seed,fidelity_length_mm=30,stop=stop,history=history)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
+    p.add_argument("--all-available",action="store_true")
     args = p.parse_args()
     ipctk.set_num_threads(2)
+    if args.all_available:
+        cache = args.root/"free-ccd-metric"
+        cache.mkdir(exist_ok=True)
+        for src in sorted((args.root/"free-ccd-local").glob("*.npz")):
+            dst = cache/(src.stem+".json")
+            if dst.exists():
+                continue
+            name,seed = src.stem.rsplit("-",1)
+            with np.load(src) as record:
+                outcome = json.loads(str(record["row"]))["outcome"]
+            if outcome == "static":
+                full = probe(args.root,name,int(seed))
+                history = full.pop("history")
+                full.update(first=history[0],last=history[-1])
+            else:
+                full = dict(design=name,seed=int(seed),stop="input_"+outcome)
+            partial = dst.with_suffix(".partial")
+            try:
+                partial.write_text(json.dumps(full))
+                partial.replace(dst)
+            finally:
+                partial.unlink(missing_ok=True)
+        raise SystemExit()
     result = [probe(args.root,n) for n in ("targetA","targetB")]
     (args.root/"metric_relaxation_101.json").write_text(json.dumps(result))
     for r in result:
