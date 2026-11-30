@@ -72,6 +72,7 @@ def run(a):
     save(a.out/"protocol.json", {"source":digest(Path(__file__)), "targets":digest(a.targets/"protocol.json"),
          "body":digest(a.body),"labels":digest(a.labels),"measurements":digest(a.measurements),
          "schedule":[list(pair) for pair in schedule],"clearance":digest(a.clearance) if a.clearance else None,
+         "from_worn":a.from_worn,
          "primary":"same target cut and material; round simulated hem to ten mm and choose closest flat candidate",
          "intervention":"scale horizontal coordinates below waist minus 100mm, linear transition; arms and upper body fixed"})
     rows = []
@@ -86,13 +87,15 @@ def run(a):
             for obs in trace["observations"]:
                 truth, repeat = obs["truth"], str(obs["repeat"])
                 cut = base/truth/(sid+"_specification.json")
-                original = read(base/truth/repeat/"result.json")["stamp"]
+                target_record = read(base/truth/repeat/"result.json")
+                original = target_record["stamp"]
                 if (digest(cut),digest(setup.config),digest(a.texture)) != tuple(original[k] for k in ("source","material","texture")):
                     raise ValueError("Different cut, material or texture")
                 dest = a.out/str(percent)/sid/truth/repeat
                 saved = dest/"result.json"
+                source = Path(target_record["drape"]["final_mesh"]) if a.from_worn else None
                 if not saved.exists():
-                    save(saved,compute(cut,None,dest/"simulation",setup))
+                    save(saved,compute(cut,None,dest/"simulation",setup,source_drape=source,continue_drape=a.from_worn))
                 result = read(saved)
                 desc = descriptor(result)
                 length = None if desc is None else desc["length_mm"]
@@ -100,6 +103,8 @@ def run(a):
                 d = result.get("drape", {})
                 if d and d["body_collider_sha256"] != read(collider)["ply_sha256"]:
                     raise ValueError("Simulation and form differ")
+                if d and source and d["source_drape_sha256"] != digest(source):
+                    raise ValueError("Different initial worn garment")
                 rows.append({"percent":percent,"id":gid,"truth":truth,"repeat":repeat,"hem_mm":length,"choice":choice,
                              "joint":bool(choice==truth and obs["supplied_joint"]),
                              "clean":bool(d.get("static") and d["body_collisions"]==0 and d["self_collisions"]==0)})
@@ -112,4 +117,5 @@ if __name__ == "__main__":
         p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--clearance",type=Path,help="Choose each support scale from the pre-simulation body section and shorter flat hem")
     p.add_argument("--fixed-control",action="store_true",help="Also simulate a fixed 90 percent form with adaptive selection")
+    p.add_argument("--from-worn",action="store_true",help="Place the already assembled target on the diagnostic form with its native material correspondence")
     run(p.parse_args())
