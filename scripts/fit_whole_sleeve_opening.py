@@ -6,6 +6,27 @@ import numpy as np
 from anchor_cap_repairs import cuff_depth
 
 
+def segment_fraction_error(raw, caps):
+    """Compare sleeve and bodice fractions of each subdivided opening, invariant to total fullness."""
+    torso = {t[0] for s,t in caps}
+    by_panel = {s[0]:[] for s,t in caps}
+    for seam in raw.stitches:
+        for s,t in ((seam.a,seam.b),(seam.b,seam.a)):
+            if s[0] in by_panel and t[0] in torso:
+                by_panel[s[0]].append((raw.edge(s).length(),raw.edge(t).length()))
+    discrepancies = []
+    for pairs in by_panel.values():
+        if len(pairs)<2:
+            continue
+        lengths = np.array(pairs)
+        totals = lengths.sum(axis=0)
+        if min(totals)<=1e-8:
+            continue
+        fractions = lengths/totals
+        discrepancies.append(float(abs(fractions[:,0]-fractions[:,1]).sum()/2))
+    return float(np.mean(discrepancies)) if discrepancies else None
+
+
 def opening(raw, name, torso, arm):
     panel = raw.panels[name]
     partners = {s[1]: t for stitch in raw.stitches for s,t in ((stitch.a,stitch.b),(stitch.b,stitch.a))

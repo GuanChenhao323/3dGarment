@@ -100,6 +100,10 @@ def run(a):
             protocol.update(primary="all three histories pass native plain geometry, cap and protected joins",
                             contrast="preserve an admissible gathered predecessor versus ranking it by guides and joins",
                             secondary="native length-parameter aliases before the plain edit, using multipliers 0.8, 1, 1.05")
+        if a.reserve_block == 6:
+            protocol.update(primary="all three histories recover the native plain cut, cap lengths and protected joins",
+                            contrast="fraction of the opening assigned to each stitch versus flat predecessor ranking; same two exported cuts",
+                            secondary="stratify by presence of a subdivided opening; count all eligible garments")
         if a.reserve_block == 5:
             protocol.update(primary="native plain outline, cap lengths and guarded joins after all three input histories",
                             contrast="connected sleeve-opening redraft versus four primary-interface edits; identical source-order selection",
@@ -113,5 +117,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--exclude", required=True, nargs="+", type=Path)
     parser.add_argument("--reserve-validation", type=Path)
-    parser.add_argument("--reserve-block", type=int, choices=(1,2,3,4,5), default=1)
+    parser.add_argument("--reserve-block", type=int, choices=(1,2,3,4,5,6), default=1)
     run(parser.parse_args())
