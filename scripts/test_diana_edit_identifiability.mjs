@@ -28,8 +28,11 @@ export function output(scale, settings, step) {
   let start = 0
   for (const [i,v] of intervals.entries()) {
     for (let j = 0; j <= 64; j++) {
+      const arc = start + v*j/64
+      // The default native cubic walk can miss the last fractional sampling step.
       const p = i === 0 && j === 0 ? cap.start() : i === 2 && j === 64 ? cap.end()
-        : cap.shiftAlong(start + v*j/64)
+        : (cap.shiftAlong(arc) ?? cap.shiftAlong(arc,100) ?? cap.reverse().shiftAlong(m.capMm-arc,100))
+      assert.ok(p, `Missing cap sample at setting ${step}, interval ${i}, sample ${j}, arc ${start + v*j/64} of ${m.capMm}`)
       points.push(xy(p))
     }
     start += v
