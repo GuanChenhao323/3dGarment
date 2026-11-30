@@ -171,14 +171,20 @@ if __name__ == "__main__":
     for name in ("dataset", "source", "frozen", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--block", type=int, required=True)
+    parser.add_argument("--next-blocks",type=int,nargs="*",default=[],help="Append further frozen blocks in increasing order")
+    parser.add_argument("--register-only",action="store_true",help="Record the eligibility roster without scoring surfaces")
     parser.add_argument("--canonical",action="store_true",help="Weld coincident release vertices and register the skirt waist midpoint for flat shape comparisons")
     parser.add_argument("--hem",action="store_true",help="Rank on the lowest observed boundary loop, optionally calibrating scale on all remaining openings")
     args = parser.parse_args()
     if args.hem and not args.canonical:
         parser.error("--hem requires --canonical")
-    ids = [s.split(":")[0] for s in next_roster(read(args.source), args.frozen, args.block)]
-    if len(ids) != 128 or len(set(ids)) != 128:
-        raise ValueError("Expected a disjoint ranked block of 128 designs")
+    blocks = [args.block,*args.next_blocks]
+    if sorted(set(blocks))!=blocks:
+        parser.error("Rank blocks must be distinct and increasing")
+    source = read(args.source)
+    ids = [s.split(":")[0] for block in blocks for s in next_roster(source,args.frozen,block)]
+    if len(ids) != 128*len(blocks) or len(set(ids)) != len(ids):
+        raise ValueError("Expected disjoint ranked blocks of 128 designs")
     chosen = []
     unsupported_edit = []
     for gid in ids:
@@ -195,13 +201,15 @@ if __name__ == "__main__":
         raw = load_garmentcode(folder / (folder.name+"_specification.json"))
         if interfaces(raw):
             chosen.append(gid)
-    save(args.out / "protocol.json", {"source": digest(Path(__file__)), "order": digest(args.frozen), "block": args.block,
+    save(args.out / "protocol.json", {"source": digest(Path(__file__)), "order": digest(args.frozen), "block": args.block, "blocks":blocks,
          "screened": len(ids), "ids": chosen, "out_of_range_edit": unsupported_edit, "canonical": args.canonical, "hem": args.hem,
          "eligibility": "declared gathered Skirt2 attached to waistband with two straight waist interfaces and line-only skirt sides; legal 10% increase",
          "conditions": "released original; extra bilateral 20% waist width shifted down both sides while holding flare constant",
          "observation": "sum of all topological boundary edge lengths on the same released mesh, unlabelled, matched body",
          "primary": "correct actions and both CAD tasks within 3mm with no guarded seam loss on both histories",
          "secondary": "uniform lateral scaling, waist vertices alone, or preserving flare during a further 10% edit; archive-to-redraft drift"})
+    if args.register_only:
+        raise SystemExit(0)
     donors = []
     for gid in chosen:
         dest = args.out / (gid.split("__")[-1] + ".json")
