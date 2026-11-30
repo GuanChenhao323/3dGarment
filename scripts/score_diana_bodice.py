@@ -75,9 +75,28 @@ def condition(root):
                 row[method]["height_hit"]=bool(row[method]["height"]<abs(v["height"]-alt["height"]))
                 row[method]["surface_hit"]=bool(row[method]["surface"]<np.linalg.norm(v["surface"]-alt["surface"],axis=-1).mean())
             rows.append(row)
-    return {"protocol":meta,"native_cross_seed":paired,"native_within_seed_pairs_mm":within,
+    result = {"protocol":meta,"native_cross_seed":paired,"native_within_seed_pairs_mm":within,
             "passes_registered_height":bool(max(r["cuff"] for r in paired)<-max(within)),
             "queries":rows,"quality":quality}
+    if "contact" in meta:
+        valid = set()
+        for s in seeds:
+            starts = set()
+            for name in names:
+                with np.load(root/f"{name}-{s}.npz") as x:
+                    starts.add(str(x["start"]))
+                    audit = json.loads(str(x["row"]))
+                if audit["outcome"] == "static" and audit["final_pairs"] == 0 and audit["max_seam_mm"] < .001:
+                    valid.add((name,s))
+            if len(starts) != 1:
+                raise ValueError(f"unmatched input pose at seed {s}")
+        for q in rows:
+            i,j = q["decoder_seed"],q["reference_seed"]
+            q["all_valid"] = ({(k,i) for k in ("decodedA","decodedB","geometryOnly","source")}
+                              | {(k,j) for k in ("targetA","targetB")}) <= valid
+        result["valid_assemblies"] = len(valid)
+        result["comparable_queries"] = sum(q["all_valid"] for q in rows)
+    return result
 
 
 if __name__=="__main__":

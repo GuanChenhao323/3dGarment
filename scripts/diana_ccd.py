@@ -1,22 +1,25 @@
 """Filter the linear trajectory between consecutive sewn, free-armhole XPBD states."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from igl.copyleft.cgal import remesh_self_intersections
 import ipctk
 import numpy as np
 
 from drape_diana_bodice import assemble
-from sewable.pipeline.xpbd import XPBDConfig, closed_seam_groups
+from sewable.pipeline.xpbd import XPBDConfig, build_constraints, closed_seam_groups
 from sewable.pipeline.xpbd_warp import simulate_warp
 
 
 class SewnStep:
-    def __init__(self, mesh, mode):
+    def __init__(self, mesh, mode, common_start=None):
         self.mesh = mesh
         self.mode = mode
         self.steps = []
+        self.common_start = common_start
 
     def initialize(self, cs, jittered):
         reps, self.inverse = np.unique(cs.node, return_inverse=True)
@@ -34,7 +37,9 @@ class SewnStep:
         self.mobility[self.inverse[self.fixed]] = 0
         if self.intersections(self.last):
             raise ValueError("CCD requires a clean input")
-        ids, offsets, weights = closed_seam_groups(cs)
+        source = self.common_start if self.common_start is not None else cs
+        np.testing.assert_array_equal(cs.node, source.node)
+        ids, offsets, weights = closed_seam_groups(source)
         jittered = jittered.copy()
         jittered[ids] = np.repeat(np.add.reduceat(jittered[ids] * weights[:, None], offsets[:-1], axis=0),
                                   np.diff(offsets), axis=0)
@@ -116,16 +121,36 @@ class SewnStep:
         return np.ascontiguousarray(proposed[self.inverse])
 
 
-def run(root, local):
+def run(root, local, paired_seed=None):
     ipctk.set_num_threads(2)
-    factory, pins, _, wrist = assemble(json.loads((root / "input.json").read_text()), 1)
+    raw = (root / "input.json").read_bytes()
+    factory, pins, cap, wrist = assemble(json.loads(raw), 1)
+    seed = paired_seed if paired_seed is not None else 101
+    cfg = XPBDConfig(backend="warp", fabric="cotton", seed=seed, jitter_mm=1., damping=6.,
+                     frame_cap=600, time_cap_s=240, static_consecutive=12, iterations=1, closed_seams=True)
+    source = None
+    names = ("targetA", "targetB")
+    if paired_seed is not None:
+        local = True
+        names = ("targetA", "targetB", "decodedA", "decodedB", "geometryOnly", "source")
+        source = build_constraints(factory("source"), cfg, pins["free"])
+        outdir = root / "free-ccd-local"
+        outdir.mkdir(exist_ok=True)
+        protocol = dict(fine=1, input=sha256(raw).hexdigest(), contact="ipc-1.6.1",
+                        script=sha256(Path(__file__).read_bytes()).hexdigest())
+        protocol_path = outdir / "protocol.json"
+        if protocol_path.exists() and json.loads(protocol_path.read_text()) != protocol:
+            raise RuntimeError("existing results use a different protocol")
+        protocol_path.write_text(json.dumps(protocol))
     rows = []
-    for name in ("targetA", "targetB"):
+    for name in names:
         for mode in (("local",) if local else ("control", "global")):
+            if paired_seed is not None:
+                path = outdir / f"{name}-{seed}.npz"
+                if path.exists():
+                    continue
             mesh = factory(name)
-            cfg = XPBDConfig(backend="warp", fabric="cotton", seed=101, jitter_mm=1., damping=6.,
-                             frame_cap=600, time_cap_s=240, static_consecutive=12, iterations=1, closed_seams=True)
-            guard = SewnStep(mesh, mode)
+            guard = SewnStep(mesh, mode, source)
             outcome = None
             def observe(frame, x, info):
                 nonlocal outcome
@@ -147,8 +172,23 @@ def run(root, local):
                        last_request_mm=float(steps[-1, 1]), last_accepted_mm=float(steps[-1, 2]),
                        max_seam_mm=max(sim.seam_alignment_max_mm), runtime_s=sim.runtime_s)
             rows.append(row)
-            filename = "ccd_local.json" if local else "ccd_global.json"
-            (root / filename).write_text(json.dumps(rows, indent=2))
+            if paired_seed is not None:
+                x = sim.final
+                np.testing.assert_allclose(x[pins["free"]], mesh.x[pins["free"]], rtol=0, atol=.001)
+                with NamedTemporaryFile(dir=outdir, delete=False) as f:
+                    tmp = Path(f.name)
+                    try:
+                        np.savez_compressed(f, xyz=x, cuff=x[wrist].mean(axis=1), cap=x[cap].mean(axis=1),
+                                            frames=sim.frames_simulated, settled=row["outcome"] == "static",
+                                            gaps=sim.seam_alignment_max_mm, crossings=sim.penetration["self_intersecting_edges"],
+                                            start=sha256(guard.initial.tobytes()).hexdigest(), row=json.dumps(row))
+                    except BaseException:
+                        tmp.unlink(missing_ok=True)
+                        raise
+                tmp.replace(path)
+            else:
+                filename = "ccd_local.json" if local else "ccd_global.json"
+                (root / filename).write_text(json.dumps(rows, indent=2))
             print(root.name, row, flush=True)
 
 
@@ -156,5 +196,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("--local", action="store_true")
+    p.add_argument("--paired-seed", type=int, choices=[101, 211, 307])
     args = p.parse_args()
-    run(args.root, args.local)
+    run(args.root, args.local, args.paired_seed)

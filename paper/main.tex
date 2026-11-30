@@ -49,6 +49,8 @@ NeuralTailor predicts panels and stitches from garment point clouds~\cite{nt}. I
 
 FoldSketch uses annotations of the intended folds and their gathering boundary to allocate additional material and optimize the cut and drape~\cite{foldsketch}. Those annotations specify the construction decision that is hidden in our paired repair task.
 
+EASE represents fit allowance by prescribing directional material scales on the body. Its pattern optimization penalizes differences in corresponding seam-edge lengths~\cite{ease}. At a gathered interface, the desired length difference is itself a construction parameter. Our paired edits test whether that parameter can be recovered from the available observations.
+
 \section{Constructing opposite histories}
 For each donor we execute the native design with a plain sleeve ($r=1$) and with bilateral gathering ($r=1.2$). We generate a damaged plain draft by transplanting the gathered sleeve pieces while retaining the plain layout. Its ground truth comes from the original plain program. The gathered twin is already correct. We retain pairs whose complete serialized flat CAD agrees across histories, including panel geometry, stitch incidence and sewing lengths. We check the native long-side designation, decoded residual and corresponding torso edge. In particular, the measured lengths must agree under the declared gather within 3\,mm on the short side and must fail equality at that tolerance. These interventions give controlled ambiguities. They do not estimate the prevalence of sleeve substitution in production.
 
@@ -615,5 +617,7 @@ The examples separate two reasons why sewing intent can be lost. Damage can make
 \bibitem{physicalskirts} E. Lapkovska and I. Dabolina. \href{https://doi.org/10.17770/sie2018vol1.3187}{An Investigation on the Virtual Prototyping Validity: Simulation of Garment Drape}. Society, Integration, Education, 2018.
 \bibitem{physicalgathers} K. Tsuji, K. Itoh and N. Katoh. \href{https://doi.org/10.11428/jhej1951.32.463}{A Study on the Effect of the Characteristics of the Fabrics and the Visual Evaluation on Gather Skirts}. Journal of Home Economics of Japan, 1981.
 \bibitem{foldsketch} M. Li, A. Sheffer, E. Grinspun and N. Vining. \href{https://doi.org/10.1145/3197517.3201310}{FoldSketch: Enriching Garments with Physically Reproducible Folds}. ACM Transactions on Graphics, 2018.
+\bibitem{ease} K. Bartol et al. \href{https://arxiv.org/abs/2606.29419}{EASE: Parametric garment design with explicit and local ease control}. Computers \& Graphics, 2026.
+\bibitem{ogc} A. H. Chen et al. \href{https://graphics.cs.utah.edu/research/projects/ogc/}{Offset Geometric Contact}. ACM Transactions on Graphics, 2025.
 \end{thebibliography}
 \end{document}
