@@ -502,3 +502,28 @@ done
 The four rosters contain 22, 22, 31 and 20 designs. Registration uses the frozen validation ordering and excludes every donor in the six earlier anchor protocols. Each intact design and its two fault histories remain together. In the printed stress test, the original unrounded target serves as reference for both precisions. In the executed editor test, the archived decisions and hashes of all old output patterns must replay. In the composition test the target is an independent plain program draft. Add `--paired-redraft` and use its own output directory to regenerate the source with the target program seed.
 
 The three-action simulation entry point is `scripts/test_three_sleeve_actions.py`. Supply the two study roots, the natural-material confirmation, shared dataset path, pinned simulation configuration, texture and system directory. The default prepares all eight flat controls and simulates the original development donor. Use `--flat-only` for the geometric controls. The reference observations are the released garment and independent plain-program simulations at release-matched material. The staged test accepts `--extend-from` with the three-action study; it verifies the earlier cuts and reuses the three candidate records and plain targets at the same repeat and material.
+
+## Connected sleeve openings and edit ambiguity
+
+For the studies below use the research branch. The server variables `study`, `paired`, `dataset`, `root` and `py` are defined above. Each output directory belongs under the researcher’s home. Scripts read the native data in place.
+
+```bash
+export PYTHONPATH="$PWD:$HOME/GarmentCode" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+block="$study/whole_opening_prior128"
+"$py" scripts/test_hidden_sleeve_length.py --cohort "$study/composed_equalization/protocol.json" \
+  --dataset "$dataset" --out "$out/hidden_length"
+for method in previous midpoint floor; do
+  options=()
+  if [ "$method" != previous ]; then options=(--whole-opening "$method"); fi
+  "$py" scripts/test_composed_equalization.py --confirmation "$study/natural_material_confirmation" \
+    --registration "$block/registration.json" --study "$study" --study "$paired/fourth_action12" \
+    --dataset "$dataset" --length-interval --source-order "${options[@]}" --out "$out/opening_$method"
+done
+"$py" scripts/score_resolved_gather_edits.py --study "$study/staged_gather_native" \
+  --construction-from "$study/three_action_native" --preserve-admissible --whole-opening midpoint \
+  --dataset "$dataset" --out "$out/selected_opening_edit"
+```
+
+The native alias test uses only legal authored sleeve lengths and normalizes stitch-list order before checking full specification hashes. Both plain targets use the same drafting seed. The surface resolver uses neither the authored length fraction nor the native target. The optional interval editor estimates placement from the incoming cap, hem and body measurements.
+
+The independent complete-opening cohort uses ranks 641–768 from the frozen validation design order, with the same six prior-anchor exclusions as the preceding block. The initial diagnostic cohort uses ranks 513–640. Commit 883bb42 runs direct and staged edits under each of three input histories, and records all eligible designs. The separately reported surface study at 6b80ce6 selects the first compatible multi-edge opening in registration order. Supply its registration, dataset, texture, system directory and release configuration to `scripts/test_whole_opening_drape.py`. It simulates the previous editor, the connected-opening editor and an independently generated native target for repair and a subsequent 10% edit, twice. Action and damage order are supplied in this comparison. Run simulation with the native Warp environment, and use the offscreen rendering environment only for the separate depth-view evaluator.

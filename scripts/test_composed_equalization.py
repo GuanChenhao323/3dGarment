@@ -85,7 +85,8 @@ def case(a,gid,owner):
                     spec = native_edges(spec,cut)[0]
                     cut = load_garmentcode(spec)
             if a.whole_opening:
-                cut,parts = whole_openings(load_garmentcode(sources[k]),cut,caps,arm,keep_floor=a.whole_opening=="floor")
+                cut,parts = whole_openings(load_garmentcode(sources[k]),cut,caps,arm,keep_floor=a.whole_opening=="floor",
+                                           primary_only=a.whole_opening=="primary-placement")
                 row.setdefault("whole_opening",{})[k] = parts
                 if parts:
                     spec = native_edges(spec,cut)[0]
@@ -162,5 +163,5 @@ if __name__=="__main__":
     p.add_argument("--paired-redraft",action="store_true")
     p.add_argument("--length-interval",action="store_true",help="Use the bounded sleeve-length construction on compatible uncuffed panels.")
     p.add_argument("--source-order",action="store_true",help="Choose the edit order that yields the most consistent intermediate gathered cut.")
-    p.add_argument("--whole-opening",choices=("midpoint","floor"),help="Redraft the entire connected cap to the body, including cross-shoulder seams.")
+    p.add_argument("--whole-opening",choices=("midpoint","floor","primary-placement"),help="Redraft the connected cap or apply only its placement to the original primary curve.")
     run(p.parse_args())

@@ -54,10 +54,11 @@ def opening(raw, name, torso, arm):
                 fraction=k,sign=np.sign(xy[near,0]-origin))
 
 
-def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False):
+def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False, primary_only=False):
     """Use unchanged paper and stitch topology. Fall back per unsupported panel."""
     torso = {t[0] for s,t in caps}
     fits = {s[0]:opening(raw,s[0],torso,arm) for s,t in caps}
+    primary = dict(s for s,t in caps)
     result = fallback.copy()
     details = {}
     for name,fit in fits.items():
@@ -96,6 +97,22 @@ def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floo
             for j,pt in enumerate(original.edges[i].pts[1:-1],1):
                 dest.edges[i].pts[j] = scale*pt+shift
         dest.sync_edges()
+        if primary_only and len(fit["edges"])>1:
+            # Give the previous primary curve the longitudinal placement of the full
+            # construction. Leave its arclength, adjacent segments and ledge as before.
+            index = primary[name]
+            ends = list(dest.endpoints[index])
+            anchor = min(ends,key=lambda v:abs(xy[v,0]-fit["hem_x"]))
+            old = fallback.panels[name]
+            translation = dest.vertices[anchor]-old.vertices[anchor]
+            dest.vertices[:] = old.vertices
+            dest.vertices[ends] += translation
+            for j in fit["edges"]:
+                for t,pt in enumerate(old.edges[j].pts[1:-1],1):
+                    dest.edges[j].pts[t] = pt.copy()
+                    if j==index:
+                        dest.edges[j].pts[t] += translation
+            dest.sync_edges()
         details[name] = dict(edges=len(fit["edges"]),ledge=len(fit["ledge"]),clamped=fit["clamped"],
                              interval_mm=[lower,upper])
     return result,details
