@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from statistics import median
 
 import yaml
 from assets.bodies.body_params import BodyParameters
@@ -20,6 +21,25 @@ from test_frozen_seam_memory import parsed
 from test_seams_after_coordinate_repair import manifests
 
 from sewable.gen.schema import text_to_pattern
+
+
+def model_width(raw, top, model):
+    try:
+        return circumference(raw, top, 0) / model_ratio(model, top)
+    except ValueError:
+        return None
+
+
+def paired_widths(raw, groups, model, nominal):
+    halves = [2 * raw.edge(b).length() for top, _ in groups for _, b in top]
+    predicted = [model_width(raw, top, model) for top, _ in groups]
+    declared = [circumference(raw, top, 0) / nominal for top, _ in groups]
+    return {
+        "four_measured": median(halves),
+        "two_predicted": median(predicted) if None not in predicted else None,
+        "mixed_model": median(halves + predicted) if None not in predicted else None,
+        "mixed_declared": median(halves + declared),
+    }
 
 
 def run(a):
@@ -70,27 +90,26 @@ def run(a):
                 status.writerow([rank, 0, str(exc)])
                 continue
             status.writerow([rank, 1, ""])
+            model = parsed(pred)
+            pooled = paired_widths(raw, groups, model, nominal) if a.bilateral else {}
             for hand, (top, low) in zip(("left", "right"), groups, strict=True):
                 width = circumference(raw, top, 1)
                 length = circumference(raw, top, 0)
                 truth = circumference(clean, top, 1)
                 names = {b[0] for _, b in top} | {s[0] for s, _ in low}
-                try:
-                    prediction = model_ratio(parsed(pred), top)
-                except ValueError:
-                    prediction = None
-                for rule, ratio in (
-                    ("equal", 1.0),
-                    ("model", prediction),
-                    ("declared", nominal),
-                    ("measured", length / width),
-                ):
+                targets = pooled or {
+                    "equal": length,
+                    "model": model_width(raw, top, model),
+                    "declared": length / nominal,
+                    "measured": width,
+                }
+                for rule, estimate in targets.items():
                     for guarded in (False, True):
                         cut = raw
                         flagged = False
-                        reason = "" if ratio is not None else "unidentified_fullness"
-                        if ratio is not None:
-                            target = length / ratio
+                        reason = "" if estimate is not None else "unidentified_fullness"
+                        if estimate is not None:
+                            target = estimate
                             if guarded:
                                 target = max(wrist, target)
                             flagged = abs(width - target) > 6
@@ -127,4 +146,5 @@ if __name__ == "__main__":
     )
     for field in ("root", "fresh", "data", "out"):
         cli.add_argument(field, type=Path)
+    cli.add_argument("--bilateral", action="store_true")
     run(cli.parse_args())
