@@ -14,21 +14,12 @@ from score_repair_geometry import samples
 from test_waistband_height_edits import draft, edit, fit_edit
 
 from sewable.core.pattern import load_garmentcode
-
-
-def height(spec):
-    points = np.asarray(spec["pattern"]["panels"]["wb_front"]["vertices"])
-    return float(np.ptp(points[:, 1]) * 1000 / spec["properties"]["units_in_meter"])
-
-
-def quantize(value, unit):
-    return math.floor(value / unit + 0.5 + 1e-8)
-
-
-def undo_distance(observed, record, unit, modulus):
-    received = quantize(observed, unit)
-    difference = (record - received + modulus // 2) % modulus - modulus // 2
-    return difference * unit
+from sewable.solver.waistband_grade import (
+    height,
+    pivot_correction,
+    quantize,
+    undo_distance,
+)
 
 
 def metrics(out, target):
@@ -59,15 +50,6 @@ def metrics(out, target):
             )
         )
     return gap, max(shifts)
-
-
-def pivot_correction(observed, distance, parity):
-    # GarmentCode moves the positive-height pivot to integer native centimetres.
-    estimated = (observed + distance) / 10
-    target = math.floor(estimated)
-    if parity is not None and target % 2 != parity:
-        target += 1 if estimated - target >= 0.5 else -1
-    return distance - 10 * (target - math.floor(observed / 10))
 
 
 def run(cases, data, output, pivot=False, garment_context=False):

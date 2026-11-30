@@ -6,6 +6,8 @@
     sewable pipeline PATTERN -o OUTDIR [--config xpbd.yaml]      mesh, place, XPBD drape, viewer, report
     sewable text    PATTERN [--graph G] [--compact]              serialise to the generator text format
     sewable selftest                                             run the unit-test suite
+    sewable band-record PATTERN -o RECORD                        store a native band height and pivot
+    sewable band-receive PATTERN --operation MODE -o OUT         preserve or reverse an identified height edit
 
 Heavy packages are imported lazily so that `sewable check` works without warp/torch.
 """
@@ -16,6 +18,31 @@ import json
 import sys
 from pathlib import Path
 from typing import List, Optional
+
+
+def cmd_band_record(a):
+    from sewable.solver.waistband_grade import height_record
+
+    record = height_record(json.loads(Path(a.pattern).read_bytes()))
+    with Path(a.out).open("xb") as f:
+        f.write(record)
+    return 0
+
+
+def cmd_band_receive(a):
+    received = Path(a.pattern).read_bytes()
+    if a.operation == "substitution":
+        import yaml
+        from sewable.solver.waistband_grade import reverse_recorded_grade
+
+        if not a.record or not a.body:
+            raise ValueError("Reversing a substitution requires --record and --body")
+        body = yaml.safe_load(Path(a.body).read_bytes())["body"]
+        revised = reverse_recorded_grade(json.loads(received), Path(a.record).read_bytes(), body)
+        received = (json.dumps(revised, allow_nan=False) + "\n").encode()
+    with Path(a.out).open("xb") as f:
+        f.write(received)
+    return 0
 
 
 def _load(pattern_path: str, graph_path: Optional[str]):
@@ -107,6 +134,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     p = sub.add_parser("pipeline"); p.add_argument("pattern"); p.add_argument("-o", "--out", required=True); p.add_argument("--config"); p.set_defaults(fn=cmd_pipeline)
     p = sub.add_parser("text"); p.add_argument("pattern"); p.add_argument("--graph"); p.add_argument("--compact", action="store_true"); p.set_defaults(fn=cmd_text)
     p = sub.add_parser("selftest"); p.set_defaults(fn=cmd_selftest)
+    p = sub.add_parser("band-record", help="store a straight waistband's height and pivot")
+    p.add_argument("pattern")
+    p.add_argument("-o", "--out", required=True)
+    p.set_defaults(fn=cmd_band_record)
+    p = sub.add_parser("band-receive", help="apply the known origin of a small waistband grade")
+    p.add_argument("pattern")
+    p.add_argument("--operation", choices=("authorized", "substitution"), required=True)
+    p.add_argument("--record")
+    p.add_argument("--body")
+    p.add_argument("-o", "--out", required=True)
+    p.set_defaults(fn=cmd_band_receive)
     a = ap.parse_args(argv)
     return a.fn(a)
 
