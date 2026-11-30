@@ -183,10 +183,11 @@ def assess(cr, dr, pred, allocation=False, editor=repair, collect=None):
 
 
 def manifests(root, fresh, cohort):
-    if cohort == "fresh":
+    if cohort in ("fresh", "fresh-broad"):
+        view = "broad" if cohort == "fresh-broad" else "sparse"
         reg = json.loads((fresh / "protocol.json").read_text())
-        current, preds = read_view(fresh / "pred_sparse", 128)
-        paths = [fresh / "clean.jsonl", fresh / "sparse.jsonl"]
+        current, preds = read_view(fresh / ("pred_" + view), 128)
+        paths = [fresh / "clean.jsonl", fresh / (view + ".jsonl")]
         if any(sha(p) != reg["subsets"][p.stem] for p in paths) or (
             current["ids"],
             current["revision"],
@@ -302,7 +303,7 @@ def run(root, fresh, out, cohort, allocation=False, editor=repair):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("cohort", choices=["replication", "original", "broad", "fresh"])
+    cli.add_argument("cohort", choices=["replication", "original", "broad", "fresh", "fresh-broad"])
     for arg in ("root", "fresh", "out"):
         cli.add_argument(arg, type=Path)
     cli.add_argument("--allocation", action="store_true")
