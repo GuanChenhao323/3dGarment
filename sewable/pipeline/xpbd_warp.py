@@ -395,7 +395,7 @@ def _csr_neighbors(n: int, keys: np.ndarray):
 
 
 def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
-                  pinned: Optional[Sequence[int]] = None, free_line=None):  # pragma: no cover - requires warp + device
+                  pinned: Optional[Sequence[int]] = None, free_line=None, step_filter=None):  # pragma: no cover - requires warp + device
     """Warp backend with the numpy reference's schedule. Returns xpbd.SimResult."""
     if wp is None:
         raise ImportError("warp is not installed: pip install warp-lang>=1.7 (see docs/pipeline.md)")
@@ -418,6 +418,8 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
     if cfg.jitter_mm > 0:
         rng = np.random.default_rng(cfg.seed)
         x0 = x0 + rng.normal(0, cfg.jitter_mm * 1e-3, x0.shape) * (cs.inv_mass > 0)[:, None]
+    if step_filter is not None:
+        x0 = step_filter.initialize(cs, x0)
     x = varr(x0)
     x_pin = varr(cs.x0)
     v = varr(np.zeros_like(x0))
@@ -509,6 +511,8 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
                     wp.launch(k_apply_deltas, N, [x, delta, count, 1.0], device=device)
                 if closed is not None:
                     wp.launch(k_close_seams,len(offsets)-1,closed,device=device)
+            if step_filter is not None:
+                x.assign(step_filter.accept(x.numpy()))
             wp.launch(k_update_velocity, N, [x, xs, x_pin, w, v, h], device=device)
         xh = x.numpy().astype(float)
         moved = np.sqrt(((xh - x_frame) ** 2).sum(1)) > cfg.static_move_mm * 1e-3
