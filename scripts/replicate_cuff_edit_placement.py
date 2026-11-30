@@ -22,19 +22,12 @@ from sewable.gen.schema import text_to_pattern
 ARMS = ("repeat", "fixed", "midpoint", "repair_anchor", "repair_gap")
 
 
-def candidates(receipt, repaired, graded):
-    yield "fixed", graded
-    pin = preserve_midpoints(receipt, graded)
-    yield "midpoint", pin
-    if graded == repaired:
-        yield "repair_anchor", pin
-        yield "repair_gap", pin
-    else:
-        for k in ("repair_anchor", "repair_gap"):
-            yield (
-                k,
-                carry_repair_placement(receipt, repaired, graded, k == "repair_gap"),
-            )
+def placement(arm, receipt, repaired, graded):
+    if arm == "fixed":
+        return graded
+    if arm == "midpoint" or graded == repaired:
+        return preserve_midpoints(receipt, graded)
+    return carry_repair_placement(receipt, repaired, graded, arm == "repair_gap")
 
 
 def case(clean, damaged, dataset, tmp):
@@ -74,9 +67,8 @@ def case(clean, damaged, dataset, tmp):
             error = "outside_native_range"
         if not error:
             try:
-                goal = sew(
-                    original if c == 1 else redraft_spec(sid, body, cfg, c), tmp, scale
-                )
+                reference = original if c == 1 else redraft_spec(sid, body, cfg, c)
+                goal = sew(reference, tmp, scale)
             except MESH_ERRORS as exc:
                 error = str(exc)
         if error:
@@ -94,18 +86,22 @@ def case(clean, damaged, dataset, tmp):
                 )
         graded = apply_moves(receipt, raw, cut)[0]
         cache = {}
-        ordered = [
-            ("repeat", original if c == 1 else redraft_spec(sid, body, cfg, c)),
-            *candidates(receipt, repaired, graded),
-        ]
-        for arm, spec in ordered:
-            key = solver_hash(spec)
-            if key not in cache:
-                try:
-                    cache[key] = sew(spec, tmp, scale), ""
-                except MESH_ERRORS as exc:
-                    cache[key] = None, str(exc)
-            mesh, error = cache[key]
+        for arm in ARMS:
+            try:
+                spec = (
+                    reference
+                    if arm == "repeat"
+                    else placement(arm, receipt, repaired, graded)
+                )
+                key = solver_hash(spec)
+                if key not in cache:
+                    try:
+                        cache[key] = sew(spec, tmp, scale), ""
+                    except MESH_ERRORS as exc:
+                        cache[key] = None, str(exc)
+                mesh, error = cache[key]
+            except ValueError as exc:
+                mesh, error = None, str(exc)
             for side, (up, low) in groups.items():
                 row = {
                     "side": side,
