@@ -15,6 +15,26 @@ def mean_or_blank(values):
     return float(np.mean(values)) if values else None
 
 
+def trace(root):
+    fixture = json.loads((root/"input.json").read_text())
+    data = fixture["designs"]
+    scored = condition(root/"free-ccd-local")
+    for t,setting in zip("AB",fixture["settings"]):
+        target = data["target"+t]
+        queries = [q for q in scored["queries"] if q["intent"]==t and q["all_valid"]]
+        for method,name in (("correct","decoded"+t),("common","geometryOnly"),
+                            ("swapped","decoded"+("B" if t=="A" else "A"))):
+            candidate = data[name]
+            diff = np.asarray(candidate["points"]) - np.asarray(target["points"])
+            yield dict(body=root.name,history=t,source_ease_percent=setting/10,
+                       requested_change_pp=fixture["edit"]/10,method=method,
+                       identical_cut=int(candidate["cut"]==target["cut"]),
+                       max_outline_mm=float(np.linalg.norm(diff,axis=1).max()),
+                       valid_queries=len(queries),total_queries=6,
+                       cuff_mae_mm=mean_or_blank([q[method]["height"] for q in queries]),
+                       sleeve_mae_mm=mean_or_blank([q[method]["surface"] for q in queries]))
+
+
 def summarize(root):
     scored = condition(root/"free-ccd-local")
     quality = {}
@@ -72,8 +92,10 @@ def summarize(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
-    root = p.parse_args().root
-    rows = [r for b in ("0.96-narrowArm","1.04-deepChest") for r in summarize(root/b)]
+    p.add_argument("--trace",action="store_true")
+    args = p.parse_args()
+    collect = trace if args.trace else summarize
+    rows = [r for b in ("0.96-narrowArm","1.04-deepChest") for r in collect(args.root/b)]
     writer = csv.DictWriter(sys.stdout,fieldnames=rows[0],lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
