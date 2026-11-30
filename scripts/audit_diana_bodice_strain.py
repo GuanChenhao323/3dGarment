@@ -26,6 +26,10 @@ def measures(mesh, points, width=33, axial=24):
     xyz = points[faces]
     deformation = (xyz[:, 1:] - xyz[:, :1]).transpose(0, 2, 1) @ np.linalg.inv(basis)
     stretch = np.linalg.svd(deformation, compute_uv=False)
+    axis_lengths = np.linalg.norm(deformation, axis=1)
+    cos_angle = np.sum(deformation[:, :, 0] * deformation[:, :, 1], axis=1) / np.maximum(
+        np.prod(axis_lengths, axis=1), 1e-15)
+    shear_degrees = np.degrees(np.abs(np.arcsin(np.clip(cos_angle, -1, 1))))
     sleeve = mesh.face_panel >= 2
     # Local sleeve row increases from the registered cap to the cuff on both arms.
     first = np.flatnonzero(mesh.vertex_panel == 2)[0]
@@ -36,6 +40,9 @@ def measures(mesh, points, width=33, axial=24):
         hi,lo = stretch[mask].T
         yield dict(region=region, p95_max_stretch=weighted_quantile(hi,w,.95),
                    p05_min_stretch=weighted_quantile(lo,w,.05),
+                   p95_axis_x=weighted_quantile(axis_lengths[mask,0],w,.95),
+                   p95_axis_y=weighted_quantile(axis_lengths[mask,1],w,.95),
+                   p95_shear_degrees=weighted_quantile(shear_degrees[mask],w,.95),
                    stretched_area=float(w[hi > 1.1].sum() / w.sum()),
                    compressed_area=float(w[lo < .9].sum() / w.sum()))
 
