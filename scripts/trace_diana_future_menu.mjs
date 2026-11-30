@@ -63,6 +63,28 @@ function orderedPartition(cells, costs) {
   return {common, ...best[n]}
 }
 
+function equalWidth(cells, costs, count, lo, hi) {
+  const boundaries = Array.from({length:count-1}, (_,i)=>lo+(hi-lo)*(i+1)/count)
+  return Array.from({length:count}, (_,bin)=>{
+    const lower=boundaries[bin-1]??-Infinity, upper=boundaries[bin]??Infinity
+    const members=[]
+    cells.forEach((c,i)=>{
+      if (c.lo===c.hi) {
+        if (lower<c.step && c.step<=upper) members.push({i,step:c.step})
+      } else {
+        const a=Math.max(c.lo,lower), b=Math.min(c.hi,upper)
+        if (a<b) members.push({i,step:(a+b)/2})
+      }
+    })
+    let radius=Infinity, center=null
+    for (const c of members) {
+      const r=Math.max(...members.map(m=>costs[c.i][m.i]))
+      if (r<radius) { radius=r; center=c.step }
+    }
+    return {threshold:boundaries[bin]??null,center,radius:center===null?null:radius}
+  })
+}
+
 function cover(cells,costs) {
   // A stored symbol may refer to an arbitrary subset of settings with the same source cut.
   const distinct = []
@@ -142,16 +164,29 @@ for (const [key,group] of groups) {
       equalityLeft:last.lo===last.hi,radius:bin.radius}
   })
   policies[key]={common:group[rule.common.center].step,commonRadius:rule.common.radius,bins,
+    local:equalWidth(group,costs,bins.length,group[0].lo,group.at(-1).hi),
+    global:equalWidth(group,costs,bins.length,20,80),
     unrestricted:reps.map(i=>group[i].step),pair,triple}
 }
 function score(step, state) {
   const rule=policies[state.source]
   const bin=rule.bins.find(b=>b.threshold===null || step<b.threshold || (step===b.threshold && b.equalityLeft))
-  const scoreAt = original=>maximum(menu.map(u=>at(original+u)),state.futures)
+  const scoreAt = original=>{
+    assert.equal(at(original),state.source)
+    return maximum(menu.map(u=>at(original+u)),state.futures)
+  }
   const error=scoreAt(bin.center)
   assert.ok(error<=bin.radius+1e-8)
   assert.ok(rule.unrestricted.some(c=>scoreAt(c)<=3))
-  return {step, states:rule.bins.length, bits:Math.ceil(Math.log2(rule.bins.length)),error,commonError:scoreAt(rule.common)}
+  const baselines={}
+  for (const k of ['local','global']) {
+    const fixed=rule[k].find(b=>b.threshold===null || step<=b.threshold)
+    assert.notEqual(fixed.center,null)
+    baselines[k]=scoreAt(fixed.center)
+    assert.ok(baselines[k]<=fixed.radius+1e-8)
+  }
+  return {step, states:rule.bins.length, bits:Math.ceil(Math.log2(rule.bins.length)),
+    error,commonError:scoreAt(rule.common),baselines}
 }
 for (const c of cells) score(c.step,c)
 const checks=[]
