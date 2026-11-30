@@ -148,7 +148,28 @@ def run(args):
                     spec = json.loads(
                         (folder / (sid + "_specification.json")).read_text()
                     )
-                    received = test_receipt(spec, cr, dr)
+                    base_draft = draft(design, body, sid, 0)
+                    source_kind = "release"
+                    try:
+                        received = test_receipt(spec, cr, dr)
+                    except ValueError as release_error:
+                        try:
+                            received = test_receipt(base_draft, cr, dr)
+                        except ValueError as draft_error:
+                            roster[(view, "receipt_unmatched")] += 1
+                            cases.write(
+                                json.dumps(
+                                    dict(
+                                        id=rid,
+                                        release_error=str(release_error),
+                                        draft_error=str(draft_error),
+                                    )
+                                )
+                                + "\n"
+                            )
+                            continue
+                        spec = base_draft
+                        source_kind = "redraft"
                     observed = text_to_pattern(
                         dp[i]["text"], geometry_text=dr["geometry_text"]
                     )[0]
@@ -168,9 +189,7 @@ def run(args):
                         cr["messages"][-1]["content"][0]["text"], cr["geometry_text"]
                     )
                     try:
-                        zero = compare(
-                            spec, draft(design, body, sid, 0), encoded, graph
-                        )
+                        zero = compare(spec, base_draft, encoded, graph)
                     except (ValueError, KeyError) as exc:
                         roster[(view, "source_incompatible")] += 1
                         cases.write(
@@ -185,6 +204,7 @@ def run(args):
                     result = dict(
                         id=rid,
                         group=group,
+                        source_kind=source_kind,
                         moves=moves,
                         identical=repaired == spec,
                         targets={},
@@ -208,6 +228,7 @@ def run(args):
                         )
                         continue
                     roster[(view, "graded")] += 1
+                    roster[(view, source_kind)] += 1
                     roster[(view, "rejected")] += rejected
                     for delta, trial in result["targets"].items():
                         for arm, row in trial.items():
