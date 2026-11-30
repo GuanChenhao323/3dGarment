@@ -1,0 +1,9 @@
+comparison,metric,designs,increase,decrease,tie,paired_sum,ci_low,ci_high
+geometry_mod,recovered,128,12,0,116,13,6.0,21.0
+geometry_mod,lost,128,4,6,118,-10,-24.0,2.0
+geometry_mod,intact_over_1mm,128,10,7,111,-7,-73.0,57.0
+geometry_mod,error_mm_sum,128,11,12,105,-91.3603,-364.1064,158.6838
+geometry_full,recovered,128,15,0,113,20,10.0,33.0
+geometry_full,lost,128,5,8,115,-9,-23.0,3.0
+geometry_full,intact_over_1mm,128,12,10,106,-52,-163.0,42.025
+geometry_full,error_mm_sum,128,14,18,96,-394.8533,-993.0263,111.8093
