@@ -70,7 +70,7 @@ def pivot_correction(observed, distance, parity):
     return distance - 10 * (target - math.floor(observed / 10))
 
 
-def run(cases, data, output, pivot=False):
+def run(cases, data, output, pivot=False, garment_context=False):
     roster = [
         r["id"]
         for line in cases.read_text().splitlines()
@@ -109,6 +109,8 @@ def run(cases, data, output, pivot=False):
                     if pivot
                     else ("constant_width", "body_skirt")
                 )
+                if garment_context:
+                    methods = ("pivot_center_parity",)
                 for method in methods:
                     distance = nominal
                     if "center" in method and name != "exact_height":
@@ -117,7 +119,16 @@ def run(cases, data, output, pivot=False):
                     changed = (
                         edit(new, distance)
                         if method == "constant_width"
-                        else fit_edit(new, distance, body, use_skirt=True)
+                        else fit_edit(
+                            new,
+                            distance,
+                            body,
+                            use_skirt=True,
+                            depth_evidence="trousers"
+                            if garment_context
+                            and "pant_f_r" in new["pattern"]["panels"]
+                            else None,
+                        )
                     )
                     if pivot:
                         parity = (
@@ -169,5 +180,16 @@ if __name__ == "__main__":
     for name in ("cases", "data", "output"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--pivot", action="store_true")
+    cli.add_argument(
+        "--garment-context",
+        action="store_true",
+        help="Use the four upper crotch joins when the lower garment is trousers.",
+    )
     args = cli.parse_args()
-    run(args.cases, args.data, args.output, args.pivot)
+    run(
+        args.cases,
+        args.data,
+        args.output,
+        args.pivot or args.garment_context,
+        args.garment_context,
+    )

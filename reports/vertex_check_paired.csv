@@ -1,0 +1,11 @@
+cohort,comparator,metric,difference,lo95,hi95
+original,marked_rectangle,recovered,358,313.975,402.0
+original,marked_rectangle,recovered_gathers,73,54.0,94.0
+original,marked_rectangle,lost,7,2.0,13.0
+original,marked_rectangle,clean_moves,8,3.0,14.0
+original,marked_rectangle,mae_mm,-0.06758490091359856,-0.07472237752107261,-0.06107419287884325
+replication,marked_rectangle,recovered,84,65.0,105.0
+replication,marked_rectangle,recovered_gathers,19,10.0,29.0
+replication,marked_rectangle,lost,1,0.0,3.0
+replication,marked_rectangle,clean_moves,2,0.0,5.0
+replication,marked_rectangle,mae_mm,-0.06818141763012406,-0.08264800946004605,-0.05477757667264696
