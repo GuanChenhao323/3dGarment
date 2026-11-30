@@ -61,7 +61,16 @@ def metrics(out, target):
     return gap, max(shifts)
 
 
-def run(cases, data, output):
+def pivot_correction(observed, distance, parity):
+    # GarmentCode moves the positive-height pivot to integer native centimetres.
+    estimated = (observed + distance) / 10
+    target = math.floor(estimated)
+    if parity is not None and target % 2 != parity:
+        target += 1 if estimated - target >= 0.5 else -1
+    return distance - 10 * (target - math.floor(observed / 10))
+
+
+def run(cases, data, output, pivot=False):
     roster = [
         r["id"]
         for line in cases.read_text().splitlines()
@@ -94,13 +103,35 @@ def run(cases, data, output):
                 for name, step, mod, record in records
             }
             estimates["exact_height"] = old_height - cur
-            for name, distance in estimates.items():
-                for method in ("constant_width", "body_skirt"):
+            for name, nominal in estimates.items():
+                methods = (
+                    ("pivot", "pivot_parity", "pivot_center", "pivot_center_parity")
+                    if pivot
+                    else ("constant_width", "body_skirt")
+                )
+                for method in methods:
+                    distance = nominal
+                    if "center" in method and name != "exact_height":
+                        unit = 1.0 if name == "five_bits" else 0.5
+                        distance += unit * quantize(cur, unit) - cur
                     changed = (
                         edit(new, distance)
                         if method == "constant_width"
                         else fit_edit(new, distance, body, use_skirt=True)
                     )
+                    if pivot:
+                        parity = (
+                            math.floor(old_height / 10) % 2
+                            if method.endswith("parity")
+                            else None
+                        )
+                        adjustment = pivot_correction(cur, distance, parity)
+                        for panel in changed["pattern"]["panels"].values():
+                            panel["translation"][1] += (
+                                adjustment
+                                * changed["properties"]["units_in_meter"]
+                                / 1000
+                            )
                     lost = metrics(changed, new)
                     restored = metrics(changed, old)
                     groups[delta, name, method].append(
@@ -137,5 +168,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("cases", "data", "output"):
         cli.add_argument(name, type=Path)
+    cli.add_argument("--pivot", action="store_true")
     args = cli.parse_args()
-    run(args.cases, args.data, args.output)
+    run(args.cases, args.data, args.output, args.pivot)
