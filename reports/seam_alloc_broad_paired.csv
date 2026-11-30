@@ -1,0 +1,8 @@
+group,designs,arm,comparator,arm_only_restored,other_only_restored,arm_only_harmed,other_only_harmed,arm_bits,other_bits,net_restored,lo95,hi95
+broad,500,v2,equal,13,4,1,1,35466,35466,9,0.0,18.0
+broad,500,fixed_model,v2,4,0,0,0,37836,35466,4,1.0,8.0
+broad,500,adaptive_model,fixed_model,0,0,0,0,37740,37836,0,0.0,0.0
+broad,500,fixed_model,fixed_geometry,32,4,1,0,37836,37836,28,14.0,43.0
+broad,500,fixed_model,all_model,0,0,0,0,37836,77490,0,0.0,0.0
+broad,500,fixed_model,equal,17,4,1,1,37836,35466,13,4.0,23.0
+broad,500,declared,fixed_model,7,1,0,1,35466,37836,6,1.0,12.0
