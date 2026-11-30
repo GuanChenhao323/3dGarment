@@ -1,5 +1,7 @@
 # 工作日志
 
+研究分支从 2026-11-30 起另存中文日报，见 [2026-11-30 研究日志](daily/2026-11-30.md)。每日按北京时间在 `reports/daily/YYYY-MM-DD.md` 记录。新实验启动时记假设、对照和版本，评分完成时追加结果、失败和方法决定。跨天运行在启动日写运行位置，在完成日写核实结果。
+
 本日志按日期记录执行侧每天做了什么、得到了什么结果、依据哪条决定、服务器上留下了什么以及下一步做什么。方法上的决定以 `docs/DECISIONS.md` 为准，阶段性正式结论以 `reports/status_<日期>.md` 为准，本日志只做流水记录，便于随时查到某件事是哪天、在哪个提交里完成的。新的一天在文件末尾追加一节，同一天内按时间先后追加条目。
 
 ## 2026-10-30
@@ -1342,3 +1344,7 @@ At 883bb42 the connected-opening editor includes rear-to-front torso seams, upda
 At f2741fc the normal resolver emits connected-opening repair and edit files from the drape decision. At 6b80ce6 a transfer test selects the first eligible multi-edge garment in the independent roster (Q2UEGFSJEG). Independent program drapes are generated for the intended plain sleeve and the requested 10% edit. Both editors receive the same inferred predecessor under the supplied action and damage order. Each is compared on the same registered target points at release-matched material across two repeats.
 
 On the registered ranks 641–768 block, seventeen designs qualified. With the unchanged geometric predecessor ranking, complete three-history passes rose from 1/17 to 4/17 (three gains, no losses). The oracle over the same pair of direct and staged routes rose from 6/17 to 11/17. The median maximum direct sleeve-outline error on intact inputs fell from 9.53 to 1.80 mm. Among eleven supported multi-edge garments, ten improved by more than 0.01 mm and none worsened by that amount; the other six did not change beyond 0.01 mm. The paired median reduction among the eleven was 37.67 mm. On the diagnostic cohort all fourteen multi-edge garments improved. A post-hoc ablation gives the old primary curve the near-endpoint placement of the connected construction while holding all nonprimary curves and the shoulder ledge at the preceding solution. Its result will distinguish improved placement from the additional geometry being edited.
+
+### 2026-11-30 — 袖山分段、编辑顺序与三维复验
+
+[今日中文研究记录](daily/2026-11-30.md) 汇总了实验时间、对照、方法和未完成工作。位置消融在 17 件中的三历史通过数为 1，整条袖山为 4。分段比例方法在新登记的 22 件上将三历史通过数由 3 提高到 6，回看先前 17 件为 4 提高到 5（两件改善、一件退步）。Q2UEGFSJEG 的旧方法和新方法均用相同的修复顺序；修复和后续 10% 编辑均在两次重复中降低局部三维距离。实际缝制和多设计三维结论仍待验证。
