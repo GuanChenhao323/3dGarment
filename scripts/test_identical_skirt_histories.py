@@ -78,6 +78,10 @@ def run_case(args, gid):
                    "supplied_joint": all(v["pass"] for v in scores[truth].values())}
             result["observations"].append(row)
             record = trial / "result.json"
+            if args.reuse_simulations:
+                previous = args.reuse_simulations / sid / truth / str(repeat) / "result.json"
+                if previous.is_file():
+                    record = previous
             if not record.exists():
                 save(record, dict(stamp=stamp, **compute(path, None, trial, setup)))
             sim = read(record)
@@ -97,7 +101,8 @@ def run_case(args, gid):
             distances = {k: abs(v-observed) for k, v in hems.items()}
             decision = min(distances, key=distances.get) if distances["keep"] != distances["undo"] else None
             row.update(choice=decision, joint=decision == truth and row["supplied_joint"])
-        save(dest / "trace.json", result)
+        save(target_dir / "trace.json", {"truth": truth, "observations": result["observations"][-2:]})
+    save(dest / "trace.json", result)
     return result
 
 
@@ -106,6 +111,7 @@ if __name__ == "__main__":
     for name in ("dataset", "registration", "out", "config", "texture", "system-dir"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--count", type=int, default=2)
+    parser.add_argument("--reuse-simulations", type=Path, help="Reuse solver results only when registered input hashes match")
     args = parser.parse_args()
     ids = read(args.registration)["ids"][:args.count]
     if len(ids) != args.count or not ids:
@@ -122,4 +128,4 @@ if __name__ == "__main__":
     results = {}
     for gid in ids:
         results[gid] = run_case(args, gid)
-        save(args.out / "summary.json", results)
+    save(args.out / "summary.json", results)
