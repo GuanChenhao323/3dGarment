@@ -36,7 +36,7 @@ def summary(parent):
         yield out
 
 
-def condition(root):
+def condition(root, late=False):
     meta=json.loads((root/"protocol.json").read_text())
     fine=meta["fine"]
     ns=(32*fine+1)*(24*fine+1)
@@ -46,10 +46,11 @@ def condition(root):
     quality={}
     for n,s in product(names,seeds):
         with np.load(root/f"{n}-{s}.npz") as x:
-            sleeve=x["xyz"][-2*ns:].reshape(2,24*fine+1,32*fine+1,3)[:,:,:-1]
-            np.testing.assert_allclose(x["cuff"],sleeve[:,-1].mean(axis=1))
-            values[n,s]={"height":x["cuff"][:,1].mean(),"cap":x["cap"][:,1].mean(),
-                         "side":x["cuff"][:,1],"surface":sleeve}
+            sleeve=x["late_xyz" if late else "xyz"][-2*ns:].reshape(2,24*fine+1,32*fine+1,3)[:,:,:-1]
+            cuff = x["late_cuff" if late else "cuff"]
+            np.testing.assert_allclose(cuff,sleeve[:,-1].mean(axis=1))
+            values[n,s]={"height":cuff[:,1].mean(),"cap":sleeve[:,0,:,1].mean(),
+                         "side":cuff[:,1],"surface":sleeve}
             quality[n+"-"+str(s)]={"settled":bool(x["settled"]),"frames":int(x["frames"]),
                                   "crossings":int(x["crossings"]),"gap":float(max(x["gaps"]))}
     paired=[]
@@ -96,6 +97,8 @@ def condition(root):
                               | {(k,j) for k in ("targetA","targetB")}) <= valid
         result["valid_assemblies"] = len(valid)
         result["comparable_queries"] = sum(q["all_valid"] for q in rows)
+        if not late:
+            result["extended_endpoint"] = condition(root, late=True)
     return result
 
 
