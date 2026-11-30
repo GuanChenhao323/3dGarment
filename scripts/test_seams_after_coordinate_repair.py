@@ -44,7 +44,7 @@ def outcomes(pattern, labels, keys):
     }
 
 
-def assess(cr, dr, pred, allocation=False, editor=repair, collect=None, other_editors=None):
+def assess(cr, dr, pred, allocation=False, editor=repair, collect=None, other_editors=None, other_relations=None):
     truth = cr["messages"][-1]
     if truth != dr["messages"][-1]:
         raise ValueError("Unmatched declarations")
@@ -83,7 +83,7 @@ def assess(cr, dr, pred, allocation=False, editor=repair, collect=None, other_ed
         "declared": outcomes(mid, labels, keys),
     }
     for name in other_editors or {}:
-        detectors[name] = detectors["v2"]
+        detectors[name] = detectors[(other_relations or {}).get(name, "v2")]
     extra_cost = {}
     if allocation:
         from budget_seam_ratios import (
@@ -225,7 +225,7 @@ def manifests(root, fresh, cohort):
     return current["ids"], preds, paths
 
 
-def run(root, fresh, out, cohort, allocation=False, editor=repair, other_editors=None):
+def run(root, fresh, out, cohort, allocation=False, editor=repair, other_editors=None, other_relations=None):
     ids, preds, paths = manifests(root, fresh, cohort)
     out.mkdir(exist_ok=False, parents=True)
     allrows = []
@@ -245,7 +245,8 @@ def run(root, fresh, out, cohort, allocation=False, editor=repair, other_editors
             ):
                 raise ValueError("Design mismatch or overlap")
             seen.add(cr["design_id"])
-            rows, trace = assess(cr, dr, pred, allocation, editor, other_editors=other_editors)
+            rows, trace = assess(cr, dr, pred, allocation, editor, other_editors=other_editors,
+                                 other_relations=other_relations)
             f.write(
                 json.dumps({"id": rid, "arms": rows, "stage_two_changes": trace}) + "\n"
             )
