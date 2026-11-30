@@ -16,6 +16,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class KernelTest(unittest.TestCase):
+    def test_closed_seam_junction_mass_and_anchor(self):
+        from types import SimpleNamespace
+        from sewable.pipeline.xpbd import closed_seam_groups
+        cs=SimpleNamespace(sew_idx=np.array([[0,1],[1,2],[3,4]]),node=np.array([2,2,2,4,4]),
+                           x0=np.zeros((5,3)),inv_mass=np.array([1.,.5,.25,0.,1.]),mass=np.array([1,2,4,3,1]))
+        ids,offsets,weights=closed_seam_groups(cs)
+        np.testing.assert_array_equal(ids,np.arange(5))
+        np.testing.assert_array_equal(offsets,[0,3,5])
+        np.testing.assert_allclose(weights,[1/7,2/7,4/7,1,0])
+        cs.x0[2,1]=.01
+        with self.assertRaises(ValueError):
+            closed_seam_groups(cs)
+
     def test_dihedral_gradient_matches_finite_differences(self):
         rng = np.random.default_rng(3)
         Q = np.array([[0, 1, 2, 3]])

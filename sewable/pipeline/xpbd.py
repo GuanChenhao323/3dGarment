@@ -99,6 +99,7 @@ class XPBDConfig:
     backend: str = "auto"               # auto | numpy | warp
     device: Optional[str] = None        # warp device, e.g. "cuda:0"
     strain_bins: Tuple[float, ...] = tuple(np.round(np.linspace(-0.1, 0.2, 31), 4).tolist())
+    closed_seams: bool = False        # keep initially sewn material-point copies coincident after contact
 
     def __post_init__(self):
         if self.fabric not in FABRIC_PRESETS:
@@ -620,6 +621,26 @@ def settle_frame(cfg: XPBDConfig) -> int:
     return max(cfg.sew_ramp_frames, cfg.zero_gravity_frames + cfg.gravity_ramp_frames)
 
 
+def closed_seam_groups(cs):
+    """Equality projection for initially sewn points, preserving the centre of mass or a fixed anchor."""
+    if not len(cs.sew_idx):
+        return None
+    ids=np.unique(cs.sew_idx)
+    ids=ids[np.argsort(cs.node[ids],kind="stable")]
+    offsets=np.r_[0,np.flatnonzero(np.diff(cs.node[ids]))+1,len(ids)]
+    weights=np.zeros(len(ids))
+    for lo,hi in zip(offsets[:-1],offsets[1:]):
+        idx=ids[lo:hi]
+        if np.max(np.linalg.norm(cs.x0[idx]-cs.x0[idx[0]],axis=1))>1e-8:
+            raise ValueError("closed_seams requires initially coincident material points")
+        fixed=np.flatnonzero(cs.inv_mass[idx]==0)
+        if len(fixed):
+            weights[lo+fixed[0]]=1.
+        else:
+            weights[lo:hi]=cs.mass[idx]/sum(cs.mass[idx])
+    return ids,offsets,weights
+
+
 def free_line_data(mesh, cs, vertex_ids):
     """Rest segment lengths (m) and masses of an ordered, freely moving material line."""
     ids = np.asarray(vertex_ids)
@@ -650,6 +671,7 @@ def _simulate_numpy(mesh: GarmentMesh, body, cfg: XPBDConfig, callback=None, pin
     t_start = time.time()
     cs = build_constraints(mesh, cfg, pinned)
     line = free_line_data(mesh, cs, free_line) if free_line is not None else None
+    closed = closed_seam_groups(cs) if cfg.closed_seams else None
     rng = np.random.default_rng(cfg.seed)
     x = cs.x0.copy()
     if cfg.jitter_mm > 0:
@@ -745,6 +767,10 @@ def _simulate_numpy(mesh: GarmentMesh, body, cfg: XPBDConfig, callback=None, pin
                     x, acc, cnt, nc = self_collision_project(x, x_start, w, cs, thick)
                     x = x + acc / np.maximum(cnt, 1.0)[:, None]
                     n_self = max(n_self, nc)
+                if closed is not None:
+                    ids,offsets,weights=closed
+                    common=np.add.reduceat(x[ids]*weights[:,None],offsets[:-1],axis=0)
+                    x[ids]=np.repeat(common,np.diff(offsets),axis=0)
             x[pin] = cs.x0[pin]
             v = (x - x_start) / h
         # ---- per frame bookkeeping

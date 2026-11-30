@@ -341,6 +341,16 @@ if wp is not None:  # pragma: no cover - requires warp
             wp.atomic_add(contacts, 0, 1)
 
     @wp.kernel
+    def k_close_seams(x: wp.array(dtype=wp.vec3), ids: wp.array(dtype=int), offsets: wp.array(dtype=int),
+                      weights: wp.array(dtype=float)):
+        g=wp.tid()
+        common=wp.vec3(0.0,0.0,0.0)
+        for k in range(offsets[g],offsets[g+1]):
+            common=common+x[ids[k]]*weights[k]
+        for k in range(offsets[g],offsets[g+1]):
+            x[ids[k]]=common
+
+    @wp.kernel
     def k_project_free_line(x: wp.array(dtype=wp.vec3), x0: wp.array(dtype=wp.vec3),
                             ids: wp.array(dtype=int), rest: wp.array(dtype=float),
                             masses: wp.array(dtype=float)):
@@ -414,6 +424,13 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
     xs = varr(x0)
     w = arr(cs.inv_mass)
     line = None
+    closed = None
+    if cfg.closed_seams:
+        from .xpbd import closed_seam_groups
+        groups_data=closed_seam_groups(cs)
+        if groups_data is not None:
+            ids,offsets,weights=groups_data
+            closed=[x,arr(ids,int),arr(offsets,int),arr(weights)]
     if free_line is not None:
         from .xpbd import free_line_data
         ids, rest, masses = free_line_data(mesh, cs, free_line)
@@ -489,6 +506,8 @@ def simulate_warp(mesh, body, cfg, callback: Optional[Callable] = None,
                     wp.launch(k_self_vertex_vertex, N, [x, w, node, offs, nbrs, grid.id, thick, delta, count, contacts],
                               device=device)
                     wp.launch(k_apply_deltas, N, [x, delta, count, 1.0], device=device)
+                if closed is not None:
+                    wp.launch(k_close_seams,len(offsets)-1,closed,device=device)
             wp.launch(k_update_velocity, N, [x, xs, x_pin, w, v, h], device=device)
         xh = x.numpy().astype(float)
         moved = np.sqrt(((xh - x_frame) ** 2).sum(1)) > cfg.static_move_mm * 1e-3
