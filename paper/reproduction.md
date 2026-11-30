@@ -527,3 +527,30 @@ done
 The native alias test uses only legal authored sleeve lengths and normalizes stitch-list order before checking full specification hashes. Both plain targets use the same drafting seed. The surface resolver uses neither the authored length fraction nor the native target. The optional interval editor estimates placement from the incoming cap, hem and body measurements.
 
 The independent complete-opening cohort uses ranks 641–768 from the frozen validation design order, with the same six prior-anchor exclusions as the preceding block. The initial diagnostic cohort uses ranks 513–640. Commit 883bb42 runs direct and staged edits under each of three input histories, and records all eligible designs. The separately reported surface study at 6b80ce6 selects the first compatible multi-edge opening in registration order. Supply its registration, dataset, texture, system directory and release configuration to `scripts/test_whole_opening_drape.py`. It simulates the previous editor, the connected-opening editor and an independently generated native target for repair and a subsequent 10% edit, twice. Action and damage order are supplied in this comparison. Run simulation with the native Warp environment, and use the offscreen rendering environment only for the separate depth-view evaluator.
+
+## Hidden damage, continuous design fullness and motion at sleeve joins
+
+Run these from the research checkout with the native Python environment. `study` is the independent_action12 directory defined above. The hidden-expansion roster covers ranks 897–1024 in the frozen order. To regenerate it use the same exclusions and registration command as the connected-opening block with `--reserve-block 7`. Original registration files and solver outputs are kept in the researcher's server home. Use a fresh personal output location for a replay.
+
+```bash
+hidden="$study/unknown_expansion_prior128"
+"$py" scripts/test_unknown_cap_expansion.py --registration "$hidden/registration.json" \
+  --dataset "$dataset" --out "$out/hidden_expansion"
+"$py" scripts/trace_expansion_uncertainty.py --registration "$hidden/registration.json" \
+  --dataset "$dataset" --out "$out/identification_set"
+"$py" scripts/score_continuous_fullness_edits.py --dataset "$dataset" \
+  --references "$study/references" --fields "$study/field_interior_replay" \
+  --estimates "$study/calibrated_interior_replay" --out "$out/continuous_edits"
+"$py" scripts/test_fullness_reference_spacing.py --dataset "$dataset" \
+  --references "$study/references" --fields "$study/field_interior_replay" \
+  --control "$out/continuous_edits" --out "$out/reference_spacing"
+for sub in drape transfer_1 transfer_2; do
+  input="$study/whole_opening_prior128/$sub"
+  "$py" scripts/score_opening_seam_motion.py --study "$input" --out "$out/${sub}_curves.json"
+  "$py" scripts/score_opening_seam_motion.py --study "$input" --marker-centers --out "$out/${sub}_markers.json"
+done
+```
+
+Run the motion scorers after all repair and edit repeats have finished for that design. Incomplete seam-curve coverage is recorded explicitly. Mesh marker centroids and uniformly sampled curves are separate endpoints. Hidden damage percentages and authored fullness coefficients refer to different experiments and targets.
+
+The native-reference calibration experiment scores only 1.05 and 1.15. The intermediate reference at 1.10 comes from two independent program drapes of the same design. To evaluate a midpoint produced directly by the editor instead, run `scripts/test_executable_fullness_reference.py` with the same dataset, fields and references, `--control "$out/reference_spacing"`, `--images "$study/images"`, `--candidates "$study/candidates"`, and the original nominal solver configuration, texture and system directory. Provide a fresh `--out`. With `--prepare-only` it produces the candidate specifications and sealed protocol; the normal command also runs each candidate twice and grades the two held-out coefficients.
