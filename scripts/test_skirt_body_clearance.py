@@ -76,9 +76,10 @@ def register(args):
         rows.append({"id": gid, "flat_mm": flat, "waist_mm": waist, "hem_height_mm": height, "body_section_mm": girth,
                      "hip_mm": 10 * body["hips"], "risk": girth is not None and girth > midpoint})
     selected = [r["id"] for r in rows if r["risk"]][:args.per_group]
-    selected += [r["id"] for r in rows if not r["risk"]][:args.per_group]
+    if not args.risk_only:
+        selected += [r["id"] for r in rows if not r["risk"]][:args.per_group]
     protocol = {"source": digest(Path(__file__)), "roster": digest(args.roster), "body": digest(args.body),
-                "labels": digest(args.labels), "rows": rows, "ids": selected, "per_group": args.per_group,
+                "labels": digest(args.labels), "rows": rows, "ids": selected, "per_group": args.per_group, "risk_only": args.risk_only,
                 "primary": "predict false retention of excess width if the nominal body section exceeds the midpoint of the two flat hems",
                 "policy": "rounded target tape; rank flat lengths except on flagged designs where two independently draped soft-reference cuts are used"}
     path = args.out / "protocol.json"
@@ -128,6 +129,7 @@ if __name__ == "__main__":
     for name in ("body", "labels", "dataset", "roster", "out"):
         reg.add_argument("--" + name, type=Path, required=True)
     reg.add_argument("--per-group", type=int, default=2)
+    reg.add_argument("--risk-only", action="store_true", help="Sample flagged designs only in an additional rank block")
     scorer = sub.add_parser("score")
     for name in ("registration", "targets", "library", "out"):
         scorer.add_argument("--" + name, type=Path, required=True)
