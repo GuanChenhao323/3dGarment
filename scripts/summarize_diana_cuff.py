@@ -43,6 +43,8 @@ def summarize(root):
 
 
 def plot(rows,path):
+    import matplotlib
+    matplotlib.use("pdf")
     import matplotlib.pyplot as plt
 
     fig,axes=plt.subplots(1,2,figsize=(6.6,2.55),sharex=True,sharey=True)
