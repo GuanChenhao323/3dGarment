@@ -33,7 +33,11 @@ def undo_distance(observed, record, unit, modulus):
 
 def metrics(out, target):
     ap, bp = out["pattern"], target["pattern"]
-    if ap["stitches"] != bp["stitches"] or ap["panels"].keys() != bp["panels"].keys():
+
+    def stitches(pattern):
+        return sorted(json.dumps(s, sort_keys=True) for s in pattern["stitches"])
+
+    if stitches(ap) != stitches(bp) or ap["panels"].keys() != bp["panels"].keys():
         raise ValueError("Changed stitch or panel addresses")
     a, b = load_garmentcode(out), load_garmentcode(target)
     gap = float(np.max(np.linalg.norm(samples(a) - samples(b), axis=1)))
@@ -45,6 +49,8 @@ def metrics(out, target):
         if (
             np.max(np.abs(rot)) > 1e-8
             or a.panels[name].endpoints != b.panels[name].endpoints
+            or [e.kind for e in a.panels[name].edges]
+            != [e.kind for e in b.panels[name].edges]
         ):
             raise ValueError("Changed rotation or edge addresses")
         shifts.append(
