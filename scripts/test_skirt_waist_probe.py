@@ -15,12 +15,17 @@ from score_cap_local_luminance import calibrated_scene
 from test_visible_skirt_actions import render
 
 
-def pick(refs, body):
-    mask = binary_erosion(refs["keep"][0] & refs["undo"][0], structure=np.ones((7, 7)))
+def waist_mask(shared, body):
+    mask = binary_erosion(shared, structure=np.ones((7, 7)))
     ys = np.nonzero(body)[0]
     start, stop = np.rint(ys.min() + np.array([.36, .52]) * np.ptp(ys)).astype(int)
     mask[:start] = False
     mask[stop + 1:] = False
+    return mask
+
+
+def pick(refs, body):
+    mask = waist_mask(refs["keep"][0] & refs["undo"][0], body)
     if not mask.any():
         return {}
     fields = [median_filter(refs[k][1], size=5) for k in ("keep", "undo")]
@@ -82,16 +87,29 @@ def run(a):
             refs = {k: render(camera, read(ref/k/"result.json"), v["sha256"], True) for k,v in scores["candidates"].items()}
             sites = pick(refs, body)
             rows = []
+            observed = {"keep": [], "undo": []}
             trace = read(a.targets/sid/"trace.json")["observations"]
             for obs, t in zip(scores["rows"], trace, strict=True):
                 truth, rep = obs["truth"], obs["repeat"]
                 if truth != t["truth"] or int(rep) != t["repeat"]:
                     raise ValueError("Different target observation")
                 p = a.targets/sid/truth/str(rep)/"result.json"
-                _, depth = render(camera, read(p), obs["observed"]["sha256"], True)
+                cloth, depth = render(camera, read(p), obs["observed"]["sha256"], True)
                 field = median_filter(depth,size=5)
+                observed[truth].append((cloth, depth, field))
                 rows.append({method: grade(field,sites.get(method),truth,t["supplied_joint"]) for method in ("interval","nominal")})
-            save(a.out/(sid+".json"), {"id": gid, "sites": sites, "rows": rows})
+            bounds = []
+            for keep in observed["keep"]:
+                for undo in observed["undo"]:
+                    domain = waist_mask(keep[0] & undo[0] & refs["keep"][0] & refs["undo"][0], body)
+                    if not domain.any():
+                        bounds.append(None)
+                        continue
+                    # On this shared cloth interior a midpoint reading can agree with either history
+                    # once its allowed absolute error reaches half the maximum separation.
+                    bounds.append({"pixels": int(domain.sum()), "raw_half_max_mm": float(np.max(np.abs(keep[1][domain]-undo[1][domain]))/2),
+                                   "median_half_max_mm": float(np.max(np.abs(keep[2][domain]-undo[2][domain]))/2)})
+            save(a.out/(sid+".json"), {"id": gid, "sites": sites, "rows": rows, "paired_bounds": bounds})
             all_rows.extend(rows)
         save(a.out/"summary.json", {m: {k: sum(r[m][k] for r in all_rows) for k in all_rows[0][m]} for m in all_rows[0]})
     finally:
