@@ -22,7 +22,7 @@ def jacobian(ids, gradients, n):
                       shape=(m, 3*n)).tocsr()
 
 
-def contact_step(guard, x, hessian, gradient, free):
+def contact_step(guard, x, hessian, gradient, free, inexact=False):
     import osqp
     contacts = ipctk.NormalCollisions()
     contacts.build(guard.collision_mesh, x, .002)
@@ -48,20 +48,31 @@ def contact_step(guard, x, hessian, gradient, free):
     upper = np.r_[np.full(len(limits), np.inf), np.full(count, 5.)]
     model = osqp.OSQP()
     model.setup(P=triu(hessian*1e-6, format="csc"), q=.001*gradient, A=mat, l=lower, u=upper,
-                eps_abs=1e-5, eps_rel=1e-5, max_iter=4000, time_limit=30, verbose=False)
+                eps_abs=1e-5, eps_rel=1e-5, max_iter=800 if inexact else 4000, time_limit=30, verbose=False)
     solution = model.solve(raise_error=False)
     meta = dict(qp_status=solution.info.status, qp_iterations=solution.info.iter, contacts=len(ids))
-    if solution.x is None:
+    if solution.x is None or not np.all(np.isfinite(solution.x)):
         return None, meta
     projected = mat @ solution.x
     violation = float(max(np.max(lower-projected), np.max(projected-upper), 0))
     meta["violation_mm"] = violation
+    if inexact:
+        if solution.info.status_val not in (1,2,7,8) or gradient @ solution.x >= 0:
+            return None, meta
+        # Zero is feasible. Convexity bounds the violation after scaling by t*v.
+        fraction = min(1., .0001/max(violation, 1e-25))
+        trial = fraction*solution.x
+        actual = mat @ trial
+        if max(np.max(lower-actual), np.max(actual-upper)) > .000100001:
+            raise RuntimeError("rescaled trial violates the linear acceptance tolerance")
+        meta["fraction"] = fraction
+        return .001*trial, meta
     if solution.info.status_val not in (1,2) or violation > .0001:
         return None, meta
     return .001*solution.x, meta
 
 
-def solve(mesh, pins, wrist, start, contact, use_qp=False):
+def solve(mesh, pins, wrist, start, contact, use_qp=False, inexact=False):
     cs = build_constraints(mesh, XPBDConfig(), pins)
     reps, weld = np.unique(cs.node, return_inverse=True)
     x = start[reps].copy()
@@ -111,8 +122,10 @@ def solve(mesh, pins, wrist, start, contact, use_qp=False):
         step = np.zeros_like(x)
         hessian = (j.T @ j + shift).tocsc()
         if use_qp:
-            direction, meta = contact_step(guard, x, hessian, gradient, free)
+            direction, meta = contact_step(guard, x, hessian, gradient, free, inexact)
             item.update(meta)
+            if i % 10 == 0:
+                print("step", i, "energy", val, "QP", meta["qp_status"], flush=True)
             if direction is None:
                 stop = "qp_incomplete"
                 break
@@ -146,7 +159,7 @@ def solve(mesh, pins, wrist, start, contact, use_qp=False):
     return x[weld], dict(stop=stop, history=history)
 
 
-def run(root, use_qp=False):
+def run(root, use_qp=False, inexact=False):
     calib = {}
     for spacing in (20,10):
         mesh, pins, hem = strip(spacing)
@@ -158,6 +171,8 @@ def run(root, use_qp=False):
         calib[spacing] = dict(reference_mm=ref, global_mm=drop, stop=trace["stop"])
     pilot = root/"global-equilibrium-pilot"
     out = root/"global-equilibrium-qp" if use_qp else pilot
+    if inexact:
+        out = root/"global-equilibrium-inexact"
     out.mkdir(exist_ok=True)
     (out/"calibration.json").write_text(json.dumps(calib))
     factory, pins, _, wrist = assemble(json.loads((root/"input.json").read_text()),1)
@@ -169,7 +184,7 @@ def run(root, use_qp=False):
             else:
                 assert json.loads(str(z["row"]))["outcome"] == "static"
             start = z["xyz"].astype(float)/1000
-        x, trace = solve(factory(name), pins["free"], wrist, start, True, use_qp)
+        x, trace = solve(factory(name), pins["free"], wrist, start, True, use_qp, inexact)
         np.savez_compressed(out/f"{name}.npz", xyz=1000*x, trace=json.dumps(trace))
         print(name, trace["stop"], trace["history"][-1], flush=True)
 
@@ -177,7 +192,9 @@ def run(root, use_qp=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("--contact-qp", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--contact-qp", action="store_true")
+    mode.add_argument("--inexact-qp", action="store_true")
     ipctk.set_num_threads(2)
     args = p.parse_args()
-    run(args.root, args.contact_qp)
+    run(args.root, args.contact_qp or args.inexact_qp, args.inexact_qp)
