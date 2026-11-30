@@ -1,0 +1,8 @@
+metric,checkpoint_5250,final,final_minus_5250,lo95,hi95
+recovered,63,62,-1,-5.0,2.0
+recovered_gathers,15,14,-1,-3.0,0.0
+lost,6,6,0,0.0,0.0
+flagged_intact_gathers,186,192,6,-10.0,21.0
+missed_residual_equal,4,2,-2,-6.0,0.0
+restored_exclusive,2,1,-1,-5.0,2.0
+harmed_exclusive,0,0,0,0.0,0.0
