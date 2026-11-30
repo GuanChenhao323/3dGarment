@@ -35,4 +35,10 @@ for (const [name,step] of Object.entries({source:settings[0],targetA:settings[0]
     bodyIntervals:[lengths[0],m.armholeMm-lengths[0]-lengths[1],lengths[1]]}
 }
 for (const d of Object.values(designs)) assert.deepEqual(d.bodyIntervals,designs.source.bodyIntervals)
-console.log(JSON.stringify({archive:hash(raw),settings,edit,scale,shape,designs}))
+const extra={}
+if (process.argv.includes('--bodice')) {
+  const bodice=step=>JSON.parse(draft(step).signature).filter(p=>p.part!=='diana.sleeve')
+  extra.bodice=bodice(settings[0])
+  for (const d of Object.values(designs)) assert.deepEqual(bodice(d.step),extra.bodice)
+}
+console.log(JSON.stringify({archive:hash(raw),settings,edit,scale,shape,designs,...extra}))

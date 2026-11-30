@@ -12,7 +12,7 @@ from sewable.pipeline.mesh import GarmentMesh
 from sewable.pipeline.xpbd import XPBDConfig, simulate
 
 
-def make_mesh(design, fine, placement=None):
+def make_mesh(design, fine, placement=None, crown_fraction=None):
     # The ring arc between successive notches is the corresponding native bodice interval.
     counts = np.array([8, 16, 8]) * fine
     axial = 24 * fine
@@ -21,6 +21,14 @@ def make_mesh(design, fine, placement=None):
         pts[2 + 65*i:2 + 65*(i+1):64//n][:(n if i < 2 else n+1)]
         for i, n in enumerate(counts)
     ])
+    if crown_fraction is not None:
+        n=counts[1]
+        front=int(round(n*crown_fraction))
+        assert 0 < front < n
+        u=np.r_[np.linspace(0,crown_fraction,front,endpoint=False),np.linspace(crown_fraction,1,n-front+1)]
+        crown=pts[67:132]
+        cap[counts[0]:counts[0]+n+1]=np.column_stack([
+            np.interp(u,np.linspace(0,1,len(crown)),c) for c in crown.T])
     widths = (cap[:, 0] - cap[0, 0]) / (cap[-1, 0] - cap[0, 0])
     if np.diff(widths).min() <= 0:
         raise ValueError("Cap cannot be meshed by transverse interpolation")
