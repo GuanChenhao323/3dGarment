@@ -52,7 +52,7 @@ def make_mesh(design, fine):
     return mesh, ids
 
 
-def run(data, out, fine, backend, seeds):
+def run(data, out, fine, backend, seeds, iterations):
     data_hash = hashlib.sha256(data.read_bytes()).hexdigest()
     designs = json.loads(data.read_text())["designs"]
     out.mkdir(parents=True,exist_ok=True)
@@ -61,10 +61,11 @@ def run(data, out, fine, backend, seeds):
         if dst.exists():
             with np.load(dst) as x:
                 assert (str(x["data"]), int(x["fine"]), str(x["backend"])) == (data_hash,fine,backend)
+                assert int(x.get("iterations",1)) == iterations
             continue
         mesh,ids = make_mesh(designs[name],fine)
         cfg = XPBDConfig(backend=backend, fabric="cotton",seed=seed,jitter_mm=1.,frame_cap=600,
-                         time_cap_s=180,damping=6.,static_consecutive=12,record_every=120)
+                         time_cap_s=180,damping=6.,static_consecutive=12,record_every=120,iterations=iterations)
         r = simulate(mesh,None,cfg,pinned=ids[0].tolist())
         assert np.isfinite(r.final).all()
         pin = np.max(np.linalg.norm(r.final[ids[0]]-mesh.x[ids[0]],axis=1))
@@ -72,7 +73,8 @@ def run(data, out, fine, backend, seeds):
         # Keep the realisation even when the solver reaches its cap or the side seam gapes.
         with dst.with_suffix(".partial").open("wb") as f:
             np.savez_compressed(f,xyz=r.final[ids],data=data_hash,fine=fine,backend=backend,
-                                frames=r.frames_simulated,settled=r.converged,gap=max(r.seam_alignment_max_mm))
+                                frames=r.frames_simulated,settled=r.converged,gap=max(r.seam_alignment_max_mm),
+                                iterations=iterations)
         dst.with_suffix(".partial").replace(dst)
         print(name,seed,r.frames_simulated,r.converged,round(max(r.seam_alignment_max_mm),3),flush=True)
 
@@ -108,7 +110,8 @@ if __name__ == "__main__":
     p.add_argument("out",type=Path)
     p.add_argument("--fine",type=int,choices=[1,2],default=1)
     p.add_argument("--backend",choices=["numpy","warp"],default="warp")
+    p.add_argument("--iterations",type=int,choices=[1,4],default=1)
     p.add_argument("--seeds",type=int,nargs="+",default=[101,211,307])
     args=p.parse_args()
-    run(args.input,args.out,args.fine,args.backend,args.seeds)
+    run(args.input,args.out,args.fine,args.backend,args.seeds,args.iterations)
     (args.out/"scores.json").write_text(json.dumps(score(args.out,args.seeds),indent=2))

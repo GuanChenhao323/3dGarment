@@ -456,6 +456,11 @@ def self_collision_project(x, x_start, w, cs: ConstraintSet, thickness: float):
 
 def count_self_intersections(x: np.ndarray, faces: np.ndarray, node: np.ndarray) -> int:
     """Number of mesh edges that cross a non-adjacent garment triangle (GCD's cloth–cloth count)."""
+    return len(self_intersecting_edges(x, faces, node))
+
+
+def self_intersecting_edges(x: np.ndarray, faces: np.ndarray, node: np.ndarray) -> np.ndarray:
+    """Mesh edge vertex IDs for the non-adjacent triangle crossings counted by the solver."""
     E = np.unique(np.sort(np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1), axis=0)
     p0, p1 = x[E[:, 0]], x[E[:, 1]]
     mid = 0.5 * (p0 + p1)
@@ -470,14 +475,14 @@ def count_self_intersections(x: np.ndarray, faces: np.ndarray, node: np.ndarray)
     infl = 0.5 * float((ehi - elo).max())
     ti, ei = aabb_point_pairs(lo - infl, hi + infl, mid, max(float(np.median(hi - lo + 2 * infl)), 1e-9))
     if len(ei) == 0:
-        return 0
+        return E[:0]
     Ft = faces[ti]
     ne = node[E[ei]]
     nt = node[Ft]
     share = (ne[:, :1] == nt).any(1) | (ne[:, 1:] == nt).any(1)
     ei, Ft = ei[~share], Ft[~share]
     if len(ei) == 0:
-        return 0
+        return E[:0]
     O, Dv = x[E[ei, 0]], x[E[ei, 1]] - x[E[ei, 0]]
     A, B, C = x[Ft[:, 0]], x[Ft[:, 1]], x[Ft[:, 2]]
     e1, e2 = B - A, C - A
@@ -491,7 +496,7 @@ def count_self_intersections(x: np.ndarray, faces: np.ndarray, node: np.ndarray)
     v = (Dv * qv).sum(1) * inv
     t = (e2 * qv).sum(1) * inv
     hit = okd & (u >= 0) & (v >= 0) & (u + v <= 1) & (t >= 0) & (t <= 1)
-    return int(np.unique(ei[hit]).size)
+    return E[np.unique(ei[hit])]
 
 
 # =============================================================================================
