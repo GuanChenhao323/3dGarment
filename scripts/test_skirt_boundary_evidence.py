@@ -13,7 +13,7 @@ from export_repair_spec import native_edges
 from localize_sleeve_damage import digest
 from register_cap_placement_prior import next_roster
 from resolve_sleeve_from_drape import save
-from sewable.core.pattern import load_garmentcode
+from sewable.core.pattern import load_garmentcode, panel_point_3d
 
 
 def interfaces(pattern):
@@ -51,8 +51,11 @@ def open_length(pattern):
     return sum(e.length() for n,p in pattern.panels.items() for i,e in enumerate(p.edges) if (n,i) not in sewn)
 
 
-def mesh_boundary(mesh):
+def mesh_boundary(mesh, weld_exact=False):
     vertices, faces = mesh
+    if weld_exact:
+        vertices, index = np.unique(vertices, axis=0, return_inverse=True)
+        faces = index[faces]
     edges = np.sort(np.concatenate([faces[:, [0,1]], faces[:, [1,2]], faces[:, [2,0]]]), axis=1)
     unique, counts = np.unique(edges, axis=0, return_counts=True)
     boundary = unique[counts==1]
@@ -61,26 +64,44 @@ def mesh_boundary(mesh):
     return float(np.linalg.norm(vertices[boundary[:,0]] - vertices[boundary[:,1]], axis=1).sum())
 
 
-def grade(spec, target, links):
+def grade(spec, target, links, canonical=False):
     cut = load_garmentcode(spec)
     upper = max(v["upper_mm"] for v in panel_bounds(cut, target).values())
+    local_upper = upper
+    assembly = 0.
+    if canonical:
+        measured = cut.copy()
+        for n,(s,_) in links.items():
+            # Register only the translation of the local CAD origin, using the waist midpoint.
+            a,b = cut.edge(s),target.edge(s)
+            delta = (b.start+b.end-a.start-a.end)/2
+            measured.panels[n].vertices += delta
+            measured.panels[n].sync_edges()
+            x,y = cut.panels[n],target.panels[n]
+            assembly = max(assembly,max(np.linalg.norm(panel_point_3d(x,p)-panel_point_3d(y,q))
+                                        for p,q in zip(x.vertices,y.vertices,strict=True)))
+        upper = max(v["upper_mm"] for v in panel_bounds(measured,target).values())
     caps = {frozenset(pair) for pair in links.values()}
     guards = [s for s in target.stitches if frozenset((s.a,s.b)) not in caps and
               abs(target.edge(s.a).length()-target.edge(s.b).length()) <= 3.]
     lost = sum(abs(cut.edge(s.a).length()-cut.edge(s.b).length()) > 3. for s in guards)
     waist = max(abs(cut.edge(s).length()-target.edge(s).length()) for s,_ in links.values())
-    return {"outline_upper_mm": upper, "waist_error_mm": waist, "lost_joins": lost,
-            "pass": bool(upper <= 3. and waist <= 3. and not lost)}
+    result = {"outline_upper_mm": upper, "waist_error_mm": waist, "lost_joins": lost,
+              "pass": bool(upper <= 3. and waist <= 3. and not lost)}
+    if canonical:
+        result.update(unregistered_mm=local_upper,skirt_rest_assembly_mm=assembly)
+    return result
 
 
-def case(gid, folder):
+def case(gid, folder, canonical=False):
     sid = folder.name
     path = folder / (sid + "_specification.json")
     source = read(path)
     raw = load_garmentcode(source)
     links = interfaces(raw)
     release = folder / (sid + "_sim.ply")
-    observed = mesh_boundary(read_surface(release, 10))
+    mesh = read_surface(release, 10)
+    observed = mesh_boundary(mesh, canonical)
     target_edit = load_garmentcode(native_spec(gid, folder, None, skirt_multiplier=1.1))
     same = load_garmentcode(native_spec(gid, folder, None))
     rows = {}
@@ -92,16 +113,17 @@ def case(gid, folder):
             q = load_garmentcode(spec)
             lengths[arm] = open_length(q)
             mismatch[arm] = sum(abs(q.edge(s).length()-q.edge(t).length()) for s,t in links.values())
-            results = actions[arm] = {"repair": grade(spec, raw, links)}
+            results = actions[arm] = {"repair": grade(spec, raw, links, canonical)}
             for mode in ("sides", "uniform", "waist_only"):
                 edited = native_edges(spec, change_width(q, links, 1.1, mode))[0]
-                results[mode] = grade(edited, target_edit, links)
+                results[mode] = grade(edited, target_edit, links, canonical)
         choices = {"keep": "keep", "nearest_equal": min(mismatch, key=mismatch.get),
                    "boundary": min(lengths, key=lambda arm: abs(lengths[arm]-observed)) if observed is not None else None,
                    "supplied": "keep" if condition == "intact" else "undo"}
         rows[condition] = {"actions": actions, "flat_boundary_mm": lengths, "choices": choices,
                            "truth": choices["supplied"]}
     return {"id": gid, "source": digest(path), "release": digest(release), "observed_boundary_mm": observed,
+            "raw_boundary_mm": mesh_boundary(mesh),
             "unchanged_redraft_mm": max(v["lower_mm"] for v in panel_bounds(raw, same).values()), "rows": rows}
 
 
@@ -110,6 +132,7 @@ if __name__ == "__main__":
     for name in ("dataset", "source", "frozen", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--block", type=int, required=True)
+    parser.add_argument("--canonical",action="store_true",help="Weld coincident release vertices and register the skirt waist midpoint for flat shape comparisons")
     args = parser.parse_args()
     ids = [s.split(":")[0] for s in next_roster(read(args.source), args.frozen, args.block)]
     if len(ids) != 128 or len(set(ids)) != 128:
@@ -131,7 +154,7 @@ if __name__ == "__main__":
         if interfaces(raw):
             chosen.append(gid)
     save(args.out / "protocol.json", {"source": digest(Path(__file__)), "order": digest(args.frozen), "block": args.block,
-         "screened": len(ids), "ids": chosen, "out_of_range_edit": unsupported_edit,
+         "screened": len(ids), "ids": chosen, "out_of_range_edit": unsupported_edit, "canonical": args.canonical,
          "eligibility": "declared gathered Skirt2 attached to waistband with two straight waist interfaces and line-only skirt sides; legal 10% increase",
          "conditions": "released original; extra bilateral 20% waist width shifted down both sides while holding flare constant",
          "observation": "sum of all topological boundary edge lengths on the same released mesh, unlabelled, matched body",
@@ -141,7 +164,7 @@ if __name__ == "__main__":
     for gid in chosen:
         dest = args.out / (gid.split("__")[-1] + ".json")
         if not dest.exists():
-            save(dest, case(gid, args.dataset.joinpath(*gid.split("__"))))
+            save(dest, case(gid, args.dataset.joinpath(*gid.split("__")), args.canonical))
         donors.append(read(dest))
     summary = {}
     for rule in ("keep", "nearest_equal", "boundary", "supplied"):
