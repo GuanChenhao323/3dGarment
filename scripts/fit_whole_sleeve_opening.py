@@ -1,0 +1,101 @@
+"""Redraft a connected sleeve opening, including pieces stitched across the shoulder."""
+
+from collections import Counter
+
+import numpy as np
+from anchor_cap_repairs import cuff_depth
+
+
+def opening(raw, name, torso, arm):
+    panel = raw.panels[name]
+    partners = {s[1]: t for stitch in raw.stitches for s,t in ((stitch.a,stitch.b),(stitch.b,stitch.a))
+                if s[0]==name}
+    edges = [i for i,t in partners.items() if t[0] in torso]
+    used = Counter(v for i in edges for v in panel.endpoints[i])
+    ends = [v for v,n in used.items() if n==1]
+    if (len(ends)!=2 or len(used)!=len(edges)+1 or any(n>2 for n in used.values()) or
+            any(e.kind!="line" for j,e in enumerate(panel.edges) if j not in edges)):
+        return None
+    hems = [j for j,(a,b) in enumerate(panel.endpoints) if a not in used and b not in used
+            and abs(panel.vertices[a,0]-panel.vertices[b,0])<1e-6
+            and abs(panel.vertices[a,1]-panel.vertices[b,1])>1e-5]
+    if len(hems)!=1:
+        return None
+    hem = hems[0]
+    hem_vertices = set(panel.endpoints[hem])
+    origin = panel.vertices[panel.endpoints[hem][0],0]
+    near,top = sorted(ends,key=lambda k:abs(panel.vertices[k,0]-origin))
+    xy = panel.vertices
+    if (xy[near,0]-origin)*(xy[top,0]-origin)<=0:
+        return None
+    span = abs(xy[top,0]-xy[near,0])
+    reach = abs(xy[near,0]-origin)
+    if reach<50-1e-4 or arm<=span:
+        return None
+    # Walk from the cap to the hem on the shoulder side, including a standing-shoulder ledge.
+    ledge = []
+    visited = set(used)
+    v = top
+    while v not in hem_vertices:
+        next_vertices = [t for i,ends_i in enumerate(panel.endpoints) if i not in edges and v in ends_i
+                         for t in ends_i if t not in visited]
+        if len(next_vertices)!=1:
+            return None
+        v = next_vertices[0]
+        visited.add(v)
+        if v not in hem_vertices:
+            ledge.append(v)
+    if len(set(used)|set(ledge)|hem_vertices)!=len(xy):
+        return None
+    allowance = cuff_depth(raw,partners[hem],{name},True) if hem in partners else 0.
+    k = (reach+allowance)/(arm-span)
+    return dict(edges=edges,partners=partners,vertices=list(used),top=top,near=near,
+                ledge=ledge,hem_x=origin,span=span,allowance=allowance,clamped=reach<=50+1e-4,
+                fraction=k,sign=np.sign(xy[near,0]-origin))
+
+
+def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False):
+    """Use unchanged paper and stitch topology. Fall back per unsupported panel."""
+    torso = {t[0] for s,t in caps}
+    fits = {s[0]:opening(raw,s[0],torso,arm) for s,t in caps}
+    result = fallback.copy()
+    details = {}
+    for name,fit in fits.items():
+        if fit is None:
+            continue
+        original = raw.panels[name]
+        dest = result.panels[name]
+        length = sum(original.edges[i].length() for i in fit["edges"])
+        target = sum(raw.edge(fit["partners"][i]).length() for i in fit["edges"]) if plain else length
+        if length<=1e-6 or target<=1e-6:
+            continue
+        scale = factor*target/length
+        available = arm-scale*fit["span"]
+        low = 0. if fit["clamped"] else fit["fraction"]
+        high = fit["fraction"]
+        # A joined front or back with an observable length can resolve a clamped half.
+        if fit["clamped"]:
+            for peer in {t[0] for t in fit["partners"].values()}:
+                other = fits.get(peer)
+                if other and not other["clamped"] and other["fraction"]<=high+1e-6:
+                    low = high = min(high,other["fraction"])
+                    break
+        lower,upper = sorted(max(50.,v*available-fit["allowance"]) for v in (low,high))
+        reach = lower if keep_floor and fit["clamped"] else (lower+upper)/2
+        near,top = fit["near"],fit["top"]
+        xy = original.vertices
+        # Fix the top height and the inferred longitudinal position of the near endpoint.
+        shift = np.array([fit["hem_x"]+fit["sign"]*reach-scale*xy[near,0],
+                          (1-scale)*xy[top,1]])
+        dest.vertices[:] = xy
+        vertices = fit["vertices"]
+        dest.vertices[vertices] = scale*xy[vertices]+shift
+        if fit["ledge"]:
+            dest.vertices[fit["ledge"]] += dest.vertices[top]-xy[top]
+        for i in fit["edges"]:
+            for j,pt in enumerate(original.edges[i].pts[1:-1],1):
+                dest.edges[i].pts[j] = scale*pt+shift
+        dest.sync_edges()
+        details[name] = dict(edges=len(fit["edges"]),ledge=len(fit["ledge"]),clamped=fit["clamped"],
+                             interval_mm=[lower,upper])
+    return result,details

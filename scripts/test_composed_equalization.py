@@ -9,6 +9,7 @@ from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
 from export_repair_spec import NonrepresentableBezier, native_edges
 from fit_sleeve_length_interval import choose_equalization_order, fit_length_interval
+from fit_whole_sleeve_opening import whole_openings
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_cap_placement_evidence import native_draft
@@ -84,6 +85,12 @@ def case(a,gid,owner):
                 if bounds:
                     spec = native_edges(spec,cut)[0]
                     cut = load_garmentcode(spec)
+            if a.whole_opening:
+                cut,parts = whole_openings(load_garmentcode(sources[k]),cut,caps,arm,keep_floor=a.whole_opening=="floor")
+                row.setdefault("whole_opening",{})[k] = parts
+                if parts:
+                    spec = native_edges(spec,cut)[0]
+                    cut = load_garmentcode(spec)
             delta = np.linalg.norm(samples(cut)-target,axis=1)
             err = measure(spec,plain,1.)
             choices[k] = dict(err, upper_bound_pass=bool(err["cap_and_joins"] and delta.max()<=3),
@@ -111,6 +118,8 @@ def run(a):
     record_json(a.out/"protocol.json", {"source":digest(Path(__file__)), "development":ids, "independent":hold,
                 "length_interval":digest(Path(__file__).with_name("fit_sleeve_length_interval.py")) if a.length_interval else None,
                 "source_order":a.source_order,
+                "whole_opening":a.whole_opening,
+                "opening_source":digest(Path(__file__).with_name("fit_whole_sleeve_opening.py")) if a.whole_opening else None,
                 "incoming":"same-seed authored-factor redraft" if a.paired_redraft else "original release",
                 "registration":digest(a.registration), "primary":"both affected cuts pass native cap and guard checks and all sampled boundaries are within 3mm of the independently redrafted plain garment",
                 "controls":"clean gather without added damage; direct only, staged only, two flat selectors and per-input best candidate"})
@@ -154,4 +163,5 @@ if __name__=="__main__":
     p.add_argument("--paired-redraft",action="store_true")
     p.add_argument("--length-interval",action="store_true",help="Use the bounded sleeve-length construction on compatible uncuffed panels.")
     p.add_argument("--source-order",action="store_true",help="Choose the edit order that yields the most consistent intermediate gathered cut.")
+    p.add_argument("--whole-opening",choices=("midpoint","floor"),help="Redraft the entire connected cap to the body, including cross-shoulder seams.")
     run(p.parse_args())
