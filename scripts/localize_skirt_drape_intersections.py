@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 import igl
+import numpy as np
 from igl.copyleft.cgal import remesh_self_intersections
 
 from edit_matched_cap_intents import read
@@ -26,8 +27,15 @@ def inspect(record):
         return names.pop() if len(names)==1 else "unresolved"
     for a,b in pairs:
         groups[" / ".join(sorted((panel(a),panel(b))))] += 1
+    skirt = np.array([label.startswith("skirt_") for label in labels])
+    skirt_faces = faces[skirt[faces].any(axis=1)]
+    vertical_gap = None
+    if len(pairs) and len(skirt_faces):
+        # The native OBJ coordinates are in cm. Compare whole suspect triangles, not centroids.
+        vertical_gap = 10 * float(vertices[faces[pairs].ravel(),1].min()-vertices[skirt_faces.ravel(),1].max())
     return {"mesh": digest(mesh), "native_self_count": drape["self_collisions"],
-            "native_body_count": drape["body_collisions"], "triangle_pairs": len(pairs), "by_panel": dict(groups)}
+            "native_body_count": drape["body_collisions"], "triangle_pairs": len(pairs), "by_panel": dict(groups),
+            "gap_above_skirt_labelled_faces_mm": vertical_gap}
 
 
 if __name__ == "__main__":

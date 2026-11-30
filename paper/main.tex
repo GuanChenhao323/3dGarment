@@ -364,11 +364,32 @@ After developing the measurement on three blocks, we evaluated the next two bloc
 
 The three unsuccessful native edits had the same maximum outline deviations when the original program was rerun without editing (24.24, 8.91, and 19.02\,mm). All three recovered the requested waist lengths and preserved the guarded joins. Only two of the eleven edited skirts matched the program's initial three-dimensional panel placement within 3\,mm.
 
-We next hid the added width. With flare fixed, a change in total waist width produces the same absolute change in flat hem length. We calibrated the observed-to-flat length ratio on fifteen earlier garments and retained the input when the inferred excess fell within the largest calibration residual (39.26\,mm). On the eleven previously inspected designs, the calibrated method and the supplied-width control each passed 40/55 queries spanning 0, 5, 10, 17 and 27\% extra width. On two outcome-unseen blocks with eight additional eligible garments, the corresponding counts were 27/40 and 35/40. The calibrated rule preserved all eight intact cuts and chose removal on 29/32 damaged queries. It passed both CAD tasks on five of eight at each nonzero severity. Continuous correction without calibration passed 25/40.
+We next hid the added width. With flare fixed, a change in total waist width produces the same absolute change in flat hem length. We calibrated the observed-to-flat length ratio on fifteen earlier garments and retained the input when the inferred excess fell within the largest calibration residual (39.26\,mm). On the eleven previously inspected designs, the calibrated method and the supplied-width control each passed 40/55 queries spanning 0, 5, 10, 17 and 27\% extra width. Table~\ref{tab:skirtwidth} reports two outcome-unseen blocks. The calibrated rule preserved all eight intact cuts and chose removal on 29/32 damaged queries. On one design, the simulated hem exceeded the flat length by 80.38\,mm, masking the two smallest faults. On another, an excess of only 10.37\,mm sufficed to leave a 5.11\,mm waist error after repair.
+
+\begin{table}[t]
+\centering
+\caption{Hidden skirt width on eight held-out designs. Each cell counts designs with the correct action and joint repair/edit success. The same eight designs contribute to every column.}
+\label{tab:skirtwidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Added width & 0\% & 5\% & 10\% & 17\% & 27\% & Total\\
+\midrule
+Keep cut & 7 & 0 & 0 & 0 & 0 & 7\\
+Match waistband & 2 & 0 & 0 & 0 & 0 & 2\\
+Use hem difference & 5 & 5 & 5 & 5 & 5 & 25\\
+Calibrated hem & 7 & 5 & 5 & 5 & 5 & 27\\
+Supplied width & 7 & 7 & 7 & 7 & 7 & 35\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Finally we froze an identical 1.20 cut for each of two pilot garments, and supplied either an independent 1.20 gathered drape or a 1.00 drape from before a 20\% fault. Widening the plain source recovered the gathered paper to within 0.001\,mm after flat registration, with identical stitch pairs and 3.94\,mm of initial placement discrepancy. The balanced opposite histories give any fixed paper-only decision at most four of eight trials across two repeats per target. Comparing simulated hem length directly with the two flat candidates selected the correct action and passed both CAD tasks on six. Both failures occurred on the same plain target: its 843.34\,mm flat hem measured 1011.56 and 1011.55\,mm after simulation, close to the gathered candidate's 1012.01\,mm flat hem. Both runs reached the solver's static criterion with zero reported body or self collisions. This example isolates a systematic flat-to-draped measurement error across repeats.
 
 We then simulated the executable keep and undo cuts once each per garment, separately from all target observations. On the failed plain case their draped hems measured 1048.95 and 1011.04\,mm. Using these candidate measurements in place of flat lengths recovered both failed observations, for eight of eight joint passes on the two pilot garments. Registered hem height alone gave the same result. No candidate mesh matched a target mesh by file hash. We chose this comparison after inspecting the pilot failure.
+
+A study of three physically sewn half-circle skirts reports differences of $+2$, $-7$, and $-13$\,cm between virtual and scanned perimeters at the hem-level cross section~\cite{physicalskirts}. A horizontal section and a material boundary arc measure different quantities. To test sensitivity in our own metric, we bounded the error in target boundary length and the vertical registration offset, keeping both candidate predictions fixed. For Euclidean scoring the difference in squared distances is affine in the observation, so checking the corners certifies the whole error rectangle. In the pilot, length alone retained four of eight joint passes against arbitrary errors of up to 2\%. Length and height together retained all eight at 2\% and 10\,mm, and four at 5\% and 10\,mm. These are controlled perturbations of simulated measurements.
+
+On the first two registered designs of the next block, targets and executable references were simulated separately again. The flat hem and the three candidate-drape rules each passed all eight observations. The combined rule remained correct at 5\% length and 10\,mm height uncertainty. Independent candidate simulations therefore added no nominal passes on this replication. Requiring static targets and a static candidate library, all with zero native body and self intersections, retained six of eight pilot observations and four of eight replication observations. On one replication garment a separate triangle-pair detector found intersections in all four targets and both simulated candidates. Of 168 intersecting triangle pairs, 164 had at least one collar-labelled face and four had neither face resolved. The lowest vertex of any intersecting triangle lay at least 200\,mm above the highest triangle incident to a skirt-labelled vertex in its respective mesh. The garment still failed whole-assembly validation.
 
 \section{Which evidence do sewing notches supply?}
 FreeSewing's Diana instructions place intentional sleeve ease between two printed notches~\cite{diana}. We tested a fault that preserves the entire sleeve-cap length. We added 6 or 12\,mm between an underarm and its notch and removed the same amount from the crown. Both notch endpoints stayed fixed. The bounded deformation admitted 26 of 48 combinations on ten native drafts. On each we tested the original and damaged cut, then edited the requested ease by two percentage points within the design's supported range.
@@ -407,5 +428,6 @@ The same physical study also constrains continuous amount estimation. Within eac
 \bibitem{true} A. Rodr\'iguez and G. Cirio. \href{https://gabrielcirio.gitlab.io/projects/trueseams/trueseams.html}{True Seams: Modeling Seams in Digital Garments}. ACM Transactions on Graphics, 2022.
 \bibitem{muslin} H. Lee, S. Park and Y. Lee. \href{https://doi.org/10.1186/s40691-023-00364-6}{Quantitative analysis of 3D seam shape according to easing conditions for efficient sewing using muslin}. Fashion and Textiles, 2023.
 \bibitem{diana} FreeSewing contributors. \href{https://freesewing.eu/docs/designs/diana/instructions/}{Diana draped top: attaching the sleeves}. Release 4.10.2.
+\bibitem{physicalskirts} E. Lapkovska and I. Dabolina. \href{https://doi.org/10.17770/sie2018vol1.3187}{An Investigation on the Virtual Prototyping Validity: Simulation of Garment Drape}. Society, Integration, Education, 2018.
 \end{thebibliography}
 \end{document}
