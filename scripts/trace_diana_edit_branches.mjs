@@ -11,7 +11,7 @@ registerHooks({ load(url, context, nextLoad) {
   if (!url.endsWith('/library/src/sleeve/index.mjs')) return mod
   const source = Buffer.from(mod.source).toString()
   assert.equal(createHash('sha256').update(source).digest('hex'), libraryHash)
-  const needle = 'delta = sleevecapDelta(store)\n'
+  const needle = '\n      delta = sleevecapDelta(store)\n'
   assert.equal(source.split(needle).length, 2)
   const log = "globalThis.dianaEaseIteration(store.pget('sleevecapLength'), store.pget('frontArmholeLength', 250) + store.pget('backArmholeLength', 250), store.pget('sleevecapTarget'))"
   return { ...mod, source: source.replace(needle, needle + '      ' + log + '\n') }
