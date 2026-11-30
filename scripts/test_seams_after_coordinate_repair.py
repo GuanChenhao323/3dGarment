@@ -20,16 +20,19 @@ from test_vertex_check_records import blocks, correct_imported_vertices
 from sewable.gen.schema import text_to_pattern
 
 
-def coordinate_first(source, received):
+def coordinate_mode(received):
     nblocks = len(blocks(received.panels, False))
-    mode = choose(
+    return choose(
         {
             "untouched": {"bits": 0, "stitches": len(received.stitches)},
             "global2": {"bits": 20 * nblocks},
             "global3": {"bits": 30 * nblocks},
         }
     )
-    out, changed, bits, _ = correct_imported_vertices(source, received, mode)
+
+
+def coordinate_first(source, received):
+    out, changed, bits, _ = correct_imported_vertices(source, received, coordinate_mode(received))
     return out, changed, bits
 
 

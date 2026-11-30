@@ -23,11 +23,14 @@ def indicators(clean, damaged):
     order, rest = divmod(bits, 10 * len(groups))
     if rest or order not in (0, 2, 3):
         raise ValueError("Unrecognized coordinate record")
-    unresolved = 0
-    for refs in groups if order else []:
-        stored = checks(coords(source, refs), order)
-        unresolved += int(not np.array_equal(stored, checks(coords(mid, refs), order)))
+    stored = [checks(coords(source, refs), order) for refs in groups] if order else []
     marks = save_panel_marks(json.loads(clean["geometry_text"]))
+    return receipt_signals(mid, marks, groups, stored, order), bits, len(marks)
+
+
+def receipt_signals(mid, marks, groups, stored, order):
+    unresolved = sum(not np.array_equal(record, checks(coords(mid, refs), order))
+                     for refs, record in zip(groups if order else [], stored, strict=True))
     failed = 0
     for n, marked in marks.items():
         if marked:
@@ -38,11 +41,7 @@ def indicators(clean, damaged):
             failed += int(not is_rectangle(p.vertices[seq]))
     parity = bool(order and unresolved == len(groups))
     shape = failed >= 2 and failed == sum(marks.values())
-    return (
-        dict(checks=parity, rectangles=shape, either=parity or shape),
-        bits,
-        len(marks),
-    )
+    return dict(checks=parity, rectangles=shape, either=parity or shape)
 
 
 def run(root, study, single, four, out):
