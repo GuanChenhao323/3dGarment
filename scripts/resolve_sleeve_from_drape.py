@@ -106,13 +106,14 @@ def gather_candidates(source, arm, precision, staged=False):
     return result
 
 
-def construction_outputs(specs, choice, arm, factor):
+def construction_outputs(specs, choice, arm, factor, preserve_admissible=False):
     """Use the draped choice for intent and the intermediate gather to place an uncuffed sleeve."""
     prior = {"direct": load_garmentcode(specs["keep"]), "staged": load_garmentcode(specs["reduce"])}
     caps = list(cap_edges(canonical(prior["direct"])).values())
     scores = {}
     if choice in ("repair", "staged"):
-        order,scores = choose_equalization_order(prior,caps,arm)
+        ranked,preserved,scores = choose_equalization_order(prior,caps,arm)
+        order = preserved if preserve_admissible else ranked
         action = "repair" if order=="direct" else "staged"
         base = prior[order]
     else:
@@ -154,6 +155,9 @@ def run(a):
     precision = getattr(a, "cad_precision", None) or ("native" if three else "printed")
     staged = getattr(a,"staged_equality",False)
     construction = getattr(a,"construction_editor",False)
+    preserve = getattr(a,"preserve_admissible",False)
+    if preserve and not construction:
+        raise ValueError("Preserving an admissible predecessor requires the construction editor")
     if construction and not (three and staged and precision=="native"):
         raise ValueError("The construction editor requires native four-candidate inference")
     specs = gather_candidates(source, arm, precision, staged) if three else candidates(source)[0]
@@ -204,10 +208,12 @@ def run(a):
     if construction:
         identity["construction_editor"] = True
         result["construction_editor"] = True
+        if preserve:
+            identity["preserve_admissible"] = result["preserve_admissible"] = True
     save(a.out / "input.json", identity)
     if choice is not None:
         if construction:
-            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor)
+            repaired, edited, details = construction_outputs(specs,choice,arm,a.edit_factor,preserve)
             result.update(details)
         elif three:
             repaired = specs[choice]
@@ -235,6 +241,8 @@ if __name__ == "__main__":
                         help="Also simulate removing the added fullness before matching the armhole.")
     parser.add_argument("--construction-editor", action="store_true",
                         help="Use the preceding gathered cut to select and place the equal-length CAD edit.")
+    parser.add_argument("--preserve-admissible",action="store_true",
+                        help="Keep the observed predecessor when all four simple sleeves admit the draft.")
     parser.add_argument("--cad-precision", choices=("printed","native"),
                         help="Apply the selected action to printed coordinates or to the original native cut.")
     args = parser.parse_args()

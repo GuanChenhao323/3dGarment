@@ -96,7 +96,7 @@ def case(a,gid,owner):
             row["seam_guide"] = min(choices,key=lambda k:(round(choices[k]["seams"],8),round(choices[k]["guides"],8)))
             if a.source_order:
                 prior = {k:load_garmentcode(sources[k]) for k in choices}
-                row["source_order"], row["source_scores"] = choose_equalization_order(prior,caps,arm)
+                row["source_order"], row["preserve_admissible"], row["source_scores"] = choose_equalization_order(prior,caps,arm)
     return result
 
 
@@ -127,7 +127,7 @@ def run(a):
                 raise ValueError("Different stored donor")
             methods = ["direct","staged","guide_seam","seam_guide","best"]
             if a.source_order:
-                methods.append("source_order")
+                methods.extend(("source_order","preserve_admissible"))
             for method in methods:
                 v=totals.setdefault(method,dict.fromkeys(("clean","mid","upper","both_faults","all"),0))
                 passed={}

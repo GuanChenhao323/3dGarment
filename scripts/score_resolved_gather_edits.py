@@ -23,7 +23,7 @@ def peak(displacement):
     return float(np.linalg.norm(displacement, axis=1).max())
 
 
-def replay_construction(folder, source, gid, summary, prior, dest):
+def replay_construction(folder, source, gid, summary, prior, dest, preserve):
     sid = gid.split("__")[-1]
     for key,row in summary["rows"].items():
         if not row.get("action") or row.get("duplicate"):
@@ -41,6 +41,7 @@ def replay_construction(folder, source, gid, summary, prior, dest):
             args = SimpleNamespace(pattern=pattern, body_measurements=source/(sid+"_body_measurements.yaml"),
                                    points_mm=points,work=work,out=dest/"queries"/key,edit_factor=1.1,
                                    staged_equality=True,construction_editor=True,action_set="gather-and-error")
+            args.preserve_admissible = preserve
             for k in ("keep","reduce","repair","staged"):
                 lib = folder if k=="staged" else history
                 setattr(args,k+"_simulation",lib/"candidates"/condition/repeat/k/"simulation/result.json")
@@ -110,7 +111,10 @@ if __name__ == "__main__":
     for key in ("study", "dataset", "out"):
         parser.add_argument("--" + key, required=True, type=Path)
     parser.add_argument("--construction-from",type=Path,help="Replay the four-action study using its preceding three-action simulation library.")
+    parser.add_argument("--preserve-admissible",action="store_true")
     args = parser.parse_args()
+    if args.preserve_admissible and not args.construction_from:
+        parser.error("--preserve-admissible requires --construction-from")
     registration = read(args.study / "protocol.json")
     gid = registration["pilot"]
     args.out.mkdir(parents=True, exist_ok=True)
@@ -119,7 +123,7 @@ if __name__ == "__main__":
         if registration["reuse"] != digest(args.construction_from/"protocol.json"):
             raise ValueError("Different three-action study")
         replay_construction(folder,args.dataset.joinpath(*gid.split("__")),gid,read(folder/"summary.json"),
-                            args.construction_from,args.out)
+                            args.construction_from,args.out,args.preserve_admissible)
     result = grade(folder, gid, args.dataset,args.out if args.construction_from else None)
     record_json(args.out / "summary.json", dict(result, study=digest(args.study / "protocol.json"),
                 scorer=digest(Path(__file__)), draft_source=digest(Path(__file__).with_name("estimate_cap_fullness_from_surface.py"))))

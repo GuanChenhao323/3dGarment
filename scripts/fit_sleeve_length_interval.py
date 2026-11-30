@@ -74,4 +74,6 @@ def choose_equalization_order(predecessors, caps, arm):
         admissible = sum(panel_measurement(raw,s,arm) is not None for s,t in caps)
         residual = costs(raw,caps)
         scores[action] = [-admissible, round(residual["guides"],8), round(residual["seams"],8)]
-    return min(scores, key=lambda k:(scores[k], k!="direct")), scores
+    ranked = min(scores, key=lambda k:(scores[k], k!="direct"))
+    preserved = "direct" if scores.get("direct", [0])[0] == -len(caps) else ranked
+    return ranked, preserved, scores

@@ -96,6 +96,10 @@ def run(a):
             protocol["contrast"] = "distal endpoint candidate versus unchanged guide-then-seam selector; paired gains and losses"
         if a.reserve_block == 3:
             protocol["contrast"] = "retained near-uniform cubic controls versus distal and landmark/seam baseline on all donors"
+        if a.reserve_block == 4:
+            protocol.update(primary="all three histories pass native plain geometry, cap and protected joins",
+                            contrast="preserve an admissible gathered predecessor versus ranking it by guides and joins",
+                            secondary="native length-parameter aliases before the plain edit, using multipliers 0.8, 1, 1.05")
     record_json(a.out, protocol)
 
 
@@ -105,5 +109,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--exclude", required=True, nargs="+", type=Path)
     parser.add_argument("--reserve-validation", type=Path)
-    parser.add_argument("--reserve-block", type=int, choices=(1,2,3), default=1)
+    parser.add_argument("--reserve-block", type=int, choices=(1,2,3,4), default=1)
     run(parser.parse_args())
