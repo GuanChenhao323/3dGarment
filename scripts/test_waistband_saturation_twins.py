@@ -121,6 +121,28 @@ def faults(spec, body=None):
             yield "darts", dart_cut
 
 
+def change_split_positions(cut, alternate):
+    modified = deepcopy(cut)
+    for name in sorted(BANDS):
+        p = modified["pattern"]["panels"][name]
+        q = alternate["pattern"]["panels"][name]
+        ordered = []
+        for panel in (p, q):
+            xy = np.asarray(panel["vertices"])
+            ids = np.flatnonzero(abs(xy[:, 1] - xy[:, 1].min()) < 1e-6)
+            ordered.append(ids[np.argsort(xy[ids, 0])])
+        left, right = ordered
+        if len(left) != len(right):
+            return None
+        xx = np.asarray(q["vertices"])[right, 0]
+        xx = (xx - xx[0]) / (xx[-1] - xx[0])
+        start = p["vertices"][left[0]][0]
+        span = p["vertices"][left[-1]][0] - start
+        for i, fraction in zip(left[1:-1], xx[1:-1]):
+            p["vertices"][i][0] = start + span * fraction
+    return modified
+
+
 def grade(actual, goal):
     a, b = map(load_garmentcode, (actual, goal))
 
@@ -234,9 +256,15 @@ def run(args):
                     raise ValueError("Matched upper waistband widths differ")
                 counts["matched_" + avatar] += 1
                 for margin, cut in cuts.items():
-                    for fault, receipt in faults(
-                        cut, body if args.independent else None
-                    ):
+                    receipts = list(
+                        faults(cut, body if args.independent or args.splits else None)
+                    )
+                    if args.splits:
+                        # Swap split positions with the opposite history; preserve corners and incidences.
+                        swapped = change_split_positions(cut, cuts[16 - margin])
+                        if swapped is not None:
+                            receipts.append(("swapped_splits", swapped))
+                    for fault, receipt in receipts:
                         for delta in (-10, 10):
                             arms = (
                                 (
@@ -251,6 +279,8 @@ def run(args):
                                 if args.independent
                                 else ("band", "four", "three")
                             )
+                            if args.splits:
+                                arms = ("band", "splits", "median", "consensus")
                             for arm in arms:
                                 action = fit_edit(
                                     receipt,
@@ -266,6 +296,7 @@ def run(args):
                                         "mean",
                                         "median",
                                         "consensus",
+                                        "splits",
                                     )
                                     else None,
                                 )
@@ -311,6 +342,8 @@ def run(args):
                 arm=arm,
                 designs=len(vs),
                 band_exact=sum(r["band_exact"] for r in vs),
+                band_within_point_one_mm=sum(r["band_mm"] <= 0.1 for r in vs),
+                band_within_three_mm=sum(r["band_mm"] <= 3 for r in vs),
                 whole_exact=sum(r["whole_exact"] for r in vs),
                 band_mm=np.mean([r["band_mm"] for r in vs]),
                 outline_mm=np.mean([r["outline_mm"] for r in vs]),
@@ -336,6 +369,7 @@ def run(args):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--independent", action="store_true")
+    cli.add_argument("--splits", action="store_true")
     for name in ("roster", "dataset", "out"):
         cli.add_argument(name, type=Path)
     run(cli.parse_args())

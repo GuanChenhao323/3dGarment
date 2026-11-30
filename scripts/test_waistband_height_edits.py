@@ -136,7 +136,40 @@ def opening_and_dart_depths(pattern, body):
     return from_opening, from_darts
 
 
+def split_level(spec, body):
+    """Invert the graded dart spacing recorded by the band's collinear lower vertices."""
+    depths = []
+    heights = []
+    unit = 1000 / spec["properties"]["units_in_meter"]
+    for name in sorted(BANDS):
+        xy = np.asarray(spec["pattern"]["panels"][name]["vertices"]) * unit
+        heights.append(np.ptp(xy[:, 1]))
+        xs = np.sort(xy[abs(xy[:, 1] - np.min(xy[:, 1])) < 1e-5, 0])
+        back = name == "wb_back"
+        offsets = np.array([-1.25, -0.75, 0.75, 1.25] if back else [-1.0, 1.0])
+        if len(xs) != 2 + len(offsets) or xs[-1] <= xs[0]:
+            continue
+        fractions = (xs[1:-1] - xs[0]) / (xs[-1] - xs[0]) - 0.5
+        if np.any(offsets * fractions <= 0):
+            continue
+        half_spacing = body["bum_points" if back else "bust_points"] / 2
+        opening = half_spacing * offsets / fractions
+        hips, waist = body["hip_back_width"], body["waist_back_width"]
+        if not back:
+            hips, waist = body["hips"] - hips, body["waist"] - waist
+        if hips <= waist:
+            continue
+        depths.extend(10 * body["hips_line"] * (hips - opening) / (hips - waist))
+    if not depths or np.ptp(depths) > 1:
+        return None
+    hip = 10 * body["hips_line"]
+    depth = np.median(depths)
+    return (depth + np.median(heights)) / hip if 0 < depth <= hip + 1e-6 else None
+
+
 def independent_level(spec, body, mode):
+    if mode == "splits":
+        return split_level(spec, body)
     if not skirt_sides(spec):
         return None
     pattern = load_garmentcode(spec)
