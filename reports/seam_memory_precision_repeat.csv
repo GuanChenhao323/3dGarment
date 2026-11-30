@@ -1,0 +1,5 @@
+precision,arm,static,body,self_intersections,requested,matched,local_mm,surface_mm,failure
+rounded,raw,True,0,0,1,1,1.8629573923008365,5.873319623647278,
+rounded,all_marks,True,0,0,1,1,1.6531334953832344,6.828010551348428,
+native,raw,True,0,0,1,1,1.056755534235703,4.146743898160484,
+native,all_marks,True,0,0,1,1,1.3995508537472752,3.626056501036973,
