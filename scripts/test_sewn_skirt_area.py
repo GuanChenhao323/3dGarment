@@ -50,11 +50,26 @@ def evaluate():
                 midpoint_stable = abs(2*observed-center[3]-center[4]) > 2*radius[g]+radius[3]+radius[4]
                 certain[rule] = choices[rule]==g and order_stable and midpoint_stable
             rows.append({"fabric":name,"ratio":g,"material_neighbor":neighbor,"choices":choices,"certain":certain})
+    # L_proj^2 >= 4*pi*A for an enclosing curve. The area variable below is
+    # scaled by 400*pi/62², so it directly compares to 100*(candidate ratio)².
+    bounds = {}
+    for small, large in ((2,3),(2,4),(3,4)):
+        for strain in (0,5,10):
+            hits = errors = 0
+            for measured in area.values():
+                for truth in (small,large):
+                    # The printed percentage could be half a last digit smaller.
+                    lower = measured[truth]-Fraction(truth**2,20)
+                    allowed = Fraction(100+strain,100)**2*100
+                    if small**2*allowed < lower <= large**2*allowed:
+                        hits += int(truth==large)
+                        errors += int(truth==small)
+            bounds[f"{small}-{large}/{strain}pct"] = {"larger_certified":hits,"false_larger":errors}
     return {"source":"https://doi.org/10.11428/jhej1951.32.463", "rows":rows,
             "correct":{k:sum(r["choices"][k]==r["ratio"] for r in rows) for k in rows[0]["choices"]},
             "correct_under_rounding":{k:sum(r["certain"][k] for r in rows) for k in rows[0]["choices"]},
             "larger_footprint_at_4_than_3":{n:a[4]>a[3] for n,a in area.items()},
-            "published_relative_to_2":ANCHORS}
+            "published_relative_to_2":ANCHORS, "projected_area_bounds":bounds}
 
 
 if __name__=="__main__":

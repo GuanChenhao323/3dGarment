@@ -70,7 +70,7 @@ def mesh_boundary(mesh, weld_exact=False):
     return float(np.linalg.norm(vertices[boundary[:,0]] - vertices[boundary[:,1]], axis=1).sum()) if len(boundary) else None
 
 
-def boundary_loops(mesh):
+def boundary_loops(mesh, *, with_geometry=False):
     vertices,boundary = mesh_edges(mesh,True)
     if not len(boundary):
         return []
@@ -86,8 +86,11 @@ def boundary_loops(mesh):
         mask = labels[edge[:,0]]==k
         length = lengths[mask].sum()
         if length > 0:
-            loops.append({"length_mm": float(length), "height_mm": float(np.average(heights[mask],weights=lengths[mask])),
-                          "simple": bool(np.all(degrees[labels==k]==2))})
+            loop = {"length_mm": float(length), "height_mm": float(np.average(heights[mask],weights=lengths[mask])),
+                    "simple": bool(np.all(degrees[labels==k]==2))}
+            if with_geometry:
+                loop["segments"] = vertices[boundary[mask]]
+            loops.append(loop)
     return sorted(loops,key=lambda r:r["height_mm"])
 
 
