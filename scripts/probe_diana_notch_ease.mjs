@@ -25,8 +25,9 @@ function armscye(part) {
   return { total: path.length(), lower }
 }
 
-export function nativeSleeve(scale, ease) {
-  const measurements = Object.fromEntries(Object.entries(base).map(([k, v]) => [k, v * scale]))
+export function nativeSleeve(scale, ease, proportions = {}) {
+  for (const [k, v] of Object.entries(proportions)) assert.ok(k in base && Number.isFinite(v) && v > 0)
+  const measurements = Object.fromEntries(Object.entries(base).map(([k, v]) => [k, v * scale * (proportions[k] ?? 1)]))
   measurements.shoulderSlope = 13
   const design = new Diana({ measurements, options: { sleevecapEase: ease }, expand: true, sa: 0 })
   design.draft()
