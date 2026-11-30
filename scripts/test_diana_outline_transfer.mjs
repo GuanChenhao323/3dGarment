@@ -1,16 +1,12 @@
 // Transfer a notch-registered sleeve edit from independent sizes of Diana 4.10.2.
 import assert from 'node:assert/strict'
+import { heldOutShapes as shapes } from './probe_diana_notch_ease.mjs'
 import { changeLength, editCrown, registeredRepair, sample } from './test_diana_registered_repairs.mjs'
 
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const length = points => points.slice(1).reduce((sum, p, i) => sum + distance(p, points[i]), 0)
 const sum = values => values.reduce((a, b) => a + b, 0)
 const levels = [0, 0.02, 0.05, 0.10]
-const shapes = {
-  wideArm: { biceps: 1.08, shoulderToShoulder: 0.96 },
-  narrowArm: { biceps: 0.92, shoulderToShoulder: 1.04 },
-  deepChest: { chest: 1.06, waistToArmpit: 0.94 },
-}
 
 function uniform(points) {
   const arc = [0]

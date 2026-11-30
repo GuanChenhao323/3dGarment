@@ -14,6 +14,12 @@ const base = {
   wrist: 160, waistToArmpit: 200,
 }
 
+export const heldOutShapes = {
+  wideArm: { biceps: 1.08, shoulderToShoulder: 0.96 },
+  narrowArm: { biceps: 0.92, shoulderToShoulder: 1.04 },
+  deepChest: { chest: 1.06, waistToArmpit: 0.94 },
+}
+
 function armscye(part) {
   const p = part.points
   const path = new part.paths.seam.constructor().move(p.armhole)
