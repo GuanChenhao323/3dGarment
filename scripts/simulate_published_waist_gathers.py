@@ -6,11 +6,10 @@ from pathlib import Path
 
 import numpy as np
 from scipy.optimize import brentq
-from shapely.geometry import LineString
-from shapely.ops import polygonize, unary_union
 
 from localize_sleeve_damage import digest
 from resolve_sleeve_from_drape import save
+from sewable.eval.metrics import _scanline_mask
 from sewable.pipeline.body import SDFGrid
 from sewable.pipeline.mesh import GarmentMesh
 from sewable.pipeline.xpbd import XPBDConfig, simulate
@@ -85,10 +84,12 @@ def make_mesh(ratio, folds, spacing):
 
 def footprint(positions, hem):
     points=positions[np.r_[hem,hem[0]]]
-    line=LineString(points[:,[0,2]])
-    # Count each bounded region of a self-overlapping hem projection once.
-    faces=list(polygonize(unary_union(line)))
-    return {"area_cm2":float(sum(f.area for f in faces)/100),"simple":bool(line.is_simple),
+    xy=points[:-1,[0,2]]
+    def area(step):
+        lo=xy.min(axis=0)-step
+        nx,ny=np.ceil((xy.max(axis=0)+step-lo)/step).astype(int)
+        return float(_scanline_mask(xy,*lo,step,nx,ny).sum()*step**2/100)
+    return {"area_cm2":area(0.5),"coarser_area_cm2":area(1.0),
             "hem_mm":float(np.linalg.norm(np.diff(points,axis=0),axis=1).sum())}
 
 
