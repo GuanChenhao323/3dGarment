@@ -12,7 +12,21 @@ from summarize_cuff_native_width import METRICS, indexed
 
 def summarize(path):
     data = indexed(path)
-    ranks = set("1 3 12 16 21 32 41 93 100 101 112 122 126".split())
+    ranks = {
+        "1",
+        "3",
+        "12",
+        "16",
+        "21",
+        "32",
+        "41",
+        "93",
+        "100",
+        "101",
+        "112",
+        "122",
+        "126",
+    }
     changes = (0.925, 0.975, 1.05)
     methods = ("repeat", "repair_gap", "floor_flag", "floor_response", "target_width")
     keys = set(product(ranks, ("left", "right"), changes))
