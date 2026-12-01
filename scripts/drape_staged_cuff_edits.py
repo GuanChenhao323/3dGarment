@@ -35,7 +35,7 @@ def seams(spec):
     return result
 
 
-def study(a):
+def study(a, arms, multiplier):
     a.idle_card = True
     manifest = json.loads((a.fresh / "protocol.json").read_bytes())
     records = {}
@@ -60,9 +60,9 @@ def study(a):
         specs = {}
         with TemporaryDirectory(dir=p) as tmp:
             setup = list(
-                case(cr, dr, a.dataset, Path(tmp), ARMS, (0.9,), specs.__setitem__)
+                case(cr, dr, a.dataset, Path(tmp), arms, (multiplier,), specs.__setitem__)
             )
-        for label in ARMS:
+        for label in arms:
             if label not in specs:
                 reasons = {r["failure"] for r in setup if r["arm"] == label}
                 yield {
@@ -70,7 +70,7 @@ def study(a):
                     "arm": label,
                     "failure": " / ".join(sorted(reasons)),
                 }
-        yield from compare_drapes(a, p, rank, sid, specs, ARMS[1:])
+        yield from compare_drapes(a, p, rank, sid, specs, arms[1:])
 
 
 def compare_drapes(a, p, rank, sid, specs, methods):
@@ -139,19 +139,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("fresh", "dataset", "system_dir", "texture", "out"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--mirror-study", action="store_true")
     a = parser.parse_args()
+    arms = ("repeat", "interval", "interval_mirror") if a.mirror_study else ARMS
+    multiplier = 0.925 if a.mirror_study else 0.9
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
         {
             "ranks": [1, 3],
-            "multiplier": 0.9,
-            "arms": list(ARMS),
+            "multiplier": multiplier,
+            "arms": list(arms),
             "source": sha(a.fresh / "protocol.json"),
             "script": sha(Path(__file__)),
         },
     )
-    rows = list(study(a))
+    rows = list(study(a, arms, multiplier))
     with (a.out / "summary.csv").open("x", newline="") as stream:
         writer = csv.DictWriter(
             stream,
