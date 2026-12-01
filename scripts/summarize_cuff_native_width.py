@@ -11,6 +11,7 @@ import numpy as np
 from summarize_cuff_placement_replication import summarize
 
 METRICS = ("width_error_mm", "upper_curve_mm", "lower_curve_mm", "surface_mm")
+UPPER_SHAPE = ("center_mm", "centered_mm")
 
 
 def indexed(path):
@@ -53,13 +54,13 @@ def paired(source, alternative):
             "new_refused": row["edit_abstention"],
             "old_refused": previous["edit_abstention"],
         }
-        for field in METRICS:
+        for field in METRICS + UPPER_SHAPE:
             for prefix, r in (("estimate", previous), ("native", row)):
                 out[prefix + "_" + field] = r[field]
         yield out
 
 
-def aggregate(rows):
+def aggregate(rows, metrics=METRICS):
     for arm, cohort in product(("fixed", "repair_gap"), ("all", "baseline_over_6mm")):
         cases = [
             x
@@ -71,7 +72,7 @@ def aggregate(rows):
                 and float(x["estimate_width_error_mm"]) > 6
             )
         ]
-        for metric in METRICS:
+        for metric in metrics:
             pairs = defaultdict(list)
             for x in cases:
                 a, b = x["estimate_" + metric], x["native_" + metric]
@@ -109,8 +110,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("source", "alternative", "output"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--upper-shape",
+        action="store_true",
+        help="Compare arc-centre distance and curve distance after translation.",
+    )
     a = p.parse_args()
-    rows = list(aggregate(list(paired(a.source, a.alternative))))
+    metrics = UPPER_SHAPE if a.upper_shape else METRICS
+    rows = list(aggregate(list(paired(a.source, a.alternative)), metrics))
     with a.output.open("x", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]))
         w.writeheader()
