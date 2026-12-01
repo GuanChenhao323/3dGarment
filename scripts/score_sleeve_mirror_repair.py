@@ -14,6 +14,47 @@ from replicate_cuff_edit_placement import mirrored_sleeves
 from test_seams_after_coordinate_repair import manifests
 
 
+def summarize(path):
+    with path.open() as f:
+        rows = list(csv.DictReader(f))
+    for view in ("broad", "original"):
+        subset = [r for r in rows if r["view"] == view]
+        ranks = {r["position"] for r in subset}
+        if len(ranks) != 52:
+            raise ValueError("Incomplete frozen cohort")
+        valid = [r for r in subset if not r["failure"]]
+        base = {r["position"]: r for r in valid if r["method"] == "received"}
+        if len(valid) != 4 * len(base) or len(subset) - len(valid) + len(base) != 52:
+            raise ValueError("Incomplete method comparison")
+        for method in ("received", "midpoint", "parity_mid", "parity_keep"):
+            cases = [r for r in valid if r["method"] == method]
+            if {r["position"] for r in cases} != set(base) or len(cases) != len(base):
+                raise ValueError("Different paired designs")
+            errors = np.array([float(r["rmse_mm"]) for r in cases])
+            paired = errors - np.array(
+                [float(base[r["position"]]["rmse_mm"]) for r in cases]
+            )
+            bounds = np.quantile(
+                np.random.default_rng(323).choice(paired, (10000, len(paired))).mean(1),
+                [0.025, 0.975],
+            )
+            yield {
+                "view": view,
+                "method": method,
+                "planned_designs": 52,
+                "scored_designs": len(cases),
+                "mean_bits": np.mean([int(r["bits"]) for r in cases]),
+                "mean_rmse_mm": errors.mean(),
+                "delta_mm": paired.mean(),
+                "lo95": bounds[0],
+                "hi95": bounds[1],
+                **{
+                    k: sum(int(r[k]) for r in cases)
+                    for k in ("vertices", "old_bad", "rescued", "injured")
+                },
+            }
+
+
 def parity(v):
     return np.floor(v / 2 + 0.5).astype(np.int64) % 2
 
@@ -39,7 +80,7 @@ def compare(source, receipt):
         unique = left != right
         chosen = np.where(left, l, r)
         bits += tag.size
-        for name in errors:
+        for name, arm_errors in errors.items():
             estimate = obs
             if symmetric and name != "received":
                 if name == "midpoint":
@@ -48,7 +89,7 @@ def compare(source, receipt):
                     estimate = np.where(
                         unique, chosen, mid if name == "parity_mid" else obs
                     )
-            errors[name].extend(np.linalg.norm(estimate - orig, axis=-1).ravel())
+            arm_errors.extend(np.linalg.norm(estimate - orig, axis=-1).ravel())
     base = np.asarray(errors["received"])
     for name, values in errors.items():
         e = np.asarray(values)
@@ -100,6 +141,19 @@ def run(root, roster, data):
 
 
 if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:2] == ["--summarize"]:
+        p = argparse.ArgumentParser()
+        p.add_argument("--summarize", type=Path, required=True)
+        p.add_argument("output", type=Path)
+        a = p.parse_args()
+        results = list(summarize(a.summarize))
+        with a.output.open("x", newline="") as f:
+            w = csv.DictWriter(f, results[0])
+            w.writeheader()
+            w.writerows(results)
+        sys.exit(0)
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "roster", "data", "out"):
         p.add_argument(k, type=Path)
@@ -107,7 +161,19 @@ if __name__ == "__main__":
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(
             f,
-            "view position failure method symmetric bits vertices rmse_mm old_bad rescued injured".split(),
+            [
+                "view",
+                "position",
+                "failure",
+                "method",
+                "symmetric",
+                "bits",
+                "vertices",
+                "rmse_mm",
+                "old_bad",
+                "rescued",
+                "injured",
+            ],
         )
         w.writeheader()
         for r in run(a.root, a.roster, a.data):
