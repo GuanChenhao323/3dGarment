@@ -63,7 +63,7 @@ def case(
     try:
         if cfg["left"]["enable_asym"]["v"]:
             raise ValueError("Asymmetric garment")
-        for label, bits in (("floor_flag", 0), ("floor_response", 2)):
+        for label, bits in (("floor_flag", 0), ("floor_response", 2), ("dual_response", 2)):
             if label in arms:
                 record = tmp / (label + ".bin")
                 record.write_bytes(
@@ -75,6 +75,7 @@ def case(
                         <= factor["v"] * 0.9
                         <= factor["range"][1],
                         bits=bits,
+                        use_residue=label == "dual_response",
                         calibrate=lambda: redraft_spec(sid, body, cfg, 0.9),
                     )
                 )
@@ -133,7 +134,7 @@ def case(
             active = False
             try:
                 if arm in archives:
-                    requested = read_width(archives[arm], damaged["id"], wrist, c)
+                    requested = read_width(archives[arm], damaged["id"], wrist, c, estimate)
                     active = requested is not None
                     if active:
                         graded, notes = grade_cut(requested, False, c, goal)
@@ -194,13 +195,16 @@ if __name__ == "__main__":
     mode.add_argument("--gap-only", action="store_true")
     mode.add_argument("--native-width", action="store_true")
     mode.add_argument("--response-study", action="store_true")
+    mode.add_argument("--residue-study", action="store_true")
     a = p.parse_args()
     arms = ("repeat", "gap_only") if a.gap_only else ARMS
     if a.native_width:
         arms = ("repeat", "fixed", "repair_gap")
     changes = (1.0, 0.9, 1.1)
-    if a.response_study:
+    if a.response_study or a.residue_study:
         arms = ("repeat", "repair_gap", "floor_flag", "floor_response", "target_width")
+        if a.residue_study:
+            arms += ("dual_response",)
         changes = (0.925, 0.975, 1.05)
     manifest = json.loads((a.fresh / "protocol.json").read_text())
     ids = manifest["ids"]
@@ -235,7 +239,7 @@ if __name__ == "__main__":
             "center_mm",
             "centered_mm",
             "surface_mm",
-            *(["record_active"] if a.response_study else []),
+            *(["record_active"] if a.response_study or a.residue_study else []),
         )
         w = csv.DictWriter(f, fields)
         w.writeheader()

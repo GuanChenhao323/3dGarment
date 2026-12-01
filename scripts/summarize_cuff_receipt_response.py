@@ -10,7 +10,7 @@ import numpy as np
 from summarize_cuff_native_width import METRICS, indexed
 
 
-def summarize(path, widths_only=False):
+def summarize(path, widths_only=False, dual=False):
     data = indexed(path)
     ranks = {
         "1",
@@ -29,6 +29,8 @@ def summarize(path, widths_only=False):
     }
     changes = (0.925, 0.975, 1.05)
     methods = ("repeat", "repair_gap", "floor_flag", "floor_response", "target_width")
+    if dual:
+        methods += ("dual_response",)
     keys = set(product(ranks, ("left", "right"), changes))
     if set(data) != {(*k, method) for k in keys for method in methods}:
         raise ValueError("Unexpected archived response cohort")
@@ -38,15 +40,20 @@ def summarize(path, widths_only=False):
         ("repair_gap", "floor_response"),
         ("floor_response", "target_width"),
     )
+    cohorts = ("all", "active")
+    if dual:
+        contrasts = (("floor_response", "dual_response"), ("repair_gap", "dual_response"))
+        cohorts = ("all", "active", "fallback")
     for first, second in contrasts:
-        for cohort, request in product(("all", "active"), ("all", *changes)):
+        for cohort, request in product(cohorts, ("all", *changes)):
             selected = [
                 k
                 for k in sorted(keys)
                 if request in ("all", k[2])
                 and (
                     cohort == "all"
-                    or data[(*k, "floor_response")]["record_active"] == "1"
+                    or data[(*k, "floor_response")]["record_active"]
+                    == ("1" if cohort == "active" else "0")
                 )
             ]
             for metric in (("width_error_mm",) if widths_only else METRICS):
@@ -64,6 +71,8 @@ def summarize(path, widths_only=False):
                     must_match = (first != "floor_response" and not active) or (
                         first == "floor_flag" and k[2] >= 1
                     )
+                    if dual:
+                        must_match = first == "floor_response" and active
                     if must_match and abs(x - y) > 1e-7:
                         raise ValueError(
                             "An unchanged edit produced different geometry"
@@ -121,13 +130,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--residue-study", action="store_true")
     p.add_argument(
         "--width-thresholds",
         action="store_true",
         help="Count paired wrist edits crossing 3 and 6 mm.",
     )
     a = p.parse_args()
-    rows = list(summarize(a.source, a.width_thresholds))
+    rows = list(summarize(a.source, a.width_thresholds, a.residue_study))
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]))
         w.writeheader()
