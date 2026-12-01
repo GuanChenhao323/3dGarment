@@ -2,9 +2,10 @@
 
 import argparse
 import csv
+import itertools
 import math
-from copy import deepcopy
 from bisect import bisect_right
+from copy import deepcopy
 from pathlib import Path
 
 import yaml
@@ -108,6 +109,37 @@ def native_worst(sid, cfg, bodies, prof, probe, step, bins, centers):
     return error
 
 
+def combined_bins(lo, hi, profiles, step):
+    boundaries = {lo, hi}
+    for p in profiles:
+        boundaries.update(right for _, _, right in observation_bins(lo, hi, p, step))
+    ordered = sorted(boundaries)
+    result = []
+    for l, r in itertools.pairwise(ordered):
+        key = tuple(math.floor(width((l + r) / 2, p) / step + 0.5) for p in profiles)
+        if result and result[-1][0] == key:
+            result[-1] = (key, result[-1][1], r)
+        else:
+            result.append((key, l, r))
+    if len({key for key, _, _ in result}) != len(result):
+        raise ValueError("Non-monotone paired readings")
+    # The endpoint may round to a new observation. Its limiting value is also
+    # covered by the preceding cell when evaluating supremum width error.
+    return result
+
+
+def compare_information(lo, hi, profiles, step):
+    tables = [observation_bins(lo, hi, p, step) for p in profiles]
+    joint = combined_bins(lo, hi, profiles, step)
+    out = {}
+    for name, symbols in (("two_bits", 4), ("three_bits", 8), ("all_readings", None)):
+        out["one_" + name] = min(
+            rounded_code(t, profiles, symbols or len(t))[0] for t in tables
+        )
+        out["both_" + name] = rounded_code(joint, profiles, symbols or len(joint))[0]
+    return out
+
+
 def run(a):
     for cohort in ("broad", "replication", "fresh"):
         for pos, (batch, shape, sid) in roster(a.root, cohort, a.assembly, a.fresh):
@@ -145,6 +177,16 @@ def run(a):
                 continue
             first, cells = probe_codebook(lo, hi, prof, 2, "first-release")
             for step in (0.5, 1.0, 2.0, 5.0, 10.0):
+                if a.information_limit:
+                    if step in (5.0, 10.0):
+                        yield {
+                            "cohort": cohort,
+                            "position": pos,
+                            "status": "scored",
+                            "step_mm": step,
+                            **compare_information(lo, hi, prof, step),
+                        }
+                    continue
                 if a.native_replay and step != 5.0:
                     continue
                 results = []
@@ -193,7 +235,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "assembly", "fresh", "data", "out"):
         parser.add_argument(k, type=Path)
-    parser.add_argument("--native-replay", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--native-replay", action="store_true")
+    mode.add_argument("--information-limit", action="store_true")
     a = parser.parse_args()
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(
@@ -203,11 +247,21 @@ if __name__ == "__main__":
                 "position",
                 "status",
                 "step_mm",
-                "exact_probe",
-                "rounded_probe",
-                "round_then_apply_mm",
-                "same_probe_repartition_mm",
-                "best_rounded_mm",
+                *(
+                    [
+                        prefix + "_" + suffix
+                        for suffix in ("two_bits", "three_bits", "all_readings")
+                        for prefix in ("one", "both")
+                    ]
+                    if a.information_limit
+                    else [
+                        "exact_probe",
+                        "rounded_probe",
+                        "round_then_apply_mm",
+                        "same_probe_repartition_mm",
+                        "best_rounded_mm",
+                    ]
+                ),
                 *(["native_worst_mm"] if a.native_replay else []),
             ],
         )
