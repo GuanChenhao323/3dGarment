@@ -4,6 +4,7 @@ import argparse
 import csv
 import io
 import json
+import math
 from contextlib import redirect_stdout
 from copy import deepcopy
 from pathlib import Path
@@ -18,7 +19,9 @@ from test_cuff_wrist_memory import dimensions, roster
 from test_hidden_sleeve_length import solver_hash
 
 
-def replay(dirs, sid, output, probe_calibration=False, policy="uniform-response"):
+def replay(
+    dirs, sid, output, probe_calibration=False, policy="uniform-response", rounded=False
+):
     cfgs = [
         yaml.safe_load((d / (sid + "_design_params.yaml")).read_text())["design"]
         for d in dirs
@@ -60,7 +63,29 @@ def replay(dirs, sid, output, probe_calibration=False, policy="uniform-response"
                     file.write_text(json.dumps(original, allow_nan=False))
                 if solver_hash(original) != solver_hash(json.loads(file.read_bytes())):
                     raise ValueError("Common incoming file differs across histories")
-            if probe_calibration:
+            if rounded:
+                options = ["--ruler-mm", "5", "--bits", "3"]
+                response = io.StringIO()
+                with redirect_stdout(response):
+                    command(["probe", *shared, *options])
+                request = json.loads(response.getvalue())
+                body = bodies[request["body"]]
+                calibrated = dimensions(
+                    redraft_spec(sid, body, cfg, request["change"])
+                )[1]
+                mark = 5 * math.floor(calibrated / 5 + 0.5)
+                command(
+                    [
+                        "record",
+                        *shared,
+                        *options,
+                        "--reading-mm",
+                        str(mark),
+                        "-o",
+                        str(packet),
+                    ]
+                )
+            elif probe_calibration:
                 response = io.StringIO()
                 with redirect_stdout(response):
                     command(["probe", *shared, "--policy", policy])
@@ -121,6 +146,14 @@ def replay(dirs, sid, output, probe_calibration=False, policy="uniform-response"
                     target = redraft_spec(sid, body, cfg, c)
                     if c == 1 and solver_hash(actual) != solver_hash(target):
                         raise ValueError("Identity changed")
+                    if (
+                        rounded
+                        and abs(dimensions(actual)[1] - dimensions(target)[1])
+                        > request["bound_mm"] + 1e-5
+                    ):
+                        raise ValueError(
+                            "Written native file exceeded the rounded calibration bound"
+                        )
                     rows.append(
                         {
                             "variant": name,
@@ -140,7 +173,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("root", "assembly", "fresh", "data", "out"):
         p.add_argument(n, type=Path)
-    p.add_argument("--probe-calibration", action="store_true")
+    source = p.add_mutually_exclusive_group()
+    source.add_argument("--probe-calibration", action="store_true")
+    source.add_argument("--rounded", action="store_true")
     p.add_argument(
         "--policy",
         choices=("uniform-response", "first-release"),
@@ -161,6 +196,7 @@ if __name__ == "__main__":
                     a.out,
                     probe_calibration=a.probe_calibration,
                     policy=a.policy,
+                    rounded=a.rounded,
                 )
                 if not rows:
                     continue

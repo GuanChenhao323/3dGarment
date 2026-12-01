@@ -4,7 +4,6 @@ import argparse
 import csv
 import itertools
 import math
-from bisect import bisect_right
 from copy import deepcopy
 from pathlib import Path
 
@@ -12,32 +11,13 @@ import yaml
 from assets.bodies.body_params import BodyParameters
 from cuff_profile_code import (
     MIN_CHANGE,
-    advance,
     encode_response,
     probe_codebook,
     width,
 )
+from cuff_rounded_code import loss, observation_bins, rounded_code
 from edit_repaired_cuff_fullness import redraft_spec
 from test_cuff_wrist_memory import dimensions, roster
-
-
-def observation_bins(lo, hi, p, step):
-    low, high = (width(z, p) for z in (lo, hi))
-    first, last = (math.floor(y / step + 0.5) for y in (low, high))
-    return [
-        (
-            i,
-            lo if i == first else max(lo, MIN_CHANGE * (i - 0.5) * step / p[0]),
-            hi if i == last else min(hi, MIN_CHANGE * (i + 0.5) * step / p[0]),
-        )
-        for i in range(first, last + 1)
-    ]
-
-
-def loss(left, right, center, profiles):
-    return max(
-        abs(width(z, p) - width(center, p)) for z in (left, right) for p in profiles
-    )
 
 
 def baseline_error(bins, p, profiles, cells, lo, hi, step):
@@ -47,40 +27,6 @@ def baseline_error(bins, p, profiles, cells, lo, hi, step):
         representative = cells[encode_response(y, cells, p)][1]
         errors.append(loss(left, right, representative, profiles))
     return max(errors)
-
-
-def rounded_code(bins, profiles, symbols):
-    ends = [b for _, _, b in bins]
-
-    def cover(error):
-        index = 0
-        groups = []
-        while index < len(bins) and len(groups) < symbols:
-            center = min(ends[-1], advance(bins[index][1], profiles, error))
-            stop = bisect_right(ends, advance(center, profiles, error))
-            if stop <= index:
-                break
-            groups.append((index, stop, center))
-            index = stop
-        return groups, index == len(bins)
-
-    low, high = (
-        0.0,
-        max(width(ends[-1], p) - width(bins[0][1], p) for p in profiles) + 1e-7,
-    )
-    for _ in range(55):
-        mid = (low + high) / 2
-        if cover(mid)[1]:
-            high = mid
-        else:
-            low = mid
-    groups, complete = cover(high)
-    if not complete:
-        raise ValueError("Rounded ruler not covered")
-    centers = [center for i, j, center in groups for _ in range(i, j)]
-    return max(
-        loss(a, b, m, profiles) for (_, a, b), m in zip(bins, centers, strict=True)
-    ), centers
 
 
 def native_worst(sid, cfg, bodies, prof, probe, step, bins, centers):

@@ -14,6 +14,7 @@ from cuff_profile_code import (
     probe_codebook,
     width,
 )
+from cuff_rounded_code import RULERS, ruler_plan
 from receive_cuff_grade import calibration_width, write_width
 from test_cuff_wrist_memory import dimensions
 from test_hidden_sleeve_length import solver_hash
@@ -53,6 +54,8 @@ def main(argv=None):
         s.add_argument("--wrists-mm", nargs=2, type=float, required=True)
         s.add_argument("--fullness-range", nargs=2, type=float, required=True)
         if name in ("probe", "record"):
+            s.add_argument("--ruler-mm", type=float, choices=RULERS)
+            s.add_argument("--bits", type=int, choices=(2, 3))
             s.add_argument(
                 "--policy",
                 choices=("uniform-response", "first-release"),
@@ -65,6 +68,7 @@ def main(argv=None):
             src = s.add_mutually_exclusive_group(required=True)
             src.add_argument("--fullness", type=float)
             src.add_argument("--calibration", type=Path)
+            src.add_argument("--reading-mm", type=float)
         else:
             s.add_argument("--record", type=Path, required=True)
             s.add_argument("--body", choices=(0, 1), type=int, required=True)
@@ -73,6 +77,39 @@ def main(argv=None):
     a = p.parse_args(argv)
     drawings = [json.loads(path.read_bytes()) for path in a.drawings]
     profiles, lo, hi, tag = context(drawings, a.wrists_mm, a.fullness_range)
+    if a.mode in ("probe", "record") and a.bits and a.ruler_mm is None:
+        p.error("--bits requires --ruler-mm")
+    if a.mode in ("probe", "record") and a.ruler_mm is not None:
+        if a.policy != "uniform-response":
+            p.error("Rounded calibration selects its own probe policy")
+        bits = a.bits or 2
+        err, body, symbols, _ = ruler_plan(lo, hi, profiles, a.ruler_mm, bits)
+        if a.mode == "probe":
+            print(
+                json.dumps(
+                    {
+                        "body": body,
+                        "change": MIN_CHANGE,
+                        "bound_mm": err,
+                        "ruler_mm": a.ruler_mm,
+                        "bits": bits,
+                    }
+                )
+            )
+            return
+        if a.reading_mm is None or not math.isfinite(a.reading_mm):
+            p.error("Rounded recording requires a finite --reading-mm")
+        q = round(a.reading_mm / a.ruler_mm)
+        if abs(q * a.ruler_mm - a.reading_mm) > 1e-7 or q not in symbols:
+            raise ValueError("Reading is not an admissible ruler mark")
+        header = bytes(
+            [0xA0 + 16 * RULERS.index(a.ruler_mm) + 8 * (bits - 2) + symbols[q]]
+        )
+        with a.o.open("xb") as out:
+            out.write(header + hashlib.sha256(tag + header).digest()[:16])
+        return
+    if a.mode == "record" and a.reading_mm is not None:
+        p.error("--reading-mm requires --ruler-mm")
     if a.mode == "probe":
         body, _ = probe_codebook(lo, hi, profiles, 2, a.policy)
         print(json.dumps({"body": body, "change": MIN_CHANGE}))
@@ -94,21 +131,30 @@ def main(argv=None):
         data = bytes([prefix | symbol]) + tag
     else:
         packet = a.record.read_bytes()
-        if (
-            len(packet) != 17
-            or packet[1:] != tag
-            or packet[0] & 0xFC not in (0x94, 0x98)
-        ):
-            raise ValueError("Wrong record or pair of native drawings")
-        if packet[0] & 0xFC == 0x98:
-            _, cells = probe_codebook(lo, hi, profiles, 2, "uniform-response")
+        if len(packet) != 17:
+            raise ValueError("Invalid record length")
+        if 0xA0 <= packet[0] < 0xF0:
+            if packet[1:] != hashlib.sha256(tag + packet[:1]).digest()[:16]:
+                raise ValueError("Rounded record does not match the drawing pair")
+            index, rem = divmod(packet[0] - 0xA0, 16)
+            bit_offset, symbol = divmod(rem, 8)
+            _, _, _, alphabet = ruler_plan(
+                lo, hi, profiles, RULERS[index], 2 + bit_offset
+            )
         else:
-            cells = codebook(lo, hi, profiles, 2, "joint")
-        if packet[0] & 3 >= len(cells):
+            if packet[1:] != tag or packet[0] & 0xFC not in (0x94, 0x98):
+                raise ValueError("Wrong record or pair of native drawings")
+            if packet[0] & 0xFC == 0x98:
+                _, cells = probe_codebook(lo, hi, profiles, 2, "uniform-response")
+            else:
+                cells = codebook(lo, hi, profiles, 2, "joint")
+            alphabet = [m for _, m, _ in cells]
+            symbol = packet[0] & 3
+        if symbol >= len(alphabet):
             raise ValueError("Unknown symbol in matching record")
         if not MIN_CHANGE <= a.change <= 1.0:
             raise ValueError("Expected a multiplier from 0.90 to 1.00")
-        z = cells[packet[0] & 3][1]
+        z = alphabet[symbol]
         profile = profiles[a.body]
         result = write_width(
             drawings[a.body], profile[1], width(z, profile, a.change), a.follow_sleeve
