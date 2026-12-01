@@ -28,7 +28,12 @@ def run(reference, comparison):
     values = defaultdict(lambda: defaultdict(list))
     for key in cases:
         first, repeat = old[(*key, "repeat")], new[(*key, "repeat")]
-        if first["failure"] != repeat["failure"]:
+        # Candidate-level diagnostics can differ for the same rejected receipt.
+        no_receipt = "No matching archived receipt:"
+        both_rejected = all(
+            r["failure"].startswith(no_receipt) for r in (first, repeat)
+        )
+        if first["failure"] != repeat["failure"] and not both_rejected:
             raise ValueError("Changed native reference status")
         for field in ("width_mm", "upper_curve_mm", "surface_mm"):
             a, b = first[field], repeat[field]
