@@ -1,0 +1,106 @@
+"""Compare predicted and geometric ratios on the identical externally edited wrists."""
+
+import argparse
+import csv
+from collections import defaultdict
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+
+VIEWS = ("clean", "broad", "original")
+METHODS = (
+    "equal",
+    "keep_received",
+    "one_wrist",
+    "eight_edges",
+    "two_predicted",
+    "clean_observed",
+    "declared",
+)
+
+
+def summarize(data):
+    lookup = {(r["position"], r["side"], r["view"]): r for r in data}
+    ranks = {r["position"] for r in data}
+    expected = set(product(ranks, ("left", "right"), VIEWS))
+    if len(ranks) != 52 or set(lookup) != expected or len(data) != len(lookup):
+        raise ValueError("Incomplete 52-design crossover")
+    for pos, side in product(ranks, ("left", "right")):
+        rows = [lookup[pos, side, v] for v in VIEWS]
+        for key in (
+            "status",
+            "external_split",
+            "width_change_mm",
+            "declared",
+            "clean_observed",
+        ):
+            if len({r[key] for r in rows}) != 1:
+                raise ValueError("External reference changed across inputs")
+    for view in VIEWS:
+        group = [r for r in data if r["view"] == view and r["status"] == "scored"]
+        for subset in ("all", "target_changed", "target_preserved"):
+            rows = [
+                r
+                for r in group
+                if subset == "all"
+                or (abs(float(r["width_change_mm"])) > 0.1)
+                == (subset == "target_changed")
+            ]
+            if not rows:
+                continue
+            for method in METHODS:
+                by_design = defaultdict(list)
+                for r in rows:
+                    by_design[r["position"]].append(
+                        (float(r["eight_edges"]), float(r[method]))
+                    )
+                ab = np.array([np.mean(val, axis=0) for val in by_design.values()])
+                diff = ab[:, 1] - ab[:, 0]
+                lo, hi = np.quantile(
+                    np.random.default_rng(323).choice(diff, (10000, len(diff))).mean(1),
+                    [0.025, 0.975],
+                )
+                out = {
+                    "view": view,
+                    "subset": subset,
+                    "method": method,
+                    "designs": len(diff),
+                    "wrists": len(rows),
+                    "mae_mm": ab[:, 1].mean(),
+                    "delta_vs_eight_mm": diff.mean(),
+                    "lo95": lo,
+                    "hi95": hi,
+                    "fallback_wrists": sum(int(r["fallback"]) for r in rows)
+                    if method == "two_predicted"
+                    else "",
+                }
+                for t in (3, 6):
+                    passed = np.array(
+                        [
+                            [float(r[m]) <= t for m in ("eight_edges", method)]
+                            for r in rows
+                        ]
+                    )
+                    old, new = passed.T
+                    out.update(
+                        {
+                            f"pass{t}": int(sum(new)),
+                            f"new_pass{t}": int(sum(~old & new)),
+                            f"new_fail{t}": int(sum(old & ~new)),
+                        }
+                    )
+                yield out
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("cases", "out"):
+        p.add_argument(name, type=Path)
+    a = p.parse_args()
+    with a.cases.open() as f:
+        rows = list(summarize(list(csv.DictReader(f))))
+    with a.out.open("x", newline="") as f:
+        w = csv.DictWriter(f, rows[0])
+        w.writeheader()
+        w.writerows(rows)
