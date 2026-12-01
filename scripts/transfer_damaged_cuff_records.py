@@ -20,7 +20,7 @@ from cuff_receipt_response import (
 )
 from edit_repaired_cuff_fullness import circumference, joints, redraft_spec
 from grade_after_bilateral_repair import band_edge_estimate, edit, repair_first
-from native_routing_edits import apply_moves
+from native_routing_edits import apply_moves, changed_geometry
 from repair_received_cuff_ring import model_width
 from test_cuff_wrist_memory import dimensions
 from test_frozen_seam_memory import parsed, sha
@@ -46,7 +46,7 @@ def error_rows(message, changes=CHANGES):
             yield {"change": change, "side": side, "failure": message}
 
 
-def case(clean, damaged, pred, dataset, tmp):
+def case(clean, damaged, pred, dataset, tmp, native_grade=False):
     rid = clean["id"]
     parts = rid.split(":")[0].split("__")
     sid = parts[-1]
@@ -96,11 +96,15 @@ def case(clean, damaged, pred, dataset, tmp):
         "two_predicted": (median(predicted) if None not in predicted else None),
     }
     repaired = {}
+    native = {}
     for name, estimate in estimates.items():
         cut = raw
         for top, bottom in groups.values():
             cut, _ = repair_first(cut, top, bottom, wrist, estimate, name)
         repaired[name] = cut
+        if native_grade:
+            spec, _ = apply_moves(receipt, raw, cut)
+            native[name] = spec, load_garmentcode(spec)
     for c in CHANGES:
         if not factor["range"][0] <= factor["v"] * c <= factor["range"][1]:
             yield from error_rows("outside_native_range", (c,))
@@ -118,27 +122,41 @@ def case(clean, damaged, pred, dataset, tmp):
                 "true_width_mm": truth,
             }
         for method in METHODS:
-            cut = repaired[method if method in repaired else "eight_edges"]
+            start = method if method in repaired else "eight_edges"
+            cut = native[start][1] if native_grade else repaired[start]
             target = (
                 read_width(records[method], damaged["id"], wrist, c, observed)
                 if method in records
                 else None
             )
+            requested = {}
             for side, (top, bottom) in groups.items():
                 w = (
                     target
                     if target is not None
-                    else max(wrist, circumference(cut, top, 1) / c)
+                    else max(wrist, circumference(repaired[start], top, 1) / c)
                 )
+                requested[side] = w
+                if native_grade:
+                    top, bottom = joints(cut, side)
                 cut, reason = edit(cut, top, bottom, w)
                 out[side][method + "_refusal"] = reason
-            spec, _ = apply_moves(receipt, raw, cut)
+            if native_grade:
+                spec, _ = changed_geometry(native[start][0], cut)
+            else:
+                spec, _ = apply_moves(receipt, raw, cut)
             path = tmp / "export.json"
             path.write_text(json.dumps(spec, allow_nan=False))
             exported = load_garmentcode(json.loads(path.read_bytes()))
             path.unlink()
             for side in SIDES:
                 w = circumference(exported, joints(exported, side)[0], 1)
+                if (
+                    native_grade
+                    and not out[side][method + "_refusal"]
+                    and abs(w - requested[side]) > 1e-5
+                ):
+                    raise ValueError("Reopened native grade missed its requested width")
                 out[side][method] = abs(w - out[side]["true_width_mm"])
         for row in out.values():
             for levels in (4, 8):
@@ -180,6 +198,7 @@ def run(a):
                 "roster": sha(a.roster),
                 "fresh": sha(a.fresh / "protocol.json"),
                 "changes": CHANGES,
+                "native_grade": a.native_grade,
                 "script": sha(Path(__file__)),
                 "codec": sha(Path(__file__).with_name("cuff_receipt_response.py")),
             }
@@ -206,7 +225,9 @@ def run(a):
                     if not rid == clean["id"] == damage["id"]:
                         raise ValueError("Frozen input mismatch")
                     with TemporaryDirectory(dir=a.out) as tmp:
-                        for row in case(clean, damage, pred, a.data, Path(tmp)):
+                        for row in case(
+                            clean, damage, pred, a.data, Path(tmp), a.native_grade
+                        ):
                             writer.writerow({"view": view, "position": pos, **row})
                     stream.flush()
 
@@ -215,4 +236,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "fresh", "roster", "data", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--native-grade", action="store_true")
     run(p.parse_args())

@@ -47,7 +47,7 @@ def check(rows):
                 raise ValueError("Conditional quantization bound violated")
 
 
-def summarize(rows):
+def summarize(rows, contrasts=CONTRASTS):
     for view in ("broad", "original"):
         planned = [r for r in rows if r["view"] == view]
         valid = [r for r in planned if not r["failure"]]
@@ -62,7 +62,7 @@ def summarize(rows):
         for group, cases in groups.items():
             if not cases:
                 continue
-            for a, b in CONTRASTS:
+            for a, b in contrasts:
                 xy = np.array([[float(r[a]), float(r[b])] for r in cases])
                 if not np.isfinite(xy).all():
                     raise ValueError("Non-finite width error")
@@ -109,6 +109,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cases", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument(
+        "--compare-exports",
+        type=Path,
+        help="Match the prior export's cases and compare the same five decisions.",
+    )
     a = p.parse_args()
     with a.cases.open() as f:
         data = list(csv.DictReader(f))
@@ -117,7 +122,36 @@ if __name__ == "__main__":
         print(
             view, Counter(r["failure"] or "scored" for r in data if r["view"] == view)
         )
-    scores = list(summarize(data))
+    contrasts = CONTRASTS
+    if a.compare_exports:
+        with a.compare_exports.open() as f:
+            previous = list(csv.DictReader(f))
+        check(previous)
+
+        def key(r):
+            return r["view"], r["position"], r["side"], r["change"]
+
+        earlier = {key(r): r for r in previous}
+        if {key(r) for r in data} != set(earlier):
+            raise ValueError("Different native export cohort")
+        for r in data:
+            ref = earlier[key(r)]
+            for field in (
+                "failure",
+                "floor",
+                "error_estimate_mm",
+                "true_width_mm",
+                "wrong_period_4",
+                "wrong_period_8",
+            ):
+                if r[field] != ref[field]:
+                    raise ValueError(
+                        "The export ablation changed its reference or inputs"
+                    )
+            for arm in ARMS:
+                r[arm + "_token"] = ref[arm]
+        contrasts = tuple((arm + "_token", arm) for arm in ARMS)
+    scores = list(summarize(data, contrasts))
     with a.out.open("x", newline="") as f:
         writer = csv.DictWriter(f, scores[0])
         writer.writeheader()
