@@ -75,6 +75,15 @@ def compare(source, receipt):
             v[1] = v[1, order] * [-1, 1]
         l, r = obs
         mid = (l + r) / 2
+        if symmetric:
+            gain = np.sum((obs - orig) ** 2) - np.sum((mid - orig) ** 2)
+            # Reflection makes corresponding pristine points coincide, up to the writer tolerance.
+            discrepancy = np.max(np.abs(orig[0] - orig[1]))
+            bound = discrepancy * np.abs(l - r).sum() + 1e-7
+            if abs(gain - np.sum((l - r) ** 2) / 2) > bound:
+                raise ValueError(
+                    "Mirror projection disagrees with its squared-error identity"
+                )
         tag = parity(orig[0])
         left, right = parity(l) == tag, parity(r) == tag
         unique = left != right
