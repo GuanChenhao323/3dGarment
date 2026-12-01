@@ -36,7 +36,9 @@ def placement(arm, receipt, repaired, graded):
     return carry_repair_placement(receipt, repaired, graded, arm == "repair_gap")
 
 
-def case(clean, damaged, dataset, tmp, arms=ARMS):
+def case(
+    clean, damaged, dataset, tmp, arms=ARMS, changes=(1.0, 0.9, 1.1), capture=None
+):
     parts = clean["id"].split(":")[0].split("__")
     folder = dataset.joinpath(*parts)
     sid = parts[-1]
@@ -67,7 +69,7 @@ def case(clean, damaged, dataset, tmp, arms=ARMS):
         repaired = apply_moves(receipt, raw, repair)[0]
     except ValueError as exc:
         setup = str(exc)
-    for c in (1.0, 0.9, 1.1):
+    for c in changes:
         error = setup
         if not factor["range"][0] <= factor["v"] * c <= factor["range"][1]:
             error = "outside_native_range"
@@ -106,6 +108,8 @@ def case(clean, damaged, dataset, tmp, arms=ARMS):
                     except MESH_ERRORS as exc:
                         cache[key] = None, str(exc)
                 mesh, error = cache[key]
+                if mesh is not None and capture is not None:
+                    capture(arm, spec)
             except ValueError as exc:
                 mesh, error = None, str(exc)
             for side, (up, low) in groups.items():

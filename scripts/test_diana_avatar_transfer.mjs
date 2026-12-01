@@ -7,7 +7,7 @@ import { heldOutShapes } from './probe_diana_notch_ease.mjs'
 import { output, errors } from './test_diana_edit_identifiability.mjs'
 
 const [archiveDirectory, destination, mode] = process.argv.slice(2)
-assert.ok(mode === undefined || mode === "--probe-study")
+assert.ok(mode === undefined || ["--probe-study","--held-out"].includes(mode))
 const registered = [
   ['0.96-narrowArm','666f64e0ab562c3496133338ac91feb12baa89df858a3c494cb75c74c8b5a83c'],
   ['1.015-wideArm','570ea728813fa014b0176e7fa301f25d3f2ba68e07856f84bbb681f851ad6e01'],
@@ -18,6 +18,8 @@ const sha = text => createHash('sha256').update(text).digest('hex')
 const requests = [-20,-10,10,20]
 const steps = Array.from({length:241}, (_,i)=>20+i/4)
 
+const heldOutSteps=steps.slice(1).map(s=>s-0.125)
+
 function openBody([name, digest]) {
   const bytes = readFileSync(join(archiveDirectory,'reference-cells-'+name+'.json'))
   assert.equal(sha(bytes),digest)
@@ -25,7 +27,7 @@ function openBody([name, digest]) {
   assert.deepEqual(chart.menu,requests)
   const states = new Map()
   const drafts = new Map()
-  for (const step of steps) {
+  for (const step of [...steps,...heldOutSteps]) {
     const cell = chart.cells.find(c=>c.lo===step && c.hi===step)
       ?? chart.cells.find(c=>c.lo<step && step<c.hi)
     assert.ok(cell)
@@ -55,21 +57,40 @@ function openBody([name, digest]) {
   return {states, draft, verify: replay, name}
 }
 
-function analyze(source, target, probes) {
+function observation(source,target,step,probes) {
+  const a=source.states.get(step), b=target.states.get(step)
+  return [a.source,b.source,...probes.map(i=>a.futures[i])].join('.')
+}
+
+function distance(target,a,b) {
+  let maximum=0
+  for (const [i,q] of requests.entries()) {
+    const x=target.states.get(a).futures[i], y=target.states.get(b).futures[i]
+    if (x!==y) maximum=Math.max(maximum, errors(target.draft(a+q,x),target.draft(b+q,y)).maximum)
+  }
+  return maximum
+}
+
+function analyze(source, target, probes, plans=null) {
   const groups = new Map()
   for (const step of steps) {
-    const a=source.states.get(step), b=target.states.get(step)
-    const key=[a.source,b.source,...probes.map(i=>a.futures[i])].join('.')
+    const b=target.states.get(step)
+    const key=observation(source,target,step,probes)
     if (!groups.has(key)) groups.set(key,new Map())
     groups.get(key).set(b.futures.join('.'),step)
   }
   let worst=0, witness=null, ambiguous=0, separated=0
   let largestRadius=0, failingCells=0, radiusWitness=null
-  for (const g of groups.values()) {
-    if (g.size<2) continue
+  let twoSymbolsFailed=0, worstAfterBit=0
+  for (const [observationKey,g] of groups) {
+    if (g.size<2) {
+      if (plans) plans.set(observationKey,[...g.values()])
+      continue
+    }
     ambiguous++
     const members=[...g.values()]
     let diameter=0
+    const pairCosts=members.map(()=>members.map(()=>0))
     const costs=members.map(()=>0)
     const farthest=members.map(()=>null)
     for (let i=0;i<members.length;i++) for (let j=0;j<i;j++) {
@@ -79,6 +100,7 @@ function analyze(source, target, probes) {
         if (x===y) continue
         const d=errors(target.draft(a+u,x),target.draft(b+u,y))
         diameter=Math.max(diameter,d.maximum)
+        pairCosts[i][j]=pairCosts[j][i]=Math.max(pairCosts[i][j],d.maximum)
         if (d.maximum>costs[i]) { costs[i]=d.maximum; farthest[i]=[b,u] }
         if (d.maximum>costs[j]) { costs[j]=d.maximum; farthest[j]=[a,u] }
         if (d.maximum>worst) {
@@ -89,7 +111,22 @@ function analyze(source, target, probes) {
     }
     if (diameter>6+1e-7) separated++
     const radius=Math.min(...costs)
-    if (radius>3+1e-7) failingCells++
+    if (radius>3+1e-7) {
+      failingCells++
+      let bestRadius=Infinity, centers=null
+      for (let i=0;i<members.length;i++) for (let j=0;j<i;j++) {
+        const r=Math.max(...members.map((_,k)=>Math.min(pairCosts[i][k],pairCosts[j][k])))
+        if (r<bestRadius) { bestRadius=r; centers=[i,j] }
+      }
+      // The extra author bit selects either executable state once for the whole menu.
+      for (const i of centers) target.verify(members[i])
+      if (plans) plans.set(observationKey,centers.map(i=>members[i]))
+      worstAfterBit=Math.max(worstAfterBit,bestRadius)
+      if (bestRadius>3+1e-7) twoSymbolsFailed++
+    } else {
+      if (plans) plans.set(observationKey,[members[costs.indexOf(radius)]])
+      worstAfterBit=Math.max(worstAfterBit,radius)
+    }
     if (radius>largestRadius) {
       largestRadius=radius
       const i=costs.indexOf(radius)
@@ -106,14 +143,48 @@ function analyze(source, target, probes) {
   }
   return {source:source.name,target:target.name,source_menu:probes.length===requests.length,
     probes:probes.map(i=>requests[i]),worst_native_radius_mm:largestRadius,
+    optional_bit_worst_mm:worstAfterBit,cells_failing_with_optional_bit:twoSymbolsFailed,
     cells_without_3mm_native_representative:failingCells,radius_witness:radiusWitness,grid_settings:steps.length,
     observation_groups:groups.size,multiple_target_menus:ambiguous,groups_above_6mm:separated,
     worst_target_separation_mm:worst,lower_bound_mm:worst/2,witness}
 }
 
+function replay(source,target,probes) {
+  const plans=new Map(), histories=new Map()
+  analyze(source,target,probes,plans)
+  for (const s of steps) {
+    const k=observation(source,target,s,probes)
+    const centers=plans.get(k)
+    if (!histories.has(k)) histories.set(k,[])
+    const costs=centers.map(center=>distance(target,s,center))
+    histories.get(k).push([s,costs.indexOf(Math.min(...costs))])
+  }
+  let missing=0,passed=0,requestedBit=0,worst=0,worstStep=null
+  let oraclePassed=0,oracleWorst=0,choiceErrors=0
+  for (const s of heldOutSteps) {
+    const k=observation(source,target,s,probes), centers=plans.get(k)
+    if (!centers) { missing++; continue }
+    // The writer knows nominal ease and chooses the closest observed setting; ties go lower.
+    const examples=histories.get(k)
+    const [,symbol]=examples.reduce((a,b)=>Math.abs(a[0]-s)<=Math.abs(b[0]-s)?a:b)
+    const actual=distance(target,s,centers[symbol])
+    const oracle=Math.min(...centers.map(c=>distance(target,s,c)))
+    if (centers.length===2) requestedBit++
+    if (actual<=3+1e-7) passed++
+    if (oracle<=3+1e-7) oraclePassed++
+    if (actual>3+1e-7 && oracle<=3+1e-7) choiceErrors++
+    oracleWorst=Math.max(oracleWorst,oracle)
+    if (actual>worst) { worst=actual; worstStep=[s,centers[symbol]] }
+  }
+  if (worstStep) for (const body of [source,target]) for (const s of worstStep) body.verify(s)
+  return {source:source.name,target:target.name,source_menu:probes.length===4,test:heldOutSteps.length,
+    unseen_observation:missing,extra_bit_queries:requestedBit,passed,worst_mm:worst,oracle_passed:oraclePassed,
+    oracle_worst_mm:oracleWorst,wrong_symbol_failures:choiceErrors}
+}
+
 const bodies=registered.map(openBody), rows=[]
 for (const a of bodies) for (const b of bodies) if (a!==b) {
   const menus=mode==='--probe-study' ? [[],[0],[1],[2],[3],[0,1,2,3]] : [[],[0,1,2,3]]
-  for (const probes of menus) rows.push(analyze(a,b,probes))
+  for (const probes of menus) rows.push(mode==="--held-out" ? replay(a,b,probes) : analyze(a,b,probes))
 }
 writeFileSync(destination,JSON.stringify(rows,null,2),{flag:'wx'})
