@@ -14,6 +14,7 @@ from cuff_receipt_response import WIDTH_STEP_MM, packet, read_width, width_only_
 from edit_repaired_cuff_fullness import joints, redraft_spec
 from grade_after_bilateral_repair import band_edge_estimate
 from test_cuff_wrist_memory import dimensions
+from test_hidden_sleeve_length import solver_hash
 
 from sewable.core.pattern import load_garmentcode
 
@@ -89,12 +90,15 @@ def case(rid, dataset, tmp):
             )
         )
     a, b = rows
-    if a[0] != b[0] or a[1] != b[1] or a[6] != b[6] or a[2] == b[2]:
+    same_bytes = a[0] == b[0]
+    same_canonical = solver_hash(json.loads(a[0])) == solver_hash(json.loads(b[0]))
+    if not same_canonical or a[1] != b[1] or a[6] != b[6] or a[2] == b[2]:
         return {"status": "file_or_symbol_condition_failed"}
     gap = abs(a[5] - b[5])
     return {
         "status": "witness" if gap > 6 else "targets_within_6mm",
-        "receipt_bytes_equal": 1,
+        "receipt_bytes_equal": int(same_bytes),
+        "canonical_receipt_equal": int(same_canonical),
         "dual_bytes_equal": 1,
         "pure_bytes_equal": 0,
         "max_input_change_mm": max(abs(x[3] - x[4]) for x in rows),
@@ -121,6 +125,7 @@ if __name__ == "__main__":
         "position",
         "status",
         "receipt_bytes_equal",
+        "canonical_receipt_equal",
         "dual_bytes_equal",
         "pure_bytes_equal",
         "max_input_change_mm",
