@@ -10,7 +10,13 @@ from tempfile import TemporaryDirectory
 
 import yaml
 from assets.bodies.body_params import BodyParameters
-from cuff_receipt_response import WIDTH_STEP_MM, packet, read_width, width_only_record
+from cuff_receipt_response import (
+    WIDTH_STEP_MM,
+    latent_record,
+    packet,
+    read_width,
+    width_only_record,
+)
 from edit_repaired_cuff_fullness import joints, redraft_spec
 from grade_after_bilateral_repair import band_edge_estimate
 from test_cuff_wrist_memory import dimensions
@@ -27,7 +33,7 @@ def with_fullness(design, value):
     return d
 
 
-def case(rid, dataset, tmp):
+def case(rid, dataset, tmp, latent=False):
     parts = rid.split(":")[0].split("__")
     path = dataset.joinpath(*parts)
     sid = parts[-1]
@@ -61,9 +67,17 @@ def case(rid, dataset, tmp):
             probe_allowed=rmin <= 0.9 * factor <= rmax,
             bits=2,
             use_residue=True,
-            calibrate=lambda: redraft_spec(sid, body, author, 0.9),
+            calibrate=lambda author=author: redraft_spec(sid, body, author, 0.9),
         )
         pure = width_only_record(rid, wrist, src)
+        if latent:
+            shared = latent_record(
+                rid,
+                wrist,
+                src,
+                probe_allowed=rmin <= 0.9 * factor <= rmax,
+                calibrate=lambda author=author: redraft_spec(sid, body, author, 0.9),
+            )
         damaged = with_fullness(author, length / midpoint)
         spec = redraft_spec(sid, body, damaged, 1.0)
         file = tmp / f"receipt-{i}.json"
@@ -87,6 +101,7 @@ def case(rid, dataset, tmp):
                 target,
                 read_width(both, rid, wrist, GRADE, obs),
                 read_width(pure, rid, wrist, GRADE, obs),
+                read_width(shared, rid, wrist, GRADE, obs) if latent else None,
             )
         )
     a, b = rows
@@ -106,6 +121,11 @@ def case(rid, dataset, tmp):
         "common_output_bound_mm": gap / 2,
         "dual_max_error_mm": max(abs(x[6] - x[5]) for x in rows),
         "pure_max_error_mm": max(abs(x[7] - x[5]) for x in rows),
+        **(
+            {"latent_max_error_mm": max(abs(x[8] - x[5]) for x in rows)}
+            if latent
+            else {}
+        ),
     }
 
 
@@ -113,6 +133,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("root", "roster", "data", "out"):
         p.add_argument(n, type=Path)
+    p.add_argument("--latent", action="store_true")
     a = p.parse_args()
     ids = json.loads((a.root / "clean/batch_protocol.json").read_bytes())["ids"]
     with a.roster.open() as f:
@@ -135,9 +156,13 @@ if __name__ == "__main__":
         "pure_max_error_mm",
     )
     with a.out.open("x", newline="") as f:
+        if a.latent:
+            fields += ("latent_max_error_mm",)
         writer = csv.DictWriter(f, fields)
         writer.writeheader()
         for i in selected:
             with TemporaryDirectory(dir=a.out.parent) as tmp:
-                writer.writerow({"position": i, **case(ids[i - 1], a.data, Path(tmp))})
+                writer.writerow(
+                    {"position": i, **case(ids[i - 1], a.data, Path(tmp), a.latent)}
+                )
             f.flush()

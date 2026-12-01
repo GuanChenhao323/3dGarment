@@ -24,6 +24,25 @@ def width_only_record(revision, wrist, source):
     return value + binding(revision, wrist, value)
 
 
+def latent_record(revision, wrist, source, *, probe_allowed, calibrate):
+    """Encode the effective unclipped width over the supported edit range."""
+    _, width = dimensions(source)
+    if probe_allowed and abs(width - wrist) <= 1e-5:
+        width = MIN_CHANGE * calibration_width(source, calibrate(), wrist)
+    value = bytes([0x98 + width_level(width) % 8])
+    return value + binding(revision, wrist, value)
+
+
+def latent_width(symbol, wrist, observed):
+    # All levels below the first admissible one encode unattainable responses.
+    first = width_level(MIN_CHANGE * wrist)
+    first += (symbol - first) % 8
+    near = max(first, round(unwrap_width(symbol, 8, observed) / WIDTH_STEP_MM))
+    levels = {first, near, near + 8, max(first, near - 8)}
+    candidates = [max(MIN_CHANGE * wrist, n * WIDTH_STEP_MM) for n in levels]
+    return min(candidates, key=lambda w: (abs(max(wrist, w) - observed), w))
+
+
 def packet(
     revision, wrist, source, *, probe_allowed, bits, calibrate, use_residue=False
 ):
@@ -62,14 +81,17 @@ def read_width(record, revision, wrist, change, observed_width=None):
         return width_response(0, wrist, change, 0)
     if 0x88 <= h <= 0x8B:
         return width_response(h - 0x88, wrist, change, 2)
-    if 0x8C <= h <= 0x97:
+    if 0x8C <= h <= 0x9F:
         if (
             observed_width is None
             or not math.isfinite(observed_width)
             or observed_width <= 0
         ):
             return None
-        symbol, levels = (h - 0x8C, 4) if h < 0x90 else (h - 0x90, 8)
-        original_width = unwrap_width(symbol, levels, observed_width)
+        if h >= 0x98:
+            original_width = latent_width(h - 0x98, wrist, observed_width)
+        else:
+            symbol, levels = (h - 0x8C, 4) if h < 0x90 else (h - 0x90, 8)
+            original_width = unwrap_width(symbol, levels, observed_width)
         return max(wrist, original_width / change)
     raise ValueError("Unknown cuff response format")

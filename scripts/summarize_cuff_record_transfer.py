@@ -123,6 +123,8 @@ if __name__ == "__main__":
             view, Counter(r["failure"] or "scored" for r in data if r["view"] == view)
         )
     contrasts = CONTRASTS
+    if "latent" in data[0]:
+        contrasts += tuple((arm, "latent") for arm in ARMS)
     if a.compare_exports:
         with a.compare_exports.open() as f:
             previous = list(csv.DictReader(f))

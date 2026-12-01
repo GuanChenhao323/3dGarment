@@ -12,6 +12,7 @@ import yaml
 from assemble_bilateral_disagreements import received
 from assets.bodies.body_params import BodyParameters
 from cuff_receipt_response import (
+    latent_record,
     packet,
     read_width,
     unwrap_width,
@@ -46,7 +47,7 @@ def error_rows(message, changes=CHANGES):
             yield {"change": change, "side": side, "failure": message}
 
 
-def case(clean, damaged, pred, dataset, tmp, native_grade=False):
+def case(clean, damaged, pred, dataset, tmp, native_grade=False, latent=False):
     rid = clean["id"]
     parts = rid.split(":")[0].split("__")
     sid = parts[-1]
@@ -61,6 +62,14 @@ def case(clean, damaged, pred, dataset, tmp, native_grade=False):
     source_width = dimensions(source)[1]
     allowed = factor["range"][0] <= factor["v"] * 0.9 <= factor["range"][1]
     records = {"width_only": width_only_record(rid, wrist, source)}
+    if latent:
+        records["latent"] = latent_record(
+            rid,
+            wrist,
+            source,
+            probe_allowed=allowed,
+            calibrate=lambda: redraft_spec(sid, body, design, 0.9),
+        )
     for method in ("floor_response", "dual_response"):
         records[method] = packet(
             rid,
@@ -121,7 +130,7 @@ def case(clean, damaged, pred, dataset, tmp, native_grade=False):
                 "error_estimate_mm": observed - source_width,
                 "true_width_mm": truth,
             }
-        for method in METHODS:
+        for method in (*METHODS, "latent") if latent else METHODS:
             start = method if method in repaired else "eight_edges"
             cut = native[start][1] if native_grade else repaired[start]
             target = (
@@ -178,6 +187,7 @@ def run(a):
         for rid in json.loads((a.fresh / "protocol.json").read_bytes())["ids"]
     }
     a.out.mkdir(exist_ok=False, parents=True)
+    methods = (*METHODS, "latent") if a.latent else METHODS
     fields = [
         "view",
         "position",
@@ -189,8 +199,8 @@ def run(a):
         "true_width_mm",
         "wrong_period_4",
         "wrong_period_8",
-        *METHODS,
-        *(m + "_refusal" for m in METHODS),
+        *methods,
+        *(m + "_refusal" for m in methods),
     ]
     (a.out / "protocol.json").write_text(
         json.dumps(
@@ -199,6 +209,7 @@ def run(a):
                 "fresh": sha(a.fresh / "protocol.json"),
                 "changes": CHANGES,
                 "native_grade": a.native_grade,
+                "latent": a.latent,
                 "script": sha(Path(__file__)),
                 "codec": sha(Path(__file__).with_name("cuff_receipt_response.py")),
             }
@@ -226,7 +237,13 @@ def run(a):
                         raise ValueError("Frozen input mismatch")
                     with TemporaryDirectory(dir=a.out) as tmp:
                         for row in case(
-                            clean, damage, pred, a.data, Path(tmp), a.native_grade
+                            clean,
+                            damage,
+                            pred,
+                            a.data,
+                            Path(tmp),
+                            a.native_grade,
+                            a.latent,
                         ):
                             writer.writerow({"view": view, "position": pos, **row})
                     stream.flush()
@@ -237,4 +254,5 @@ if __name__ == "__main__":
     for name in ("root", "fresh", "roster", "data", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--native-grade", action="store_true")
+    p.add_argument("--latent", action="store_true")
     run(p.parse_args())
