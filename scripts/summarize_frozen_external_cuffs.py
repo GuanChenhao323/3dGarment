@@ -20,13 +20,17 @@ METHODS = (
 )
 
 
-def summarize(data, replication=False):
+def summarize(data, replication=False, fresh_view=None):
     lookup = {(r["position"], r["side"], r["view"]): r for r in data}
     ranks = {r["position"] for r in data}
     views = ("clean", "replication") if replication else VIEWS
+    expected_designs = 12 if replication else 52
+    if fresh_view:
+        views = ("fresh-broad" if fresh_view == "broad" else "fresh",)
+        expected_designs = 13
     expected = set(product(ranks, ("left", "right"), views))
     if (
-        len(ranks) != (12 if replication else 52)
+        len(ranks) != expected_designs
         or set(lookup) != expected
         or len(data) != len(lookup)
     ):
@@ -44,6 +48,8 @@ def summarize(data, replication=False):
                 raise ValueError("External reference changed across inputs")
     use_majority = "constrained" in data[0]
     methods = (*METHODS, "constrained") if use_majority else METHODS
+    if "unanimous" in data[0]:
+        methods += ("unanimous",)
     for view in views:
         group = [r for r in data if r["view"] == view and r["status"] == "scored"]
         for subset in ("all", "target_changed", "target_preserved"):
@@ -98,6 +104,17 @@ def summarize(data, replication=False):
                         }
                     )
                 if use_majority:
+                    if "unanimous" in data[0]:
+                        out["eight_agree"] = (
+                            sum(int(r["all_overlap"]) for r in rows)
+                            if method == "unanimous"
+                            else ""
+                        )
+                        out["changed_by_unanimity"] = (
+                            sum(int(r["unanimous_altered"]) for r in rows)
+                            if method == "unanimous"
+                            else ""
+                        )
                     for k in ("majority", "assumption", "altered"):
                         out[k] = (
                             sum(int(r[k]) for r in rows)
@@ -125,10 +142,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("cases", "out"):
         p.add_argument(name, type=Path)
-    p.add_argument("--replication", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--replication", action="store_true")
+    mode.add_argument("--fresh-view", choices=("broad", "sparse"))
     a = p.parse_args()
     with a.cases.open() as f:
-        rows = list(summarize(list(csv.DictReader(f)), a.replication))
+        rows = list(summarize(list(csv.DictReader(f)), a.replication, a.fresh_view))
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
         w.writeheader()

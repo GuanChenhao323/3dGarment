@@ -11,7 +11,7 @@ from statistics import median
 import duckdb
 from audit_gcdmm_cuff_edits import wrists
 from cuff_majority_edit import constrain_width
-from edit_repaired_cuff_fullness import circumference, joints, model_ratio
+from edit_repaired_cuff_fullness import circumference, cuff_roster, joints, model_ratio
 from grade_after_bilateral_repair import band_edge_observations
 from test_frozen_seam_memory import parsed, read_view
 from test_seams_after_coordinate_repair import manifests
@@ -110,8 +110,13 @@ def evaluate(record, pred, refs, i):
             ]
             predicted = max(wrist, opened / model)
             result, compatible = constrain_width(predicted, implied, wrist)
+            all_overlap = max(implied) - min(implied) <= 6.0
+            accepted = result if all_overlap else predicted
             row.update(
                 constrained=abs(result - target),
+                unanimous=abs(accepted - target),
+                all_overlap=int(all_overlap),
+                unanimous_altered=int(abs(accepted - predicted) > 1e-7),
                 majority=int(compatible is not None),
                 assumption=int(sum(abs(x - target) <= 3.0 for x in implied) >= 5),
                 altered=int(abs(result - predicted) > 1e-7),
@@ -120,10 +125,23 @@ def evaluate(record, pred, refs, i):
 
 
 def run(a):
-    with a.roster.open() as f:
-        ranks = {int(r["position"]) for r in csv.DictReader(f) if r["included"] == "1"}
-    if len(ranks) != (12 if a.replication else 52):
-        raise ValueError("Incomplete bilateral cuff roster")
+    if a.fresh_view:
+        ranks = set(cuff_roster("fresh", a.roster))
+        source = json.loads((a.roster / "protocol.json").read_bytes())
+        views = ("fresh-broad" if a.fresh_view == "broad" else "fresh",)
+        for path in (a.root / "clean", a.root / "paired_replication128/pred_clean"):
+            earlier = json.loads((path / "batch_protocol.json").read_bytes())["ids"]
+            if {k.split(":")[0] for k in earlier} & {
+                k.split(":")[0] for k in source["ids"]
+            }:
+                raise ValueError("Fresh garment overlaps an earlier cohort")
+    else:
+        with a.roster.open() as f:
+            ranks = {
+                int(r["position"]) for r in csv.DictReader(f) if r["included"] == "1"
+            }
+        if len(ranks) != (12 if a.replication else 52):
+            raise ValueError("Incomplete bilateral cuff roster")
     if a.replication:
         source, clean = read_view(a.root / "paired_replication128/pred_clean", 128)
         original = json.loads((a.root / "clean/batch_protocol.json").read_bytes())[
@@ -134,7 +152,7 @@ def run(a):
         }:
             raise ValueError("Replication garment overlaps the original cohort")
         views = ("clean", "replication")
-    else:
+    elif not a.fresh_view:
         source, clean = read_view(a.root / "clean", 500)
         views = ("clean", "broad", "original")
     refs = references(a, source["ids"], ranks)
@@ -154,6 +172,9 @@ def run(a):
         "eight_edges",
         "two_predicted",
         "constrained",
+        "unanimous",
+        "all_overlap",
+        "unanimous_altered",
         "majority",
         "assumption",
         "altered",
@@ -167,7 +188,9 @@ def run(a):
                 if a.replication
                 else ("broad" if view == "clean" else view)
             )
-            ids, predictions, files = manifests(a.root, None, matched)
+            ids, predictions, files = manifests(
+                a.root, a.roster if a.fresh_view else None, matched
+            )
             if ids != source["ids"]:
                 raise ValueError("Different frozen records")
             path = files[0] if view == "clean" else files[1]
@@ -195,5 +218,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "roster", "snapshot", "data", "out"):
         p.add_argument(name, type=Path)
-    p.add_argument("--replication", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--replication", action="store_true")
+    mode.add_argument(
+        "--fresh-view",
+        choices=("broad", "sparse"),
+        help="Use the fresh view directory in place of the original roster CSV.",
+    )
     run(p.parse_args())
