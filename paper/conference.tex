@@ -1,0 +1,154 @@
+\documentclass[acmtog,anonymous,review,nonacm,balance=false]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmDOI{}
+\acmJournal{TOG}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\title{When Should Unequal Sewing Edges Stay Unequal?}
+\subtitle{Recovering construction intent for pattern repair and editing}
+\author{Anonymous}
+
+\begin{abstract}
+A longer sewing edge can encode a gather or a cutting error. We ask what a pattern editor must observe to tell these cases apart and preserve the design under a later edit. We construct 83 pairs of garment histories with identical flat patterns. For every pair, any shared response to a 10\% fullness edit misses at least one native target by over 20\,mm. When the histories describe different intended garments, we compare independently draped candidate repairs to a local depth observation. This selects the intended action in 95/96 and 96/96 contrasts on two disjoint sets, with complete repair and edit success on ten and eleven of twelve designs. When even the pristine drawings coincide, we show how to record the author's response to a calibration edit. For two known avatars, seventeen of eighteen eligible designs require exactly two bits to support a specified range of cuff edits within 3\,mm. On published edit targets matched to broadly damaged inputs, learned seam ratios place 72 of 88 wrists within 3\,mm, compared with 48 for an eight-edge geometric rule. Tracing the same wrists into sewn meshes shows why circumference alone cannot establish a three-dimensional improvement.
+\end{abstract}
+\keywords{sewing patterns, design intent, geometric editing, cloth simulation}
+\begin{teaserfigure}
+\centering\includegraphics[width=.95\textwidth]{seam_history_example.pdf}
+\caption{Two possible futures of the same sleeve. The common armhole measures 200\,mm. A gather preserves 240\,mm of material during repair. A damaged plain sleeve returns to 200\,mm. Increasing fullness by 10\% then produces target caps 44\,mm apart. This analytic example uses equal-scale quadratic curves and a fixed wrist edge. Dashed curves show the incoming cap.}
+\Description{An identical incoming sleeve branches into two rows. The gathered cap changes from 240 to 264 millimetres. The corrected plain cap changes from 200 to 220 millimetres.}
+\label{fig:opening}
+\end{teaserfigure}
+\maketitle
+
+\section{Introduction}
+A cutter receives a sleeve cap measuring 240\,mm and a 200\,mm armhole. Gathering the excess would reproduce a plausible sleeve. Shortening the cap would also produce a plausible sleeve. Now ask the cutter to increase fullness by 10\%. A designer who intended a 1.20 gather needs a 264\,mm cap. A designer whose plain sleeve was enlarged by mistake needs a 220\,mm cap after correction and editing. The received lengths agree down to the last millimetre. The desired edits differ by 44\,mm.
+
+This ambiguity affects what counts as a successful repair. A seam can close perfectly after its intended gathers have been removed. Conversely, a model can explain an accidental length error by labeling it as extra fullness. We score these two mistakes separately, execute the edit on the same garment, and compare its output with a fresh run of the original drafting program. This gives a reference for what should move and what should stay fixed.
+
+Our approach distinguishes two sources of information that a flat drawing can lose. A damaged drawing can conceal which of two \emph{different garments} was intended. The drape of the intended garment can then inform the action. A drafting constraint can also give two author settings the \emph{same pristine garment}. In that case we can ask the source to perform a calibration edit before handoff and store its response. We establish when either form of evidence suffices and follow the resulting changes from paper dimensions to the assembled seams.
+
+\section{Construction programs as references}
+GarmentCode supplies editable components, stitch interfaces and body-dependent dimensions~\cite{gc}. GarmentCodeData supplies native pattern specifications, body measurements and simulated garments~\cite{gcd}. We use the declared operations for supervision and rerun the program after each requested parameter change. The receiver has the incoming panels and stitch topology. It only receives an image, draped observation, or source record in the experiments that explicitly provide that input.
+
+\paragraph{Histories and success.}
+Let $H(o)$ be histories consistent with observation $o$, and $E(h,u)$ the native measurement vector after request $u$ under history $h$. For two histories with targets $a$ and $b$, the triangle inequality gives
+\[
+\max(\|z-a\|_\infty,\|z-b\|_\infty)\ \geq\ \tfrac12\|a-b\|_\infty
+\]
+for every common output $z$. An observation has resolved the edit at tolerance $\epsilon$ if one executable action meets the tolerance for every remaining history. In practice we also check the unaffected sewing geometry, since an editor can attain the specified length by moving the wrong endpoint.
+
+\paragraph{A learned source of evidence.}
+We fine-tune rank-32 projection adapters on Qwen3-VL-4B-Instruct for one epoch on 211,374 records. Given an original front rendering and serialized input geometry, the model predicts stitch constraints, their directions and gathering factors. For a long edge of length $L$, short edge $S$, and gather ratio $r$, the residual in short-side sewing length is $|L/r-S|$. We evaluate the registered final checkpoint on the same 500 designs with clean, broadly perturbed, and sparsely perturbed input. Broad damage selects stitches with probability 0.5 and adds coordinate noise. Sparse damage selects stitches with probability 0.1, with at least one selected. The program target and original rendering stay fixed across views. Final constraint micro-F1 is 0.9879, 0.9760 and 0.9855, respectively. On the same broad inputs checkpoint 5,250 scores 0.9753 overall and 0.9344 on gathers, compared with 0.9277 on gathers for the final model. High average recognition accuracy leaves open the action to take on an ambiguous individual garment.
+
+\paragraph{Relation to existing methods.}
+AIpparel edits patterns from text instructions~\cite{aipparel}. Zhou et al.\ synthesize an executable drafting program from a design concept~\cite{design2}. EASE optimizes patterns to realize a specified material allowance on a body~\cite{ease}. In engineering CAD, Casey et al.\ use a solver to reward editability~\cite{casey}. Our candidate outputs may all be executable, with each following a different author history. We compare with the released StEm-Net~\cite{stem} as a direct predictor and as a representation of the same two candidate surfaces. In the source-record experiments we compare codes with the same number of possible messages.
+
+\section{When the intended garments differ}
+For a donor garment we draft one plain sleeve and one with bilateral fullness 1.20. We transplant the gathered pieces into the plain draft to simulate a substitution. The gathered twin is intact. We verify that flat panel geometry, stitch incidence and serialized lengths coincide, and that equality fails on the constructed gather while the declared ratio satisfies the 3\,mm tolerance. To increase fullness by 10\%, native redrafting uses 1.10 and 1.32 for the two histories. On three disjoint blocks of hash-ranked donors, 21, 27 and 35 pairs qualify. The lower bound on any common edit ranges from 20.54 to 53.87\,mm across the 83 pairs. Its median is 24.50\,mm. This construction establishes an ambiguity attainable in native CAD.
+
+\paragraph{Selecting and applying an action.}
+We generate the retained and corrected candidates and independently simulate them on the known body. Each candidate exposes its four sleeve-cap joins. Their union defines a common 50\,mm neighborhood. From the intended garment's calibrated front depth image we back-project 2,000 visible cloth pixels into the same frame. We compare the observed points near the candidate joins with each candidate surface. The observation requires no target seam labels. A whole-garment comparison uses the same targets without the local restriction.
+
+If retention is selected, repair preserves the gathered cap. If correction is selected, it scales each cap to its torso partner. To edit, we scale the cap to the selected fullness times the requested multiplier. Alignments between stationary panel vertices and curve endpoints constrain the translation. Remaining degrees of freedom minimize changes in adjoining stitch ratios. Repair succeeds when all four faulty joins are recovered on the damaged twin, the intact gather survives, previously valid joins stay valid and previously stationary samples move at most 1\,mm. Editing requires each of four cap lengths to reach the program's target within 3\,mm and the unaffected geometry to survive. The pair must pass both tasks across target and candidate repeats.
+
+\begin{table}[t]
+\caption{Interpreting the same paired sleeves on two disjoint sets of twelve designs. The last columns count garments passing both CAD tasks on both histories. Action counts are comparisons across repeated simulations, not independent garments.}
+\label{tab:actions}
+\centering\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Correct actions} & \multicolumn{2}{c}{Joint CAD passes}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Evidence & Set A & Set B & A & B\\\midrule
+StEm-Net parameter head & 43/48 & 42/48 & 7 & 8\\
+StEm-Net candidate fields & 96/96 & 96/96 & 10 & 11\\
+Local visible front depth & 95/96 & 96/96 & 10 & 11\\\bottomrule
+\end{tabular}
+\end{table}
+
+The parameter head preserved 47 of 48 intentional gathers over the two sets but interpreted ten damaged plain observations as gathered. With both candidates available, the released field decoder compares unsigned distances at common probes and distinguishes every action (Table~\ref{tab:actions}). A local front depth comparison reaches the same number of joint CAD passes. On set B a whole-garment depth comparison selected 86/96 actions and passed six designs. Locality matters because the substitution changes a small part of the garment. Selecting the right history still leaves the editor responsible for the neighboring pieces. In one validation design, the native coordinates and their serialized values disagreed about which boundary samples were stationary.
+
+\section{When the pristine garments coincide}
+Let $L$ be the developed sleeve opening, $W$ the avatar wrist circumference and $r$ the authored top gathering factor. In the GarmentCode cuff family the pattern has circumference $C=\max(W,L/r)$. When the wrist floor is active, an interval of $r$ values yields the same paper. On one intact sleeve the program declares $2.681$ and the measured ratio is $2.361$. Treating the nominal relation as a rigid constraint would flag all four valid joins. Conversely, recovering the realized ratio from a perfect scan leaves the nominal setting unknown.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{cuff_wrist_response.pdf}
+\caption{A wrist floor masks different author settings in the original drawing. A downward change in fullness can release the floor. The calibration records the later width at which the settings become distinguishable.}
+\Description{Width responses of identical original cuffs under a change in fullness, with error versus the number of stored bits.}
+\label{fig:floor}
+\end{figure}
+
+\paragraph{A record for future edits.}
+Let $z=1/r$. Multiplying fullness by $c$ gives a circumference of
+\[
+F_i(z,c)=\max(W_i,L_i z/c)
+\]
+on avatar $i$. We know the supported avatars and legal parameter interval at handoff. For multipliers between $c_0=0.90$ and one, the largest separation between two histories on each avatar occurs at $c_0$. This gives a scalar coding problem with a worst-case physical error, related to quantization for a downstream computation~\cite{functional}.
+
+For a cell beginning at $a$, the farthest representative meeting tolerance $\epsilon$ at that endpoint is
+\[
+T_\epsilon(a)=\min_i \frac{c_0}{L_i}\big(F_i(a,c_0)+\epsilon\big),
+\]
+clipped to the legal range. The cell can extend to $T_\epsilon(T_\epsilon(a))$. Any larger representative violates the left endpoint on at least one body. Any smaller one cannot reach as far right. Greedily repeating the construction therefore covers the legal interval with the fewest cells at this tolerance. The receiver uses the cell representative for every supported body and request. To obtain the symbol without reading the author's parameter, request one calibration at $c_0$ on the body minimizing $W_i/L_i$. If it remains at the floor, all supported bodies remain there throughout the edit range. Otherwise its measured width identifies $z$.
+
+Of 27 registered pairs of avatars, 18 allowed multiple legal histories with matching original drawings on both bodies. On 216 independently redrafted targets, a two-bit record kept every tested width within 3\,mm, with maximum error 2.463\,mm. Uniform two-bit bins in $r$ or $1/r$ passed 174 and 176 targets. To certify necessity, we regenerated histories whose sources matched exactly and whose edited targets differed by more than 6\,mm on at least one body for every pair. Ten designs admitted four such histories and seven admitted three. Thus seventeen designs require exactly two fixed-length bits at the stated tolerance. The last design needs one. The receiver and writer already share the incoming drawings, body profiles and protocol. A file record including format and binding occupies 17 bytes. Reopening 108 actual files on six designs preserved all 36 identity requests and gave a maximum error of 2.307\,mm on 72 graded drawings.
+
+\paragraph{Damage at handoff.}
+For a damaged drawing we bind the record to the original revision and wrist. One bit selects the source regime. If the clean cuff is wrist-limited and a 0.9 calibration is legal, four symbols encode the calibrated width. Otherwise four symbols store the original circumference rounded in 5.4\,mm steps modulo four. The receiver uses the median width implied by eight straight cuff-band edges to choose the nearest compatible level. An incoming estimate less than 8.1\,mm from the original width recovers the right level. A control uses all eight symbols for width alone. The initial repair, body and subsequent edit requests are the same in both arms.
+
+We evaluated the frozen scheme on 52 symmetric designs at multipliers 0.925, 0.975 and 1.05. Six of 312 wrist edits were outside the legal range and six belonged to an irreproducible damaged receipt. On 300 reopened files per corruption, the dual record passed 292 broad and 280 sparse edits at 3\,mm, compared with 252 and 240 for the equal-budget width control. All forty additional passes in each comparison came from the ten wrist-limited designs. The pure width symbols and dual record made identical decisions on the other 41 evaluable designs. On sparse damage, using a response record only on the floor branch and retaining geometry elsewhere passed 291. Thus a coarsely recorded width can lose detail that survives in a lightly damaged file.
+
+\section{Repair and editing on the same received pattern}
+We first consider inputs without a source record. An ordinary geometric estimate uses the median of eight width measurements from the front and back band pieces on both wrists. A learned estimate uses the opening length and the predicted directed fullness ratios on the two sleeves. Both feed the same wrist floor and cut edit. We call a wrist faulty when its circumference differs by more than 6\,mm from its clean reference. The 52-design broad cohort contains 23 faulty wrists. Geometry restores sixteen and the model seventeen, with one new fault each. Applying the same later grading operation to those repairs yields 160 versus 164 passing wrist edits out of 194 legal requests. The model-minus-geometry mean width error difference is $+0.033$\,mm (design-paired 95\% bootstrap interval $[-0.323,0.399]$). The broad cohort helped us develop the eight-edge comparison.
+
+\paragraph{Completing published edits.}
+GCD-MM records the pattern before and after an authorized edit~\cite{aipparel}. We supply the \emph{edited sleeve opening} and hide the edited cuff dimension. Among 904 held-out official test instructions mentioning sleeves and uniquely matched to their files, 279 designs retain comparable symmetric cuffs. The old native drawings match both original sewing measurements within 0.1\,mm. Equating the cuff to the opening passes 16/558 wrists at 3\,mm. Preserving the old measured gather ratio with a wrist floor passes all 558, with maximum error 2.444\,mm. These external edits change sleeve length. Only ten target cuff widths change by more than 3\,mm and none by more than 6\,mm.
+
+We then match the project's own frozen validation inputs to the published targets. Of 52 designs, 44 have unambiguous matches and no overlap with the project's 211,374 training records by design ID. Forty-one of these 44 belong to GCD-MM's training split and three to its test split. This experiment evaluates our predictor. Every method receives the same edited opening. With broad corruption the model improves the mean error from 2.875 to 1.850\,mm (design-paired interval for the difference $[-1.774,-0.275]$\,mm). At 3\,mm it rescues 28 wrists and introduces four misses. With sparse corruption it rescues none and introduces four.
+
+\begin{table}[t]
+\centering\small
+\caption{Wrists meeting the 3\,mm tolerance on published edit targets. The model predicts bilateral fullness. The last column allows geometric measurements to constrain its answer when all eight agree within a common tolerance interval.}
+\label{tab:width}
+\begin{tabular}{lrrrr}\toprule
+Input & Wrists & Geometry & Model & Constrained\\\midrule
+Clean & 88 & 88 & 88 & 88\\
+Broad damage & 88 & 48 & 72 & 72\\
+Sparse damage & 88 & 84 & 80 & 82\\
+Disjoint sparse & 18 & 16 & 12 & 14\\\bottomrule
+\end{tabular}
+\end{table}
+
+The eight edges also allow a conditional check on the model. Each implies a future width after relative scaling by the change in opening and clipping at the wrist floor. Let $S$ contain all widths within 3\,mm of at least five implied widths. Any two members share at least two supporting measurements, so $\operatorname{diam}(S)\leq6$\,mm. If $S$ is nonempty, the nearest output to the model within 3\,mm of every element of $S$ is its projection onto $[\max S-3,\min S+3]$, subject to the wrist floor. The guarantee requires that at least five measurements actually cover the target. On broad damage $S$ was nonempty on 50 wrists, but the assumption held on only 18. Applying the projection whenever possible reduced the pass count from 72 to 64. Requiring all eight measurement intervals to overlap before activation retained all 72 and rescued two sparse failures on each cohort (Table~\ref{tab:width}). The first cohort informed the five-edge intervention and the disjoint sparse cohort was inspected before the eight-edge refinement.
+
+\section{From paper to a sewn surface}
+We preserve sewing addresses to measure the same wrist after native triangulation and assembly. We compare upper and lower sewn curves with the independently redrafted target, measure whole-surface distance, and reopen the exported pattern to check its circumference. Seven wrists on which the model and eight-edge rule disagreed allow individual failures to be followed. For the three faulty wrists restored only by the model, its width is closer after repair while its upper sewn curve is farther away (Fig.~\ref{fig:trace}). Holding a repaired attachment in place and allowing the flounce and sleeve attachment to move during grading separates two operations with different spatial requirements.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{cuff_repair_transfer.pdf}
+\caption{Same-wrist differences between the learned and eight-edge repairs across initial correction and two subsequent edits. Each row is a single disagreement. Favorable circumference changes can accompany unfavorable upper-seam changes.}
+\Description{Paired points for wrist circumference and assembled seam distance on seven wrists.}
+\label{fig:trace}
+\end{figure}
+
+On 13 disjoint designs, one torso triangulation failed and one damaged receipt could not be reproduced. With the same eight-edge repair and cut widths on the eleven remaining garments, updating placement lowered mean upper curve distance from 1.885 to 1.695\,mm (44 edits, design-paired interval for the difference $[-0.382,-0.035]$\,mm). Holding the midpoint fixed throughout instead gave 2.048\,mm. Whole-surface distance fell from 1.057 to 0.972\,mm. Supplying the exact native width in a separate intervention reduced width error from 4.796 to 0.359\,mm under the delta exporter, yet with staged placement the upper seam distance changed by only $-0.018$\,mm (interval $[-0.081,0.046]$). Local shape improved slightly after aligning arc-length centroids. Placement still contributed to absolute error.
+
+Cold-start cloth simulation adds a second source of uncertainty. On the first independent cuff case, two placement procedures produced byte-identical drawings and identical initial vertices and faces. Both runs used the same GPU, reached rest at frame 439 and reported no collisions. Their mean upper-seam distances to the same two native target repeats were 1.839 and 1.732\,mm, on opposite sides of the fixed-placement baseline of 1.764\,mm. The identical-input runs differed by 0.276\,mm on the upper curve and by 3.35\,mm at the 95th percentile of whole-garment vertex displacement. Method rankings on this single settled garment are unresolved.
+
+\section{Discussion}
+The target of repair is a relationship that survives an edit. Comparing two executable histories makes the information requirement measurable. Local depth distinguishes candidate garments when they drape differently. A source response distinguishes histories whose pristine cuts coincide. Both the wrist-floor bound and the eight-edge condition state what the receiver must know for its conclusion to hold.
+
+The evidence is strongest for program-defined geometry under the specified editing operation. The camera experiments use registered synthetic depth and a common avatar, and the coding bound assumes known recipient bodies. The published sleeve edits show that ordinary measured ratios already handle many clean changes. On physical material the distribution of excess between sewing marks and the fabric response introduce additional variables. Published muslin experiments measured substantially larger seam relief than our corresponding digital coupon~\cite{muslin}. A paired sewing trial with the same target operating on intentional gathers and accidental mismatches remains necessary to evaluate the final finish.
+
+\begin{thebibliography}{10}
+\bibitem{gc} M. Korosteleva and O. Sorkine-Hornung. \href{https://arxiv.org/abs/2306.03642}{GarmentCode: Programming Parametric Sewing Patterns}. ACM TOG, 2023.
+\bibitem{gcd} M. Korosteleva et al. \href{https://igl.ethz.ch/projects/GarmentCodeData/}{GarmentCodeData: A Dataset of 3D Made-to-Measure Garments With Sewing Patterns}. ECCV, 2024.
+\bibitem{aipparel} K. Nakayama et al. \href{https://openaccess.thecvf.com/content/CVPR2025/html/Nakayama_AIpparel_A_Multimodal_Foundation_Model_for_Digital_Garments_CVPR_2025_paper.html}{AIpparel: A Multimodal Foundation Model for Digital Garments}. CVPR, 2025.
+\bibitem{design2} F. Zhou et al. \href{https://style3d.github.io/design2garmentcode/}{Design2GarmentCode: Turning Design Concepts to Tangible Garments Through Program Synthesis}. CVPR, 2025.
+\bibitem{ease} K. Bartol et al. \href{https://arxiv.org/abs/2606.29419}{EASE: Parametric Garment Design with Explicit and Local Ease Control}. Computers \& Graphics, 2026.
+\bibitem{casey} E. Casey et al. \href{https://openaccess.thecvf.com/content/ICCV2025/papers/Casey_Aligning_Constraint_Generation_with_Design_Intent_in_Parametric_CAD_ICCV_2025_paper.pdf}{Aligning Constraint Generation with Design Intent in Parametric CAD}. ICCV, 2025.
+\bibitem{stem} A. Sanchietti et al. \href{https://arxiv.org/abs/2607.00829}{Stitched Embeddings: A Unified Latent Space for 3D Garments and 2D Patterns}. ECCV, 2026.
+\bibitem{functional} V. Misra, V. K. Goyal and L. R. Varshney. \href{https://arxiv.org/abs/0811.3617}{Distributed Scalar Quantization for Computing: High-Resolution Analysis and Extensions}. IEEE Transactions on Information Theory, 2011.
+\bibitem{muslin} H. Lee, S. Park and Y. Lee. \href{https://doi.org/10.1186/s40691-023-00364-6}{Quantitative analysis of 3D seam shape according to easing conditions for efficient sewing using muslin}. Fashion and Textiles, 2023.
+\end{thebibliography}
+\end{document}
