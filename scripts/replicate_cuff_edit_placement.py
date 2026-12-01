@@ -10,14 +10,17 @@ import yaml
 from assemble_bilateral_disagreements import MESH_ERRORS, received
 from assemble_edited_cuffs import compare, sew
 from assets.bodies.body_params import BodyParameters
+from cuff_interval_record import archive as interval_archive
+from cuff_interval_record import grade as interval_grade
 from cuff_receipt_response import packet, read_width
 from cuff_seam_placement import carry_repair_placement, preserve_midpoints, shape_scores
 from edit_repaired_cuff_fullness import circumference, cuff_roster, joints, redraft_spec
 from grade_after_bilateral_repair import band_edge_estimate, edit, repair_first
-from native_routing_edits import apply_moves
+from native_routing_edits import apply_moves, changed_geometry
 from test_frozen_seam_memory import sha
 from test_hidden_sleeve_length import solver_hash
 
+from sewable.core.pattern import load_garmentcode
 from sewable.gen.schema import text_to_pattern
 
 ARMS = ("repeat", "fixed", "midpoint", "repair_anchor", "repair_gap")
@@ -60,10 +63,28 @@ def case(
     wrist = body["wrist"] * 10
     setup = ""
     archives = {}
+    interval_error = ""
     try:
         if cfg["left"]["enable_asym"]["v"]:
             raise ValueError("Asymmetric garment")
-        for label, bits in (("floor_flag", 0), ("floor_response", 2), ("dual_response", 2)):
+        if "interval" in arms:
+            try:
+                archives["interval"] = interval_archive(
+                    clean["id"],
+                    wrist,
+                    original,
+                    probe_allowed=factor["range"][0]
+                    <= 0.9 * factor["v"]
+                    <= factor["range"][1],
+                    calibrate=lambda: redraft_spec(sid, body, cfg, 0.9),
+                )
+            except ValueError as exc:
+                interval_error = str(exc)
+        for label, bits in (
+            ("floor_flag", 0),
+            ("floor_response", 2),
+            ("dual_response", 2),
+        ):
             if label in arms:
                 record = tmp / (label + ".bin")
                 record.write_bytes(
@@ -94,11 +115,15 @@ def case(
         for up, low in groups.values():
             repair, _ = repair_first(repair, up, low, wrist, estimate, "eight_measured")
         repaired = apply_moves(receipt, raw, repair)[0]
+        if "interval" in arms:
+            native_repair = load_garmentcode(repaired)
     except ValueError as exc:
         setup = str(exc)
+
     def grade_cut(requested_width, use_native, c, goal):
-        cut = repair
+        cut = native_repair if "interval" in arms else repair
         notes = {}
+        requests = {}
         for side, (up, low) in groups.items():
             notes[side] = ""
             if c == 1:
@@ -108,7 +133,25 @@ def case(
                 target = circumference(goal[1], joints(goal[1], side)[0], 1)
             if target is None:
                 target = max(wrist, circumference(repair, up, 1) / c)
+            if "interval" in arms:
+                up, low = joints(cut, side)
+                requests[side] = target
             cut, notes[side] = edit(cut, up, low, target)
+        if "interval" in arms:
+            written = changed_geometry(repaired, cut)[0]
+            reopened = load_garmentcode(written)
+            for side, target in requests.items():
+                if (
+                    not notes[side]
+                    and abs(
+                        circumference(reopened, joints(reopened, side)[0], 1) - target
+                    )
+                    > 1e-5
+                ):
+                    raise ValueError(
+                        "Native circumference differs from requested width"
+                    )
+            return written, notes
         return apply_moves(receipt, raw, cut)[0], notes
 
     for c in changes:
@@ -133,8 +176,11 @@ def case(
             graded, notes = default_cut, default_notes
             active = False
             try:
+                if arm == "interval" and interval_error:
+                    raise ValueError(interval_error)
                 if arm in archives:
-                    requested = read_width(archives[arm], damaged["id"], wrist, c, estimate)
+                    reader = interval_grade if arm == "interval" else read_width
+                    requested = reader(archives[arm], damaged["id"], wrist, c, estimate)
                     active = requested is not None
                     if active:
                         graded, notes = grade_cut(requested, False, c, goal)
@@ -196,6 +242,7 @@ if __name__ == "__main__":
     mode.add_argument("--native-width", action="store_true")
     mode.add_argument("--response-study", action="store_true")
     mode.add_argument("--residue-study", action="store_true")
+    mode.add_argument("--interval-study", action="store_true")
     a = p.parse_args()
     arms = ("repeat", "gap_only") if a.gap_only else ARMS
     if a.native_width:
@@ -205,6 +252,9 @@ if __name__ == "__main__":
         arms = ("repeat", "repair_gap", "floor_flag", "floor_response", "target_width")
         if a.residue_study:
             arms += ("dual_response",)
+        changes = (0.925, 0.975, 1.05)
+    if a.interval_study:
+        arms = ("repeat", "repair_gap", "dual_response", "interval", "target_width")
         changes = (0.925, 0.975, 1.05)
     manifest = json.loads((a.fresh / "protocol.json").read_text())
     ids = manifest["ids"]
@@ -239,7 +289,11 @@ if __name__ == "__main__":
             "center_mm",
             "centered_mm",
             "surface_mm",
-            *(["record_active"] if a.response_study or a.residue_study else []),
+            *(
+                ["record_active"]
+                if a.response_study or a.residue_study or a.interval_study
+                else []
+            ),
         )
         w = csv.DictWriter(f, fields)
         w.writeheader()

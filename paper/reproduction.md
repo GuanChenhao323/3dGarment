@@ -788,3 +788,5 @@ In the native cuff environment, run `python scripts/check_cuff_latent_radius.py 
 Use `certify_cuff_message_budget.py ROOT BILATERAL_ROSTER_CSV DATA OUTPUT.csv` for the nine-history test. It uses the same full roster, records every admission failure, serializes and reopens the common damaged receipt separately for each legal author, and reports the minimum realized target separation and maximum coherent displacement.
 
 Add `--near-boundary` to the nine-history command to replay position seven at 6.0001 mm spacing. This checks the clipped-interval archive on each actual source at either sign of an observation error 0.000001 mm below its calculated radius, using a separately drafted target for each author.
+
+Run the independent 13-design placement command with `--interval-study` to apply all five arms in original native coordinates and perform the same staged placement and meshing. Pass `--interval-study` to the placement response summarizer with and without `--width-thresholds`. The interval decoder can decline a wrist-limited source when its calibration edit is illegal.
