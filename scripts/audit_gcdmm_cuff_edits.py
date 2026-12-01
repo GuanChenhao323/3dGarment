@@ -78,16 +78,27 @@ def run(a):
         for name in names:
             paths[Path(name).name].append((view, name))
     conn = duckdb.connect(config={"threads": 1})
-    prefix = conn.execute(
-        "SELECT idx, edit_instruction FROM read_parquet(?, file_row_number=true) "
+    text_upper = LIMIT
+    if a.held_out_sleeves:
+        text_upper = conn.execute(
+            "SELECT num_rows FROM parquet_file_metadata(?)", [archive]
+        ).fetchone()[0]
+    metadata = conn.execute(
+        "SELECT file_row_number, idx, edit_instruction FROM read_parquet(?, file_row_number=true) "
         "WHERE file_row_number < ? ORDER BY file_row_number",
-        [archive, LIMIT],
+        [archive, text_upper],
     ).fetchall()
-    counts = Counter(k for k, _ in prefix)
+    counts = Counter(k for _, k, _ in metadata)
     selected = {
         k: paths[k][0][1]
-        for k, text in prefix
-        if text and len(paths[k]) == 1 and paths[k][0][0] == "test" and counts[k] == 1
+        for row_number, k, text in metadata
+        if text
+        and len(paths[k]) == 1
+        and paths[k][0][0] == "test"
+        and counts[k] == 1
+        and (
+            not a.held_out_sleeves or (row_number >= LIMIT and "sleeve" in text.lower())
+        )
     }
     if not selected:
         raise ValueError("No uniquely matched external test designs")
@@ -96,8 +107,8 @@ def run(a):
     data = conn.execute(
         "SELECT file_row_number, idx, edit_instruction, pattern, edited_pattern "
         "FROM read_parquet(?, file_row_number=true) JOIN wanted USING (idx) "
-        "WHERE file_row_number < ? ORDER BY file_row_number",
-        [archive, LIMIT],
+        "WHERE file_row_number >= ? AND file_row_number < ? ORDER BY file_row_number",
+        [archive, LIMIT if a.held_out_sleeves else 0, text_upper],
     )
     fields = [
         "row",
@@ -142,12 +153,13 @@ def run(a):
             f.flush()
     conn.close()
     if seen != set(selected):
-        raise ValueError("Incomplete prefix")
-    print(len(prefix), len(seen))
+        raise ValueError("Incomplete registered selection")
+    print(len(metadata), len(seen))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("snapshot", "data", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--held-out-sleeves", action="store_true")
     run(p.parse_args())
