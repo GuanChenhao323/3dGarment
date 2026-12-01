@@ -7,7 +7,7 @@ import { heldOutShapes } from './probe_diana_notch_ease.mjs'
 import { output, errors } from './test_diana_edit_identifiability.mjs'
 
 const [archiveDirectory, destination, mode] = process.argv.slice(2)
-assert.ok(mode === undefined || ["--probe-study","--held-out","--branch-transfer"].includes(mode))
+assert.ok(mode === undefined || ["--probe-study","--held-out","--branch-transfer","--transfer-locations"].includes(mode))
 const registered = [
   ['0.96-narrowArm','666f64e0ab562c3496133338ac91feb12baa89df858a3c494cb75c74c8b5a83c'],
   ['1.015-wideArm','570ea728813fa014b0176e7fa301f25d3f2ba68e07856f84bbb681f851ad6e01'],
@@ -191,6 +191,45 @@ function replay(source,target,probes,training=steps,test=heldOutSteps,lookup=nul
 
 const bodies=registered.map(openBody), rows=[]
 for (const a of bodies) for (const b of bodies) if (a!==b) {
+  if (mode==='--transfer-locations') {
+    // Neither donor participates in the receiving pair. Freeze the query budget on the donors.
+    const donors=bodies.filter(body=>body!==a && body!==b)
+    const edges=[...new Set(donors.flatMap(body=>body.boundaries))].sort((x,y)=>x-y)
+    const donor=[...new Set([...edges,...edges.slice(1).map((x,i)=>(x+edges[i])/2)])].sort((x,y)=>x-y)
+    const budget=donor.length
+    const uniform=Array.from({length:budget},(_,i)=>20+60*i/(budget-1))
+    const adaptive=Array.from({length:Math.ceil(budget/4)},(_,i)=>20+60*i/(Math.ceil(budget/4)-1))
+    const signatures=new Map()
+    function query(step) {
+      for (const body of [a,b]) body.register(step)
+      const key=[a,b].flatMap(body=>{
+        const state=body.states.get(step)
+        return [state.source,...state.futures]
+      }).join('.')
+      signatures.set(step,key)
+    }
+    adaptive.forEach(query)
+    while (adaptive.length<budget) {
+      let best=-1, index=-1
+      for (let i=1;i<adaptive.length;i++) {
+        const l=adaptive[i-1], r=adaptive[i]
+        const priority=(r-l)*(signatures.get(l)===signatures.get(r)?1:4)
+        if (priority>best) { best=priority; index=i }
+      }
+      const s=(adaptive[index-1]+adaptive[index])/2
+      query(s)
+      adaptive.splice(index,0,s)
+    }
+    assert.equal(signatures.size,budget)
+    const test=steps.slice(1).map(x=>x-0.25*0.61803398875)
+    for (const s of [...uniform,...donor,...test]) { a.register(s); b.register(s) }
+    for (const [arm,train] of [['disjoint',donor],['uniform',uniform],['adaptive',adaptive]]) {
+      for (const probes of [[],[0,1,2,3]]) {
+        rows.push({...replay(a,b,probes,train,test),arm,training:budget,donors:donors.map(x=>x.name).join('+')})
+      }
+    }
+    continue
+  }
   if (mode==='--branch-transfer') {
     const boundaries=[...new Set([...a.boundaries,...b.boundaries])].sort((x,y)=>x-y)
     const mid=(x,y)=>x+(y-x)/2
