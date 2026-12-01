@@ -37,7 +37,14 @@ def placement(arm, receipt, repaired, graded):
 
 
 def case(
-    clean, damaged, dataset, tmp, arms=ARMS, changes=(1.0, 0.9, 1.1), capture=None
+    clean,
+    damaged,
+    dataset,
+    tmp,
+    arms=ARMS,
+    changes=(1.0, 0.9, 1.1),
+    capture=None,
+    native_width=False,
 ):
     parts = clean["id"].split(":")[0].split("__")
     folder = dataset.joinpath(*parts)
@@ -89,9 +96,12 @@ def case(
         for side, (up, low) in groups.items():
             notes[side] = ""
             if c != 1:
-                cut, notes[side] = edit(
-                    cut, up, low, max(wrist, circumference(repair, up, 1) / c)
+                requested = (
+                    circumference(goal[1], joints(goal[1], side)[0], 1)
+                    if native_width
+                    else max(wrist, circumference(repair, up, 1) / c)
                 )
+                cut, notes[side] = edit(cut, up, low, requested)
         graded = apply_moves(receipt, raw, cut)[0]
         cache = {}
         for arm in arms:
@@ -142,9 +152,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("fresh", "data", "out"):
         p.add_argument(n, type=Path)
-    p.add_argument("--gap-only", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--gap-only", action="store_true")
+    mode.add_argument("--native-width", action="store_true")
     a = p.parse_args()
     arms = ("repeat", "gap_only") if a.gap_only else ARMS
+    if a.native_width:
+        arms = ("repeat", "fixed", "repair_gap")
     manifest = json.loads((a.fresh / "protocol.json").read_text())
     ids = manifest["ids"]
     if len(set(ids)) != 128 or len(ids) != 128:
@@ -189,6 +203,8 @@ if __name__ == "__main__":
             if pos not in ranks:
                 continue
             with TemporaryDirectory(dir=a.out) as tmp:
-                for r in case(cr, dr, a.data, Path(tmp), arms):
+                for r in case(
+                    cr, dr, a.data, Path(tmp), arms, native_width=a.native_width
+                ):
                     w.writerow({"position": pos, **r})
             f.flush()
