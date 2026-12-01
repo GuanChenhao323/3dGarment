@@ -10,6 +10,7 @@ import yaml
 from assemble_bilateral_disagreements import MESH_ERRORS, received
 from assemble_edited_cuffs import compare, sew
 from assets.bodies.body_params import BodyParameters
+from cuff_receipt_response import packet, read_width
 from cuff_seam_placement import carry_repair_placement, preserve_midpoints, shape_scores
 from edit_repaired_cuff_fullness import circumference, cuff_roster, joints, redraft_spec
 from grade_after_bilateral_repair import band_edge_estimate, edit, repair_first
@@ -58,9 +59,27 @@ def case(
     factor = cfg["sleeve"]["cuff"]["top_ruffle"]
     wrist = body["wrist"] * 10
     setup = ""
+    archives = {}
     try:
         if cfg["left"]["enable_asym"]["v"]:
             raise ValueError("Asymmetric garment")
+        for label, bits in (("floor_flag", 0), ("floor_response", 2)):
+            if label in arms:
+                record = tmp / (label + ".bin")
+                record.write_bytes(
+                    packet(
+                        clean["id"],
+                        wrist,
+                        original,
+                        probe_allowed=factor["range"][0]
+                        <= factor["v"] * 0.9
+                        <= factor["range"][1],
+                        bits=bits,
+                        calibrate=lambda: redraft_spec(sid, body, cfg, 0.9),
+                    )
+                )
+                archives[label] = record.read_bytes()
+                record.unlink()
         _, receipt = received(
             json.loads((folder / (sid + "_specification.json")).read_bytes()),
             original,
@@ -76,6 +95,21 @@ def case(
         repaired = apply_moves(receipt, raw, repair)[0]
     except ValueError as exc:
         setup = str(exc)
+    def grade_cut(requested_width, use_native, c, goal):
+        cut = repair
+        notes = {}
+        for side, (up, low) in groups.items():
+            notes[side] = ""
+            if c == 1:
+                continue
+            target = requested_width
+            if use_native:
+                target = circumference(goal[1], joints(goal[1], side)[0], 1)
+            if target is None:
+                target = max(wrist, circumference(repair, up, 1) / c)
+            cut, notes[side] = edit(cut, up, low, target)
+        return apply_moves(receipt, raw, cut)[0], notes
+
     for c in changes:
         error = setup
         if not factor["range"][0] <= factor["v"] * c <= factor["range"][1]:
@@ -91,25 +125,27 @@ def case(
                 for arm in arms:
                     yield {"side": side, "change": c, "arm": arm, "failure": error}
             continue
-        cut = repair
-        notes = {}
-        for side, (up, low) in groups.items():
-            notes[side] = ""
-            if c != 1:
-                requested = (
-                    circumference(goal[1], joints(goal[1], side)[0], 1)
-                    if native_width
-                    else max(wrist, circumference(repair, up, 1) / c)
-                )
-                cut, notes[side] = edit(cut, up, low, requested)
-        graded = apply_moves(receipt, raw, cut)[0]
+
+        default_cut, default_notes = grade_cut(None, native_width, c, goal)
         cache = {}
         for arm in arms:
+            graded, notes = default_cut, default_notes
+            active = False
             try:
+                if arm in archives:
+                    requested = read_width(archives[arm], damaged["id"], wrist, c)
+                    active = requested is not None
+                    if active:
+                        graded, notes = grade_cut(requested, False, c, goal)
+                elif arm == "target_width":
+                    graded, notes = grade_cut(None, True, c, goal)
+                placement_arm = (
+                    "repair_gap" if arm in (*archives, "target_width") else arm
+                )
                 spec = (
                     reference
                     if arm == "repeat"
-                    else placement(arm, receipt, repaired, graded)
+                    else placement(placement_arm, receipt, repaired, graded)
                 )
                 key = solver_hash(spec)
                 if key not in cache:
@@ -134,6 +170,8 @@ def case(
                         > 1e-6
                     ),
                 }
+                if archives:
+                    row["record_active"] = int(active) if arm in archives else ""
                 if mesh is not None:
                     s = compare(mesh, goal, up, low)
                     del s["width_mae_mm"]
@@ -155,10 +193,15 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--gap-only", action="store_true")
     mode.add_argument("--native-width", action="store_true")
+    mode.add_argument("--response-study", action="store_true")
     a = p.parse_args()
     arms = ("repeat", "gap_only") if a.gap_only else ARMS
     if a.native_width:
         arms = ("repeat", "fixed", "repair_gap")
+    changes = (1.0, 0.9, 1.1)
+    if a.response_study:
+        arms = ("repeat", "repair_gap", "floor_flag", "floor_response", "target_width")
+        changes = (0.925, 0.975, 1.05)
     manifest = json.loads((a.fresh / "protocol.json").read_text())
     ids = manifest["ids"]
     if len(set(ids)) != 128 or len(ids) != 128:
@@ -192,6 +235,7 @@ if __name__ == "__main__":
             "center_mm",
             "centered_mm",
             "surface_mm",
+            *(["record_active"] if a.response_study else []),
         )
         w = csv.DictWriter(f, fields)
         w.writeheader()
@@ -204,7 +248,13 @@ if __name__ == "__main__":
                 continue
             with TemporaryDirectory(dir=a.out) as tmp:
                 for r in case(
-                    cr, dr, a.data, Path(tmp), arms, native_width=a.native_width
+                    cr,
+                    dr,
+                    a.data,
+                    Path(tmp),
+                    arms,
+                    changes=changes,
+                    native_width=a.native_width,
                 ):
                     w.writerow({"position": pos, **r})
             f.flush()
