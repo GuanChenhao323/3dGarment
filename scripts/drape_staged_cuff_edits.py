@@ -70,65 +70,69 @@ def study(a):
                     "arm": label,
                     "failure": " / ".join(sorted(reasons)),
                 }
-        runs = {}
-        for label in ("repeat", "repeat2", *ARMS[1:]):
-            spec = specs.get("repeat" if label == "repeat2" else label)
-            if spec is None:
+        yield from compare_drapes(a, p, rank, sid, specs, ARMS[1:])
+
+
+def compare_drapes(a, p, rank, sid, specs, methods):
+    runs = {}
+    for label in ("repeat", "repeat2", *methods):
+        spec = specs.get("repeat" if label == "repeat2" else label)
+        if spec is None:
+            continue
+        path = p / "inputs" / label / (sid + "_specification.json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        record_json(path, spec)
+        dest = p / label
+        dest.mkdir(exist_ok=True)
+        record_json(
+            dest / "inputs.json",
+            {
+                "spec": sha(path),
+                "config": sha(a.config),
+                "texture": sha(a.texture),
+                "system": sha(a.system_dir / "system.json"),
+            },
+        )
+        sim = compute(path, None, dest, a)
+        if sim.get("failure"):
+            yield {"rank": rank, "arm": label, "failure": sim["failure"]}
+            continue
+        drape = sim["drape"]
+        mesh = Path(drape["final_mesh"])
+        lines = extract_curves(mesh.parent, sid)
+        joins = seams(spec)
+        runs[label] = (
+            drape,
+            read_surface(mesh, 10),
+            {k: lines.get(i) for k, i in joins.items()},
+        )
+    for label, (drape, surface, lines) in runs.items():
+        for ref in ("repeat", "repeat2"):
+            if ref not in runs or ref == label:
                 continue
-            path = p / "inputs" / label / (sid + "_specification.json")
-            path.parent.mkdir(parents=True, exist_ok=True)
-            record_json(path, spec)
-            dest = p / label
-            dest.mkdir(exist_ok=True)
-            record_json(
-                dest / "inputs.json",
-                {
-                    "spec": sha(path),
-                    "config": sha(a.config),
-                    "texture": sha(a.texture),
-                    "system": sha(a.system_dir / "system.json"),
-                },
-            )
-            sim = compute(path, None, dest, a)
-            if sim.get("failure"):
-                yield {"rank": rank, "arm": label, "failure": sim["failure"]}
-                continue
-            drape = sim["drape"]
-            mesh = Path(drape["final_mesh"])
-            lines = extract_curves(mesh.parent, sid)
-            joins = seams(spec)
-            runs[label] = (
-                drape,
-                read_surface(mesh, 10),
-                {k: lines.get(i) for k, i in joins.items()},
-            )
-        for label, (drape, surface, lines) in runs.items():
-            for ref in ("repeat", "repeat2"):
-                if ref not in runs or ref == label:
-                    continue
-                _, target, curves = runs[ref]
-                if set(lines) != set(curves):
-                    raise ValueError("Cuff addresses changed")
-                surf = (
-                    directed(surface, target, 4096, 323)["mean_mm"]
-                    + directed(target, surface, 4096, 324)["mean_mm"]
-                ) / 2
-                for k, curve in curves.items():
-                    found = curve is not None and lines[k] is not None
-                    yield {
-                        "rank": rank,
-                        "arm": label,
-                        "reference": ref,
-                        "side": k[0],
-                        "half": k[1],
-                        "seam": k[2],
-                        "curve_mm": curve_distance(lines[k], curve) if found else "",
-                        "surface_mm": surf,
-                        "static": drape["static"],
-                        "body_contacts": drape["body_collisions"],
-                        "self_contacts": drape["self_collisions"],
-                        "failure": "" if found else "untraced_seam",
-                    }
+            _, target, curves = runs[ref]
+            if set(lines) != set(curves):
+                raise ValueError("Cuff addresses changed")
+            surf = (
+                directed(surface, target, 4096, 323)["mean_mm"]
+                + directed(target, surface, 4096, 324)["mean_mm"]
+            ) / 2
+            for k, curve in curves.items():
+                found = curve is not None and lines[k] is not None
+                yield {
+                    "rank": rank,
+                    "arm": label,
+                    "reference": ref,
+                    "side": k[0],
+                    "half": k[1],
+                    "seam": k[2],
+                    "curve_mm": curve_distance(lines[k], curve) if found else "",
+                    "surface_mm": surf,
+                    "static": drape["static"],
+                    "body_contacts": drape["body_collisions"],
+                    "self_contacts": drape["self_collisions"],
+                    "failure": "" if found else "untraced_seam",
+                }
 
 
 if __name__ == "__main__":

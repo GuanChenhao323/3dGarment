@@ -181,6 +181,8 @@ def study(a):
             with TemporaryDirectory(dir=a.out) as td:
                 tmp = Path(td)
                 for c in (1.0, 0.9, 1.1):
+                    if a.export_graded and c != 0.9:
+                        continue
                     if c != 1.0 and (pos, selected[0], c, arms[0]) not in futures:
                         continue
                     spec = native0 if c == 1.0 else redraft_spec(sid, body, cfg, c)
@@ -287,6 +289,12 @@ def study(a):
                                 )
                             output.flush()
                             continue
+                        if a.export_graded:
+                            dest = a.out / "specs" / str(pos) / label
+                            dest.mkdir(parents=True, exist_ok=True)
+                            (dest / (sid + "_specification.json")).write_text(
+                                json.dumps(candidate, allow_nan=False)
+                            )
                         for side in selected:
                             top, low = groups[side]
                             score = compare(mesh, goal, top, low)
@@ -325,4 +333,5 @@ if __name__ == "__main__":
     )
     p.add_argument("--placement-study", action="store_true")
     p.add_argument("--repair-placement", action="store_true")
+    p.add_argument("--export-graded", action="store_true")
     study(p.parse_args())
