@@ -15,6 +15,7 @@ from test_frozen_seam_memory import sha
 from trace_draped_seams import extract_curves
 
 ARMS = ("repeat", "fixed", "gap_only", "repair_gap")
+REPLICATION_RANKS = (12, 16, 32, 41, 93, 101, 112, 122, 126)
 
 
 def seams(spec):
@@ -35,7 +36,7 @@ def seams(spec):
     return result
 
 
-def study(a, arms, multiplier):
+def study(a, arms, multiplier, ranks):
     a.idle_card = True
     manifest = json.loads((a.fresh / "protocol.json").read_bytes())
     records = {}
@@ -44,9 +45,11 @@ def study(a, arms, multiplier):
         if sha(path) != manifest["subsets"][arm]:
             raise ValueError("Different frozen input")
         with path.open() as f:
-            records[arm] = [json.loads(next(f)) for _ in range(3)]
-    for rank in (1, 3):
-        cr, dr = (records[k][rank - 1] for k in ("clean", "broad"))
+            records[arm] = {
+                i: json.loads(line) for i, line in enumerate(f, 1) if i in ranks
+            }
+    for rank in ranks:
+        cr, dr = (records[k][rank] for k in ("clean", "broad"))
         if cr["id"] != dr["id"] or cr["id"] != manifest["ids"][rank - 1]:
             raise ValueError("Different input order")
         batch, avatar, sid = cr["id"].split(":")[0].split("__")
@@ -70,7 +73,13 @@ def study(a, arms, multiplier):
                     "arm": label,
                     "failure": " / ".join(sorted(reasons)),
                 }
-        yield from compare_drapes(a, p, rank, sid, specs, arms[1:])
+        methods = list(arms[1:])
+        if a.mirror_replication:
+            for arm in arms[1:]:
+                if arm in specs:
+                    specs[arm + "_repeat"] = specs[arm]
+                    methods.append(arm + "_repeat")
+        yield from compare_drapes(a, p, rank, sid, specs, methods)
 
 
 def compare_drapes(a, p, rank, sid, specs, methods):
@@ -139,22 +148,26 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("fresh", "dataset", "system_dir", "texture", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--mirror-study", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--mirror-study", action="store_true")
+    mode.add_argument("--mirror-replication", action="store_true")
     a = parser.parse_args()
-    arms = ("repeat", "interval", "interval_mirror") if a.mirror_study else ARMS
-    multiplier = 0.925 if a.mirror_study else 0.9
+    mirror = a.mirror_study or a.mirror_replication
+    arms = ("repeat", "interval", "interval_mirror") if mirror else ARMS
+    multiplier = 0.925 if mirror else 0.9
+    ranks = REPLICATION_RANKS if a.mirror_replication else (1, 3)
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
         {
-            "ranks": [1, 3],
+            "ranks": list(ranks),
+            "candidate_repeats": 2 if a.mirror_replication else 1,
             "multiplier": multiplier,
             "arms": list(arms),
             "source": sha(a.fresh / "protocol.json"),
             "script": sha(Path(__file__)),
         },
     )
-    rows = list(study(a, arms, multiplier))
     with (a.out / "summary.csv").open("x", newline="") as stream:
         writer = csv.DictWriter(
             stream,
@@ -174,4 +187,6 @@ if __name__ == "__main__":
             ],
         )
         writer.writeheader()
-        writer.writerows(rows)
+        for row in study(a, arms, multiplier, ranks):
+            writer.writerow(row)
+            stream.flush()

@@ -803,4 +803,6 @@ For the physical photo contrast, use `test_sewn_ruffle_photos.py PRIMARY.pdf NEW
 
 Run the cold-start cloth comparison above with `--mirror-study` and a fresh output directory for the 0.925 edit. It uses the same ranks and two independent native repeats, comparing the three-bit interval record alone with the same record plus a bilateral sleeve reflection flag.
 
+Use `--mirror-replication` in a different output directory for the nine remaining assembly-evaluable designs. This repeats each candidate and the native target twice, for six serial cold starts per design. The CSV is flushed after each completed design. Use the protocol and expected design/arm keys to distinguish an intermediate file from the complete collection.
+
 Pass `--outline-study` to both invocations of the source-fidelity scorer for the outline tag experiment. The encoder hashes the signed, little-endian integer coordinates of each source sleeve on a 1 mm grid. The decoder enumerates the reflected received left/right vertex alternatives per half and updates only cells agreed upon by every matching candidate. The coverage and false-match counts use the source only during evaluation. Hash payloads are counted at 4, 8 and 16 bits per half plus the garment's symmetry flag.
