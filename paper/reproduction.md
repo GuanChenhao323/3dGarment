@@ -784,3 +784,7 @@ Run `certify_cuff_width_alias.py ROOT BILATERAL_ROSTER_CSV DATA OUTPUT.csv` to r
 For the short anonymous paper, run `pdflatex conference.tex` twice from the paper directory. The sleeve-history schematic can be regenerated using `python scripts/plot_seam_history_example.py paper/seam_history_example.pdf` from the repository root.
 
 In the native cuff environment, run `python scripts/check_cuff_latent_radius.py 165.945` to test the decoder at 5,760 points including either side of quantization boundaries and errors approaching its certified radius. The analytic radius is computed from the wrist and the recording step independently of the measured edit outcomes.
+
+Use `certify_cuff_message_budget.py ROOT BILATERAL_ROSTER_CSV DATA OUTPUT.csv` for the nine-history test. It uses the same full roster, records every admission failure, serializes and reopens the common damaged receipt separately for each legal author, and reports the minimum realized target separation and maximum coherent displacement.
+
+Add `--near-boundary` to the nine-history command to replay position seven at 6.0001 mm spacing. This checks the clipped-interval archive on each actual source at either sign of an observation error 0.000001 mm below its calculated radius, using a separately drafted target for each author.

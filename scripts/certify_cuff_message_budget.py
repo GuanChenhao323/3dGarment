@@ -9,8 +9,8 @@ from tempfile import TemporaryDirectory
 
 import yaml
 from assets.bodies.body_params import BodyParameters
-from cuff_interval_record import archive, grade, radius
 from certify_cuff_width_alias import GRADE, with_fullness
+from cuff_interval_record import archive, grade, radius
 from edit_repaired_cuff_fullness import redraft_spec
 from test_cuff_wrist_memory import dimensions
 

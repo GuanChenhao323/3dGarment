@@ -1,0 +1,2 @@
+position,status,authors,minimum_target_gap_mm,max_input_change_mm,error_lower_bound_mm,inside_radius_checks,inside_radius_max_error_mm
+7,witness,9,6.000099999999975,15.97743250000002,3.0000499999999874,18,3.0
