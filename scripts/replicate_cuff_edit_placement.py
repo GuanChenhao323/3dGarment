@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -24,6 +25,41 @@ from sewable.core.pattern import load_garmentcode
 from sewable.gen.schema import text_to_pattern
 
 ARMS = ("repeat", "fixed", "midpoint", "repair_anchor", "repair_gap")
+
+ORACLE_PARTS = ("target_width", "target_pose", "target_cut", "target_arm")
+
+
+def replace_arm_parts(spec, reference, arm):
+    out = deepcopy(spec)
+    panels = out["pattern"]["panels"]
+    truth = reference["pattern"]["panels"]
+    if panels.keys() != truth.keys():
+        raise ValueError("Different target panel inventory")
+
+    def stitch_keys(source):
+        return sorted(
+            json.dumps(s, sort_keys=True) for s in source["pattern"]["stitches"]
+        )
+
+    if stitch_keys(out) != stitch_keys(reference):
+        raise ValueError("Different target stitch addresses or orientations")
+    for name, panel in panels.items():
+        if not name.startswith(
+            ("left_sleeve_", "right_sleeve_", "sl_left_cuff_", "sl_right_cuff_")
+        ):
+            continue
+        native = truth[name]
+        if len(panel["vertices"]) != len(native["vertices"]) or [
+            e["endpoints"] for e in panel["edges"]
+        ] != [e["endpoints"] for e in native["edges"]]:
+            raise ValueError("Different native arm edge or vertex addresses")
+        if arm in ("target_pose", "target_arm"):
+            for key in ("translation", "rotation"):
+                panel[key] = deepcopy(native[key])
+        if arm in ("target_cut", "target_arm"):
+            for key in ("vertices", "edges"):
+                panel[key] = deepcopy(native[key])
+    return out
 
 
 def placement(arm, receipt, repaired, graded):
@@ -56,6 +92,7 @@ def case(
     cfg = yaml.safe_load((folder / (sid + "_design_params.yaml")).read_text())["design"]
     body = BodyParameters(str(folder / (sid + "_body_measurements.yaml")))
     original = redraft_spec(sid, body, cfg, 1)
+    native_coordinates = "interval" in arms or "target_arm" in arms
     scale = yaml.safe_load(
         (folder.parent / ("dataset_properties_" + parts[1] + ".yaml")).read_text()
     )["sim"]["config"]["resolution_scale"]
@@ -115,13 +152,13 @@ def case(
         for up, low in groups.values():
             repair, _ = repair_first(repair, up, low, wrist, estimate, "eight_measured")
         repaired = apply_moves(receipt, raw, repair)[0]
-        if "interval" in arms:
+        if native_coordinates:
             native_repair = load_garmentcode(repaired)
     except ValueError as exc:
         setup = str(exc)
 
     def grade_cut(requested_width, use_native, c, goal):
-        cut = native_repair if "interval" in arms else repair
+        cut = native_repair if native_coordinates else repair
         notes = {}
         requests = {}
         for side, (up, low) in groups.items():
@@ -133,11 +170,11 @@ def case(
                 target = circumference(goal[1], joints(goal[1], side)[0], 1)
             if target is None:
                 target = max(wrist, circumference(repair, up, 1) / c)
-            if "interval" in arms:
+            if native_coordinates:
                 up, low = joints(cut, side)
                 requests[side] = target
             cut, notes[side] = edit(cut, up, low, target)
-        if "interval" in arms:
+        if native_coordinates:
             written = changed_geometry(repaired, cut)[0]
             reopened = load_garmentcode(written)
             for side, target in requests.items():
@@ -184,16 +221,18 @@ def case(
                     active = requested is not None
                     if active:
                         graded, notes = grade_cut(requested, False, c, goal)
-                elif arm == "target_width":
+                elif arm in ORACLE_PARTS and not native_width:
                     graded, notes = grade_cut(None, True, c, goal)
                 placement_arm = (
-                    "repair_gap" if arm in (*archives, "target_width") else arm
+                    "repair_gap" if arm in (*archives, *ORACLE_PARTS) else arm
                 )
                 spec = (
                     reference
                     if arm == "repeat"
                     else placement(placement_arm, receipt, repaired, graded)
                 )
+                if arm in ("target_cut", "target_arm", "target_pose"):
+                    spec = replace_arm_parts(spec, reference, arm)
                 key = solver_hash(spec)
                 if key not in cache:
                     try:
@@ -243,6 +282,7 @@ if __name__ == "__main__":
     mode.add_argument("--response-study", action="store_true")
     mode.add_argument("--residue-study", action="store_true")
     mode.add_argument("--interval-study", action="store_true")
+    mode.add_argument("--arm-factorial", action="store_true")
     a = p.parse_args()
     arms = ("repeat", "gap_only") if a.gap_only else ARMS
     if a.native_width:
@@ -255,6 +295,9 @@ if __name__ == "__main__":
         changes = (0.925, 0.975, 1.05)
     if a.interval_study:
         arms = ("repeat", "repair_gap", "dual_response", "interval", "target_width")
+        changes = (0.925, 0.975, 1.05)
+    if a.arm_factorial:
+        arms = ("repeat", *ORACLE_PARTS)
         changes = (0.925, 0.975, 1.05)
     manifest = json.loads((a.fresh / "protocol.json").read_text())
     ids = manifest["ids"]
@@ -312,7 +355,7 @@ if __name__ == "__main__":
                     Path(tmp),
                     arms,
                     changes=changes,
-                    native_width=a.native_width,
+                    native_width=a.native_width or a.arm_factorial,
                 ):
                     w.writerow({"position": pos, **r})
             f.flush()

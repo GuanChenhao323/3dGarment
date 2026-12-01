@@ -142,6 +142,20 @@ On 13 disjoint designs, one torso triangulation failed and one damaged receipt c
 
 Cold-start cloth simulation adds a second source of uncertainty. On the first independent cuff case, two placement procedures produced byte-identical drawings and identical initial vertices and faces. Both runs used the same GPU, reached rest at frame 439 and reported no collisions. Their mean upper-seam distances to the same two native target repeats were 1.839 and 1.732\,mm, on opposite sides of the fixed-placement baseline of 1.764\,mm. The identical-input runs differed by 0.276\,mm on the upper curve and by 3.35\,mm at the 95th percentile of whole-garment vertex displacement. Method rankings on this single settled garment are unresolved.
 
+We applied the interval record to the same independent 13-design roster and directly updated the native cut. On 66 evaluable wrist edits its design-averaged width error fell from 4.376\,mm with geometry to 1.415\,mm. Of the 66, 65 met the exact numerical threshold and the remaining measurement exceeded it by less than $10^{-12}$\,mm. The earlier dual code passed all 66 with mean error 0.635\,mm. The interval code's upper-seam distance changed from 1.684 to 1.662\,mm relative to geometry (paired interval for the difference $[-0.072,0.038]$). The whole-surface difference was 0.001\,mm. Supplying the exact edited width left the upper seam 1.675\,mm away. The more robust width code gave little improvement in initial assembly here.
+
+\paragraph{Comparison with actual sleeve construction.}
+Aoyama and Shimazaki report how they distributed ease around a jacket, dress and blouse sleeve before machine sewing~\cite{sewnfeed}. We hide each sleeve's division of the total ease and average the corresponding shares on the other two. All alternatives receive the correct cut lengths and total ease. In an unrolled reconstruction we check which sleeve material point is sewn to each of seven specified armhole positions. At two mesh resolutions, proportional distribution meets 3\,mm at five of 21 marks, one reference at seventeen, and two references at all 21 (maximum error 2.78\,mm). Even supplying the front and back subtotals to the proportional rule passes only nine. The three published patterns share an anatomical subdivision. This reconstruction evaluates material correspondence along a seam.
+
+The authors also kept their dress sleeve and its 42\,mm of designed ease fixed while changing fabrics. Of 31 fabrics, one could not be sewn under the protocol. Both front and back lengths met 3\,mm on seven of ten sleeves rated good and fifteen of twenty rated poor (Fig.~\ref{fig:sewnmarks}). Thus achieving the seam length alone provided little evidence of an acceptable finish in this physical sample.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{sewn_sleeve_results.pdf}
+\caption{Left: material marks recovered on an unrolled native mesh derived from the three published sleeve patterns. Right: one point per actually sewn fabric for the dress pattern; the shaded region meets the length tolerance on both halves. Measurements and finish ratings are from Aoyama and Shimazaki~\cite{sewnfeed}.}
+\Description{Two-reference distribution recovers all 21 marks. Good and poor sleeve finishes overlap at small and large length errors.}
+\label{fig:sewnmarks}
+\end{figure*}
+
 \section{Discussion}
 The target of repair is a relationship that survives an edit. Comparing two executable histories makes the information requirement measurable. Local depth distinguishes candidate garments when they drape differently. A source response distinguishes histories whose pristine cuts coincide. Both the wrist-floor bound and the eight-edge condition state what the receiver must know for its conclusion to hold.
 
@@ -158,5 +172,6 @@ The evidence is strongest for program-defined geometry under the specified editi
 \bibitem{functional} V. Misra, V. K. Goyal and L. R. Varshney. \href{https://arxiv.org/abs/0811.3617}{Distributed Scalar Quantization for Computing: High-Resolution Analysis and Extensions}. IEEE Transactions on Information Theory, 2011.
 \bibitem{modulosi} P. Mayekar, A. T. Suresh and H. Tyagi. \href{https://proceedings.mlr.press/v130/mayekar21a.html}{Wyner-Ziv Estimators: Efficient Distributed Mean Estimation with Side-Information}. AISTATS, 2021.
 \bibitem{muslin} H. Lee, S. Park and Y. Lee. \href{https://doi.org/10.1186/s40691-023-00364-6}{Quantitative analysis of 3D seam shape according to easing conditions for efficient sewing using muslin}. Fashion and Textiles, 2023.
+\bibitem{sewnfeed} K. Aoyama and K. Shimazaki. \href{https://doi.org/10.2115/fiber.64.313}{A Study on Easing by a Variable Top Feed and Differential Drop Feed Sewing Machine}. Sen'i Gakkaishi, 2008.
 \end{thebibliography}
 \end{document}

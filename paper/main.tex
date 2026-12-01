@@ -975,6 +975,18 @@ The same physical study also constrains continuous amount estimation. Within eac
 
 
 
+\paragraph{Material marks and finish on published sewn sleeves.}
+Aoyama and Shimazaki~\cite{sewnfeed} divide three sleeve caps into eight ordered divisions and report the intended local ease. We reconstructed the eighth division from their whole cap and armhole lengths and the seven printed divisions. On each held-out sleeve type we supplied the original divisions and total ease. Proportional shrinkage predicts the armhole positions of eight of 21 internal sleeve marks within 3\,mm. Equal amounts per division pass ten, using the sleeve with the closest total ease fraction passes twenty, and averaging normalized division shares from the other two types passes all 21. These three types share a common anatomical labeling scheme.
+
+Reading the correspondence in the other direction gives a manufacturing test: at each specified armhole mark, which sleeve material point does the sewing mesh attach? We unrolled each seam into native pattern panels, kept the seam addresses, and queried the shared material vertices. Across two resolutions (5 and 10\,mm), the whole-ratio, equal-division, known front/back subtotals and reversed-reference rules passed five, eight, nine and ten of the 21 marks. One reference passed seventeen and averaging two references passed all 21, with maximum error 2.778\,mm. The supplied local schedule recovered the exact material coordinates. The unrolled test concerns material matching along a seam and does not model the full sleeve surface.
+
+In the same physical study the authors held a dress sleeve and its 42\,mm of total ease fixed across 31 fabrics. One failed to sew under their process. On ten fabrics with good reported appearance, both sewn half-lengths were within 3\,mm in seven cases. On twenty with poor appearance, fifteen also met that tolerance. Ranking a good finish by lower maximum length error gave AUC 0.458. The comparison uses Table 2's lower block once per fabric and the appearance categories of Section 4.4. The authors' seam finish and their measured lengths provide distinct physical outcomes.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.96\linewidth]{sewn_sleeve_results.pdf}
+\caption{Sewing correspondence on reconstructions of three published sleeve patterns and actual measured sleeve finish from Aoyama and Shimazaki~\cite{sewnfeed}.}
+\end{figure}
+
 \section{Discussion}
 The examples separate two reasons why sewing intent can be lost. Damage can make different garments share a paper pattern. In that case a draped observation near the affected join can select between repairs, provided the candidate drapes are valid and separated at the precision of the observation. A drafting program can also map several nominal settings to the very same pristine curves and notches. An observation of those curves cannot recover which setting to edit. A source file can preserve this distinction by carrying a comparison of nominal settings alongside the geometry. The amount of information required depends on the future edit, the construction family and the error tolerance. Published measurements on sewn skirts and muslin coupons test the forward link from cut to drape. A paired sewing trial of the selected repairs remains open.
 
@@ -1013,6 +1025,7 @@ The examples separate two reasons why sewing intent can be lost. Damage can make
 \bibitem{ease} K. Bartol et al. \href{https://arxiv.org/abs/2606.29419}{EASE: Parametric garment design with explicit and local ease control}. Computers \& Graphics, 2026.
 \bibitem{ogc} A. H. Chen et al. \href{https://graphics.cs.utah.edu/research/projects/ogc/}{Offset Geometric Contact}. ACM Transactions on Graphics, 2025.
 \bibitem{sewncaps} F. Ishige, T. Narumi and U. Matsuda. \href{https://doi.org/10.11428/jhej1951.27.539}{Study on the Amount of Ease at the Sleeve Cap of Knitted Fabrics}. Journal of Home Economics of Japan, 1976.
+\bibitem{sewnfeed} K. Aoyama and K. Shimazaki. \href{https://doi.org/10.2115/fiber.64.313}{A Study on Easing by a Variable Top Feed and Differential Drop Feed Sewing Machine}. Sen'i Gakkaishi, 2008.
 \bibitem{implicitpanel} C. Cao, R. Li, C. Dumery and H. Li. \href{https://arxiv.org/abs/2601.17740}{Learning Sewing Patterns via Latent Flow Matching of Implicit Fields}. SIGGRAPH, 2026.
 \bibitem{modulosi} P. Mayekar, A. T. Suresh and H. Tyagi. \href{https://proceedings.mlr.press/v130/mayekar21a.html}{Wyner-Ziv Estimators: Efficient Distributed Mean Estimation with Side-Information}. AISTATS, 2021.
 \bibitem{fittedgenes} A. Barlas and M. Korosteleva. \href{https://arxiv.org/abs/2611.28022}{FittedGenes: Domain-Aware Sewing Pattern Layout Optimization}. VMV, 2026.

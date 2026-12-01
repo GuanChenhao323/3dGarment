@@ -7,10 +7,10 @@ from itertools import product
 from pathlib import Path
 
 import numpy as np
-from summarize_cuff_native_width import METRICS, indexed
+from summarize_cuff_native_width import METRICS, UPPER_SHAPE, indexed
 
 
-def summarize(path, widths_only=False, dual=False, interval=False):
+def summarize(path, widths_only=False, dual=False, interval=False, factorial=False):
     data = indexed(path)
     ranks = {
         "1",
@@ -33,6 +33,8 @@ def summarize(path, widths_only=False, dual=False, interval=False):
         methods += ("dual_response",)
     if interval:
         methods = ("repeat", "repair_gap", "dual_response", "interval", "target_width")
+    if factorial:
+        methods = ("repeat", "target_width", "target_pose", "target_cut", "target_arm")
     keys = set(product(ranks, ("left", "right"), changes))
     if set(data) != {(*k, method) for k in keys for method in methods}:
         raise ValueError("Unexpected archived response cohort")
@@ -56,6 +58,15 @@ def summarize(path, widths_only=False, dual=False, interval=False):
             ("interval", "target_width"),
         )
         cohorts = ("all",)
+    if factorial:
+        contrasts = (
+            ("target_width", "target_pose"),
+            ("target_width", "target_cut"),
+            ("target_pose", "target_arm"),
+            ("target_cut", "target_arm"),
+            ("target_width", "target_arm"),
+        )
+        cohorts = ("all",)
     for first, second in contrasts:
         for cohort, request in product(cohorts, ("all", *changes)):
             selected = [
@@ -68,7 +79,8 @@ def summarize(path, widths_only=False, dual=False, interval=False):
                     == ("1" if cohort == "active" else "0")
                 )
             ]
-            for metric in ("width_error_mm",) if widths_only else METRICS:
+            metrics = METRICS + UPPER_SHAPE if interval or factorial else METRICS
+            for metric in ("width_error_mm",) if widths_only else metrics:
                 pairs = defaultdict(list)
                 for k in selected:
                     a, b, goal = (data[(*k, m)] for m in (first, second, "repeat"))
@@ -80,7 +92,7 @@ def summarize(path, widths_only=False, dual=False, interval=False):
                         continue
                     x, y = float(a[metric]), float(b[metric])
                     active = (
-                        not interval
+                        not (interval or factorial)
                         and data[(*k, "floor_response")]["record_active"] == "1"
                     )
                     must_match = (first != "floor_response" and not active) or (
@@ -88,7 +100,7 @@ def summarize(path, widths_only=False, dual=False, interval=False):
                     )
                     if dual:
                         must_match = first == "floor_response" and active
-                    if not interval and must_match and abs(x - y) > 1e-7:
+                    if not (interval or factorial) and must_match and abs(x - y) > 1e-7:
                         raise ValueError(
                             "An unchanged edit produced different geometry"
                         )
@@ -149,6 +161,7 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("--residue-study", action="store_true")
     p.add_argument("--interval-study", action="store_true")
+    p.add_argument("--arm-factorial", action="store_true")
     p.add_argument(
         "--width-thresholds",
         action="store_true",
@@ -156,7 +169,13 @@ if __name__ == "__main__":
     )
     a = p.parse_args()
     rows = list(
-        summarize(a.source, a.width_thresholds, a.residue_study, a.interval_study)
+        summarize(
+            a.source,
+            a.width_thresholds,
+            a.residue_study,
+            a.interval_study,
+            a.arm_factorial,
+        )
     )
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]))
