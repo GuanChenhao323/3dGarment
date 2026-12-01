@@ -7,6 +7,7 @@ from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
 import yaml
 from assemble_bilateral_disagreements import MESH_ERRORS, received
 from assemble_edited_cuffs import compare, sew
@@ -27,6 +28,29 @@ from sewable.gen.schema import text_to_pattern
 ARMS = ("repeat", "fixed", "midpoint", "repair_anchor", "repair_gap")
 
 ORACLE_PARTS = ("target_width", "target_pose", "target_cut", "target_arm")
+
+
+def mirrored_sleeves(spec, *, verify=False):
+    """Verify the author's reflection in local coordinates, or project a received cut onto it."""
+    out = spec if verify else deepcopy(spec)
+    panels = out["pattern"]["panels"]
+    for half in ("f", "b"):
+        left, right = (panels[f"{side}_sleeve_{half}"] for side in ("left", "right"))
+        a, b = (np.asarray(panel["vertices"], dtype=float) for panel in (left, right))
+        if a.shape != b.shape:
+            if verify:
+                return False
+            raise ValueError("Paired sleeve vertex counts differ")
+        order = (-np.arange(len(a))) % len(a)
+        reflected = b[order] * [-1, 1]
+        if verify:
+            if not np.allclose(a, reflected, atol=1e-7, rtol=0):
+                return False
+        else:
+            m = (a + reflected) / 2
+            left["vertices"] = m.tolist()
+            right["vertices"] = (m[order] * [-1, 1]).tolist()
+    return True if verify else out
 
 
 def replace_arm_parts(spec, reference, arm):
@@ -101,6 +125,9 @@ def case(
     setup = ""
     archives = {}
     interval_error = ""
+    symmetric_sleeves = "interval_mirror" in arms and mirrored_sleeves(
+        original, verify=True
+    )
     try:
         if cfg["left"]["enable_asym"]["v"]:
             raise ValueError("Asymmetric garment")
@@ -210,21 +237,24 @@ def case(
         default_cut, default_notes = grade_cut(None, native_width, c, goal)
         cache = {}
         for arm in arms:
+            policy = "interval" if arm == "interval_mirror" else arm
             graded, notes = default_cut, default_notes
             active = False
             try:
-                if arm == "interval" and interval_error:
+                if policy == "interval" and interval_error:
                     raise ValueError(interval_error)
-                if arm in archives:
-                    reader = interval_grade if arm == "interval" else read_width
-                    requested = reader(archives[arm], damaged["id"], wrist, c, estimate)
+                if policy in archives:
+                    reader = interval_grade if policy == "interval" else read_width
+                    requested = reader(
+                        archives[policy], damaged["id"], wrist, c, estimate
+                    )
                     active = requested is not None
                     if active:
                         graded, notes = grade_cut(requested, False, c, goal)
                 elif arm in ORACLE_PARTS and not native_width:
                     graded, notes = grade_cut(None, True, c, goal)
                 placement_arm = (
-                    "repair_gap" if arm in (*archives, *ORACLE_PARTS) else arm
+                    "repair_gap" if policy in (*archives, *ORACLE_PARTS) else arm
                 )
                 spec = (
                     reference
@@ -233,6 +263,8 @@ def case(
                 )
                 if arm in ("target_cut", "target_arm", "target_pose"):
                     spec = replace_arm_parts(spec, reference, arm)
+                if arm == "interval_mirror" and symmetric_sleeves:
+                    spec = mirrored_sleeves(spec)
                 key = solver_hash(spec)
                 if key not in cache:
                     try:
@@ -257,7 +289,9 @@ def case(
                     ),
                 }
                 if archives:
-                    row["record_active"] = int(active) if arm in archives else ""
+                    row["record_active"] = int(active) if policy in archives else ""
+                if "interval_mirror" in arms:
+                    row["symmetric_source"] = int(symmetric_sleeves)
                 if mesh is not None:
                     s = compare(mesh, goal, up, low)
                     del s["width_mae_mm"]
@@ -282,6 +316,7 @@ if __name__ == "__main__":
     mode.add_argument("--response-study", action="store_true")
     mode.add_argument("--residue-study", action="store_true")
     mode.add_argument("--interval-study", action="store_true")
+    mode.add_argument("--mirror-study", action="store_true")
     mode.add_argument("--arm-factorial", action="store_true")
     a = p.parse_args()
     arms = ("repeat", "gap_only") if a.gap_only else ARMS
@@ -295,6 +330,9 @@ if __name__ == "__main__":
         changes = (0.925, 0.975, 1.05)
     if a.interval_study:
         arms = ("repeat", "repair_gap", "dual_response", "interval", "target_width")
+        changes = (0.925, 0.975, 1.05)
+    if a.mirror_study:
+        arms = ("repeat", "interval", "interval_mirror")
         changes = (0.925, 0.975, 1.05)
     if a.arm_factorial:
         arms = ("repeat", *ORACLE_PARTS)
@@ -334,10 +372,15 @@ if __name__ == "__main__":
             "surface_mm",
             *(
                 ["record_active"]
-                if a.response_study or a.residue_study or a.interval_study
+                if a.response_study
+                or a.residue_study
+                or a.interval_study
+                or a.mirror_study
                 else []
             ),
         )
+        if a.mirror_study:
+            fields += ("symmetric_source",)
         w = csv.DictWriter(f, fields)
         w.writeheader()
         for pos, (rid, cr, dr) in enumerate(

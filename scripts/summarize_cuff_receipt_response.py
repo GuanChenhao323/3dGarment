@@ -33,6 +33,9 @@ def summarize(path, widths_only=False, dual=False, interval=False, factorial=Fal
         methods += ("dual_response",)
     if interval:
         methods = ("repeat", "repair_gap", "dual_response", "interval", "target_width")
+    mirror = interval and any(k[-1] == "interval_mirror" for k in data)
+    if mirror:
+        methods = ("repeat", "interval", "interval_mirror")
     if factorial:
         methods = ("repeat", "target_width", "target_pose", "target_cut", "target_arm")
     keys = set(product(ranks, ("left", "right"), changes))
@@ -67,6 +70,8 @@ def summarize(path, widths_only=False, dual=False, interval=False, factorial=Fal
             ("target_width", "target_arm"),
         )
         cohorts = ("all",)
+    if mirror:
+        contrasts = (("interval", "interval_mirror"),)
     for first, second in contrasts:
         for cohort, request in product(cohorts, ("all", *changes)):
             selected = [
