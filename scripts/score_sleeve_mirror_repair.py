@@ -11,10 +11,15 @@ from assemble_bilateral_disagreements import received
 from assets.bodies.body_params import BodyParameters
 from edit_repaired_cuff_fullness import redraft_spec
 from replicate_cuff_edit_placement import mirrored_sleeves
+from sleeve_outline_tag import cells, outline_tag, recover
 from test_seams_after_coordinate_repair import manifests
 
 
-def summarize(path):
+STANDARD = ("received", "midpoint", "parity_mid", "parity_keep")
+OUTLINES = ("received", "outline_4", "outline_8", "outline_16")
+
+
+def summarize(path, methods=STANDARD):
     with path.open() as f:
         rows = list(csv.DictReader(f))
     for view in ("broad", "original"):
@@ -24,9 +29,9 @@ def summarize(path):
             raise ValueError("Incomplete frozen cohort")
         valid = [r for r in subset if not r["failure"]]
         base = {r["position"]: r for r in valid if r["method"] == "received"}
-        if len(valid) != 4 * len(base) or len(subset) - len(valid) + len(base) != 52:
+        if len(valid) != len(methods) * len(base) or len(subset) - len(valid) + len(base) != 52:
             raise ValueError("Incomplete method comparison")
-        for method in ("received", "midpoint", "parity_mid", "parity_keep"):
+        for method in methods:
             cases = [r for r in valid if r["method"] == method]
             if {r["position"] for r in cases} != set(base) or len(cases) != len(base):
                 raise ValueError("Different paired designs")
@@ -38,6 +43,9 @@ def summarize(path):
                 np.random.default_rng(323).choice(paired, (10000, len(paired))).mean(1),
                 [0.025, 0.975],
             )
+            counts = ["vertices", "old_bad", "rescued", "injured"]
+            if method.startswith("outline_"):
+                counts.extend(("panels", "covered", "matched", "false_matches"))
             yield {
                 "view": view,
                 "method": method,
@@ -50,7 +58,7 @@ def summarize(path):
                 "hi95": bounds[1],
                 **{
                     k: sum(int(r[k]) for r in cases)
-                    for k in ("vertices", "old_bad", "rescued", "injured")
+                    for k in counts
                 },
             }
 
@@ -59,10 +67,12 @@ def parity(v):
     return np.floor(v / 2 + 0.5).astype(np.int64) % 2
 
 
-def compare(source, receipt):
+def compare(source, receipt, methods=STANDARD):
     unit = 1000 / source["properties"]["units_in_meter"]
     symmetric = mirrored_sleeves(source, verify=True)
-    errors = {k: [] for k in ("received", "midpoint", "parity_mid", "parity_keep")}
+    errors = {k: [] for k in methods}
+    coverage = {k: dict(panels=0, covered=0, matched=0, false_matches=0)
+                for k in methods if k.startswith("outline_")}
     bits = 0
     for h in ("f", "b"):
         names = [side + "_sleeve_" + h for side in ("left", "right")]
@@ -92,7 +102,17 @@ def compare(source, receipt):
         for name, arm_errors in errors.items():
             estimate = obs
             if symmetric and name != "received":
-                if name == "midpoint":
+                if name.startswith("outline_"):
+                    size = int(name.split("_")[1])
+                    truth = cells(orig[0])
+                    contains = np.all(np.any(np.all(cells(obs) == truth, axis=2), axis=0))
+                    estimate, matches = recover(obs, outline_tag(truth, size), size)
+                    tally = coverage[name]
+                    tally["panels"] += 1
+                    tally["covered"] += int(contains)
+                    tally["matched"] += int(matches > 0)
+                    tally["false_matches"] += int(not contains and matches > 0)
+                elif name == "midpoint":
                     estimate = mid
                 else:
                     estimate = np.where(
@@ -106,7 +126,9 @@ def compare(source, receipt):
             "method": name,
             "symmetric": int(symmetric),
             "bits": int(name != "received")
-            + (bits if symmetric and name.startswith("parity") else 0),
+            + (bits if symmetric and name.startswith("parity") else 0)
+            + (2 * int(name.split("_")[1]) if symmetric and name in coverage else 0),
+            **coverage.get(name, {}),
             "vertices": len(e),
             "rmse_mm": float(np.sqrt(np.mean(e**2))),
             "old_bad": int(sum(base > 3)),
@@ -115,7 +137,7 @@ def compare(source, receipt):
         }
 
 
-def run(root, roster, data):
+def run(root, roster, data, methods=STANDARD):
     with roster.open() as f:
         ranks = {int(r["position"]) for r in csv.DictReader(f) if r["included"] == "1"}
     if len(ranks) != 52:
@@ -145,7 +167,7 @@ def run(root, roster, data):
                 except ValueError:
                     yield {**fields, "failure": "unreplayable"}
                     continue
-                for row in compare(src if origin == "release" else native, damaged):
+                for row in compare(src if origin == "release" else native, damaged, methods):
                     yield {**fields, "failure": "", **row}
 
 
@@ -155,15 +177,17 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--summarize"]:
         p = argparse.ArgumentParser()
         p.add_argument("--summarize", type=Path, required=True)
+        p.add_argument("--outline-study", action="store_true")
         p.add_argument("output", type=Path)
         a = p.parse_args()
-        results = list(summarize(a.summarize))
+        results = list(summarize(a.summarize, OUTLINES if a.outline_study else STANDARD))
         with a.output.open("x", newline="") as f:
-            w = csv.DictWriter(f, results[0])
+            w = csv.DictWriter(f, list(dict.fromkeys(k for r in results for k in r)))
             w.writeheader()
             w.writerows(results)
         sys.exit(0)
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--outline-study", action="store_true")
     for k in ("root", "roster", "data", "out"):
         p.add_argument(k, type=Path)
     a = p.parse_args()
@@ -182,9 +206,9 @@ if __name__ == "__main__":
                 "old_bad",
                 "rescued",
                 "injured",
-            ],
+            ] + (["panels", "covered", "matched", "false_matches"] if a.outline_study else []),
         )
         w.writeheader()
-        for r in run(a.root, a.roster, a.data):
+        for r in run(a.root, a.roster, a.data, OUTLINES if a.outline_study else STANDARD):
             w.writerow(r)
             f.flush()
