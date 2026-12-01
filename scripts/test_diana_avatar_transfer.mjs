@@ -7,7 +7,7 @@ import { heldOutShapes } from './probe_diana_notch_ease.mjs'
 import { output, errors } from './test_diana_edit_identifiability.mjs'
 
 const [archiveDirectory, destination, mode] = process.argv.slice(2)
-assert.ok(mode === undefined || ["--probe-study","--held-out"].includes(mode))
+assert.ok(mode === undefined || ["--probe-study","--held-out","--branch-transfer"].includes(mode))
 const registered = [
   ['0.96-narrowArm','666f64e0ab562c3496133338ac91feb12baa89df858a3c494cb75c74c8b5a83c'],
   ['1.015-wideArm','570ea728813fa014b0176e7fa301f25d3f2ba68e07856f84bbb681f851ad6e01'],
@@ -27,12 +27,14 @@ function openBody([name, digest]) {
   assert.deepEqual(chart.menu,requests)
   const states = new Map()
   const drafts = new Map()
-  for (const step of [...steps,...heldOutSteps]) {
+  function register(step) {
+    if (states.has(step)) return
     const cell = chart.cells.find(c=>c.lo===step && c.hi===step)
       ?? chart.cells.find(c=>c.lo<step && step<c.hi)
     assert.ok(cell)
     states.set(step,cell)
   }
+  for (const step of [...steps,...heldOutSteps]) register(step)
   function draft(step, expected) {
     if (!drafts.has(expected)) {
       const native = output(chart.scale, heldOutShapes[chart.shape], step)
@@ -54,7 +56,7 @@ function openBody([name, digest]) {
     verify(step)
     verified.add(step)
   }
-  return {states, draft, verify: replay, name}
+  return {states, draft, verify: replay, name, register, boundaries:chart.cells.filter(c=>c.lo===c.hi).map(c=>c.lo)}
 }
 
 function observation(source,target,step,probes) {
@@ -71,9 +73,9 @@ function distance(target,a,b) {
   return maximum
 }
 
-function analyze(source, target, probes, plans=null) {
+function analyze(source, target, probes, plans=null, training=steps) {
   const groups = new Map()
-  for (const step of steps) {
+  for (const step of training) {
     const b=target.states.get(step)
     const key=observation(source,target,step,probes)
     if (!groups.has(key)) groups.set(key,new Map())
@@ -149,10 +151,10 @@ function analyze(source, target, probes, plans=null) {
     worst_target_separation_mm:worst,lower_bound_mm:worst/2,witness}
 }
 
-function replay(source,target,probes) {
+function replay(source,target,probes,training=steps,test=heldOutSteps,lookup=null) {
   const plans=new Map(), histories=new Map()
-  analyze(source,target,probes,plans)
-  for (const s of steps) {
+  analyze(source,target,probes,plans,training)
+  for (const s of training) {
     const k=observation(source,target,s,probes)
     const centers=plans.get(k)
     if (!histories.has(k)) histories.set(k,[])
@@ -161,13 +163,18 @@ function replay(source,target,probes) {
   }
   let missing=0,passed=0,requestedBit=0,worst=0,worstStep=null
   let oraclePassed=0,oracleWorst=0,choiceErrors=0
-  for (const s of heldOutSteps) {
+  for (const s of test) {
     const k=observation(source,target,s,probes), centers=plans.get(k)
     if (!centers) { missing++; continue }
     // The writer knows nominal ease and chooses the closest observed setting; ties go lower.
     const examples=histories.get(k)
-    const [,symbol]=examples.reduce((a,b)=>Math.abs(a[0]-s)<=Math.abs(b[0]-s)?a:b)
+    const exact=lookup ? examples.find(([x])=>x===lookup(s)) : null
+    if (lookup) assert.ok(exact, "Branch representative has a different observation")
+    const [,symbol]=exact ?? examples.reduce((a,b)=>Math.abs(a[0]-s)<=Math.abs(b[0]-s)?a:b)
     const actual=distance(target,s,centers[symbol])
+    if (actual>3+1e-7) {
+      for (const body of [source,target]) for (const step of [s,centers[symbol]]) body.verify(step)
+    }
     const oracle=Math.min(...centers.map(c=>distance(target,s,c)))
     if (centers.length===2) requestedBit++
     if (actual<=3+1e-7) passed++
@@ -177,13 +184,31 @@ function replay(source,target,probes) {
     if (actual>worst) { worst=actual; worstStep=[s,centers[symbol]] }
   }
   if (worstStep) for (const body of [source,target]) for (const s of worstStep) body.verify(s)
-  return {source:source.name,target:target.name,source_menu:probes.length===4,test:heldOutSteps.length,
+  return {source:source.name,target:target.name,source_menu:probes.length===4,test:test.length,
     unseen_observation:missing,extra_bit_queries:requestedBit,passed,worst_mm:worst,oracle_passed:oraclePassed,
     oracle_worst_mm:oracleWorst,wrong_symbol_failures:choiceErrors}
 }
 
 const bodies=registered.map(openBody), rows=[]
 for (const a of bodies) for (const b of bodies) if (a!==b) {
+  if (mode==='--branch-transfer') {
+    const boundaries=[...new Set([...a.boundaries,...b.boundaries])].sort((x,y)=>x-y)
+    const mid=(x,y)=>x+(y-x)/2
+    const chart=[...new Set([...boundaries,...boundaries.slice(1).map((x,i)=>mid(boundaries[i],x))])].sort((x,y)=>x-y)
+    const uniform=chart.map((_,i)=>20+60*i/(chart.length-1))
+    const test=steps.slice(1).map(x=>x-0.25*0.38196601125)
+    const lookup=s=>{
+      const i=boundaries.findIndex(x=>x>=s)
+      return boundaries[i]===s ? s : mid(boundaries[i-1],boundaries[i])
+    }
+    for (const x of [...uniform,...chart,...test]) { a.register(x); b.register(x) }
+    for (const probes of [[],[0,1,2,3]]) {
+      for (const [arm,train,choose] of [['uniform',uniform,null],['branch_nearest',chart,null],['branch',chart,lookup]]) {
+        rows.push({...replay(a,b,probes,train,test,choose),arm,training:train.length})
+      }
+    }
+    continue
+  }
   const menus=mode==='--probe-study' ? [[],[0],[1],[2],[3],[0,1,2,3]] : [[],[0,1,2,3]]
   for (const probes of menus) rows.push(mode==="--held-out" ? replay(a,b,probes) : analyze(a,b,probes))
 }
