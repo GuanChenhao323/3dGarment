@@ -1,0 +1,96 @@
+"""Compare received-file edits using a floor flag, an extra two-bit response, and oracle width."""
+
+import argparse
+import csv
+from collections import defaultdict
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+from summarize_cuff_native_width import METRICS, indexed
+
+
+def summarize(path):
+    data = indexed(path)
+    ranks = set("1 3 12 16 21 32 41 93 100 101 112 122 126".split())
+    changes = (0.925, 0.975, 1.05)
+    methods = ("repeat", "repair_gap", "floor_flag", "floor_response", "target_width")
+    keys = set(product(ranks, ("left", "right"), changes))
+    if set(data) != {(*k, method) for k in keys for method in methods}:
+        raise ValueError("Unexpected archived response cohort")
+    contrasts = (
+        ("repair_gap", "floor_flag"),
+        ("floor_flag", "floor_response"),
+        ("repair_gap", "floor_response"),
+        ("floor_response", "target_width"),
+    )
+    for first, second in contrasts:
+        for cohort, request in product(("all", "active"), ("all", *changes)):
+            selected = [
+                k
+                for k in sorted(keys)
+                if request in ("all", k[2])
+                and (
+                    cohort == "all"
+                    or data[(*k, "floor_response")]["record_active"] == "1"
+                )
+            ]
+            for metric in METRICS:
+                pairs = defaultdict(list)
+                for k in selected:
+                    a, b, goal = (data[(*k, m)] for m in (first, second, "repeat"))
+                    if (
+                        any(r["failure"] for r in (a, b, goal))
+                        or not a[metric]
+                        or not b[metric]
+                    ):
+                        continue
+                    x, y = float(a[metric]), float(b[metric])
+                    active = data[(*k, "floor_response")]["record_active"] == "1"
+                    must_match = (first != "floor_response" and not active) or (
+                        first == "floor_flag" and k[2] >= 1
+                    )
+                    if must_match and abs(x - y) > 1e-7:
+                        raise ValueError(
+                            "An unchanged edit produced different geometry"
+                        )
+                    pairs[k[0]].append((x, y))
+                if not pairs:
+                    continue
+                per_design = np.array([np.mean(v, axis=0) for v in pairs.values()])
+                dif = per_design[:, 1] - per_design[:, 0]
+                lo, hi = np.quantile(
+                    np.random.default_rng(20261201)
+                    .choice(dif, (10000, len(dif)))
+                    .mean(1),
+                    [0.025, 0.975],
+                )
+                yield {
+                    "base": first,
+                    "method": second,
+                    "cohort": cohort,
+                    "request": request,
+                    "metric": metric,
+                    "scheduled": len(selected),
+                    "paired_edits": sum(map(len, pairs.values())),
+                    "designs": len(dif),
+                    "base_mm": per_design[:, 0].mean(),
+                    "method_mm": per_design[:, 1].mean(),
+                    "delta_mm": dif.mean(),
+                    "lo95": lo,
+                    "hi95": hi,
+                    "designs_improved": int(sum(dif < -1e-6)),
+                    "designs_worsened": int(sum(dif > 1e-6)),
+                }
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source", type=Path)
+    p.add_argument("out", type=Path)
+    a = p.parse_args()
+    rows = list(summarize(a.source))
+    with a.out.open("x", newline="") as f:
+        w = csv.DictWriter(f, list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
