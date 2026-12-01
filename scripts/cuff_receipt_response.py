@@ -43,6 +43,14 @@ def latent_width(symbol, wrist, observed):
     return min(candidates, key=lambda w: (abs(max(wrist, w) - observed), w))
 
 
+def latent_observation_radius(wrist):
+    """Strict sufficient radius for recovering the encoded effective-width level."""
+    n = width_level(MIN_CHANGE * wrist)
+    low = max(wrist, n * WIDTH_STEP_MM)
+    high = max(wrist, (n + 8) * WIDTH_STEP_MM)
+    return max(0.0, (high - low - WIDTH_STEP_MM) / 2)
+
+
 def packet(
     revision, wrist, source, *, probe_allowed, bits, calibrate, use_residue=False
 ):
