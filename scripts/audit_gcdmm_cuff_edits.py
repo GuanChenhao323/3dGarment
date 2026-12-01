@@ -26,7 +26,7 @@ def sizes(spec, side):
     return tuple(circumference(cut, upper, k) for k in (0, 1))
 
 
-def wrists(path, raw, target, side):
+def wrists(path, raw, target, side, *, return_reference=False):
     old, new = (has_band(p["panels"], side) for p in (raw, target))
     if not old or not new:
         return {
@@ -56,7 +56,7 @@ def wrists(path, raw, target, side):
         return {"status": "source_mismatch", "mismatch_mm": mismatch}
     wrist = BodyParameters(str(path / (sid + "_body_measurements.yaml")))["wrist"] * 10
     nominal = design["sleeve"]["cuff"]["top_ruffle"]["v"]
-    return {
+    scores = {
         "status": "scored",
         "mismatch_mm": mismatch,
         "old_gather": l0 / w0,
@@ -68,6 +68,9 @@ def wrists(path, raw, target, side):
         "observed_mm": abs(max(wrist, l1 * w0 / l0) - w1),
         "declared_mm": abs(max(wrist, l1 / nominal) - w1),
     }
+    if return_reference:
+        scores.update(opening=l1, target=w1, wrist=wrist)
+    return scores
 
 
 def run(a):
