@@ -1,4 +1,4 @@
-"""Leave one fabric out on the photographed knots in Pashkevych et al., 2023, Fig. 5."""
+"""Leave one fabric out on the photographed knots in Kolosnichenko et al., 2023, Fig. 5."""
 
 import argparse
 import csv
