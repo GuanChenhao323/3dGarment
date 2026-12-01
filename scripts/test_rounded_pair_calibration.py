@@ -3,6 +3,7 @@
 import argparse
 import csv
 import math
+from copy import deepcopy
 from bisect import bisect_right
 from pathlib import Path
 
@@ -81,6 +82,32 @@ def rounded_code(bins, profiles, symbols):
     ), centers
 
 
+def native_worst(sid, cfg, bodies, prof, probe, step, bins, centers):
+    def draft(z, body, c):
+        design = deepcopy(cfg)
+        design["sleeve"]["cuff"]["top_ruffle"]["v"] = 1 / z
+        return dimensions(redraft_spec(sid, bodies[body], design, c))[1]
+
+    i = max(
+        range(len(bins)), key=lambda i: loss(bins[i][1], bins[i][2], centers[i], prof)
+    )
+    q, l, r = bins[i]
+    error = 0.0
+    # Approach both bin boundaries from the interior and check the observed native reading.
+    for z in (l + (r - l) * 1e-5, r - (r - l) * 1e-5):
+        observed = draft(z, probe, MIN_CHANGE)
+        if math.floor(observed / step + 0.5) != q:
+            raise ValueError("Native calibration selected a different rounded reading")
+        for body in range(2):
+            actual = draft(z, body, MIN_CHANGE)
+            predicted = draft(centers[i], body, MIN_CHANGE)
+            error = max(error, abs(actual - predicted))
+    bound = loss(l, r, centers[i], prof)
+    if abs(error - bound) > 0.002:
+        raise ValueError("Native witness disagrees with the width-domain bound")
+    return error
+
+
 def run(a):
     for cohort in ("broad", "replication", "fresh"):
         for pos, (batch, shape, sid) in roster(a.root, cohort, a.assembly, a.fresh):
@@ -94,8 +121,10 @@ def run(a):
             if shape != "default_body" or cfg[0] != cfg[1]:
                 raise ValueError("Different source program")
             prof = []
+            bodies = []
             for d in dirs:
                 body = BodyParameters(str(d / (sid + "_body_measurements.yaml")))
+                bodies.append(body)
                 prof.append(
                     (
                         dimensions(redraft_spec(sid, body, cfg[0], 1))[0],
@@ -116,11 +145,15 @@ def run(a):
                 continue
             first, cells = probe_codebook(lo, hi, prof, 2, "first-release")
             for step in (0.5, 1.0, 2.0, 5.0, 10.0):
+                if a.native_replay and step != 5.0:
+                    continue
                 results = []
+                plans = []
                 for i, p in enumerate(prof):
                     bins = observation_bins(lo, hi, p, step)
                     optimum, centers = rounded_code(bins, prof, 4)
                     results.append(optimum)
+                    plans.append((bins, centers))
                     for (q, left, right), m in zip(bins, centers, strict=True):
                         if left > right + 1e-10 or not lo <= m <= hi:
                             raise ValueError("Invalid response interval")
@@ -136,7 +169,14 @@ def run(a):
                         raw = baseline_error(bins, p, prof, cells, lo, hi, step)
                 if min(results) > raw + 1e-6:
                     raise ValueError("Optimized partition loses to feasible baseline")
+                best = results.index(min(results))
+                extra = {}
+                if a.native_replay:
+                    extra["native_worst_mm"] = native_worst(
+                        sid, cfg[0], bodies, prof, best, step, *plans[best]
+                    )
                 yield {
+                    **extra,
                     "cohort": cohort,
                     "position": pos,
                     "status": "scored",
@@ -153,6 +193,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "assembly", "fresh", "data", "out"):
         parser.add_argument(k, type=Path)
+    parser.add_argument("--native-replay", action="store_true")
     a = parser.parse_args()
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(
@@ -167,6 +208,7 @@ if __name__ == "__main__":
                 "round_then_apply_mm",
                 "same_probe_repartition_mm",
                 "best_rounded_mm",
+                *(["native_worst_mm"] if a.native_replay else []),
             ],
         )
         w.writeheader()
