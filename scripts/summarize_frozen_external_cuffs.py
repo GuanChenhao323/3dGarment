@@ -20,14 +20,19 @@ METHODS = (
 )
 
 
-def summarize(data):
+def summarize(data, replication=False):
     lookup = {(r["position"], r["side"], r["view"]): r for r in data}
     ranks = {r["position"] for r in data}
-    expected = set(product(ranks, ("left", "right"), VIEWS))
-    if len(ranks) != 52 or set(lookup) != expected or len(data) != len(lookup):
-        raise ValueError("Incomplete 52-design crossover")
+    views = ("clean", "replication") if replication else VIEWS
+    expected = set(product(ranks, ("left", "right"), views))
+    if (
+        len(ranks) != (12 if replication else 52)
+        or set(lookup) != expected
+        or len(data) != len(lookup)
+    ):
+        raise ValueError("Incomplete registered crossover")
     for pos, side in product(ranks, ("left", "right")):
-        rows = [lookup[pos, side, v] for v in VIEWS]
+        rows = [lookup[pos, side, v] for v in views]
         for key in (
             "status",
             "external_split",
@@ -37,7 +42,9 @@ def summarize(data):
         ):
             if len({r[key] for r in rows}) != 1:
                 raise ValueError("External reference changed across inputs")
-    for view in VIEWS:
+    use_majority = "constrained" in data[0]
+    methods = (*METHODS, "constrained") if use_majority else METHODS
+    for view in views:
         group = [r for r in data if r["view"] == view and r["status"] == "scored"]
         for subset in ("all", "target_changed", "target_preserved"):
             rows = [
@@ -49,7 +56,7 @@ def summarize(data):
             ]
             if not rows:
                 continue
-            for method in METHODS:
+            for method in methods:
                 by_design = defaultdict(list)
                 for r in rows:
                     by_design[r["position"]].append(
@@ -90,6 +97,27 @@ def summarize(data):
                             f"new_fail{t}": int(sum(old & ~new)),
                         }
                     )
+                if use_majority:
+                    for k in ("majority", "assumption", "altered"):
+                        out[k] = (
+                            sum(int(r[k]) for r in rows)
+                            if method == "constrained"
+                            else ""
+                        )
+                    if any(
+                        r["assumption"] == "1"
+                        and (r["majority"] != "1" or float(r["constrained"]) > 3 + 1e-7)
+                        for r in rows
+                    ):
+                        raise ValueError("Conditional width bound violated")
+                    out["rescued_vs_model_3"] = sum(
+                        float(r["two_predicted"]) > 3 and float(r[method]) <= 3
+                        for r in rows
+                    )
+                    out["injured_vs_model_3"] = sum(
+                        float(r["two_predicted"]) <= 3 and float(r[method]) > 3
+                        for r in rows
+                    )
                 yield out
 
 
@@ -97,9 +125,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("cases", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--replication", action="store_true")
     a = p.parse_args()
     with a.cases.open() as f:
-        rows = list(summarize(list(csv.DictReader(f))))
+        rows = list(summarize(list(csv.DictReader(f)), a.replication))
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
         w.writeheader()

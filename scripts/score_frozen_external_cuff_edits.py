@@ -10,8 +10,9 @@ from statistics import median
 
 import duckdb
 from audit_gcdmm_cuff_edits import wrists
+from cuff_majority_edit import constrain_width
 from edit_repaired_cuff_fullness import circumference, joints, model_ratio
-from grade_after_bilateral_repair import band_edge_estimate
+from grade_after_bilateral_repair import band_edge_observations
 from test_frozen_seam_memory import parsed, read_view
 from test_seams_after_coordinate_repair import manifests
 
@@ -69,7 +70,8 @@ def evaluate(record, pred, refs, i):
     if eligible:
         raw = text_to_pattern("{}", geometry_text=record["geometry_text"])[0]
         groups = {side: joints(raw, side) for side in SIDES}
-        widths = band_edge_estimate(raw, groups.values())
+        observations = band_edge_observations(raw, groups.values())
+        widths = median(observations)
         lengths = {s: circumference(raw, j[0], 0) for s, j in groups.items()}
         geometry = median(lengths.values()) / widths
         try:
@@ -103,15 +105,38 @@ def evaluate(record, pred, refs, i):
                 ("two_predicted", model),
             ):
                 row[key] = abs(max(wrist, opened / ratio) - target)
+            implied = [
+                max(wrist, opened * w / median(lengths.values())) for w in observations
+            ]
+            predicted = max(wrist, opened / model)
+            result, compatible = constrain_width(predicted, implied, wrist)
+            row.update(
+                constrained=abs(result - target),
+                majority=int(compatible is not None),
+                assumption=int(sum(abs(x - target) <= 3.0 for x in implied) >= 5),
+                altered=int(abs(result - predicted) > 1e-7),
+            )
         yield row
 
 
 def run(a):
     with a.roster.open() as f:
         ranks = {int(r["position"]) for r in csv.DictReader(f) if r["included"] == "1"}
-    if len(ranks) != 52:
+    if len(ranks) != (12 if a.replication else 52):
         raise ValueError("Incomplete bilateral cuff roster")
-    source, clean = read_view(a.root / "clean", 500)
+    if a.replication:
+        source, clean = read_view(a.root / "paired_replication128/pred_clean", 128)
+        original = json.loads((a.root / "clean/batch_protocol.json").read_bytes())[
+            "ids"
+        ]
+        if {k.split(":")[0] for k in original} & {
+            k.split(":")[0] for k in source["ids"]
+        }:
+            raise ValueError("Replication garment overlaps the original cohort")
+        views = ("clean", "replication")
+    else:
+        source, clean = read_view(a.root / "clean", 500)
+        views = ("clean", "broad", "original")
     refs = references(a, source["ids"], ranks)
     fields = [
         "view",
@@ -128,14 +153,21 @@ def run(a):
         "one_wrist",
         "eight_edges",
         "two_predicted",
+        "constrained",
+        "majority",
+        "assumption",
+        "altered",
     ]
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, fields)
         w.writeheader()
-        for view in ("clean", "broad", "original"):
-            ids, predictions, files = manifests(
-                a.root, None, "broad" if view == "clean" else view
+        for view in views:
+            matched = (
+                "replication"
+                if a.replication
+                else ("broad" if view == "clean" else view)
             )
+            ids, predictions, files = manifests(a.root, None, matched)
             if ids != source["ids"]:
                 raise ValueError("Different frozen records")
             path = files[0] if view == "clean" else files[1]
@@ -163,4 +195,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "roster", "snapshot", "data", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--replication", action="store_true")
     run(p.parse_args())

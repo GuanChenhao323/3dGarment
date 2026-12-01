@@ -39,7 +39,7 @@ def repair_first(raw, top, bottom, wrist, estimate, method):
     return raw, ""
 
 
-def band_edge_estimate(cut, groups):
+def band_edge_observations(cut, groups):
     widths = []
     for upper, _ in groups:
         for _, (name, i) in upper:
@@ -47,7 +47,12 @@ def band_edge_estimate(cut, groups):
             if len(panel.edges) != 4 or any(e.kind != "line" for e in panel.edges):
                 return None
             widths.extend(2 * panel.edges[j].length() for j in (i, (i + 2) % 4))
-    return median(widths)
+    return widths
+
+
+def band_edge_estimate(cut, groups):
+    widths = band_edge_observations(cut, groups)
+    return median(widths) if widths else None
 
 
 def lower_ratio(cut, bottom):
