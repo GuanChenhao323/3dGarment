@@ -10,7 +10,7 @@ import numpy as np
 from summarize_cuff_native_width import METRICS, indexed
 
 
-def summarize(path):
+def summarize(path, widths_only=False):
     data = indexed(path)
     ranks = {
         "1",
@@ -49,7 +49,7 @@ def summarize(path):
                     or data[(*k, "floor_response")]["record_active"] == "1"
                 )
             ]
-            for metric in METRICS:
+            for metric in (("width_error_mm",) if widths_only else METRICS):
                 pairs = defaultdict(list)
                 for k in selected:
                     a, b, goal = (data[(*k, m)] for m in (first, second, "repeat"))
@@ -70,6 +70,25 @@ def summarize(path):
                         )
                     pairs[k[0]].append((x, y))
                 if not pairs:
+                    continue
+                if widths_only:
+                    wrist_edits = np.array([p for edits in pairs.values() for p in edits])
+                    for tolerance in (3, 6):
+                        old, new = (wrist_edits <= tolerance).T
+                        yield {
+                            "base": first,
+                            "method": second,
+                            "cohort": cohort,
+                            "request": request,
+                            "tolerance_mm": tolerance,
+                            "scheduled": len(selected),
+                            "paired_edits": len(old),
+                            "designs": len(pairs),
+                            "both_pass": int(sum(old & new)),
+                            "newly_pass": int(sum(~old & new)),
+                            "newly_fail": int(sum(old & ~new)),
+                            "both_fail": int(sum(~old & ~new)),
+                        }
                     continue
                 per_design = np.array([np.mean(v, axis=0) for v in pairs.values()])
                 dif = per_design[:, 1] - per_design[:, 0]
@@ -102,8 +121,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument(
+        "--width-thresholds",
+        action="store_true",
+        help="Count paired wrist edits crossing 3 and 6 mm.",
+    )
     a = p.parse_args()
-    rows = list(summarize(a.source))
+    rows = list(summarize(a.source, a.width_thresholds))
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]))
         w.writeheader()
