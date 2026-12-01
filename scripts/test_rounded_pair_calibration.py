@@ -131,7 +131,16 @@ def combined_bins(lo, hi, profiles, step):
 def compare_information(lo, hi, profiles, step):
     tables = [observation_bins(lo, hi, p, step) for p in profiles]
     joint = combined_bins(lo, hi, profiles, step)
-    out = {}
+
+    # A single rounded reading cannot distinguish the ends of its preimage.
+    # Half their largest separation bounds any output, even a non-native one.
+    def lower_bound(t):
+        return max((width(r, p) - width(l, p)) / 2 for _, l, r in t for p in profiles)
+
+    out = {
+        "one_lower_bound": min(lower_bound(t) for t in tables),
+        "both_lower_bound": lower_bound(joint),
+    }
     for name, symbols in (("two_bits", 4), ("three_bits", 8), ("all_readings", None)):
         out["one_" + name] = min(
             rounded_code(t, profiles, symbols or len(t))[0] for t in tables
@@ -250,7 +259,12 @@ if __name__ == "__main__":
                 *(
                     [
                         prefix + "_" + suffix
-                        for suffix in ("two_bits", "three_bits", "all_readings")
+                        for suffix in (
+                            "two_bits",
+                            "three_bits",
+                            "all_readings",
+                            "lower_bound",
+                        )
                         for prefix in ("one", "both")
                     ]
                     if a.information_limit

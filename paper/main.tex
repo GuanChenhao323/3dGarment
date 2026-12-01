@@ -862,6 +862,16 @@ On six native designs, all eighteen records obtained from the first-releasing av
 
 A rounded calibration width can identify only an interval of nominal fullness. We grouped adjacent ruler readings into at most four symbols by greedily extending each cell to its last feasible reading at a trial error. The proof above applies with endpoints restricted to reading boundaries. At a 2\,mm ruler spacing, rounding and reusing the exact-response code met the 3\,mm tolerance throughout only five of eighteen eligible designs. Repartitioning the readings covered all eighteen. At 5\,mm spacing, the counts were one with the original code, ten with new cells on the same calibration body, and fourteen after also selecting the calibration body by the rounded bound. At 10\,mm spacing none qualified. These are worst-case width bounds for rounding alone.
 
+At 5\,mm spacing, increasing the message from two to three bits on the best single probe covered all eighteen designs. With two bits, measuring both bodies still covered fourteen. At 10\,mm spacing, recording the entire single-probe reading failed the native edit tolerance on all eighteen. Taking both readings covered two designs, with no gain from increasing the two-bit alphabet. These comparisons separate uncertainty in the measurement from the information lost when writing a compact record.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{cuff_rounded_calibration.pdf}
+\caption{A coarser calibration ruler can make a previously sufficient record fail. All methods have two symbol bits. A design passes only if both avatars meet the tolerance across the entire registered edit interval.}
+\Description{At spacings of 0.5, 1, 2, 5 and 10 mm the adapted code passes on 18, 18, 18, 14 and zero of 18 designs. The unadapted code passes on 18, 18, five, one and zero.}
+\label{fig:roundedcuff}
+\end{figure}
+
 \subsection{From corrected circumferences to assembled seams}
 We reassembled the two bilateral edits in the native simulator, retaining the received panel placements and comparing against a separately redrafted garment for each requested change. Across both edit directions, four-corner repair before model-guided grading reduced mean upper seam distance on garment 7 from 1.288 to 1.266\,mm while increasing whole-surface distance from 1.148 to 1.167\,mm. On garment 10 the upper and lower seam distances decreased from 1.500 to 1.323 and from 2.826 to 2.467\,mm; whole-surface distance fell from 1.164 to 1.133\,mm. Using measured fullness after four-corner repair gave the smallest upper seam distances on both garments (1.127 and 1.288\,mm). All 40 conditions assembled and all expected cuff seams were identified. The native mesher issued panel self-intersection warnings. These measurements precede cloth dynamics.
 
