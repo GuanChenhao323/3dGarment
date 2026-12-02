@@ -68,7 +68,12 @@ def run(a):
         sid = folder.name
         row = src[gid]
         photo = Path(row["images"][0])
-        if photo.resolve() != (folder / (sid + "_render_front.png")).resolve():
+        allowed = {folder / f"{sid}_render_{view}.png" for view in ("front", "back")}
+        if (
+            len(row["images"]) != 1
+            or photo not in allowed
+            or str(photo) != row["messages"][1]["content"][0]["image"]
+        ):
             raise ValueError(f"Different photograph {photo.name}")
         received = native_spec(gid, folder, 1.2)
         if a.cohort == "eight":
@@ -114,7 +119,12 @@ def run(a):
             message["text"] = message["text"].replace(row["geometry_text"], geom)
             queries.append(record)
         cases[f"{block}_{rank}"] = dict(
-            gid=gid, block=block, rank=rank, photo=digest(photo), roles=roles
+            gid=gid,
+            block=block,
+            rank=rank,
+            photo=digest(photo),
+            camera=photo.stem.rsplit("_", 1)[1],
+            roles=roles,
         )
     a.out.mkdir(parents=True, exist_ok=True)
     f = a.out / "queries.jsonl"
