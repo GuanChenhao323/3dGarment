@@ -10,9 +10,11 @@ import numpy as np
 import yaml
 from assemble_routed_seam_memory import BoxMesh
 from edit_matched_cap_intents import read
+from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from score_released_routed_seams import release_curves
 from test_draped_underarm_tape import locate, outer_key, underarm_key
+from trace_draped_seams import labeled_curves
 
 
 def lengths(x):
@@ -32,9 +34,10 @@ def measure(a, rank, gid, expected, tmp, hashes):
             "body"
         ]["arm_length"]
     )
-    lower = underarm_key(cut, arm)
+    receipt = native_spec(gid, folder, 1.2)
+    lower = underarm_key(receipt, arm)
     rows = {}
-    for name, role in (("underarm", lower), ("outer", outer_key(cut, lower))):
+    for name, role in (("underarm", lower), ("outer", outer_key(receipt, lower))):
         rows[name] = (locate(cut, role), role)
     dest = tmp / src.name
     shutil.copyfile(src, dest)
@@ -43,6 +46,12 @@ def measure(a, rank, gid, expected, tmp, hashes):
     )
     mesh = BoxMesh(str(dest), props["sim"]["config"]["resolution_scale"])
     mesh.load()
+    labels = [
+        ",".join(s) if isinstance(s, list) else s for s in mesh.stitch_segmentation
+    ]
+    ordered = labeled_curves(
+        np.arange(len(mesh.vertices)), np.array(mesh.faces), None, labels
+    )
     for name, (idx, (panel_name, edge_id)) in rows.items():
         panel = mesh.panels[panel_name]
         local = panel.edges[edge_id].vertex_range
@@ -51,21 +60,25 @@ def measure(a, rank, gid, expected, tmp, hashes):
             raise ValueError("Ambiguous ordered material edge")
         planar = np.asarray(panel.panel_vertices)[local] * 10
         rest = np.asarray(mesh.vertices)[ids] * 10
-        mapped, missing = release_curves(folder, sid, {idx: rest})
+        legacy = ordered[idx]
+        old_rest = np.asarray(mesh.vertices)[legacy] * 10
+        mapped, missing = release_curves(
+            folder, sid, {"panel": rest, "label": old_rest}
+        )
         if missing:
             raise ValueError(
                 f"Material registration failed on {rank}/{name}: {missing}"
             )
-        flat, box, final = map(lengths, (planar, rest, mapped[idx]))
+        flat, box, final = map(lengths, (planar, rest, mapped["panel"]))
         ref = expected[name]
         if (
             max(
-                abs(box.sum() - float(ref["rest_mm"])),
-                abs(final.sum() - float(ref["draped_mm"])),
+                abs(lengths(old_rest).sum() - float(ref["rest_mm"])),
+                abs(lengths(mapped["label"]).sum() - float(ref["draped_mm"])),
             )
             > 0.002
         ):
-            raise ValueError("Panel order and labelled mesh paths disagree")
+            raise ValueError(f"Previous labelled path failed replay at {rank}/{name}")
         for part, which in (("ends", [0, -1]), ("interior", slice(1, -1))):
             vertices = [0, -1] if part == "ends" else range(1, len(ids) - 1)
             yield {
@@ -73,6 +86,9 @@ def measure(a, rank, gid, expected, tmp, hashes):
                 "seam": name,
                 "part": part,
                 "segments": len(flat[which]),
+                "panel_knots_absent_from_label": len(set(ids) - set(legacy)),
+                "label_knots_outside_panel_edge": len(set(legacy) - set(ids)),
+                "tip_knots_absent_from_label": len({ids[0], ids[-1]} - set(legacy)),
                 "flat_mm": flat[which].sum(),
                 "box_mm": box[which].sum(),
                 "draped_mm": final[which].sum(),
