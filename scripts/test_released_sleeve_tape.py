@@ -76,9 +76,8 @@ def case(a, gid, folder, rank, truth, bias, tmp):
         load_garmentcode(actual),
         load_garmentcode(native_spec(gid, folder, truth * 1.1)),
     )
-    mismatch = max_difference(
-        targets[0], load_garmentcode(native_spec(gid, folder, truth))
-    )
+    authored_replay = native_spec(gid, folder, truth)
+    mismatch = max_difference(targets[0], load_garmentcode(authored_replay))
 
     @lru_cache(None)
     def write(r):
@@ -110,6 +109,10 @@ def case(a, gid, folder, rank, truth, bias, tmp):
         return g[0], h[0], int(g[1] and h[1]), spatial
 
     ends = [connected_lengths(read(write(r)), roles) for r in (1.0, 1.2)]
+    if a.decompose:
+        archived = connected_lengths(actual, roles)
+        redrafted = connected_lengths(authored_replay, roles)
+        edited = connected_lengths(read(write(truth)), roles)
     measurements = {}
     for seam, index in ids.items():
         length = (
@@ -165,6 +168,31 @@ def case(a, gid, folder, rank, truth, bias, tmp):
                     rounded_spatial_joint=spatial,
                     unrounded_spatial_joint=exact_grade[3],
                 )
+            if a.decompose and length is not None:
+                weight = (truth - 1.0) / 0.2
+                flat = (1 - weight) * ends[0][seam] + weight * ends[1][seam]
+                prediction = (1 - weight) * pairs[seam][0] + weight * pairs[seam][1]
+                rest_curve = lines[ids[seam]]
+                rest = float(np.linalg.norm(np.diff(rest_curve, axis=0), axis=1).sum())
+                terms = {
+                    "interpolation_mm": edited[seam] - flat,
+                    "editor_mm": redrafted[seam] - edited[seam],
+                    "redraft_mm": archived[seam] - redrafted[seam],
+                    "assembly_mm": rest - archived[seam],
+                    "gravity_mm": length - rest,
+                    "minus_calibration_mm": flat - prediction,
+                }
+                residual = length - prediction
+                if abs(sum(terms.values()) - residual) > 1e-7:
+                    raise ValueError("Signed seam-length budget does not close")
+                row.update(
+                    **terms,
+                    observed_minus_predicted_mm=residual,
+                    archived_flat_mm=archived[seam],
+                    rest_mm=rest,
+                    draped_mm=length,
+                    knots=len(rest_curve),
+                )
             yield row
 
 
@@ -203,6 +231,7 @@ if __name__ == "__main__":
     for name in ("registry", "images", "dataset", "scores", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--audit-rounding", action="store_true")
+    p.add_argument("--decompose", action="store_true")
     a = p.parse_args()
     rows = list(run(a))
     if len(rows) != 28:
