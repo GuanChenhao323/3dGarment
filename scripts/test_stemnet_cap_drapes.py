@@ -59,10 +59,10 @@ def oriented_samples(mesh, seed):
     return np.c_[points, mesh.face_normals[face], np.zeros(len(face))]
 
 
-def encode_observation(model, normalizer, mesh_path, seed):
+def encode_observation(model, normalizer, mesh_path, seed, *, device="cuda"):
     mesh = normalizer.normalize(trimesh.load(mesh_path, process=False))
     inputs = oriented_samples(mesh, seed)
-    samples = torch.as_tensor(inputs, device="cuda", dtype=torch.float32).unsqueeze(0)
+    samples = torch.as_tensor(inputs, device=device, dtype=torch.float32).unsqueeze(0)
     torch.manual_seed(seed)
     random.seed(seed)
     np.random.seed(seed)
@@ -108,7 +108,7 @@ def weight_digest(a):
     return h.hexdigest()
 
 
-def model_context(a):
+def model_context(a, *, device="cuda"):
     os.chdir(a.source)
     sys.path[:0] = [
         str(a.source),
@@ -126,7 +126,7 @@ def model_context(a):
 
     model, params = load_model(
         str(a.weights),
-        "cuda",
+        device,
         LATENT_QUERY_NUM,
         IMPORTANCE_PERCENTAGE,
         BOUNDARY_PERCENTAGE,
