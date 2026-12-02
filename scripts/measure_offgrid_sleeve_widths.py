@@ -15,6 +15,7 @@ from measure_front_edit_disagreement import file_functions
 from probe_program_cap_ambiguity import canonical
 from resolve_plain_sleeve_reach import table
 from sewable.core.pattern import load_garmentcode
+from sleeve_candidate_width import candidate_geodesics
 from test_fullness_reference_spacing import invert
 from test_released_sleeve_area import mesh_from
 from test_transverse_sleeve_histories import contour_grader, draped_marks
@@ -48,7 +49,32 @@ def garment(a, rank, gid, calibration, old):
             f"{side}_{half}_mm": pat.edge(k).length()
             for (side, half), (k, _) in caps.items()
         }
+        after = load_garmentcode(native_spec(gid, folder, 1.1 * truth))
+        if cap_edges(canonical(after)) != caps:
+            raise ValueError("Continuation changes registered cap addresses")
+        lengths.update(
+            {
+                f"edit_{side}_{half}_mm": after.edge(k).length()
+                for (side, half), (k, _) in caps.items()
+            }
+        )
         with TemporaryDirectory(dir=a.output.parent) as tmp:
+            if a.flat:
+                w = candidate_geodesics(
+                    cut, Path(tmp) / "mesh", sid, a.res, (0.25, 0.5)
+                )
+                q, h = w[0.25], w[0.5]
+                yield dict(
+                    rank=rank,
+                    truth=truth,
+                    between=int(new),
+                    quarter_mm=q,
+                    half_mm=h,
+                    quarter5_mm=None if q is None else rounded(q, 5),
+                    half5_mm=None if h is None else rounded(h, 5),
+                    **lengths,
+                )
+                continue
             mesh = mesh_from(cut, Path(tmp) / "mesh", sid, a.res)
             for j in (0, 1):
                 res = read(base / str(j) / "result.json")
@@ -119,6 +145,9 @@ if __name__ == "__main__":
         "output",
     ):
         p.add_argument(name, type=Path)
+    p.add_argument(
+        "--flat", action="store_true", help="Measure one pristine flat cut per history"
+    )
     a = p.parse_args()
     a.references = a.root / "references"
     a.fields = a.root / "midpoint_replication/fields"
@@ -146,7 +175,7 @@ if __name__ == "__main__":
             if r["method"] == "flat_width" and int(r["rank"]) == i
         }
         rows.extend(garment(a, i, gid, calib, old))
-    if len(rows) != 20:
+    if len(rows) != (10 if a.flat else 20):
         raise ValueError("Incomplete paired target observations")
     with a.output.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
