@@ -4,10 +4,10 @@ import argparse
 import csv
 import json
 import shutil
-from statistics import median
 from functools import lru_cache
 from itertools import product
 from pathlib import Path
+from statistics import median
 from tempfile import TemporaryDirectory
 
 import numpy as np
