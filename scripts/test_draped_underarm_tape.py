@@ -227,14 +227,14 @@ def run(a):
             raise ValueError("Changed held-out endpoint roster")
         for rank, gid in enumerate(remaining, 1):
             entries = [
-                dict(
-                    cohort="remaining",
-                    design=rank,
-                    ratio=r,
-                    repeat=i,
-                    accepted="",
-                    reopened_joint="",
-                )
+                {
+                    "cohort": "remaining",
+                    "design": rank,
+                    "ratio": r,
+                    "repeat": i,
+                    "accepted": "",
+                    "reopened_joint": "",
+                }
                 for r in (1.0, 1.2)
                 for i in range(2)
             ]
