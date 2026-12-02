@@ -60,26 +60,16 @@ def run(a):
         yield from design(a, rank, gid, views[gid]["renders"], resolution)
 
 
-def design(a, rank, gid, views, resolution):
-    folder = a.dataset.joinpath(*gid.split("__"))
-    sid = folder.name
-    outputs, _ = file_functions(a, gid)
-    low, high = [
-        norm(flat_line(load_garmentcode(outputs(v)[0]), 0.25)) for v in (1.0, 1.2)
-    ]
-    if a.segmented_surface:
-        endpoint_widths = []
-        with TemporaryDirectory(dir=a.output.parent) as tmp:
-            for val in (1.0, 1.2):
-                path = Path(tmp) / f"candidate-{val}.json"
-                path.write_text(json.dumps(outputs(val)[0]))
-                endpoint_widths.append(
-                    candidate_geodesics(
-                        path, Path(tmp) / str(val), sid, resolution, (0.25,)
-                    )[0.25]
-                )
-        low, high = endpoint_widths
+def quarter_mark(mesh, actual, path, sid, segmented):
+    box, rf = read_obj(path.with_name(sid + "_boxmesh.obj"))
+    final, ff = read_obj(path)
+    if len(box) != len(final) or not np.array_equal(rf, ff):
+        raise ValueError("Changed material connectivity")
+    surface = (cKDTree(box), final, {tuple(sorted(f)) for f in rf})
+    return marks_on_mesh(mesh, actual, surface, (0.25,), segmented)[0.25]
 
+
+def contour_grader(outputs, gid, folder):
     @lru_cache(None)
     def target(val):
         return load_garmentcode(native_spec(gid, folder, val))
@@ -100,6 +90,30 @@ def design(a, rank, gid, views, resolution):
             )
         return tuple(flags)
 
+    return grade
+
+
+def design(a, rank, gid, views, resolution):
+    folder = a.dataset.joinpath(*gid.split("__"))
+    sid = folder.name
+    outputs, _ = file_functions(a, gid)
+    low, high = [
+        norm(flat_line(load_garmentcode(outputs(v)[0]), 0.25)) for v in (1.0, 1.2)
+    ]
+    if a.segmented_surface:
+        endpoint_widths = []
+        with TemporaryDirectory(dir=a.output.parent) as tmp:
+            for val in (1.0, 1.2):
+                path = Path(tmp) / f"candidate-{val}.json"
+                path.write_text(json.dumps(outputs(val)[0]))
+                endpoint_widths.append(
+                    candidate_geodesics(
+                        path, Path(tmp) / str(val), sid, resolution, (0.25,)
+                    )[0.25]
+                )
+        low, high = endpoint_widths
+
+    grade = contour_grader(outputs, gid, folder)
     for arm, truth in (("plain", 1.0), ("gather", 1.2)):
         parent = a.references / sid / arm
         src = parent / (sid + "_specification.json")
@@ -123,14 +137,7 @@ def design(a, rank, gid, views, resolution):
                 path = Path(cloth["final_mesh"])
                 if digest(path) != views[arm + str(repeat)]["mesh"]:
                     raise ValueError("Changed held-out observation")
-                box, rf = read_obj(path.with_name(sid + "_boxmesh.obj"))
-                final, ff = read_obj(path)
-                if len(box) != len(final) or not np.array_equal(rf, ff):
-                    raise ValueError("Changed material connectivity")
-                surface = (cKDTree(box), final, {tuple(sorted(f)) for f in rf})
-                mark = marks_on_mesh(
-                    mesh, actual, surface, (0.25,), a.segmented_surface
-                )[0.25]
+                mark = quarter_mark(mesh, actual, path, sid, a.segmented_surface)
                 sources = (
                     ("geo_material", "geo_surface", "geo_chord")
                     if a.segmented_surface
