@@ -72,6 +72,52 @@ def extended_profiles(nodes, flat, calibrated, outputs, work, gid, resolution):
     return (*nodes, *new_nodes), variants
 
 
+def plain_material_shift(a, gid, folder, work):
+    from diagnose_native_gather_drape import simulation_settings
+    from test_released_sleeve_area import mesh_from
+    from test_transverse_sleeve_histories import draped_marks
+
+    sid = folder.name
+    plain = a.root / "references" / sid / "plain"
+    cut = plain / (sid + "_specification.json")
+    matched = a.root / "three_action_native" / sid
+    refcfg = simulation_settings(a.config)
+    release = simulation_settings(
+        folder.parent / "dataset_properties_default_body.yaml"
+    )
+    refcfg["material"]["garment_edge_ke"] = release["material"]["garment_edge_ke"]
+    if refcfg != release or simulation_settings(matched / "material.yaml") != release:
+        raise ValueError("A solver setting besides bending differs from the release")
+    mesh = mesh_from(cut, work / "material_mesh", sid, a.res)
+    pat = load_garmentcode(read(cut))
+    means = []
+    quality = []
+    for path, cfg, native in (
+        (plain, a.config, True),
+        (matched / "plain_target", matched / "material.yaml", False),
+    ):
+        widths = []
+        for j in (0, 1):
+            record = read(path / str(j) / "result.json")
+            proto = record["protocol"]
+            row = record["drape"]
+            if (
+                proto["spec_sha256" if native else "spec"] != digest(cut)
+                or proto["config_sha256" if native else "config"] != digest(cfg)
+                or proto["repeat"] != j
+            ):
+                raise ValueError(
+                    "Material control is not the same cut, config and repeat"
+                )
+            marks = draped_marks(mesh, pat, Path(row["final_mesh"]), sid, SITES, True)
+            widths.append([marks[s]["geo_surface"] for s in SITES])
+            quality.append(
+                f"{int(row['static'])}/{row['self_collisions']}/{row['body_collisions']}"
+            )
+        means.append([(a + b) / 2 for a, b in zip(*widths, strict=True)])
+    return [b - a for a, b in zip(*means, strict=True)], "|".join(quality)
+
+
 def evaluate(a, gid, bank, rank, work):
     folder = a.dataset.joinpath(*gid.split("__"))
     sid = folder.name
@@ -87,6 +133,8 @@ def evaluate(a, gid, bank, rank, work):
     nodes, calibrated, flat = extend(a, bank, outputs, work, gid)
     archive = {}
     variants = {}
+    material_shift = []
+    material_status = ""
     wide_nodes = ()
     if a.extend_from:
         if design["sleeve"]["connect_ruffle"]["range"] != [1, 2]:
@@ -115,6 +163,13 @@ def evaluate(a, gid, bank, rank, work):
         marks = observed_lines(work, folder, sid, actual, SITES, True)
         raw = [marks[s]["geo_surface"] for s in SITES]
         readings = [rounded(v, 5) if v is not None else None for v in raw]
+
+    if a.material_plain:
+        material_shift, material_status = plain_material_shift(a, gid, folder, work)
+        variants["wide_material"] = [
+            [v + d for v, d in zip(profile, material_shift, strict=True)]
+            for profile in variants["wide_linear"]
+        ]
 
     @lru_cache(None)
     def grade(value):
@@ -162,6 +217,18 @@ def evaluate(a, gid, bank, rank, work):
             truth=truth,
             in_range=int(nodes[0] <= truth <= nodes[-1]),
             method=method,
+            **(
+                {
+                    "material_shift_mm": "|".join(map(str, material_shift))
+                    if method == "wide_material"
+                    else "",
+                    "anchor_status": material_status
+                    if method == "wide_material"
+                    else "",
+                }
+                if a.material_plain
+                else {}
+            ),
             choice=choice,
             outward=int(alarm) if alarm is not None else None,
             readings="|".join(str(v) if v is not None else "" for v in readings),
@@ -181,7 +248,16 @@ if __name__ == "__main__":
         type=Path,
         help="Previously recorded target readings and limited-range decisions for this cohort",
     )
+    p.add_argument(
+        "--material-plain",
+        action="store_true",
+        help="Transfer same-cut matched bending corrections across the profile",
+    )
     a = p.parse_args()
+    if a.material_plain and (not a.extend_from or a.cohort != "original"):
+        p.error(
+            "Matched plain controls require the original four-design cohort and the archived readings"
+        )
     a.references = a.root / "references"
     a.fields = a.root / (
         "field_interior_replay"
@@ -205,7 +281,7 @@ if __name__ == "__main__":
                     a, gid, [r for r in bank if int(r["rank"]) == rank], rank, Path(td)
                 )
             )
-    if len(result) != (32 if a.extend_from else 20):
+    if len(result) != (36 if a.material_plain else 32 if a.extend_from else 20):
         raise ValueError("Incomplete released comparison")
     with a.output.open("x", newline="") as f:
         w = csv.DictWriter(f, result[0])
