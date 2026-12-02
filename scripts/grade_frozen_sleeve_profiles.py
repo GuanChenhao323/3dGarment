@@ -17,6 +17,7 @@ from infer_shared_construction_factors import oriented_lengths
 from localize_sleeve_damage import digest
 from measure_front_edit_disagreement import file_functions
 from resolve_plain_sleeve_reach import table
+from run_chunked_validation import verified_predictions
 from sewable.core.pattern import load_garmentcode
 from test_three_sleeve_actions import measure
 from test_transverse_sleeve_tape import released_task
@@ -84,9 +85,24 @@ def predictor(a, proto):
         or proto["frozen"] != frozen["records_sha256"]
     ):
         raise ValueError("Different frozen evaluation or adapter")
-    pred = [json.loads(x) for x in (root / "raw.jsonl").read_text().splitlines()]
-    if [r["id"] for r in pred] != batch["ids"] or len(pred) != proto["n"]:
-        raise ValueError("Incomplete predictions")
+    ids = batch["ids"]
+    if len(ids) != proto["n"] or len(set(ids)) != len(ids):
+        raise ValueError("Invalid registered identifiers")
+    if a.prefix_batches is None:
+        pred = verified_predictions(root / "raw.jsonl", ids)
+    else:
+        pred = []
+        size = batch["batch_size"]
+        for j in range(a.prefix_batches):
+            start = j * size
+            if start >= len(ids):
+                raise ValueError("Requested prefix extends beyond the registration")
+            pred.extend(
+                verified_predictions(
+                    root / "batches" / f"{start:04d}" / "raw.jsonl",
+                    ids[start : start + size],
+                )
+            )
     return {r["id"]: r["text"] for r in pred}
 
 
@@ -208,11 +224,17 @@ def run(a):
     queries = {r["id"]: r for r in map(json.loads, path.read_text().splitlines())}
     pred = predictor(a, proto) if a.source == "model" else None
     if len(queries) != proto["n"] or (
-        pred is not None and pred.keys() != queries.keys()
+        pred is not None and list(pred) != list(queries)[: len(pred)]
     ):
         raise ValueError("Unexpected record roster")
     rows = []
     for key, record in proto["cases"].items():
+        if pred is not None and any(
+            f"{key}_{v}" not in pred for v in ("received", "archived", "redraft")
+        ):
+            if a.prefix_batches is None:
+                raise ValueError("Incomplete paired design")
+            continue
         with TemporaryDirectory(dir=a.out) as temp:
             rows.extend(case(a, record, key, queries, pred, Path(temp)))
     with a.output.open("x", newline="") as f:
@@ -227,4 +249,14 @@ if __name__ == "__main__":
         p.add_argument(k, type=Path)
     p.add_argument("--cohort", required=True, choices=("eight", "natural"))
     p.add_argument("--source", required=True, choices=("teacher", "model"))
-    run(p.parse_args())
+    p.add_argument(
+        "--prefix-batches",
+        type=int,
+        help="Score only complete designs from this many finished consecutive model batches",
+    )
+    args = p.parse_args()
+    if args.prefix_batches is not None and (
+        args.source != "model" or args.prefix_batches < 1
+    ):
+        p.error("A prefix requires a positive number of model batches")
+    run(args)
