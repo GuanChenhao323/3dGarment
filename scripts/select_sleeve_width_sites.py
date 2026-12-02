@@ -43,16 +43,54 @@ def score_sites(sites, refs, pairs):
     return min(margins), sum(v > 0 for v in margins), sum(margins) / len(margins)
 
 
+def drape_adjustments(a, gid, tmp):
+    sid = gid.split("__")[-1]
+    cfg = read(a.fields / "protocol.json")
+    images = a.root / "images/summary.json"
+    if cfg["images"] != digest(images):
+        raise ValueError("Registered endpoint library changed")
+    views = read(images)[gid]["renders"]
+    offsets = []
+    for arm in ("repair", "keep"):
+        parent = a.root / "candidates" / sid / arm
+        spec = parent / (sid + "_specification.json")
+        cut = load_garmentcode(read(spec))
+        mesh = mesh_from(spec, tmp / ("library_" + arm), sid, a.res)
+        changes = {s: [] for s in SITES}
+        for i in (0, 1):
+            meta = read(parent / str(i) / "result.json")
+            stamp = dict(
+                id=gid, spec_sha256=digest(spec), config_sha256=cfg["config"], repeat=i
+            )
+            if any(meta["protocol"].get(k) != v for k, v in stamp.items()):
+                raise ValueError("Changed endpoint configuration")
+            if meta.get("failure"):
+                continue
+            path = Path(meta["drape"]["final_mesh"])
+            if digest(path) != views[arm + str(i)]["mesh"]:
+                raise ValueError("Different endpoint surface")
+            marks = draped_marks(mesh, cut, path, sid, SITES, True)
+            for s, m in marks.items():
+                if m["geo_surface"] is not None and m["geo_flat"] is not None:
+                    changes[s].append(m["geo_surface"] - m["geo_flat"])
+        offsets.append(
+            {s: sum(ds) / 2 if len(ds) == 2 else None for s, ds in changes.items()}
+        )
+    return offsets
+
+
 def target_observations(a, gid, folder, tmp, previous):
     sid = folder.name
     cfg = read(a.fields / "protocol.json")
     for r in RATIOS:
         has_drapes = r in cfg["ratios"]
+        if a.drape_calibration and not has_drapes:
+            continue
         if has_drapes:
             parent = a.fields / "targets" / sid / f"{r:.2f}"
             path = parent / (sid + "_specification.json")
             pat = registered_spec(path, native_spec(gid, folder, r))
-        elif a.original:
+        elif a.cohort:
             path = tmp / ("native_" + str(r) + ".json")
             pat = native_spec(gid, folder, r)
             path.write_text(json.dumps(pat))
@@ -68,7 +106,7 @@ def target_observations(a, gid, folder, tmp, previous):
             ):
                 raise ValueError("Flat target widths did not reproduce")
             yield r, "flat", "", widths
-            if not a.original or not has_drapes:
+            if not a.cohort or not has_drapes:
                 continue
             mesh = mesh_from(path, work / "draped", sid, a.res)
             cut = load_garmentcode(pat)
@@ -114,6 +152,14 @@ def design(a, rank, gid, previous):
             refs[r] = candidate_geodesics(path, tmp / str(j), sid, a.res, SITES)
         if any(v is None for ref in refs.values() for v in ref.values()):
             raise ValueError("Unavailable model-side station")
+        usable = SITES
+        if a.drape_calibration:
+            lo, hi = drape_adjustments(a, gid, tmp)
+            usable = tuple(s for s in SITES if lo[s] is not None and hi[s] is not None)
+            for r, widths in refs.items():
+                t = (r - 1.0) / 0.2
+                for s in usable:
+                    widths[s] += (1 - t) * lo[s] + t * hi[s]
         pairs = []
         for r, t in combinations(RATIOS, 2):
             if targets[r].keys() != targets[t].keys():
@@ -125,7 +171,8 @@ def design(a, rank, gid, previous):
         policies = {}
         for fixed in ((0.25,), (0.25, 0.5)):
             sites = max(
-                combinations(SITES, len(fixed)),
+                combinations(usable, len(fixed)),
+                default=(),
                 key=lambda z: score_sites(z, refs, pairs),
             )
             policies["fixed" + str(len(fixed))] = fixed
@@ -133,6 +180,8 @@ def design(a, rank, gid, previous):
         for r, surface, repeat, actual in target_observations(
             a, gid, folder, tmp, previous
         ):
+            if a.drape_calibration and surface == "flat":
+                continue
             for policy, sites in policies.items():
                 reads = [
                     None if actual[s] is None else rounded(actual[s], 5) for s in sites
@@ -140,7 +189,9 @@ def design(a, rank, gid, previous):
                 allowed = [
                     t
                     for t in RATIOS
-                    if all(
+                    if sites
+                    and set(sites).issubset(usable)
+                    and all(
                         rounded(refs[t][s], 5) == v
                         for s, v in zip(sites, reads, strict=True)
                     )
@@ -159,7 +210,11 @@ def design(a, rank, gid, previous):
                     choice=choice,
                     compatible_count=len(allowed),
                     predicted_conflict_pairs=len(pairs),
-                    model_margin_mm=score_sites(sites, refs, pairs)[0],
+                    model_margin_mm=(
+                        score_sites(sites, refs, pairs)[0]
+                        if sites and set(sites).issubset(usable)
+                        else None
+                    ),
                     correct=int(choice == r),
                     repair=rep,
                     edit=edit,
@@ -171,12 +226,21 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "dataset", "config", "archive", "control", "output"):
         p.add_argument(k, type=Path)
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--original", action="store_const", const="original", dest="cohort"
+    )
+    group.add_argument(
+        "--replication", action="store_const", const="replication", dest="cohort"
+    )
     p.add_argument(
-        "--original",
+        "--drape-calibration",
         action="store_true",
-        help="Test separately on four original garments with flat and draped reference observations",
+        help="Use the endpoint garment drapes to calibrate the seven site widths",
     )
     a = p.parse_args()
+    if a.drape_calibration and not a.cohort:
+        p.error("Drape calibration requires an intermediate target cohort")
     a.fields = a.root / "midpoint_replication/fields"
     a.references = a.root / "references"
     cfg = read(a.archive / "protocol.json")
@@ -184,25 +248,27 @@ if __name__ == "__main__":
     ids = read(a.fields / "protocol.json")["cases"][:2]
     if cfg["cases"] != ids or cfg["configuration"] != digest(a.config):
         raise ValueError("Different between-grid roster")
-    if a.original:
-        a.fields = a.root / "field_interior_replay"
+    if a.cohort:
+        if a.cohort == "original":
+            a.fields = a.root / "field_interior_replay"
         reg = read(a.fields / "protocol.json")
         if (
             len(set(reg["cases"])) != 4
-            or set(reg["cases"]) & set(ids)
+            or (a.cohort == "original" and set(reg["cases"]) & set(ids))
+            or (a.cohort == "replication" and reg["cases"][:2] != ids)
             or reg["config"] != digest(a.config)
             or reg["ratios"] != [1.05, 1.1, 1.15]
         ):
             raise ValueError("Changed independent original cohort")
         ids = reg["cases"]
-    control = [] if a.original else table(a.control)
+    control = [] if a.cohort else table(a.control)
     rows = []
     for i, g in enumerate(ids, 1):
         prev = {float(r["truth"]): r for r in control if int(r["rank"]) == i}
-        if not a.original and set(prev) != set(RATIOS):
+        if not a.cohort and set(prev) != set(RATIOS):
             raise ValueError("Different reference menu")
         rows.extend(design(a, i, g, prev))
-    if len(rows) != (176 if a.original else 40):
+    if len(rows) != (96 if a.drape_calibration else 176 if a.cohort else 40):
         raise ValueError("Incomplete flat comparisons")
     with a.output.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
