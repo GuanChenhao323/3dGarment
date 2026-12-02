@@ -46,15 +46,15 @@ def run(a):
                     for method in ("mean", "cross"):
                         for region in ("whole", "sleeves"):
                             r = front[(cohort,) + key + (region, method)]
-                            yield dict(
-                                cohort=cohort,
-                                design=rank,
-                                ratio=ratio,
-                                repeat=i,
-                                method="front_" + region + "_" + method,
-                                choice=r["choice"],
-                                joint=int(r["joint"]),
-                            )
+                            yield {
+                                "cohort": cohort,
+                                "design": rank,
+                                "ratio": ratio,
+                                "repeat": i,
+                                "method": "front_" + region + "_" + method,
+                                "choice": r["choice"],
+                                "joint": int(r["joint"]),
+                            }
                         libraries = [
                             fields[key + (str(j), "continuous_linear_" + method)][
                                 "choice"
@@ -66,29 +66,29 @@ def run(a):
                             if all(libraries)
                             else None
                         )
-                        yield dict(
-                            cohort=cohort,
-                            design=rank,
-                            ratio=ratio,
-                            repeat=i,
-                            method="full_" + method,
-                            choice=value,
-                            joint=int(
+                        yield {
+                            "cohort": cohort,
+                            "design": rank,
+                            "ratio": ratio,
+                            "repeat": i,
+                            "method": "full_" + method,
+                            "choice": value,
+                            "joint": int(
                                 grade_tasks(execute, target, value, ratio)["joint"]
                             ),
-                        )
+                        }
                     for baseline, value in (("constant", 1.1), ("supplied", ratio)):
-                        yield dict(
-                            cohort=cohort,
-                            design=rank,
-                            ratio=ratio,
-                            repeat=i,
-                            method=baseline,
-                            choice=value,
-                            joint=int(
+                        yield {
+                            "cohort": cohort,
+                            "design": rank,
+                            "ratio": ratio,
+                            "repeat": i,
+                            "method": baseline,
+                            "choice": value,
+                            "joint": int(
                                 grade_tasks(execute, target, value, ratio)["joint"]
                             ),
-                        )
+                        }
 
 
 if __name__ == "__main__":

@@ -147,7 +147,32 @@ We expanded the action set on the same four garments and repeated the test on th
 
 For a candidate field with two independent simulator starts $a,b$ and a single observed field $x$, we compared the mean-field score with the mean of $(x-a)(x-b)$ over the same probes. Their difference equals the mean of $(a-b)^2/4$. The cross-repeat score follows the principle of crossvalidated squared distances~\cite{walther}; probe coordinates here depend on one simulated candidate pair. With the linear five-level library this raised endpoint CAD passes from 20 to 28 of 32 on the first cohort and from 10 to 20 on the second. Intermediate passes changed from 41 to 40 and from 38 to 42 of 48. With a separately simulated midpoint, total passes changed from 64 to 64 and from 50 to 51 of 80.
 
+A linear candidate interpolates two simulated endpoint fields. At fixed probes let $t$ be the interpolation weight, $v_0,v_1$ the mean squared simulation deviations at the endpoints and $c$ their mean cross-product within a run. Assuming zero-mean deviations independent of the observed target, the expected squared residual of one simulated interpolant adds $(1-t)^2v_0+2t(1-t)c+t^2v_1$ to the residual of the mean fields. With equal endpoint variance and independent endpoint errors this extra cost is smallest halfway between them. Averaging two independent runs halves the extra cost. Multiplying the residuals from two independent runs removes it in expectation at fixed probes. Our candidate-selected probes make this a mechanism to test empirically.
+
+We minimized the two-repeat objectives continuously in each knot interval, testing its stationary point and boundaries. In the straight-line model the cross-repeat estimate moved closer to the true 1.20 endpoint in all sixteen comparisons of each cohort. Joint CAD passes on the three intermediate settings increased from 14 to 19 of 48 and from 17 to 22. For the piecewise model through an executed midpoint the same correction reduced intermediate passes from 34 to 25 and from 20 to 17. Across these tests a single correction did not improve every physical interpolant.
+
+We next reduced each target to its calibrated front depth image, with the avatar occluding the garment and depth rounded to 5\,mm. Each setting produced two independent target starts per design. The same four simulated endpoint candidates defined the visible intersection of cloth pixels, restricting the local comparison to the union of 50\,mm projected neighborhoods of the candidate cap seams. We fitted a continuous straight-line response in depth over this common support. For the full-surface comparison we averaged the estimates from the two probe sets before executing the editor. Each row of Table~\ref{tab:continuousaccess} therefore grades one decision per target start with the same candidate simulation budget. On the second cohort front-local and full-surface cross-repeat scoring each gave sixteen passes. Only nine were shared. The front-local method passed eight of ten observations on the third replication garment and zero on the fourth.
+
+\begin{table}[t]
+\centering
+\caption{Joint repair and edit passes from continuous fullness estimates. Each cohort comprises four garments, five authored settings and two target starts (40 observations). All depth methods use the same calibrated front image. Full-surface methods use a registered 3D mesh.}
+\label{tab:continuousaccess}
+\begin{tabular}{lrr}
+\toprule Observation and score & First four & Next four\\
+\midrule Constant 1.10 & 8 & 8\\
+Whole front depth, mean / cross & 4 / 7 & 6 / 6\\
+Sleeve front depth, mean / cross & 16 / 19 & 9 / 16\\
+Full local 3D field, mean / cross & 12 / 23 & 12 / 16\\
+Supplied coefficient & 40 & 38\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 Finally, we redrafted all eight designs at 1.025, 1.075, 1.125 and 1.175. Even selecting the best of all five actions using the target gave zero joint passes in 32 cases. Executing the continuous authored value passed 31. On the exception, cap length was within 0.019\,mm and every protected join survived, but the recovered front sleeve reach was 57.205\,mm against a native 60.674\,mm. Its incoming reach had been clamped to 50\,mm.
+
+We applied the native program's legal sleeve-length range and cuff-depth constraint to the longitudinal interval before emitting the repair. On the failing 1.025 setting this reduced its width from 14.419 to 3.743\,mm. Repair error fell to 1.874\,mm and the edit from its saved repair reached 1.835\,mm. All 32 off-grid supplied-coefficient cases now passed. Supplying a further right-front plain-reference reach of 63\,mm reduced the two errors to 0.397 and 0.389\,mm. Only one of the eight garments hit this sleeve-length floor.
+
+The coefficient experiments above generated two outputs directly from the common receipt. We also wrote the first repair, reopened it, and requested a relative 10\% increase using only that file and the arm length. All 512 paired comparisons reproduced the direct joint decisions for the linear five-level selectors and off-grid controls. The edit alone changed in one distinct state: choosing 1.00 on the first replication design gave a 0.438\,mm edit error from the receipt and 4.389\,mm from the saved repair. Its first repair already failed.
 
 We next added two independent drapes of the same design at known fullness 1.10 as a calibration reference. For each endpoint library we averaged the projected coordinate at each reference setting and inverted the piecewise linear response. Evaluation used only the unseen settings 1.05 and 1.15. In the same four-design cohort, the original projection, calibration on native endpoints alone, and calibration with the added midpoint passed both CAD tasks on 7, 17 and 21 of 32 comparisons. When pooling two library estimates for each individual observed drape, the three methods passed 2, 7 and 10 of 16 comparisons, respectively. Complete passes across both settings and both target repeats rose from zero to one to two designs. These calibration references require access to independent native drafts of the same garment.
 
