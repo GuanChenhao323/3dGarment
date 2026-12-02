@@ -6,7 +6,7 @@ import json
 import shutil
 from functools import lru_cache
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -49,12 +49,10 @@ def fit_biases(scores):
 
 
 def full_biases(path):
-    from statistics import mean
-
     with path.open() as f:
         rows = list(csv.DictReader(f))
     result = {"underarm": [], "outer": []}
-    for seam in result:
+    for seam, offsets in result.items():
         for end in ("low", "high"):
             groups = {}
             for r in rows:
@@ -64,7 +62,7 @@ def full_biases(path):
                     )
             if len(groups) != 8 or any(set(g) != {"0", "1"} for g in groups.values()):
                 raise ValueError("Incomplete full-edge calibration")
-            result[seam].append(median(mean(g.values()) for g in groups.values()))
+            offsets.append(median(mean(g.values()) for g in groups.values()))
     return result
 
 
