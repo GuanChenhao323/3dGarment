@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -16,6 +17,7 @@ from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
 from restore_marked_sleeve_curves import cap_refs, restore, station_parameter
 
+from sewable.core.geometry import polygon_self_intersections
 from sewable.core.pattern import load_garmentcode
 
 
@@ -50,7 +52,39 @@ def cap_shape(actual, target, factor):
     return max(diffs)
 
 
-def evaluate(source, actual, continuation, arm, parent, arc=False):
+def with_source_profile(draft, source):
+    result = deepcopy(draft)
+    parsed = [load_garmentcode(s) for s in (draft, source)]
+    roles = [cap_refs(p) for p in parsed]
+    for name in roles[0]:
+        pair = []
+        for spec, pat, refs in zip((result, source), parsed, roles, strict=True):
+            panel = pat.panels[name]
+            edge = refs[name][1]
+            if panel.meta.get("reversed"):
+                edge = len(panel.edges) - 1 - edge
+            pair.append(spec["pattern"]["panels"][name]["edges"][edge])
+        new, old = pair
+        if (
+            new["endpoints"] != old["endpoints"]
+            or any(e["curvature"]["type"] != "cubic" for e in pair)
+            or any(
+                s["properties"]["curvature_coords"] != "relative"
+                for s in (draft, source)
+            )
+        ):
+            raise ValueError("Unregistered native control representation")
+        new["curvature"]["params"] = deepcopy(old["curvature"]["params"])
+    return load_garmentcode(result)
+
+
+def crosses(pattern, name):
+    return bool(polygon_self_intersections(pattern.panels[name].outline(0.1)))
+
+
+def evaluate(
+    source, actual, continuation, arm, parent, arc=False, audit=False, profile=None
+):
     raw = load_garmentcode(source)
     refs = cap_refs(raw)
     scenarios = (
@@ -97,6 +131,10 @@ def evaluate(source, actual, continuation, arm, parent, arc=False):
             "outline_pass": int(repair_mm <= 3),
             "length_change_mm": max(lengths),
         }
+        if audit:
+            row["new_crossed_panels"] = sum(
+                crosses(out, n) and not crosses(raw, n) for n in refs
+            )
         if arm is not None:
             second = parent / (method + "_edit.json")
             edit_file(first, second, arm, 1.1)
@@ -113,6 +151,15 @@ def evaluate(source, actual, continuation, arm, parent, arc=False):
                 edit_cap_shape_mm=shape,
                 undo_vs_release_mm=undo,
             )
+            if profile is not None:
+                ref, identity = profile
+                pe, valid_profile = score(edit, ref)
+                row.update(
+                    profile_edit_mm=pe,
+                    profile_joint=int(valid_profile and repair),
+                    target_disagreement_mm=max_difference(ref, continuation),
+                    native_profile_identity_mm=identity,
+                )
         yield row
 
 
@@ -132,12 +179,21 @@ def run(a):
         path = folder / (sid + "_specification.json")
         if digest(path) != reg["native"][gid]["spec_hash"]:
             raise ValueError("Released pattern changed")
-        actual = load_garmentcode(read(path))
+        released = read(path)
+        actual = load_garmentcode(released)
         with TemporaryDirectory(dir=a.output.parent) as tmp:
             parent = Path(tmp)
             if rank not in source_rows:
                 orig = native_spec(gid, folder, None)
-                for r in evaluate(orig, actual, None, None, parent, a.arc_stations):
+                for r in evaluate(
+                    orig,
+                    actual,
+                    None,
+                    None,
+                    parent,
+                    a.arc_stations,
+                    a.compare_edited_profiles,
+                ):
                     yield {"rank": rank, "decision": "held_out_native", **r}
                 continue
             row = source_rows[rank]
@@ -151,7 +207,15 @@ def run(a):
             receipt = parent / "received.json"
             receipt.write_text(json.dumps(incoming))
             truth = float(row["ratio"])
-            target = load_garmentcode(native_spec(gid, folder, 1.1 * truth))
+            draft = native_spec(gid, folder, 1.1 * truth)
+            target = load_garmentcode(draft)
+            profile = None
+            if a.compare_edited_profiles:
+                identity = with_source_profile(draft, native_spec(gid, folder, truth))
+                profile = (
+                    with_source_profile(draft, released),
+                    max_difference(identity, target),
+                )
             for decision, val in (
                 ("supplied", truth),
                 ("tape", float(row["choice"])),
@@ -165,7 +229,16 @@ def run(a):
                     q = d / "input.json"
                     edit_file(receipt, q, arm, val, absolute=True)
                     spec = read(q)
-                for r in evaluate(spec, actual, target, arm, d, a.arc_stations):
+                for r in evaluate(
+                    spec,
+                    actual,
+                    target,
+                    arm,
+                    d,
+                    a.arc_stations,
+                    a.compare_edited_profiles,
+                    profile,
+                ):
                     if r["method"] == "original":
                         expected = row[
                             {
@@ -184,6 +257,7 @@ if __name__ == "__main__":
     for name in ("registry", "dataset", "scores", "output"):
         p.add_argument(name, type=Path)
     p.add_argument("--arc-stations", action="store_true")
+    p.add_argument("--compare-edited-profiles", action="store_true")
     a = p.parse_args()
     rows = list(run(a))
     if len(rows) != 160:
