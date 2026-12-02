@@ -49,9 +49,12 @@ def fit_biases(scores):
 
 def paired_estimates(pairs, readings, selected):
     single = infer(readings[selected], *pairs[selected])
-    result = dict(
-        single=single, least_squares=None, shared_offset=None, shared_scale=None
-    )
+    result = {
+        "single": single,
+        "least_squares": None,
+        "shared_offset": None,
+        "shared_scale": None,
+    }
     if None in readings.values():
         return result
     ends = np.array([pairs[k] for k in ("underarm", "outer")], dtype=float)
@@ -172,25 +175,25 @@ def case(a, gid, folder, rank, truth, bias, tmp):
                     }
                 for decoder, val in paired_estimates(pairs, readings, selected).items():
                     first, second, joint, spatial = grade(val)
-                    yield dict(
-                        rank=rank,
-                        ratio=truth,
-                        calibration=method,
-                        precision=precision,
-                        decoder=decoder,
-                        selected=selected,
-                        underarm_mm=readings["underarm"],
-                        outer_mm=readings["outer"],
-                        missing_underarm=measurements["underarm"][1],
-                        missing_outer=measurements["outer"][1],
-                        choice=val,
-                        repair_mm=first,
-                        edit_mm=second,
-                        joint=joint,
-                        spatial_joint=spatial,
-                        keep_spatial=grade(1.2)[3],
-                        supplied_spatial=grade(truth)[3],
-                    )
+                    yield {
+                        "rank": rank,
+                        "ratio": truth,
+                        "calibration": method,
+                        "precision": precision,
+                        "decoder": decoder,
+                        "selected": selected,
+                        "underarm_mm": readings["underarm"],
+                        "outer_mm": readings["outer"],
+                        "missing_underarm": measurements["underarm"][1],
+                        "missing_outer": measurements["outer"][1],
+                        "choice": val,
+                        "repair_mm": first,
+                        "edit_mm": second,
+                        "joint": joint,
+                        "spatial_joint": spatial,
+                        "keep_spatial": grade(1.2)[3],
+                        "supplied_spatial": grade(truth)[3],
+                    }
             continue
         for seam, (length, reason) in measurements.items():
             reading = None if length is None else 5 * int(np.floor(length / 5 + 0.5))
