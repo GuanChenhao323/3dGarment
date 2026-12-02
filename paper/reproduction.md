@@ -830,3 +830,15 @@ The file editor also accepts `--target-fullness R --garmentcode-bounds` for an a
 For the two new off-grid targets per pilot design, run the same front-depth command with `--off-grid PILOT_OUTPUT_DIR`. It verifies each native cut and solver stamp, and counts missing target surfaces as failed observations.
 
 For the exploratory calibration transfer run `scripts/check_front_fullness_calibration.py INDEPENDENT_ACTION12 DATA reports/cap_front_vs_full_paired.csv OUT.csv`. The common affine fit uses the first four designs only. Same-design endpoint calibration uses the observed estimates on the opposite cold start of separately labelled native endpoint drapes.
+
+For the two sleeve-region uncertainty estimates, add `--sleeve-reliability` to the front-depth command and use a fresh output file REL.csv. Run the following scripts in the native environment, using fresh CSV destinations for each replay. PAIRED.csv is the paired front-depth and full-surface table above.
+
+```text
+python scripts/score_front_edit_reliability.py REL.csv PAIRED.csv ACCEPT.csv
+python scripts/measure_front_edit_disagreement.py INDEPENDENT_ACTION12 DATA REL.csv GAPS.csv
+python scripts/test_front_two_choice_review.py INDEPENDENT_ACTION12 DATA GAPS.csv REVIEW.csv
+python scripts/score_cap_ratio_tolerances.py INDEPENDENT_ACTION12 DATA PAIRED.csv GRID.csv
+python scripts/plot_cap_ratio_tolerances.py GRID.csv cap_front_ratio_tolerances.pdf
+```
+
+The disagreement and review scripts compare reopened CAD files. Filter REVIEW.csv by `ask=1` before summing either fixed-side result. Leave all 40 rows when summing the complete policies in the three `with_` columns.

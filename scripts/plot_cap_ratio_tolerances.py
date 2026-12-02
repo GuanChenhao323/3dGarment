@@ -4,8 +4,11 @@ import argparse
 import csv
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+import matplotlib
 import numpy as np
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 
