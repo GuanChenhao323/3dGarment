@@ -40,6 +40,14 @@ def run(a):
             raise ValueError("Missing field controls")
         meshes, pts, sites, _, _ = case_geometry(a, gid, views[gid])
         bases = candidate_fields(meshes, pts, sites)
+        native = {}
+        if a.native_references:
+            for lib, (probes, _, _) in bases.items():
+                for repeat in (0, 1):
+                    native[lib, repeat] = tuple(
+                        field(probes, meshes[name + str(repeat)])
+                        for name in ("plain", "gather")
+                    )
         for ratio, obs, mesh in observations(a, gid, meshes, ratios):
             for lib, (probes, lo, hi) in bases.items():
                 query = field(probes, mesh)
@@ -50,6 +58,10 @@ def run(a):
                     or abs(actual["projected"] - check["projected"]) > 1e-6
                 ):
                     raise ValueError("Field mismatch")
+                if a.native_references:
+                    # The endpoint query can never be its own prototype.
+                    lo, hi = native[lib, 1 - obs]
+                    actual = estimate(lo, hi, query)
                 scale = np.sqrt(np.mean((lo - hi) ** 2))
                 if scale <= 0:
                     raise ValueError("Indistinct candidates")
@@ -94,6 +106,7 @@ def run(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--native-references", action="store_true")
     for n in ("root", "config", "texture", "output"):
         p.add_argument(n, type=Path)
     a = p.parse_args()
