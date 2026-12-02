@@ -2,45 +2,23 @@
 
 import argparse
 import csv
-from itertools import combinations
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from certify_sleeve_width_rounding import noise_infimum, rounded
+from certify_sleeve_width_rounding import rounded
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from test_released_sleeve_area import mesh_from
 from localize_sleeve_damage import digest
 from measure_front_edit_disagreement import file_functions
-from probe_program_cap_ambiguity import canonical
 from resolve_plain_sleeve_reach import table
 from sewable.core.pattern import load_garmentcode
 from sleeve_candidate_width import candidate_geodesics
 from test_transverse_sleeve_histories import contour_grader, draped_marks
-from transfer_sleeve_witnesses import cap_edges
 
-RATIOS = (1.05, 1.075, 1.10, 1.125, 1.15)
-SITES = tuple(i / 8 for i in range(1, 8))
-
-
-def response(specs):
-    values = {}
-    for task, spec in enumerate(specs):
-        cut = load_garmentcode(spec)
-        caps = cap_edges(canonical(cut))
-        if len(caps) != 4:
-            raise ValueError("Different number of received cap edges")
-        values.update({(task, k): cut.edge(k).length() for k, _ in caps.values()})
-    return values
-
-
-def score_sites(sites, refs, pairs):
-    margins = [
-        max(noise_infimum(refs[r][s], refs[t][s], 5) for s in sites) for r, t in pairs
-    ]
-    return min(margins), sum(v > 0 for v in margins), sum(margins) / len(margins)
+from receive_flat_sleeve_sites import RATIOS, SITES, query_sites, response, score_sites
 
 
 def drape_adjustments(a, gid, tmp):
@@ -160,23 +138,7 @@ def design(a, rank, gid, previous):
                 t = (r - 1.0) / 0.2
                 for s in usable:
                     widths[s] += (1 - t) * lo[s] + t * hi[s]
-        pairs = []
-        for r, t in combinations(RATIOS, 2):
-            if targets[r].keys() != targets[t].keys():
-                raise ValueError("Changed cap addresses across coefficient menu")
-            if max(abs(v - targets[t][k]) for k, v in targets[r].items()) > 6:
-                pairs.append((r, t))
-        if not pairs:
-            raise ValueError("No incompatible candidate edits on registered garment")
-        policies = {}
-        for fixed in ((0.25,), (0.25, 0.5)):
-            sites = max(
-                combinations(usable, len(fixed)),
-                default=(),
-                key=lambda z: score_sites(z, refs, pairs),
-            )
-            policies["fixed" + str(len(fixed))] = fixed
-            policies["chosen" + str(len(fixed))] = sites
+        pairs, policies = query_sites(refs, targets, usable)
         for r, surface, repeat, actual in target_observations(
             a, gid, folder, tmp, previous
         ):

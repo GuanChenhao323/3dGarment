@@ -1,0 +1,26 @@
+{
+  "after_repair/plain_target": {
+    "contour_upper_mm": 0.09967852524460694,
+    "cap_error_mm": 0.1069159251533165,
+    "lost_joins": 0,
+    "passed": 1
+  },
+  "after_repair/gather_target": {
+    "contour_upper_mm": 45.47573565176701,
+    "cap_error_mm": 48.77761119862703,
+    "lost_joins": 0,
+    "passed": 0
+  },
+  "after_keep/plain_target": {
+    "contour_upper_mm": 45.575414177011574,
+    "cap_error_mm": 48.884527123780344,
+    "lost_joins": 0,
+    "passed": 0
+  },
+  "after_keep/gather_target": {
+    "contour_upper_mm": 1.0247593068766006e-13,
+    "cap_error_mm": 5.684341886080802e-14,
+    "lost_joins": 0,
+    "passed": 1
+  }
+}

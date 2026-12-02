@@ -1,0 +1,68 @@
+[
+  {
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 417,
+    "elapsed_s": 613.9166501052678,
+    "arm": "plain",
+    "repeat": 0,
+    "opposite_gpu_plain_mm": 0.08287347199360774,
+    "opposite_cpu_plain_mm": 3.8702595923505863e-14
+  },
+  {
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 417,
+    "elapsed_s": 591.9484563805163,
+    "arm": "plain",
+    "repeat": 1,
+    "opposite_gpu_plain_mm": 0.07442085540450112,
+    "opposite_cpu_plain_mm": 3.8702595923505863e-14
+  },
+  {
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 432,
+    "elapsed_s": 617.3378036729991,
+    "arm": "gather",
+    "repeat": 0,
+    "opposite_gpu_plain_mm": 2.860805716840993,
+    "opposite_cpu_plain_mm": 2.866131073878015
+  },
+  {
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 432,
+    "elapsed_s": 787.150599334389,
+    "arm": "gather",
+    "repeat": 1,
+    "opposite_gpu_plain_mm": 2.8751137624411145,
+    "opposite_cpu_plain_mm": 2.866131073878015
+  },
+  {
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 418,
+    "elapsed_s": 625.9259608350694,
+    "arm": "executed",
+    "repeat": 0,
+    "opposite_gpu_plain_mm": 1.3141476663524558,
+    "opposite_cpu_plain_mm": 1.3244716889506836
+  },
+  {
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 418,
+    "elapsed_s": 597.7693827860057,
+    "arm": "executed",
+    "repeat": 1,
+    "opposite_gpu_plain_mm": 1.316696765800186,
+    "opposite_cpu_plain_mm": 1.3244716889506836
+  }
+]
