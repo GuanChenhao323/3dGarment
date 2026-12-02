@@ -862,6 +862,8 @@ Run `scripts/verify_midpoint_tape_transfer.py INDEPENDENT_ACTION12 DATA CONFIG T
 
 For the natural-coefficient test, run `scripts/test_released_sleeve_tape.py INDEPENDENT_ACTION12/reference_reach_prior128/registration.json INDEPENDENT_ACTION12/images/summary.json DATA SCORES RELEASE.csv`. It checks the eighteen-design registration, then uses the seven members within the frozen coefficient range. It measures the released PLY via the registered material curve. A missing curve receives no prediction credit.
 
+Pass `--audit-rounding` and a fresh output filename to evaluate a second reading on exactly the same mesh polyline, retaining its unrounded length. Both readings feed the original two calibration methods and seam selector. The optional columns report the selected coefficients and two-stage CAD scores under both equal-parameter and cutting-contour criteria. Repeated readings of one mesh share a design and drape.
+
 To localize discrepancies in the native program replay, run `scripts/locate_released_draft_offset.py INDEPENDENT_ACTION12/reference_reach_prior128/registration.json DATA RELEASE.csv OFFSET.csv`. It separately checks the untouched program and the program with its coefficient explicitly reset to the same value, then reports the maximum interior and vertex deviations per panel.
 
 Use `scripts/test_sleeve_solver_replay.py REGISTRY DATA RELEASE.csv SOLVER.csv` for each numerical environment, where REGISTRY is the same eighteen-design registration above. We held NumPy at 1.26.4, compared SciPy 1.15.3, 1.13.1 and 1.11.4 with svgpathtools 1.8.0, and separately used svgpathtools 1.6.1 with SciPy 1.15.3. Run each in a private environment with a fresh output path.
@@ -869,3 +871,15 @@ Use `scripts/test_sleeve_solver_replay.py REGISTRY DATA RELEASE.csv SOLVER.csv` 
 Run `scripts/test_released_cap_handles.py REGISTRY INDEPENDENT_ACTION12/images/summary.json DATA RELEASE.csv HANDLES.csv` for the registered shape ablation. The scalar outline test covers the entire garment. Only the four cubic sleeve caps are modified. For the subsequent edit and the held-out static control, use `scripts/test_marked_sleeve_continuation.py REGISTRY DATA RELEASE.csv MARKED.csv`. Its shape-specific edit metric subtracts the cap starting point on each paper and compares 17 sample positions against 1.10 times the published cap. The original whole-paper continuation and protected joins are graded separately.
 
 The standalone command `scripts/restore_marked_sleeve_curves.py INPUT.json MARKS.json OUTPUT.json` holds the current cap lengths fixed and moves their two internal controls. Each entry in the marks file's `panels` object names a sleeve panel and lists objects with an interior parameter `t` and a two-number position `xy`. Set `units` to `mm`. Positions use the panel's local coordinates, following the cubic in the parser's canonical edge direction. The experiments use either one midpoint or the two parameters 1/3 and 2/3, rounding each coordinate to the nearest millimetre. These marks constitute additional source-side evidence.
+
+For marks placed by distance along the flat pattern, give each mark an `arc_fraction` and `xy`. The receiver estimates the corresponding cubic parameters. The default preserves the incoming length. For these marks, `--length-tolerance-mm 1.5` permits a change up to 1.5 mm on each marked edge (solver feasibility tolerance 0.01 mm). The receiver writes a new file only if all requested fits converge. The batch experiment retains the incoming edge after a failed fit and includes the case in the denominator.
+
+Run the following in the same native environment. REGISTRY, DATA and RELEASE.csv are the inputs used above. Give each command a fresh output file in a personal results directory.
+
+```sh
+python scripts/test_marked_sleeve_continuation.py REGISTRY DATA RELEASE.csv PARAM.csv --spatial-contours
+python scripts/test_marked_sleeve_continuation.py REGISTRY DATA RELEASE.csv ARC.csv --arc-stations --spatial-contours --compare-edited-profiles
+python scripts/assemble_marked_sleeve_caps.py REGISTRY DATA ASSEMBLY.csv
+```
+
+The first two commands check corresponding boundary edges and their endpoints across the complete cutting pattern. Each reports a lower and upper bound on the maximum of the endpoint and symmetric curve distances. They refine sampling when the interval straddles 3 mm. A pass requires the upper bound to clear the threshold, the cap lengths to meet tolerance and the protected joins to remain valid. The published fixed-parameter scores are also recomputed. For the secondary edited target, the native program supplies the edited endpoints and the original release supplies the relative cubic controls. Its identity check substitutes the native unedited controls for the released ones. The last command compares four registered material seams on the two selected garments before gravity, under both program-generated and archived placements.
