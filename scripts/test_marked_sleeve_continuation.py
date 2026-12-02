@@ -14,19 +14,23 @@ from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
-from restore_marked_sleeve_curves import cap_refs, restore
+from restore_marked_sleeve_curves import cap_refs, restore, station_parameter
 
 from sewable.core.pattern import load_garmentcode
 
 
-def capture(target, knots):
+def capture(target, knots, *, arc=False, naive=False):
+    def mark(edge, fraction):
+        t = station_parameter(edge, fraction) if arc else fraction
+        return {
+            "arc_fraction" if arc and not naive else "t": fraction,
+            "xy": np.rint(edge.point(t)).tolist(),
+        }
+
     return {
         "units": "mm",
         "panels": {
-            name: [
-                {"t": t, "xy": np.rint(target.edge(ref).point(t)).tolist()}
-                for t in knots
-            ]
+            name: [mark(target.edge(ref), t) for t in knots]
             for name, ref in cap_refs(target).items()
         },
     }
@@ -46,18 +50,33 @@ def cap_shape(actual, target, factor):
     return max(diffs)
 
 
-def evaluate(source, actual, continuation, arm, parent):
+def evaluate(source, actual, continuation, arm, parent, arc=False):
     raw = load_garmentcode(source)
     refs = cap_refs(raw)
-    for method, ts, preserve in (
+    scenarios = (
         ("original", (), False),
         ("midpoint", (0.5,), False),
         ("midpoint_length", (0.5,), True),
         ("two_marks", (1 / 3, 2 / 3), False),
         ("two_marks_length", (1 / 3, 2 / 3), True),
-    ):
+    )
+    if arc:
+        ts = (1 / 3, 2 / 3)
+        scenarios = (
+            ("original", (), False),
+            ("naive_param", ts, False),
+            ("arc_unbounded", ts, False),
+            ("arc_fixed", ts, True),
+            ("arc_band", ts, True),
+        )
+    for method, ts, preserve in scenarios:
         spec, states = (
-            restore(source, capture(actual, ts), preserve=preserve)
+            restore(
+                source,
+                capture(actual, ts, arc=arc, naive=method == "naive_param"),
+                preserve=preserve,
+                tolerance=1.5 if method == "arc_band" else 0.0,
+            )
             if ts
             else (source, {})
         )
@@ -118,7 +137,7 @@ def run(a):
             parent = Path(tmp)
             if rank not in source_rows:
                 orig = native_spec(gid, folder, None)
-                for r in evaluate(orig, actual, None, None, parent):
+                for r in evaluate(orig, actual, None, None, parent, a.arc_stations):
                     yield {"rank": rank, "decision": "held_out_native", **r}
                 continue
             row = source_rows[rank]
@@ -146,7 +165,7 @@ def run(a):
                     q = d / "input.json"
                     edit_file(receipt, q, arm, val, absolute=True)
                     spec = read(q)
-                for r in evaluate(spec, actual, target, arm, d):
+                for r in evaluate(spec, actual, target, arm, d, a.arc_stations):
                     if r["method"] == "original":
                         expected = row[
                             {
@@ -164,6 +183,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("registry", "dataset", "scores", "output"):
         p.add_argument(name, type=Path)
+    p.add_argument("--arc-stations", action="store_true")
     a = p.parse_args()
     rows = list(run(a))
     if len(rows) != 160:
