@@ -14,6 +14,7 @@ import yaml
 from assemble_routed_seam_memory import assemble
 from bound_pattern_contour_distance import contour_bounds
 from calibrate_connected_sleeve_tape import connected_lengths
+from calibrate_full_sleeve_edges import ordered_curves
 from check_cap_reach_on_repair import score
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
@@ -44,6 +45,26 @@ def fit_biases(scores):
             )
             for end in ("low", "high")
         ]
+    return result
+
+
+def full_biases(path):
+    from statistics import mean
+
+    with path.open() as f:
+        rows = list(csv.DictReader(f))
+    result = {"underarm": [], "outer": []}
+    for seam in result:
+        for end in ("low", "high"):
+            groups = {}
+            for r in rows:
+                if r["seam"] == seam and r["end"] == end:
+                    groups.setdefault((r["cohort"], r["design"]), {})[r["repeat"]] = (
+                        float(r["draped_mm"]) - float(r["flat_mm"])
+                    )
+            if len(groups) != 8 or any(set(g) != {"0", "1"} for g in groups.values()):
+                raise ValueError("Incomplete full-edge calibration")
+            result[seam].append(median(mean(g.values()) for g in groups.values()))
     return result
 
 
@@ -87,7 +108,6 @@ def case(a, gid, folder, rank, truth, bias, tmp):
     config = yaml.safe_load(
         (folder.parent / "dataset_properties_default_body.yaml").read_text()
     )
-    _, lines = assemble(destination, config["sim"]["config"]["resolution_scale"])
     arm = (
         10
         * yaml.safe_load((folder / (sid + "_body_measurements.yaml")).read_text())[
@@ -100,6 +120,12 @@ def case(a, gid, folder, rank, truth, bias, tmp):
     lower = underarm_key(incoming, arm)
     roles = {"underarm": lower, "outer": outer_key(incoming, lower)}
     ids = {s: locate(actual, k) for s, k in roles.items()}
+    res = config["sim"]["config"]["resolution_scale"]
+    if a.material_calibration:
+        panel_curves = ordered_curves(destination, res, roles)
+        lines = {ids[s]: curve for s, curve in panel_curves.items()}
+    else:
+        _, lines = assemble(destination, res)
     curves, miss = release_curves(
         folder, sid, {i: lines[i] for i in ids.values() if i in lines}
     )
@@ -266,7 +292,11 @@ def run(a):
         or set(unused).intersection(read(a.images))
     ):
         raise ValueError("Changed disjoint roster")
-    bias = fit_biases(a.scores)
+    bias = (
+        full_biases(a.material_calibration)
+        if a.material_calibration
+        else fit_biases(a.scores)
+    )
     if a.paired_reference:
         previous = read(a.paired_reference)
         if (
@@ -301,6 +331,11 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--audit-rounding", action="store_true")
     p.add_argument("--decompose", action="store_true")
+    p.add_argument(
+        "--material-calibration",
+        type=Path,
+        help="Full panel-edge readings of the eight calibration designs",
+    )
     p.add_argument(
         "--paired-reference",
         type=Path,

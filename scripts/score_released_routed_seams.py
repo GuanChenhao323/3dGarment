@@ -22,9 +22,12 @@ def release_curves(folder, sid, source):
             or rest.visual.kind != "texture" or final.visual.kind != "texture"
             or not np.array_equal(rest.visual.uv, final.visual.uv)):
         raise ValueError("Release topology or material UV ordering differs")
-    tree = cKDTree(rest.vertices * 10)
-    xyz = np.asarray(final.vertices) * 10
     edges = set(map(tuple, np.sort(rest.edges_unique, axis=1).tolist()))
+    return registered_curves(np.asarray(rest.vertices) * 10, np.asarray(final.vertices) * 10, edges, source)
+
+
+def registered_curves(rest_mm, xyz, edges, source):
+    tree = cKDTree(rest_mm)
     curves, misses = {}, {}
     for i, points in source.items():
         groups = tree.query_ball_point(points, TOL_MM)
