@@ -8,7 +8,9 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
+from compare_drape_surfaces import read_surface
 from edit_matched_cap_intents import read
+from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from localize_sleeve_damage import digest
 from PIL import Image
 from score_cap_local_luminance import calibrated_scene, region
@@ -39,6 +41,34 @@ def render(scene, renderer, material, body, mesh, original=None):
     return visible, 5 * np.rint(depth * 1000 / 5)
 
 
+def between_levels(a, gid):
+    sid = gid.split("__")[-1]
+    for ratio in (1.075, 1.125):
+        folder = a.off_grid / sid / f"{ratio:.3f}"
+        cut = folder / (sid + "_specification.json")
+        registered_spec(
+            cut, native_spec(gid, a.dataset.joinpath(*gid.split("__")), ratio)
+        )
+        for i in range(2):
+            result = read(folder / str(i) / "result.json")
+            stamp = {
+                "cut": digest(cut),
+                "config": digest(a.config),
+                "texture": digest(a.texture),
+                "repeat": i,
+            }
+            if result["protocol"] != stamp:
+                raise ValueError(
+                    "Off-grid target differs from its registered simulator input"
+                )
+            mesh = (
+                None
+                if result.get("failure")
+                else read_surface(Path(result["drape"]["final_mesh"]), 10)
+            )
+            yield ratio, i, mesh
+
+
 def evaluate(a, gid, view, rasterize, matrix, proj, width):
     meshes, _, sites, _, _ = case_geometry(a, gid, view)
     execute, target, _ = editing_functions(a, gid)
@@ -54,13 +84,16 @@ def evaluate(a, gid, view, rasterize, matrix, proj, width):
     candidates = {k: rasterize(meshes[k], registered(k)) for k in ends}
     common = np.logical_and.reduce([mask for mask, _ in candidates.values()])
     sleeve = region(np.concatenate([sites[k] for k in ends]), width, matrix, proj, 50)
-    for truth, index, mesh in observations(
-        a, gid, meshes, (1.0, 1.05, 1.10, 1.15, 1.20)
-    ):
+    targets = (
+        between_levels(a, gid)
+        if a.off_grid
+        else observations(a, gid, meshes, (1.0, 1.05, 1.1, 1.15, 1.2))
+    )
+    for truth, index, mesh in targets:
         check = None
         if truth in (1.0, 1.2):
             check = registered(("plain" if truth == 1.0 else "gather") + str(index))
-        visible, image = rasterize(mesh, check)
+        visible, image = (False, None) if mesh is None else rasterize(mesh, check)
         for name, mask in (
             ("whole", common & visible),
             ("sleeves", common & visible & sleeve),
@@ -146,6 +179,19 @@ def run(a):
             ):
                 raise ValueError("Changed design roster")
             seen.update(ids)
+            if a.off_grid:
+                if cohort == "original":
+                    continue
+                ids = ids[:2]
+                pilot = read(a.off_grid / "protocol.json")
+                if (
+                    pilot["cases"] != ids
+                    or pilot["ratios"] != [1.075, 1.125]
+                    or pilot["starts"] != 2
+                    or pilot["configuration"] != cam["config"]
+                    or pilot["texture"] != digest(a.texture)
+                ):
+                    raise ValueError("Different off-grid experiment")
             for rank, gid in enumerate(ids, 1):
                 for r in evaluate(a, gid, views[gid], rasterize, matrix, proj, w):
                     yield {"cohort": cohort, "design": rank, **r}
@@ -157,10 +203,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "dataset", "config", "texture", "body", "output"):
         p.add_argument(name, type=Path)
+    p.add_argument(
+        "--off-grid", type=Path, help="Completed independent two-ratio pilot"
+    )
     a = p.parse_args()
     rows = list(run(a))
-    if len(rows) != 320:
-        raise ValueError("Incomplete two-cohort front-depth study")
+    if len(rows) != (32 if a.off_grid else 320):
+        raise ValueError("Incomplete front-depth study")
     with a.output.open("x", newline="") as f:
         writer = csv.DictWriter(f, rows[0])
         writer.writeheader()
