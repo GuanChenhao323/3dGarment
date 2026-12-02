@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import itertools
 import pickle
 from pathlib import Path
 
@@ -40,7 +41,7 @@ def trace(parent, sid, key, i, expected):
         overrides = {
             tuple(sorted(k)): 10 * float(val) for k, val in pickle.load(f).items()
         }
-    segments = [tuple(sorted(pair)) for pair in zip(ids[:-1], ids[1:], strict=True)]
+    segments = [tuple(sorted(pair)) for pair in itertools.pairwise(ids)]
     rest = sum(overrides.get((a, b), np.linalg.norm(w[a] - w[b])) for a, b in segments)
     draped = np.linalg.norm(np.diff(v[ids], axis=0), axis=1).sum()
     return {
