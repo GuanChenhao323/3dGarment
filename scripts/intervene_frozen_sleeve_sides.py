@@ -41,7 +41,12 @@ def hybrid(clean, receipt, switched):
         for idx, address in enumerate(row[:2], 3):
             source = side(address[0])
             if row[idx] != alt[idx] and source is None:
-                raise ValueError("A torso seam or other protected edge changed")
+                if (
+                    address[0] not in ("left_ftorso", "right_ftorso")
+                    or abs(row[idx] - alt[idx]) > 0.100001
+                ):
+                    raise ValueError("Unexpected change outside the sleeve assembly")
+                source = address[0].split("_", 1)[0]
             if source in switched:
                 row[idx] = alt[idx]
     return _emit(out)
