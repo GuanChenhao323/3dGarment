@@ -7,7 +7,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from sklearn.covariance import LedoitWolf
 
 from edit_matched_cap_intents import read
 from resolve_plain_sleeve_reach import table
@@ -62,8 +61,16 @@ def fit(rows):
         raise ValueError(
             "Too few complete paired garments to estimate seven-station covariance"
         )
-    model = LedoitWolf().fit(residuals)
-    return model.location_, model.covariance_, len(residuals), model.shrinkage_
+    data = np.asarray(residuals)
+    mean = data.mean(axis=0)
+    centered = data - mean
+    scatter = centered[:, :, None] * centered[:, None, :]
+    sample = scatter.mean(axis=0)
+    target = np.eye(len(mean)) * np.trace(sample) / len(mean)
+    variance = np.sum((scatter - sample) ** 2) / len(data) ** 2
+    distance = np.sum((sample - target) ** 2)
+    shrinkage = min(1.0, variance / distance) if distance else 0.0
+    return mean, sample + shrinkage * (target - sample), len(data), shrinkage
 
 
 def infer(low, high, y, calibration, rule):
