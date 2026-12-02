@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 import shutil
 from functools import lru_cache
 from pathlib import Path
@@ -18,7 +19,12 @@ from measure_front_edit_disagreement import file_functions
 from scipy.spatial import cKDTree
 from test_draped_underarm_tape import infer
 from test_three_sleeve_actions import measure
-from test_transverse_sleeve_tape import flat_line, marks_on_mesh, norm
+from test_transverse_sleeve_tape import (
+    candidate_geodesics,
+    flat_line,
+    marks_on_mesh,
+    norm,
+)
 from trace_draped_seams import read_obj
 
 from sewable.core.pattern import load_garmentcode
@@ -49,6 +55,18 @@ def design(a, rank, gid, views, resolution):
     low, high = [
         norm(flat_line(load_garmentcode(outputs(v)[0]), 0.25)) for v in (1.0, 1.2)
     ]
+    if a.segmented_surface:
+        endpoint_widths = []
+        with TemporaryDirectory(dir=a.output.parent) as tmp:
+            for val in (1.0, 1.2):
+                path = Path(tmp) / f"candidate-{val}.json"
+                path.write_text(json.dumps(outputs(val)[0]))
+                endpoint_widths.append(
+                    candidate_geodesics(
+                        path, Path(tmp) / str(val), sid, resolution, (0.25,)
+                    )[0.25]
+                )
+        low, high = endpoint_widths
 
     @lru_cache(None)
     def target(val):
@@ -98,8 +116,15 @@ def design(a, rank, gid, views, resolution):
                 if len(box) != len(final) or not np.array_equal(rf, ff):
                     raise ValueError("Changed material connectivity")
                 surface = (cKDTree(box), final, {tuple(sorted(f)) for f in rf})
-                mark = marks_on_mesh(mesh, actual, surface, (0.25,))[0.25]
-                for name in ("flat", "surface", "chord"):
+                mark = marks_on_mesh(
+                    mesh, actual, surface, (0.25,), a.segmented_surface
+                )[0.25]
+                sources = (
+                    ("geo_material", "geo_surface", "geo_chord")
+                    if a.segmented_surface
+                    else ("flat", "surface", "chord")
+                )
+                for name in sources:
                     v = mark[name]
                     reading = None if v is None else 5 * int(np.floor(v / 5 + 0.5))
                     estimate = infer(reading, low, high)
@@ -130,7 +155,9 @@ def design(a, rank, gid, views, resolution):
                             "keep_joint": int(all(grade(1.2, truth))),
                             "plain_joint": int(all(grade(1.0, truth))),
                             "supplied_joint": int(all(grade(truth, truth))),
-                            "missing": mark["missing"],
+                            "missing": mark["geo_missing"]
+                            if a.segmented_surface
+                            else mark["missing"],
                             "static": int(cloth["static"]),
                             "self_contacts": cloth["self_collisions"],
                             "body_contacts": cloth["body_collisions"],
@@ -141,6 +168,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "dataset", "config", "output"):
         p.add_argument(name, type=Path)
+    p.add_argument("--segmented-surface", action="store_true")
     a = p.parse_args()
     rows = list(run(a))
     if len(rows) != 96:
