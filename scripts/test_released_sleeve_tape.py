@@ -1,0 +1,189 @@
+"""Read one rounded material seam on disjoint released garments with natural fullness."""
+
+import argparse
+import csv
+import json
+import shutil
+from functools import lru_cache
+from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
+
+import numpy as np
+import yaml
+from assemble_routed_seam_memory import assemble
+from calibrate_connected_sleeve_tape import connected_lengths
+from check_cap_reach_on_repair import score
+from edit_matched_cap_intents import read
+from edit_received_sleeve_fullness import edit_file
+from estimate_cap_fullness_from_surface import native_spec
+from localize_sleeve_damage import digest
+from probe_cap_anchor_ambiguity import max_difference
+from score_released_routed_seams import release_curves
+from sewable.core.pattern import load_garmentcode
+from test_draped_underarm_tape import infer, locate, outer_key, underarm_key
+
+
+def fit_biases(scores):
+    result = {}
+    for seam in ("underarm", "outer"):
+        with (scores / (seam + "_tape.csv")).open() as f:
+            rows = [
+                r
+                for r in csv.DictReader(f)
+                if float(r["ratio"]) == 1.0 and int(r["repeat"]) == 0
+            ]
+        if len({(r["cohort"], r["design"]) for r in rows}) != 8 or len(rows) != 8:
+            raise ValueError("Expected eight calibration designs")
+        result[seam] = [
+            median(
+                float(r[f"draped_{end}_mm"]) - float(r[f"flat_{end}_mm"]) for r in rows
+            )
+            for end in ("low", "high")
+        ]
+    return result
+
+
+def case(a, gid, folder, rank, truth, bias, tmp):
+    sid = folder.name
+    src = folder / (sid + "_specification.json")
+    actual = read(src)
+    destination = tmp / src.name
+    shutil.copyfile(src, destination)
+    config = yaml.safe_load(
+        (folder.parent / "dataset_properties_default_body.yaml").read_text()
+    )
+    _, lines = assemble(destination, config["sim"]["config"]["resolution_scale"])
+    arm = (
+        10
+        * yaml.safe_load((folder / (sid + "_body_measurements.yaml")).read_text())[
+            "body"
+        ]["arm_length"]
+    )
+    incoming = native_spec(gid, folder, 1.2)
+    receipt = tmp / "received.json"
+    receipt.write_text(json.dumps(incoming))
+    lower = underarm_key(incoming, arm)
+    roles = {"underarm": lower, "outer": outer_key(incoming, lower)}
+    ids = {s: locate(actual, k) for s, k in roles.items()}
+    curves, miss = release_curves(
+        folder, sid, {i: lines[i] for i in ids.values() if i in lines}
+    )
+    targets = (
+        load_garmentcode(actual),
+        load_garmentcode(native_spec(gid, folder, truth * 1.1)),
+    )
+    mismatch = max_difference(
+        targets[0], load_garmentcode(native_spec(gid, folder, truth))
+    )
+
+    @lru_cache(None)
+    def write(r):
+        first = tmp / ("cut_" + float(r).hex() + ".json")
+        if abs(r - 1.2) < 1e-12:
+            shutil.copyfile(receipt, first)
+        else:
+            edit_file(receipt, first, arm, r, absolute=True)
+        return first
+
+    @lru_cache(None)
+    def grade(r):
+        if r is None:
+            return None, None, 0
+        first = write(r)
+        second = tmp / ("edit_" + float(r).hex() + ".json")
+        edit_file(first, second, arm, 1.1)
+        g, h = (
+            score(read(p), t) for p, t in zip((first, second), targets, strict=True)
+        )
+        return g[0], h[0], int(g[1] and h[1])
+
+    ends = [connected_lengths(read(write(r)), roles) for r in (1.0, 1.2)]
+    measurements = {}
+    for seam, index in ids.items():
+        length = (
+            float(np.linalg.norm(np.diff(curves[index], axis=0), axis=1).sum())
+            if index in curves
+            else None
+        )
+        measurements[seam] = (
+            None if length is None else 5 * int(np.floor(length / 5 + 0.5)),
+            "" if length is not None else miss.get(index, "missing_rest_curve"),
+        )
+    controls = [grade(r)[2] for r in (1.0, 1.1, 1.2, truth)]
+    for method in ("flat", "transferred"):
+        pairs = {
+            s: [
+                v[s] + (bias[s][i] if method == "transferred" else 0.0)
+                for i, v in enumerate(ends)
+            ]
+            for s in roles
+        }
+        selected = max(roles, key=lambda s: abs(pairs[s][1] - pairs[s][0]))
+        for seam, (reading, reason) in measurements.items():
+            value = infer(reading, *pairs[seam])
+            first, second, joint = grade(value)
+            yield {
+                "rank": rank,
+                "ratio": truth,
+                "draft_error_mm": mismatch,
+                "method": method,
+                "seam": seam,
+                "selected": int(seam == selected),
+                "low_mm": pairs[seam][0],
+                "high_mm": pairs[seam][1],
+                "reading_mm": reading,
+                "registration_failure": reason,
+                "choice": value,
+                "repair_error_mm": first,
+                "edit_error_mm": second,
+                "joint": joint,
+                "plain_joint": controls[0],
+                "constant_joint": controls[1],
+                "keep_joint": controls[2],
+                "supplied_joint": controls[3],
+            }
+
+
+def run(a):
+    registry = read(a.registry)
+    unused = registry["cases"]
+    if (
+        len(unused) != 18
+        or len(set(unused)) != 18
+        or set(unused).intersection(read(a.images))
+    ):
+        raise ValueError("Changed disjoint roster")
+    bias = fit_biases(a.scores)
+    for rank, gid in enumerate(unused, 1):
+        folder = a.dataset.joinpath(*gid.split("__"))
+        sid = folder.name
+        design = folder / (sid + "_design_params.yaml")
+        source = registry["native"][gid]
+        if (
+            digest(design) != source["design_hash"]
+            or digest(folder / (sid + "_specification.json")) != source["spec_hash"]
+        ):
+            raise ValueError("Released design changed")
+        truth = float(
+            yaml.safe_load(design.read_text())["design"]["sleeve"]["connect_ruffle"][
+                "v"
+            ]
+        )
+        if 1.0 <= truth <= 1.2:
+            with TemporaryDirectory(dir=a.out.parent) as t:
+                yield from case(a, gid, folder, rank, truth, bias, Path(t))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("registry", "images", "dataset", "scores", "out"):
+        p.add_argument(name, type=Path)
+    a = p.parse_args()
+    rows = list(run(a))
+    if len(rows) != 28:
+        raise ValueError("Expected seven natural coefficients")
+    with a.out.open("x", newline="") as f:
+        w = csv.DictWriter(f, rows[0])
+        w.writeheader()
+        w.writerows(rows)
