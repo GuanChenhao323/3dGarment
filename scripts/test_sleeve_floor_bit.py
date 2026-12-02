@@ -6,13 +6,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from audit_natural_sleeve_redrafts import compare
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
 from resolve_plain_sleeve_reach import right_front, table
 from sewable.core.pattern import load_garmentcode
-from test_transverse_sleeve_tape import released_task
+from test_transverse_sleeve_tape import passes_cut, released_task
 
 
 def run(a):
@@ -92,9 +91,9 @@ def run(a):
                         edit_file(cut, edited, arm, 1.1)
                         s = read(cut)
                         stats = dict(
-                            native_repair=int(compare(s, program)["passed"]),
-                            release_repair=int(compare(s, actual)["passed"]),
-                            edit=int(compare(read(edited), dest)["passed"]),
+                            native_repair=passes_cut(s, program),
+                            release_repair=passes_cut(s, actual),
+                            edit=passes_cut(read(edited), dest),
                         )
                     if policy == "no_query" and (
                         stats["release_repair"],

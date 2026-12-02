@@ -226,6 +226,13 @@ def marks_on_mesh(mesh, actual, surface, fractions, segmented=False):
     return result
 
 
+def passes_cut(spec, target):
+    return int(
+        measure(spec, target, 1)["cap_and_joins"]
+        and contour_bounds(load_garmentcode(spec), target)["within"]
+    )
+
+
 def released_task(gid, folder, truth, tmp, *, program_bounds=False):
     sid = folder.name
     actual = load_garmentcode(read(folder / (sid + "_specification.json")))
@@ -254,15 +261,7 @@ def released_task(gid, folder, truth, tmp, *, program_bounds=False):
         cut = repair(val)
         edit = tmp / ("edit_" + float(val).hex() + ".json")
         edit_file(cut, edit, arm, 1.1)
-        passing = []
-        for pat, target in ((read(cut), actual), (read(edit), goal)):
-            passing.append(
-                bool(
-                    measure(pat, target, 1)["cap_and_joins"]
-                    and contour_bounds(load_garmentcode(pat), target)["within"]
-                )
-            )
-        return tuple(map(int, passing))
+        return passes_cut(read(cut), actual), passes_cut(read(edit), goal)
 
     return actual, repair, grade
 
