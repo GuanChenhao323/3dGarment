@@ -883,3 +883,22 @@ python scripts/assemble_marked_sleeve_caps.py REGISTRY DATA ASSEMBLY.csv
 ```
 
 The first two commands check corresponding boundary edges and their endpoints across the complete cutting pattern. Each reports a lower and upper bound on the maximum of the endpoint and symmetric curve distances. They refine sampling when the interval straddles 3 mm. A pass requires the upper bound to clear the threshold, the cap lengths to meet tolerance and the protected joins to remain valid. The published fixed-parameter scores are also recomputed. For the secondary edited target, the native program supplies the edited endpoints and the original release supplies the relative cubic controls. Its identity check substitutes the native unedited controls for the released ones. The last command compares four registered material seams on the two selected garments before gravity, under both program-generated and archived placements.
+
+To reproduce the released tape error budget and the disjoint two-seam replication, use the same personal result directory that contains the two original calibration tables. The old and new registrations below are respectively the 1153–1280 and 1281–1408 blocks. All commands use the native simulator environment and fresh output filenames.
+
+```sh
+reader=scripts/test_released_sleeve_tape.py
+old="$study/reference_reach_prior128/registration.json"
+new="$study/inverse_fraction_prior128/registration.json"
+images="$study/images/summary.json"
+python "$reader" "$old" "$images" "$dataset" "$scores" "$out/budget.csv" --decompose
+python "$reader" "$new" "$images" "$dataset" "$scores" "$out/two_seams.csv" --paired-reference "$old"
+python scripts/trace_sleeve_material_segments.py "$old" "$dataset" "$out/budget.csv" "$out/segments.csv"
+python scripts/calibrate_full_sleeve_edges.py "$study" "$dataset" "$config" "$out/calibration.csv"
+python "$reader" "$old" "$images" "$dataset" "$scores" "$out/full_edge_original.csv" --material-calibration "$out/calibration.csv" --decompose --audit-rounding
+python "$reader" "$new" "$images" "$dataset" "$scores" "$out/full_edge_replication.csv" --material-calibration "$out/calibration.csv" --paired-reference "$old"
+```
+
+Here `study` is INDEPENDENT_ACTION12, `config` is the same nominal simulation configuration used for the endpoint library and `dataset` is its read-only GarmentCodeData root. The length budget sums signed changes from the interpolated input to the editor at the true ratio, its native program counterpart, the archive, the sewn box and the released drape, then subtracts the fitted deformation. The two-seam comparison estimates one fullness from either the higher-contrast seam, a least-squares fit to both lengths, their difference or their ratio. A constant difference or ratio provides no estimate. The full-edge calibration uses each panel's ordered native vertices, both material endpoints and the original two independent simulations per endpoint. Reconstruction checks the archived cut and final mesh digests, unchanged face connectivity, rest coordinates, and every consecutive material edge before reading draped length.
+
+For the material-conditioned study, run `scripts/test_material_conditioned_sleeve_tape.py OLD_REGISTRY NEXT_REGISTRY CROSSING_REGISTRY IMAGES DATA full_edge_original.csv calibration.csv MATERIAL.csv`. CROSSING_REGISTRY is the 1025–1152 block. Each release donor contributes its known coefficient and two full-edge observations. The material key hashes the complete sorted material configuration. The two release-donor rules add the median observed-minus-flat-interpolant offset to both endpoints, pooling all donors or selecting exact material matches. A material absent from the donors uses the pooled offset. Render the full-edge comparison with `scripts/plot_released_seam_calibration.py full_edge_original.csv full_edge_replication.csv paper/released_seam_calibration.pdf`.
