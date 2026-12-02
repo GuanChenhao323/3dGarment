@@ -1,0 +1,10 @@
+{
+  "static": true,
+  "self_collisions": 0,
+  "body_collisions": 0,
+  "frame": 417,
+  "elapsed_s": 613.9166501052678,
+  "arm": "plain",
+  "repeat": 0,
+  "opposite_gpu_plain_mm": 0.08287347199360774
+}

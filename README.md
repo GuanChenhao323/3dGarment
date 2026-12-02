@@ -14,6 +14,8 @@ programs behind GarmentCodeData.
 
 The research branch tests when a longer sleeve cap expresses gathering and when the cap should be shortened to match its armhole. A native pattern and an independent observation of the intended garment are the inputs. The method simulates two actions, compares their drapes near the affected seams, then exports the selected repair and a requested fullness edit. The study covers registered, bilateral GarmentCode sleeve patterns. The [manuscript](paper/main.tex) and [experiment instructions](paper/reproduction.md) report the supported cases and failures.
 
+When the author’s alternatives are a plain sleeve and a 1.20 gather, the [width-based receiver](scripts/receive_sleeve_width.py) takes the incoming native file, arm length and one measurement across the intended right front sleeve. It writes a native repair that can be reopened for a subsequent edit. The [measurement and replay instructions](paper/reproduction.md#within-design-transverse-calibration-and-file-based-repair) give the station locations, rounding rule, inputs and command.
+
 On the research server, use the pinned GarmentCode and Warp environment described in the experiment instructions. Supply cloth points in the shared body frame as a NumPy array with shape `(N, 3)` in millimetres. The reported sparse experiments sample 2,000 points. The body measurement file uses GarmentCode's native centimetres. Keep the work and output directories on private writable storage.
 
 ```bash

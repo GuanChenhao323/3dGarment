@@ -1,0 +1,62 @@
+[
+  {
+    "arm": "plain",
+    "repeat": 0,
+    "reference_repeat": 1,
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 417,
+    "mean_cap_mm": 0.036668573354379556
+  },
+  {
+    "arm": "plain",
+    "repeat": 1,
+    "reference_repeat": 0,
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 417,
+    "mean_cap_mm": 0.036668573354379556
+  },
+  {
+    "arm": "gather",
+    "repeat": 0,
+    "reference_repeat": 1,
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 435,
+    "mean_cap_mm": 2.7898655058208894
+  },
+  {
+    "arm": "gather",
+    "repeat": 1,
+    "reference_repeat": 0,
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 432,
+    "mean_cap_mm": 2.856291124775914
+  },
+  {
+    "arm": "executed",
+    "repeat": 0,
+    "reference_repeat": 1,
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 417,
+    "mean_cap_mm": 1.28992624080613
+  },
+  {
+    "arm": "executed",
+    "repeat": 1,
+    "reference_repeat": 0,
+    "static": true,
+    "self_collisions": 0,
+    "body_collisions": 0,
+    "frame": 417,
+    "mean_cap_mm": 1.240175361693075
+  }
+]
