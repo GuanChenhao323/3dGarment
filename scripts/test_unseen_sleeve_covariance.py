@@ -38,11 +38,12 @@ def register(a):
         / "GarmentCodeData_v2_official_train_valid_test_data_split.json"
     )
     groups = read(split)
-    test = {x.split("/")[-1] for x in groups["test"]}
-    if len(test) != len(groups["test"]) or any(
-        x.split("/")[-1] in test for k in ("training", "validation") for x in groups[k]
-    ):
-        raise ValueError("Shared design identities across official splits")
+    test_names = Counter(x.split("/")[-1] for x in groups["test"])
+    other_names = {
+        x.split("/")[-1] for k in ("training", "validation") for x in groups[k]
+    }
+    if len(set(groups["test"])) != len(groups["test"]):
+        raise ValueError("Duplicate official test paths")
     paths = sorted(
         groups["test"],
         key=lambda x: hashlib.sha256(
@@ -55,6 +56,9 @@ def register(a):
         batch, body, sid = rel.split("/")
         if body != "default_body":
             raise ValueError("Unexpected body group")
+        if test_names[sid] != 1 or sid in other_names:
+            counts["ambiguous_design_identifier"] += 1
+            continue
         folder = a.dataset / rel
         params = folder / (sid + "_design_params.yaml")
         spec = folder / (sid + "_specification.json")
