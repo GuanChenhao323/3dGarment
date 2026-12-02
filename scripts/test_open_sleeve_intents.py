@@ -68,10 +68,8 @@ def options(reading, low, high, radii):
     ]
 
 
-def garment(gid, folder, rank, truth, tmp, radii, offsets):
-    actual, repair, grade = released_task(gid, folder, truth, tmp, program_bounds=True)
+def observation_candidates(folder, src, tmp, stations):
     sid = folder.name
-    src = repair(1.2)
     arm = (
         10
         * yaml.safe_load((folder / (sid + "_body_measurements.yaml")).read_text())[
@@ -80,12 +78,18 @@ def garment(gid, folder, rank, truth, tmp, radii, offsets):
     )
     plain = tmp / "observation_candidate.json"
     edit_file(src, plain, arm, 1.0, absolute=True)
-    low, high = [
-        candidate_geodesics(path, tmp / name, sid, resolution(folder.parent), (0.25,))[
-            0.25
-        ]
+    return [
+        candidate_geodesics(path, tmp / name, sid, resolution(folder.parent), stations)
         for name, path in (("plain", plain), ("keep", src))
     ]
+
+
+def garment(gid, folder, rank, truth, tmp, radii, offsets):
+    actual, repair, grade = released_task(gid, folder, truth, tmp, program_bounds=True)
+    sid = folder.name
+    src = repair(1.2)
+    ends = observation_candidates(folder, src, tmp, (0.25,))
+    low, high = [end[0.25] for end in ends]
     mark = observed_lines(tmp, folder, sid, actual, (0.25,), True)[0.25]
     value = mark["geo_surface"]
     reading = None if value is None else 5 * math.floor(value / 5 + 0.5)
