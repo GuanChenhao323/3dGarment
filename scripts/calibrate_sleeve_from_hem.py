@@ -44,17 +44,7 @@ def distal(pat, arm):
     return raw, p.edges[i].length(), i in fit["partners"]
 
 
-def garment(gid, folder, rank, truth, tmp, controls):
-    actual, repair, grade = released_task(gid, folder, truth, tmp, program_bounds=True)
-    src = folder / (folder.name + "_specification.json")
-    arm = (
-        10
-        * yaml.safe_load(
-            (folder / (folder.name + "_body_measurements.yaml")).read_text()
-        )["body"]["arm_length"]
-    )
-    received = distal(load_garmentcode(read(repair(1.2))), arm)
-    original = distal(actual, arm)
+def observed_hem(folder, original, received, tmp):
     observed = None
     reason = ""
     if received is None or original is None:
@@ -62,7 +52,12 @@ def garment(gid, folder, rank, truth, tmp, controls):
     elif received[0] != original[0] or received[2] != original[2]:
         reason = "unmatched_hem"
     else:
-        mesh = mesh_from(src, tmp / "mesh", folder.name, resolution(folder.parent))
+        mesh = mesh_from(
+            folder / (folder.name + "_specification.json"),
+            tmp / "mesh",
+            folder.name,
+            resolution(folder.parent),
+        )
         final = release_surface(folder, folder.name)
         faces, hits, _, xyz, archive = panel_registration(mesh, final)
         patch, reason = registered_patch(faces, hits, xyz, archive)
@@ -75,6 +70,20 @@ def garment(gid, folder, rank, truth, tmp, controls):
             if abs(arc(np.asarray(panel.panel_vertices) * 10) - original[1]) > 0.01:
                 raise ValueError("Flat native mesh disagrees with distal paper edge")
             observed = arc(patch)
+    return observed, reason
+
+
+def garment(gid, folder, rank, truth, tmp, controls):
+    actual, repair, grade = released_task(gid, folder, truth, tmp, program_bounds=True)
+    arm = (
+        10
+        * yaml.safe_load(
+            (folder / (folder.name + "_body_measurements.yaml")).read_text()
+        )["body"]["arm_length"]
+    )
+    received = distal(load_garmentcode(read(repair(1.2))), arm)
+    original = distal(actual, arm)
+    observed, reason = observed_hem(folder, original, received, tmp)
     for step in (0, 5):
         measure = lambda x: None if x is None else rounded(x, step) if step else x
         hem = measure(observed)
