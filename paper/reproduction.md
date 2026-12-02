@@ -842,3 +842,18 @@ python scripts/plot_cap_ratio_tolerances.py GRID.csv cap_front_ratio_tolerances.
 ```
 
 The disagreement and review scripts compare reopened CAD files. Filter REVIEW.csv by `ask=1` before summing either fixed-side result. Leave all 40 rows when summing the complete policies in the three `with_` columns.
+
+For marked sleeve tape, reuse INDEPENDENT_ACTION12, DATA, CONFIG and TEXTURE from the native simulator experiments. The target measurement comes from material labels on the archived drape. It ends at the sleeve panel boundary when a separate cuff is present. In a fresh directory SCORES, run the following commands with the Python interpreter of the native environment. Keep the four input table names below for the connected-endpoint replay.
+
+```text
+python scripts/test_draped_underarm_tape.py INDEPENDENT_ACTION12 DATA CONFIG TEXTURE GAPS.csv SCORES/underarm_tape.csv
+python scripts/test_draped_underarm_tape.py INDEPENDENT_ACTION12 DATA CONFIG TEXTURE GAPS.csv SCORES/outer_tape.csv --seam outer
+python scripts/test_draped_underarm_tape.py INDEPENDENT_ACTION12 DATA CONFIG TEXTURE GAPS.csv SCORES/underarm_remaining.csv --endpoint-holdout
+python scripts/test_draped_underarm_tape.py INDEPENDENT_ACTION12 DATA CONFIG TEXTURE GAPS.csv SCORES/outer_remaining.csv --endpoint-holdout --seam outer
+python scripts/select_sleeve_tape.py SCORES/underarm_tape.csv SCORES/outer_tape.csv SCORES/selected_tape.csv
+python scripts/bound_sleeve_tape.py INDEPENDENT_ACTION12 DATA SCORES/underarm_tape.csv SCORES/outer_tape.csv SCORES/selected_tape.csv SCORES/bound_tape.csv
+python scripts/audit_sleeve_tape_length.py INDEPENDENT_ACTION12 DATA SCORES/tape_material.csv --rank 2
+python scripts/calibrate_connected_sleeve_tape.py INDEPENDENT_ACTION12 DATA SCORES SCORES/connected_tape.csv
+```
+
+Repeat the selection and bound commands with the four `_tape.csv` suffixes replaced by `_remaining.csv` to evaluate the endpoint-only cohort. The upper bound groups observations by design and rounded reading, excluding pairs of native histories whose required contours differ by over 6 mm at either CAD stage. It is a compatibility ceiling for this finite roster. To restrict an analysis to native simulations that were static with zero reported self and body collisions, use the target and reference counts in the bound tables.
