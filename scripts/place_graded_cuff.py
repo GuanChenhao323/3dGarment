@@ -41,7 +41,9 @@ def align_flounces(source, graded):
     return out
 
 
-def move_sleeves(source, relative):
+def move_sleeves(source, relative, *, cap_mode='unchanged', axes='XYZ'):
+    if cap_mode not in ('unchanged', 'anchor', 'follow'):
+        raise ValueError('Unknown cap placement rule')
     out = deepcopy(relative)
     pa, pb = [load_garmentcode(s, derive_flip=False) for s in (source, relative)]
     unit = 1000 / source["properties"]["units_in_meter"]
@@ -50,7 +52,7 @@ def move_sleeves(source, relative):
     def points(which, name, index):
         panel = (pa, pb)[which].panels[name]
         xy = np.array([panel.edges[index].point(t) for t in np.linspace(0, 1, 33)])
-        rot = Rotation.from_euler("XYZ", panel.placement["rotation"], degrees=True)
+        rot = Rotation.from_euler(axes, panel.placement["rotation"], degrees=True)
         return (
             rot.apply(np.column_stack((xy, np.zeros(len(xy)))))
             + panel.placement["translation"]
@@ -87,9 +89,16 @@ def move_sleeves(source, relative):
             )[0]
             for which in (0, 1)
         ]
-        u, v = [direction(cap, center) for center in centers]
-        signed_gap = float((body_top - cap_top) @ u)
-        shift = signed_gap * (u - v) / unit
+        new_cap, new_top = cap, cap_top
+        if cap_mode != "unchanged":
+            new_cap, new_top = bounds(np.vstack([points(1,n,j) for n,j in refs[0]]))
+        shift = cap_top - new_top
+        if cap_mode != "anchor":
+            u = direction(cap, centers[0])
+            v = direction(new_cap, centers[1])
+            signed_gap = float((body_top - cap_top) @ u)
+            shift = shift + signed_gap * (u - v)
+        shift = shift / unit
         for n in component:
             panel = out["pattern"]["panels"][n]
             panel["translation"] = (np.array(panel["translation"]) + shift).tolist()
