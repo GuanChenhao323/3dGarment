@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import yaml
 from assemble_routed_seam_memory import assemble
+from bound_pattern_contour_distance import contour_bounds
 from calibrate_connected_sleeve_tape import connected_lengths
 from check_cap_reach_on_repair import score
 from edit_matched_cap_intents import read
@@ -21,6 +22,7 @@ from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
 from score_released_routed_seams import release_curves
 from test_draped_underarm_tape import infer, locate, outer_key, underarm_key
+from test_three_sleeve_actions import measure
 
 from sewable.core.pattern import load_garmentcode
 
@@ -90,14 +92,22 @@ def case(a, gid, folder, rank, truth, bias, tmp):
     @lru_cache(None)
     def grade(r):
         if r is None:
-            return None, None, 0
+            return None, None, 0, 0
         first = write(r)
         second = tmp / ("edit_" + float(r).hex() + ".json")
         edit_file(first, second, arm, 1.1)
-        g, h = (
-            score(read(p), t) for p, t in zip((first, second), targets, strict=True)
-        )
-        return g[0], h[0], int(g[1] and h[1])
+        cuts = [read(first), read(second)]
+        g, h = (score(c, t) for c, t in zip(cuts, targets, strict=True))
+        spatial = None
+        if a.audit_rounding:
+            spatial = int(
+                all(
+                    measure(c, t, 1.0)["cap_and_joins"]
+                    and contour_bounds(load_garmentcode(c), t)["within"]
+                    for c, t in zip(cuts, targets, strict=True)
+                )
+            )
+        return g[0], h[0], int(g[1] and h[1]), spatial
 
     ends = [connected_lengths(read(write(r)), roles) for r in (1.0, 1.2)]
     measurements = {}
@@ -108,7 +118,7 @@ def case(a, gid, folder, rank, truth, bias, tmp):
             else None
         )
         measurements[seam] = (
-            None if length is None else 5 * int(np.floor(length / 5 + 0.5)),
+            length,
             "" if length is not None else miss.get(index, "missing_rest_curve"),
         )
     controls = [grade(r)[2] for r in (1.0, 1.1, 1.2, truth)]
@@ -121,10 +131,11 @@ def case(a, gid, folder, rank, truth, bias, tmp):
             for s in roles
         }
         selected = max(roles, key=lambda s: abs(pairs[s][1] - pairs[s][0]))
-        for seam, (reading, reason) in measurements.items():
+        for seam, (length, reason) in measurements.items():
+            reading = None if length is None else 5 * int(np.floor(length / 5 + 0.5))
             value = infer(reading, *pairs[seam])
-            first, second, joint = grade(value)
-            yield {
+            first, second, joint, spatial = grade(value)
+            row = {
                 "rank": rank,
                 "ratio": truth,
                 "draft_error_mm": mismatch,
@@ -144,6 +155,17 @@ def case(a, gid, folder, rank, truth, bias, tmp):
                 "keep_joint": controls[2],
                 "supplied_joint": controls[3],
             }
+            if a.audit_rounding:
+                exact = infer(length, *pairs[seam])
+                exact_grade = grade(exact)
+                row.update(
+                    unrounded_mm=length,
+                    unrounded_choice=exact,
+                    unrounded_joint=exact_grade[2],
+                    rounded_spatial_joint=spatial,
+                    unrounded_spatial_joint=exact_grade[3],
+                )
+            yield row
 
 
 def run(a):
@@ -180,6 +202,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("registry", "images", "dataset", "scores", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--audit-rounding", action="store_true")
     a = p.parse_args()
     rows = list(run(a))
     if len(rows) != 28:
