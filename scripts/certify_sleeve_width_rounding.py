@@ -2,26 +2,16 @@
 
 import argparse
 import csv
-import math
 from itertools import combinations
 from pathlib import Path
 
+from sleeve_query_geometry import noise_infimum, rounded
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from probe_program_cap_ambiguity import canonical
 from resolve_plain_sleeve_reach import table
 from sewable.core.pattern import load_garmentcode
 from transfer_sleeve_witnesses import cap_edges
-
-
-def rounded(value, step):
-    return step * math.floor(value / step + 0.5)
-
-
-def noise_infimum(first, second, step):
-    low, high = sorted((first, second))
-    center = rounded((low + high) / 2, step)
-    return max(0.0, high - (center + step / 2), (center - step / 2) - low)
 
 
 def design(fields, gid, observations):

@@ -91,3 +91,5 @@ Every package has a `docs/<package>.md` with its design, what is verified offlin
 Sewing intent is declared, never inferred from a measured length ratio. Every stitch carries exactly one seam
 relation or the pattern is rejected. Every derived or configured field carries its provenance. Splits are by
 design id and body id. SPR never depends on commercial software or on a simulator.
+
+For an incoming 1.20 sleeve and five candidate fullness settings, the [flat-pattern receiver](scripts/receive_flat_sleeve_sites.py) selects one or two tape positions, accepts their readings, and writes the repair if a single candidate matches. The [replay instructions](paper/reproduction.md#five-candidate-flat-sleeve-receiver) describe the required measurements.

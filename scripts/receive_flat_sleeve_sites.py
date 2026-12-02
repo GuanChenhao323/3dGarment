@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from certify_sleeve_width_rounding import noise_infimum, rounded
+from sleeve_query_geometry import rounded, score_sites
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
 from localize_sleeve_damage import digest
@@ -32,13 +32,6 @@ def response(specs):
             raise ValueError("Expected four corresponding sleeve-cap edges")
         values.update({(task, k): cut.edge(k).length() for k, _ in caps.values()})
     return values
-
-
-def score_sites(sites, refs, pairs):
-    margins = [
-        max(noise_infimum(refs[r][s], refs[t][s], 5) for s in sites) for r, t in pairs
-    ]
-    return min(margins), sum(v > 0 for v in margins), sum(margins) / len(margins)
 
 
 def query_sites(refs, targets, usable):
