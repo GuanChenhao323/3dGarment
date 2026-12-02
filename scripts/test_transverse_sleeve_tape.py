@@ -19,6 +19,7 @@ from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
 from restore_marked_sleeve_curves import cap_refs
 from scipy.spatial import cKDTree
+from sleeve_surface_distance import distance, registered_patch, station_edges
 from test_draped_underarm_tape import infer
 from test_material_conditioned_sleeve_tape import releases
 from test_three_sleeve_actions import measure
@@ -107,24 +108,37 @@ def release_surface(folder, sid):
     )
 
 
-def observed_lines(tmp, folder, sid, actual, fractions):
+@lru_cache(None)
+def resolution(body_folder):
+    return yaml.safe_load(
+        (body_folder / "dataset_properties_default_body.yaml").read_text()
+    )["sim"]["config"]["resolution_scale"]
+
+
+def observed_lines(tmp, folder, sid, actual, fractions, segmented):
     path = tmp / (sid + "_specification.json")
     shutil.copyfile(folder / path.name, path)
-    config = yaml.safe_load(
-        (folder.parent / "dataset_properties_default_body.yaml").read_text()
-    )
-    mesh = BoxMesh(str(path), config["sim"]["config"]["resolution_scale"])
+    mesh = BoxMesh(str(path), resolution(folder.parent))
     mesh.load()
-    return marks_on_mesh(mesh, actual, release_surface(folder, sid), fractions)
+    return marks_on_mesh(
+        mesh, actual, release_surface(folder, sid), fractions, segmented
+    )
 
 
-def marks_on_mesh(mesh, actual, surface, fractions):
+def raw_cap(actual):
+    n = cap_refs(actual)[PANEL][1]
+    return (
+        len(actual.panels[PANEL].edges) - 1 - n
+        if actual.panels[PANEL].meta.get("reversed")
+        else n
+    )
+
+
+def marks_on_mesh(mesh, actual, surface, fractions, segmented=False):
     panel = mesh.panels[PANEL]
     xy = np.asarray(panel.panel_vertices) * 10
     ends = [[e.vertex_range[0], e.vertex_range[-1]] for e in panel.edges]
-    rawcap = cap_refs(actual)[PANEL][1]
-    if actual.panels[PANEL].meta.get("reversed"):
-        rawcap = len(panel.edges) - 1 - rawcap
+    rawcap = raw_cap(actual)
     ids = [
         mesh.verts_loc_glob[PANEL, i]
         if i < panel.n_stitches
@@ -134,6 +148,10 @@ def marks_on_mesh(mesh, actual, surface, fractions):
     box = np.asarray(mesh.vertices)[ids] * 10
     tree, final, arch_faces = surface
     hits = tree.query_ball_point(box, 0.001)
+    faces = np.asarray(panel.panel_faces)
+    if segmented:
+        patch, reason = registered_patch(faces, hits, final, arch_faces)
+        edges = station_edges(panel, rawcap)
     result = {}
     for fraction in fractions:
         mark = stations(xy, ends, rawcap, fraction)
@@ -186,11 +204,50 @@ def marks_on_mesh(mesh, actual, surface, fractions):
                     triangles=len(spans),
                     missing="",
                 )
+        if segmented:
+            row.update(
+                geo_missing=reason,
+                geo_flat=distance(xy, faces, edges, fraction)[0],
+                geo_material=None,
+                geo_surface=None,
+                geo_chord=None,
+            )
+            if patch is not None:
+                row["geo_material"] = distance(patch, faces, edges, fraction, xy)[0]
+                row["geo_surface"], row["geo_chord"] = distance(
+                    patch, faces, edges, fraction
+                )
+                if (
+                    row["surface"] is not None
+                    and row["geo_material"] is not None
+                    and row["geo_material"] > row["surface"] + 0.005
+                ):
+                    raise ValueError("Shortest tape exceeds registered material path")
         result[fraction] = row
     return result
 
 
-def case(gid, folder, rank, truth, tmp):
+def candidate_geodesics(src, tmp, sid, res, fractions):
+    tmp.mkdir()
+    dest = tmp / (sid + "_specification.json")
+    shutil.copyfile(src, dest)
+    pat = load_garmentcode(read(src))
+    mesh = BoxMesh(str(dest), res)
+    mesh.load()
+    panel = mesh.panels[PANEL]
+    edges = station_edges(panel, raw_cap(pat))
+    return {
+        f: distance(
+            np.asarray(panel.panel_vertices) * 10,
+            np.asarray(panel.panel_faces),
+            edges,
+            f,
+        )[0]
+        for f in fractions
+    }
+
+
+def case(gid, folder, rank, truth, tmp, segmented=False):
     sid = folder.name
     actual = load_garmentcode(read(folder / (sid + "_specification.json")))
     goal = load_garmentcode(native_spec(gid, folder, 1.1 * truth))
@@ -229,13 +286,27 @@ def case(gid, folder, rank, truth, tmp):
         return tuple(map(int, passing))
 
     fractions = (0.25, 0.5)
-    obs = observed_lines(tmp, folder, sid, actual, fractions)
+    obs = observed_lines(tmp, folder, sid, actual, fractions, segmented)
+    if segmented:
+        refs = [
+            candidate_geodesics(
+                repair(r), tmp / str(r), sid, resolution(folder.parent), fractions
+            )
+            for r in (1.0, 1.2)
+        ]
     for frac in fractions:
         o = obs[frac]
         low, high = [
             norm(flat_line(load_garmentcode(read(repair(r))), frac)) for r in (1.0, 1.2)
         ]
-        for source in ("flat", "surface", "chord"):
+        sources = (
+            ("geo_flat", "geo_material", "geo_surface", "geo_chord")
+            if segmented
+            else ("flat", "surface", "chord")
+        )
+        if segmented:
+            low, high = [ref[frac] for ref in refs]
+        for source in sources:
             for rounding in (5, 0):
                 length = o[source]
                 value = (
@@ -268,11 +339,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("registry", "dataset", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--segmented-surface", action="store_true")
     a = p.parse_args()
     rows = []
     for rank, gid, folder, truth, _ in releases(read(a.registry), a.dataset):
         with TemporaryDirectory(dir=a.out.parent) as tmp:
-            rows.extend(case(gid, folder, rank, truth, Path(tmp)))
+            rows.extend(case(gid, folder, rank, truth, Path(tmp), a.segmented_surface))
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
         w.writeheader()
