@@ -98,10 +98,13 @@ def shift_piecewise(a, b, wanted):
     return left, right, error, length_error
 
 
-def redistribute(spec, policy, *, piecewise=False):
-    if policy not in ("proportional", "equal_short", "limit_short"):
+def redistribute(spec, policy, *, piecewise=False, prior=None):
+    if policy not in ("proportional", "equal_short", "limit_short", "protect_short"):
         raise ValueError("Unknown partition rule")
     pat = load_garmentcode(spec)
+    if policy == "protect_short" and prior is None:
+        raise ValueError("Protected-seam transfer requires the pre-edit paper")
+    before = load_garmentcode(prior) if policy == "protect_short" else None
     primaries = {s[0]: s for s, _ in cap_edges(canonical(pat)).values()}
     torso = {t[0] for _, t in cap_edges(canonical(pat)).values()}
     partners = defaultdict(dict)
@@ -135,7 +138,16 @@ def redistribute(spec, policy, *, piecewise=False):
         if policy != "proportional":
             old = panel.edges[minor].length()
             equal = pat.edge(body[minor]).length()
-            if policy == "limit_short" and abs(old - equal) <= 3:
+            if (
+                before is not None
+                and abs(
+                    before.edge((name, minor)).length()
+                    - before.edge(body[minor]).length()
+                )
+                > 3
+            ):
+                continue
+            if policy in ("limit_short", "protect_short") and abs(old - equal) <= 3:
                 continue
             new = (
                 equal
@@ -175,7 +187,7 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument(
         "--policy",
-        choices=("proportional", "equal_short", "limit_short"),
+        choices=("proportional", "equal_short", "limit_short", "protect_short"),
         default="proportional",
     )
     p.add_argument(
@@ -183,9 +195,15 @@ if __name__ == "__main__":
         action="store_true",
         help="Refit just the transferred subarc with a 0.05 mm bound",
     )
+    p.add_argument(
+        "--prior", type=Path, help="Cut immediately before the requested edit"
+    )
     a = p.parse_args()
     result, audit = redistribute(
-        json.loads(a.spec.read_text()), a.policy, piecewise=a.piecewise
+        json.loads(a.spec.read_text()),
+        a.policy,
+        piecewise=a.piecewise,
+        prior=json.loads(a.prior.read_text()) if a.prior else None,
     )
     with a.output.open("x") as f:
         json.dump(result, f, allow_nan=False)

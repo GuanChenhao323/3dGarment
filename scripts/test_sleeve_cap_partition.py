@@ -11,10 +11,28 @@ from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from probe_program_cap_ambiguity import canonical
+from transfer_sleeve_witnesses import cap_edges
 from redistribute_sleeve_cap_segments import redistribute
 from resolve_plain_sleeve_reach import bounds_score, table
 from sewable.core.pattern import load_garmentcode
 from test_shared_sleeve_reach_families import save
+
+
+def secondary_mismatches(pat, target):
+    caps = list(cap_edges(canonical(target)).values())
+    primaries = {s for s, t in caps}
+    sleeves = {s[0] for s, t in caps}
+    bodies = {t[0] for s, t in caps}
+    count = flattened = 0
+    for stitch in target.stitches:
+        for s, t in ((stitch.a, stitch.b), (stitch.b, stitch.a)):
+            if s[0] not in sleeves or s in primaries or t[0] not in bodies:
+                continue
+            if abs(target.edge(s).length() - target.edge(t).length()) > 3:
+                count += 1
+                flattened += int(abs(pat.edge(s).length() - pat.edge(t).length()) <= 3)
+    return count, flattened
 
 
 def run(a):
@@ -101,15 +119,22 @@ def run(a):
                             "proportional",
                             "equal_short",
                             "limit_short",
+                            "protect_short",
                         ):
                             result, audit = (
                                 (candidate, [])
                                 if rule == "inherited"
                                 else redistribute(
-                                    candidate, rule, piecewise=a.piecewise
+                                    candidate,
+                                    rule,
+                                    piecewise=a.piecewise,
+                                    prior=read(first),
                                 )
                             )
                             err, cap, lost, passed = bounds_score(result, target)
+                            unequal, flattened = secondary_mismatches(
+                                load_garmentcode(result), target
+                            )
                             results.append(
                                 dict(
                                     setting=i,
@@ -118,6 +143,8 @@ def run(a):
                                     contour_mm=err,
                                     cap_mm=cap,
                                     lost=lost,
+                                    target_unequal=unequal,
+                                    flattened=flattened,
                                     passed=passed,
                                     candidate_panels=len(audit),
                                     changed=sum(x["applied"] for x in audit),

@@ -16,13 +16,16 @@ import test_unseen_sleeve_covariance as scoring
 import test_sleeve_receipt_direction as receipt
 
 
-def register(dataset, previous, out):
+def register(dataset, previous, out, *, continuation=False):
     split = (
         dataset.parent / "GarmentCodeData_v2_official_train_valid_test_data_split.json"
     )
     parent = previous / "registration.json"
     old = read(parent)
-    if old["split"] != digest(split) or len(old["cases"]) != 12:
+    target_count = 12 if continuation else 24
+    if old["split"] != digest(split) or len(old["cases"]) != (
+        24 if continuation else 12
+    ):
         raise ValueError("Changed starting registration")
     groups = read(split)
     paths = sorted(
@@ -42,7 +45,9 @@ def register(dataset, previous, out):
     }
     seen = Counter()
     cases = []
-    for ordinal, path in enumerate(paths[last : last + 600], last + 1):
+    for ordinal, path in enumerate(
+        paths[last : last + (300 if continuation else 600)], last + 1
+    ):
         batch, body, sid = path.split("/")
         if body != "default_body":
             raise ValueError("Unexpected official-test body")
@@ -80,7 +85,7 @@ def register(dataset, previous, out):
                 spec=meta["spec_hash"],
             )
         )
-        if len(cases) == 24:
+        if len(cases) == target_count:
             break
     if {c["gid"] for c in cases} & {c["gid"] for c in old["cases"]}:
         raise ValueError("Confirmation overlaps original design")
@@ -106,4 +111,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ("dataset", "previous", "out"):
         p.add_argument(arg, type=Path)
+    p.add_argument(
+        "--continuation",
+        action="store_true",
+        help="Take the next twelve after the 24-design block, screening at most 300 entries",
+    )
     register(**vars(p.parse_args()))
