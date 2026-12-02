@@ -44,6 +44,24 @@ def locate(spec, key):
     return matches[0]
 
 
+def outer_key(spec, underarm):
+    """Longest other longitudinal stitch joining the two right sleeve pieces."""
+    pat, indexed = load_indexed_native(spec)
+    candidates = []
+    for stitch in indexed.values():
+        if {stitch.a[0], stitch.b[0]} != {"right_sleeve_f", "right_sleeve_b"}:
+            continue
+        ref = next(r for r in (stitch.a, stitch.b) if r[0] == underarm[0])
+        panel = pat.panels[ref[0]]
+        index = len(panel.edges) - 1 - ref[1] if panel.meta.get("reversed") else ref[1]
+        key = (ref[0], index)
+        if key != underarm:
+            candidates.append((pat.edge(ref).length(), key))
+    if not candidates:
+        raise ValueError("No other longitudinal seam on the right sleeve")
+    return max(candidates)[1]
+
+
 def tape(folder, sid, key, repeat, stamp, expected_mesh):
     result = read(folder / str(repeat) / "result.json")
     if any(result["protocol"].get(k) != v for k, v in stamp.items()):
@@ -82,7 +100,10 @@ def case(a, gid, views, entries):
             "body"
         ]["arm_length"]
     )
-    key = underarm_key(read(a.references / sid / "gather" / suffix), arm)
+    incoming = read(a.references / sid / "gather" / suffix)
+    key = underarm_key(incoming, arm)
+    if a.seam == "outer":
+        key = outer_key(incoming, key)
     _, grade = file_functions(a, gid)
     flat, draped = [], []
     for action in ("repair", "keep"):
@@ -146,6 +167,11 @@ def case(a, gid, views, entries):
             )
         }
         out.update(length_mm=length, tape_mm=reading)
+        if a.endpoint_holdout:
+            out.update(
+                constant_joint=grade(1.1, ratio)[1],
+                supplied_joint=grade(ratio, ratio)[1],
+            )
         for name, ends in (("flat", flat), ("draped", draped)):
             value = infer(reading, *ends)
             error, joint = grade(value, ratio) if value is not None else (None, 0)
@@ -168,6 +194,7 @@ def run(a):
     views = read(roster)
     with a.evidence.open() as f:
         data = list(csv.DictReader(f))
+    used = set()
     for cohort, folder in (
         ("original", "field_interior_replay"),
         ("replication", "midpoint_replication/fields"),
@@ -181,6 +208,11 @@ def run(a):
         ):
             raise ValueError("Target protocol changed")
         for rank, gid in enumerate(p["cases"], 1):
+            if gid in used:
+                raise ValueError("Overlapping design groups")
+            used.add(gid)
+            if a.endpoint_holdout:
+                continue
             entries = [
                 r for r in data if r["cohort"] == cohort and int(r["design"]) == rank
             ]
@@ -189,15 +221,35 @@ def run(a):
             } or len(entries) != 10:
                 raise ValueError("Unpaired review roster")
             yield from case(a, gid, views[gid]["renders"], entries)
+    if a.endpoint_holdout:
+        remaining = sorted(set(views) - used)
+        if len(used) != 8 or len(remaining) != 4:
+            raise ValueError("Changed held-out endpoint roster")
+        for rank, gid in enumerate(remaining, 1):
+            entries = [
+                dict(
+                    cohort="remaining",
+                    design=rank,
+                    ratio=r,
+                    repeat=i,
+                    accepted="",
+                    reopened_joint="",
+                )
+                for r in (1.0, 1.2)
+                for i in range(2)
+            ]
+            yield from case(a, gid, views[gid]["renders"], entries)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("root", "dataset", "config", "texture", "evidence", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--seam", choices=("underarm", "outer"), default="underarm")
+    parser.add_argument("--endpoint-holdout", action="store_true")
     args = parser.parse_args()
     rows = list(run(args))
-    if len(rows) != 80:
+    if len(rows) != (16 if args.endpoint_holdout else 80):
         raise ValueError("Incomplete cohorts")
     with args.output.open("x", newline="") as f:
         writer = csv.DictWriter(f, rows[0])

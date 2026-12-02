@@ -26,7 +26,8 @@ def editing_functions(a,gid):
     src=registered_spec(f,native_spec(gid,folder,1.2))
     raw=load_garmentcode(src); caps=list(cap_edges(canonical(raw)).values())
     arm=10*yaml.safe_load((folder/(sid+"_body_measurements.yaml")).read_text())["body"]["arm_length"]
-    registered_ratios=read(a.fields/"protocol.json")["ratios"]
+    protocol=read(a.fields/"protocol.json")
+    registered_ratios=protocol["ratios"] if gid in protocol["cases"] else ()
     @lru_cache(None)
     def execute(ratio):
         if abs(ratio-1.2)<1e-12:
