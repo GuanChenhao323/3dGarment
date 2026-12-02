@@ -102,6 +102,8 @@ To account for drape variation without simulating each test garment, we estimate
 
 On a further 24 disjoint official-test designs, diagonal weighting reduced median fullness error from 0.0108 to 0.0086 and passed twelve subsequent edits versus ten for two widths. Joint repair-and-edit passes fell from six to five. The joint advantage on the first twelve did not replicate.
 
+We then froze a repair chain that queries the source when its predicted sleeve reach spans more than 3\,mm, projects the returned measurement to the feasible interval and protects near-equal secondary joins in the next edit. Eight further eligible designs were found in the next 300 entries. With estimated fullness, both the new chain and the original editor passed five. Given the authored fullness, the original passed six and the new chain passed eight after asking on two designs. The unresolved factor on these examples was inference of the intended fullness.
+
 On the same 24 garments we compared the decision to repair with keeping the received cut. For released, intact redrafted, equalized and excess-fullness receipts respectively, keeping passed both tasks on 11, 13, 0 and 1 designs. The width estimate with a 3\,mm keep threshold passed on 4, 6, 5 and 5. The rule recovered some deliberately damaged cuts while sacrificing more successes on intact ones.
 
 Widening the keep decision by the previously calibrated fullness error radius of 0.05755 retained every intact cut, yielding 11, 13, 5 and 4 joint passes in the same order.
