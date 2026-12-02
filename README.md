@@ -3,6 +3,8 @@
 Research code for FYP-2026-038 ("Automated 3D Garment Simulation Pipeline from 2D Pattern Pieces using XPBD")
 and its research extension, **sewing patterns as constrained sketches**, targeting SIGGRAPH Asia 2027.
 
+The [dated research log](reports/daily/) records each day's hypotheses, experiment settings, outcomes and open questions. Entries link to the per-design evidence and include changes of method after failed tests.
+
 A vision–language model draws rough panel geometry and states the tailoring rules as a constraint graph
 (`seam_equal, ease, gather, mirror, dart, dimension, tangent, notch_pair, grain, fold`). A geometric solver
 projects the geometry onto the constraints and tests the resulting pattern against the declared tolerances. A compiler
