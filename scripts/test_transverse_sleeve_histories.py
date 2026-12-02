@@ -60,13 +60,17 @@ def run(a):
         yield from design(a, rank, gid, views[gid]["renders"], resolution)
 
 
-def quarter_mark(mesh, actual, path, sid, segmented):
+def draped_marks(mesh, actual, path, sid, fractions, segmented):
     box, rf = read_obj(path.with_name(sid + "_boxmesh.obj"))
     final, ff = read_obj(path)
     if len(box) != len(final) or not np.array_equal(rf, ff):
         raise ValueError("Changed material connectivity")
     surface = (cKDTree(box), final, {tuple(sorted(f)) for f in rf})
-    return marks_on_mesh(mesh, actual, surface, (0.25,), segmented)[0.25]
+    return marks_on_mesh(mesh, actual, surface, fractions, segmented)
+
+
+def quarter_mark(mesh, actual, path, sid, segmented):
+    return draped_marks(mesh, actual, path, sid, (0.25,), segmented)[0.25]
 
 
 def contour_grader(outputs, gid, folder):
