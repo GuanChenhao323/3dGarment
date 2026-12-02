@@ -26,6 +26,7 @@ def run(a):
         code=digest(Path(__file__)),
         method=digest(Path(__file__).with_name("redistribute_sleeve_cap_segments.py")),
         mode=a.mode,
+        piecewise=a.piecewise,
     )
     record_json(a.output / "protocol.json", stamp)
     evidence = table(a.study / "four" / "scores.csv")
@@ -104,7 +105,9 @@ def run(a):
                             result, audit = (
                                 (candidate, [])
                                 if rule == "inherited"
-                                else redistribute(candidate, rule)
+                                else redistribute(
+                                    candidate, rule, piecewise=a.piecewise
+                                )
                             )
                             err, cap, lost, passed = bounds_score(result, target)
                             results.append(
@@ -118,6 +121,22 @@ def run(a):
                                     passed=passed,
                                     candidate_panels=len(audit),
                                     changed=sum(x["applied"] for x in audit),
+                                    deviation_mm=max(
+                                        (
+                                            x.get("deviation_mm", 0.0)
+                                            for x in audit
+                                            if x["applied"]
+                                        ),
+                                        default=0.0,
+                                    ),
+                                    total_change_mm=max(
+                                        (
+                                            x.get("total_change_mm", 0.0)
+                                            for x in audit
+                                            if x["applied"]
+                                        ),
+                                        default=0.0,
+                                    ),
                                     max_fit_mm=max(
                                         (x["reconstruction_mm"] for x in audit),
                                         default=None,
@@ -140,4 +159,5 @@ if __name__ == "__main__":
         p.add_argument(k, type=Path)
     p.add_argument("--mode", choices=("witness", "natural"), required=True)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--piecewise", action="store_true")
     run(p.parse_args())

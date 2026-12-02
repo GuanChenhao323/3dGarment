@@ -46,7 +46,59 @@ def joined_cubic(a, b):
     return points, residual
 
 
-def redistribute(spec, policy):
+def refit_pair(first, second):
+    # Match both cubic control polygons in a common parameter. Their maximum
+    # control-point residual bounds the deviation everywhere on both pieces.
+    u = np.linalg.norm(first[-1] - first[-2])
+    v = np.linalg.norm(second[1] - second[0])
+    if min(u, v) < 1e-10:
+        return None
+    t = u / (u + v)
+    basis = np.vstack(split(np.eye(4), t))
+    target = np.vstack((first, second))
+    p0, p3 = first[0], second[-1]
+    controls = np.linalg.lstsq(
+        basis[:, 1:3], target - basis[:, [0]] * p0 - basis[:, [3]] * p3, rcond=None
+    )[0]
+    pts = np.vstack((p0, controls, p3))
+    return pts, float(np.linalg.norm(basis @ pts - target, axis=1).max())
+
+
+def shift_piecewise(a, b, wanted):
+    la, lb = a.length(), b.length()
+    if not 0 < wanted < la + lb or abs(wanted - la) < 1e-8:
+        return None
+    if wanted < la:
+        t = brentq(
+            lambda x: CubicBezier(*split(np.array(a.pts), x)[0]).length() - wanted,
+            0.0,
+            1.0,
+        )
+        left, sliver = split(np.array(a.pts), t)
+        fitted = refit_pair(sliver, np.array(b.pts))
+        if fitted is None:
+            return None
+        right, error = fitted
+    else:
+        t = brentq(
+            lambda x: (
+                CubicBezier(*split(np.array(b.pts), x)[0]).length() - (wanted - la)
+            ),
+            0.0,
+            1.0,
+        )
+        sliver, right = split(np.array(b.pts), t)
+        fitted = refit_pair(np.array(a.pts), sliver)
+        if fitted is None:
+            return None
+        left, error = fitted
+    length_error = abs(
+        CubicBezier(*left).length() + CubicBezier(*right).length() - la - lb
+    )
+    return left, right, error, length_error
+
+
+def redistribute(spec, policy, *, piecewise=False):
     if policy not in ("proportional", "equal_short", "limit_short"):
         raise ValueError("Unknown partition rule")
     pat = load_garmentcode(spec)
@@ -74,9 +126,9 @@ def redistribute(spec, policy):
         pts, err = joined
         row = dict(panel=name, reconstruction_mm=err, applied=False)
         audit.append(row)
-        if err > 0.05:
+        if err > 0.05 and not piecewise:
             continue
-        total = CubicBezier(*pts).length()
+        total = a.length() + b.length() if piecewise else CubicBezier(*pts).length()
         first, second = (pat.edge(body[k]).length() for k in (i, j))
         target = total * first / (first + second)
         minor = j if i == primaries[name][1] else i
@@ -93,8 +145,19 @@ def redistribute(spec, policy):
             target = new if minor == i else total - new
         if not 0 < target < total:
             continue
-        t = brentq(lambda x: CubicBezier(*split(pts, x)[0]).length() - target, 0.0, 1.0)
-        left, right = split(pts, t)
+        if piecewise:
+            fitted = shift_piecewise(a, b, target)
+            if fitted is None:
+                continue
+            left, right, deviation, total_change = fitted
+            row.update(deviation_mm=deviation, total_change_mm=total_change)
+            if deviation > 0.05 or total_change > 0.05:
+                continue
+        else:
+            t = brentq(
+                lambda x: CubicBezier(*split(pts, x)[0]).length() - target, 0.0, 1.0
+            )
+            left, right = split(pts, t)
         idx = panel.endpoints[i][1]
         panel.vertices[idx] = left[-1]
         panel.edges[i] = CubicBezier(*left)
@@ -115,8 +178,15 @@ if __name__ == "__main__":
         choices=("proportional", "equal_short", "limit_short"),
         default="proportional",
     )
+    p.add_argument(
+        "--piecewise",
+        action="store_true",
+        help="Refit just the transferred subarc with a 0.05 mm bound",
+    )
     a = p.parse_args()
-    result, audit = redistribute(json.loads(a.spec.read_text()), a.policy)
+    result, audit = redistribute(
+        json.loads(a.spec.read_text()), a.policy, piecewise=a.piecewise
+    )
     with a.output.open("x") as f:
         json.dump(result, f, allow_nan=False)
     print(json.dumps(audit))
