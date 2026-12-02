@@ -223,6 +223,35 @@ On a further eight registered natural designs, a 5\,mm reading of the higher-con
 
 A third disjoint block provided five eligible designs. Here the supplied coefficient passed both tasks on all five, and keeping the receipt passed none. We trained two alternative calibrations on the previous seven released designs, each providing one authored setting and complete draped lengths. Both added the median observed-minus-flat residual to each endpoint. One pooled the seven donors; the other used only donors with exactly matching fabric parameters (one to four per receiving design). With 5\,mm readings, the original simulator-based calibration passed one, and both release-donor calibrations passed none. With unrounded readings both release-donor methods passed the same two designs, and the simulator-based method passed none. This comparison isolates the limited predictive value of material matching with this donor set; design and fabric vary together across the releases.
 
+A transverse measurement can distinguish a large sleeve-cap gather from a plain sleeve with the same incoming drawing. Starting at the two ends of the right front sleeve cap, travel one quarter of each adjacent seam along the draped panel boundary. Measure the shortest path between those stations within the segmented sleeve panel. The path follows the triangulated surface through folds and requires the panel and its seam endpoints to be identified. Round that distance to the nearest 5\,mm and compare it with the corresponding intrinsic widths of the two flat candidate patterns generated from the common receipt.
+
+\begin{table}[t]
+\caption{Recovering a plain or gathered sleeve from one simulated measurement. Each cohort has four designs, two authored histories per design and two simulated observations per history. Columns count correct binary choices and patterns passing both repair and a subsequent 10\% fullness edit.}
+\label{tab:transverse}
+\centering
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{First four}&\multicolumn{2}{c}{Next four}\\
+Measurement & Choice & Both & Choice & Both\\\midrule
+Space chord & 8 & 6 & 8 & 8\\
+Longitudinal seam, flat candidates & 14 & 12 & 12 & 12\\
+Longitudinal seam, drape-corrected & 14 & 12 & 14 & 14\\
+Transverse panel distance & 16 & 14 & 16 & 16\\\bottomrule
+\end{tabular}
+\end{table}
+
+The panel measurement kept every intended gather and selected repair for every damaged plain sleeve in both cohorts (Table~\ref{tab:transverse}). Two observations of the same plain design still failed downstream with its correct coefficient supplied. Seven of sixteen reference simulations in the first cohort and four in the second reached rest with zero reported contacts. Allowing continuous interpolation from the same measurement gave 12/16 and 8/16 joint passes. In the first four designs we also sewed the emitted patterns into their initial three-dimensional meshes. Averaging each design and intent equally, the four sleeve-cap curves lay 2.24\,mm from their intended positions after repair and 2.94\,mm after editing. Always keeping the receipt gave 4.24 and 6.23\,mm, and always selecting plain gave 6.85 and 5.82\,mm.
+
+Recovering a natural continuous coefficient was harder. On the five released designs above, a material line marked between the flat quarter stations and transported through the drape passed both editing checks on three at 5\,mm precision. A straight spatial chord passed none. On four disjoint designs, the marked line passed one. One line left its concave panel and was counted as a failure. The segmented measurement was defined on every panel and passed three of five and zero of four. On a third, previously unused four-design block, subtracting a 2.57\,mm median residual learned on the five donors changed which garment passed, with one joint pass both before and after correction. A longitudinal measurement passed one on that block, and the supplied coefficient passed three. The simulated surface thus provided enough information for the tested two-endpoint decisions while leaving appreciable uncertainty within that interval.
+
+We decomposed each quarter-width reading at the known coefficient (Fig.~\ref{fig:widthbudget}). On the first two groups, the median absolute change between the flat panel and the draped path with the same material endpoints was 2.23 and 2.65\,mm. In the transfer group it was 0.78\,mm, below the 1.20\,mm change from relocating the endpoints by draped boundary length. Thus a single deformation offset learned across garments can compensate for different sources of error on different cuts.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{transverse_width_budget.pdf}
+\caption{Contributions to transverse measurement error on 13 released garments. From top to bottom, change from the flat candidate interpolant at the authored coefficient to the archived flat panel, to its draped surface at the same material stations, to stations located by draped seam length, and to the rounded reading. The bottom row sums the four signed changes.}
+\Description{Drape changes range from minus 0.73 to plus 5.66 millimeters. Boundary station location and rounding can either reinforce or cancel this effect.}
+\label{fig:widthbudget}
+\end{figure}
+
 Finally, we redrafted all eight designs at 1.025, 1.075, 1.125 and 1.175. Even selecting the best of all five actions using the target gave zero joint passes in 32 cases. Executing the continuous authored value passed 31. On the exception, cap length was within 0.019\,mm and every protected join survived, but the recovered front sleeve reach was 57.205\,mm against a native 60.674\,mm. Its incoming reach had been clamped to 50\,mm.
 
 We applied the native program's legal sleeve-length range and cuff-depth constraint to the longitudinal interval before emitting the repair. On the failing 1.025 setting this reduced its width from 14.419 to 3.743\,mm. Repair error fell to 1.874\,mm and the edit from its saved repair reached 1.835\,mm. All 32 off-grid supplied-coefficient cases now passed. Supplying a further right-front plain-reference reach of 63\,mm reduced the two errors to 0.397 and 0.389\,mm. Only one of the eight garments hit this sleeve-length floor.

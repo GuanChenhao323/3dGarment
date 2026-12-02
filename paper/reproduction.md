@@ -902,3 +902,30 @@ python "$reader" "$new" "$images" "$dataset" "$scores" "$out/full_edge_replicati
 Here `study` is INDEPENDENT_ACTION12, `config` is the same nominal simulation configuration used for the endpoint library and `dataset` is its read-only GarmentCodeData root. The length budget sums signed changes from the interpolated input to the editor at the true ratio, its native program counterpart, the archive, the sewn box and the released drape, then subtracts the fitted deformation. The two-seam comparison estimates one fullness from either the higher-contrast seam, a least-squares fit to both lengths, their difference or their ratio. A constant difference or ratio provides no estimate. The full-edge calibration uses each panel's ordered native vertices, both material endpoints and the original two independent simulations per endpoint. Reconstruction checks the archived cut and final mesh digests, unchanged face connectivity, rest coordinates, and every consecutive material edge before reading draped length.
 
 For the material-conditioned study, run `scripts/test_material_conditioned_sleeve_tape.py OLD_REGISTRY NEXT_REGISTRY CROSSING_REGISTRY IMAGES DATA full_edge_original.csv calibration.csv MATERIAL.csv`. CROSSING_REGISTRY is the 1025–1152 block. Each release donor contributes its known coefficient and two full-edge observations. The material key hashes the complete sorted material configuration. The two release-donor rules add the median observed-minus-flat-interpolant offset to both endpoints, pooling all donors or selecting exact material matches. A material absent from the donors uses the pooled offset. Render the full-edge comparison with `scripts/plot_released_seam_calibration.py full_edge_original.csv full_edge_replication.csv paper/released_seam_calibration.pdf`.
+
+### Transverse measurements and repair decisions
+
+Use the same registered study, read-only dataset and nominal configuration as the longitudinal reader. Use a fresh writable personal directory for outputs.
+
+```bash
+cross="$study/crossing_prior128/registration.json"
+rep="$study/whole_opening_prior128/registration.json"
+transfer="$study/admissible_prior128/registration.json"
+width=scripts/test_transverse_sleeve_tape.py
+hist=scripts/test_transverse_sleeve_histories.py
+python "$width" "$cross" "$dataset" "$out/five_geo.csv" --segmented-surface
+python "$width" "$rep" "$dataset" "$out/rep_geo.csv" --segmented-surface
+python "$width" "$transfer" "$dataset" "$out/transfer_geo.csv" --segmented-surface --calibrate-five "$out/five_geo.csv" --donor-registry "$cross"
+python "$reader" "$transfer" "$images" "$dataset" "$scores" "$out/long_control.csv" --audit-rounding --material-calibration "$out/calibration.csv" --transverse-control
+python "$hist" "$study" "$dataset" "$config" "$out/balanced.csv"
+python "$hist" "$study" "$dataset" "$config" "$out/balanced_geo.csv" --segmented-surface
+python "$hist" "$study" "$dataset" "$config" "$out/remaining_geo.csv" --segmented-surface --remaining
+python scripts/assemble_transverse_sleeve_decisions.py "$study" "$dataset" "$config" "$out/balanced.csv" "$out/assembly.csv"
+python scripts/drape_transverse_sleeve_repair.py "$study" "$dataset" "$config" "$texture" "$system_dir" "$out/balanced_geo.csv" "$out/executed_drape"
+```
+
+Omit the segmented option on the first two released runs to trace the original chalk line by triangle intersections. For the segmented version, identify the complete right front sleeve and its cap-adjacent boundary edges. The primary station is one quarter along each edge from the cap using its draped arc length. Insert both stations into the boundary triangles, then compute the shortest path restricted to this panel. Apply the same intrinsic metric to flat candidates from the editor. A spatial chord uses the same draped endpoints. The decision uses 5 mm rounding. A missing measurement receives no credit. [libigl exact discrete geodesic distances](https://libigl.github.io/tutorial/#exact-discrete-geodesic-distances)
+
+In balanced tests each registered design contributes two authored histories and two starts under each history. For the older longitudinal method, join its cohort, design, ratio and repeat, select the nearer of 1.0 and 1.2 from its continuous estimate, and score that same executed action. Native draping requires the GarmentCode-compatible Warp source pinned in the cloth study, a writable output and an idle GPU. Rank two is the only first-cohort design with four stationary, contact-free reference observations. The cloth test starts its actual plain repair twice, registers four complete seam curves and compares with the opposite native plain start in the same body frame.
+
+To reproduce the signed width-error decomposition, run `python scripts/plot_transverse_width_budget.py reports/cap_transverse_geo_five.csv reports/cap_transverse_geo_replication.csv reports/cap_transverse_transfer.csv paper/transverse_width_budget.pdf`. Each column traces one released garment from the candidate interpolant at its authored value to the archived flat width, the draped width with those same material stations, the drape-located stations and the rounded observation.

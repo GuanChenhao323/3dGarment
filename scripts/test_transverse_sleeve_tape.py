@@ -135,21 +135,27 @@ def raw_cap(actual):
     )
 
 
-def marks_on_mesh(mesh, actual, surface, fractions, segmented=False):
+def panel_registration(mesh, surface):
     panel = mesh.panels[PANEL]
-    xy = np.asarray(panel.panel_vertices) * 10
-    ends = [[e.vertex_range[0], e.vertex_range[-1]] for e in panel.edges]
-    rawcap = raw_cap(actual)
     ids = [
         mesh.verts_loc_glob[PANEL, i]
         if i < panel.n_stitches
         else panel.glob_offset + i - panel.n_stitches
-        for i in range(len(xy))
+        for i in range(len(panel.panel_vertices))
     ]
     box = np.asarray(mesh.vertices)[ids] * 10
     tree, final, arch_faces = surface
     hits = tree.query_ball_point(box, 0.001)
     faces = np.asarray(panel.panel_faces)
+    return faces, hits, box, final, arch_faces
+
+
+def marks_on_mesh(mesh, actual, surface, fractions, segmented=False):
+    panel = mesh.panels[PANEL]
+    xy = np.asarray(panel.panel_vertices) * 10
+    ends = [[e.vertex_range[0], e.vertex_range[-1]] for e in panel.edges]
+    rawcap = raw_cap(actual)
+    faces, hits, box, final, arch_faces = panel_registration(mesh, surface)
     if segmented:
         patch, reason = registered_patch(faces, hits, final, arch_faces)
         edges = station_edges(panel, rawcap)
@@ -248,7 +254,7 @@ def candidate_geodesics(src, tmp, sid, res, fractions):
     }
 
 
-def case(gid, folder, rank, truth, tmp, segmented=False, calibration=None):
+def released_task(gid, folder, truth, tmp):
     sid = folder.name
     actual = load_garmentcode(read(folder / (sid + "_specification.json")))
     goal = load_garmentcode(native_spec(gid, folder, 1.1 * truth))
@@ -286,6 +292,12 @@ def case(gid, folder, rank, truth, tmp, segmented=False, calibration=None):
             )
         return tuple(map(int, passing))
 
+    return actual, repair, grade
+
+
+def case(gid, folder, rank, truth, tmp, segmented=False, calibration=None):
+    sid = folder.name
+    actual, repair, grade = released_task(gid, folder, truth, tmp)
     fractions = (0.25,) if calibration is not None else (0.25, 0.5)
     obs = observed_lines(tmp, folder, sid, actual, fractions, segmented)
     if segmented:
