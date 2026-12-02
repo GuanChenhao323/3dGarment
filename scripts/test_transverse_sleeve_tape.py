@@ -20,15 +20,13 @@ from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
 from restore_marked_sleeve_curves import cap_refs
 from scipy.spatial import cKDTree
+from sleeve_candidate_width import PANEL, candidate_geodesics, raw_cap
 from sleeve_surface_distance import distance, registered_patch, station_edges
 from test_draped_underarm_tape import infer
 from test_material_conditioned_sleeve_tape import releases
 from test_three_sleeve_actions import measure
 
 from sewable.core.pattern import load_garmentcode
-
-PANEL = "right_sleeve_f"
-
 
 def stations(xy, ends, cap, fraction):
     marks = []
@@ -123,15 +121,6 @@ def observed_lines(tmp, folder, sid, actual, fractions, segmented):
     mesh.load()
     return marks_on_mesh(
         mesh, actual, release_surface(folder, sid), fractions, segmented
-    )
-
-
-def raw_cap(actual):
-    n = cap_refs(actual)[PANEL][1]
-    return (
-        len(actual.panels[PANEL].edges) - 1 - n
-        if actual.panels[PANEL].meta.get("reversed")
-        else n
     )
 
 
@@ -232,26 +221,6 @@ def marks_on_mesh(mesh, actual, surface, fractions, segmented=False):
                     raise ValueError("Shortest tape exceeds registered material path")
         result[fraction] = row
     return result
-
-
-def candidate_geodesics(src, tmp, sid, res, fractions):
-    tmp.mkdir()
-    dest = tmp / (sid + "_specification.json")
-    shutil.copyfile(src, dest)
-    pat = load_garmentcode(read(src))
-    mesh = BoxMesh(str(dest), res)
-    mesh.load()
-    panel = mesh.panels[PANEL]
-    edges = station_edges(panel, raw_cap(pat))
-    return {
-        f: distance(
-            np.asarray(panel.panel_vertices) * 10,
-            np.asarray(panel.panel_faces),
-            edges,
-            f,
-        )[0]
-        for f in fractions
-    }
 
 
 def released_task(gid, folder, truth, tmp):

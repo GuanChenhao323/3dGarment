@@ -27,6 +27,19 @@ def specification_key(spec):
     ).hexdigest()
 
 
+def cap_curves(path, spec, res):
+    p = load_garmentcode(spec)
+    roles = {}
+    for name, (_, idx) in cap_refs(p).items():
+        panel = p.panels[name]
+        roles[name] = (
+            name,
+            len(panel.edges) - 1 - idx if panel.meta.get("reversed") else idx,
+        )
+    path.write_text(json.dumps(spec, allow_nan=False))
+    return ordered_curves(path, res, roles)
+
+
 def design(a, gid, rank, rows, res, tmp):
     folder = a.dataset.joinpath(*gid.split("__"))
     sid = folder.name
@@ -41,16 +54,7 @@ def design(a, gid, rank, rows, res, tmp):
     def curves(spec):
         key = specification_key(spec)
         if key not in cache:
-            p = load_garmentcode(spec)
-            roles = {}
-            for name, (_, idx) in cap_refs(p).items():
-                panel = p.panels[name]
-                roles[name] = (
-                    name,
-                    len(panel.edges) - 1 - idx if panel.meta.get("reversed") else idx,
-                )
-            path.write_text(json.dumps(spec, allow_nan=False))
-            cache[key] = ordered_curves(path, res, roles)
+            cache[key] = cap_curves(path, spec, res)
         return cache[key], existing.get(key, "")
 
     for truth in (1.0, 1.2):
