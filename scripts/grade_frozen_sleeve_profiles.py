@@ -13,6 +13,7 @@ from calibrate_seam_residuals import relations
 from compare_visible_repairs import pair
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
+from infer_shared_construction_factors import oriented_lengths
 from localize_sleeve_damage import digest
 from measure_front_edit_disagreement import file_functions
 from resolve_plain_sleeve_reach import table
@@ -160,12 +161,25 @@ def case(a, record, casekey, queries, pred, tmp):
             if width is not None and bounds
             else width
         )
-        for method, value in (
+        methods = [
             ("strict", strict),
             ("width_constrained", constrained),
             ("width", width),
             ("keep", 1.2),
-        ):
+        ]
+        if pred is not None:
+            measured = oriented_lengths(json.loads(queries[key]["geometry_text"]))
+            lengths = [
+                measured[tuple(e["sleeve"]), tuple(e["torso"])]
+                for e in (roles[view]["f"], roles[view]["b"])
+            ]
+            if any(min(lengths_pair) <= 0 for lengths_pair in lengths):
+                raise ValueError("Invalid cap lengths in the paired model input")
+            direct = sum(
+                w * s / t for (s, t), w in zip(lengths, weights, strict=True)
+            ) / sum(weights)
+            methods.append(("geometry_ratio", min(upper, max(1.0, direct))))
+        for method, value in methods:
             repair, edit = grade(value)
             yield dict(
                 block=block,
