@@ -47,12 +47,18 @@ def body_model(path):
 
 
 def features(folder, arm, vertices, faces):
-    coords = {(key, phase): points for key, pair in curves(folder, arm).items()
-              for phase, points in zip(("initial", "final"), pair, strict=True)}
+    coords = {
+        (key, phase): points
+        for key, pair in curves(folder, arm).items()
+        for phase, points in zip(("initial", "final"), pair, strict=True)
+    }
     samples = np.concatenate([sample_arc(v) for v in coords.values()])
     squared, _, _ = igl.point_mesh_squared_distance(samples, vertices, faces)
     gaps = np.sqrt(squared).reshape(len(coords), 128).mean(axis=1)
-    return {k: (arc_center(v), gap) for (k, v), gap in zip(coords.items(), gaps, strict=True)}
+    return {
+        k: (arc_center(v), gap)
+        for (k, v), gap in zip(coords.items(), gaps, strict=True)
+    }
 
 
 @cache
@@ -74,7 +80,7 @@ def score(root, body, fresh, dataset):
         rows = list(csv.DictReader(f))
     for rank in registration["ranks"]:
         group = [r for r in rows if r["rank"] == str(rank)]
-        batch, avatar, _ = ids[rank-1].split(":")[0].split("__")
+        batch, avatar, _ = ids[rank - 1].split(":")[0].split("__")
         config = dataset / batch / avatar / ("dataset_properties_" + avatar + ".yaml")
         if avatar != "default_body":
             raise ValueError("Different collider protocol")
@@ -82,12 +88,17 @@ def score(root, body, fresh, dataset):
         folder = root / str(rank)
         cache = {}
         for arm in {r["arm"] for r in group if not r["failure"]}:
-            if json.loads((folder / arm / "inputs.json").read_bytes())["config"] != config_sha:
+            if (
+                json.loads((folder / arm / "inputs.json").read_bytes())["config"]
+                != config_sha
+            ):
                 raise ValueError("Simulation configuration changed")
             cache[arm] = features(folder, arm, vertices, faces)
-        methods = {"baseline": ("interval", "interval_repeat"),
-                   "mirror": ("interval_mirror", "interval_mirror_repeat"),
-                   "native_repeat": ("repeat",)}
+        methods = {
+            "baseline": ("interval", "interval_repeat"),
+            "mirror": ("interval_mirror", "interval_mirror_repeat"),
+            "native_repeat": ("repeat",),
+        }
         for label, arms in methods.items():
             if any(arm not in cache for arm in arms):
                 yield {"rank": rank, "method": label, "failure": "missing_drape"}
@@ -95,7 +106,11 @@ def score(root, body, fresh, dataset):
             for phase in ("initial", "final"):
                 values = []
                 for arm in arms:
-                    for ref in ("repeat", "repeat2") if label != "native_repeat" else ("repeat2",):
+                    for ref in (
+                        ("repeat", "repeat2")
+                        if label != "native_repeat"
+                        else ("repeat2",)
+                    ):
                         for k, (c, g) in cache[arm].items():
                             if k[1] != phase:
                                 continue
@@ -104,15 +119,34 @@ def score(root, body, fresh, dataset):
                             if abs(d[0]) < 80 or np.sign(c[0]) != side:
                                 raise ValueError("Ambiguous arm hemisphere")
                             axis = axes[side]
-                            diff = c-d
+                            diff = c - d
                             along = np.dot(diff, axis)
-                            values.append((abs(along), np.linalg.norm(diff-along*axis), abs(g-h), g, h))
-                names = ("axial_mm", "transverse_mm", "gap_error_mm", "candidate_gap_mm", "target_gap_mm")
+                            values.append(
+                                (
+                                    abs(along),
+                                    np.linalg.norm(diff - along * axis),
+                                    abs(g - h),
+                                    g,
+                                    h,
+                                )
+                            )
+                names = (
+                    "axial_mm",
+                    "transverse_mm",
+                    "gap_error_mm",
+                    "candidate_gap_mm",
+                    "target_gap_mm",
+                )
                 expected = 4 if label == "native_repeat" else 16
                 if len(values) != expected:
                     raise ValueError("Missing paired seams")
-                yield {"rank":rank,"method":label,"failure":"","phase":phase,
-                       **dict(zip(names, map(mean, zip(*values)), strict=True))}
+                yield {
+                    "rank": rank,
+                    "method": label,
+                    "failure": "",
+                    "phase": phase,
+                    **dict(zip(names, map(mean, zip(*values)), strict=True)),
+                }
 
 
 if __name__ == "__main__":

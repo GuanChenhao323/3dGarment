@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from compare_drape_surfaces import directed, read_surface
 from prepare_recovered_drapes import record_json
-from replicate_cuff_edit_placement import case
+from replicate_cuff_edit_placement import ORACLE_PARTS, case
 from run_paired_drape import compute
 from score_released_routed_seams import curve_distance
 from test_frozen_seam_memory import sha
@@ -74,7 +74,7 @@ def study(a, arms, multiplier, ranks):
                     "failure": " / ".join(sorted(reasons)),
                 }
         methods = list(arms[1:])
-        if a.mirror_replication:
+        if a.mirror_replication or a.arm_factorial:
             for arm in arms[1:]:
                 if arm in specs:
                     specs[arm + "_repeat"] = specs[arm]
@@ -151,17 +151,22 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--mirror-study", action="store_true")
     mode.add_argument("--mirror-replication", action="store_true")
+    mode.add_argument("--arm-factorial", action="store_true")
     a = parser.parse_args()
     mirror = a.mirror_study or a.mirror_replication
     arms = ("repeat", "interval", "interval_mirror") if mirror else ARMS
     multiplier = 0.925 if mirror else 0.9
     ranks = REPLICATION_RANKS if a.mirror_replication else (1, 3)
+    if a.arm_factorial:
+        arms = ("repeat", *ORACLE_PARTS)
+        multiplier = 0.925
+        ranks = (101, 112, 126)
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
         {
             "ranks": list(ranks),
-            "candidate_repeats": 2 if a.mirror_replication else 1,
+            "candidate_repeats": 2 if a.mirror_replication or a.arm_factorial else 1,
             "multiplier": multiplier,
             "arms": list(arms),
             "source": sha(a.fresh / "protocol.json"),

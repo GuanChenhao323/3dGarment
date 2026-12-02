@@ -61,4 +61,49 @@ Compare the middle rise across conditions against the spread between independent
 \node[rotate=90,font=\small] at (189,67){50\,mm vertical};
 \end{scope}
 \end{tikzpicture}
+\newpage
+{\LARGE\bfseries Same drawing, two intended seams}\par
+{\large Optional paired repair and editing experiment}\par
+Both incoming drawings contain A and C. In the plain history an erroneous cut added 25\,mm between the two middle marks. Its intended repair uses B. In the gathered history the designer placed those 25\,mm there deliberately. Its intended repair keeps C. The operator then receives the same request in both histories: increase the upper material between the marks by 10\%, leaving A and both outer intervals fixed.
+
+\begin{tabular}{@{}lrrrr@{}}
+\toprule History & Received middle & Repaired middle & Edited middle & Edited seam total\\
+\midrule Plain &145&120&132&192\\
+Gathered &145&145&159.5&219.5\\
+\bottomrule
+\end{tabular}
+\par All lengths are in millimetres. D and E on page 4 realize the two edited targets. Match the two 30\,mm outer intervals to A without easing. Distribute the central excess between A's marks.
+
+\sect{Can a sewn observation recover the action?}
+Keep the specimen key separate from the measurements. A coordinator photographs page 1's four specimens, crops identifying labels, assigns unrelated codes and withholds their histories. Use identical orientation, lighting and an in-frame scale. The scorer records middle rise minus the average outer rise, in millimetres. Reveal samples 01 and 02 as the two calibration examples after measurement. For each of the two remaining images, choose the history with the nearer calibration value. Score them independently. Record ties as unresolved and record the chosen action before revealing the key. Report the two decisions alongside always equalizing and always retaining the extra material. This tests a physical observation rule on two blind examples.
+
+\sect{Does the selected edit preserve the intended sewn result?}
+Prepare six new A strips and three each of D and E. Make one separate reference seam for each history from its prescribed edited template. Make two further seams per template as candidate repeats. Use the same fabric, warp direction, handling and settings as page 1. Interleave the two templates during sewing and record the order. Before sewing, measure the upper middle segment and both outer segments on each specimen. Code and photograph all six using the page 1 protocol. The scorer measures all six before the coordinator discloses which are references.
+
+For each held-out history, carry its previously selected action into the edit (plain selects D, gathered selects E). Report the absolute middle-length error against the table and each candidate repeat's absolute middle-rise difference to that history's independent reference. Show the other template's results against that same reference. Include outer rises, mark mismatches, rework and the difference between the two candidate repeats. For an unresolved decision record no edit. The physical question is whether the intended geometry and visible relief survive the edit together. Treat ties and differences comparable to repeat variation as unresolved evidence of relief.
+\newpage
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)},x=1mm,y=1mm]
+\node[anchor=west,font=\LARGE\bfseries] at (12,283){Edited upper strips};
+\node[anchor=west,font=\small] at (12,273){Use A on page 2 as the receiver for both strips. Print at actual size.};
+\foreach \x/\len/\second/\tag in {33/192/162/D,100/219.5/189.5/E}{
+  \begin{scope}[shift={(\x,24)}]
+    \draw[line width=.45pt] (0,0) rectangle (44,\len+16);
+    \draw[dashed] (8,8)--(8,\len+8);
+    \foreach \dist in {0,30,\second,\len}{
+      \draw (5,\dist+8)--(11,\dist+8);
+      \draw (8,\dist+6)--(8,\dist+10);
+    }
+    \node[font=\Large\bfseries] at (26,35){\tag};
+    \node[rotate=90,font=\small] at (27,76){\len\,mm stitch line};
+    \draw[->] (26,104)--(26,141);
+  \end{scope}
+}
+\draw[|-|] (16,12)--(66,12);
+\node[anchor=west,font=\small] at (69,12){50\,mm horizontal};
+\draw[|-|] (182,42)--(182,92);
+\node[rotate=90,font=\small] at (187,67){50\,mm vertical};
+\end{scope}
+\end{tikzpicture}
 \end{document}
