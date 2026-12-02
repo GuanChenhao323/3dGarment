@@ -1,0 +1,139 @@
+"""Test the same calibrated sleeve response on each garment's independent published simulation."""
+
+import argparse
+import csv
+from functools import lru_cache
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import yaml
+
+from bound_pattern_contour_distance import contour_bounds
+from compare_sleeve_width_profiles import SITES, closest
+from edit_matched_cap_intents import read
+from estimate_cap_fullness_from_surface import native_spec
+from localize_sleeve_damage import digest
+from measure_front_edit_disagreement import file_functions
+from resolve_plain_sleeve_reach import table
+from sewable.core.pattern import load_garmentcode
+from sleeve_query_geometry import rounded
+from test_full_range_sleeve_profile import extend, project
+from test_three_sleeve_actions import measure
+from test_transverse_sleeve_tape import observed_lines
+
+
+def points_outside(choice, reading, nodes, profile):
+    if choice is None:
+        return None
+    if abs(choice - nodes[0]) < 1e-10:
+        end, inner = profile[0], profile[1]
+    elif abs(choice - nodes[-1]) < 1e-10:
+        end, inner = profile[-1], profile[-2]
+    else:
+        return False
+    return (
+        sum((y - e) * (e - v) for y, e, v in zip(reading, end, inner, strict=True))
+        > 1e-8
+    )
+
+
+def evaluate(a, gid, bank, rank, work):
+    folder = a.dataset.joinpath(*gid.split("__"))
+    sid = folder.name
+    design = yaml.safe_load((folder / (sid + "_design_params.yaml")).read_text())[
+        "design"
+    ]
+    if design["left"]["enable_asym"]["v"]:
+        raise ValueError("Registration requires symmetric sleeves")
+    truth = float(design["sleeve"]["connect_ruffle"]["v"])
+    actual = load_garmentcode(read(folder / (sid + "_specification.json")))
+    next_target = load_garmentcode(native_spec(gid, folder, None, multiplier=1.1))
+    outputs, _ = file_functions(a, gid)
+    nodes, calibrated, flat = extend(a, bank, outputs, work, gid)
+    marks = observed_lines(work, folder, sid, actual, SITES, True)
+    raw = [marks[s]["geo_surface"] for s in SITES]
+    readings = [rounded(v, 5) if v is not None else None for v in raw]
+
+    @lru_cache(None)
+    def grade(value):
+        if value is None:
+            return 0, 0
+        return tuple(
+            int(
+                measure(spec, target, 1)["cap_and_joins"]
+                and contour_bounds(load_garmentcode(spec), target)["within"]
+            )
+            for spec, target in zip(outputs(value), (actual, next_target), strict=True)
+        )
+
+    for method, profile in (
+        ("flat", flat),
+        ("calibrated", calibrated),
+        ("five", calibrated),
+        ("keep", None),
+        ("supplied", None),
+    ):
+        alarm = None
+        if method == "keep":
+            choice = 1.2
+        elif method == "supplied":
+            choice = truth
+        elif None in readings:
+            choice = None
+        elif method == "five":
+            i, _ = closest(readings, profile[1:-1], False)
+            choice = nodes[i + 1] if i is not None else None
+        else:
+            choice = project(readings, nodes, profile)
+            alarm = points_outside(choice, readings, nodes, profile)
+        rep, edit = grade(choice)
+        yield dict(
+            cohort=a.cohort,
+            rank=rank,
+            truth=truth,
+            in_range=int(nodes[0] <= truth <= nodes[-1]),
+            method=method,
+            choice=choice,
+            outward=int(alarm) if alarm is not None else None,
+            readings="|".join(str(v) if v is not None else "" for v in readings),
+            repair=rep,
+            edit=edit,
+            joint=rep * edit,
+        )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for field in ("root", "dataset", "config", "reports", "output"):
+        p.add_argument(field, type=Path)
+    p.add_argument("--cohort", choices=("original", "replication"), required=True)
+    a = p.parse_args()
+    a.references = a.root / "references"
+    a.fields = a.root / (
+        "field_interior_replay"
+        if a.cohort == "original"
+        else "midpoint_replication/fields"
+    )
+    cfg = read(a.fields / "protocol.json")
+    if (
+        cfg["config"] != digest(a.config)
+        or len(set(cfg["cases"])) != 4
+        or cfg["ratios"] != [1.05, 1.1, 1.15]
+    ):
+        raise ValueError("Different roster or simulation configuration")
+    a.res = yaml.safe_load(a.config.read_text())["sim"]["config"]["resolution_scale"]
+    bank = table(a.reports / f"cap_site_bank_{a.cohort}.csv")
+    result = []
+    for rank, gid in enumerate(cfg["cases"], 1):
+        with TemporaryDirectory(dir=a.output.parent) as td:
+            result.extend(
+                evaluate(
+                    a, gid, [r for r in bank if int(r["rank"]) == rank], rank, Path(td)
+                )
+            )
+    if len(result) != 20:
+        raise ValueError("Incomplete released comparison")
+    with a.output.open("x", newline="") as f:
+        w = csv.DictWriter(f, result[0])
+        w.writeheader()
+        w.writerows(result)

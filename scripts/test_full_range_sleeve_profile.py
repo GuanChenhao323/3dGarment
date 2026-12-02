@@ -65,6 +65,7 @@ def extend(a, observations, outputs, work, gid):
             path, work / f"panel_{r}", gid.split("__")[-1], a.res, SITES
         )
     profiles = {r: [] for r in nodes}
+    flat = {r: [] for r in nodes}
     for site in SITES:
         group = [x for x in observations if float(x["site"]) == site]
         if len(group) != 6:
@@ -86,9 +87,11 @@ def extend(a, observations, outputs, work, gid):
                     "Endpoint offset does not reproduce the archived calibration"
                 )
             profiles[r].append(float(anchor[f"draped_{i}"]))
+            flat[r].append(float(anchor[f"flat_{i}"]))
         for r in refs:
+            flat[r].append(refs[r][site])
             profiles[r].append(refs[r][site] + diff[0] + slope * (r - RATIOS[0]))
-    return nodes, [profiles[r] for r in nodes]
+    return nodes, [profiles[r] for r in nodes], [flat[r] for r in nodes]
 
 
 def score(a, rank, gid, observations, controls):
@@ -96,7 +99,7 @@ def score(a, rank, gid, observations, controls):
     outputs, _ = file_functions(a, gid)
     grade = contour_grader(outputs, gid, folder)
     with TemporaryDirectory(dir=a.output.parent) as td:
-        nodes, profiles = extend(a, observations, outputs, Path(td), gid)
+        nodes, profiles, _ = extend(a, observations, outputs, Path(td), gid)
     for truth in (1.05, 1.1, 1.15):
         for repeat in (0, 1):
             group = {
