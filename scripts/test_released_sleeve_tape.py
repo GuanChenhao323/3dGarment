@@ -20,8 +20,9 @@ from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
 from score_released_routed_seams import release_curves
-from sewable.core.pattern import load_garmentcode
 from test_draped_underarm_tape import infer, locate, outer_key, underarm_key
+
+from sewable.core.pattern import load_garmentcode
 
 
 def fit_biases(scores):
