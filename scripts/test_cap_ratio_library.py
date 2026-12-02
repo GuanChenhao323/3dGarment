@@ -85,23 +85,29 @@ def repeat_choices(x, first, other):
         yield name + "_cross", unique_min(score)
 
 
+def interval_choices(x, a, b, ratios):
+    """Minimize mean-field and cross-repeat residuals over physical knot intervals."""
+    means = [(r, (a[r] + b[r]) / 2) for r in ratios]
+    yield "mean", segment_choice(x, means)
+    costs = {r: float(np.mean((x - a[r]) * (x - b[r]))) for r in ratios}
+    for start, end in itertools.pairwise(ratios):
+        da, db = a[end] - a[start], b[end] - b[start]
+        curvature = da @ db
+        if curvature <= 0:
+            continue
+        t = ((x - a[start]) @ db + (x - b[start]) @ da) / (2 * curvature)
+        if 0 < t < 1:
+            cost = np.mean((x - a[start] - t * da) * (x - b[start] - t * db))
+            costs[float(start + t * (end - start))] = float(cost)
+    yield "cross", unique_min(costs)
+
+
 def continuous_repeat_choices(x, first, other):
-    """Minimize mean-field or cross-repeat residual over each physical knot interval."""
     for label, ratios in (("linear", (1.0, 1.2)), ("piecewise", (1.0, 1.1, 1.2))):
-        a, b = first["three"], other["three"]
-        means = [(r, (a[r] + b[r]) / 2) for r in ratios]
-        yield "continuous_" + label + "_mean", segment_choice(x, means)
-        costs = {r: float(np.mean((x - a[r]) * (x - b[r]))) for r in ratios}
-        for start, end in itertools.pairwise(ratios):
-            da, db = a[end] - a[start], b[end] - b[start]
-            curvature = da @ db
-            if curvature <= 0:
-                continue
-            t = ((x - a[start]) @ db + (x - b[start]) @ da) / (2 * curvature)
-            if 0 < t < 1:
-                cost = np.mean((x - a[start] - t * da) * (x - b[start] - t * db))
-                costs[float(start + t * (end - start))] = float(cost)
-        yield "continuous_" + label + "_cross", unique_min(costs)
+        for score, choice in interval_choices(
+            x, first["three"], other["three"], ratios
+        ):
+            yield "continuous_" + label + "_" + score, choice
 
 
 def generated_choices(x, lo, mid, hi, frozen=None):
