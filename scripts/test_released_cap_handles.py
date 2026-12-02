@@ -11,23 +11,9 @@ from estimate_cap_fullness_from_surface import native_spec
 from export_repair_spec import native_edges
 from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
+from restore_marked_sleeve_curves import cap_refs as caps
 
 from sewable.core.pattern import load_garmentcode
-
-
-def caps(p):
-    found = {}
-    for stitch in p.stitches:
-        for s, t in ((stitch.a, stitch.b), (stitch.b, stitch.a)):
-            for side in ("left", "right"):
-                for half in ("f", "b"):
-                    if (s[0], t[0]) == (f"{side}_sleeve_{half}", f"{side}_{half}torso"):
-                        if s[0] in found or p.edge(s).kind != "cubic":
-                            raise ValueError("Expected a single cubic sleeve cap")
-                        found[s[0]] = s
-    if len(found) != 4:
-        raise ValueError("Missing cap")
-    return found
 
 
 def frame(e):
