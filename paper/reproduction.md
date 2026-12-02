@@ -828,3 +828,5 @@ In the same one-thread Mesa environment as the front-depth endpoint study, run `
 The file editor also accepts `--target-fullness R --garmentcode-bounds` for an absolute repair relative to the torso openings. Add `--plain-reach-mm N` when a rounded right-front plain-reference dimension is available. Apply `--factor 1.1` in a second invocation to the saved repair. All off-grid tests with supplied coefficients use the same file interface.
 
 For the two new off-grid targets per pilot design, run the same front-depth command with `--off-grid PILOT_OUTPUT_DIR`. It verifies each native cut and solver stamp, and counts missing target surfaces as failed observations.
+
+For the exploratory calibration transfer run `scripts/check_front_fullness_calibration.py INDEPENDENT_ACTION12 DATA reports/cap_front_vs_full_paired.csv OUT.csv`. The common affine fit uses the first four designs only. Same-design endpoint calibration uses the observed estimates on the opposite cold start of separately labelled native endpoint drapes.
