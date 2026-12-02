@@ -86,6 +86,13 @@ def plain_reference_interval(raw, caps, arm, reach_mm):
     """A right-front dimension rounded to millimetres bounds a latent sleeve length."""
     if not isinstance(reach_mm, int) or reach_mm < 50:
         raise ValueError("Expected a right-front plain sleeve dimension of at least 50 whole millimetres")
+    return plain_range_interval(raw, caps, arm, max(50., reach_mm - .5), reach_mm + .5)
+
+
+def plain_range_interval(raw, caps, arm, lower_mm, upper_mm):
+    """Map an interval of plain-reference reaches to native sleeve-length bounds."""
+    if not (np.isfinite(lower_mm) and np.isfinite(upper_mm) and 50 <= lower_mm <= upper_mm):
+        raise ValueError("Invalid plain-reference reach interval")
     torso = {t[0] for s,t in caps}
     name = "right_sleeve_f"
     if name not in {s[0] for s,t in caps}:
@@ -100,8 +107,8 @@ def plain_reference_interval(raw, caps, arm, reach_mm):
     span = fit["span"] * plain_length / length
     if span >= arm:
         return None
-    low = 0. if reach_mm == 50 else (reach_mm - .5 + fit["allowance"]) / (arm - span)
-    high = (reach_mm + .5 + fit["allowance"]) / (arm - span)
+    low = 0. if lower_mm == 50 else (lower_mm + fit["allowance"]) / (arm - span)
+    high = (upper_mm + fit["allowance"]) / (arm - span)
     return low, high
 
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from edit_matched_cap_intents import read
 from export_repair_spec import native_edges
-from fit_whole_sleeve_opening import plain_reference_interval, whole_openings
+from fit_whole_sleeve_opening import plain_range_interval, plain_reference_interval, whole_openings
 from probe_program_cap_ambiguity import canonical
 from resolve_sleeve_from_drape import cad_outputs
 from transfer_sleeve_witnesses import cap_edges
@@ -24,11 +24,14 @@ def edit_file(
     absolute=False,
     program_bounds=False,
     plain_reach_mm=None,
+    plain_reach_range_mm=None,
 ):
     if not all(math.isfinite(x) and x > 0 for x in (arm_mm, factor)):
         raise ValueError("Expected positive finite arm length and edit factor")
     src = read(repaired)
-    if plain_reach_mm is not None and not program_bounds:
+    if plain_reach_mm is not None and plain_reach_range_mm is not None:
+        raise ValueError("Supply one plain-reach observation")
+    if (plain_reach_mm is not None or plain_reach_range_mm is not None) and not program_bounds:
         raise ValueError("A plain reference reach requires GarmentCode sleeve bounds")
     details = {}
     if absolute or factor != 1:
@@ -38,11 +41,11 @@ def edit_file(
             raise ValueError("Expected four sleeve-cap interfaces")
         repair, edited = cad_outputs(src, arm_mm, not absolute, factor, "native")
         fallback = repair if absolute and factor == 1 else edited
-        evidence = (
-            None
-            if plain_reach_mm is None
-            else plain_reference_interval(raw, caps, arm_mm, plain_reach_mm)
-        )
+        evidence = None
+        if plain_reach_range_mm is not None:
+            evidence = plain_range_interval(raw, caps, arm_mm, *plain_reach_range_mm)
+        elif plain_reach_mm is not None:
+            evidence = plain_reference_interval(raw, caps, arm_mm, plain_reach_mm)
         cut, details = whole_openings(
             raw,
             load_garmentcode(fallback),
@@ -84,6 +87,8 @@ if __name__ == "__main__":
         type=int,
         help="Rounded right-front longitudinal reach in the plain reference",
     )
+    p.add_argument("--plain-reach-range-mm", type=float, nargs=2, metavar=("LOW", "HIGH"),
+                   help="Inclusive bounds on the right-front reach in the plain reference")
     a = p.parse_args()
     absolute = a.target_fullness is not None
     edit_file(
@@ -94,4 +99,5 @@ if __name__ == "__main__":
         absolute=absolute,
         program_bounds=a.garmentcode_bounds,
         plain_reach_mm=a.plain_reach_mm,
+        plain_reach_range_mm=a.plain_reach_range_mm,
     )
