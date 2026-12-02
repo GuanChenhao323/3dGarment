@@ -102,11 +102,17 @@ To account for drape variation without simulating each test garment, we estimate
 
 On a further 24 disjoint official-test designs, diagonal weighting reduced median fullness error from 0.0108 to 0.0086 and passed twelve subsequent edits versus ten for two widths. Joint repair-and-edit passes fell from six to five. The joint advantage on the first twelve did not replicate.
 
+On the same 24 garments we compared the decision to repair with keeping the received cut. For released, intact redrafted, equalized and excess-fullness receipts respectively, keeping passed both tasks on 11, 13, 0 and 1 designs. The width estimate with a 3\,mm keep threshold passed on 4, 6, 5 and 5. The rule recovered some deliberately damaged cuts while sacrificing more successes on intact ones.
+
 Even supplying the intended fullness left a genuine ambiguity. On one test design, two legal sleeve lengths gave identical incoming patterns when both sleeves were set to 1.20. Redrafting a plain calibration sleeve would give longitudinal reaches of 52 and 60\,mm, respectively. Both therefore answer no when asked whether the plain sleeve reaches the 50\,mm floor. The intended repaired outlines differed by at least 7.95\,mm. A receiver given the incoming cut and that answer must exceed the 3\,mm repair tolerance for at least one history.
 
 Asking instead which half of the feasible plain-reach interval contains the source's calibration response costs the same one bit. On six controlled lengths of this design, it passed all six repairs and subsequent edits. The floor question passed three.
 
 On a finer grid with 52 identical native receipts, one comparison passed 49 joint tasks and two comparisons passed 52.
+
+Choosing the single question around the midpoint of the widest requested repair interval raised the count to 51 of 52. The remaining repair exceeded tolerance by 0.073\,mm. On twelve official-test designs, three legal settings per design produced identical received papers. In two designs, the extreme target outlines were more than 6\,mm apart. These are constructed histories; their counts measure ambiguity under intervention.
+
+On the 52 and 60\,mm pair, the initial assembled distal sleeve curves were 23.94 and 16.15\,mm from their respective targets when a one-bit repair inherited the received pose. Translating each sleeve and cuff together to restore the cap attachment and the direction of its spacing reduced these distances to 2.01 and 0.31\,mm. With the same placement update but no source answer, the distances were 5.13 and 2.68\,mm. The metric averages four distal curves in the body frame before cloth simulation.
 
 \section{When the pristine garments coincide}
 Let $L$ be the developed sleeve opening, $W$ the avatar wrist circumference and $r$ the authored top gathering factor. In the GarmentCode cuff family the pattern has circumference $C=\max(W,L/r)$. When the wrist floor is active, an interval of $r$ values yields the same paper. On one intact sleeve the program declares $2.681$ and the measured ratio is $2.361$. Treating the nominal relation as a rigid constraint would flag all four valid joins. Conversely, recovering the realized ratio from a perfect scan leaves the nominal setting unknown.

@@ -1,0 +1,18 @@
+[
+  {
+    "method": "two",
+    "truth": 1.6550617359277644,
+    "choice": 1.712776580282781,
+    "repair": 0,
+    "edit": 0,
+    "joint": 0
+  },
+  {
+    "method": "three",
+    "truth": 1.6550617359277644,
+    "choice": 1.6746938060853425,
+    "repair": 0,
+    "edit": 0,
+    "joint": 0
+  }
+]
