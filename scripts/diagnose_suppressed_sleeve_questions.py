@@ -76,12 +76,30 @@ def run(a):
                     ("prior", {}),
                     ("forced_mm", dict(plain_reach_mm=round(obs))),
                     ("forced_exact", dict(plain_reach_range_mm=(obs, obs))),
+                    (
+                        "projected_mm",
+                        dict(plain_reach_mm=round(obs), project_evidence=True),
+                    ),
+                    (
+                        "projected_exact",
+                        dict(plain_reach_range_mm=(obs, obs), project_evidence=True),
+                    ),
+                    ("native_first", {}),
                 ):
                     cut = work / f"{i}_{policy}.json"
                     nxt = work / f"{i}_{policy}_edit.json"
-                    edit_file(
-                        source, cut, arm, q, absolute=True, program_bounds=True, **kw
-                    )
+                    if policy == "native_first":
+                        cut.write_text(json.dumps(draft(q)))
+                    else:
+                        edit_file(
+                            source,
+                            cut,
+                            arm,
+                            q,
+                            absolute=True,
+                            program_bounds=True,
+                            **kw,
+                        )
                     edit_file(cut, nxt, arm, 1.1)
                     for task, path, target in zip(
                         ("repair", "edit"), (cut, nxt), targets, strict=True

@@ -25,6 +25,7 @@ def edit_file(
     program_bounds=False,
     plain_reach_mm=None,
     plain_reach_range_mm=None,
+    project_evidence=False,
 ):
     if not all(math.isfinite(x) and x > 0 for x in (arm_mm, factor)):
         raise ValueError("Expected positive finite arm length and edit factor")
@@ -55,6 +56,7 @@ def edit_file(
             factor=factor,
             program_bounds=program_bounds,
             length_evidence=evidence,
+            project_evidence=project_evidence,
         )
         src = native_edges(fallback, cut)[0]
     encoded = json.dumps(src, sort_keys=True, allow_nan=False).encode()
@@ -89,6 +91,8 @@ if __name__ == "__main__":
     )
     p.add_argument("--plain-reach-range-mm", type=float, nargs=2, metavar=("LOW", "HIGH"),
                    help="Inclusive bounds on the right-front reach in the plain reference")
+    p.add_argument("--project-evidence", action="store_true",
+                   help="Project conflicting length evidence onto the feasible sleeve interval")
     a = p.parse_args()
     absolute = a.target_fullness is not None
     edit_file(
@@ -100,4 +104,5 @@ if __name__ == "__main__":
         program_bounds=a.garmentcode_bounds,
         plain_reach_mm=a.plain_reach_mm,
         plain_reach_range_mm=a.plain_reach_range_mm,
+        project_evidence=a.project_evidence,
     )

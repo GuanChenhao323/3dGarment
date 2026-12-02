@@ -113,7 +113,7 @@ def plain_range_interval(raw, caps, arm, lower_mm, upper_mm):
 
 
 def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False, primary_only=False,
-                   length_evidence=None, program_bounds=False):
+                   length_evidence=None, program_bounds=False, project_evidence=False):
     """Use unchanged paper and stitch topology. Fall back per unsupported panel."""
     torso = {t[0] for s,t in caps}
     fits = {s[0]:opening(raw,s[0],torso,arm) for s,t in caps}
@@ -150,6 +150,10 @@ def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floo
                     lo, hi = max(low,length_evidence[0]), min(high,length_evidence[1])
                     if lo <= hi:
                         low, high = lo, hi
+                    elif project_evidence:
+                        # An inconsistent source interval still selects the nearest feasible endpoint.
+                        endpoint = high if length_evidence[0] > high else low
+                        low = high = endpoint
         lower,upper = sorted(max(50.,v*available-fit["allowance"]) for v in (low,high))
         reach = lower if keep_floor and fit["clamped"] else (lower+upper)/2
         near,top = fit["near"],fit["top"]
