@@ -1,0 +1,22 @@
+{
+  "roster": 500,
+  "excluded": {
+    "pert_no_four_caps": 346,
+    "sparse_no_four_caps": 346
+  },
+  "sources": {
+    "clean": {
+      "protocol": "8628581432877041756c29a492d2311dd2bb819ab82ec8970d06858789f5a0d9",
+      "predictions": "f567b08917e1e85c052bc3d3618c57d013be54cddcf472293139448f927a84e7"
+    },
+    "pert": {
+      "protocol": "59a2c4391c980d1f69d3cdb93cabf15c53654b6d0903b4f86d2d922c425fd850",
+      "predictions": "63bb7b0d84829d313b632eef948d2373a3e96bd5ed1c8837242e8502448bc64b"
+    },
+    "sparse": {
+      "protocol": "ec1425e317f22eec6f3d2493f5352f33466d5a79d10f2610177f07103f1ed877",
+      "predictions": "4bbadc9d49e5ee0650f19feb33537f9acb93f2b8af4765146a1ab16554e5ca93"
+    }
+  },
+  "rows": 616
+}

@@ -106,7 +106,7 @@ def predictor(a, proto):
     return {r["id"]: r["text"] for r in pred}
 
 
-def case(a, record, casekey, queries, pred, tmp):
+def case(a, record, casekey, queries, pred, tmp, *, views=None):
     gid, block, rank = (record[k] for k in ("gid", "block", "rank"))
     folder = a.dataset.joinpath(*gid.split("__"))
     if a.cohort == "eight":
@@ -161,9 +161,11 @@ def case(a, record, casekey, queries, pred, tmp):
     weights = [roles["received"][h]["torso_mm"] for h in ("f", "b")]
     if any(w <= 0 for w in weights):
         raise ValueError("Invalid received seam weights")
-    for view in (
-        ("received", "archived", "redraft") if pred is not None else ("archived",)
-    ):
+    if views is None:
+        views = (
+            ("received", "archived", "redraft") if pred is not None else ("archived",)
+        )
+    for view in views:
         key = f"{casekey}_{view}"
         text = (
             pred[key]
