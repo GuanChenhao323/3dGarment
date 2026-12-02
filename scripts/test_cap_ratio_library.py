@@ -160,7 +160,12 @@ def run(a):
                 )
             for (truth, i), x in values.items():
                 if a.repeat_scores:
-                    choices = repeat_choices(x, *libraries)
+                    scorer = (
+                        continuous_repeat_choices
+                        if a.repeat_scores == "continuous"
+                        else repeat_choices
+                    )
+                    choices = scorer(x, *libraries)
                 elif a.executable_midpoints:
                     key = f"{truth:.2f}/{i}/{library}"
                     choices = generated_choices(
@@ -192,7 +197,12 @@ if __name__ == "__main__":
         p.add_argument(k, type=Path)
     p.add_argument("--executable-midpoints", type=Path)
     p.add_argument("--replication", action="store_true")
-    p.add_argument("--repeat-scores", action="store_true")
+    p.add_argument(
+        "--repeat-scores",
+        nargs="?",
+        const="discrete",
+        choices=("discrete", "continuous"),
+    )
     a = p.parse_args()
     if a.repeat_scores and not a.executable_midpoints:
         p.error("--repeat-scores requires --executable-midpoints")
