@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import yaml
+from bound_pattern_contour_distance import contour_bounds
 from check_cap_reach_on_repair import score
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
@@ -16,6 +17,7 @@ from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from probe_cap_anchor_ambiguity import max_difference
 from restore_marked_sleeve_curves import cap_refs, restore, station_parameter
+from test_three_sleeve_actions import measure
 
 from sewable.core.geometry import polygon_self_intersections
 from sewable.core.pattern import load_garmentcode
@@ -83,7 +85,15 @@ def crosses(pattern, name):
 
 
 def evaluate(
-    source, actual, continuation, arm, parent, arc=False, audit=False, profile=None
+    source,
+    actual,
+    continuation,
+    arm,
+    parent,
+    arc=False,
+    audit=False,
+    profile=None,
+    spatial=False,
 ):
     raw = load_garmentcode(source)
     refs = cap_refs(raw)
@@ -160,6 +170,22 @@ def evaluate(
                     target_disagreement_mm=max_difference(ref, continuation),
                     native_profile_identity_mm=identity,
                 )
+        if spatial:
+            first_bound = contour_bounds(out, actual)
+            first_ok = (
+                first_bound["within"] and measure(saved, actual, 1.0)["cap_and_joins"]
+            )
+            row.update({f"repair_contour_{k}": v for k, v in first_bound.items()})
+            row["spatial_repair"] = int(first_ok)
+            if arm is not None:
+                edit_bound = contour_bounds(load_garmentcode(edit), continuation)
+                edit_ok = (
+                    edit_bound["within"]
+                    and measure(edit, continuation, 1.0)["cap_and_joins"]
+                )
+                row.update({f"edit_contour_{k}": v for k, v in edit_bound.items()})
+                row["spatial_edit"] = int(edit_ok)
+                row["spatial_joint"] = int(first_ok and edit_ok)
         yield row
 
 
@@ -193,6 +219,7 @@ def run(a):
                     parent,
                     a.arc_stations,
                     a.compare_edited_profiles,
+                    spatial=a.spatial_contours,
                 ):
                     yield {"rank": rank, "decision": "held_out_native", **r}
                 continue
@@ -238,6 +265,7 @@ def run(a):
                     a.arc_stations,
                     a.compare_edited_profiles,
                     profile,
+                    a.spatial_contours,
                 ):
                     if r["method"] == "original":
                         expected = row[
@@ -258,6 +286,7 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--arc-stations", action="store_true")
     p.add_argument("--compare-edited-profiles", action="store_true")
+    p.add_argument("--spatial-contours", action="store_true")
     a = p.parse_args()
     rows = list(run(a))
     if len(rows) != 160:
