@@ -115,6 +115,10 @@ def observed_lines(tmp, folder, sid, actual, fractions):
     )
     mesh = BoxMesh(str(path), config["sim"]["config"]["resolution_scale"])
     mesh.load()
+    return marks_on_mesh(mesh, actual, release_surface(folder, sid), fractions)
+
+
+def marks_on_mesh(mesh, actual, surface, fractions):
     panel = mesh.panels[PANEL]
     xy = np.asarray(panel.panel_vertices) * 10
     ends = [[e.vertex_range[0], e.vertex_range[-1]] for e in panel.edges]
@@ -128,7 +132,7 @@ def observed_lines(tmp, folder, sid, actual, fractions):
         for i in range(len(xy))
     ]
     box = np.asarray(mesh.vertices)[ids] * 10
-    tree, final, arch_faces = release_surface(folder, sid)
+    tree, final, arch_faces = surface
     hits = tree.query_ball_point(box, 0.001)
     result = {}
     for fraction in fractions:
