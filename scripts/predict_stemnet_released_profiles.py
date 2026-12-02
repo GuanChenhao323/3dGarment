@@ -95,10 +95,70 @@ def case(a, gid, rank, cohort, manifest, model, params, normalizer):
         )
 
 
+def natural_blocks(a, model, params, normalizer):
+    split_path = (
+        a.dataset.parent
+        / "GarmentCodeData_v2_official_train_valid_test_data_split.json"
+    )
+    split = {k: set(v) for k, v in read(split_path).items()}
+    seen = set()
+    cases = {}
+    for file in ("cap_hem_sewn_holdout.csv", "cap_hem_sewn_original.csv"):
+        with (a.natural_reports / file).open(newline="") as f:
+            for row in csv.DictReader(f):
+                if row["method"] == "none":
+                    cases.setdefault(row["block"], []).append(
+                        (int(row["rank"]), float(row["truth"]))
+                    )
+    if sum(map(len, cases.values())) != 43 or len(cases) != 8:
+        raise ValueError("Unexpected natural cohort")
+    for block, targets in cases.items():
+        reg = read(a.root / (block + "_prior128") / "registration.json")
+        out = a.out / (block + ".csv")
+        rows = []
+        for rank, truth in targets:
+            gid = reg["cases"][rank - 1]
+            sid = gid.split("__")[-1]
+            member = [k for k, v in split.items() if gid.replace("__", "/") in v]
+            if gid in seen or len(member) != 1:
+                raise ValueError("Duplicate garment or unknown official split")
+            seen.add(gid)
+            dest = a.out / sid
+            dest.mkdir(exist_ok=True)
+            mesh = a.dataset.joinpath(*gid.split("__")) / (sid + "_sim.ply")
+            for j in (0, 1):
+                k = f"released{j}"
+                pred = infer(
+                    dest / (k + ".json"), mesh, gid + "/" + k, model, params, normalizer
+                )
+                v = factor(pred)
+                rows.append(
+                    dict(
+                        block=block,
+                        rank=rank,
+                        sample=j,
+                        split=member[0],
+                        visible=int(v is not None),
+                        direct=v,
+                        bounded=max(1, min(1.2, v)) if v is not None else None,
+                    )
+                )
+        if not out.exists():
+            with out.open("x", newline="") as f:
+                w = csv.DictWriter(f, rows[0])
+                w.writeheader()
+                w.writerows(rows)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "dataset", "source", "weights", "body", "out"):
         p.add_argument(k, type=lambda s: Path(s).resolve())
+    p.add_argument(
+        "--natural-reports",
+        type=lambda s: Path(s).resolve(),
+        help="Use the disjoint registered set of 43 published targets",
+    )
     a = p.parse_args()
     a.out.mkdir(exist_ok=True)
     original = read(a.root / "stemnet_0" / "protocol.json")
@@ -117,10 +177,14 @@ if __name__ == "__main__":
             script=digest(Path(__file__)),
             encoder=digest(Path(__file__).with_name("test_stemnet_cap_drapes.py")),
             threads=1,
+            study="natural" if a.natural_reports else "endpoint",
         ),
     )
     torch.set_num_threads(1)
     model, params, normalizer = model_context(a, device="cpu")
+    if a.natural_reports:
+        natural_blocks(a, model, params, normalizer)
+        raise SystemExit(0)
     views = read(a.root / "images" / "summary.json")
     for cohort, group in (
         ("replication", "midpoint_replication/fields"),
