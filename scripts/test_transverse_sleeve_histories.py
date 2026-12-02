@@ -44,7 +44,19 @@ def run(a):
     resolution = yaml.safe_load(a.config.read_text())["sim"]["config"][
         "resolution_scale"
     ]
-    for rank, gid in enumerate(protocol["cases"], 1):
+    cases = protocol["cases"]
+    if a.remaining:
+        first = read(a.root / "field_interior_replay/protocol.json")
+        if (
+            first["images"] != protocol["images"]
+            or first["config"] != protocol["config"]
+            or set(first["cases"]) & set(cases)
+        ):
+            raise ValueError("Overlapping or changed earlier cohorts")
+        cases = sorted(set(views) - set(first["cases"]) - set(cases))
+        if len(cases) != 4:
+            raise ValueError("Expected four untouched paired garments")
+    for rank, gid in enumerate(cases, 1):
         yield from design(a, rank, gid, views[gid]["renders"], resolution)
 
 
@@ -169,6 +181,7 @@ if __name__ == "__main__":
     for name in ("root", "dataset", "config", "output"):
         p.add_argument(name, type=Path)
     p.add_argument("--segmented-surface", action="store_true")
+    p.add_argument("--remaining", action="store_true")
     a = p.parse_args()
     rows = list(run(a))
     if len(rows) != 96:
