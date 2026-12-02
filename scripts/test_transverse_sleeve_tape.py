@@ -28,6 +28,7 @@ from test_three_sleeve_actions import measure
 
 from sewable.core.pattern import load_garmentcode
 
+
 def stations(xy, ends, cap, fraction):
     marks = []
     for i in ((cap - 1) % len(ends), (cap + 1) % len(ends)):
@@ -223,7 +224,7 @@ def marks_on_mesh(mesh, actual, surface, fractions, segmented=False):
     return result
 
 
-def released_task(gid, folder, truth, tmp):
+def released_task(gid, folder, truth, tmp, *, program_bounds=False):
     sid = folder.name
     actual = load_garmentcode(read(folder / (sid + "_specification.json")))
     goal = load_garmentcode(native_spec(gid, folder, 1.1 * truth))
@@ -241,7 +242,7 @@ def released_task(gid, folder, truth, tmp):
         if val == 1.2:
             return receipt
         f = tmp / ("repair_" + float(val).hex() + ".json")
-        edit_file(receipt, f, arm, val, absolute=True)
+        edit_file(receipt, f, arm, val, absolute=True, program_bounds=program_bounds)
         return f
 
     @lru_cache(None)
