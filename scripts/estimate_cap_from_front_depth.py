@@ -69,6 +69,13 @@ def between_levels(a, gid):
             yield ratio, i, mesh
 
 
+def select_on_pixels(x, fields, mask):
+    if not mask.any():
+        return None
+    masked = [{r: v[mask] for r, v in rep.items()} for rep in fields]
+    return dict(interval_choices(x[mask], *masked, (1.0, 1.2)))["cross"]
+
+
 def reliability_choices(x, fields, left):
     """Estimate from all sleeve pixels and compare support in the two image halves."""
     empty = {"left": None, "right": None, "side_gap": None, "relative_residual": None}
@@ -85,14 +92,8 @@ def reliability_choices(x, fields, left):
         z = scale * x
         reps = [{r: scale * v for r, v in rep.items()} for rep in fields]
 
-        def choose(mask):
-            if not mask.any():
-                return None
-            f = [{r: v[mask] for r, v in rep.items()} for rep in reps]
-            return dict(interval_choices(z[mask], *f, (lo, hi)))["cross"]
-
-        selected = choose(np.ones(len(x), dtype=bool))
-        sides = [choose(s) for s in (left, ~left)]
+        selected = select_on_pixels(z, reps, np.ones(len(x), dtype=bool))
+        sides = [select_on_pixels(z, reps, s) for s in (left, ~left)]
         info = dict(empty, left=sides[0], right=sides[1])
         if None not in sides:
             info["side_gap"] = abs(sides[0] - sides[1])
