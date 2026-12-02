@@ -18,6 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("spec", "out", "config", "texture"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--cpu", action="store_true", help="Use the native Warp CPU backend for a separate numerical control")
     parser.add_argument("--body", default="mean_all")
     parser.add_argument("--body-collider", type=Path)
     parser.add_argument("--body-measurements", type=Path)
@@ -98,7 +99,7 @@ def main():
         warm = mesh.verify(args.source_drape.parent / (sid + "_boxmesh.obj"), args.source_drape)
     mesh.serialize(paths, store_panels=False, uv_config=uv)
     wp.init()
-    wp.set_device("cuda:0")
+    wp.set_device("cpu" if args.cpu else "cuda:0")
     cfg = SimConfig(config["sim"]["config"])
     if args.continue_drape:
         cfg.zero_gravity_steps = 0
@@ -125,6 +126,8 @@ def main():
         "body_collisions": int(garment.count_body_intersections()),
         "final_mesh": str(paths.g_sim),
     }
+    if args.cpu:
+        report["backend"] = "cpu"
     if args.registration:
         report["registration_sha256"] = hashlib.sha256(raw_marks).hexdigest()
     if args.body_collider:
