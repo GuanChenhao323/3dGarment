@@ -108,14 +108,25 @@ def main():
         cfg.enable_attachment_constraint = False
         cfg.enable_body_smoothing = False
         cfg.min_sim_steps = 120
+    cloth_type = Cloth
+    if args.cpu:
+        cfg.max_sim_time = max(3600, cfg.max_sim_time)
+
+        class CpuCloth(Cloth):
+            def run_frame(self):
+                # On CPU, Warp exposes the mutable solver buffer directly to NumPy.
+                self.current_verts = self.current_verts.copy()
+                super().run_frame()
+
+        cloth_type = CpuCloth
     start = time.monotonic()
     metric_record = None
     if args.invalid_face_metric:
         from native_face_rest_metrics import use_material_metric
         with use_material_metric(mesh, args.invalid_face_metric) as metric_record:
-            garment = Cloth(sid, cfg, paths, caching=False)
+            garment = cloth_type(sid, cfg, paths, caching=False)
     else:
-        garment = Cloth(sid, cfg, paths, caching=False)
+        garment = cloth_type(sid, cfg, paths, caching=False)
     if args.continue_drape:
         initialize(garment, warm)
     sim_frame_sequence(garment, cfg, store_usd=False, verbose=False)
@@ -129,7 +140,12 @@ def main():
         "final_mesh": str(paths.g_sim),
     }
     if args.cpu:
-        report["backend"] = "cpu"
+        import numpy as np
+
+        if np.shares_memory(garment.current_verts, garment.last_verts):
+            raise RuntimeError("Convergence check used an aliased previous CPU frame")
+        report.update(backend="cpu", independent_previous_frame=True, wall_clock_cap_s=cfg.max_sim_time,
+                      moving_vertices=int(garment.is_static()[1]), particles=len(garment.current_verts))
     if args.registration:
         report["registration_sha256"] = hashlib.sha256(raw_marks).hexdigest()
     if args.body_collider:

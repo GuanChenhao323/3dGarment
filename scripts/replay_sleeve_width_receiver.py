@@ -15,6 +15,7 @@ from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
 from measure_front_edit_disagreement import file_functions
+from receive_sleeve_width import reading_radius
 from resolve_plain_sleeve_reach import bounds_score, table
 from score_released_routed_seams import curve_distance
 from sewable.core.pattern import load_garmentcode
@@ -105,6 +106,11 @@ def garment(a, gid, rows, tmp):
                 stage=stage,
                 reading_mm=reading,
                 margin_mm=info["distance_to_decision_boundary_mm"],
+                raw_radius_mm=reading_radius(
+                    float(r["measured_mm"]),
+                    info["plain_candidate_mm"],
+                    info["gather_candidate_mm"],
+                ),
                 contour_upper_mm=score[0],
                 cap_error_mm=score[1],
                 lost_joins=score[2],

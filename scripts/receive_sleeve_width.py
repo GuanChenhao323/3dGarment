@@ -27,6 +27,20 @@ def choose(measure_mm, plain_mm, gather_mm):
     return reading, ratio, margin
 
 
+def reading_radius(measure_mm, plain_mm, gather_mm):
+    """Distance in raw mm to the closest input where the emitted choice can change."""
+    _, ratio, _ = choose(measure_mm, plain_mm, gather_mm)
+    if ratio is None:
+        return 0.0
+    midpoint = (plain_mm + gather_mm) / 2
+    nearest_grid = 5 * round(midpoint / 5)
+    if abs(midpoint - nearest_grid) < 1e-9:
+        # A whole ruler bin maps to a tie. Distance to its closest endpoint.
+        return max(0.0, abs(measure_mm - nearest_grid) - 2.5)
+    boundary = 5 * (math.floor(midpoint / 5) + 0.5)
+    return abs(measure_mm - boundary)
+
+
 def receive(incoming, output, arm_mm, measure_mm, config):
     if output.exists():
         raise FileExistsError(output)
@@ -55,6 +69,7 @@ def receive(incoming, output, arm_mm, measure_mm, config):
         plain_candidate_mm=plain,
         gather_candidate_mm=gather,
         distance_to_decision_boundary_mm=margin,
+        raw_reading_radius_mm=reading_radius(measure_mm, plain, gather),
         output=str(output) if ratio is not None else None,
     )
 
