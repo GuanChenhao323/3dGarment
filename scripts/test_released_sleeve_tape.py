@@ -47,6 +47,34 @@ def fit_biases(scores):
     return result
 
 
+def paired_estimates(pairs, readings, selected):
+    single = infer(readings[selected], *pairs[selected])
+    result = dict(
+        single=single, least_squares=None, shared_offset=None, shared_scale=None
+    )
+    if None in readings.values():
+        return result
+    ends = np.array([pairs[k] for k in ("underarm", "outer")], dtype=float)
+    obs = np.array([readings[k] for k in ("underarm", "outer")], dtype=float)
+    delta = ends[:, 1] - ends[:, 0]
+    slope = delta @ delta
+    if slope > 1e-12:
+        result["least_squares"] = 1 + 0.2 * np.clip(
+            delta @ (obs - ends[:, 0]) / slope, 0, 1
+        )
+    result["shared_offset"] = infer(obs[0] - obs[1], *(ends[0] - ends[1]))
+    if min(*ends[1], obs[1]) <= 0:
+        return result
+    low, high = ends[0] / ends[1]
+    if abs(high - low) <= 1e-12:
+        return result
+    quotient = np.clip(obs[0] / obs[1], min(low, high), max(low, high))
+    # Both predicted lengths are affine in fullness; solve their ratio for fullness.
+    fraction = (quotient * ends[1, 0] - ends[0, 0]) / (delta[0] - quotient * delta[1])
+    result["shared_scale"] = 1 + 0.2 * np.clip(fraction, 0, 1)
+    return result
+
+
 def case(a, gid, folder, rank, truth, bias, tmp):
     sid = folder.name
     src = folder / (sid + "_specification.json")
@@ -98,7 +126,7 @@ def case(a, gid, folder, rank, truth, bias, tmp):
         cuts = [read(first), read(second)]
         g, h = (score(c, t) for c, t in zip(cuts, targets, strict=True))
         spatial = None
-        if a.audit_rounding:
+        if a.audit_rounding or a.paired_reference:
             spatial = int(
                 all(
                     measure(c, t, 1.0)["cap_and_joins"]
@@ -134,6 +162,36 @@ def case(a, gid, folder, rank, truth, bias, tmp):
             for s in roles
         }
         selected = max(roles, key=lambda s: abs(pairs[s][1] - pairs[s][0]))
+        if a.paired_reference:
+            for precision in ("5mm", "unrounded"):
+                readings = {s: v for s, (v, _) in measurements.items()}
+                if precision == "5mm":
+                    readings = {
+                        s: None if v is None else 5 * int(np.floor(v / 5 + 0.5))
+                        for s, v in readings.items()
+                    }
+                for decoder, val in paired_estimates(pairs, readings, selected).items():
+                    first, second, joint, spatial = grade(val)
+                    yield dict(
+                        rank=rank,
+                        ratio=truth,
+                        calibration=method,
+                        precision=precision,
+                        decoder=decoder,
+                        selected=selected,
+                        underarm_mm=readings["underarm"],
+                        outer_mm=readings["outer"],
+                        missing_underarm=measurements["underarm"][1],
+                        missing_outer=measurements["outer"][1],
+                        choice=val,
+                        repair_mm=first,
+                        edit_mm=second,
+                        joint=joint,
+                        spatial_joint=spatial,
+                        keep_spatial=grade(1.2)[3],
+                        supplied_spatial=grade(truth)[3],
+                    )
+            continue
         for seam, (length, reason) in measurements.items():
             reading = None if length is None else 5 * int(np.floor(length / 5 + 0.5))
             value = infer(reading, *pairs[seam])
@@ -206,6 +264,14 @@ def run(a):
     ):
         raise ValueError("Changed disjoint roster")
     bias = fit_biases(a.scores)
+    if a.paired_reference:
+        previous = read(a.paired_reference)
+        if (
+            registry["rank_range"] != [1281, 1408]
+            or previous["rank_range"] != [1153, 1280]
+            or set(previous["cases"]).intersection(unused)
+        ):
+            raise ValueError("Expected the next disjoint registered block")
     for rank, gid in enumerate(unused, 1):
         folder = a.dataset.joinpath(*gid.split("__"))
         sid = folder.name
@@ -232,9 +298,17 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--audit-rounding", action="store_true")
     p.add_argument("--decompose", action="store_true")
+    p.add_argument(
+        "--paired-reference",
+        type=Path,
+        help="Earlier registration, for the two-seam replication on the next block",
+    )
     a = p.parse_args()
     rows = list(run(a))
-    if len(rows) != 28:
+    if a.paired_reference:
+        if not rows or len(rows) != 16 * len({r["rank"] for r in rows}):
+            raise ValueError("Incomplete paired-seam design")
+    elif len(rows) != 28:
         raise ValueError("Expected seven natural coefficients")
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
