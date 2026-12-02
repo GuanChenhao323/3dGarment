@@ -10,13 +10,15 @@ from tempfile import TemporaryDirectory
 import yaml
 from certify_sleeve_width_rounding import noise_infimum, rounded
 from edit_matched_cap_intents import read
+from estimate_cap_fullness_from_surface import native_spec, registered_spec
+from test_released_sleeve_area import mesh_from
 from localize_sleeve_damage import digest
 from measure_front_edit_disagreement import file_functions
 from probe_program_cap_ambiguity import canonical
 from resolve_plain_sleeve_reach import table
 from sewable.core.pattern import load_garmentcode
 from sleeve_candidate_width import candidate_geodesics
-from test_transverse_sleeve_histories import contour_grader
+from test_transverse_sleeve_histories import contour_grader, draped_marks
 from transfer_sleeve_witnesses import cap_edges
 
 RATIOS = (1.05, 1.075, 1.10, 1.125, 1.15)
@@ -39,6 +41,60 @@ def score_sites(sites, refs, pairs):
         max(noise_infimum(refs[r][s], refs[t][s], 5) for s in sites) for r, t in pairs
     ]
     return min(margins), sum(v > 0 for v in margins), sum(margins) / len(margins)
+
+
+def target_observations(a, gid, folder, tmp, previous):
+    sid = folder.name
+    cfg = read(a.fields / "protocol.json")
+    for r in RATIOS:
+        has_drapes = r in cfg["ratios"]
+        if has_drapes:
+            parent = a.fields / "targets" / sid / f"{r:.2f}"
+            path = parent / (sid + "_specification.json")
+            pat = registered_spec(path, native_spec(gid, folder, r))
+        elif a.original:
+            path = tmp / ("native_" + str(r) + ".json")
+            pat = native_spec(gid, folder, r)
+            path.write_text(json.dumps(pat))
+        else:
+            parent = a.archive / sid / f"{r:.3f}"
+            path = parent / (sid + "_specification.json")
+        with TemporaryDirectory(dir=tmp) as work:
+            work = Path(work)
+            widths = candidate_geodesics(path, work / "flat", sid, a.res, SITES)
+            if previous and any(
+                abs(widths[s] - float(previous[r][k])) > 1e-6
+                for s, k in ((0.25, "quarter_mm"), (0.5, "half_mm"))
+            ):
+                raise ValueError("Flat target widths did not reproduce")
+            yield r, "flat", "", widths
+            if not a.original or not has_drapes:
+                continue
+            mesh = mesh_from(path, work / "draped", sid, a.res)
+            cut = load_garmentcode(pat)
+            for j in (0, 1):
+                trial = parent / str(j)
+                outcome = read(trial / "result.json")
+                if outcome["protocol"] != dict(
+                    id=gid,
+                    ratio=r,
+                    repeat=j,
+                    spec=digest(path),
+                    config=cfg["config"],
+                    texture=cfg["texture"],
+                ):
+                    raise ValueError("Different original target protocol")
+                values = dict.fromkeys(SITES)
+                if not outcome.get("failure"):
+                    final = Path(outcome["drape"]["final_mesh"])
+                    if (
+                        not final.resolve().is_relative_to(trial.resolve())
+                        or final.name != sid + "_sim.obj"
+                    ):
+                        raise ValueError("Unexpected original target surface")
+                    marks = draped_marks(mesh, cut, final, sid, SITES, True)
+                    values = {f: marks[f]["geo_surface"] for f in SITES}
+                yield r, "draped", j, values
 
 
 def design(a, rank, gid, previous):
@@ -74,20 +130,9 @@ def design(a, rank, gid, previous):
             )
             policies["fixed" + str(len(fixed))] = fixed
             policies["chosen" + str(len(fixed))] = sites
-        for j, r in enumerate(RATIOS):
-            parent = (
-                a.archive / sid / f"{r:.3f}"
-                if r in (1.075, 1.125)
-                else a.fields / "targets" / sid / f"{r:.2f}"
-            )
-            path = parent / (sid + "_specification.json")
-            with TemporaryDirectory(dir=tmp) as td2:
-                actual = candidate_geodesics(path, Path(td2) / "cut", sid, a.res, SITES)
-            if any(
-                abs(actual[s] - float(previous[r][k])) > 1e-6
-                for s, k in ((0.25, "quarter_mm"), (0.5, "half_mm"))
-            ):
-                raise ValueError("Flat target widths did not reproduce")
+        for r, surface, repeat, actual in target_observations(
+            a, gid, folder, tmp, previous
+        ):
             for policy, sites in policies.items():
                 reads = [
                     None if actual[s] is None else rounded(actual[s], 5) for s in sites
@@ -105,6 +150,8 @@ def design(a, rank, gid, previous):
                 yield dict(
                     rank=rank,
                     truth=r,
+                    surface=surface,
+                    repeat=repeat,
                     policy=policy,
                     sites="|".join(map(str, sites)),
                     readings_mm="|".join(map(str, reads)),
@@ -124,6 +171,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "dataset", "config", "archive", "control", "output"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--original",
+        action="store_true",
+        help="Test separately on four original garments with flat and draped reference observations",
+    )
     a = p.parse_args()
     a.fields = a.root / "midpoint_replication/fields"
     a.references = a.root / "references"
@@ -132,14 +184,25 @@ if __name__ == "__main__":
     ids = read(a.fields / "protocol.json")["cases"][:2]
     if cfg["cases"] != ids or cfg["configuration"] != digest(a.config):
         raise ValueError("Different between-grid roster")
-    control = table(a.control)
+    if a.original:
+        a.fields = a.root / "field_interior_replay"
+        reg = read(a.fields / "protocol.json")
+        if (
+            len(set(reg["cases"])) != 4
+            or set(reg["cases"]) & set(ids)
+            or reg["config"] != digest(a.config)
+            or reg["ratios"] != [1.05, 1.1, 1.15]
+        ):
+            raise ValueError("Changed independent original cohort")
+        ids = reg["cases"]
+    control = [] if a.original else table(a.control)
     rows = []
     for i, g in enumerate(ids, 1):
         prev = {float(r["truth"]): r for r in control if int(r["rank"]) == i}
-        if set(prev) != set(RATIOS):
+        if not a.original and set(prev) != set(RATIOS):
             raise ValueError("Different reference menu")
         rows.extend(design(a, i, g, prev))
-    if len(rows) != 40:
+    if len(rows) != (176 if a.original else 40):
         raise ValueError("Incomplete flat comparisons")
     with a.output.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
