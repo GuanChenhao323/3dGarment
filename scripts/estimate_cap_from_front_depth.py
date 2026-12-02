@@ -69,6 +69,46 @@ def between_levels(a, gid):
             yield ratio, i, mesh
 
 
+def reliability_choices(x, fields, left):
+    """Estimate from all sleeve pixels and compare support in the two image halves."""
+    empty = {"left": None, "right": None, "side_gap": None, "relative_residual": None}
+    if not len(x):
+        return [(name, None, empty) for name in ("cross", "weighted_cross")]
+    lo, hi = 1.0, 1.2
+    a, b = fields
+    variance = ((a[lo] - b[lo]) ** 2 + (a[hi] - b[hi]) ** 2) / 4
+    out = []
+    for name, scale in (
+        ("cross", np.ones_like(x)),
+        ("weighted_cross", 5 / np.sqrt(25 + variance)),
+    ):
+        z = scale * x
+        reps = [{r: scale * v for r, v in rep.items()} for rep in fields]
+
+        def choose(mask):
+            if not mask.any():
+                return None
+            f = [{r: v[mask] for r, v in rep.items()} for rep in reps]
+            return dict(interval_choices(z[mask], *f, (lo, hi)))["cross"]
+
+        selected = choose(np.ones(len(x), dtype=bool))
+        sides = [choose(s) for s in (left, ~left)]
+        info = dict(empty, left=sides[0], right=sides[1])
+        if None not in sides:
+            info["side_gap"] = abs(sides[0] - sides[1])
+        if selected is not None:
+            t = (selected - lo) / (hi - lo)
+            low, high = ((a[r] + b[r]) / 2 for r in (lo, hi))
+            change = high - low
+            energy = np.sum((scale * change) ** 2)
+            if energy > 0:
+                info["relative_residual"] = float(
+                    np.sqrt(np.sum((scale * (x - low - t * change)) ** 2) / energy)
+                )
+        out.append((name, selected, info))
+    return out
+
+
 def evaluate(a, gid, view, rasterize, matrix, proj, width):
     meshes, _, sites, _, _ = case_geometry(a, gid, view)
     execute, target, _ = editing_functions(a, gid)
@@ -98,8 +138,12 @@ def evaluate(a, gid, view, rasterize, matrix, proj, width):
             ("whole", common & visible),
             ("sleeves", common & visible & sleeve),
         ):
+            if a.sleeve_reliability and name != "sleeves":
+                continue
             count = int(mask.sum())
-            choices = [("mean", None), ("cross", None)]
+            choices = [("mean", None, {}), ("cross", None, {})]
+            fields = []
+            x = np.empty(0)
             if count:
                 fields = [
                     {
@@ -108,10 +152,16 @@ def evaluate(a, gid, view, rasterize, matrix, proj, width):
                     }
                     for i in range(2)
                 ]
-                choices = interval_choices(
-                    image[mask].astype(float), *fields, (1.0, 1.2)
+                x = image[mask].astype(float)
+                if not a.sleeve_reliability:
+                    choices = [
+                        (m, v, {}) for m, v in interval_choices(x, *fields, (1.0, 1.2))
+                    ]
+            if a.sleeve_reliability:
+                choices = reliability_choices(
+                    x, fields, np.nonzero(mask)[1] < width / 2
                 )
-            for method, choice in choices:
+            for method, choice, extra in choices:
                 result = grade(choice, truth)
                 yield {
                     "ratio": truth,
@@ -123,6 +173,7 @@ def evaluate(a, gid, view, rasterize, matrix, proj, width):
                     "repair": int(result.get("repair", {}).get("pass", False)),
                     "edit": int(result.get("edit", {}).get("pass", False)),
                     "joint": int(result["joint"]),
+                    **extra,
                 }
 
 
@@ -206,9 +257,15 @@ if __name__ == "__main__":
     p.add_argument(
         "--off-grid", type=Path, help="Completed independent two-ratio pilot"
     )
+    p.add_argument(
+        "--sleeve-reliability",
+        action="store_true",
+        help="Compare image halves and repeat-weighted sleeve estimates",
+    )
     a = p.parse_args()
     rows = list(run(a))
-    if len(rows) != (32 if a.off_grid else 320):
+    expected = (32 if a.off_grid else 320) // (2 if a.sleeve_reliability else 1)
+    if len(rows) != expected:
         raise ValueError("Incomplete front-depth study")
     with a.output.open("x", newline="") as f:
         writer = csv.DictWriter(f, rows[0])
