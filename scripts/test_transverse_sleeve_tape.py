@@ -109,10 +109,12 @@ def release_surface(folder, sid):
 
 
 @lru_cache(None)
+@lru_cache(None)
 def resolution(body_folder):
-    return yaml.safe_load(
-        (body_folder / "dataset_properties_default_body.yaml").read_text()
-    )["sim"]["config"]["resolution_scale"]
+    name = "random_body" if body_folder.name == "random_body" else "default_body"
+    with (body_folder / f"dataset_properties_{name}.yaml").open() as stream:
+        config = yaml.load(stream, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+    return config["sim"]["config"]["resolution_scale"]
 
 
 def observed_lines(tmp, folder, sid, actual, fractions, segmented):
