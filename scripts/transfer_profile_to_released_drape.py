@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,6 +17,7 @@ from localize_sleeve_damage import digest
 from measure_front_edit_disagreement import file_functions
 from resolve_plain_sleeve_reach import table
 from sewable.core.pattern import load_garmentcode
+from sleeve_candidate_width import candidate_geodesics
 from sleeve_query_geometry import rounded
 from test_full_range_sleeve_profile import extend, project
 from test_three_sleeve_actions import measure
@@ -37,6 +39,39 @@ def points_outside(choice, reading, nodes, profile):
     )
 
 
+def extended_profiles(nodes, flat, calibrated, outputs, work, gid, resolution):
+    new_nodes = (1.4, 1.6, 1.8, 2.0)
+    variants = {
+        "wide_flat": list(flat),
+        "wide_held": list(calibrated),
+        "wide_linear": list(calibrated),
+    }
+    offsets = [
+        [cal[j] - cut[j] for j in range(len(SITES))]
+        for cal, cut in ((calibrated[0], flat[0]), (calibrated[-1], flat[-1]))
+    ]
+    for ratio in new_nodes:
+        path = work / f"wide_{ratio}.json"
+        path.write_text(json.dumps(outputs(ratio)[0]))
+        widths = candidate_geodesics(
+            path, work / f"wide_mesh_{ratio}", gid.split("__")[-1], resolution, SITES
+        )
+        values = [widths[s] for s in SITES]
+        if None in values:
+            raise ValueError("Unmeasurable candidate in the legal range")
+        variants["wide_flat"].append(values)
+        variants["wide_held"].append(
+            [v + hi for v, hi in zip(values, offsets[1], strict=True)]
+        )
+        variants["wide_linear"].append(
+            [
+                v + lo + (hi - lo) * (ratio - 1) / 0.2
+                for v, lo, hi in zip(values, *offsets, strict=True)
+            ]
+        )
+    return (*nodes, *new_nodes), variants
+
+
 def evaluate(a, gid, bank, rank, work):
     folder = a.dataset.joinpath(*gid.split("__"))
     sid = folder.name
@@ -50,9 +85,36 @@ def evaluate(a, gid, bank, rank, work):
     next_target = load_garmentcode(native_spec(gid, folder, None, multiplier=1.1))
     outputs, _ = file_functions(a, gid)
     nodes, calibrated, flat = extend(a, bank, outputs, work, gid)
-    marks = observed_lines(work, folder, sid, actual, SITES, True)
-    raw = [marks[s]["geo_surface"] for s in SITES]
-    readings = [rounded(v, 5) if v is not None else None for v in raw]
+    archive = {}
+    variants = {}
+    wide_nodes = ()
+    if a.extend_from:
+        if design["sleeve"]["connect_ruffle"]["range"] != [1, 2]:
+            raise ValueError("Changed declared fullness range")
+        archive = {
+            row["method"]: row
+            for row in table(a.extend_from)
+            if row["cohort"] == a.cohort
+            and int(row["rank"]) == rank
+            and float(row["truth"]) == truth
+        }
+        if (
+            set(archive) != {"flat", "calibrated", "five", "keep", "supplied"}
+            or len({r["readings"] for r in archive.values()}) != 1
+        ):
+            raise ValueError("Missing archived target readings")
+        readings = [
+            float(v) if v else None for v in archive["flat"]["readings"].split("|")
+        ]
+        if len(readings) != len(SITES):
+            raise ValueError("Incomplete profile")
+        wide_nodes, variants = extended_profiles(
+            nodes, flat, calibrated, outputs, work, gid, a.res
+        )
+    else:
+        marks = observed_lines(work, folder, sid, actual, SITES, True)
+        raw = [marks[s]["geo_surface"] for s in SITES]
+        readings = [rounded(v, 5) if v is not None else None for v in raw]
 
     @lru_cache(None)
     def grade(value):
@@ -72,6 +134,7 @@ def evaluate(a, gid, bank, rank, work):
         ("five", calibrated),
         ("keep", None),
         ("supplied", None),
+        *variants.items(),
     ):
         alarm = None
         if method == "keep":
@@ -84,9 +147,15 @@ def evaluate(a, gid, bank, rank, work):
             i, _ = closest(readings, profile[1:-1], False)
             choice = nodes[i + 1] if i is not None else None
         else:
-            choice = project(readings, nodes, profile)
-            alarm = points_outside(choice, readings, nodes, profile)
+            domain = wide_nodes if method in variants else nodes
+            choice = project(readings, domain, profile)
+            alarm = points_outside(choice, readings, domain, profile)
         rep, edit = grade(choice)
+        if method in archive:
+            old = archive[method]
+            saved = float(old["choice"]) if old["choice"] else None
+            if choice != saved or (rep, edit) != (int(old["repair"]), int(old["edit"])):
+                raise ValueError("Old restricted-domain action changed")
         yield dict(
             cohort=a.cohort,
             rank=rank,
@@ -107,6 +176,11 @@ if __name__ == "__main__":
     for field in ("root", "dataset", "config", "reports", "output"):
         p.add_argument(field, type=Path)
     p.add_argument("--cohort", choices=("original", "replication"), required=True)
+    p.add_argument(
+        "--extend-from",
+        type=Path,
+        help="Previously recorded target readings and limited-range decisions for this cohort",
+    )
     a = p.parse_args()
     a.references = a.root / "references"
     a.fields = a.root / (
@@ -131,7 +205,7 @@ if __name__ == "__main__":
                     a, gid, [r for r in bank if int(r["rank"]) == rank], rank, Path(td)
                 )
             )
-    if len(result) != 20:
+    if len(result) != (32 if a.extend_from else 20):
         raise ValueError("Incomplete released comparison")
     with a.output.open("x", newline="") as f:
         w = csv.DictWriter(f, result[0])
