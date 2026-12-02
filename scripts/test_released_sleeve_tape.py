@@ -97,7 +97,7 @@ def paired_estimates(pairs, readings, selected):
     return result
 
 
-def case(a, gid, folder, rank, truth, bias, tmp):
+def case(a, gid, folder, rank, truth, bias, tmp, *, libraries=None):
     sid = folder.name
     src = folder / (sid + "_specification.json")
     actual = read(src)
@@ -180,10 +180,12 @@ def case(a, gid, folder, rank, truth, bias, tmp):
             "" if length is not None else miss.get(index, "missing_rest_curve"),
         )
     controls = [grade(r)[2] for r in (1.0, 1.1, 1.2, truth)]
-    for method in ("flat", "transferred"):
+    if libraries is None:
+        libraries = {"flat": None, "transferred": bias}
+    for method, offsets in libraries.items():
         pairs = {
             s: [
-                v[s] + (bias[s][i] if method == "transferred" else 0.0)
+                v[s] + (offsets[s][i] if offsets is not None else 0.0)
                 for i, v in enumerate(ends)
             ]
             for s in roles
@@ -252,6 +254,8 @@ def case(a, gid, folder, rank, truth, bias, tmp):
                     unrounded_joint=exact_grade[2],
                     rounded_spatial_joint=spatial,
                     unrounded_spatial_joint=exact_grade[3],
+                    keep_spatial=grade(1.2)[3],
+                    supplied_spatial=grade(truth)[3],
                 )
             if a.decompose and length is not None:
                 weight = (truth - 1.0) / 0.2
