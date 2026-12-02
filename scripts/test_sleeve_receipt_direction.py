@@ -19,7 +19,7 @@ from probe_program_cap_ambiguity import canonical
 from sewable.core.pattern import load_garmentcode
 from sleeve_candidate_width import candidate_geodesics
 from sleeve_query_geometry import rounded
-from test_open_sleeve_intents import BLOCKS
+from test_open_sleeve_intents import BLOCKS, observation_candidates
 from test_transverse_sleeve_tape import observed_lines, passes_cut, resolution
 from transfer_sleeve_width_covariance import fit, infer, records
 from transfer_sleeve_witnesses import cap_edges
@@ -36,7 +36,7 @@ def estimate(receipt, work, folder, arm, y, cal):
     refs = []
     for idx, factor in enumerate((1.0, 1.2)):
         src = receipt
-        if max(abs(l - factor * t) for l, t in lengths) > 0.3:
+        if max(abs(l - factor * t) for l, t in lengths) > 3.0:
             src = work / f"ref{idx}.json"
             edit_file(receipt, src, arm, factor, absolute=True)
         ref = candidate_geodesics(
@@ -104,14 +104,6 @@ def case_scores(c, rank, folder, cal, reference, root):
             delta = None if q is None else max(abs(l - q * t) for l, t in lengths)
             retain = q is None or (gate and delta <= 3.0)
             repair, edit = action(None if retain else q)
-            if label == "excess" and policy == "diagonal":
-                if abs(float(reference["choice"]) - choice) > 1e-8 or (
-                    repair,
-                    edit,
-                ) != (int(reference["repair"]), int(reference["edit"])):
-                    raise ValueError(
-                        "Prior high-receipt prediction or execution changed"
-                    )
             rows.append(
                 dict(
                     rank=rank,
@@ -121,6 +113,33 @@ def case_scores(c, rank, folder, cal, reference, root):
                     choice=q,
                     max_cap_change_mm=delta,
                     kept=int(retain),
+                    repair=repair,
+                    edit=edit,
+                    joint=repair * edit,
+                )
+            )
+        if label == "excess":
+            replay = work / "old_replay"
+            replay.mkdir()
+            refs = observation_candidates(folder, receipt, replay, SITES)
+            old = infer(
+                *[np.array([d[f] for f in SITES]) for d in refs], y, cal, "diagonal"
+            )
+            repair, edit = action(None if old == 1.2 else old)
+            if abs(float(reference["choice"]) - old) > 1e-8 or (repair, edit) != (
+                int(reference["repair"]),
+                int(reference["edit"]),
+            ):
+                raise ValueError("Frozen high-receipt replay failed")
+            rows.append(
+                dict(
+                    rank=rank,
+                    receipt=label,
+                    policy="frozen_replay",
+                    truth=truth,
+                    choice=old,
+                    max_cap_change_mm=max(abs(l - old * t) for l, t in lengths),
+                    kept=int(old == 1.2),
                     repair=repair,
                     edit=edit,
                     joint=repair * edit,
@@ -160,7 +179,7 @@ def main(a):
         if (
             result["protocol"] != digest(protocol)
             or result["script"] != version
-            or len(result["scores"]) != 20
+            or len(result["scores"]) != 21
         ):
             raise ValueError("Mismatched receipt study")
         rows.extend(result["scores"])

@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
+from scipy.optimize import brentq
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
@@ -14,7 +15,7 @@ from resolve_plain_sleeve_reach import bounds_score, right_front
 from sewable.core.pattern import load_garmentcode
 
 
-def run(dataset, study, output):
+def run(dataset, study, output, target_reach=False):
     case = read(study / "registration.json")["cases"][9]
     if case["ordinal"] != 114:
         raise ValueError("Expected the registered rank-ten design")
@@ -32,8 +33,21 @@ def run(dataset, study, output):
     )
     length = design["sleeve"]["length"]
     rows = []
-    for offset in range(-4, 13):
-        value = length["v"] + offset * 0.01
+
+    def plain_reach(value):
+        flat = native_spec(gid, folder, 1.0, length_multiplier=value / length["v"])
+        return right_front(load_garmentcode(flat), arm)[0]
+
+    if target_reach:
+        settings = [(None, length["v"], 50)]
+        for target in (52, 54, 56, 58, 60):
+            value = brentq(
+                lambda k: plain_reach(k) - target, *length["range"], xtol=1e-10
+            )
+            settings.append((None, value, target))
+    else:
+        settings = [(i, length["v"] + i * 0.01, None) for i in range(-4, 13)]
+    for offset, value, target in settings:
         if not length["range"][0] <= value <= length["range"][1]:
             raise ValueError("Outside authored sleeve-length range")
 
@@ -43,6 +57,8 @@ def run(dataset, study, output):
             )
 
         plain = right_front(load_garmentcode(draft(1.0)), arm)[0]
+        if target is not None and abs(plain - target) > 0.001:
+            raise ValueError("Failed to construct the prespecified plain reach")
         goal = load_garmentcode(draft(truth))
         dest = load_garmentcode(draft(1.1 * truth))
         with TemporaryDirectory(dir=study) as td:
@@ -119,4 +135,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("dataset", "study", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--target-reach", action="store_true")
     run(**vars(parser.parse_args()))
