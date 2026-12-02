@@ -98,6 +98,8 @@ def main():
     if args.source_drape:
         warm = mesh.verify(args.source_drape.parent / (sid + "_boxmesh.obj"), args.source_drape)
     mesh.serialize(paths, store_panels=False, uv_config=uv)
+    if args.cpu:
+        wp.config.kernel_cache_dir = str(Path.home() / "cache" / "garment-warp-cpu-1.0.0b6-kernels")
     wp.init()
     wp.set_device("cpu" if args.cpu else "cuda:0")
     cfg = SimConfig(config["sim"]["config"])

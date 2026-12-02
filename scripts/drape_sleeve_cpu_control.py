@@ -43,7 +43,12 @@ def compare(a):
         arm: a.root / "references" / sid / arm / name for arm in ("plain", "gather")
     }
     sim = Path(__file__).with_name("simulate_garmentcode_control.py").resolve()
+    import warp
+
+    warp_bin = Path(warp.__file__).resolve().parent / "bin"
     protocol = dict(
+        warp_core=digest(warp_bin / "warp.so"),
+        cpu_compiler=digest(warp_bin / "warp-clang.so"),
         queued=digest(a.queued / "protocol.json"),
         code=digest(Path(__file__)),
         native=digest(sim),
