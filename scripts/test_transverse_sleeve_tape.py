@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import shutil
+from statistics import median
 from functools import lru_cache
 from itertools import product
 from pathlib import Path
@@ -247,7 +248,7 @@ def candidate_geodesics(src, tmp, sid, res, fractions):
     }
 
 
-def case(gid, folder, rank, truth, tmp, segmented=False):
+def case(gid, folder, rank, truth, tmp, segmented=False, calibration=None):
     sid = folder.name
     actual = load_garmentcode(read(folder / (sid + "_specification.json")))
     goal = load_garmentcode(native_spec(gid, folder, 1.1 * truth))
@@ -285,7 +286,7 @@ def case(gid, folder, rank, truth, tmp, segmented=False):
             )
         return tuple(map(int, passing))
 
-    fractions = (0.25, 0.5)
+    fractions = (0.25,) if calibration is not None else (0.25, 0.5)
     obs = observed_lines(tmp, folder, sid, actual, fractions, segmented)
     if segmented:
         refs = [
@@ -316,7 +317,7 @@ def case(gid, folder, rank, truth, tmp, segmented=False):
                 )
                 choice = infer(value, low, high)
                 first, second = grade(choice)
-                yield {
+                row = {
                     "rank": rank,
                     "ratio": truth,
                     "fraction": frac,
@@ -333,6 +334,23 @@ def case(gid, folder, rank, truth, tmp, segmented=False):
                     "keep_joint": int(all(grade(1.2))),
                     "supplied_joint": int(all(grade(truth))),
                 }
+                if calibration is not None and source == "geo_surface":
+                    estimate = infer(
+                        value,
+                        low + calibration if low is not None else None,
+                        high + calibration if high is not None else None,
+                    )
+                    c, d = grade(estimate)
+                    row.update(
+                        offset_mm=calibration,
+                        calibrated_choice=estimate,
+                        calibrated_repair=c,
+                        calibrated_edit=d,
+                        calibrated_joint=c * d,
+                    )
+                    yield row
+                elif calibration is None:
+                    yield row
 
 
 if __name__ == "__main__":
@@ -340,11 +358,52 @@ if __name__ == "__main__":
     for name in ("registry", "dataset", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--segmented-surface", action="store_true")
+    p.add_argument("--calibrate-five", type=Path)
+    p.add_argument("--donor-registry", type=Path)
     a = p.parse_args()
     rows = []
-    for rank, gid, folder, truth, _ in releases(read(a.registry), a.dataset):
+    registry = read(a.registry)
+    correction = None
+    if a.calibrate_five:
+        old = read(a.donor_registry)
+        if (
+            not a.segmented_surface
+            or old["rank_range"] != [1025, 1152]
+            or registry["rank_range"] != [513, 640]
+            or set(old["cases"]) & set(registry["cases"])
+        ):
+            raise ValueError("Unexpected transferring cohorts")
+        with a.calibrate_five.open() as f:
+            donors = [
+                r
+                for r in csv.DictReader(f)
+                if r["source"] == "geo_surface"
+                and float(r["fraction"]) == 0.25
+                and r["ruler_mm"] == "0"
+            ]
+        expected = {
+            i: old["native"][gid]["declared_left_right"][1]
+            for i, gid in enumerate(old["cases"], 1)
+            if 1 <= old["native"][gid]["declared_left_right"][1] <= 1.2
+        }
+        if (
+            len(donors) != 5
+            or {int(r["rank"]): float(r["ratio"]) for r in donors} != expected
+        ):
+            raise ValueError("Calibrating observations changed")
+        correction = median(
+            float(r["geo_surface"])
+            - float(r["low_mm"])
+            - (float(r["ratio"]) - 1) / 0.2 * (float(r["high_mm"]) - float(r["low_mm"]))
+            for r in donors
+        )
+    for rank, gid, folder, truth, _ in releases(registry, a.dataset):
         with TemporaryDirectory(dir=a.out.parent) as tmp:
-            rows.extend(case(gid, folder, rank, truth, Path(tmp), a.segmented_surface))
+            rows.extend(
+                case(
+                    gid, folder, rank, truth, Path(tmp), a.segmented_surface, correction
+                )
+            )
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
         w.writeheader()

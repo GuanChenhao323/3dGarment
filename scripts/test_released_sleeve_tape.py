@@ -288,9 +288,20 @@ def case(a, gid, folder, rank, truth, bias, tmp, *, libraries=None):
 def run(a):
     registry = read(a.registry)
     unused = registry["cases"]
+    expected_size = 18
+    if a.transverse_control:
+        if (
+            registry["rank_range"] != [513, 640]
+            or not a.material_calibration
+            or not a.audit_rounding
+        ):
+            raise ValueError(
+                "Expected the full-edge control on the third transverse cohort"
+            )
+        expected_size = 20
     if (
-        len(unused) != 18
-        or len(set(unused)) != 18
+        len(unused) != expected_size
+        or len(set(unused)) != expected_size
         or set(unused).intersection(read(a.images))
     ):
         raise ValueError("Changed disjoint roster")
@@ -332,6 +343,7 @@ if __name__ == "__main__":
     for name in ("registry", "images", "dataset", "scores", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--audit-rounding", action="store_true")
+    p.add_argument("--transverse-control", action="store_true")
     p.add_argument("--decompose", action="store_true")
     p.add_argument(
         "--material-calibration",
@@ -348,6 +360,9 @@ if __name__ == "__main__":
     if a.paired_reference:
         if not rows or len(rows) != 16 * len({r["rank"] for r in rows}):
             raise ValueError("Incomplete paired-seam design")
+    elif a.transverse_control:
+        if not rows or len(rows) != 4 * len({r["rank"] for r in rows}):
+            raise ValueError("Incomplete longitudinal comparison")
     elif len(rows) != 28:
         raise ValueError("Expected seven natural coefficients")
     with a.out.open("x", newline="") as f:
