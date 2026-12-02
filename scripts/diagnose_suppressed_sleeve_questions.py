@@ -75,7 +75,7 @@ def run(a):
                 for policy, kw in (
                     ("prior", {}),
                     ("forced_mm", dict(plain_reach_mm=round(obs))),
-                    ("forced_exact", dict(plain_reach_mm=obs)),
+                    ("forced_exact", dict(plain_reach_range_mm=(obs, obs))),
                 ):
                     cut = work / f"{i}_{policy}.json"
                     nxt = work / f"{i}_{policy}_edit.json"
