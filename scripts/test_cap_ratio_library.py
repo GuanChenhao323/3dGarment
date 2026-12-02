@@ -23,7 +23,10 @@ from test_repeat_invariant_fullness import observations
 
 
 def nearest(x, prototypes):
-    costs = {r: float(np.mean((x - v) ** 2)) for r, v in prototypes.items()}
+    return unique_min({r: float(np.mean((x - v) ** 2)) for r, v in prototypes.items()})
+
+
+def unique_min(costs):
     best = min(costs.values())
     winners = [r for r in costs if costs[r] == best]
     return winners[0] if len(winners) == 1 else None
@@ -61,20 +64,53 @@ def midpoint_mesh(a, gid, execute, repeat):
     return read_surface(Path(outcome["drape"]["final_mesh"]), 10)
 
 
-def generated_choices(x, lo, mid, hi, frozen):
-    if estimate(lo, hi, x) != frozen:
-        raise ValueError("Frozen endpoints failed replay")
+def prototypes(lo, mid, hi):
     ends = {1.0: lo, 1.2: hi}
     three = {**ends, 1.1: mid}
     line = {r: lo + (hi - lo) * t for r, t in ((1.05, 0.25), (1.1, 0.5), (1.15, 0.75))}
-    yield "two", nearest(x, ends)
-    yield "three", nearest(x, three)
-    yield "five_linear", nearest(x, {**ends, **line})
-    yield (
-        "five_piecewise",
-        nearest(x, {**three, 1.05: (lo + mid) / 2, 1.15: (mid + hi) / 2}),
-    )
-    yield "continuous_linear", frozen["projected"]
+    return {
+        "two": ends,
+        "three": three,
+        "five_linear": {**ends, **line},
+        "five_piecewise": {**three, 1.05: (lo + mid) / 2, 1.15: (mid + hi) / 2},
+    }
+
+
+def repeat_choices(x, first, other):
+    for name in ("five_linear", "five_piecewise"):
+        a, b = first[name], other[name]
+        mean = {r: (a[r] + b[r]) / 2 for r in a}
+        yield name + "_mean", nearest(x, mean)
+        score = {r: float(np.mean((x - a[r]) * (x - b[r]))) for r in a}
+        yield name + "_cross", unique_min(score)
+
+
+def continuous_repeat_choices(x, first, other):
+    """Minimize mean-field or cross-repeat residual over each physical knot interval."""
+    for label, ratios in (("linear", (1.0, 1.2)), ("piecewise", (1.0, 1.1, 1.2))):
+        a, b = first["three"], other["three"]
+        means = [(r, (a[r] + b[r]) / 2) for r in ratios]
+        yield "continuous_" + label + "_mean", segment_choice(x, means)
+        costs = {r: float(np.mean((x - a[r]) * (x - b[r]))) for r in ratios}
+        for start, end in itertools.pairwise(ratios):
+            da, db = a[end] - a[start], b[end] - b[start]
+            curvature = da @ db
+            if curvature <= 0:
+                continue
+            t = ((x - a[start]) @ db + (x - b[start]) @ da) / (2 * curvature)
+            if 0 < t < 1:
+                cost = np.mean((x - a[start] - t * da) * (x - b[start] - t * db))
+                costs[float(start + t * (end - start))] = float(cost)
+        yield "continuous_" + label + "_cross", unique_min(costs)
+
+
+def generated_choices(x, lo, mid, hi, frozen=None):
+    raw = estimate(lo, hi, x)
+    if frozen is not None and raw != frozen:
+        raise ValueError("Frozen endpoints failed replay")
+    for name, fields in prototypes(lo, mid, hi).items():
+        yield name, nearest(x, fields)
+    yield "continuous_linear", raw["projected"] if raw else None
     yield "continuous_piecewise", segment_choice(x, [(1.0, lo), (1.1, mid), (1.2, hi)])
 
 
@@ -112,8 +148,20 @@ def run(a):
             values = {(r, i): field(probes, m) for r, i, m in observed}
             if a.executable_midpoints:
                 mid = field(probes, midpoint_mesh(a, gid, execute, library))
+            if a.repeat_scores:
+                other = 1 - library
+                libraries = (
+                    prototypes(lo, mid, hi),
+                    prototypes(
+                        field(probes, meshes[f"repair{other}"]),
+                        field(probes, midpoint_mesh(a, gid, execute, other)),
+                        field(probes, meshes[f"keep{other}"]),
+                    ),
+                )
             for (truth, i), x in values.items():
-                if a.executable_midpoints:
+                if a.repeat_scores:
+                    choices = repeat_choices(x, *libraries)
+                elif a.executable_midpoints:
                     key = f"{truth:.2f}/{i}/{library}"
                     choices = generated_choices(
                         x, lo, mid, hi, frozen["predictions"][key]
@@ -144,9 +192,13 @@ if __name__ == "__main__":
         p.add_argument(k, type=Path)
     p.add_argument("--executable-midpoints", type=Path)
     p.add_argument("--replication", action="store_true")
+    p.add_argument("--repeat-scores", action="store_true")
     a = p.parse_args()
+    if a.repeat_scores and not a.executable_midpoints:
+        p.error("--repeat-scores requires --executable-midpoints")
     rows = list(run(a))
-    if len(rows) != (480 if a.executable_midpoints else 240):
+    expected = 320 if a.repeat_scores else (480 if a.executable_midpoints else 240)
+    if len(rows) != expected:
         raise ValueError("Incomplete prototype comparison")
     with a.output.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
