@@ -74,7 +74,7 @@ def run(reports, out):
         yticklabels=range(1, 8),
         xlabel="Station (eighths from cap)",
         ylabel="Station (eighths from cap)",
-        title="Flat-to-draped residuals",
+        title="Correlation of width errors",
     )
     fig.colorbar(im, ax=ax, shrink=0.68, ticks=[-1, 0, 1])
     methods = ("both", "absolute", "mean", "diagonal", "full")
