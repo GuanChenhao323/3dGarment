@@ -1,0 +1,4 @@
+representation,test_correct,test_n,test_auc,donor_crossfit,donor_n,shuffled_median,shuffled_025,shuffled_975,p_upper
+vision_spatial,33,82,0.40630577037477694,33,64,41.0,32.0,50.0,0.9668
+vision_global,32,82,0.39321832242712673,33,64,41.0,31.0,51.0,0.972
+pixels,33,82,0.414039262343843,29,64,41.0,31.0,51.0,0.9336
