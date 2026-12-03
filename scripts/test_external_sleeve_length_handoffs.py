@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import duckdb
-from adaptive_sleeve_handoff import arcs, width
+from adaptive_sleeve_handoff import arcs, pack, width
 from archived_sleeve_ratio import joins
 from bound_pattern_contour_distance import contour_bounds
 from calibrate_external_sleeve_length import predict
@@ -22,6 +22,7 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from register_paired_sleeve_bodies import load_yaml
 from semantic_sleeve_edit import pack_class
+from sleeve_source_seam_measurements import calibrated_class
 from test_paired_release_grading import same_panel, score
 from test_shared_sleeve_reach_families import save
 
@@ -135,6 +136,30 @@ def replace_sleeve_geometry(original, donor):
     return out
 
 
+def methods(a):
+    names = ["intact_source", "received", "always_plain", "archived_class"]
+    if a.wrist_frame:
+        names += ["external_intact", "external_archive"]
+    if a.source_rules:
+        names += ["external_numeric", "external_fine", "external_coarse"]
+    return names
+
+
+def source_code(path, gather):
+    try:
+        return pack(path) if gather is None else pack_class(path, gather)
+    except ValueError as ex:
+        if not any(
+            message in str(ex)
+            for message in (
+                "do not share a feasible cell",
+                "cannot be represented by one common fullness cell",
+            )
+        ):
+            raise
+        return None
+
+
 def row_scores(n, h, c, q, a, old, new, work, sp):
     gid = c["gid"]
     folder = a.dataset.joinpath(*gid.split("__"))
@@ -164,36 +189,47 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
     if incoming is not None:
         record_json(inc, incoming)
         bits = width(arcs(load_garmentcode(incoming)))
-    try:
-        msg = pack_class(src, h == "gather")
-    except ValueError as ex:
-        if "do not share a feasible cell" not in str(ex):
-            raise
-        msg = None
     docs = {"intact_source": clean, "received": incoming}
-    for k, b in (("always_plain", "0" * bits), ("archived_class", msg)):
-        docs[k] = None
-        if b and len(b) == bits:
-            dest = work / (k + ".json")
-            repair(inc, b, arm, dest, consistent=False)
-            docs[k] = read(dest)
+    messages = {
+        "always_plain": "0" * bits,
+        "archived_class": source_code(src, h == "gather"),
+    }
+    declared = {"always_plain": False, "archived_class": h == "gather"}
     if a.wrist_frame:
         external_file = work / "external_source.json"
         record_json(external_file, ext)
         docs["external_intact"] = ext
-        try:
-            paired_msg = pack_class(external_file, h == "gather")
-        except ValueError as ex:
-            if "do not share a feasible cell" not in str(ex):
-                raise
-            paired_msg = None
-        docs["external_archive"] = None
-        if paired_msg and len(paired_msg) == bits:
-            out = work / "paired_repair.json"
-            repair(inc, paired_msg, arm, out, consistent=False)
-            docs["external_archive"] = read(out)
+        messages["external_archive"] = source_code(external_file, h == "gather")
+        declared["external_archive"] = h == "gather"
+        if a.source_rules:
+            messages["external_numeric"] = source_code(external_file, None)
+            numeric = messages["external_numeric"]
+            declared["external_numeric"] = bool(int(numeric, 2)) if numeric else None
+            for method, step in (("external_fine", 0.1), ("external_coarse", 1.0)):
+                try:
+                    predicted = calibrated_class(ref, step)
+                except ValueError as ex:
+                    if "Unsupported segmented correspondence" not in str(ex):
+                        raise
+                    predicted = None
+                declared[method] = predicted
+                messages[method] = (
+                    source_code(external_file, predicted)
+                    if predicted is not None
+                    else None
+                )
         source_registered = wrist_registered(ext, arm)
         target_registered = wrist_registered(goal, arm)
+    repaired = {}
+    for method, message in messages.items():
+        docs[method] = None
+        if not message or len(message) != bits:
+            continue
+        if message not in repaired:
+            out = work / ("repair_" + message + ".json")
+            repair(inc, message, arm, out, consistent=False)
+            repaired[message] = read(out)
+        docs[method] = repaired[message]
     for method, doc in docs.items():
         orig = score(doc, ref)
         candidate = score(doc, end)
@@ -230,6 +266,16 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
                     "registered_source_max_mm": srcerr,
                     "registered_target_max_mm": dsterr,
                 }
+            if a.source_rules:
+                classification = declared.get(method)
+                answer = messages.get(method)
+                extra.update(
+                    source_gather=int(classification)
+                    if classification is not None
+                    else None,
+                    source_bits=len(answer) if answer else None,
+                    source_code=answer,
+                )
             yield {
                 **extra,
                 "rank": n,
@@ -257,6 +303,10 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
 
 
 def run(a):
+    if a.source_rules and not (a.external_holdout and a.localized):
+        raise ValueError(
+            "Source-rule comparison requires localized official test inputs"
+        )
     if a.localized and not a.external_holdout:
         raise ValueError("Localized substitutions require the registered external test")
     if a.instruction:
@@ -321,6 +371,7 @@ def run(a):
             "fixed_wrist": a.wrist_frame,
             "instruction_only": digest(a.instruction) if a.instruction else None,
             "localized_substitution": a.localized,
+            "source_rules": a.source_rules,
             "source": "independent published before/after paper",
             "target_input": (
                 "no target measurement; fitted training rule on repaired input"
@@ -384,20 +435,16 @@ def run(a):
                         "edit": 0,
                         "joint": 0,
                     }
-                    for method in (
-                        ["intact_source", "received", "always_plain", "archived_class"]
-                        + (
-                            ["external_intact", "external_archive"]
-                            if a.wrist_frame
-                            else []
-                        )
-                    )
+                    for method in methods(a)
                     for policy in ("uniform", "fraction")
                 ]
             record_json(stamp, {"protocol": sig, "rows": res})
         stored = read(stamp)
-        if stored["protocol"] != sig or len(stored["rows"]) != (
-            12 if a.wrist_frame else 8
+        if (
+            stored["protocol"] != sig
+            or {(r["method"], r["edit_policy"]) for r in stored["rows"]}
+            != {(m, p) for m in methods(a) for p in ("uniform", "fraction")}
+            or len(stored["rows"]) != 2 * len(methods(a))
         ):
             raise ValueError("Incomplete edit")
         rows.extend(stored["rows"])
@@ -411,6 +458,11 @@ if __name__ == "__main__":
     for k in ("dataset", "snapshot", "study", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument(
+        "--source-rules",
+        action="store_true",
+        help="Compare declared intent with numerical and calibrated source-only rules using the same bit budget",
+    )
     p.add_argument(
         "--wrist-frame",
         action="store_true",
