@@ -31,6 +31,10 @@ def read_seams(spec, final, res, tmp):
             name,
             len(panel.edges) - 1 - i if panel.meta.get("reversed") else i,
         )
+    return read_tracks(spec, final, res, tmp, roles)
+
+
+def read_tracks(spec, final, res, tmp, roles):
     sid = final.name.removesuffix("_sim.obj")
     path = tmp / (sid + "_specification.json")
     path.write_text(json.dumps(spec))
@@ -43,8 +47,8 @@ def read_seams(spec, final, res, tmp):
         tuple(sorted(edge)) for ids in ((0, 1), (1, 2), (2, 0)) for edge in rf[:, ids]
     }
     curves, miss = registered_curves(box, target, edges, knots)
-    if miss or len(curves) != 4:
-        raise ValueError(f"Incomplete material sleeve trace: {miss}")
+    if miss or set(curves) != set(roles):
+        raise ValueError(f"Incomplete material edge trace: {miss}")
     return curves
 
 

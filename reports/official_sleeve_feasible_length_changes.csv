@@ -1,0 +1,12 @@
+history,rank,mode,status,prior,scheme,bits,symbol,decoded_mm,raw_decoded_mm,actual_reach_mm,reach_error_mm,sleeve_mm,other_mm,whole
+gather,4,received,input_unavailable,,,,,,,,,,,
+gather,4,archived,input_unavailable,,,,,,,,,,,
+plain,2,intact,scored,generator_size,residue,3,4,80.0,48.0,80.0,30.684853044784745,30.804826703545743,1.0384737650329645,0
+plain,2,intact,scored,generator_size,residue,4,12,112.0,48.0,112.0,1.3151469552152548,2.519635315451019,1.0384737650329645,1
+plain,2,received,scored,generator_size,residue,3,4,80.0,48.0,80.0,30.684853044784745,31.66965899884866,1.0384737650329645,0
+plain,2,received,scored,generator_size,residue,4,12,112.0,48.0,112.0,1.3151469552152548,10.268635204516897,1.0384737650329645,0
+plain,2,received,scored,training_rule,residue,4,12,112.0,48.0,112.0,1.3151469552152548,10.268635204516897,1.0384737650329645,0
+plain,2,archived,scored,generator_size,residue,3,4,80.0,48.0,80.0,30.684853044784745,30.836846672381586,1.0384737650329645,0
+plain,2,archived,scored,generator_size,residue,4,12,112.0,48.0,112.0,1.3151469552152548,2.9214496846401925,1.0384737650329645,1
+plain,11,intact,scored,generator_size,residue,4,7,92.0,28.0,92.0,0.2030981228508324,3.7780139770798327,2.9400914316270277,0
+plain,11,received,scored,generator_size,residue,4,7,92.0,28.0,92.0,0.2030981228508324,9.771215808904076,2.9400914316270277,0
