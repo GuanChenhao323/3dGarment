@@ -78,9 +78,7 @@ def edit(source, arm, total, *, cap=None, split=None):
         height = bands[RIGHT]
         reach = total - height
     else:
-        reach, height = split
-        if not all(math.isfinite(v) and v > 0 for v in split):
-            raise ValueError("Expected positive finite sleeve and band dimensions")_length(total, m["right_sleeve_f"][1], arm, cap)
+        reach, height = split_length(total, m["right_sleeve_f"][1], arm, cap)
     out = lengthen(source, arm, reach, "fraction")
     if abs(height - bands[RIGHT]) < 1e-8:
         return out
