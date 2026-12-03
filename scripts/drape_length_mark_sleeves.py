@@ -82,6 +82,12 @@ def run(a):
     ):
         raise ValueError("Input reference changed")
     original = read(src)
+    # GCD-MM pads its model-facing panel order with null slots.
+    pattern = original["pattern"]
+    order = [name for name in pattern["panel_order"] if name is not None]
+    if len(order) != len(pattern["panels"]) or set(order) != set(pattern["panels"]):
+        raise ValueError("Panel order must enumerate the entire pattern exactly once")
+    pattern["panel_order"] = order
     original.setdefault("parameters", {})
     original.setdefault("parameter_order", [])
     pat = load_garmentcode(original)
