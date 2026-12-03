@@ -68,23 +68,14 @@ def evaluate_pair(doc, arm):
     )
     if max(len_gap, mark_gap) > 1e-5:
         raise ValueError("Serialized lengths or marks differ")
+
+    def integrated_length(edge):
+        return quad(
+            lambda t: np.linalg.norm(edge.deriv(t)), 0, 1, epsabs=1e-9, epsrel=1e-12
+        )[0]
+
     exact_gap = max(
-        abs(
-            quad(
-                lambda t: np.linalg.norm(q.edge(ref).deriv(t)),
-                0,
-                1,
-                epsabs=1e-9,
-                epsrel=1e-12,
-            )[0]
-            - quad(
-                lambda t: np.linalg.norm(p.edge(ref).deriv(t)),
-                0,
-                1,
-                epsabs=1e-9,
-                epsrel=1e-12,
-            )[0]
-        )
+        abs(integrated_length(q.edge(ref)) - integrated_length(p.edge(ref)))
         for ref, _ in roles.values()
     )
     equal_packet = all(
