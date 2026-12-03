@@ -49,7 +49,7 @@ def band_heights(p):
 def split_length(total, denominator, arm, cap):
     if (
         not all(math.isfinite(x) and x > 0 for x in (total, denominator, arm, cap))
-        or total < MINIMUM_EDITED_REACH_MM
+        or total <= MINIMUM_EDITED_REACH_MM
     ):
         raise ValueError("Invalid finished length or source dimensions")
     body_branch = total / denominator
@@ -63,6 +63,8 @@ def split_length(total, denominator, arm, cap):
 
 
 def edit(source, arm, total, *, cap=None, split=None):
+    if not all(math.isfinite(v) and v > 0 for v in (arm, total)):
+        raise ValueError("Expected positive finite arm and finished lengths")
     p = load_garmentcode(source)
     bands = band_heights(p)
     m = measurements(p, arm)
@@ -70,11 +72,15 @@ def edit(source, arm, total, *, cap=None, split=None):
         raise ValueError("Expected four matching rectangular cuff bands")
     if split:
         reach, height = split
+        if not all(math.isfinite(v) and v > 0 for v in split):
+            raise ValueError("Expected positive finite sleeve and band dimensions")
     elif cap is None:
         height = bands[RIGHT]
         reach = total - height
     else:
-        reach, height = split_length(total, m["right_sleeve_f"][1], arm, cap)
+        reach, height = split
+        if not all(math.isfinite(v) and v > 0 for v in split):
+            raise ValueError("Expected positive finite sleeve and band dimensions")_length(total, m["right_sleeve_f"][1], arm, cap)
     out = lengthen(source, arm, reach, "fraction")
     if abs(height - bands[RIGHT]) < 1e-8:
         return out
