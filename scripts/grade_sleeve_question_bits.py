@@ -23,6 +23,15 @@ def run(a):
     allocations = defaultdict(list)
     for r in readrows(a.out / "allocation.csv"):
         allocations[r["receipt"]].append(r)
+    variants = {
+        (r["overhead"], r["policy"]) for values in allocations.values() for r in values
+    }
+    if any(
+        len(values) != len(variants)
+        or {(r["overhead"], r["policy"]) for r in values} != variants
+        for values in allocations.values()
+    ):
+        raise ValueError("Incomplete allocation grid")
     rows = []
     for n, h, c, _ in roster(read(a.out / "registration.json")):
         if a.pilot and n > 1:
@@ -100,7 +109,7 @@ def run(a):
                         "joint": z["joint"],
                     }
                 )
-    assert len(rows) == (4 if a.pilot else len(hidden)) * 12
+    assert len(rows) == (4 if a.pilot else len(hidden)) * len(variants)
     result = "pilot" if a.pilot else "all"
     write(a.out / f"cad_{result}.csv", rows)
     if a.pilot:

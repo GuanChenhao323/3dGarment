@@ -132,6 +132,26 @@ def prepare(a):
     registry = read(a.out / "registration.json")
     rows = []
     hidden = []
+    reusable = {}
+    if a.base_receipts:
+        if digest(a.base_receipts / "registration.json") != digest(
+            a.out / "registration.json"
+        ):
+            raise ValueError("Different base cohort")
+        for row in read(a.base_receipts / "pairing_private.json"):
+            if row["history"] == "plain" and row["condition"] == "substituted":
+                path = Path(row["file"])
+                if digest(path) != row["receipt"]:
+                    raise ValueError("Changed base receipt")
+                reusable[row["rank"]] = path
+    record_json(
+        a.out / "preparation.json",
+        {
+            "registry": digest(a.out / "registration.json"),
+            "gather_damage": a.gather_damage,
+            "code": digest(Path(__file__)),
+        },
+    )
     for n, h, c, sub in roster(registry):
         folder = a.dataset.joinpath(*c["gid"].split("__"))
         sid = folder.name
@@ -139,7 +159,14 @@ def prepare(a):
         if digest(source) != c["spec"]:
             raise ValueError("Changed source")
         swap = a.out / f"receipt_{n}_{h}.json"
-        record_json(swap, native_spec(c["gid"], folder, sub))
+        if h == "gather" and a.gather_damage == "half_excess":
+            sub = 1 + (c["truth"] - 1) / 2
+        if h == "gather" and a.gather_damage == "half_headroom":
+            sub = (c["truth"] + 1.2) / 2
+        if h == "plain" and n in reusable:
+            swap = reusable[n]
+        else:
+            record_json(swap, native_spec(c["gid"], folder, sub))
         for cond, path in (("intact", source), ("substituted", swap)):
             p = load_garmentcode(read(path))
             key = digest(path)
@@ -179,6 +206,12 @@ if __name__ == "__main__":
         "out",
     ):
         p.add_argument(name, type=Path)
+    p.add_argument(
+        "--gather-damage",
+        choices=("flatten", "half_excess", "half_headroom"),
+        default="flatten",
+    )
+    p.add_argument("--base-receipts", type=Path)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     (register if a.stage == "register" else prepare)(a)

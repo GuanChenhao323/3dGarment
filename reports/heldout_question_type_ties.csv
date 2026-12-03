@@ -1,0 +1,13 @@
+overhead,policy,actual,conditional_uniform,conditional_min,conditional_max
+0,class_only,30,30.0,30,30
+0,amount_only,23,25.0,21,29
+0,mixed,32,31.25,29,35
+0,all_class,30,30.0,30,30
+0,all_amount,38,38.0,38,38
+0,no_questions,21,21.0,21,21
+2,class_only,30,30.0,30,30
+2,amount_only,29,29.0,29,29
+2,mixed,34,33.5,29,38
+2,all_class,30,30.0,30,30
+2,all_amount,38,38.0,38,38
+2,no_questions,21,21.0,21,21
