@@ -10,7 +10,7 @@ from edit_matched_cap_intents import read
 from edit_sleeve_from_generated_size import transfer_size
 from localize_sleeve_damage import digest
 from register_paired_sleeve_bodies import load_yaml
-from score_generated_aipparel_sleeves import assess, observables
+from score_generated_aipparel_sleeves import assess, mapped_outputs, observables
 from test_external_sleeve_length_handoffs import lengthen, measurements
 from test_shared_sleeve_reach_families import save
 
@@ -31,17 +31,23 @@ def run(a):
         == digest(a.roster / "registration.json")
     )
     target_hash = {(r["history"], r["rank"]): r["target"] for r in targets["targets"]}
-    input_item = {(r["history"], r["rank"], r["mode"]): r for r in manifest["rows"]}
     out = read(a.generated / "pilot_outputs.json")
-    assert out["revision"] == "c08e08923c638fd0cf9721d1e937cf5d2ac86933"
-    assert len(out["rows"]) == len(input_item) and {
-        (r["history"], r["rank"], r["mode"]) for r in out["rows"]
-    } == set(input_item)
     params = read(a.calibration)["parameters"]
     rows = []
-    for r in out["rows"]:
-        h, n, mode = r["history"], r["rank"], r["mode"]
-        src = input_item[h, n, mode]
+    for src, r in mapped_outputs(manifest, out):
+        h, n, mode = src["history"], src["rank"], src["mode"]
+        if r is None:
+            rows.extend(
+                dict(history=h, rank=n, mode=mode, method=m, status="input_unavailable")
+                for m in (
+                    "unchanged",
+                    "aipparel",
+                    "fixed_50",
+                    "training_rule",
+                    "generator_size",
+                )
+            )
+            continue
         path = a.source / src["relative"]
         assert digest(path) == src["source_sha256"]
         source = read(path)
@@ -103,7 +109,9 @@ def run(a):
                 metrics["same_panel_stitch_graph"] = int(links(p) == links(ref))
                 metrics["same_source_stitch_graph"] = int(links(p) == links(orig))
                 if a.rigid:
-                    metrics["same_named_adjacency"] = int(set(links(p)) == set(links(ref)))
+                    metrics["same_named_adjacency"] = int(
+                        set(links(p)) == set(links(ref))
+                    )
                     metrics.update(certify(p, ref, metrics["sleeve_diameter_lower_mm"]))
                 entry.update(metrics)
             else:

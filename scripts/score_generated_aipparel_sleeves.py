@@ -143,6 +143,22 @@ def assess(doc, target, arm):
     }
 
 
+def mapped_outputs(manifest, generation):
+    def key(row):
+        return row["history"], row["rank"], row["mode"]
+
+    if generation["revision"] != "c08e08923c638fd0cf9721d1e937cf5d2ac86933":
+        raise ValueError("Unexpected official editor")
+    if len({key(r) for r in manifest["rows"]}) != len(manifest["rows"]):
+        raise ValueError("Duplicate registered input")
+    outputs = {key(r): r for r in generation["rows"]}
+    ready = {key(r) for r in manifest["rows"] if r["relative"] is not None}
+    if set(outputs) != ready or len(outputs) != len(generation["rows"]):
+        raise ValueError("Incomplete set of supported output entries")
+    for source in manifest["rows"]:
+        yield source, outputs.get(key(source))
+
+
 def grade(a):
     expected = read(a.targets / "registered.json")
     reg = read(a.roster / "registration.json")
@@ -150,18 +166,16 @@ def grade(a):
     hashes = {(r["history"], r["rank"]): r["target"] for r in expected["targets"]}
     prepared = read(a.source / "input_manifest.json")
     assert prepared["registry"] == expected["registry"]
-    original = {(r["history"], r["rank"], r["mode"]): r for r in prepared["rows"]}
     output = read(a.generated / "pilot_outputs.json")
-    if output["revision"] != "c08e08923c638fd0cf9721d1e937cf5d2ac86933":
-        raise ValueError("Unexpected official editor")
     rows = []
-    if {(r["history"], r["rank"], r["mode"]) for r in output["rows"]} != set(
-        original
-    ) or len(output["rows"]) != len(original):
-        raise ValueError("Incomplete set of output entries")
-    for r in output["rows"]:
-        h, n, mode = r["history"], r["rank"], r["mode"]
-        inp = original[h, n, mode]
+    for inp, r in mapped_outputs(prepared, output):
+        h, n, mode = inp["history"], inp["rank"], inp["mode"]
+        if r is None:
+            rows.extend(
+                dict(history=h, rank=n, mode=mode, method=m, status="input_unavailable")
+                for m in ("unchanged", "aipparel")
+            )
+            continue
         source = a.source / inp["relative"]
         assert digest(source) == inp["source_sha256"]
         targetfile = a.targets / f"{h}{n}.json"
