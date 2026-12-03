@@ -35,15 +35,7 @@ def intersections(v, f, labels=None):
     }
 
 
-def run(a):
-    protocol = read(a.drapes / "protocol.json")
-    if digest(a.roster / "registration.json") != protocol["registry"]:
-        raise ValueError("Different garment")
-    c = read(a.roster / "registration.json")["cases"][protocol["rank"] - 1]
-    folder = a.dataset.joinpath(*c["gid"].split("__"))
-    sim = folder / (folder.name + "_sim.ply")
-    if digest(sim) != protocol["reference_surface"]:
-        raise ValueError("Different released reference")
+def release_surface(folder, sim):
     rest = folder / (folder.name + "_boxmesh.ply")
     rv, rf = igl.read_triangle_mesh(str(rest))
     v, f = igl.read_triangle_mesh(str(sim))
@@ -55,13 +47,37 @@ def run(a):
         np.c_[rv, v], axis=0, return_index=True, return_inverse=True
     )
     release = intersections(v[idx], inv.ravel()[f])
-    result = {
+    return {
         "release": release,
         "release_rest": digest(rest),
         "release_surface": digest(sim),
         "release_raw_vertices": len(v),
         "code": digest(Path(__file__)),
     }
+
+
+def run(a):
+    protocol = read(a.drapes / "protocol.json")
+    if digest(a.roster / "registration.json") != protocol["registry"]:
+        raise ValueError("Different garment")
+    roster = read(a.roster / "registration.json")["cases"]
+    if a.screen_references:
+        rows = []
+        for rank in sorted(protocol["eligible"]):
+            c = roster[rank - 1]
+            folder = a.dataset.joinpath(*c["gid"].split("__"))
+            metrics = release_surface(folder, folder / (folder.name + "_sim.ply"))
+            rows.append(dict(rank=rank, **metrics))
+        record_json(
+            a.out, dict(original_protocol=digest(a.drapes / "protocol.json"), rows=rows)
+        )
+        return
+    c = roster[protocol["rank"] - 1]
+    folder = a.dataset.joinpath(*c["gid"].split("__"))
+    sim = folder / (folder.name + "_sim.ply")
+    if digest(sim) != protocol["reference_surface"]:
+        raise ValueError("Different released reference")
+    result = release_surface(folder, sim)
     for name in a.methods:
         folder = a.drapes / name / str(a.start)
         report = read(folder / "drape.json")
@@ -94,5 +110,6 @@ if __name__ == "__main__":
         ),
         default=["source"],
     )
+    p.add_argument("--screen-references", action="store_true")
     p.add_argument("--start", choices=(0, 1), type=int, default=0)
     run(p.parse_args())
