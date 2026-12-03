@@ -10,38 +10,15 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import scipy
+from common_sleeve_edit import midpoint
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
-from export_repair_spec import NonrepresentableBezier, native_edges
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
-from test_paired_release_grading import comparable
 from test_selective_sleeve_edit import score_cut, separate
 from test_shared_sleeve_reach_families import save
 
 from sewable.core.pattern import load_garmentcode
-
-
-def midpoint(doc, other):
-    current = load_garmentcode(doc)
-    if not comparable(current, other):
-        return None
-    for name, p in current.panels.items():
-        q = other.panels[name]
-        p.vertices[:] = (p.vertices + q.vertices) / 2
-        for e, f in zip(p.edges, q.edges, strict=True):
-            if e.kind == "arc":
-                if (e.center_side, e.large_arc) != (f.center_side, f.large_arc):
-                    return None
-                e.radius = (e.radius + f.radius) / 2
-            else:
-                for j in range(1, len(e.pts) - 1):
-                    e.pts[j] = (e.pts[j] + f.pts[j]) / 2
-        p.sync_edges()
-    try:
-        return native_edges(doc, current)[0]
-    except NonrepresentableBezier:
-        return None
 
 
 def edited(c, dat):
