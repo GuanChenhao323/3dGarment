@@ -26,6 +26,14 @@ def readrows(p):
         or len(keys) != len(r)
     ):
         raise ValueError("Missing or duplicate readings")
+    for row in r:
+        step = float(row["round_mm"])
+        if step:
+            value = float(row["mean_excess_mm"])
+            tick_value = round(4 * value / step) * step / 4
+            if abs(tick_value - value) > 1e-9:
+                raise ValueError("Rounded four-panel reading falls outside the tick grid")
+            row["mean_excess_mm"] = str(tick_value)
     return r
 
 
