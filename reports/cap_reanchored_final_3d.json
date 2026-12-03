@@ -1,0 +1,422 @@
+[
+  {
+    "reference": 52,
+    "repeat": 0,
+    "action": "none",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 13.159312385984427,
+      "cap": 8.457340508350836
+    },
+    "adjusted": {
+      "distal": 3.7133998002548845,
+      "cap": 1.961438520058333
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 508,
+      "moving_vertices": 95
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 598,
+      "moving_vertices": 109
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 95,
+      "body_collisions": 0,
+      "frame": 532,
+      "moving_vertices": 113
+    }
+  },
+  {
+    "reference": 60,
+    "repeat": 0,
+    "action": "none",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 8.188906650725185,
+      "cap": 10.957346663556907
+    },
+    "adjusted": {
+      "distal": 1.3421182861727814,
+      "cap": 1.8024425600905247
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 508,
+      "moving_vertices": 95
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 598,
+      "moving_vertices": 109
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 3,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    }
+  },
+  {
+    "reference": 52,
+    "repeat": 1,
+    "action": "none",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 13.159312385984427,
+      "cap": 8.457340508350836
+    },
+    "adjusted": {
+      "distal": 3.7133998002548845,
+      "cap": 1.961438520058333
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 508,
+      "moving_vertices": 95
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 598,
+      "moving_vertices": 109
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 95,
+      "body_collisions": 0,
+      "frame": 532,
+      "moving_vertices": 113
+    }
+  },
+  {
+    "reference": 60,
+    "repeat": 1,
+    "action": "none",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 8.188906650725185,
+      "cap": 10.957346663556907
+    },
+    "adjusted": {
+      "distal": 1.3421182861727814,
+      "cap": 1.8024425600905247
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 508,
+      "moving_vertices": 95
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 598,
+      "moving_vertices": 109
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 3,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    }
+  },
+  {
+    "reference": 52,
+    "repeat": 0,
+    "action": "bit52",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 10.644578604911537,
+      "cap": 8.194504910127442
+    },
+    "adjusted": {
+      "distal": 2.8013572864024647,
+      "cap": 1.624151241903221
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 2,
+      "body_collisions": 0,
+      "frame": 593,
+      "moving_vertices": 93
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 515,
+      "moving_vertices": 108
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 95,
+      "body_collisions": 0,
+      "frame": 532,
+      "moving_vertices": 113
+    }
+  },
+  {
+    "reference": 60,
+    "repeat": 0,
+    "action": "bit52",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 5.675348570252682,
+      "cap": 11.103036855138264
+    },
+    "adjusted": {
+      "distal": 2.211447032496379,
+      "cap": 4.700037248635457
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 2,
+      "body_collisions": 0,
+      "frame": 593,
+      "moving_vertices": 93
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 515,
+      "moving_vertices": 108
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 3,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    }
+  },
+  {
+    "reference": 52,
+    "repeat": 1,
+    "action": "bit52",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 10.644578604911537,
+      "cap": 8.194504910127442
+    },
+    "adjusted": {
+      "distal": 2.8013572864024647,
+      "cap": 1.624151241903221
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 2,
+      "body_collisions": 0,
+      "frame": 593,
+      "moving_vertices": 93
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 515,
+      "moving_vertices": 108
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 95,
+      "body_collisions": 0,
+      "frame": 532,
+      "moving_vertices": 113
+    }
+  },
+  {
+    "reference": 60,
+    "repeat": 1,
+    "action": "bit52",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 5.675348570252682,
+      "cap": 11.103036855138264
+    },
+    "adjusted": {
+      "distal": 2.211447032496379,
+      "cap": 4.700037248635457
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 2,
+      "body_collisions": 0,
+      "frame": 593,
+      "moving_vertices": 93
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 515,
+      "moving_vertices": 108
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 3,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    }
+  },
+  {
+    "reference": 52,
+    "repeat": 0,
+    "action": "bit60",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 14.713333582270533,
+      "cap": 8.136479753845128
+    },
+    "adjusted": {
+      "distal": 4.804581412310123,
+      "cap": 3.1212721138876027
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 39,
+      "body_collisions": 0,
+      "frame": 632,
+      "moving_vertices": 117
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 95,
+      "body_collisions": 0,
+      "frame": 532,
+      "moving_vertices": 113
+    }
+  },
+  {
+    "reference": 60,
+    "repeat": 0,
+    "action": "bit60",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 9.742829293083416,
+      "cap": 10.97298167681583
+    },
+    "adjusted": {
+      "distal": 0.3896553619635993,
+      "cap": 0.7822803045466555
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 39,
+      "body_collisions": 0,
+      "frame": 632,
+      "moving_vertices": 117
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 3,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    }
+  },
+  {
+    "reference": 52,
+    "repeat": 1,
+    "action": "bit60",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 14.713333582270533,
+      "cap": 8.136479753845128
+    },
+    "adjusted": {
+      "distal": 4.804581412310123,
+      "cap": 3.1212721138876027
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 39,
+      "body_collisions": 0,
+      "frame": 632,
+      "moving_vertices": 117
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 95,
+      "body_collisions": 0,
+      "frame": 532,
+      "moving_vertices": 113
+    }
+  },
+  {
+    "reference": 60,
+    "repeat": 1,
+    "action": "bit60",
+    "placement": "follow_XYZ",
+    "inherited": {
+      "distal": 9.742829293083416,
+      "cap": 10.97298167681583
+    },
+    "adjusted": {
+      "distal": 0.3896553619635993,
+      "cap": 0.7822803045466555
+    },
+    "quality": {
+      "static": true,
+      "self_collisions": 0,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    },
+    "inherited_quality": {
+      "static": true,
+      "self_collisions": 39,
+      "body_collisions": 0,
+      "frame": 632,
+      "moving_vertices": 117
+    },
+    "reference_quality": {
+      "static": true,
+      "self_collisions": 3,
+      "body_collisions": 0,
+      "frame": 471,
+      "moving_vertices": 112
+    }
+  }
+]
