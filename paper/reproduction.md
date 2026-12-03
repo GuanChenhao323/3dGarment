@@ -1037,3 +1037,13 @@ Use `learn_paired_sleeve_image_direction.py ROOT IMAGE_STUDY CONNECTED_CONTROLS 
 For transfer to the independent fourth simulation cohort, run `transfer_paired_sleeve_image_direction.py FITTED_PROBE EIGHT_IMAGE_STUDY CONNECTED_CONTROLS FOURTH_ROOT DATA QWEN_MODEL_DIR OUT`. It replays the original scores and decisions before applying the unchanged four-garment readout to twelve additional garments.
 
 Use `test_one_render_sleeve_discrepancy.py FITTED_PROBE EIGHT_IMAGE_STUDY CONNECTED_CONTROLS OUTPUT.csv` to evaluate a single-reference distance threshold. Adding `--external TRANSFER_OUT --external-images FOURTH_ROOT/images` applies both the original four-donor calibration and a twelve-donor extension to the independent garments.
+
+## Archiving a sleeve ratio and replaying the received cut
+
+The saved decision table can be replayed without the dataset. Run `python scripts/replay_archived_sleeve_question.py reports/cap_frozen_question_43.csv NEW.csv --bits` from the repository root. Omitting `--bits` produces the exact and decimal-rounded archive controls. The methods with a cell vote require the whole archived interval to favor a width-based change.
+
+For direct reconstruction, run `execute_archived_sleeve_cells.py DATA NATURAL_STUDY EQUALIZED_STUDY RECEIVED_GRADES FIRST_EIGHT_TABLE NEW_OUT` in the research environment. Use `--prefix-only` for the eight-design pilot and then the full command with the same output directory. This experiment verifies each cut against its frozen model prompt and grades both the first cut and a further 10% edit against separate targets. The primary three-bit comparison uses all eight equal intervals of [1, 1.20]. The external replay uses `transfer_archived_sleeve_cells.py DATA NATURAL_STUDY OFFICIAL_24_REGISTRATION FOUR_RECEIPT_SCORES NEW_OUT` with the registered test cohort. Its surface baseline uses the seven-station measurement previously scored on those designs.
+
+## Printable curved sleeve pilot
+
+Run `python scripts/print_paired_sleeve_pilot.py OUTPUT.pdf` to print the five original analytic templates, sewing instructions and measurement sheet. Use the print scale bars on both axes. The digital comparison uses the same cut boundaries, stitch line, mount positions and hem marker. In the project's Warp 1.9.1 environment with Triangle installed, run `python scripts/drape_printed_sleeve_pilot.py configs/xpbd_default.yaml NEW_OUT`. Include the project and its scripts on the Python path. The GarmentCode-specific Warp fork used by the release drapes is a separate environment. The registered digital output records the cotton preset, both starts and all four cap lengths.
