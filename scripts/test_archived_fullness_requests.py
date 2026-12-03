@@ -2,12 +2,15 @@
 
 import argparse
 import json
+import shutil
+from bisect import bisect_right
+from itertools import pairwise
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from adaptive_sleeve_handoff import arcs, continue_edit, pack, restore
-from archived_sleeve_ratio import bounds
+from adaptive_sleeve_handoff import arcs, continue_edit, pack, restore, width
+from archived_sleeve_ratio import bounds, decode
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
 from estimate_cap_fullness_from_surface import native_spec
@@ -32,7 +35,17 @@ def goal(q, edit):
     raise ValueError("Unsupported request")
 
 
-def score(c, n, data, w):
+def numeric_grid(bits, family):
+    if family == "uniform":
+        cells = bounds(bits)
+        return cells, [(a + b) / 2 for a, b in pairwise(cells)]
+    if family != "endpoints":
+        raise ValueError("Unexpected codebook")
+    levels = [1 + i / (5 * ((1 << bits) - 1)) for i in range(1 << bits)]
+    return [1.0, *[(a + b) / 2 for a, b in pairwise(levels)], 1.2], levels
+
+
+def score(c, n, data, w, comparators=False):
     gid = c["gid"]
     folder = data.joinpath(*gid.split("__"))
     stem = folder.name
@@ -76,7 +89,19 @@ def score(c, n, data, w):
             msg = messages[h]
             cache = {}
             tag = f"{receipt}_{h}"
-            for m in ("retain", "paper", "message", "supplied"):
+            methods = ("retain", "paper", "message", "supplied")
+            if comparators:
+                methods = (
+                    "paper",
+                    "message",
+                    "uniform_paper",
+                    "uniform_message",
+                    "endpoints_paper",
+                    "endpoints_message",
+                )
+            for m in methods:
+                msg = messages[h]
+                cells = None
                 cut = inc
                 ok = True
                 if m in ("paper", "message"):
@@ -90,6 +115,34 @@ def score(c, n, data, w):
                             if "Message length" not in str(exc):
                                 raise
                             ok = False
+                elif "_" in m:
+                    family = m.split("_")[0]
+                    source_arcs = arcs(geoms[h])
+                    bits = width(source_arcs)
+                    cells, levels = numeric_grid(bits, family)
+                    symbol = min(
+                        len(levels) - 1,
+                        bisect_right(cells, ratio(canonical(geoms[h]))) - 1,
+                    )
+                    msg = format(symbol, f"0{bits}b")
+                    ok = (
+                        width(observed) == bits
+                        and decode(cells, symbol, source_arcs) is None
+                    )
+                    if ok:
+                        cut = w / (tag + "_" + family + ".json")
+                        if not cut.exists():
+                            if decode(cells, int(msg, 2), observed) is None:
+                                shutil.copyfile(inc, cut)
+                            else:
+                                edit_file(
+                                    inc,
+                                    cut,
+                                    arm,
+                                    levels[int(msg, 2)],
+                                    absolute=True,
+                                    program_bounds=True,
+                                )
                 elif m == "supplied" and any(
                     abs(s - truth * t) > 3 for s, t in observed
                 ):
@@ -101,8 +154,12 @@ def score(c, n, data, w):
                     estimate = qc
                     if m == "supplied":
                         estimate = truth
-                    elif m == "message":
-                        cells = bounds(len(msg), reserve_plain=True)
+                    elif m.endswith("message"):
+                        cells = (
+                            cells
+                            if cells is not None
+                            else bounds(len(msg), reserve_plain=True)
+                        )
                         code = int(msg, 2)
                         estimate = min(cells[code + 1], max(cells[code], qc))
                     first = passes_cut(raw, geoms[h])
@@ -148,13 +205,20 @@ def run(a):
     reg = a.study / "registration.json"
     meta = read(reg)
     cases = meta["cases"]
-    if meta["start_after"] != 2167 or not 0 < len(cases) <= 12:
+    if not (
+        meta["start_after"] == 2167
+        and 0 < len(cases) <= 12
+        or a.equal_rates
+        and 0 < len(cases) <= 24
+        and meta["start_after"] in (229, 983, 1567)
+    ):
         raise ValueError("Expected new registered edit-family block")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
         {
             "cases": digest(reg),
+            "equal_rates": a.equal_rates,
             "code": digest(Path(__file__)),
             "handoff": digest(Path(__file__).with_name("adaptive_sleeve_handoff.py")),
             "primary": "all four history/receipt combinations pass repair and all three distinct requests, reopening the same cut independently",
@@ -166,10 +230,10 @@ def run(a):
         dest = a.out / f"rank{n}.json"
         if not dest.exists():
             with TemporaryDirectory(dir=a.out) as td:
-                r = list(score(c, n, a.dataset, Path(td)))
+                r = list(score(c, n, a.dataset, Path(td), a.equal_rates))
             record_json(dest, {"protocol": sig, "rows": r})
         rec = read(dest)
-        if len(rec["rows"]) != 48 or rec["protocol"] != sig:
+        if len(rec["rows"]) != (72 if a.equal_rates else 48) or rec["protocol"] != sig:
             raise ValueError("Wrong edit-family cache")
         rows.extend(rec["rows"])
     save(a.out / "scores.csv", rows)
@@ -179,4 +243,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "study", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--equal-rates",
+        action="store_true",
+        help="Compare midpoint and endpoint codes with the same bit count, guard and edit executor",
+    )
     run(p.parse_args())
