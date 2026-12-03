@@ -24,7 +24,7 @@ def ordered_curves(path, resolution, roles):
     result = {}
     for name, (panel, edge) in roles.items():
         local = mesh.panels[panel].edges[edge].vertex_range
-        ids = [mesh.verts_loc_glob[panel, i] for i in local]
+        ids = mesh._get_glob_ids(mesh.panels[panel], local)
         if len(ids) < 2 or len(set(ids)) != len(ids):
             raise ValueError("Incomplete ordered seam")
         result[name] = xyz[ids]

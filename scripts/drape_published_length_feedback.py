@@ -135,23 +135,22 @@ def run(a):
     )
     if a.prepare_only:
         return
-    states = {}
+    rows = []
+    ref = None
     for name, path in paths.items():
         cap, q = curves(path, 0, a, sim, False)
-        if cap is None:
-            states[name] = None
-            continue
-        mesh = Path(read(path.parent / "0/drape.json")["final_mesh"])
-        with TemporaryDirectory(dir=a.out) as tmp:
-            hem = read_tracks(
-                docs[name], mesh, a.resolution, Path(tmp), hems(docs[name], arm)
-            )
-        v, f = igl.read_triangle_mesh(str(mesh))
-        con = intersections(v, f)["triangle_pairs"]
-        states[name] = cap, hem, q, con
-    rows = []
-    ref = states["published_target"]
-    for name, state in states.items():
+        state = None
+        if cap is not None:
+            mesh = Path(read(path.parent / "0/drape.json")["final_mesh"])
+            with TemporaryDirectory(dir=a.out) as tmp:
+                hem = read_tracks(
+                    docs[name], mesh, a.resolution, Path(tmp), hems(docs[name], arm)
+                )
+            v, f = igl.read_triangle_mesh(str(mesh))
+            con = intersections(v, f)["triangle_pairs"]
+            state = (cap, hem, q, con)
+        if name == "published_target":
+            ref = state
         row = {"method": name, "completed": int(state is not None)}
         if state:
             cap, hem, q, con = state
@@ -173,6 +172,7 @@ def run(a):
                         [curve_distance(v, ref[1][k]) for k, v in hem.items()]
                     ),
                 )
+        record_json(path.parent / "assembly_metrics.json", row)
         rows.append(row)
     save(a.out / "scores.csv", rows)
 
