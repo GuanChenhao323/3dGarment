@@ -98,8 +98,9 @@ def prepare(data, roster, drapes, out):
         (result / (sid + "_boxmesh.obj")).symlink_to(box.resolve())
         (result / (sid + "_specification.json")).symlink_to(spec.resolve())
         obj = result / (sid + "_sim.obj")
-        if not igl.write_triangle_mesh(str(obj), dest, faces):
-            raise ValueError("OBJ export failed")
+        with obj.open("x") as stream:
+            np.savetxt(stream, dest, fmt="v %.17g %.17g %.17g")
+            np.savetxt(stream, faces + 1, fmt="f %d %d %d")
         check, checkfaces = igl.read_triangle_mesh(str(obj))
         if (
             not np.array_equal(checkfaces, faces)
