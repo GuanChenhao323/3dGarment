@@ -17,11 +17,11 @@ from transfer_archived_sleeve_cells import ratio
 from sewable.core.pattern import load_garmentcode
 
 
-def repair(receipt, message, arm, out):
+def repair(receipt, message, arm, out, *, consistent=True):
     with TemporaryDirectory(dir=out.parent) as td:
         root = Path(td)
         result = root / "restored.json"
-        action = restore(receipt, message, arm, result)
+        action = restore(receipt, message, arm, result, consistent=consistent)
         floor = False
         if action == 1.0:
             detail = edit_file(
