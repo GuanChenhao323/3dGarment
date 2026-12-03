@@ -30,7 +30,7 @@ def separate(a, b):
     return max(cap, outline["low"]), max(cap, outline["high"])
 
 
-def case(n, c, dat, w, calibrated=False):
+def case(n, c, dat, w, calibrated=False, released=False):
     gid = c["gid"]
     folder = dat.joinpath(*gid.split("__"))
     sid = folder.name
@@ -48,7 +48,11 @@ def case(n, c, dat, w, calibrated=False):
     messages = {}
     for h, q in [("plain", 1.0), ("gather", c["truth"])]:
         p = w / (h + ".json")
-        doc = native_spec(gid, folder, q)
+        doc = (
+            read(folder / (sid + "_specification.json"))
+            if released and h == "gather"
+            else native_spec(gid, folder, q)
+        )
         p.write_text(json.dumps(doc))
         papers[h] = p
         src[h] = load_garmentcode(doc)
@@ -62,12 +66,14 @@ def case(n, c, dat, w, calibrated=False):
             ("declared", h == "gather"),
             ("measured", class_from_tape(src[h])),
         ]
-        if calibrated:
+        if calibrated or released:
             encoders = [
                 ("old", None),
                 ("fine", calibrated_class(src[h], 0.1)),
                 ("coarse", calibrated_class(src[h], 1.0)),
             ]
+        if released:
+            encoders.append(("declared", h == "gather"))
         for label, flag in encoders:
             try:
                 messages[h, label] = pack(p) if flag is None else pack_class(p, flag)
@@ -95,7 +101,11 @@ def case(n, c, dat, w, calibrated=False):
                 "measured",
                 "exact_edit",
             )
-            for method in ("fine", "coarse") if calibrated else methods:
+            if calibrated:
+                methods = ("fine", "coarse")
+            elif released:
+                methods = ("old_code", "declared", "fine", "coarse")
+            for method in methods:
                 key = (
                     method
                     if method in ("declared", "measured", "fine", "coarse")
@@ -180,7 +190,9 @@ def case(n, c, dat, w, calibrated=False):
 def run(a):
     reg = a.study / "registration.json"
     meta = read(reg)
-    if meta["start_after"] not in (229, 2467):
+    if meta["start_after"] not in (
+        (229, 2467, 983) if a.released_gather else (229, 2467)
+    ):
         raise ValueError("Expected frozen comparison roster")
     a.out.mkdir(parents=True, exist_ok=True)
     p = a.out / "protocol.json"
@@ -189,6 +201,7 @@ def run(a):
         {
             "roster": digest(reg),
             "calibrated": a.calibrated,
+            "released_gather": a.released_gather,
             "measurement": digest(
                 Path(__file__).with_name("sleeve_source_seam_measurements.py")
             ),
@@ -204,10 +217,21 @@ def run(a):
         dest = a.out / f"rank{n}.json"
         if not dest.exists():
             with TemporaryDirectory(dir=a.out) as td:
-                r = list(case(n, c, a.dataset, Path(td), calibrated=a.calibrated))
+                r = list(
+                    case(
+                        n,
+                        c,
+                        a.dataset,
+                        Path(td),
+                        calibrated=a.calibrated,
+                        released=a.released_gather,
+                    )
+                )
             record_json(dest, {"protocol": sig, "rows": r})
         rec = read(dest)
-        if rec["protocol"] != sig or len(rec["rows"]) != (8 if a.calibrated else 32):
+        if rec["protocol"] != sig or len(rec["rows"]) != (
+            16 if a.released_gather else 8 if a.calibrated else 32
+        ):
             raise ValueError("Incomplete semantic cohort")
         rows.extend(rec["rows"])
     save(a.out / "scores.csv", rows)
@@ -222,4 +246,12 @@ if __name__ == "__main__":
         action="store_true",
         help="Only compare the frozen fine and coarse source measurements",
     )
-    run(p.parse_args())
+    p.add_argument(
+        "--released-gather",
+        action="store_true",
+        help="Use the independent published gather as source and repair target, comparing old, authored, fine, and coarse archives",
+    )
+    a = p.parse_args()
+    if a.calibrated and a.released_gather:
+        p.error("Choose a single experiment")
+    run(a)
