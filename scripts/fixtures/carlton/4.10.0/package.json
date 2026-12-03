@@ -1,0 +1,1 @@
+{"private":true,"name":"garment-pattern-replay","dependencies":{"@freesewing/carlton":"4.10.0","@freesewing/config":"4.10.0","@freesewing/core":"4.10.0","@freesewing/library":"4.10.0","@freesewing/models":"4.10.0","@freesewing/plugin-transform":"4.10.0"}}
