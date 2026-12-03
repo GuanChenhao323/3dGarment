@@ -1,0 +1,31 @@
+{
+  "release": {
+    "vertices": 15375,
+    "faces": 30324,
+    "triangle_pairs": 389,
+    "by_panel": {}
+  },
+  "release_rest": "09c3539d2e1c48da0f32a9535d613564a96878b8903ecce6438f7fba2af0bc19",
+  "release_surface": "9f9264a049701ac19b111adc00f1b9fcedaad58f6cc6b115c2f13e9cf8d646b4",
+  "release_raw_vertices": 15991,
+  "code": "cfe1deaef38d07eec51ab3c5db5d303a1d98742d7b49d310ae0776d37ea84c5e",
+  "source": {
+    "mesh": "680392d188b3265e02aec4436ae957f2b66b4f8e9e396d1a13b0b41c127bc451",
+    "static": true,
+    "native_self": 342,
+    "native_body": 0,
+    "vertices": 15350,
+    "faces": 30274,
+    "triangle_pairs": 502,
+    "by_panel": {
+      "left_btorso/skirt_back": 127,
+      "right_btorso/skirt_back": 55,
+      "right_btorso/right_btorso": 158,
+      "left_btorso/left_btorso": 133,
+      "right_btorso/unassigned": 2,
+      "left_btorso/unassigned": 2,
+      "right_ftorso/right_ftorso": 11,
+      "left_ftorso/skirt_front": 14
+    }
+  }
+}
