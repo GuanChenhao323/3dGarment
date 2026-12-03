@@ -135,8 +135,17 @@ def run(a):
             "description"
         ] not in str(batch["questions_list"]):
             raise ValueError(f"Edited input is missing or too long at {i}")
+        for key, values in batch["question_param_dict"].items():
+            mask = batch["question_param_masks"][key]
+            if values.shape[:2] != mask.shape or mask.shape[0] != 1 or not mask.any():
+                raise ValueError(
+                    f"Missing or misaligned source curve parameters at {i}: {key}"
+                )
+        shifted = json.loads(Path(entries[i]["inputs"]["spec_path"]).read_text())
         row.update(
-            question_tokens=n, panels=len(batch["gt_patterns"][0][0].pattern["panels"])
+            question_tokens=n,
+            panels=len(shifted["panels"]),
+            parameter_groups=len(batch["question_param_dict"]),
         )
     write_once(
         a.out / "preflight.json",

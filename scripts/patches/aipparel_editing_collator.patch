@@ -1,0 +1,12 @@
+diff --git a/data/data_wrappers/collate_fns.py b/data/data_wrappers/collate_fns.py
+--- a/data/data_wrappers/collate_fns.py
++++ b/data/data_wrappers/collate_fns.py
+@@ -237,7 +237,7 @@
+         max_len = max([len(param_target[key]) for param_target in question_params if key in param_target])
+         shape = (len(question_params), max_len, [param_target[key].shape[-1] for param_target in question_params if key in param_target][0])
+         new_question_param_dict[key] = torch.zeros(*shape, dtype=torch.float32)
+-        question_param_masks[key] = torch.zeros(len(param_targets), max_len, dtype=torch.bool)
++        question_param_masks[key] = torch.zeros(len(question_params), max_len, dtype=torch.bool)
+         for i, param_target in enumerate(question_params):
+             if key in param_target:
+                 question_param_masks[key][i, :len(param_target[key])] = True
