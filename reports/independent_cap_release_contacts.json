@@ -1,0 +1,83 @@
+{
+  "registry": "8630436586010ce987a4c8de2c85a5cf5f594a8317c8b722ade96c717e73875a",
+  "pair_scores": "dd5f0e7bdf51f622164d629da2d5d6c0a98b360f2110e5085cc0a75269c75c5b",
+  "source_scores": "6be0659ff75eeaa15c17a8107866afb4df4362f75bf704e8deb8d76aba020dc0",
+  "eligible": [
+    2,
+    4,
+    7,
+    8,
+    11
+  ],
+  "rows": [
+    {
+      "rank": 2,
+      "release": {
+        "vertices": 7318,
+        "faces": 14316,
+        "triangle_pairs": 0,
+        "by_panel": {}
+      },
+      "release_rest": "873fcdb4c3f63517940cecf66bc5a7ac5911cf3b1264289435b2411e7bc5d734",
+      "release_surface": "1d37ff20e1a2359f67d5f0ea25a72e957ca286f24b72aa956bb1aba27b4bec55",
+      "release_raw_vertices": 7676,
+      "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985"
+    },
+    {
+      "rank": 4,
+      "release": {
+        "vertices": 11748,
+        "faces": 23152,
+        "triangle_pairs": 0,
+        "by_panel": {}
+      },
+      "release_rest": "7045faffcc6af91b2a35f86b6f4eda45022f1b34dab7512505136ddbad0c8168",
+      "release_surface": "1628bf484736803bfc41161f924685b1b5e9f38c01aca51146c51395a9cbc9b0",
+      "release_raw_vertices": 12310,
+      "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985"
+    },
+    {
+      "rank": 7,
+      "release": {
+        "vertices": 16608,
+        "faces": 32882,
+        "triangle_pairs": 5,
+        "by_panel": {}
+      },
+      "release_rest": "e26a86d3fa09434dd8bdd999e9d8baff1c3f361b2dc3bbde6358ac39525c393d",
+      "release_surface": "b0e9cc3fa978b0c4eb8d60dddcacb162cec41575dc1dc004ab007ffb29b18bbe",
+      "release_raw_vertices": 17419,
+      "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985"
+    },
+    {
+      "rank": 8,
+      "release": {
+        "vertices": 20995,
+        "faces": 41508,
+        "triangle_pairs": 101,
+        "by_panel": {}
+      },
+      "release_rest": "93861099a02eab7273af1f100b28c7167fd6f1404993452bb8d802ffee418929",
+      "release_surface": "523c5a528b7ec431eec6f7c6b36f8c690393134bb52de1ab1e9818c632b1d67d",
+      "release_raw_vertices": 22087,
+      "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985"
+    },
+    {
+      "rank": 11,
+      "release": {
+        "vertices": 16826,
+        "faces": 33346,
+        "triangle_pairs": 7,
+        "by_panel": {}
+      },
+      "release_rest": "6531f1f4006d8f2f9478458ace240b781ce96373fb89c19bd0ce8987eb22cb9e",
+      "release_surface": "c5f723fd468051bc343c476e8d80c1e36da014e292db1590e270d4ae7a747504",
+      "release_raw_vertices": 18036,
+      "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985"
+    }
+  ],
+  "clean": [
+    2,
+    4
+  ]
+}
