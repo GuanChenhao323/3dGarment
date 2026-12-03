@@ -5,6 +5,7 @@ import hashlib
 import json
 import random
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import hydra
 import numpy as np
@@ -29,10 +30,17 @@ def write_once(path, value):
             json.dump(value, f, indent=2, allow_nan=False)
 
 
-def shift_pattern(path, classifier):
-    pattern = NNSewingPattern(
-        str(path), panel_classifier=classifier, template_name=None
-    ).pattern
+def shift_pattern(path, classifier, work):
+    # The paper-only release omits the empty parameter table expected by the author's loader.
+    doc = json.loads(path.read_text())
+    doc.setdefault("parameters", {})
+    doc.setdefault("parameter_order", [])
+    with TemporaryDirectory(dir=work) as temporary:
+        source = Path(temporary) / "source_specification.json"
+        source.write_text(json.dumps(doc, allow_nan=False))
+        pattern = NNSewingPattern(
+            str(source), panel_classifier=classifier, template_name=None
+        ).pattern
     for panel in pattern["panels"].values():
         vertices = np.asarray(panel["vertices"], dtype=float)
         offset = vertices[0].copy()
@@ -70,7 +78,7 @@ def run(a):
         if hashlib.sha256(path.read_bytes()).hexdigest() != item["source_sha256"]:
             raise ValueError("Source changed")
         shifted = a.out / (path.parent.name + "_" + path.name)
-        write_once(shifted, shift_pattern(path, classifier))
+        write_once(shifted, shift_pattern(path, classifier, a.out))
         entries.append(
             {
                 "type": "editing",
