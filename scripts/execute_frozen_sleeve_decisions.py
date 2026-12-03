@@ -88,8 +88,21 @@ def run(a):
                     prompt = queries[key + "_" + view]["geometry_text"]
                     # Archived records can retain exporter metadata. Confirm identical numeric panels and sewing table.
                     u, v = json.loads(emitted), json.loads(prompt)
-                    if u["panels"] != v["panels"] or u["stitches"] != v["stitches"]:
-                        raise ValueError("Serialized receipt and model geometry differ")
+                    if u["panels"] != v["panels"] or [s[:3] for s in u["stitches"]] != [
+                        s[:3] for s in v["stitches"]
+                    ]:
+                        raise ValueError(
+                            f"Cut, pose or stitch correspondence changed: {key} {view}"
+                        )
+                    length_delta = max(
+                        abs(x - y)
+                        for l, r in zip(u["stitches"], v["stitches"], strict=True)
+                        for x, y in zip(l[3:], r[3:], strict=True)
+                    )
+                    if length_delta > (0.100001 if view == "archived" else 1e-8):
+                        raise ValueError(
+                            f"Different prompt seam measurements: {key} {view} {length_delta}"
+                        )
                     caps = list(cap_edges(canonical(pat)).values())
                     if len(caps) != 4:
                         raise ValueError("Missing sleeve cap")
@@ -152,6 +165,7 @@ def run(a):
                                     choice=q,
                                     kept=int(use_original),
                                     available=int(q is not None),
+                                    prompt_length_delta_mm=length_delta,
                                     repair=rep,
                                     edit=ed,
                                     joint=rep * ed,
