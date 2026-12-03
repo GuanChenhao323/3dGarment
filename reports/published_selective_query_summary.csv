@@ -1,0 +1,4 @@
+first,last,handoffs,asks,all_gather_requests,base,selective,always,rescued,lost,diff_from_always,random_expected,random_equal_or_better
+1,8,32,8,16,20,25,25,5,0,0,22.5,0.01282051282051282
+9,41,132,32,66,72,89,89,17,0,0,80.24242424242424,2.2485513738325054e-07
+1,41,164,40,82,92,114,114,22,0,0,102.73170731707317,2.230757200680385e-09
