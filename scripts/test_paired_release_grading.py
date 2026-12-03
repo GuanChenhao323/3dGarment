@@ -11,6 +11,7 @@ from edit_matched_cap_intents import read
 from edit_saved_sleeve_request import pack, repair
 from estimate_cap_fullness_from_surface import native_spec
 from export_repair_spec import native_edges
+from fit_whole_sleeve_opening import opening
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_program_cap_ambiguity import canonical
@@ -76,7 +77,38 @@ def transfer(source, from_native, to_native):
     return native_edges(to_native, dest)[0]
 
 
-def case(n, c, p, dat, w):
+def reaches(pat, arm):
+    caps = joins(pat)[1]
+    torso = {t[0] for _, t in caps.values()}
+    measured = {}
+    for name in sorted({s[0] for s, _ in caps.values()}):
+        fit = opening(pat, name, torso, arm)
+        if fit is not None:
+            dx = abs(pat.panels[name].vertices[fit["near"], 0] - fit["hem_x"])
+            measured[name] = (fit, float(dx))
+    return measured
+
+
+def shift_reach(reference, base, target, from_arm, to_arm):
+    source, orig, dest = (load_garmentcode(x) for x in (reference, base, target))
+    a, b, c = reaches(source, from_arm), reaches(orig, from_arm), reaches(dest, to_arm)
+    used = 0
+    for name in sorted(a.keys() & b.keys() & c.keys()):
+        fit, reach = c[name]
+        delta = fit["sign"] * (max(50.0, reach + a[name][1] - b[name][1]) - reach)
+        if abs(delta) < 1.0e-9:
+            continue
+        panel = dest.panels[name]
+        panel.vertices[fit["vertices"] + fit["ledge"], 0] += delta
+        for i in fit["edges"]:
+            for j in range(1, len(panel.edges[i].pts) - 1):
+                panel.edges[i].pts[j][0] += delta
+        panel.sync_edges()
+        used += 1
+    return (native_edges(target, dest)[0] if used else target), used
+
+
+def case(n, c, p, dat, w, anchors):
     gid = c["gid"]
     gid_b = p["gid"]
     a, b = (dat.joinpath(*s.split("__")) for s in (gid, gid_b))
@@ -118,6 +150,7 @@ def case(n, c, p, dat, w):
         "author": released,
     }
     truth = load_garmentcode(released)
+    arms = [10 * load_yaml(path / body)["body"]["arm_length"] for path in (a, b)]
     forecasts = {}
     native = {}
     for m, doc in cuts.items():
@@ -135,10 +168,28 @@ def case(n, c, p, dat, w):
         if doc is not None:
             oa, ob = native[q]
             shapes[1:] = [("redraft", ob), ("displacement", transfer(doc, oa, ob))]
-        forecasts[m] = q, one, shapes
+        counts = {}
+        if anchors:
+            fallback = reach = None
+            if doc is not None:
+                fallback = shapes[-1][1] if shapes[-1][1] is not None else ob
+                reach, counts["source_reach"] = shift_reach(doc, oa, ob, *arms)
+            shapes.extend(
+                [("displacement_fallback", fallback), ("source_reach", reach)]
+            )
+        forecasts[m] = q, one, shapes, counts
     # The destination release is opened for measurement only after every candidate has been built.
-    target = load_garmentcode(read(b / spec))
-    for m, (q, first, shapes) in forecasts.items():
+    target_doc = read(b / spec)
+    target = load_garmentcode(target_doc)
+    for m, (q, first, shapes, counts) in forecasts.items():
+        if anchors:
+            upper = None
+            if q is not None:
+                ob = native[q][1]
+                upper, counts["target_reach_diagnostic"] = shift_reach(
+                    target_doc, ob, ob, arms[1], arms[1]
+                )
+            shapes.append(("target_reach_diagnostic", upper))
         for rule, doc in shapes:
             grade_b = score(doc, target)
             yield dict(
@@ -148,6 +199,7 @@ def case(n, c, p, dat, w):
                 source_bits=(len(msg) if msg else 0) if m == "code" else None,
                 estimated_q=q,
                 author_q=c["truth"],
+                changed_reach_panels=counts.get(rule),
                 source_status=first["status"],
                 source_pass=first["full"],
                 **grade_b,
@@ -167,6 +219,7 @@ def run(a):
     record_json(
         proto,
         {
+            "anchors": a.anchors,
             "source": digest(src),
             "paired": digest(pair),
             "script": digest(Path(__file__)),
@@ -184,10 +237,10 @@ def run(a):
         out = a.out / f"rank{n}.json"
         if not out.exists():
             with TemporaryDirectory(dir=a.out) as td:
-                r = list(case(n, c, p, a.dataset, Path(td)))
+                r = list(case(n, c, p, a.dataset, Path(td), a.anchors))
             record_json(out, {"protocol": sig, "rows": r})
         rec = read(out)
-        if rec["protocol"] != sig or len(rec["rows"]) != 12:
+        if rec["protocol"] != sig or len(rec["rows"]) != (24 if a.anchors else 12):
             raise ValueError("Incomplete comparison")
         rows.extend(rec["rows"])
     save(a.out / "scores.csv", rows)
@@ -197,4 +250,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "study", "paired", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--anchors",
+        action="store_true",
+        help="Transfer underarm-to-cuff discrepancies and score a target-measurement diagnostic",
+    )
     run(p.parse_args())

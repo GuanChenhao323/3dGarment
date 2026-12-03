@@ -72,7 +72,7 @@ def register(a):
                 spec=digest(other / (sid + "_specification.json")),
             )
         )
-    if len(cases) != 12:
+    if len(cases) != a.expected_count or not cases:
         raise ValueError("Missing registered counterpart")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
@@ -92,4 +92,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "base", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--expected-count",type=int,default=12)
     register(p.parse_args())
