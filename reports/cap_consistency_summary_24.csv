@@ -1,0 +1,17 @@
+group,method,designs,all_four,intact_modified,plain_from_gather,gather_from_plain,retained_error_as_gather,failed_to_restore_gather,flattened_intact_gather,joint_total
+all,keep,24,2,0,2,2,22,22,0,52
+all,supplied,24,23,0,24,23,0,0,0,95
+all,reserved3,24,14,0,24,14,0,3,0,86
+all,plain_consistent3,24,15,0,24,15,0,0,0,87
+all,same_code3,24,15,0,24,15,0,0,0,87
+all,reserved5,24,22,0,24,22,0,1,0,94
+all,plain_consistent5,24,23,0,24,23,0,0,0,95
+all,same_code5,24,23,0,24,23,0,0,0,95
+certified_separated,keep,20,0,0,0,0,20,20,0,40
+certified_separated,supplied,20,19,0,20,19,0,0,0,79
+certified_separated,reserved3,20,12,0,20,12,0,1,0,72
+certified_separated,plain_consistent3,20,12,0,20,12,0,0,0,72
+certified_separated,same_code3,20,12,0,20,12,0,0,0,72
+certified_separated,reserved5,20,19,0,20,19,0,0,0,79
+certified_separated,plain_consistent5,20,19,0,20,19,0,0,0,79
+certified_separated,same_code5,20,19,0,20,19,0,0,0,79
