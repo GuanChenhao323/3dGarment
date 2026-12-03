@@ -26,7 +26,7 @@ def run(a):
         def key(row):
             return int(row["missing_source_links"]), float(row["source_upper_mm"])
 
-        picked = y if key(y) < key(x) else x
+        picked = y if not a.current_default and key(y) < key(x) else x
         rows.append(
             {
                 "rank": n,
@@ -53,4 +53,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("current", "old", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--current-default",
+        action="store_true",
+        help="Use the current generator when a separate source-based version selection is unavailable",
+    )
     run(p.parse_args())

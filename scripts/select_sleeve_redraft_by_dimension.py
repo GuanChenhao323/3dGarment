@@ -29,14 +29,13 @@ def readings(path, label):
     return out
 
 
-def question(x, y, step, adaptive):
+def question(x, y, step, name):
     common = sorted(x.keys() & y.keys())
     if not common:
         return None
-    if adaptive:
+    if name is None:
         name = max(common, key=lambda k: abs(x[k] - y[k]))
     else:
-        name = "f_cap_chord"
         if name not in common:
             return None
     return name if rounds(x[name], step) != rounds(y[name], step) else None
@@ -53,13 +52,18 @@ def run(a):
         or set(now) != {int(x["rank"]) for x in base}
     ):
         raise ValueError("Different rosters")
+    methods = {"fixed_front_cap_chord": "f_cap_chord", "adaptive": None}
+    if a.fixed_bends:
+        methods.update(
+            fixed_front_bend="f_chord_to_cap_50", fixed_back_bend="b_chord_to_cap_50"
+        )
     rows = []
     for r in base:
         n = int(r["rank"])
         initial = "current" if r["selected"] == "1.15.3" else "older"
         for step in (1, 5):
-            for adaptive in (False, True):
-                feature = question(now[n], old[n], step, adaptive)
+            for method, site in methods.items():
+                feature = question(now[n], old[n], step, site)
                 picked = initial
                 answered = tie = False
                 if feature is not None and feature in ref[n]:
@@ -75,7 +79,7 @@ def run(a):
                     {
                         "rank": n,
                         "precision_mm": step,
-                        "method": "adaptive" if adaptive else "fixed_front_cap_chord",
+                        "method": method,
                         "feature": feature,
                         "asked": int(feature is not None),
                         "answered": int(answered),
@@ -89,6 +93,9 @@ def run(a):
                         "selected": picked,
                         "source_only_target_pass": r["selected_target"],
                         "target_pass": r[picked + "_target"],
+                        "source_pass": r[picked + "_source_pass"],
+                        "joint": int(r[picked + "_source_pass"])
+                        * int(r[picked + "_target"]),
                         "oracle_either": r["oracle_either"],
                     }
                 )
@@ -102,4 +109,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("current", "older", "grades", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--fixed-bends",
+        action="store_true",
+        help="Additionally test the fixed mid-arc chord offsets on front and back panels",
+    )
     run(p.parse_args())

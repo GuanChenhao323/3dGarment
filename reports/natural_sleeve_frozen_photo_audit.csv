@@ -1,0 +1,13 @@
+id,receipt,history,policy,asks,selected,correct,repair,edit,joint,kept,equal_complete_predictions,patches_per_image,different_patches,different_values,max_input_delta
+case_00,plain,plain,ease_plain,0,0,1,1,1,1,1,1,2304,22,852,1.4196078777313232
+case_00,plain,plain,ease_gather,0,0,1,1,1,1,1,1,2304,22,852,1.4196078777313232
+case_00,plain,plain,ask_on_ease,0,0,1,1,1,1,1,1,2304,22,852,1.4196078777313232
+case_01,plain,gather,ease_plain,0,0,0,1,0,0,1,1,2304,22,852,1.4196078777313232
+case_01,plain,gather,ease_gather,0,0,0,1,0,0,1,1,2304,22,852,1.4196078777313232
+case_01,plain,gather,ask_on_ease,0,0,0,1,0,0,1,1,2304,22,852,1.4196078777313232
+case_02,gather,plain,ease_plain,0,0,1,1,1,1,1,1,2304,22,852,1.4196078777313232
+case_02,gather,plain,ease_gather,0,1,0,1,0,0,1,1,2304,22,852,1.4196078777313232
+case_02,gather,plain,ask_on_ease,1,0,1,1,1,1,1,1,2304,22,852,1.4196078777313232
+case_03,gather,gather,ease_plain,0,0,0,1,0,0,1,1,2304,22,852,1.4196078777313232
+case_03,gather,gather,ease_gather,0,1,1,1,1,1,1,1,2304,22,852,1.4196078777313232
+case_03,gather,gather,ask_on_ease,1,1,1,1,1,1,1,1,2304,22,852,1.4196078777313232
