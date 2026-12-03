@@ -3,12 +3,14 @@
 import argparse
 import json
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import duckdb
 from adaptive_sleeve_handoff import arcs, width
 from archived_sleeve_ratio import joins
+from bound_pattern_contour_distance import contour_bounds
 from edit_matched_cap_intents import read
 from edit_saved_sleeve_request import repair
 from estimate_cap_fullness_from_surface import native_spec
@@ -18,7 +20,7 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from register_paired_sleeve_bodies import load_yaml
 from semantic_sleeve_edit import pack_class
-from test_paired_release_grading import score
+from test_paired_release_grading import same_panel, score
 from test_shared_sleeve_reach_families import save
 
 from sewable.core.pattern import load_garmentcode
@@ -56,7 +58,39 @@ def measurements(pat, arm):
     return out
 
 
-def lengthen(doc, arm, desired, policy):
+def translate(panel, delta):
+    panel.vertices[:] += delta
+    for edge in panel.edges:
+        for j in range(1, len(edge.pts) - 1):
+            edge.pts[j] = edge.pts[j] + delta
+    panel.sync_edges()
+
+
+def wrist_registered(doc, arm):
+    if doc is None:
+        return None
+    pat = load_garmentcode(doc)
+    m = measurements(pat, arm)
+    if not m:
+        return None
+    for name, (_, _, _, hem) in m.items():
+        panel = pat.panels[name]
+        translate(panel, -panel.vertices[list(hem)].mean(axis=0))
+    return replace(pat, panels={k: pat.panels[k] for k in NAMES})
+
+
+def compare_registered(source, target):
+    if (
+        source is None
+        or target is None
+        or not all(same_panel(source.panels[k], target.panels[k]) for k in NAMES)
+    ):
+        return 0, None
+    metric = contour_bounds(source, target)
+    return metric["within"], metric["high"]
+
+
+def lengthen(doc, arm, desired, policy, *, fixed_wrist=False):
     if desired is None:
         return None
     pat = load_garmentcode(doc)
@@ -71,6 +105,8 @@ def lengthen(doc, arm, desired, policy):
         panel = pat.panels[name]
         panel.vertices[list(hem), 0] -= sign * (final - x)
         panel.sync_edges()
+        if fixed_wrist:
+            translate(panel, [sign * (final - x), 0])
     return native_edges(doc, pat)[0]
 
 
@@ -112,13 +148,51 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
             dest = work / (k + ".json")
             repair(inc, b, arm, dest, consistent=False)
             docs[k] = read(dest)
+    if a.wrist_frame:
+        external_file = work / "external_source.json"
+        record_json(external_file, ext)
+        docs["external_intact"] = ext
+        try:
+            paired_msg = pack_class(external_file, h == "gather")
+        except ValueError as ex:
+            if "do not share a feasible cell" not in str(ex):
+                raise
+            paired_msg = None
+        docs["external_archive"] = None
+        if paired_msg and len(paired_msg) == bits:
+            out = work / "paired_repair.json"
+            repair(inc, paired_msg, arm, out, consistent=False)
+            docs["external_archive"] = read(out)
+        source_registered = wrist_registered(ext, arm)
+        target_registered = wrist_registered(goal, arm)
     for method, doc in docs.items():
         orig = score(doc, ref)
         candidate = score(doc, end)
+        if a.wrist_frame:
+            srcok, srcerr = compare_registered(
+                wrist_registered(doc, arm), source_registered
+            )
         for policy in ("uniform", "fraction"):
-            changed = lengthen(doc, arm, obs, policy) if doc is not None else None
+            changed = (
+                lengthen(doc, arm, obs, policy, fixed_wrist=a.wrist_frame)
+                if doc is not None
+                else None
+            )
             result = score(changed, end)
+            extra = {}
+            if a.wrist_frame:
+                dstok, dsterr = compare_registered(
+                    wrist_registered(changed, arm), target_registered
+                )
+                extra = {
+                    "registered_source_sleeves": srcok,
+                    "registered_target_sleeves": dstok,
+                    "registered_joint_sleeves": srcok * dstok,
+                    "registered_source_max_mm": srcerr,
+                    "registered_target_max_mm": dsterr,
+                }
             yield {
+                **extra,
                 "rank": n,
                 "history": h,
                 "external_split": sp,
@@ -183,6 +257,7 @@ def run(a):
             "unique_with_instruction": sum(
                 counts[k] == 1 and bool(t) for k, t in meta_rows
             ),
+            "fixed_wrist": a.wrist_frame,
             "source": "independent published before/after paper",
             "target_input": "one measured right-front underarm reach in mm, used identically across policies; target paper otherwise used only for scoring",
             "order": "by roster rank, one row each per policy; all unmatched and unsupported counts retained",
@@ -241,16 +316,20 @@ def run(a):
                         "joint": 0,
                     }
                     for method in (
-                        "intact_source",
-                        "received",
-                        "always_plain",
-                        "archived_class",
+                        ["intact_source", "received", "always_plain", "archived_class"]
+                        + (
+                            ["external_intact", "external_archive"]
+                            if a.wrist_frame
+                            else []
+                        )
                     )
                     for policy in ("uniform", "fraction")
                 ]
             record_json(stamp, {"protocol": sig, "rows": res})
         stored = read(stamp)
-        if stored["protocol"] != sig or len(stored["rows"]) != 8:
+        if stored["protocol"] != sig or len(stored["rows"]) != (
+            12 if a.wrist_frame else 8
+        ):
             raise ValueError("Incomplete edit")
         rows.extend(stored["rows"])
     if seen != included:
@@ -263,4 +342,9 @@ if __name__ == "__main__":
     for k in ("dataset", "snapshot", "study", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument(
+        "--wrist-frame",
+        action="store_true",
+        help="Hold each wrist fixed in local paper coordinates, include the external intact originals, and score sleeve outlines after wrist registration.",
+    )
     run(p.parse_args())
