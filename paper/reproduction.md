@@ -1047,3 +1047,17 @@ For direct reconstruction, run `execute_archived_sleeve_cells.py DATA NATURAL_ST
 ## Printable curved sleeve pilot
 
 Run `python scripts/print_paired_sleeve_pilot.py OUTPUT.pdf` to print the five original analytic templates, sewing instructions and measurement sheet. Use the print scale bars on both axes. The digital comparison uses the same cut boundaries, stitch line, mount positions and hem marker. In the project's Warp 1.9.1 environment with Triangle installed, run `python scripts/drape_printed_sleeve_pilot.py configs/xpbd_default.yaml NEW_OUT`. Include the project and its scripts on the Python path. The GarmentCode-specific Warp fork used by the release drapes is a separate environment. The registered digital output records the cotton preset, both starts and all four cap lengths.
+
+### Using the three-bit record on a new receipt
+
+The encoder takes an intact GarmentCode paper with four supported sleeve-cap joins. The shared model uses one fullness in [1, 1.20] for both sleeves. The encoder checks that the source fits the selected cell on all four joins. The decoder needs the stored number, the incoming paper and the avatar arm length in millimetres. It emits the repaired CAD file. A keep preserves the complete original file byte for byte. Both sides use the same bit count, three by default.
+
+```bash
+symbol=$(python scripts/archived_sleeve_ratio.py encode "$intact_paper")
+python scripts/archived_sleeve_ratio.py repair "$incoming_paper" "$repaired_paper" \
+  --code "$symbol" --arm-mm "$arm_mm"
+python scripts/edit_received_sleeve_fullness.py "$repaired_paper" "$edited_paper" \
+  --arm-mm "$arm_mm" --factor 1.1
+```
+
+The symbol is an integer from 0 through 7. A receiver has no use for the original source file after reading its symbol. The three-bit cost is for that integer on a seam with known addressing, representation and range. The avatar measurement is a shared input to the editor.
