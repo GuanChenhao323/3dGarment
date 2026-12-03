@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from adaptive_sleeve_handoff import arcs, width
-from archived_sleeve_ratio import bounds
+from archived_sleeve_ratio import bounds, canonical, ratio
 from edit_matched_cap_intents import read
 from edit_saved_sleeve_request import repair
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
@@ -147,6 +147,40 @@ def prepare(a):
     )
 
 
+def interpreted_messages(names, interval, raw, declared_gather, bits):
+    """Counterfactual readings of the same frozen prediction, with explicit source-bit controls."""
+    cells = bounds(bits, reserve_plain=True)
+
+    def symbol(positive, factor):
+        index = (
+            max(1, min(2**bits - 1, bisect_right(cells, factor) - 1)) if positive else 0
+        )
+        return format(index, f"0{bits}b")
+
+    # Harvested bilateral ease stores the author's extra ratio as an upper bound.
+    # Treating that bound as a point is an empirical policy, not its logical meaning.
+    equal = bool(interval and names == ["seam_equal"] * 2)
+    positive = bool(
+        interval and all(n in ("gather", "ease") for n in names) and interval[1] > 1
+    )
+    upper = interval[1] if positive else 1.10
+    measured = (
+        ratio(canonical(raw))
+        if declared_gather and calibrated_class(raw, 0.1)
+        else 1.10
+    )
+    return [
+        (
+            "model_upper",
+            True if positive else False if equal else None,
+            symbol(positive, upper) if equal or positive else None,
+        ),
+        ("bit_midrange", declared_gather, symbol(declared_gather, 1.10)),
+        ("bit_model_upper", declared_gather, symbol(declared_gather, upper)),
+        ("bit_received_ratio", declared_gather, symbol(declared_gather, measured)),
+    ]
+
+
 def grade(a):
     proto = read(a.out / "protocol.json")
     if proto["source"] != digest(a.study / "registration.json") or proto[
@@ -204,21 +238,22 @@ def grade(a):
             cells = bounds(bits, reserve_plain=True)
             cell = max(1, min(2**bits - 1, bisect_right(cells, sum(interval) / 2) - 1))
             fm = format(cell, f"0{bits}b")
-        for method, selected in (
-            ("model", flag),
-            ("received_ruler", calibrated_class(raw, 0.1)),
-            ("archived_class", h == "gather"),
-        ):
-            msg = fm
-            if method != "model":
+        if a.interpret_ease:
+            methods = interpreted_messages(names, interval, raw, h == "gather", bits)
+        else:
+            methods = [("model", flag, fm)]
+            for name, src_path, select in (
+                ("received_ruler", inc, calibrated_class(raw, 0.1)),
+                ("archived_class", src, h == "gather"),
+            ):
                 try:
-                    msg = pack_class(
-                        src if method == "archived_class" else inc, selected
-                    )
+                    msg = pack_class(src_path, select)
                 except ValueError as ex:
                     if "do not share a feasible cell" not in str(ex):
                         raise
                     msg = None
+                methods.append((name, select, msg))
+        for method, selected, msg in methods:
             rp = ed = 0
             kept = None
             if msg is not None and len(msg) == bits:
@@ -235,10 +270,23 @@ def grade(a):
                     "rank": n,
                     "history": h,
                     "condition": r["condition"],
+                    **(
+                        {
+                            "bits": bits,
+                            "emitted_symbol": msg,
+                            "decoded_hi": interval[1] if interval else None,
+                        }
+                        if a.interpret_ease
+                        else {}
+                    ),
                     "training_design_overlap": int(r["training_design_overlap"]),
                     "method": method,
-                    "front_op": names[0] if method == "model" else None,
-                    "back_op": names[1] if method == "model" else None,
+                    "front_op": names[0]
+                    if method == "model" or a.interpret_ease
+                    else None,
+                    "back_op": names[1]
+                    if method == "model" or a.interpret_ease
+                    else None,
                     "selected": int(selected) if selected is not None else None,
                     "correct": int(
                         selected is not None and selected == (h == "gather")
@@ -252,14 +300,14 @@ def grade(a):
                     "kept": kept,
                 }
             )
-    if len(rows) != 3 * len(pred):
+    if len(rows) != (4 if a.interpret_ease else 3) * len(pred):
         raise ValueError("Incomplete matched comparison")
     dest = (
         "scores.csv"
         if a.prefix_batches is None
         else f"scores_prefix{a.prefix_batches}.csv"
     )
-    save(a.out / dest, rows)
+    save(a.out / ("ease_" + dest if a.interpret_ease else dest), rows)
 
 
 if __name__ == "__main__":
@@ -268,10 +316,11 @@ if __name__ == "__main__":
     for k in ("dataset", "study", "baseline", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--train", type=Path)
+    p.add_argument("--interpret-ease", action="store_true")
     p.add_argument("--prefix-batches", type=int, choices=range(1, 42), metavar="1..41")
     a = p.parse_args()
     if a.stage == "prepare":
-        if a.prefix_batches is not None:
+        if a.prefix_batches is not None or a.interpret_ease:
             p.error("Batch prefixes apply only to grading")
         if not a.train:
             p.error("Provide the actual v2 training JSONL")
