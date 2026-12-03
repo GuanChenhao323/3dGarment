@@ -11,6 +11,7 @@ import duckdb
 from adaptive_sleeve_handoff import arcs, width
 from archived_sleeve_ratio import joins
 from bound_pattern_contour_distance import contour_bounds
+from calibrate_external_sleeve_length import predict
 from edit_matched_cap_intents import read
 from edit_saved_sleeve_request import repair
 from estimate_cap_fullness_from_surface import native_spec
@@ -172,9 +173,19 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
             srcok, srcerr = compare_registered(
                 wrist_registered(doc, arm), source_registered
             )
+        desired = obs
+        if a.instruction:
+            observed = (
+                measurements(load_garmentcode(doc), arm) if doc is not None else None
+            )
+            desired = (
+                predict(a.instruction_parameters, observed["right_sleeve_f"][0])
+                if observed
+                else None
+            )
         for policy in ("uniform", "fraction"):
             changed = (
-                lengthen(doc, arm, obs, policy, fixed_wrist=a.wrist_frame)
+                lengthen(doc, arm, desired, policy, fixed_wrist=a.wrist_frame)
                 if doc is not None
                 else None
             )
@@ -202,6 +213,7 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
                 "source_status": match["status"],
                 "source_max_sleeve_mm": match["sleeve_mm"],
                 "target_reach_mm": obs,
+                "used_reach_mm": desired,
                 "old_reach_mm": oldreach,
                 "unchanged_target": candidate["full"],
                 "repair": orig["full"],
@@ -216,6 +228,15 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
 
 
 def run(a):
+    if a.instruction:
+        if not a.external_holdout or not a.wrist_frame:
+            raise ValueError(
+                "Use the disjoint official test registration for the instruction-only study"
+            )
+        cfg = read(a.instruction)
+        if cfg["n_train"] != 54 or cfg["measured"] != 54:
+            raise ValueError("Expected the training-only length calibration")
+        a.instruction_parameters = cfg["parameters"]
     reg = a.study / "registration.json"
     meta = read(reg)
     g = meta["cases"]
@@ -267,8 +288,13 @@ def run(a):
                 counts[k] == 1 and bool(t) for k, t in meta_rows
             ),
             "fixed_wrist": a.wrist_frame,
+            "instruction_only": digest(a.instruction) if a.instruction else None,
             "source": "independent published before/after paper",
-            "target_input": "one measured right-front underarm reach in mm, used identically across policies; target paper otherwise used only for scoring",
+            "target_input": (
+                "no target measurement; fitted training rule on repaired input"
+                if a.instruction
+                else "one measured right-front underarm reach in mm, used identically across policies; target paper otherwise used only for scoring"
+            ),
             "order": "by roster rank, one row each per policy; all unmatched and unsupported counts retained",
         },
     )
@@ -359,4 +385,9 @@ if __name__ == "__main__":
         help="Hold each wrist fixed in local paper coordinates, include the external intact originals, and score sleeve outlines after wrist registration.",
     )
     p.add_argument("--external-holdout", action="store_true")
+    p.add_argument(
+        "--instruction",
+        type=Path,
+        help="Use a training-only length rule instead of any target measurement",
+    )
     run(p.parse_args())

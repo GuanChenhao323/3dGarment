@@ -1,0 +1,48 @@
+{
+  "n_train": 54,
+  "measured": 54,
+  "selection": "minimum leave-one-design-out median absolute target reach error, then mean",
+  "policies": {
+    "gain_mm": {
+      "median_error_mm": 40.524925324697534,
+      "mean_error_mm": 42.65708721764649,
+      "within_3mm": 2,
+      "parameters": [
+        1.0,
+        77.80216588211036
+      ]
+    },
+    "multiplier": {
+      "median_error_mm": 28.86893029316318,
+      "mean_error_mm": 50.21282278206982,
+      "within_3mm": 1,
+      "parameters": [
+        1.4793980632641635,
+        0.0
+      ]
+    },
+    "final_mm": {
+      "median_error_mm": 107.28306222058663,
+      "mean_error_mm": 141.3128216641047,
+      "within_3mm": 1,
+      "parameters": [
+        0.0,
+        372.0936694347687
+      ]
+    },
+    "affine": {
+      "median_error_mm": 32.076863888411594,
+      "mean_error_mm": 38.713916676469225,
+      "within_3mm": 3,
+      "parameters": [
+        1.181768826678934,
+        48.03251229405541
+      ]
+    }
+  },
+  "selected": "multiplier",
+  "parameters": [
+    1.4793980632641635,
+    0.0
+  ]
+}
