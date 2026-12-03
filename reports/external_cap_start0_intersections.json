@@ -1,0 +1,99 @@
+{
+  "release": {
+    "vertices": 15375,
+    "faces": 30324,
+    "triangle_pairs": 389,
+    "by_panel": {}
+  },
+  "release_rest": "09c3539d2e1c48da0f32a9535d613564a96878b8903ecce6438f7fba2af0bc19",
+  "release_surface": "9f9264a049701ac19b111adc00f1b9fcedaad58f6cc6b115c2f13e9cf8d646b4",
+  "release_raw_vertices": 15991,
+  "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985",
+  "source": {
+    "mesh": "680392d188b3265e02aec4436ae957f2b66b4f8e9e396d1a13b0b41c127bc451",
+    "static": true,
+    "native_self": 342,
+    "native_body": 0,
+    "vertices": 15350,
+    "faces": 30274,
+    "triangle_pairs": 502,
+    "by_panel": {
+      "left_btorso/skirt_back": 127,
+      "right_btorso/skirt_back": 55,
+      "right_btorso/right_btorso": 158,
+      "left_btorso/left_btorso": 133,
+      "right_btorso/unassigned": 2,
+      "left_btorso/unassigned": 2,
+      "right_ftorso/right_ftorso": 11,
+      "left_ftorso/skirt_front": 14
+    }
+  },
+  "alternative": {
+    "mesh": "e9710975144c655ba81c94c7c6cce24fb17b7c03e4994321ea2fdc2ab27ec443",
+    "static": true,
+    "native_self": 361,
+    "native_body": 0,
+    "vertices": 15363,
+    "faces": 30300,
+    "triangle_pairs": 540,
+    "by_panel": {
+      "left_btorso/left_btorso": 133,
+      "right_btorso/skirt_back": 118,
+      "right_btorso/right_btorso": 117,
+      "left_btorso/skirt_back": 158,
+      "left_btorso/unassigned": 6,
+      "right_btorso/unassigned": 8
+    }
+  },
+  "common_receipt": {
+    "mesh": "a6fece292f11495714af5b4e2183928caafb63777239b1b3f15063cfb2000fe8",
+    "static": true,
+    "native_self": 259,
+    "native_body": 0,
+    "vertices": 15388,
+    "faces": 30350,
+    "triangle_pairs": 385,
+    "by_panel": {
+      "left_btorso/skirt_back": 91,
+      "left_btorso/left_btorso": 131,
+      "left_btorso/unassigned": 8,
+      "right_btorso/right_btorso": 101,
+      "right_btorso/skirt_back": 49,
+      "right_btorso/unassigned": 5
+    }
+  },
+  "restored_source": {
+    "mesh": "d07c3ff040a250baa832f6ed5bac250e4b9ca128e82777654f279e1da467a942",
+    "static": true,
+    "native_self": 221,
+    "native_body": 0,
+    "vertices": 15354,
+    "faces": 30282,
+    "triangle_pairs": 281,
+    "by_panel": {
+      "left_btorso/skirt_back": 87,
+      "left_btorso/left_btorso": 54,
+      "right_btorso/skirt_back": 53,
+      "right_btorso/right_btorso": 71,
+      "left_btorso/unassigned": 7,
+      "right_btorso/unassigned": 9
+    }
+  },
+  "restored_alternative": {
+    "mesh": "b45dddccb4b81314b3ac0260200570d1da19ca7b3fa779501b9065012ae4b1ac",
+    "static": true,
+    "native_self": 207,
+    "native_body": 0,
+    "vertices": 15371,
+    "faces": 30316,
+    "triangle_pairs": 281,
+    "by_panel": {
+      "left_btorso/skirt_back": 82,
+      "left_btorso/left_btorso": 132,
+      "right_btorso/right_btorso": 45,
+      "right_btorso/skirt_back": 15,
+      "left_btorso/unassigned": 3,
+      "left_ftorso/left_ftorso": 4
+    }
+  }
+}
