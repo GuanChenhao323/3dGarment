@@ -1,0 +1,7 @@
+method,designs,all_requests,gained_vs_paper,lost_vs_paper,plus10,half_excess,double_excess,supported,handoffs,repair,intact_kept,intact_count
+endpoints_message,24,19,2,2,20,22,20,96,96,94,48,48
+endpoints_paper,24,19,2,2,20,22,20,96,96,94,48,48
+message,24,19,0,0,21,22,19,96,96,94,48,48
+paper,24,19,0,0,21,22,19,96,96,94,48,48
+uniform_message,24,5,0,14,18,19,5,96,96,90,48,48
+uniform_paper,24,5,0,14,18,19,5,96,96,90,48,48
