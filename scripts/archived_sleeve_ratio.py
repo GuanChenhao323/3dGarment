@@ -18,11 +18,15 @@ from transfer_sleeve_witnesses import cap_edges
 from sewable.core.pattern import load_garmentcode
 
 
-def bounds(bits):
-    if type(bits) is not int or not 0 <= bits <= 4:
-        raise ValueError("Use zero through four stored bits")
-    cells = 1 << bits
-    return [1 + i / (5 * cells) for i in range(cells + 1)]
+def bounds(bits, *, reserve_plain=False):
+    if type(bits) is not int or not int(reserve_plain) <= bits <= 8:
+        raise ValueError(
+            "Use at most eight bits; a reserved plain symbol needs at least one"
+        )
+    cells = (1 << bits) - int(reserve_plain)
+    edges = [1 + i / (5 * cells) for i in range(cells + 1)]
+    # A repeated first edge makes symbol zero an exact equality constraint.
+    return [1.0, *edges] if reserve_plain else edges
 
 
 def joins(pattern):
@@ -35,8 +39,14 @@ def joins(pattern):
     return geometry, edges
 
 
-def encode(source, bits=3):
-    edges = bounds(bits)
+def measured_code(edges, ratio, lengths):
+    if edges[:2] == [1, 1] and decode(edges, 0, lengths) is None:
+        return 0
+    return min(len(edges) - 2, bisect_right(edges, ratio) - 1)
+
+
+def encode(source, bits=3, *, reserve_plain=False):
+    edges = bounds(bits, reserve_plain=reserve_plain)
     pattern = load_garmentcode(read(source))
     geometry, roles = joins(pattern)
     stored = oriented_lengths(geometry)
@@ -46,10 +56,10 @@ def encode(source, bits=3):
     ratio = sum(s for s, t in pairs) / sum(t for s, t in pairs)
     # The protocol clips the measured ratio at the two supported fullness limits.
     ratio = min(edges[-1], max(edges[0], ratio))
-    code = min(len(edges) - 2, bisect_right(edges, ratio) - 1)
     lengths = [
         (pattern.edge(s).length(), pattern.edge(t).length()) for s, t in roles.values()
     ]
+    code = measured_code(edges, ratio, lengths)
     if decode(edges, code, lengths) is not None:
         raise ValueError(
             "This intact source cannot be represented by one common fullness cell at the 3 mm tolerance"
@@ -70,10 +80,10 @@ def decode(intervals, code, lengths):
     return None if lower <= upper else (lo + hi) / 2
 
 
-def repair(receipt, code, arm_mm, output, bits=3):
+def repair(receipt, code, arm_mm, output, bits=3, *, reserve_plain=False):
     if not math.isfinite(arm_mm) or arm_mm <= 0:
         raise ValueError("Supply a positive avatar arm length in millimetres")
-    intervals = bounds(bits)
+    intervals = bounds(bits, reserve_plain=reserve_plain)
     pattern = load_garmentcode(read(receipt))
     _, roles = joins(pattern)
     lengths = [
@@ -104,10 +114,22 @@ if __name__ == "__main__":
     dec.add_argument("--code", type=int, required=True)
     dec.add_argument("--arm-mm", type=float, required=True)
     for cmd in (enc, dec):
-        cmd.add_argument("--bits", type=int, default=3, choices=range(5))
+        cmd.add_argument("--bits", type=int, default=3, choices=range(9))
+        cmd.add_argument(
+            "--reserve-plain",
+            action="store_true",
+            help="Reserve symbol zero for exact equality; both endpoints must use the same codebook",
+        )
     args = parser.parse_args()
     if args.command == "encode":
-        print(encode(args.source, args.bits))
+        print(encode(args.source, args.bits, reserve_plain=args.reserve_plain))
     else:
-        q = repair(args.receipt, args.code, args.arm_mm, args.output, args.bits)
+        q = repair(
+            args.receipt,
+            args.code,
+            args.arm_mm,
+            args.output,
+            args.bits,
+            reserve_plain=args.reserve_plain,
+        )
         print(json.dumps({"action": "keep" if q is None else "repair", "fullness": q}))

@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from archived_sleeve_ratio import bounds, decode, joins
+from archived_sleeve_ratio import bounds, decode, joins, measured_code
 from bound_pattern_contour_distance import contour_bounds
 from compare_sleeve_endpoint_codebooks import decision, tolerance_grid
 from edit_matched_cap_intents import read
@@ -52,7 +52,9 @@ def plain_symbol_policies(archive, source_arcs, declared_plain, observed):
         yield label, ((0, exact_gate) if plain else gather)
 
 
-def score_case(case, rank, dataset, work, rate_controls=False, plain_symbol=False):
+def score_case(
+    case, rank, dataset, work, rate_controls=False, plain_symbol=False, precision=False
+):
     gid = case["gid"]
     folder = dataset.joinpath(*gid.split("__"))
     stem = folder.name
@@ -78,7 +80,7 @@ def score_case(case, rank, dataset, work, rate_controls=False, plain_symbol=Fals
         for h, q in truths.items()
     }
     separations = {}
-    if rate_controls or plain_symbol:
+    if rate_controls or plain_symbol or precision:
         separations = {
             "source_separation_lower_mm": contour_bounds(
                 targets["plain"], targets["gather"]
@@ -130,6 +132,23 @@ def score_case(case, rank, dataset, work, rate_controls=False, plain_symbol=Fals
                     cells = bounds(bits)
                     symbol = min(2**bits - 1, bisect_right(cells, archive) - 1)
                     policies[f"uniform{bits}"] = symbol, decode(cells, symbol, observed)
+            if precision:
+                policies = {
+                    "keep": (-1, None),
+                    "supplied": (-1, gate(truth, observed)),
+                    "measured": (-1, gate(archive, observed)),
+                }
+                source_arcs = lengths(targets[source])
+                for bits in (3, 4, 5, 6, 8):
+                    for reserve, family in ((False, "uniform"), (True, "reserved")):
+                        cells = bounds(bits, reserve_plain=reserve)
+                        symbol = measured_code(cells, archive, source_arcs)
+                        # Invalid archival inputs remain in the denominator as abstentions.
+                        policies[f"{family}{bits}"] = (
+                            (-2, None)
+                            if decode(cells, symbol, source_arcs) is not None
+                            else (symbol, decode(cells, symbol, observed))
+                        )
             for m, (symbol, action) in policies.items():
                 if action not in cache:
                     cut = path
@@ -188,6 +207,8 @@ def run(a):
             "n": len(cases),
             "rate_controls": a.rate_controls,
             "plain_symbol": a.plain_symbol,
+            "precision": a.precision,
+            "archive": digest(Path(__file__).with_name("archived_sleeve_ratio.py")),
             "future": 1.1,
             "primary": "both repairs and continuations on both common receipts under both histories",
         },
@@ -199,12 +220,20 @@ def run(a):
         if not dest.exists():
             with TemporaryDirectory(dir=a.out) as td:
                 result = score_case(
-                    c, n, a.dataset, Path(td), a.rate_controls, a.plain_symbol
+                    c,
+                    n,
+                    a.dataset,
+                    Path(td),
+                    a.rate_controls,
+                    a.plain_symbol,
+                    a.precision,
                 )
             record_json(dest, {"protocol": sig, "rows": result})
         data = read(dest)
         if data["protocol"] != sig or len(data["rows"]) != (
-            16 if a.rate_controls else (40 if a.plain_symbol else 24)
+            52
+            if a.precision
+            else (16 if a.rate_controls else (40 if a.plain_symbol else 24))
         ):
             raise ValueError("Unexpected case result")
         rows.extend(data["rows"])
@@ -218,4 +247,5 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--rate-controls", action="store_true")
     mode.add_argument("--plain-symbol", action="store_true")
+    mode.add_argument("--precision", action="store_true")
     run(p.parse_args())
