@@ -77,6 +77,8 @@ function draft(size, ease) {
   const equal = locate(backStation)
   const original = top.snippets.backSleeveNotch || under.snippets.backSleeveNotch
   const originalPanel = top.snippets.backSleeveNotch ? 'top' : original ? 'under' : ''
+  const originalLocal = original ? (originalPanel === 'top' ? backTop : backUnder).measureAlong(original.anchor) : null
+  assert.ok(!original || Number.isFinite(originalLocal))
   const seamFingerprint = () => [top, under].map(part => part.paths.seam.asPathstring()).join('|')
   const before = seamFingerprint()
   const renderedCount = () => (pattern.render().match(/(?:xlink:)?href="#bnotch"/g) || []).length
@@ -91,6 +93,8 @@ function draft(size, ease) {
   const dist = (a, b) => a.panel === b.panel ? a.point.dist(b.point) : null
   return {
     version: about.version, size, ease, present: Number(Boolean(original)), original_panel: originalPanel,
+    original_station_mm: original ? originalLocal + (originalPanel === 'under' ? split : 0) : null,
+    reference_station_mm: reference, guide_length_mm: split + backUnder.length(),
     reference_panel: target.panel, inferred_panel: recovered.panel, full_ease_mm: referenceEase,
     inferred_station_error_mm: Math.abs(inferred - reference), equal_station_error_mm: Math.abs(backStation - reference),
     first_match_station_error_mm: Math.abs(backStation + frontArc - frontStation - reference),
