@@ -1,6 +1,7 @@
 """Repeat the binary handoff on the very first unseen design with its unaltered natural gather amount."""
 
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -18,18 +19,66 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from score_released_routed_seams import curve_distance
 from semantic_sleeve_edit import emphasize, pack_class
+from test_selective_sleeve_edit import score_cut
 from test_shared_sleeve_reach_families import save
-from test_transverse_sleeve_tape import passes_cut
 
 from sewable.core.pattern import load_garmentcode
+
+
+def released_case(study, scores):
+    roster = read(study / "registration.json")
+    protocol = read(scores.parent / "protocol.json")
+    if (
+        roster["start_after"] != 2699
+        or roster["screened"] != 1200
+        or protocol["roster"] != digest(study / "registration.json")
+        or not protocol["declared_window"]
+        or not protocol["released_gather"]
+    ):
+        raise ValueError("Expected the registered released-paper crossover")
+    eligible = []
+    with scores.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    for n, case in enumerate(roster["cases"], 1):
+        group = [
+            r
+            for r in rows
+            if int(r["rank"]) == n and r["method"] in ("declared", "old_code")
+        ]
+        if {(r["method"], r["history"], r["receipt"]) for r in group} != {
+            (m, h, v)
+            for m in ("declared", "old_code")
+            for h in ("gather", "plain")
+            for v in ("gather", "plain")
+        } or len(group) != 8:
+            raise ValueError("Missing registered handoff")
+        if all(r["supported"] == "1" for r in group):
+            eligible.append((n, case["truth"], group[0]["old_collision"] == "1"))
+    if not eligible:
+        raise ValueError("No encodable pair")
+    collisions = [x for x in eligible if x[2]]
+    rank = (
+        min(x[0] for x in collisions)
+        if collisions
+        else min(eligible, key=lambda x: (x[1], x[0]))[0]
+    )
+    return rank, {
+        "release_scores": digest(scores),
+        "encodable": len(eligible),
+        "collisions": len(collisions),
+        "selection": "first encodable symbol collision, otherwise weakest encodable declared gather",
+    }
 
 
 def run(a):
     reg = a.study / "registration.json"
     roster = read(reg)
-    if roster["start_after"] != 2467 or not roster["cases"]:
+    rank, selection = 1, {}
+    if a.released_scores:
+        rank, selection = released_case(a.study, a.released_scores)
+    elif roster["start_after"] != 2467 or not roster["cases"]:
         raise ValueError("Expected independent calibration roster")
-    c = roster["cases"][0]
+    c = roster["cases"][rank - 1]
     gid = c["gid"]
     folder = a.dataset.joinpath(*gid.split("__"))
     sid = folder.name
@@ -74,8 +123,8 @@ def run(a):
         folder.mkdir(exist_ok=True)
         return folder / (sid + "_specification.json")
 
-    selective = a.selective_from is not None
-    if selective:
+    selective = a.selective_from is not None or a.released_scores is not None
+    if a.selective_from:
         previous = read(a.selective_from / "protocol.json")
         if previous["cohort"] != digest(reg) or previous["rank"] != 1:
             raise ValueError(
@@ -83,8 +132,12 @@ def run(a):
             )
     for h, q in [("plain", 1.0), ("gather", c["truth"])]:
         inputs[h] = output(h + "_source")
-        source = native_spec(gid, folder, q)
-        if selective:
+        source = (
+            read(src)
+            if a.released_scores and h == "gather"
+            else native_spec(gid, folder, q)
+        )
+        if a.selective_from:
             prior = a.selective_from / (h + "_source") / (sid + "_specification.json")
             source = registered_spec(prior, source)
         registered_spec(inputs[h], source, create=True)
@@ -129,12 +182,16 @@ def run(a):
                         "method": method,
                         "receipt": view,
                         "history": h,
-                        "repair": passes_cut(
-                            read(first), load_garmentcode(read(inputs[h]))
-                        ),
-                        "edit": passes_cut(
-                            read(last), load_garmentcode(read(cuts[h + "_target"]))
-                        ),
+                        "repair": score_cut(
+                            first,
+                            load_garmentcode(read(inputs[h])),
+                            bool(a.released_scores),
+                        )[0],
+                        "edit": score_cut(
+                            last,
+                            load_garmentcode(read(cuts[h + "_target"])),
+                            bool(a.released_scores),
+                        )[0],
                     }
                 cuts[label] = dest
     aliases = {}
@@ -148,12 +205,13 @@ def run(a):
         a.out / "protocol.json",
         {
             "cohort": digest(reg),
-            "rank": 1,
+            "rank": rank,
+            **selection,
             "native_q": c["truth"],
             "symbols": symbols,
             "codebooks": codes,
             "selective_from": digest(a.selective_from / "protocol.json")
-            if selective
+            if a.selective_from
             else None,
             "semantic_editor": digest(
                 Path(__file__).with_name("semantic_sleeve_edit.py")
@@ -230,7 +288,13 @@ if __name__ == "__main__":
     for k in ("dataset", "study", "archive", "system", "config", "texture", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--prepare-only", action="store_true")
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--released-scores",
+        type=Path,
+        help="Independent registered release crossover, selecting on code availability and collision only",
+    )
+    mode.add_argument(
         "--selective-from",
         type=Path,
         help="Use the registered sources of the numeric pilot for the author-conditional +0.05 request",

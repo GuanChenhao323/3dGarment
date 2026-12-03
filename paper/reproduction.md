@@ -1157,3 +1157,18 @@ CURRENT scripts/select_sleeve_redraft_by_dimension.py OUT/current_dimensions/rea
 To grade from the repaired equalized source, run `grade_recovered_sleeve_across_bodies.py source DATA STUDY OUT/recovered` under CURRENT. Run the same script's `target DATA PAIRED OUT/recovered OUT/current_recovered --reference` under CURRENT and `target DATA PAIRED OUT/recovered OUT/older_recovered` under OLDER. Score the two new scores.csv files with `score_source_selected_sleeve_redrafts.py --current-default`, then give the two new readings.csv files and that grade table to the dimension selector. A missing message counts as a failure. The receiver uses the measured ratio of its repaired paper. The simulated target measurement, when requested, is the rounded value of one named dimension of the independently released paper on the second body.
 
 For the natural photograph crossover, first run the registered `drape_first_natural_sleeve_handoff.py` study followed by its selective arm with `--selective-from NUMERIC` on the same design. Use the nominal registered avatar and material and the OSMesa renderer recorded in the earlier front-view experiments. Run `test_natural_sleeve_photo_intervention.py prepare SELECTIVE FROZEN_CLEAN/batch_protocol.json PILOT --body mean_all.obj --config NOMINAL_CONFIG`. Run the original `run_chunked_validation.py` on PILOT/queries.jsonl using the final clean adapter, the clean predictor revision, the actual query-file digest, four records, a batch size of four, and PILOT/pred as output. Execute `test_natural_sleeve_photo_intervention.py grade SELECTIVE FROZEN_CLEAN/batch_protocol.json PILOT --arm-mm 539.697`, followed by `audit_natural_sleeve_model_evidence.py PILOT SELECTIVE FROZEN_MODEL_CONFIG AUDIT.csv --arm-mm 539.697`. Only the predicted sleeve operators and actual CAD outcomes are used from this crossover; the runner's generic constraint-set metrics against the empty placeholder do not score this task.
+
+### Declared-window sleeve validation
+
+With the last twelve-design roster as PREVIOUS, register the following 1,200 items once. Run the two editing arms in sequence on the same registered gathered designs. Each gathered design has a template-generated plain counterfactual. The independent published plain designs are evaluated separately in the intact-source classification table. Keep the original registration on the server with the dataset.
+
+```bash
+python scripts/register_declared_sleeve_validation.py DATA PREVIOUS WINDOW
+python scripts/score_published_sleeve_classes.py DATA WINDOW WINDOW/classes.csv
+python scripts/test_selective_sleeve_edit.py DATA WINDOW WINDOW/released --declared-window --released-gather
+python scripts/test_selective_sleeve_edit.py DATA WINDOW WINDOW/native --declared-window
+python scripts/summarize_declared_sleeve_window.py WINDOW/released/scores.csv WINDOW/released/summary.csv --expected-designs 41
+python scripts/summarize_declared_sleeve_window.py WINDOW/native/scores.csv WINDOW/native/summary.csv --expected-designs 41
+```
+
+The declared policy reads the original class on every source. The guarded policy counts a declaration only when the rounded source measurement cannot decide. These answers use the program parameter. Source queries are counted once per original history. Class errors are split by direction among supported handoffs and unsupported messages stay in the all-design denominator. The same received paper can have either history.
