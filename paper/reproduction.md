@@ -1126,3 +1126,34 @@ Freeze the new roster with `register_sleeve_receipt_confirmation.py DATA FIRST7 
 For the saved-paper editor use `edit_saved_sleeve_request.py encode ORIGINAL`, then `repair RECEIPT REPAIRED --arm-mm LENGTH --message BITS` and `edit REPAIRED OUTPUT --arm-mm LENGTH --request half_excess` with the same script. The other request names are `plus10` and `double_excess`. Use new output paths. Replay with `replay_saved_sleeve_request.py DATA STUDY CALIBRATION/scores.csv REPLAY` to check the deployed cuts against the complete per-stage primary error, contour bounds and secondary join count.
 
 Compare selective gathering via `test_selective_sleeve_edit.py DATA STUDY OUT`. The public author-bound writer and selective editor are in `semantic_sleeve_edit.py`. To grade a repair to an actual alternate-body release, register the counterparts with `register_paired_sleeve_bodies.py DATA STUDY PAIRED --expected-count N`; then run `test_paired_release_grading.py DATA STUDY PAIRED OUT`. Add `--anchors` in a new output directory to test longitudinal transfer, fallback to native grading and a diagnostic given the true target reaches.
+## Selective gather edits and grading onto a second body
+
+Use the 12-design calibration-confirmation roster (start after ordinal 2467), the 24-design receipt-confirmation roster (start after 229), and the 24-design archive development roster (start after 983). The 17-design plain-symbol roster serves as a further test. DATA is the existing read-only GarmentCodeData v2 data directory. Keep registration, generated patterns and solver outputs under a writable research output directory. Run from the repository root with the GarmentCode drafting environment and this repository's scripts on the Python path.
+
+For a registered STUDY, use the following commands with distinct output directories. The first scores both histories on program-generated inputs. The second uses the published gathered paper as an input and as its repair reference. The subsequent target remains the native program's edit. The `--calibrated` comparison uses 0.1 and 1 mm readings of all sleeve-to-torso seam segments; both thresholds were set on native development pairs.
+
+```bash
+python scripts/test_selective_sleeve_edit.py DATA STUDY OUT/native
+python scripts/test_selective_sleeve_edit.py DATA STUDY OUT/precision --calibrated
+python scripts/test_selective_sleeve_edit.py DATA STUDY OUT/released --released-gather
+python scripts/measure_sleeve_class_at_source.py DATA STUDY OUT/tape
+python scripts/score_sleeve_class_at_source.py DEV_TAPE/readings.csv OUT/tape/readings.csv OUT/tape/classification.csv
+python scripts/score_guarded_source_declarations.py OUT/tape/readings.csv OUT/queries.csv --release-scores OUT/released/scores.csv
+```
+
+The actual receiver runs `semantic_sleeve_edit.py encode SOURCE --intent guarded`. When the rounding interval straddles the threshold, add `--if-uncertain plain` or `--if-uncertain gather` using the original declaration. Pass the resulting binary string to `semantic_sleeve_edit.py repair RECEIPT REPAIRED --message BITS --arm-mm ARM`, then to `semantic_sleeve_edit.py emphasize REPAIRED EDITED --message BITS --arm-mm ARM`. ARM is the source body's arm length in millimetres.
+
+For body transfer, pair the source roster using `register_paired_sleeve_bodies.py DATA STUDY PAIRED --expected-count N`. Use separate Python environments with NumPy 1.26.4 and SciPy 1.15.3 (CURRENT) or 1.14.1 (OLDER), the same GarmentCode checkout d449629, and unchanged remaining dependencies. The commands below use CURRENT and OLDER for their Python executables. Replacing STUDY and PAIRED changes the design roster. The default-body and individual-body pattern files for each design must already exist in DATA.
+
+```bash
+CURRENT scripts/calibrate_sleeve_redraft_on_source.py DATA STUDY PAIRED OUT/current
+OLDER scripts/calibrate_sleeve_redraft_on_source.py DATA STUDY PAIRED OUT/older
+CURRENT scripts/score_source_selected_sleeve_redrafts.py OUT/current/scores.csv OUT/older/scores.csv OUT/source_selection.csv
+CURRENT scripts/measure_sleeve_redraft_alternatives.py DATA PAIRED OUT/current_dimensions --reference
+OLDER scripts/measure_sleeve_redraft_alternatives.py DATA PAIRED OUT/older_dimensions
+CURRENT scripts/select_sleeve_redraft_by_dimension.py OUT/current_dimensions/readings.csv OUT/older_dimensions/readings.csv OUT/source_selection.csv OUT/target_selection.csv --fixed-bends
+```
+
+To grade from the repaired equalized source, run `grade_recovered_sleeve_across_bodies.py source DATA STUDY OUT/recovered` under CURRENT. Run the same script's `target DATA PAIRED OUT/recovered OUT/current_recovered --reference` under CURRENT and `target DATA PAIRED OUT/recovered OUT/older_recovered` under OLDER. Score the two new scores.csv files with `score_source_selected_sleeve_redrafts.py --current-default`, then give the two new readings.csv files and that grade table to the dimension selector. A missing message counts as a failure. The receiver uses the measured ratio of its repaired paper. The simulated target measurement, when requested, is the rounded value of one named dimension of the independently released paper on the second body.
+
+For the natural photograph crossover, first run the registered `drape_first_natural_sleeve_handoff.py` study followed by its selective arm with `--selective-from NUMERIC` on the same design. Use the nominal registered avatar and material and the OSMesa renderer recorded in the earlier front-view experiments. Run `test_natural_sleeve_photo_intervention.py prepare SELECTIVE FROZEN_CLEAN/batch_protocol.json PILOT --body mean_all.obj --config NOMINAL_CONFIG`. Run the original `run_chunked_validation.py` on PILOT/queries.jsonl using the final clean adapter, the clean predictor revision, the actual query-file digest, four records, a batch size of four, and PILOT/pred as output. Execute `test_natural_sleeve_photo_intervention.py grade SELECTIVE FROZEN_CLEAN/batch_protocol.json PILOT --arm-mm 539.697`, followed by `audit_natural_sleeve_model_evidence.py PILOT SELECTIVE FROZEN_MODEL_CONFIG AUDIT.csv --arm-mm 539.697`. Only the predicted sleeve operators and actual CAD outcomes are used from this crossover; the runner's generic constraint-set metrics against the empty placeholder do not score this task.

@@ -15,7 +15,7 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from register_paired_sleeve_bodies import load_yaml
 from semantic_sleeve_edit import class_from_tape, emphasize, pack_class
-from sleeve_source_seam_measurements import calibrated_class
+from sleeve_source_seam_measurements import calibrated_class, features, guarded_class
 from test_paired_release_grading import comparable
 from test_shared_sleeve_reach_families import save
 from test_transverse_sleeve_tape import passes_cut
@@ -40,7 +40,7 @@ def score_cut(path, target, released):
     return passes_cut(doc, target), "scored"
 
 
-def case(n, c, dat, w, calibrated=False, released=False):
+def case(n, c, dat, w, calibrated=False, released=False, validation=False):
     gid = c["gid"]
     folder = dat.joinpath(*gid.split("__"))
     sid = folder.name
@@ -56,6 +56,7 @@ def case(n, c, dat, w, calibrated=False, released=False):
     src = {}
     future = {}
     messages = {}
+    asked = {}
     for h, q in [("plain", 1.0), ("gather", c["truth"])]:
         p = w / (h + ".json")
         doc = (
@@ -76,13 +77,33 @@ def case(n, c, dat, w, calibrated=False, released=False):
             ("declared", h == "gather"),
             ("measured", class_from_tape(src[h])),
         ]
-        if calibrated or released:
+        if validation:
+            encoders = [("old", None), ("declared", h == "gather")]
+            try:
+                reading = next(
+                    x
+                    for x in features(src[h])
+                    if x["measure"] == "full" and x["round_mm"] == 0.1
+                )
+                answer = guarded_class(reading["mean_excess_mm"], reading["segments"])
+                asked[h] = int(answer is None)
+                encoders += [
+                    ("fine", calibrated_class(src[h], 0.1)),
+                    ("guarded", (h == "gather") if answer is None else answer),
+                ]
+            except ValueError as ex:
+                if str(ex) != "Unsupported segmented correspondence":
+                    raise
+                asked[h] = 1
+                messages[h, "fine"] = None
+                encoders.append(("guarded", h == "gather"))
+        elif calibrated or released:
             encoders = [
                 ("old", None),
                 ("fine", calibrated_class(src[h], 0.1)),
                 ("coarse", calibrated_class(src[h], 1.0)),
             ]
-        if released:
+        if released and not validation:
             encoders.append(("declared", h == "gather"))
         for label, flag in encoders:
             try:
@@ -111,14 +132,23 @@ def case(n, c, dat, w, calibrated=False, released=False):
                 "measured",
                 "exact_edit",
             )
-            if calibrated:
+            if validation:
+                methods = (
+                    "received_only",
+                    "paper_class",
+                    "old_code",
+                    "declared",
+                    "fine",
+                    "guarded",
+                )
+            elif calibrated:
                 methods = ("fine", "coarse")
             elif released:
                 methods = ("old_code", "declared", "fine", "coarse")
             for method in methods:
                 key = (
                     method
-                    if method in ("declared", "measured", "fine", "coarse")
+                    if method in ("declared", "measured", "fine", "coarse", "guarded")
                     else "old"
                 )
                 msg = messages[h, key]
@@ -137,6 +167,7 @@ def case(n, c, dat, w, calibrated=False, released=False):
                             "old_interval",
                             "fine",
                             "coarse",
+                            "guarded",
                         )
                         sig = msg, consistency
                         if sig not in cuts:
@@ -177,6 +208,15 @@ def case(n, c, dat, w, calibrated=False, released=False):
                     ed, second_status = second[token, h]
                     kept = int(cut.read_bytes() == inc.read_bytes())
                 yield {
+                    **(
+                        {
+                            "asked_at_source": asked[h]
+                            if method == "guarded"
+                            else int(method == "declared")
+                        }
+                        if validation
+                        else {}
+                    ),
                     "rank": n,
                     "receipt": view,
                     "history": h,
@@ -205,7 +245,14 @@ def case(n, c, dat, w, calibrated=False, released=False):
 def run(a):
     reg = a.study / "registration.json"
     meta = read(reg)
-    if meta["start_after"] not in (
+    if a.declared_window:
+        if (
+            meta["start_after"] != 2699
+            or meta["screened"] != 1200
+            or meta["protocol"] != digest(a.study / "protocol.json")
+        ):
+            raise ValueError("Expected registered declaration-only eligibility window")
+    elif meta["start_after"] not in (
         (229, 2467, 983) if a.released_gather else (229, 2467)
     ):
         raise ValueError("Expected frozen comparison roster")
@@ -216,6 +263,7 @@ def run(a):
         {
             "roster": digest(reg),
             "calibrated": a.calibrated,
+            "declared_window": a.declared_window,
             "released_gather": a.released_gather,
             "measurement": digest(
                 Path(__file__).with_name("sleeve_source_seam_measurements.py")
@@ -240,12 +288,19 @@ def run(a):
                         Path(td),
                         calibrated=a.calibrated,
                         released=a.released_gather,
+                        validation=a.declared_window,
                     )
                 )
             record_json(dest, {"protocol": sig, "rows": r})
         rec = read(dest)
         if rec["protocol"] != sig or len(rec["rows"]) != (
-            16 if a.released_gather else 8 if a.calibrated else 32
+            24
+            if a.declared_window
+            else 16
+            if a.released_gather
+            else 8
+            if a.calibrated
+            else 32
         ):
             raise ValueError("Incomplete semantic cohort")
         rows.extend(rec["rows"])
@@ -266,7 +321,12 @@ if __name__ == "__main__":
         action="store_true",
         help="Use the independent published gather as source and repair target, comparing old, authored, fine, and coarse archives",
     )
+    p.add_argument(
+        "--declared-window",
+        action="store_true",
+        help="Use the fixed 1200-design window without filtering on observed seam excess",
+    )
     a = p.parse_args()
-    if a.calibrated and a.released_gather:
+    if a.calibrated and (a.released_gather or a.declared_window):
         p.error("Choose a single experiment")
     run(a)
