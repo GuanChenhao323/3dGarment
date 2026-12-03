@@ -1,0 +1,7 @@
+all_four,intact_modified,intact_pass_lost,damaged_joint,cohort,designs,method,fixed_code
+24.0,0.0,0.0,57.0,validation,43,matched,
+2.9761904761904763,66.4047619047619,48.357142857142854,6.9523809523809526,validation,43,other_design,
+7.0,60.0,38.0,14.0,validation,43,fixed_from_validation,2
+8.0,0.0,0.0,19.0,official,24,matched,
+2.1739130434782608,34.43478260869565,16.043478260869566,4.6521739130434785,official,24,other_design,
+0.0,44.0,22.0,0.0,official,24,fixed_from_validation,2
