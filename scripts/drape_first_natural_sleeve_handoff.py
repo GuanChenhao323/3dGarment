@@ -12,10 +12,12 @@ import yaml
 from adaptive_sleeve_handoff import continue_edit, pack, restore
 from drape_adaptive_sleeve_handoff import curves
 from edit_matched_cap_intents import read
+from edit_saved_sleeve_request import repair as repair_with_floor
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from score_released_routed_seams import curve_distance
+from semantic_sleeve_edit import emphasize, pack_class
 from test_shared_sleeve_reach_families import save
 from test_transverse_sleeve_tape import passes_cut
 
@@ -72,35 +74,69 @@ def run(a):
         folder.mkdir(exist_ok=True)
         return folder / (sid + "_specification.json")
 
+    selective = a.selective_from is not None
+    if selective:
+        previous = read(a.selective_from / "protocol.json")
+        if previous["cohort"] != digest(reg) or previous["rank"] != 1:
+            raise ValueError(
+                "Expected the earlier numerical edit on exactly this design"
+            )
     for h, q in [("plain", 1.0), ("gather", c["truth"])]:
         inputs[h] = output(h + "_source")
-        registered_spec(inputs[h], native_spec(gid, folder, q), create=True)
+        source = native_spec(gid, folder, q)
+        if selective:
+            prior = a.selective_from / (h + "_source") / (sid + "_specification.json")
+            source = registered_spec(prior, source)
+        registered_spec(inputs[h], source, create=True)
         target = output(h + "_target")
-        registered_spec(target, native_spec(gid, folder, q * 1.1), create=True)
+        if selective:
+            edited = (
+                read(inputs[h])
+                if h == "plain"
+                else native_spec(gid, folder, min(1.2, q + 0.05))
+            )
+        else:
+            edited = native_spec(gid, folder, q * 1.1)
+        registered_spec(target, edited, create=True)
         cuts[h + "_target"] = target
         symbols[h] = pack(inputs[h])
-    for view, inc in inputs.items():
-        for h, msg in symbols.items():
-            label = view + "_as_" + h
-            dest = output(label)
-            with TemporaryDirectory(dir=a.out) as td:
-                first = Path(td) / "first.json"
-                last = Path(td) / "last.json"
-                restore(inc, msg, arm, first)
-                continue_edit(first, arm, last)
-                if dest.exists() and dest.read_bytes() != last.read_bytes():
-                    raise ValueError("Persisted edit changed")
-                if not dest.exists():
-                    dest.write_bytes(last.read_bytes())
-                info[label] = {
-                    "repair": passes_cut(
-                        read(first), load_garmentcode(read(inputs[h]))
-                    ),
-                    "edit": passes_cut(
-                        read(last), load_garmentcode(read(cuts[h + "_target"]))
-                    ),
-                }
-            cuts[label] = dest
+    codes = {"old": symbols}
+    if selective:
+        codes["declared"] = {h: pack_class(p, h == "gather") for h, p in inputs.items()}
+    for method, messages in codes.items():
+        for view, inc in inputs.items():
+            for h, msg in messages.items():
+                label = view + "_as_" + h
+                if selective:
+                    label = method + "_" + label
+                dest = output(label)
+                with TemporaryDirectory(dir=a.out) as td:
+                    first = Path(td) / "first.json"
+                    last = Path(td) / "last.json"
+                    if selective:
+                        repair_with_floor(
+                            inc, msg, arm, first, consistent=method == "old"
+                        )
+                        emphasize(first, arm, last, bool(int(msg, 2)))
+                    else:
+                        restore(inc, msg, arm, first)
+                        continue_edit(first, arm, last)
+                    if dest.exists() and dest.read_bytes() != last.read_bytes():
+                        raise ValueError("Persisted edit changed")
+                    if not dest.exists():
+                        dest.write_bytes(last.read_bytes())
+                    info[label] = {
+                        "method": method,
+                        "receipt": view,
+                        "history": h,
+                        "repair": passes_cut(
+                            read(first), load_garmentcode(read(inputs[h]))
+                        ),
+                        "edit": passes_cut(
+                            read(last), load_garmentcode(read(cuts[h + "_target"]))
+                        ),
+                    }
+                cuts[label] = dest
     aliases = {}
     unique = {}
     for label, path in cuts.items():
@@ -115,6 +151,15 @@ def run(a):
             "rank": 1,
             "native_q": c["truth"],
             "symbols": symbols,
+            "codebooks": codes,
+            "selective_from": digest(a.selective_from / "protocol.json")
+            if selective
+            else None,
+            "semantic_editor": digest(
+                Path(__file__).with_name("semantic_sleeve_edit.py")
+            )
+            if selective
+            else None,
             "source": digest(Path(__file__)),
             "solver": digest(sim),
             "config": digest(a.config),
@@ -151,7 +196,7 @@ def run(a):
 
     rows = []
     for label, flat in info.items():
-        view, h = label.split("_as_")
+        view, h, method = flat["receipt"], flat["history"], flat["method"]
         for i in (0, 1):
             for t in inputs:
                 quality, dist = pair(label, t + "_target", i)
@@ -159,11 +204,14 @@ def run(a):
                 qs, sep = pair("plain_target", "gather_target", i)
                 rows.append(
                     {
+                        "method": method,
                         "receipt": view,
                         "history": h,
                         "target": t,
                         "start": i,
-                        "same_message": int(symbols["plain"] == symbols["gather"]),
+                        "same_message": int(
+                            codes[method]["plain"] == codes[method]["gather"]
+                        ),
                         "flat_repair": flat["repair"],
                         "flat_edit": flat["edit"],
                         "quality": quality,
@@ -182,4 +230,9 @@ if __name__ == "__main__":
     for k in ("dataset", "study", "archive", "system", "config", "texture", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument(
+        "--selective-from",
+        type=Path,
+        help="Use the registered sources of the numeric pilot for the author-conditional +0.05 request",
+    )
     run(p.parse_args())
