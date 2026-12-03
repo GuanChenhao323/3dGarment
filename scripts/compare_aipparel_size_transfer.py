@@ -1,0 +1,123 @@
+"""Compare actual generator-guided size edits and same-input length-only controls."""
+
+import argparse
+from collections import Counter
+from pathlib import Path
+
+from calibrate_external_sleeve_length import predict
+from edit_matched_cap_intents import read
+from edit_sleeve_from_generated_size import transfer_size
+from localize_sleeve_damage import digest
+from register_paired_sleeve_bodies import load_yaml
+from score_generated_aipparel_sleeves import assess, observables
+from test_external_sleeve_length_handoffs import lengthen, measurements
+from test_shared_sleeve_reach_families import save
+
+from sewable.core.pattern import load_garmentcode
+
+
+def links(p):
+    return Counter(tuple(sorted((s.a[0], s.b[0]))) for s in p.stitches)
+
+
+def run(a):
+    reg = read(a.roster / "registration.json")
+    manifest = read(a.source / "input_manifest.json")
+    targets = read(a.targets / "registered.json")
+    assert (
+        targets["registry"]
+        == manifest["registry"]
+        == digest(a.roster / "registration.json")
+    )
+    target_hash = {(r["history"], r["rank"]): r["target"] for r in targets["targets"]}
+    input_item = {(r["history"], r["rank"], r["mode"]): r for r in manifest["rows"]}
+    out = read(a.generated / "pilot_outputs.json")
+    assert out["revision"] == "c08e08923c638fd0cf9721d1e937cf5d2ac86933"
+    assert len(out["rows"]) == len(input_item) and {
+        (r["history"], r["rank"], r["mode"]) for r in out["rows"]
+    } == set(input_item)
+    params = read(a.calibration)["parameters"]
+    rows = []
+    for r in out["rows"]:
+        h, n, mode = r["history"], r["rank"], r["mode"]
+        src = input_item[h, n, mode]
+        path = a.source / src["relative"]
+        assert digest(path) == src["source_sha256"]
+        source = read(path)
+        tpath = a.targets / f"{h}{n}.json"
+        assert digest(tpath) == target_hash[h, n]
+        target = read(tpath)
+        ref = load_garmentcode(target)
+        orig = load_garmentcode(source)
+        gid = reg["cases" if h == "gather" else "published_plain"][n - 1]["gid"]
+        folder = a.dataset.joinpath(*gid.split("__"))
+        arm = (
+            10
+            * load_yaml(folder / (folder.name + "_body_measurements.yaml"))["body"][
+                "arm_length"
+            ]
+        )
+        m = measurements(orig, arm)
+        cap, _ = observables(orig, arm)
+        paths = r["predicted_specifications"]
+        assert len(paths) <= 1
+        generated = None
+        if paths:
+            gpath = a.generated / paths[0]
+            assert gpath.resolve().is_relative_to(a.generated.resolve())
+            try:
+                generated = read(gpath)
+                load_garmentcode(generated)
+            except (KeyError, TypeError, ValueError, IndexError, ZeroDivisionError):
+                generated = None
+        guided, info = (
+            transfer_size(source, generated, arm)
+            if generated is not None
+            else (None, {"size_status": "missing_generation"})
+        )
+        fixed = trained = None
+        if m:
+            reach = m["right_sleeve_f"][0]
+            fixed = lengthen(source, arm, reach + 50, "fraction")
+            trained = lengthen(source, arm, predict(params, reach), "fraction")
+        for name, doc in (
+            ("unchanged", source),
+            ("aipparel", generated),
+            ("fixed_50", fixed),
+            ("training_rule", trained),
+            ("generator_size", guided),
+        ):
+            entry = {
+                "history": h,
+                "rank": n,
+                "mode": mode,
+                "method": name,
+                "source_cap_ratio": cap,
+            }
+            if name == "generator_size":
+                entry.update(info)
+            if doc is not None:
+                metrics = assess(doc, target, arm)
+                p = load_garmentcode(doc)
+                metrics["same_panel_stitch_graph"] = int(links(p) == links(ref))
+                metrics["same_source_stitch_graph"] = int(links(p) == links(orig))
+                entry.update(metrics)
+            else:
+                entry["status"] = "unavailable"
+            rows.append(entry)
+    save(a.scores, rows)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in (
+        "dataset",
+        "roster",
+        "source",
+        "generated",
+        "targets",
+        "calibration",
+        "scores",
+    ):
+        p.add_argument(k, type=Path)
+    run(p.parse_args())
