@@ -102,6 +102,8 @@ To account for drape variation without simulating each test garment, we estimate
 
 On a further 24 disjoint official-test designs, diagonal weighting reduced median fullness error from 0.0108 to 0.0086 and passed twelve subsequent edits versus ten for two widths. Joint repair-and-edit passes fell from six to five. The joint advantage on the first twelve did not replicate.
 
+With the intended garment image fixed on 43 validation designs, replacing intact paper by a 1.20 sleeve changed all frozen predictions to gathers between 1.197 and 1.202. The median absolute error was 0.0011 against the incoming geometry and 0.1063 against the authored ratio. Two independent surface widths passed both CAD tasks on 17 designs; adding the model's declaration as a constraint passed eleven.
+
 We then froze a repair chain that queries the source when its predicted sleeve reach spans more than 3\,mm, projects the returned measurement to the feasible interval and protects near-equal secondary joins in the next edit. Eight further eligible designs were found in the next 300 entries. With estimated fullness, both the new chain and the original editor passed five. Given the authored fullness, the original passed six and the new chain passed eight after asking on two designs. The unresolved factor on these examples was inference of the intended fullness.
 
 With the original editor and rounded surface widths, supplying each garment's true flat-to-draped width offset raised joint passes from five to nine on the 24-design block and from five to seven on the eight-design block. Reading the exact surface without that information passed seven and five. The offset is available only for diagnostic replay.

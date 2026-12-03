@@ -157,6 +157,14 @@ def grade(a):
                 path = a.root / "candidates" / sid / action / name
                 if digest(path) != rec["papers"][action]:
                     raise ValueError("Changed action")
+                if action == "repair" and a.connected:
+                    received = a.root / "candidates" / sid / "keep" / name
+                    if digest(received) != rec["papers"]["keep"]:
+                        raise ValueError("Changed source paper for connected repair")
+                    path = Path(td) / "plain_connected.json"
+                    edit_file(
+                        received, path, arm, 1.0, absolute=True, program_bounds=True
+                    )
                 dest = Path(td) / (action + ".json")
                 edit_file(path, dest, arm, 1.1)
                 cuts[action] = (read(path), read(dest))
@@ -248,6 +256,7 @@ if __name__ == "__main__":
             q.add_argument(k, type=Path)
         if op == "grade":
             q.add_argument("--controls", action="store_true")
+            q.add_argument("--connected", action="store_true")
             q.set_defaults(prefix_batches=None)
     a = p.parse_args()
     (prepare if a.phase == "prepare" else grade)(a)
