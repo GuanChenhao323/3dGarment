@@ -26,20 +26,36 @@ def register(
     archive_extension=False,
     plain_symbol=False,
     edit_family=False,
+    calibration_confirmation=False,
 ):
     split = (
         dataset.parent / "GarmentCodeData_v2_official_train_valid_test_data_split.json"
     )
     parent = previous / "registration.json"
     old = read(parent)
-    target_count = 12 if continuation or edit_family else 24
-    if sum((continuation, archive_extension, plain_symbol, edit_family)) > 1:
+    target_count = 12 if continuation or edit_family or calibration_confirmation else 24
+    if (
+        sum(
+            (
+                continuation,
+                archive_extension,
+                plain_symbol,
+                edit_family,
+                calibration_confirmation,
+            )
+        )
+        > 1
+    ):
         raise ValueError("Choose one extension protocol")
     expected = 8 if archive_extension else (24 if continuation or plain_symbol else 12)
     if edit_family:
         expected = 17
         if old["start_after"] != 1567 or old["screened"] != 600:
             raise ValueError("Expected complete previous official screening window")
+    if calibration_confirmation:
+        expected = 7
+        if old["start_after"] != 2167 or old["screened"] != 300:
+            raise ValueError("Expected complete first three-request window")
     if old["split"] != digest(split) or len(old["cases"]) != expected:
         raise ValueError("Changed starting registration")
     groups = read(split)
@@ -52,7 +68,7 @@ def register(
     last = max(c["ordinal"] for c in old["cases"])
     if plain_symbol and old["start_after"] != 983:
         raise ValueError("Expected the first balanced archive block")
-    if archive_extension or plain_symbol or edit_family:
+    if archive_extension or plain_symbol or edit_family or calibration_confirmation:
         last = max(last, old["start_after"] + old["screened"])
     if any(
         "__".join(paths[c["ordinal"] - 1].split("/")) != c["gid"] for c in old["cases"]
@@ -149,5 +165,10 @@ if __name__ == "__main__":
         "--edit-family",
         action="store_true",
         help="Register the first twelve eligible designs of the next 300 for frozen excess edits",
+    )
+    p.add_argument(
+        "--calibration-confirmation",
+        action="store_true",
+        help="Take the first twelve eligible after the entire 7-design edit-family window, screening at most 600 entries",
     )
     register(**vars(p.parse_args()))

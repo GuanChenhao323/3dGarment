@@ -206,7 +206,7 @@ def run(a):
     meta = read(reg)
     cases = meta["cases"]
     if not (
-        meta["start_after"] == 2167
+        meta["start_after"] in (2167, 2467)
         and 0 < len(cases) <= 12
         or a.equal_rates
         and 0 < len(cases) <= 24
