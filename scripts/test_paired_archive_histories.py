@@ -7,7 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from archived_sleeve_ratio import decode, joins
+from archived_sleeve_ratio import bounds, decode, joins
+from bound_pattern_contour_distance import contour_bounds
 from compare_sleeve_endpoint_codebooks import decision, tolerance_grid
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
@@ -31,7 +32,7 @@ def gate(q, observed):
     return None if all(abs(s - q * t) <= 3 for s, t in observed) else q
 
 
-def score_case(case, rank, dataset, work):
+def score_case(case, rank, dataset, work, rate_controls=False):
     gid = case["gid"]
     folder = dataset.joinpath(*gid.split("__"))
     stem = folder.name
@@ -56,6 +57,16 @@ def score_case(case, rank, dataset, work):
         h: load_garmentcode(native_spec(gid, folder, 1.1 * q))
         for h, q in truths.items()
     }
+    separations = {}
+    if rate_controls:
+        separations = {
+            "source_separation_lower_mm": contour_bounds(
+                targets["plain"], targets["gather"]
+            )["low"],
+            "future_separation_lower_mm": contour_bounds(
+                futures["plain"], futures["gather"]
+            )["low"],
+        }
     rows = []
     for received, inc in docs.items():
         path = work / (received + ".json")
@@ -77,6 +88,21 @@ def score_case(case, rank, dataset, work):
                 "endpoints": decision(archive, observed, True),
                 "length_conditioned": (code, q),
             }
+            if rate_controls:
+                plain = gate(1.0, observed)
+                flag_action = (
+                    plain
+                    if source == "plain"
+                    else (gate(1.1, observed) if plain is None else None)
+                )
+                policies = {
+                    "keep": (-1, None),
+                    "source_type": (int(source == "gather"), flag_action),
+                }
+                for bits in (1, 2):
+                    cells = bounds(bits)
+                    symbol = min(2**bits - 1, bisect_right(cells, archive) - 1)
+                    policies[f"uniform{bits}"] = symbol, decode(cells, symbol, observed)
             for m, (symbol, action) in policies.items():
                 if action not in cache:
                     cut = path
@@ -100,6 +126,7 @@ def score_case(case, rank, dataset, work):
                 rows.append(
                     {
                         "rank": rank,
+                        **separations,
                         "receipt": received,
                         "history": source,
                         "method": m,
@@ -132,6 +159,7 @@ def run(a):
                 Path(__file__).with_name("compare_sleeve_endpoint_codebooks.py")
             ),
             "n": len(cases),
+            "rate_controls": a.rate_controls,
             "future": 1.1,
             "primary": "both repairs and continuations on both common receipts under both histories",
         },
@@ -142,10 +170,12 @@ def run(a):
         dest = a.out / f"rank{n}.json"
         if not dest.exists():
             with TemporaryDirectory(dir=a.out) as td:
-                result = score_case(c, n, a.dataset, Path(td))
+                result = score_case(c, n, a.dataset, Path(td), a.rate_controls)
             record_json(dest, {"protocol": sig, "rows": result})
         data = read(dest)
-        if data["protocol"] != sig or len(data["rows"]) != 24:
+        if data["protocol"] != sig or len(data["rows"]) != (
+            16 if a.rate_controls else 24
+        ):
             raise ValueError("Unexpected case result")
         rows.extend(data["rows"])
     save(a.out / "scores.csv", rows)
@@ -155,4 +185,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("dataset", "study", "out"):
         p.add_argument(n, type=Path)
+    p.add_argument("--rate-controls", action="store_true")
     run(p.parse_args())
