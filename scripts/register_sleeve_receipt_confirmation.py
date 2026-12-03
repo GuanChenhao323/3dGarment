@@ -5,27 +5,36 @@ import hashlib
 from collections import Counter
 from pathlib import Path
 
+import test_sleeve_receipt_direction as receipt
+import test_unseen_sleeve_covariance as scoring
 import yaml
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from register_cap_placement_prior import classify
-from sewable.core.pattern import load_garmentcode
 from test_transverse_sleeve_tape import flat_line
-import test_unseen_sleeve_covariance as scoring
-import test_sleeve_receipt_direction as receipt
+
+from sewable.core.pattern import load_garmentcode
 
 
-def register(dataset, previous, out, *, continuation=False, archive_extension=False):
+def register(
+    dataset,
+    previous,
+    out,
+    *,
+    continuation=False,
+    archive_extension=False,
+    plain_symbol=False,
+):
     split = (
         dataset.parent / "GarmentCodeData_v2_official_train_valid_test_data_split.json"
     )
     parent = previous / "registration.json"
     old = read(parent)
     target_count = 12 if continuation else 24
-    if continuation and archive_extension:
+    if sum((continuation, archive_extension, plain_symbol)) > 1:
         raise ValueError("Choose one extension protocol")
-    expected = 8 if archive_extension else (24 if continuation else 12)
+    expected = 8 if archive_extension else (24 if continuation or plain_symbol else 12)
     if old["split"] != digest(split) or len(old["cases"]) != expected:
         raise ValueError("Changed starting registration")
     groups = read(split)
@@ -36,7 +45,9 @@ def register(dataset, previous, out, *, continuation=False, archive_extension=Fa
         ).digest(),
     )
     last = max(c["ordinal"] for c in old["cases"])
-    if archive_extension:
+    if plain_symbol and old["start_after"] != 983:
+        raise ValueError("Expected the first balanced archive block")
+    if archive_extension or plain_symbol:
         last = max(last, old["start_after"] + old["screened"])
     if any(
         "__".join(paths[c["ordinal"] - 1].split("/")) != c["gid"] for c in old["cases"]
@@ -68,7 +79,7 @@ def register(dataset, previous, out, *, continuation=False, archive_extension=Fa
         if design["left"]["enable_asym"]["v"] or not 1 < truth <= 1.2:
             seen["asymmetry_or_outside_range"] += 1
             continue
-        gid = "__".join((batch, body, sid))
+        gid = f"{batch}__{body}__{sid}"
         status, meta = classify(dataset, gid)
         if status != "eligible":
             seen[status] += 1
@@ -80,13 +91,13 @@ def register(dataset, previous, out, *, continuation=False, archive_extension=Fa
             continue
         seen["eligible"] += 1
         cases.append(
-            dict(
-                gid=gid,
-                ordinal=ordinal,
-                truth=truth,
-                design=meta["design_hash"],
-                spec=meta["spec_hash"],
-            )
+            {
+                "gid": gid,
+                "ordinal": ordinal,
+                "truth": truth,
+                "design": meta["design_hash"],
+                "spec": meta["spec_hash"],
+            }
         )
         if len(cases) == target_count:
             break
@@ -95,17 +106,17 @@ def register(dataset, previous, out, *, continuation=False, archive_extension=Fa
     out.mkdir(exist_ok=True, parents=True)
     record_json(
         out / "registration.json",
-        dict(
-            parent=digest(parent),
-            split=digest(split),
-            selector=digest(Path(__file__)),
-            source=digest(Path(scoring.__file__)),
-            receipt=digest(Path(receipt.__file__)),
-            start_after=last,
-            screened=sum(seen.values()),
-            counts=dict(seen),
-            cases=cases,
-        ),
+        {
+            "parent": digest(parent),
+            "split": digest(split),
+            "selector": digest(Path(__file__)),
+            "source": digest(Path(scoring.__file__)),
+            "receipt": digest(Path(receipt.__file__)),
+            "start_after": last,
+            "screened": sum(seen.values()),
+            "counts": dict(seen),
+            "cases": cases,
+        },
     )
     print("screened", sum(seen.values()), "eligible", len(cases), flush=True)
 
@@ -123,5 +134,10 @@ if __name__ == "__main__":
         "--archive-extension",
         action="store_true",
         help="Register up to 24 designs after the entire third screening window",
+    )
+    p.add_argument(
+        "--plain-symbol",
+        action="store_true",
+        help="Screen the next untouched official block after the balanced archive study",
     )
     register(**vars(p.parse_args()))

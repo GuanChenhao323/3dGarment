@@ -32,7 +32,27 @@ def gate(q, observed):
     return None if all(abs(s - q * t) <= 3 for s, t in observed) else q
 
 
-def score_case(case, rank, dataset, work, rate_controls=False):
+def plain_symbol_policies(archive, source_arcs, declared_plain, observed):
+    """At equal storage isolate a precise plain reconstruction from a precise gate."""
+    code, mid = decision(archive, observed, False)
+    exact_gate = gate(1.0, observed)
+    yield "snap_zero", (code, 1.0 if code == 0 and mid is not None else mid)
+    yield (
+        "exact_gate",
+        (code, (None if exact_gate is None else 1.0125) if code == 0 else mid),
+    )
+    yield "snap_and_gate", (code, exact_gate if code == 0 else mid)
+    cells = [1.0 + i / 35 for i in range(8)]
+    index = min(6, bisect_right(cells, archive) - 1)
+    gather = index + 1, decode(cells, index, observed)
+    for label, plain in (
+        ("measured_plain7", gate(1.0, source_arcs) is None),
+        ("declared_plain7", declared_plain),
+    ):
+        yield label, ((0, exact_gate) if plain else gather)
+
+
+def score_case(case, rank, dataset, work, rate_controls=False, plain_symbol=False):
     gid = case["gid"]
     folder = dataset.joinpath(*gid.split("__"))
     stem = folder.name
@@ -58,7 +78,7 @@ def score_case(case, rank, dataset, work, rate_controls=False):
         for h, q in truths.items()
     }
     separations = {}
-    if rate_controls:
+    if rate_controls or plain_symbol:
         separations = {
             "source_separation_lower_mm": contour_bounds(
                 targets["plain"], targets["gather"]
@@ -88,6 +108,13 @@ def score_case(case, rank, dataset, work, rate_controls=False):
                 "endpoints": decision(archive, observed, True),
                 "length_conditioned": (code, q),
             }
+            if plain_symbol:
+                del policies["length_conditioned"]
+                policies.update(
+                    plain_symbol_policies(
+                        archive, lengths(targets[source]), source == "plain", observed
+                    )
+                )
             if rate_controls:
                 plain = gate(1.0, observed)
                 flag_action = (
@@ -160,6 +187,7 @@ def run(a):
             ),
             "n": len(cases),
             "rate_controls": a.rate_controls,
+            "plain_symbol": a.plain_symbol,
             "future": 1.1,
             "primary": "both repairs and continuations on both common receipts under both histories",
         },
@@ -170,11 +198,13 @@ def run(a):
         dest = a.out / f"rank{n}.json"
         if not dest.exists():
             with TemporaryDirectory(dir=a.out) as td:
-                result = score_case(c, n, a.dataset, Path(td), a.rate_controls)
+                result = score_case(
+                    c, n, a.dataset, Path(td), a.rate_controls, a.plain_symbol
+                )
             record_json(dest, {"protocol": sig, "rows": result})
         data = read(dest)
         if data["protocol"] != sig or len(data["rows"]) != (
-            16 if a.rate_controls else 24
+            16 if a.rate_controls else (40 if a.plain_symbol else 24)
         ):
             raise ValueError("Unexpected case result")
         rows.extend(data["rows"])
@@ -185,5 +215,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("dataset", "study", "out"):
         p.add_argument(n, type=Path)
-    p.add_argument("--rate-controls", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--rate-controls", action="store_true")
+    mode.add_argument("--plain-symbol", action="store_true")
     run(p.parse_args())
