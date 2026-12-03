@@ -1025,3 +1025,5 @@ Use `inspect_secondary_seam_transition.py --help` for signed bilateral lengths b
 Compare diagnostic estimates with the authored coefficient by running `audit_fullness_cad_limits.py DATA STUDY DECOMPOSITION/scores.csv OUTPUT.csv`. Plot the two cohorts with `plot_sleeve_drape_error.py reports/cap_fullness_error_components_24.csv reports/cap_fullness_error_components_third_8.csv paper/sleeve_drape_error.pdf`.
 
 Use `audit_registered_sleeve_redrafts.py DATA STUDY OUTPUT.csv` to apply the original four released-cut versus native-redraft controls to a registered official-test block, including failing panel names.
+
+For a synthetic preprinted material gauge, run `test_sleeve_strain_mark.py DATA reports OUT TEST8 TEST24`. The 50-mm line is placed before the cloth drapes and measured along its material trace afterwards. At inference the estimator receives only its known original length and the length measured on the draped surface. Unavailable tracks fall back to the frozen diagonal rule.
