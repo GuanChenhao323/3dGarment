@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from collections import Counter
 from functools import partial
 from pathlib import Path
 
@@ -26,20 +27,24 @@ from sewable.core.pattern import load_garmentcode
 def register(a):
     split = a.snapshot / "garmentcodedata_datasplit.json"
     excluded = {
-        v["gid"]
+        v["gid"].split("__")[-1]
         for p in a.exclude
         for k in ("cases", "published_plain")
         for v in read(p / "registration.json")[k]
     }
+    splits = read(split)
+    occurrences = Counter(Path(p).name for paths in splits.values() for p in paths)
     pool = {
         p.split("/")[-1]: p
-        for p in read(split)["test"]
-        if "/default_body/" in p and p.replace("/", "__") not in excluded
+        for p in splits["test"]
+        if "/default_body/" in p
+        and Path(p).name not in excluded
+        and occurrences[Path(p).name] == 1
     }
     with duckdb.connect(config={"threads": 1}) as db:
         pq = str(a.snapshot / "gcd-mm.parquet")
         ids = db.execute(
-            "SELECT idx FROM read_parquet(?) WHERE idx IN (SELECT unnest(?)) AND edit_instruction = 'Make the sleeves longer.'",
+            "SELECT idx FROM read_parquet(?) WHERE idx IN (SELECT unnest(?)) GROUP BY idx HAVING count(*) = 1 AND min(edit_instruction) = 'Make the sleeves longer.'",
             [pq, list(pool)],
         ).fetchall()
         ids = sorted(
@@ -50,10 +55,19 @@ def register(a):
             raise ValueError("Duplicate official test entry")
         window = ids[:160]
         designs = {}
+        missing = 0
         for sid in window:
             folder = a.data / pool[sid]
             dp = folder / (sid + "_design_params.yaml")
-            if not dp.is_file():
+            if not all(
+                (folder / (sid + suffix)).is_file()
+                for suffix in (
+                    "_design_params.yaml",
+                    "_body_measurements.yaml",
+                    "_specification.json",
+                )
+            ):
+                missing += 1
                 continue
             cfg = load_yaml(dp)["design"]
             if (
@@ -120,6 +134,7 @@ def register(a):
         {
             "official_test_candidates": len(ids),
             "inspected": len(window),
+            "missing_source": missing,
             "symmetric_band_programs": len(designs),
             "eligible": counts,
             "split": digest(split),
