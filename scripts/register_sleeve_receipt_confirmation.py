@@ -16,16 +16,17 @@ import test_unseen_sleeve_covariance as scoring
 import test_sleeve_receipt_direction as receipt
 
 
-def register(dataset, previous, out, *, continuation=False):
+def register(dataset, previous, out, *, continuation=False, archive_extension=False):
     split = (
         dataset.parent / "GarmentCodeData_v2_official_train_valid_test_data_split.json"
     )
     parent = previous / "registration.json"
     old = read(parent)
     target_count = 12 if continuation else 24
-    if old["split"] != digest(split) or len(old["cases"]) != (
-        24 if continuation else 12
-    ):
+    if continuation and archive_extension:
+        raise ValueError("Choose one extension protocol")
+    expected = 8 if archive_extension else (24 if continuation else 12)
+    if old["split"] != digest(split) or len(old["cases"]) != expected:
         raise ValueError("Changed starting registration")
     groups = read(split)
     paths = sorted(
@@ -35,6 +36,8 @@ def register(dataset, previous, out, *, continuation=False):
         ).digest(),
     )
     last = max(c["ordinal"] for c in old["cases"])
+    if archive_extension:
+        last = max(last, old["start_after"] + old["screened"])
     if any(
         "__".join(paths[c["ordinal"] - 1].split("/")) != c["gid"] for c in old["cases"]
     ):
@@ -115,5 +118,10 @@ if __name__ == "__main__":
         "--continuation",
         action="store_true",
         help="Take the next twelve after the 24-design block, screening at most 300 entries",
+    )
+    p.add_argument(
+        "--archive-extension",
+        action="store_true",
+        help="Register up to 24 designs after the entire third screening window",
     )
     register(**vars(p.parse_args()))
