@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { inferCarltonBackNotch, restoreCarltonBackNotch } from './repair_carlton_back_notch.mjs'
 
 const require = createRequire(resolve('package.json'))
 const moduleAt = name => import(pathToFileURL(require.resolve(name)).href)
@@ -45,8 +46,6 @@ function draft(size, ease) {
   const front = new Path().move(p.top)
     .curve(p.topCpLeft, p.frontPitchPointCpTop, p.frontPitchPoint)
     .curve(p.frontPitchPointCpBottom, p.tsLeftEdgeCpRight, p.tsLeftEdge)
-  const firstFront = new Path().move(p.top).curve(p.topCpLeft, p.frontPitchPointCpTop, p.frontPitchPoint)
-  const secondFront = new Path().move(p.frontPitchPoint).curve(p.frontPitchPointCpBottom, p.tsLeftEdgeCpRight, p.tsLeftEdge)
   const backTop = new Path().move(p.top).curve_(p.topCpRight, p.backPitchPoint)
   // This is the authored notch guide (the cut outline ends at usLeftEdgeRight).
   const backUnder = new Path().move(u.usTip).curve(u.usTipCpBottom, u.usLeftEdgeCpRight, u.usLeftEdge)
@@ -64,12 +63,8 @@ function draft(size, ease) {
   const frontArc = front.measureAlong(printedFront.anchor)
   assert.ok(Number.isFinite(frontArc))
   const firstMatch = locate(backStation + frontArc - frontStation)
-  const secondCloser = outlineDistance(secondFront, printedFront.anchor) < outlineDistance(firstFront, printedFront.anchor)
-  const localArc = (secondCloser ? secondFront : firstFront).measureAlong(printedFront.anchor)
-  assert.ok(Number.isFinite(localArc))
-  const closestArc = localArc + (secondCloser ? firstFront.length() : 0)
-  const inferred = backStation + closestArc - frontStation
-  const recovered = locate(inferred)
+  const recovered = inferCarltonBackNotch(top, under, frontStation, backStation, Bezier)
+  const inferred = recovered.station
   const referenceEase = about.version === '4.10.0' ? store.get('sleevecapEase') : get('sleevecapEase')
   assert.ok(Number.isFinite(referenceEase))
   const reference = backStation + referenceEase / 2
@@ -83,10 +78,9 @@ function draft(size, ease) {
   const before = seamFingerprint()
   const renderedCount = () => (pattern.render().match(/(?:xlink:)?href="#bnotch"/g) || []).length
   const countBefore = renderedCount()
-  if (!original) {
-    const destination = recovered.panel === 'top' ? top : under
-    destination.snippets.backSleeveNotch = new printedFront.constructor('bnotch', recovered.point)
-  }
+  const repair = restoreCarltonBackNotch(pattern, Bezier)
+  assert.equal(repair.added, !original)
+  assert.equal(restoreCarltonBackNotch(pattern, Bezier).added, false)
   const added = renderedCount() - countBefore
   assert.equal(added, original ? 0 : 1)
   assert.equal(before, seamFingerprint())
