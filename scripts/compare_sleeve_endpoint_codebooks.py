@@ -38,6 +38,15 @@ def decision(arch, lengths, endpoint):
     return code, None if decode(edges, code, lengths) is None else levels[code]
 
 
+def tolerance_grid(torso_mm):
+    # The largest target arc has length 1.1 * torso_mm * q after the edit.
+    radius = 3 / (1.1 * torso_mm)
+    inset = min(0.2 / 16, max(0.0, 0.1 - 7 * radius))
+    levels = [1 + inset + i * (0.2 - 2 * inset) / 7 for i in range(8)]
+    edges = [1.0, *[(x + y) / 2 for x, y in itertools.pairwise(levels)], 1.2]
+    return edges, levels
+
+
 def run(a):
     reg = a.study / ("registration.json" if a.official else "protocol.json")
     data = read(reg)["cases"]
@@ -54,6 +63,11 @@ def run(a):
     ref = {(r["block"], int(r["rank"]), r["view"]): r for r in table(a.replay)}
     if len(roster) != (24 if a.official else 43) or len(ref) != 4 * len(roster):
         raise ValueError("Wrong cohort")
+    rules = (
+        ("midpoint", "endpoints", "length_conditioned")
+        if a.length_conditioned
+        else ("midpoint", "endpoints")
+    )
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
@@ -62,6 +76,7 @@ def run(a):
             "replay": digest(a.replay),
             "code": digest(Path(__file__)),
             "width": 8,
+            "rules": list(rules),
             "endpoints": [1.0, 1.2],
         },
     )
@@ -81,6 +96,12 @@ def run(a):
                 raise ValueError("Registered input changed")
             target = load_garmentcode(read(src))
             archive = ratio(canonical(target))
+            _, original_joins = joins(target)
+            source_torso = max(
+                target.edge(t).length() for _, t in original_joins.values()
+            )
+            source_edges, _ = tolerance_grid(source_torso)
+            source_code = min(7, bisect_right(source_edges, archive) - 1)
             truth = yaml.safe_load(design.read_text())["design"]["sleeve"][
                 "connect_ruffle"
             ]["v"]
@@ -106,8 +127,18 @@ def run(a):
                         for s, t in roles.values()
                     ]
                     cache = {}
-                    for rule in ("midpoint", "endpoints"):
-                        code, q = decision(archive, lengths, rule == "endpoints")
+                    receiver_torso = max(t for _, t in lengths)
+                    for rule in rules:
+                        if rule == "length_conditioned":
+                            edges, levels = tolerance_grid(receiver_torso)
+                            code = source_code
+                            q = (
+                                None
+                                if decode(edges, code, lengths) is None
+                                else levels[code]
+                            )
+                        else:
+                            code, q = decision(archive, lengths, rule == "endpoints")
                         if q not in cache:
                             cut = inc
                             if q is not None:
@@ -139,6 +170,8 @@ def run(a):
                                 "rule": rule,
                                 "code": code,
                                 "action_q": q,
+                                "source_torso_mm": source_torso,
+                                "receiver_torso_mm": receiver_torso,
                                 "kept": int(q is None),
                                 "repair": first,
                                 "edit": second,
@@ -147,7 +180,7 @@ def run(a):
                         )
             record_json(dest, {"protocol": sig, "rows": rows})
         value = read(dest)
-        if value["protocol"] != sig or len(value["rows"]) != 8:
+        if value["protocol"] != sig or len(value["rows"]) != 4 * len(rules):
             raise ValueError("Different cached study")
         allrows.extend(value["rows"])
     save(a.out / "scores.csv", allrows)
@@ -158,4 +191,5 @@ if __name__ == "__main__":
     for name in ("dataset", "study", "replay", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--official", action="store_true")
+    p.add_argument("--length-conditioned", action="store_true")
     run(p.parse_args())
