@@ -62,6 +62,16 @@ def shift_pattern(path, classifier, work):
     return pattern
 
 
+def tensor_signature(named):
+    fingerprint = hashlib.sha256()
+    for name, tensor in sorted(named.items()):
+        fingerprint.update(
+            json.dumps([name, str(tensor.dtype), list(tensor.shape)]).encode()
+        )
+        fingerprint.update(tensor.contiguous().view(torch.uint8).numpy().tobytes())
+    return fingerprint.hexdigest()
+
+
 def run(a):
     cfg = OmegaConf.load(a.code / "configs/aipparel_inference.yaml")
     model_cfg = OmegaConf.load(a.code / "configs/model/aipparel_model.yaml")
@@ -141,6 +151,23 @@ def run(a):
                 raise ValueError(
                     f"Missing or misaligned source curve parameters at {i}: {key}"
                 )
+        if a.audit_inputs:
+            # Exact arguments delivered by scripts/inference.py to model.evaluate().
+            names = (
+                "images_clip",
+                "question_ids",
+                "question_attention_masks",
+                "questions_pattern_endpoints",
+                "questions_pattern_endpoints_mask",
+                "questions_pattern_transformations",
+                "questions_pattern_transformations_mask",
+            )
+            effective = {
+                k: batch[k].bfloat16() if batch[k].is_floating_point() else batch[k]
+                for k in names
+            }
+            row["evaluate_arguments"] = tensor_signature(effective)
+            row["curve_parameters"] = tensor_signature(batch["question_param_dict"])
         shifted = json.loads(Path(entries[i]["inputs"]["spec_path"]).read_text())
         row.update(
             question_tokens=n,
@@ -157,4 +184,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("code", "llava", "clip", "input", "out"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--audit-inputs",
+        action="store_true",
+        help="Compare the exact BF16 model inputs and the separately collated curve parameters",
+    )
     run(parser.parse_args())
