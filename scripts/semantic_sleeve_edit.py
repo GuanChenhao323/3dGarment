@@ -15,6 +15,7 @@ from edit_received_sleeve_fullness import edit_file
 from edit_saved_sleeve_request import repair
 from probe_program_cap_ambiguity import canonical
 from redistribute_sleeve_cap_segments import redistribute
+from sleeve_source_seam_measurements import calibrated_class
 from transfer_archived_sleeve_cells import ratio
 
 from sewable.core.pattern import load_garmentcode
@@ -61,7 +62,11 @@ if __name__ == "__main__":
     sub = p.add_subparsers(dest="task", required=True)
     enc = sub.add_parser("encode")
     enc.add_argument("paper", type=Path)
-    enc.add_argument("--intent", choices=("plain", "gather", "measure"), required=True)
+    enc.add_argument(
+        "--intent",
+        choices=("plain", "gather", "measure", "fine", "coarse"),
+        required=True,
+    )
     for cmd in ("repair", "emphasize"):
         x = sub.add_parser(cmd)
         x.add_argument("paper", type=Path)
@@ -70,11 +75,14 @@ if __name__ == "__main__":
         x.add_argument("--message", required=True)
     a = p.parse_args()
     if a.task == "encode":
-        gather = (
-            class_from_tape(load_garmentcode(read(a.paper)))
-            if a.intent == "measure"
-            else a.intent == "gather"
-        )
+        if a.intent in ("fine", "coarse"):
+            gather = calibrated_class(
+                load_garmentcode(read(a.paper)), {"fine": 0.1, "coarse": 1.0}[a.intent]
+            )
+        elif a.intent == "measure":
+            gather = class_from_tape(load_garmentcode(read(a.paper)))
+        else:
+            gather = a.intent == "gather"
         print(pack_class(a.paper, gather))
     elif a.task == "repair":
         print(json.dumps(repair(a.paper, a.message, a.arm_mm, a.out, consistent=False)))

@@ -15,6 +15,7 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from register_paired_sleeve_bodies import load_yaml
 from semantic_sleeve_edit import class_from_tape, emphasize, pack_class
+from sleeve_source_seam_measurements import calibrated_class
 from test_shared_sleeve_reach_families import save
 from test_transverse_sleeve_tape import passes_cut
 
@@ -29,7 +30,7 @@ def separate(a, b):
     return max(cap, outline["low"]), max(cap, outline["high"])
 
 
-def case(n, c, dat, w):
+def case(n, c, dat, w, calibrated=False):
     gid = c["gid"]
     folder = dat.joinpath(*gid.split("__"))
     sid = folder.name
@@ -56,11 +57,18 @@ def case(n, c, dat, w):
             if h == "plain"
             else load_garmentcode(native_spec(gid, folder, min(1.2, q + 0.05)))
         )
-        for label, flag in [
+        encoders = [
             ("old", None),
             ("declared", h == "gather"),
             ("measured", class_from_tape(src[h])),
-        ]:
+        ]
+        if calibrated:
+            encoders = [
+                ("old", None),
+                ("fine", calibrated_class(src[h], 0.1)),
+                ("coarse", calibrated_class(src[h], 1.0)),
+            ]
+        for label, flag in encoders:
             try:
                 messages[h, label] = pack(p) if flag is None else pack_class(p, flag)
             except ValueError as exc:
@@ -77,7 +85,7 @@ def case(n, c, dat, w):
         first = {}
         second = {}
         for h in papers:
-            for method in (
+            methods = (
                 "received_only",
                 "paper_class",
                 "old_code",
@@ -86,8 +94,13 @@ def case(n, c, dat, w):
                 "declared",
                 "measured",
                 "exact_edit",
-            ):
-                key = method if method in ("declared", "measured") else "old"
+            )
+            for method in ("fine", "coarse") if calibrated else methods:
+                key = (
+                    method
+                    if method in ("declared", "measured", "fine", "coarse")
+                    else "old"
+                )
                 msg = messages[h, key]
                 use = method != "received_only"
                 bits = 0 if not use else width(arcs(src[h]))
@@ -101,6 +114,8 @@ def case(n, c, dat, w):
                             "declared",
                             "measured",
                             "old_interval",
+                            "fine",
+                            "coarse",
                         )
                         sig = msg, consistency
                         if sig not in cuts:
@@ -173,6 +188,10 @@ def run(a):
         p,
         {
             "roster": digest(reg),
+            "calibrated": a.calibrated,
+            "measurement": digest(
+                Path(__file__).with_name("sleeve_source_seam_measurements.py")
+            ),
             "scorer": digest(Path(__file__)),
             "editor": digest(Path(__file__).with_name("semantic_sleeve_edit.py")),
             "repair": digest(Path(__file__).with_name("edit_saved_sleeve_request.py")),
@@ -185,10 +204,10 @@ def run(a):
         dest = a.out / f"rank{n}.json"
         if not dest.exists():
             with TemporaryDirectory(dir=a.out) as td:
-                r = list(case(n, c, a.dataset, Path(td)))
+                r = list(case(n, c, a.dataset, Path(td), calibrated=a.calibrated))
             record_json(dest, {"protocol": sig, "rows": r})
         rec = read(dest)
-        if rec["protocol"] != sig or len(rec["rows"]) != 32:
+        if rec["protocol"] != sig or len(rec["rows"]) != (8 if a.calibrated else 32):
             raise ValueError("Incomplete semantic cohort")
         rows.extend(rec["rows"])
     save(a.out / "scores.csv", rows)
@@ -198,4 +217,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "study", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--calibrated",
+        action="store_true",
+        help="Only compare the frozen fine and coarse source measurements",
+    )
     run(p.parse_args())
