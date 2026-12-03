@@ -1,0 +1,5 @@
+id,receipt,history,front_op,back_op,q_min,q_max,selected,correct,message,repair,edit,kept
+case_00,plain,plain,seam_equal,seam_equal,1.0,1.0,0,1,0000,1,1,1
+case_01,plain,gather,seam_equal,seam_equal,1.0,1.0,0,0,0000,1,0,1
+case_02,gather,plain,ease,ease,1.0,1.001,,0,,0,0,0
+case_03,gather,gather,ease,ease,1.0,1.001,,0,,0,0,0
