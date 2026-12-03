@@ -63,7 +63,43 @@ def run(a):
         and r["simple_sampled_outlines"] == "1"
         and float(r["source_separation_low_mm"]) > 6
     ]
-    rank = min(eligible)
+    selection = "first gathered rank with matched released original and simple sampled separated length/mark pair"
+    if a.require_clean_reference:
+        from inspect_matched_cap_drape_contacts import release_surface
+
+        a.out.mkdir(parents=True, exist_ok=True)
+        audited = []
+        for candidate in sorted(eligible):
+            entry = reg["cases"][candidate - 1]
+            source = a.dataset.joinpath(*entry["gid"].split("__"))
+            audited.append(
+                {
+                    "rank": candidate,
+                    **release_surface(source, source / (source.name + "_sim.ply")),
+                }
+            )
+        clean_ranks = [
+            r["rank"] for r in audited if r["release"]["triangle_pairs"] == 0
+        ]
+        record_json(
+            a.out / "reference_screen.json",
+            {
+                "registry": digest(study),
+                "pair_scores": digest(a.pairs / "scores24.csv"),
+                "source_scores": digest(a.source_scores),
+                "eligible": sorted(eligible),
+                "rows": audited,
+                "clean": clean_ranks,
+            },
+        )
+        if not clean_ranks:
+            return
+        rank = min(clean_ranks)
+        selection += (
+            " and zero independent triangle intersections on the published reference"
+        )
+    else:
+        rank = min(eligible)
     c = reg["cases"][rank - 1]
     folder = a.dataset.joinpath(*c["gid"].split("__"))
     sid = folder.name
@@ -143,7 +179,7 @@ def run(a):
         a.out / "protocol.json",
         {
             "rank": rank,
-            "selection": "first gathered rank with matched released original and simple sampled separated length/mark pair",
+            "selection": selection,
             "eligible": sorted(eligible),
             "registry": digest(study),
             "script": digest(Path(__file__)),
@@ -236,4 +272,5 @@ if __name__ == "__main__":
     ):
         p.add_argument(k, type=Path)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--require-clean-reference", action="store_true")
     run(p.parse_args())
