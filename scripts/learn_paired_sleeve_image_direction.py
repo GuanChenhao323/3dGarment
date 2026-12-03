@@ -140,6 +140,11 @@ def run(a):
                     temp_path.replace(out)
             with np.load(out) as d:
                 bank[gid, tag] = {k: d[k] for k in d.files}
+    rows = score_bank(bank, donors, tests, controls)
+    save_scores(a.out / "scores.csv", rows)
+
+
+def score_bank(bank, donors, tests, controls):
     rows = []
     for feature in ("pixels", "vision_global", "vision_spatial"):
 
@@ -183,7 +188,11 @@ def run(a):
                             "joint": result["joint"],
                         }
                     )
-    with (a.out / "scores.csv").open("x", newline="") as f:
+    return rows
+
+
+def save_scores(path, rows):
+    with path.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
         w.writeheader()
         w.writerows(rows)

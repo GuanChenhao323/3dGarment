@@ -337,6 +337,8 @@ We next tested an observable cue for garment-specific correction. At each of the
 
 We also intervened directly on the frozen seam generator. Across 43 validation designs we held the target garment image and prompt wording fixed, replacing the intact native paper with a 1.20 sleeve. All 43 then emitted gather declarations for both halves of the right sleeve cap, compared with 21 on the intact paper. The other 22 intact papers received two ease declarations. Under the registered coefficient range, 19 excess-paper intervals could be decoded. All 19 lay entirely above their same-image intact intervals and favored the excess paper over the authored coefficient. The other 24 returned no feasible interval. The model saw the same intended garment in both conditions.
 
+On eight separate designs we changed only one sleeve assembly. After replacing just the right sleeve with the 1.20 cut, all eight right-cap predictions were between 1.199 and 1.200, within 0.002 of replacing both sleeves. Replacing only the left sleeve changed the right-cap prediction by at most 0.001 relative to the intact paper.
+
 Reading the declared numbers before applying the upper bound resolved all 24 exclusions. Their ratios exceeded 1.20 by 0.001--0.002. All 43 uncapped estimates lay closer to the excess paper than to the authored ratio. Their median absolute differences to these two quantities were 0.0011 and 0.1063, respectively (Fig.~\ref{fig:paperinfluence}). On the shared 1.20 input, strict decoding passed both CAD tasks on one design, two measured sleeve widths passed 17, and constraining those widths by the model interval passed eleven.
 
 \begin{figure}[t]
