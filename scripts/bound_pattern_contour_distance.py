@@ -18,6 +18,8 @@ def samples(edge, radius):
     if edge.kind == "arc":
         angle = start + sweep * t
         points = center + r * np.column_stack((np.cos(angle), np.sin(angle)))
+    elif edge.kind == "line":
+        points = edge.start + t[:, None] * (edge.end - edge.start)
     else:
         points = edge.basis(t).T @ np.asarray(edge.pts)
     return points, speed / (2 * n)
