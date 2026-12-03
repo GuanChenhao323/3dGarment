@@ -1,0 +1,114 @@
+"""Register a balanced official AIpparel test set for longer-sleeve edits using only original-source metadata."""
+
+import argparse
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import duckdb
+from edit_matched_cap_intents import read
+from localize_sleeve_damage import digest
+from prepare_recovered_drapes import record_json
+from register_paired_sleeve_bodies import load_yaml
+
+
+def run(a):
+    parent = a.previous / "registration.json"
+    prev = read(parent)
+    if (
+        prev["start_after"] != 2699
+        or len(prev["cases"]) + len(prev["published_plain"]) != 200
+    ):
+        raise ValueError("Expected previous window")
+    seen = {c["gid"].split("__")[-1] for c in prev["cases"] + prev["published_plain"]}
+    sf = a.snapshot / "garmentcodedata_datasplit.json"
+    by_id = defaultdict(list)
+    for split, entries in read(sf).items():
+        for x in entries:
+            by_id[Path(x).name].append((split, x))
+    db = duckdb.connect(config={"threads": 1})
+    records = db.execute(
+        "select file_row_number,idx,edit_instruction from read_parquet(?,file_row_number=true) order by file_row_number",
+        [str(a.snapshot / "gcd-mm.parquet")],
+    ).fetchall()
+    counts = Counter(k for _, k, _ in records)
+    test = [
+        (i, k, by_id[k][0][1])
+        for i, k, t in records
+        if t == "Make the sleeves longer."
+        and counts[k] == 1
+        and len(by_id[k]) == 1
+        and by_id[k][0][0] == "test"
+        and k not in seen
+    ]
+    groups = {"plain": [], "gather": []}
+    tally = Counter()
+    a.out.mkdir(exist_ok=True, parents=True)
+    record_json(
+        a.out / "protocol.json",
+        {
+            "code": digest(Path(__file__)),
+            "parent": digest(parent),
+            "external_split": digest(sf),
+            "order": "external parquet file row; first twelve per source class, or all eligible if exhausted; exclude 200 earlier designs",
+            "eligibility": "published original inputs, default body, bilateral sleeve program, four named panels, q in [1,1.2]; no edited geometry, source agreement or pass-status checks",
+        },
+    )
+    for row, k, path in test:
+        f = a.dataset / path
+        if len(Path(path).parts) != 3 or f.parent.name != "default_body":
+            tally["other_body"] += 1
+            continue
+        design = f / (k + "_design_params.yaml")
+        spec = f / (k + "_specification.json")
+        if not design.is_file() or not spec.is_file():
+            tally["missing_inputs"] += 1
+            continue
+        d = load_yaml(design)["design"]
+        q = float(d["sleeve"]["connect_ruffle"]["v"])
+        if d["left"]["enable_asym"]["v"] or not 1 <= q <= 1.2:
+            tally["asymmetric_or_outside"] += 1
+            continue
+        h = "plain" if q == 1 else "gather"
+        if len(groups[h]) >= 12:
+            tally["class_full"] += 1
+            continue
+        panels = read(spec)["pattern"]["panels"]
+        if not all(
+            f"{s}_sleeve_{piece}" in panels
+            for s in ("left", "right")
+            for piece in ("b", "f")
+        ):
+            tally["missing_sleeve"] += 1
+            continue
+        groups[h].append(
+            {
+                "ordinal": row,
+                "gid": "__".join(Path(path).parts),
+                "truth": q,
+                "spec": digest(spec),
+                "design": digest(design),
+            }
+        )
+        tally[h] += 1
+        if all(len(v) == 12 for v in groups.values()):
+            break
+    record_json(
+        a.out / "registration.json",
+        {
+            "protocol": digest(a.out / "protocol.json"),
+            "parent": digest(parent),
+            "cases": groups["gather"],
+            "published_plain": groups["plain"],
+            "test_candidates": len(test),
+            "screened": sum(tally.values()),
+            "counts": dict(tally),
+        },
+    )
+    print(dict(tally), flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ("dataset", "snapshot", "previous", "out"):
+        p.add_argument(k, type=Path)
+    run(p.parse_args())

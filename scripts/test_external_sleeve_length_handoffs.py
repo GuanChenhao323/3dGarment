@@ -220,7 +220,16 @@ def run(a):
     meta = read(reg)
     g = meta["cases"]
     p = meta["published_plain"]
-    if meta["start_after"] != 2699 or len(g) != 41 or len(p) != 159:
+    if a.external_holdout:
+        if (
+            not a.wrist_frame
+            or meta["protocol"] != digest(a.study / "protocol.json")
+            or not (0 < len(g) <= 12 and 0 < len(p) <= 12)
+        ):
+            raise ValueError(
+                "Expected registered external test group and wrist-frame method"
+            )
+    elif meta["start_after"] != 2699 or len(g) != 41 or len(p) != 159:
         raise ValueError("Unexpected roster")
     wanted = {}
     for h, group in (("gather", g), ("plain", p)):
@@ -232,7 +241,7 @@ def run(a):
                 c,
                 1.0 if h == "gather" else g[(n - 1) % len(g)]["truth"],
             )
-    if len(wanted) != 200:
+    if len(wanted) != len(g) + len(p):
         raise ValueError("Nonunique designs")
     tab = str(a.snapshot / "gcd-mm.parquet")
     split = read(a.snapshot / "garmentcodedata_datasplit.json")
@@ -263,6 +272,8 @@ def run(a):
             "order": "by roster rank, one row each per policy; all unmatched and unsupported counts retained",
         },
     )
+    if a.external_holdout and included != set(wanted):
+        raise ValueError("Incomplete external test matching")
     if not included:
         raise ValueError("No edits")
     if a.pilot:
@@ -347,4 +358,5 @@ if __name__ == "__main__":
         action="store_true",
         help="Hold each wrist fixed in local paper coordinates, include the external intact originals, and score sleeve outlines after wrist registration.",
     )
+    p.add_argument("--external-holdout", action="store_true")
     run(p.parse_args())
