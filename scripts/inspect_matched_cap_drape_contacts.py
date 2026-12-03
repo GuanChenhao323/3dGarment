@@ -69,7 +69,8 @@ def run(a):
             metrics = release_surface(folder, folder / (folder.name + "_sim.ply"))
             rows.append(dict(rank=rank, **metrics))
         record_json(
-            a.out, dict(original_protocol=digest(a.drapes / "protocol.json"), rows=rows)
+            a.out,
+            {"original_protocol": digest(a.drapes / "protocol.json"), "rows": rows},
         )
         return
     c = roster[protocol["rank"] - 1]
