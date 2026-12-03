@@ -7,12 +7,13 @@ from pathlib import Path
 import numpy as np
 from edit_matched_cap_intents import read
 from score_generated_aipparel_sleeves import diameter
+from sleeve_length_feedback import decode
 from test_external_sleeve_length_handoffs import NAMES, lengthen, measurements
 
 from sewable.core.pattern import load_garmentcode
 
 
-def transfer_size(source, generated, arm):
+def transfer_size(source, generated, arm, *, length_message=None):
     p = load_garmentcode(source)
     q = load_garmentcode(generated)
     m = measurements(p, arm)
@@ -30,13 +31,28 @@ def transfer_size(source, generated, arm):
         estimates.append((diameter(q.panels[name])[0] - before) * 50 / step)
     delta = float(np.median(estimates))
     bounded = max(0.0, min(2 * arm, delta))
-    changed = lengthen(source, arm, old + bounded, "fraction")
-    return changed, {
+    desired = old + bounded
+    info = {
         "size_status": "scored",
         "transfer_delta_mm": bounded,
         "clamped": int(bounded != delta),
         "panel_spread_mm": max(estimates) - min(estimates),
     }
+    if length_message is not None:
+        bits, symbol = length_message
+        prediction = desired
+        desired = decode(symbol, bits, "residue", prediction=prediction)
+        info.update(
+            predicted_reach_mm=prediction,
+            requested_reach_mm=desired,
+            length_bits=bits,
+            length_symbol=symbol,
+        )
+    changed = lengthen(source, arm, desired, "fraction")
+    if length_message is not None:
+        actual = measurements(load_garmentcode(changed), arm)["right_sleeve_f"][0]
+        info.update(actual_reach_mm=actual, transfer_delta_mm=actual - old)
+    return changed, info
 
 
 if __name__ == "__main__":
@@ -44,10 +60,19 @@ if __name__ == "__main__":
     for k in ("source", "generated", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--arm-mm", required=True, type=float)
+    p.add_argument(
+        "--length-message",
+        type=int,
+        nargs=2,
+        metavar=("BITS", "SYMBOL"),
+        help="Decode a designer-supplied right-front reach residue near the predicted length",
+    )
     a = p.parse_args()
     if a.arm_mm <= 0:
         raise ValueError("Arm length must be positive")
-    cut, measure = transfer_size(read(a.source), read(a.generated), a.arm_mm)
+    cut, measure = transfer_size(
+        read(a.source), read(a.generated), a.arm_mm, length_message=a.length_message
+    )
     if cut is None:
         raise ValueError(measure["size_status"])
     with a.out.open("x") as f:

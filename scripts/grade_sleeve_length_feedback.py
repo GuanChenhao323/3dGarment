@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from functools import cache
 from pathlib import Path
 
 from edit_matched_cap_intents import read
@@ -33,6 +34,23 @@ def learn_interval(path):
         raise ValueError("Expected the registered 54 training designs")
     lengths = [float(r["target_reach_mm"]) for r in rows]
     return min(lengths), max(lengths)
+
+
+def native_grader(source, ref, arm, want):
+    @cache
+    def grade(reach):
+        edited = lengthen(source, arm, reach, "fraction")
+        measured = observables(load_garmentcode(edited), arm)[1]
+        metrics = score(reorigin(edited), ref)
+        return {
+            "actual_reach_mm": measured,
+            "reach_error_mm": abs(measured - want),
+            "sleeve_mm": metrics["sleeve_mm"],
+            "other_mm": metrics["other_mm"],
+            "whole": metrics["full"],
+        }
+
+    return grade
 
 
 def run(a):
@@ -77,21 +95,7 @@ def run(a):
             ]
         )
         _, want = observables(load_garmentcode(target), arm)
-        cache = {}
-
-        def grade(x):
-            if x not in cache:
-                edited = lengthen(source, arm, x, "fraction")
-                measured = observables(load_garmentcode(edited), arm)[1]
-                metrics = score(reorigin(edited), ref)
-                cache[x] = {
-                    "actual_reach_mm": measured,
-                    "reach_error_mm": abs(measured - want),
-                    "sleeve_mm": metrics["sleeve_mm"],
-                    "other_mm": metrics["other_mm"],
-                    "whole": metrics["full"],
-                }
-            return cache[x]
+        grade = native_grader(source, ref, arm, want)
 
         for name in ("generator_size", "training_rule"):
             prior = priors[(*key, name)]
