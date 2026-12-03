@@ -20,6 +20,23 @@ def run(a):
     ):
         raise ValueError("Expected previous window")
     seen = {c["gid"].split("__")[-1] for c in prev["cases"] + prev["published_plain"]}
+    excluded_registries = []
+    for directory in a.exclude:
+        additional = directory / "registration.json"
+        prior = read(additional)
+        if prior.get("parent") != digest(parent) or prior["protocol"] != digest(
+            directory / "protocol.json"
+        ):
+            raise ValueError(
+                "Excluded roster must be registered against the same source window"
+            )
+        ids = [
+            c["gid"].split("__")[-1] for c in prior["cases"] + prior["published_plain"]
+        ]
+        if len(ids) != len(set(ids)) or set(ids) & seen:
+            raise ValueError("Expected distinct previous rosters")
+        seen.update(ids)
+        excluded_registries.append(digest(additional))
     sf = a.snapshot / "garmentcodedata_datasplit.json"
     by_id = defaultdict(list)
     for split, entries in read(sf).items():
@@ -49,7 +66,9 @@ def run(a):
             "code": digest(Path(__file__)),
             "parent": digest(parent),
             "external_split": digest(sf),
-            "order": "external parquet file row; first twelve per source class, or all eligible if exhausted; exclude 200 earlier designs",
+            "additional_excluded_registries": excluded_registries,
+            "prior_designs": len(seen),
+            "order": "external parquet file row; first twelve per source class, or all eligible if exhausted; exclude every design in the registered earlier rosters",
             "eligibility": "published original inputs, default body, bilateral sleeve program, four named panels, q in [1,1.2]; no edited geometry, source agreement or pass-status checks",
         },
     )
@@ -111,4 +130,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "snapshot", "previous", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--exclude",
+        action="append",
+        type=Path,
+        default=[],
+        help="Additional registered external cohort to exclude",
+    )
     run(p.parse_args())
