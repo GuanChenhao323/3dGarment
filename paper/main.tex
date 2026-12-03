@@ -1356,6 +1356,36 @@ We prospectively registered 12 plain and 12 gathered designs from the official e
 \paragraph{A lost degree of freedom at a published editing interface.}
 We exercised AIpparel's released edit tokenizer and collator (revision \texttt{c08e0892}) on the balanced 24-design replication cohort. We corrected a source-batch mask referencing an uninitialized training-target list in generation-only mode. In each author's original we moved only the second cubic control point of the right-front sleeve cap by $-0.15$ times the chord length in its normal direction. We applied the upstream local-origin shift and verified invariance of all vertices in their placed coordinates. The partner lengths were unchanged. Absolute cap length changes ranged from 7.835 to 29.858\,mm (median 12.181\,mm). The two pilot cases were included; all 22 additional designs exceeded 6\,mm. With identical prompts, seed 173, and official bfloat16 input casts, the hashes of names, shapes, dtypes and bytes of the seven arguments passed into \texttt{model.evaluate} agreed for every pair. The separately collated curve-parameter tensors differed for every pair and are absent from those arguments. The same input cannot support two cap-preserving edits accurate to 3\,mm on both source lengths. This is a limitation measured at the released editing interface, without comparing generated outputs or estimating how frequent such changes are in ordinary use.
 
+\paragraph{Recovering a cap profile from a damaged drawing.}
+We fix each cubic's endpoints and the two control points' projections along the chord. The endpoint nearest the wrist comes first and the chord normal points away from the wrist. In this frame we compare keeping the drawing, using the opposite arm as a trustworthy source, retaining the original arc length, retaining one or two signed normal offsets on the curve, and storing the two native control normals. Each archived scalar is a signed 16-bit integer in millimetres. Receivers get no original drawing; evaluation uses the intact released source, then the independent longer-sleeve target with its right-front target reach supplied. Full-pattern agreement at 3\,mm is required at each stage.
+
+\begin{table}[t]
+\centering
+\caption{Complete source recovery and successful published extension on the same designs (joint passes out of 24). In the first column only the right front cap's second handle changes. The next two damage the second handle or both handles on both arms. All offsets act along the chord normal. The intact drawing passes both stages on 20.}
+\begin{tabular}{lrrr}\toprule
+Source information & Right only & Both, one & Both, two\\\midrule
+No archive, keep drawing & 0 & 0 & 0\\
+Opposite arm & 20 & 0 & 0\\
+One arc length & 20 & 20 & 0\\
+One signed curve offset & 20 & 20 & 0\\
+Two signed curve offsets & 20 & 20 & 20\\
+Two signed control coordinates & 20 & 20 & 20\\\bottomrule
+\end{tabular}
+\end{table}
+
+Under two-handle damage, recovering just the original sewn length succeeds within 0.5\,mm on all 24, yet the contour-distance lower bound exceeds 6.95\,mm in every design. Both two-scalar alternatives recover 24/24 sources and reproduce the intact-source ceiling on the independent edit. Raw controls achieve smaller errors than the curve offsets. The result establishes sufficiency for the assumed family; it does not select a preferred representation for other editors.
+
+\paragraph{A uniform bound and a matched ambiguity.}
+Let $h=(h_1,h_2)$ be the control normals. The signed curve offsets at $t=1/3,2/3$ are $Mh$, with $M=\frac{1}{9}\left(\begin{smallmatrix}4&2\\2&4\end{smallmatrix}\right)$. For offset rounding errors $e_i\in[-1/2,1/2]$\,mm the reconstructed control error is $M^{-1}e$. The normal profile error $d(t)$ is linear in $e$. Its maximum absolute value and total variation are convex in $e$, so both are bounded by the largest of the four corner values. At equal-sign corners, $\max|d|=9/16$\,mm and the total variation is $9/8$\,mm. At opposite-sign corners $d(t)=\pm(27/4)t(1-t)(1-2t)$ and the corresponding bounds are $3\sqrt{3}/8$ and $3\sqrt{3}/2$\,mm. The first bounds Hausdorff distance by the same-parameter correspondence and the second bounds arc-length error by the integral triangle inequality. This proof assumes the receiver knows the same chord frame and longitudinal control positions.
+
+To test whether a length and a single offset suffice together, we changed the two normals by $u(1,-1/2)$, which leaves the $t=2/3$ offset unchanged, and solved for a distinct equal-length profile. All 24 external originals admitted a bilateral alternative with identical integer packets. Independent adaptive integration gave a maximum length discrepancy below $10^{-6}$\,mm. No crossing was found in the original, alternative or common received sleeve outlines flattened at 0.05\,mm. The greatest across-arm certified lower bound on separation ranged from 7.07 to 24.72\,mm across designs and persisted after a controlled 100\,mm extension. A receiver of the common drawing and identical packets cannot reach both possible histories at 3\,mm. With their respective two curve offsets, both histories were recovered and edited on all 24 pairs. These alternatives and their extensions are constructed; only the first source in each pair is independently published.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.75\linewidth]{equal_length_sleeve.pdf}
+\caption{Analytic sleeve-cap example, independent of any dataset drawing. Reflection preserves arc length and the signed offset at $t=2/3$. The curves differ by $26.67$\,mm at $t=1/3$. Since each is a graph of slope at most $0.75$, their Hausdorff separation is at least $21.33$\,mm.}
+\end{figure}
+
 \paragraph{Does an ordinary sleeve edit require the hidden setting?}
 GCD-MM supplies original and edited patterns for text requests~\cite{aipparel}. We gave a local completion rule the edited sleeve opening and withheld the edited cuff width. After an initial prefix of 8,192 rows, we selected all 904 remaining sleeve instructions with a unique compact identifier and official test path. For 279 designs the cuff was present and symmetric and both original measurements matched the native file within 0.1\,mm. Keeping the original width met a 3\,mm tolerance on 548 of 558 wrists. Equating the cuff to the sleeve opening passed 16. Scaling by the ratio measured on the original cut, with a wrist-size floor, passed all 558 (largest error 2.444\,mm). The original authored ratio also passed all 558. Only ten targets changed width by more than 3\,mm and none by more than 6\,mm. These published sleeve-length edits expose the cost of removing genuine gathers, while placing little demand on recovery of an unknown nominal fullness.
 
