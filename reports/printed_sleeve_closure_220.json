@@ -1,0 +1,286 @@
+[
+  {
+    "protocol": "e0c76a9cbf40833e932b0e20795f5ec94af12ea953c5eaf3c96a5390f44e4006",
+    "mode": "flat20",
+    "trace": {
+      "-1": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 25.94517933771883
+      },
+      "0": {
+        "all": 58,
+        "receiver": 29,
+        "cap": 29,
+        "far_from_stitch": 0,
+        "gap_mm": 2.5484292399778603
+      },
+      "5": {
+        "all": 37,
+        "receiver": 19,
+        "cap": 18,
+        "far_from_stitch": 0,
+        "gap_mm": 0.5908475426853557
+      },
+      "20": {
+        "all": 37,
+        "receiver": 19,
+        "cap": 18,
+        "far_from_stitch": 0,
+        "gap_mm": 0.811531056646395
+      },
+      "39": {
+        "all": 37,
+        "receiver": 19,
+        "cap": 18,
+        "far_from_stitch": 0,
+        "gap_mm": 0.8265498453896564
+      },
+      "59": {
+        "all": 43,
+        "receiver": 24,
+        "cap": 19,
+        "far_from_stitch": 0,
+        "gap_mm": 0.5715798890083672
+      }
+    },
+    "last": {
+      "all": 43,
+      "receiver": 24,
+      "cap": 19,
+      "far_from_stitch": 0
+    },
+    "drop_mm": 206.8643756210804,
+    "depth_mm": -1.2545387726277113,
+    "summary": {
+      "backend": "warp",
+      "runtime_s": 20.368,
+      "static_frame": 224,
+      "frames_simulated": 225,
+      "seam_alignment_mean_mm": 0.08227496395578876,
+      "seam_alignment_max_mm": 0.4755917770695225,
+      "penetration": {
+        "body_vertices_inside": 0,
+        "body_vertices_beyond_margin": 0,
+        "body_edge_midpoints_inside": 0,
+        "body_edge_midpoints_beyond_margin": 0,
+        "self_intersecting_edges": 43
+      }
+    }
+  },
+  {
+    "protocol": "e0c76a9cbf40833e932b0e20795f5ec94af12ea953c5eaf3c96a5390f44e4006",
+    "mode": "flat3",
+    "trace": {
+      "-1": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 16.457005573255927
+      },
+      "0": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 3.6320873360269723
+      },
+      "5": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.1338468273741121
+      },
+      "20": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.15702242075505102
+      },
+      "39": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.14109431723240942
+      },
+      "59": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.16871126442872778
+      }
+    },
+    "last": {
+      "all": 0,
+      "receiver": 0,
+      "cap": 0,
+      "far_from_stitch": 0
+    },
+    "drop_mm": 206.7565619945526,
+    "depth_mm": -3.7810441572219133,
+    "summary": {
+      "backend": "warp",
+      "runtime_s": 20.279,
+      "static_frame": 225,
+      "frames_simulated": 226,
+      "seam_alignment_mean_mm": 0.059535594252326074,
+      "seam_alignment_max_mm": 0.2100676956627682,
+      "penetration": {
+        "body_vertices_inside": 0,
+        "body_vertices_beyond_margin": 0,
+        "body_edge_midpoints_inside": 0,
+        "body_edge_midpoints_beyond_margin": 0,
+        "self_intersecting_edges": 0
+      }
+    }
+  },
+  {
+    "protocol": "e0c76a9cbf40833e932b0e20795f5ec94af12ea953c5eaf3c96a5390f44e4006",
+    "mode": "aligned3",
+    "trace": {
+      "-1": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 3.4038409776451086
+      },
+      "0": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.1428822186066332
+      },
+      "5": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.24252398408840084
+      },
+      "20": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.15835425145794482
+      },
+      "39": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.13360395741365014
+      },
+      "59": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.18044668207985817
+      }
+    },
+    "last": {
+      "all": 0,
+      "receiver": 0,
+      "cap": 0,
+      "far_from_stitch": 0
+    },
+    "drop_mm": 206.79790899157524,
+    "depth_mm": -1.1529451003298163,
+    "summary": {
+      "backend": "warp",
+      "runtime_s": 21.671,
+      "static_frame": 246,
+      "frames_simulated": 247,
+      "seam_alignment_mean_mm": 0.05785641770024601,
+      "seam_alignment_max_mm": 0.21157229374529904,
+      "penetration": {
+        "body_vertices_inside": 0,
+        "body_vertices_beyond_margin": 0,
+        "body_edge_midpoints_inside": 0,
+        "body_edge_midpoints_beyond_margin": 0,
+        "self_intersecting_edges": 0
+      }
+    }
+  },
+  {
+    "protocol": "e0c76a9cbf40833e932b0e20795f5ec94af12ea953c5eaf3c96a5390f44e4006",
+    "mode": "wave3",
+    "trace": {
+      "-1": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 13.622948714653317
+      },
+      "0": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.36786900014456214
+      },
+      "5": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.14965756872197797
+      },
+      "20": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.22239639866520516
+      },
+      "39": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.13684632822229179
+      },
+      "59": {
+        "all": 0,
+        "receiver": 0,
+        "cap": 0,
+        "far_from_stitch": 0,
+        "gap_mm": 0.13295243632460152
+      }
+    },
+    "last": {
+      "all": 0,
+      "receiver": 0,
+      "cap": 0,
+      "far_from_stitch": 0
+    },
+    "drop_mm": 206.64462447166443,
+    "depth_mm": -0.3325247671455145,
+    "summary": {
+      "backend": "warp",
+      "runtime_s": 22.495,
+      "static_frame": 256,
+      "frames_simulated": 257,
+      "seam_alignment_mean_mm": 0.05923079304372319,
+      "seam_alignment_max_mm": 0.2111065731661215,
+      "penetration": {
+        "body_vertices_inside": 0,
+        "body_vertices_beyond_margin": 0,
+        "body_edge_midpoints_inside": 0,
+        "body_edge_midpoints_beyond_margin": 0,
+        "self_intersecting_edges": 0
+      }
+    }
+  }
+]
