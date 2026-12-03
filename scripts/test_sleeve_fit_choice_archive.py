@@ -115,6 +115,8 @@ def trial(n, c, a, work):
     nearest = min(range(4), key=lambda j: abs(quarters[j] - measured))
     for policy, menu, choice in (
         ("base_midpoint", [(midpoint, 0)], 0),
+        *((f"fixed_fit_{i}", [fits[i]], 0) for i in range(1, 4)),
+        *((f"fixed_quarter_{i}", [qmenu[i]], 0) for i in range(4)),
         ("ratio_nearest", qmenu, nearest),
         ("ratio_by_shape", qmenu, selection(qmenu)),
         ("fit_by_shape", fits, selection(fits)),
@@ -172,7 +174,7 @@ def run(a):
                 result = list(trial(n, c, a, Path(td)))
             record_json(p, {"protocol": sig, "rows": result})
         result = read(p)
-        if result["protocol"] != sig or len(result["rows"]) != 4:
+        if result["protocol"] != sig or len(result["rows"]) != 11:
             raise ValueError("Invalid rank")
         rows.extend(result["rows"])
     save(a.out / f"scores{a.count}.csv", rows)
