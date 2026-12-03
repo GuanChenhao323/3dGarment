@@ -9,7 +9,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from adaptive_sleeve_handoff import arcs, width
-from archived_sleeve_ratio import bounds, canonical, ratio
+from archived_sleeve_ratio import bounds
+from probe_program_cap_ambiguity import canonical
+from transfer_archived_sleeve_cells import ratio
 from edit_matched_cap_intents import read
 from edit_saved_sleeve_request import repair
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
