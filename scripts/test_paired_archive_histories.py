@@ -52,8 +52,32 @@ def plain_symbol_policies(archive, source_arcs, declared_plain, observed):
         yield label, ((0, exact_gate) if plain else gather)
 
 
+def consistent_decisions(archive, source_arcs, incoming_ratio, observed):
+    for bits in (3, 5):
+        cells = bounds(bits, reserve_plain=True)
+        symbol = measured_code(cells, archive, source_arcs)
+        receiver = measured_code(cells, incoming_ratio, observed)
+        supported = decode(cells, symbol, source_arcs) is None
+        base = decode(cells, symbol, observed)
+        midpoint = (cells[symbol] + cells[symbol + 1]) / 2
+        for name, disagreement in (
+            ("reserved", False),
+            ("plain_consistent", (symbol == 0) != (receiver == 0)),
+            ("same_code", symbol != receiver),
+        ):
+            action = midpoint if disagreement and base is None else base
+            yield f"{name}{bits}", ((symbol, action) if supported else (-2, None))
+
+
 def score_case(
-    case, rank, dataset, work, rate_controls=False, plain_symbol=False, precision=False
+    case,
+    rank,
+    dataset,
+    work,
+    rate_controls=False,
+    plain_symbol=False,
+    precision=False,
+    consistency=False,
 ):
     gid = case["gid"]
     folder = dataset.joinpath(*gid.split("__"))
@@ -80,7 +104,7 @@ def score_case(
         for h, q in truths.items()
     }
     separations = {}
-    if rate_controls or plain_symbol or precision:
+    if rate_controls or plain_symbol or precision or consistency:
         separations = {
             "source_separation_lower_mm": contour_bounds(
                 targets["plain"], targets["gather"]
@@ -149,6 +173,16 @@ def score_case(
                             if decode(cells, symbol, source_arcs) is not None
                             else (symbol, decode(cells, symbol, observed))
                         )
+            if consistency:
+                policies = {"keep": (-1, None), "supplied": (-1, gate(truth, observed))}
+                policies.update(
+                    consistent_decisions(
+                        archive,
+                        lengths(targets[source]),
+                        ratio(canonical(targets[received])),
+                        observed,
+                    )
+                )
             for m, (symbol, action) in policies.items():
                 if action not in cache:
                     cut = path
@@ -193,7 +227,7 @@ def run(a):
     reg = a.study / "registration.json"
     meta = read(reg)
     cases = meta["cases"]
-    if not 0 < len(cases) <= 24 or meta["start_after"] < 946:
+    if not 0 < len(cases) <= 24 or (meta["start_after"] < 946 and not a.consistency):
         raise ValueError("Wrong prospective roster")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
@@ -208,6 +242,7 @@ def run(a):
             "rate_controls": a.rate_controls,
             "plain_symbol": a.plain_symbol,
             "precision": a.precision,
+            "consistency": a.consistency,
             "archive": digest(Path(__file__).with_name("archived_sleeve_ratio.py")),
             "future": 1.1,
             "primary": "both repairs and continuations on both common receipts under both histories",
@@ -227,11 +262,14 @@ def run(a):
                     a.rate_controls,
                     a.plain_symbol,
                     a.precision,
+                    a.consistency,
                 )
             record_json(dest, {"protocol": sig, "rows": result})
         data = read(dest)
         if data["protocol"] != sig or len(data["rows"]) != (
-            52
+            32
+            if a.consistency
+            else 52
             if a.precision
             else (16 if a.rate_controls else (40 if a.plain_symbol else 24))
         ):
@@ -248,4 +286,5 @@ if __name__ == "__main__":
     mode.add_argument("--rate-controls", action="store_true")
     mode.add_argument("--plain-symbol", action="store_true")
     mode.add_argument("--precision", action="store_true")
+    mode.add_argument("--consistency", action="store_true")
     run(p.parse_args())
