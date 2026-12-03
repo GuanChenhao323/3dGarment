@@ -16,6 +16,7 @@ from prepare_recovered_drapes import record_json
 from register_paired_sleeve_bodies import load_yaml
 from semantic_sleeve_edit import class_from_tape, emphasize, pack_class
 from sleeve_source_seam_measurements import calibrated_class
+from test_paired_release_grading import comparable
 from test_shared_sleeve_reach_families import save
 from test_transverse_sleeve_tape import passes_cut
 
@@ -26,8 +27,17 @@ def separate(a, b):
     eb = joins(b)[1]
     ea = joins(a)[1]
     cap = max(abs(a.edge(ea[k][0]).length() - b.edge(eb[k][0]).length()) for k in ea)
+    if not comparable(a, b):
+        return cap, None
     outline = contour_bounds(a, b)
     return max(cap, outline["low"]), max(cap, outline["high"])
+
+
+def score_cut(path, target, released):
+    doc = read(path)
+    if released and not comparable(load_garmentcode(doc), target):
+        return 0, "different_topology"
+    return passes_cut(doc, target), "scored"
 
 
 def case(n, c, dat, w, calibrated=False, released=False):
@@ -117,6 +127,7 @@ def case(n, c, dat, w, calibrated=False, released=False):
                 applied = None
                 ok = not use or (msg is not None and len(msg) == width(arcs(src[view])))
                 kept = rp = ed = 0
+                first_status = second_status = "unsupported_message"
                 if ok:
                     cut = inc
                     if use:
@@ -157,11 +168,13 @@ def case(n, c, dat, w, calibrated=False, released=False):
                         emphasize(cut, arm, dst, applied, authored_q=coefficient)
                         outputs[token] = dst
                     if (cut, h) not in first:
-                        first[cut, h] = passes_cut(read(cut), src[h])
+                        first[cut, h] = score_cut(cut, src[h], released)
                     if (token, h) not in second:
-                        second[token, h] = passes_cut(read(outputs[token]), future[h])
-                    rp = first[cut, h]
-                    ed = second[token, h]
+                        second[token, h] = score_cut(
+                            outputs[token], future[h], released
+                        )
+                    rp, first_status = first[cut, h]
+                    ed, second_status = second[token, h]
                     kept = int(cut.read_bytes() == inc.read_bytes())
                 yield {
                     "rank": n,
@@ -175,6 +188,8 @@ def case(n, c, dat, w, calibrated=False, released=False):
                     "selected": int(applied) if ok else None,
                     "kept": kept,
                     "correct_class": int(ok and applied == (h == "gather")),
+                    "repair_status": first_status,
+                    "edit_status": second_status,
                     "repair": rp,
                     "edit": ed,
                     "joint": rp * ed,
