@@ -128,7 +128,29 @@ def run(a):
             if ok and value != amount_code(source_ratio, h == "gather", bits):
                 raise ValueError("Archive decoder disagrees with registered quantizer")
 
-            def add(method, z, ask, used):
+            outcomes = []
+            for k in (1, 2):
+                for mode in ("semantic", "high", "low"):
+                    z, ask, used = (
+                        send(value, bits, k, mode, possible)
+                        if ok
+                        else (None, None, None)
+                    )
+                    if ok and value in possible and z != value:
+                        raise AssertionError("Conditional reconstruction failed")
+                    outcomes.append((mode + str(k), z, ask, used))
+            book, inv = books(bits)
+            word = book[value] if ok else None
+            outcomes.append(
+                (
+                    "static_huffman",
+                    inv[word] if ok else None,
+                    0,
+                    len(word) if ok else None,
+                )
+            )
+            outcomes.append(("full", value, 0, bits if ok else None))
+            for method, z, ask, used in outcomes:
                 rows.append(
                     {
                         "rank": n,
@@ -148,26 +170,6 @@ def run(a):
                         "class_correct": int(ok and (z != 0) == (h == "gather")),
                     }
                 )
-
-            for k in (1, 2):
-                for mode in ("semantic", "high", "low"):
-                    z, ask, used = (
-                        send(value, bits, k, mode, possible)
-                        if ok
-                        else (None, None, None)
-                    )
-                    if ok and value in possible and z != value:
-                        raise AssertionError("Conditional reconstruction failed")
-                    add(mode + str(k), z, ask, used)
-            book, inv = books(bits)
-            word = book[value] if ok else None
-            add(
-                "static_huffman",
-                inv[word] if ok else None,
-                0,
-                len(word) if ok else None,
-            )
-            add("full", value, 0, bits if ok else None)
     if len(rows) != 64 * a.ranks:
         raise ValueError("Incomplete source list trial")
     save(a.out / f"scores{a.ranks}.csv", rows)
