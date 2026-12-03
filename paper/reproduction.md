@@ -1072,6 +1072,7 @@ The following curved-seam commands use the project Warp 1.9.1 CPU solver, cotton
 
 ```bash
 python scripts/transfer_curved_sleeve_alignment.py configs/xpbd_default.yaml BASE FLAT SMALL HIGH ALIGNED
+python scripts/score_printed_sleeve_pilot.py ALIGNED/aligned3 ALIGNED/aligned3/paired.csv
 python scripts/refine_printed_sleeve_mesh.py configs/xpbd_default.yaml ALIGNED/aligned3 FINE
 python scripts/drape_decoded_sleeve_cells.py configs/xpbd_default.yaml ALIGNED/aligned3 DECODED
 python scripts/bound_curved_sleeve_extension.py ALIGNED/aligned3/paired.csv FINE/paired.csv stretch.csv

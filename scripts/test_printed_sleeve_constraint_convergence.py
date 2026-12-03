@@ -113,7 +113,6 @@ def run(a):
             if data["protocol"] != sig:
                 raise ValueError("Different convergence test")
             rows.append(data["values"])
-            save(a.out / "progress.csv", rows)
     save(a.out / "scores.csv", rows)
 
 
