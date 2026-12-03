@@ -1,0 +1,5 @@
+method,mode,n,scored,same_stitch_counts,same_adjacency,strict_pass,cap_readable,median_cap_ratio_error,reach_readable,median_reach_error_mm,sleeve_diameter_lb_median_mm,sleeve_diameter_certified_fail,rigid_pass,rigid_unresolved,missing_sleeves
+given_target_reach,intact,24,24,24,24,20,24,0.00015475043374296726,24,0.0,0.0,0,22,2,0
+given_target_reach,received,24,23,23,23,0,23,0.12513992486345016,23,0.0,5.323039730177811,18,1,4,0
+given_target_reach,archived,24,23,23,23,18,23,0.0006345777732930102,23,0.0,0.0,0,20,3,0
+given_target_reach,all,72,70,70,70,38,70,0.0006016003190126851,70,0.0,0.14029618719737869,18,43,9,0
