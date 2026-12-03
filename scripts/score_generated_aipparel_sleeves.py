@@ -172,7 +172,13 @@ def grade(a):
         h, n, mode = inp["history"], inp["rank"], inp["mode"]
         if r is None:
             rows.extend(
-                dict(history=h, rank=n, mode=mode, method=m, status="input_unavailable")
+                {
+                    "history": h,
+                    "rank": n,
+                    "mode": mode,
+                    "method": m,
+                    "status": "input_unavailable",
+                }
                 for m in ("unchanged", "aipparel")
             )
             continue
