@@ -1,0 +1,26 @@
+{
+  "release": {
+    "vertices": 7318,
+    "faces": 14316,
+    "triangle_pairs": 0,
+    "by_panel": {}
+  },
+  "release_rest": "873fcdb4c3f63517940cecf66bc5a7ac5911cf3b1264289435b2411e7bc5d734",
+  "release_surface": "1d37ff20e1a2359f67d5f0ea25a72e957ca286f24b72aa956bb1aba27b4bec55",
+  "release_raw_vertices": 7676,
+  "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985",
+  "source": {
+    "mesh": "6adc2ae087dd4ff89ce401e81b078a0b24e52eba087392de1106fa6c3b9e7edd",
+    "static": true,
+    "native_self": 89,
+    "native_body": 0,
+    "vertices": 7318,
+    "faces": 14316,
+    "triangle_pairs": 138,
+    "by_panel": {
+      "right_sleeve_f/right_sleeve_f": 73,
+      "left_sleeve_f/left_sleeve_f": 63,
+      "left_ftorso/left_sleeve_f": 2
+    }
+  }
+}

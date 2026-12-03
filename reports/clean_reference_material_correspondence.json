@@ -1,0 +1,18 @@
+{
+  "vertices": 7318,
+  "oriented_faces": 14316,
+  "max_rest_mm": 7.619775903340609e-05,
+  "min_runner_up_mm": 3.9510144809173875,
+  "published_contacts": 0,
+  "median_displacement_mm": 1.8060223205796309,
+  "p95_displacement_mm": 8.189220951030965,
+  "sleeve_vertices": 3380,
+  "sleeve_median_displacement_mm": 4.415286260146141,
+  "sleeve_p95_displacement_mm": 9.878053151840593,
+  "registry": "8630436586010ce987a4c8de2c85a5cf5f594a8317c8b722ade96c717e73875a",
+  "release_rest": "873fcdb4c3f63517940cecf66bc5a7ac5911cf3b1264289435b2411e7bc5d734",
+  "release_pose": "1d37ff20e1a2359f67d5f0ea25a72e957ca286f24b72aa956bb1aba27b4bec55",
+  "native_rest": "d6e45f8ea55c1ecf156e5710cc68980bd5c747f5046d86ecf20ec6aa05aed0f8",
+  "native_pose": "6adc2ae087dd4ff89ce401e81b078a0b24e52eba087392de1106fa6c3b9e7edd",
+  "restart_mesh": "2e31cf162e32411306df1e29ee5d778c7796b60a4ff26a69168f2fbc45d76d60"
+}
