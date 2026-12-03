@@ -58,6 +58,7 @@ def run(a):
             if digest(Path(q["images"][0])) != r["photo"]:
                 raise ValueError("Different target photograph")
             names, bounds = decode(pred[qkey], roles, weights, 1.2)
+            _, uncapped = decode(pred[qkey], roles, weights, float("inf"))
             m = oriented_lengths(json.loads(q["geometry_text"]))
             ratios = []
             for half in ("f", "b"):
@@ -86,6 +87,9 @@ def run(a):
                     "lo": None if bounds is None else bounds[0],
                     "hi": None if bounds is None else bounds[1],
                     "preference": preference(bounds, paper, truth),
+                    "uncapped_lo": None if uncapped is None else uncapped[0],
+                    "uncapped_hi": None if uncapped is None else uncapped[1],
+                    "uncapped_preference": preference(uncapped, paper, truth),
                 }
             )
     if len(rows) != proto["n"]:
