@@ -1035,3 +1035,5 @@ Run `measure_frozen_sleeve_geometry_response.py STUDY BASELINE reports NEW.csv` 
 Use `learn_paired_sleeve_image_direction.py ROOT IMAGE_STUDY CONNECTED_CONTROLS QWEN_MODEL_DIR NEW_OUT` for the four-donor visual probe. It loads only the frozen visual tower, validates its weights and all rendered image identities, and scores the other eight designs with the same CAD outputs.
 
 For transfer to the independent fourth simulation cohort, run `transfer_paired_sleeve_image_direction.py FITTED_PROBE EIGHT_IMAGE_STUDY CONNECTED_CONTROLS FOURTH_ROOT DATA QWEN_MODEL_DIR OUT`. It replays the original scores and decisions before applying the unchanged four-garment readout to twelve additional garments.
+
+Use `test_one_render_sleeve_discrepancy.py FITTED_PROBE EIGHT_IMAGE_STUDY CONNECTED_CONTROLS OUTPUT.csv` to evaluate a single-reference distance threshold. Adding `--external TRANSFER_OUT --external-images FOURTH_ROOT/images` applies both the original four-donor calibration and a twelve-donor extension to the independent garments.
