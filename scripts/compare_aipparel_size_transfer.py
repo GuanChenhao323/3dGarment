@@ -46,11 +46,15 @@ def run(a):
                     "status": "input_unavailable",
                 }
                 for m in (
-                    "unchanged",
-                    "aipparel",
-                    "fixed_50",
-                    "training_rule",
-                    "generator_size",
+                    ("given_target_reach",)
+                    if a.given_target_reach
+                    else (
+                        "unchanged",
+                        "aipparel",
+                        "fixed_50",
+                        "training_rule",
+                        "generator_size",
+                    )
                 )
             )
             continue
@@ -83,23 +87,32 @@ def run(a):
                 load_garmentcode(generated)
             except (KeyError, TypeError, ValueError, IndexError, ZeroDivisionError):
                 generated = None
-        guided, info = (
-            transfer_size(source, generated, arm)
-            if generated is not None
-            else (None, {"size_status": "missing_generation"})
-        )
-        fixed = trained = None
-        if m:
-            reach = m["right_sleeve_f"][0]
-            fixed = lengthen(source, arm, reach + 50, "fraction")
-            trained = lengthen(source, arm, predict(params, reach), "fraction")
-        for name, doc in (
-            ("unchanged", source),
-            ("aipparel", generated),
-            ("fixed_50", fixed),
-            ("training_rule", trained),
-            ("generator_size", guided),
-        ):
+        if a.given_target_reach:
+            _, target_reach = observables(ref, arm)
+            if not m or target_reach is None:
+                raise ValueError("Expected both registered length landmarks")
+            candidates = (
+                ("given_target_reach", lengthen(source, arm, target_reach, "fraction")),
+            )
+        else:
+            guided, info = (
+                transfer_size(source, generated, arm)
+                if generated is not None
+                else (None, {"size_status": "missing_generation"})
+            )
+            fixed = trained = None
+            if m:
+                reach = m["right_sleeve_f"][0]
+                fixed = lengthen(source, arm, reach + 50, "fraction")
+                trained = lengthen(source, arm, predict(params, reach), "fraction")
+            candidates = (
+                ("unchanged", source),
+                ("aipparel", generated),
+                ("fixed_50", fixed),
+                ("training_rule", trained),
+                ("generator_size", guided),
+            )
+        for name, doc in candidates:
             entry = {
                 "history": h,
                 "rank": n,
@@ -139,4 +152,9 @@ if __name__ == "__main__":
     ):
         p.add_argument(k, type=Path)
     p.add_argument("--rigid", action="store_true")
+    p.add_argument(
+        "--given-target-reach",
+        action="store_true",
+        help="Diagnostic only: execute the measured target length on each registered source",
+    )
     run(p.parse_args())
