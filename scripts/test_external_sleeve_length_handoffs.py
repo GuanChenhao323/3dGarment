@@ -104,9 +104,18 @@ def lengthen(doc, arm, desired, policy, *, fixed_wrist=False):
         return None
     r, den, _, _ = m["right_sleeve_f"]
     delta = desired - r
-    for name, (x, d, sign, hem) in m.items():
-        change = delta if policy == "uniform" else delta * d / den
-        final = max(MINIMUM_EDITED_REACH_MM, x + change)
+    goals = {
+        name: x + (delta if policy == "uniform" else delta * d / den)
+        for name, (x, d, _, _) in m.items()
+    }
+    return set_panel_reaches(doc, pat, m, goals, fixed_wrist=fixed_wrist)
+
+
+def set_panel_reaches(doc, pat, measured, goals, *, fixed_wrist=False):
+    if goals.keys() != measured.keys():
+        raise ValueError("Expected one length goal per measured sleeve panel")
+    for name, (x, _, sign, hem) in measured.items():
+        final = max(MINIMUM_EDITED_REACH_MM, goals[name])
         panel = pat.panels[name]
         panel.vertices[list(hem), 0] -= sign * (final - x)
         panel.sync_edges()
