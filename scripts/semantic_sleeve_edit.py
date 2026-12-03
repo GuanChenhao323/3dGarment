@@ -15,7 +15,7 @@ from edit_received_sleeve_fullness import edit_file
 from edit_saved_sleeve_request import repair
 from probe_program_cap_ambiguity import canonical
 from redistribute_sleeve_cap_segments import redistribute
-from sleeve_source_seam_measurements import calibrated_class
+from sleeve_source_seam_measurements import calibrated_class, features, guarded_class
 from transfer_archived_sleeve_cells import ratio
 
 from sewable.core.pattern import load_garmentcode
@@ -64,8 +64,13 @@ if __name__ == "__main__":
     enc.add_argument("paper", type=Path)
     enc.add_argument(
         "--intent",
-        choices=("plain", "gather", "measure", "fine", "coarse"),
+        choices=("plain", "gather", "measure", "fine", "coarse", "guarded"),
         required=True,
+    )
+    enc.add_argument(
+        "--if-uncertain",
+        choices=("plain", "gather"),
+        help="Designer declaration to use if the rounded measurements straddle the threshold",
     )
     for cmd in ("repair", "emphasize"):
         x = sub.add_parser(cmd)
@@ -75,7 +80,20 @@ if __name__ == "__main__":
         x.add_argument("--message", required=True)
     a = p.parse_args()
     if a.task == "encode":
-        if a.intent in ("fine", "coarse"):
+        if a.intent == "guarded":
+            row = next(
+                x
+                for x in features(load_garmentcode(read(a.paper)))
+                if x["measure"] == "full" and x["round_mm"] == 0.1
+            )
+            gather = guarded_class(row["mean_excess_mm"], row["segments"])
+            if gather is None:
+                if a.if_uncertain is None:
+                    p.error(
+                        "The measured range crosses the 0.05 mm decision threshold; supply the source declaration with --if-uncertain"
+                    )
+                gather = a.if_uncertain == "gather"
+        elif a.intent in ("fine", "coarse"):
             gather = calibrated_class(
                 load_garmentcode(read(a.paper)), {"fine": 0.1, "coarse": 1.0}[a.intent]
             )

@@ -48,3 +48,17 @@ def calibrated_class(pattern, step):
         if row["measure"] == "full" and row["round_mm"] == step
     )
     return value > threshold
+
+
+def guarded_class(mean_mm, segments):
+    """Return a class only if every raw excess consistent with the 0.1 mm readings is on one side."""
+    # Four half-panels; two individually rounded lengths per segment.
+    # One integer tick here represents 0.025 mm in their average.
+    ticks = round(mean_mm * 40)
+    if abs(ticks / 40 - mean_mm) > 1e-9:
+        raise ValueError("Expected a four-panel sum of 0.1 mm readings")
+    if ticks - segments > 2:
+        return True
+    if ticks + segments <= 2:
+        return False
+    return None
