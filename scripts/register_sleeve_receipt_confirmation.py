@@ -25,16 +25,21 @@ def register(
     continuation=False,
     archive_extension=False,
     plain_symbol=False,
+    edit_family=False,
 ):
     split = (
         dataset.parent / "GarmentCodeData_v2_official_train_valid_test_data_split.json"
     )
     parent = previous / "registration.json"
     old = read(parent)
-    target_count = 12 if continuation else 24
-    if sum((continuation, archive_extension, plain_symbol)) > 1:
+    target_count = 12 if continuation or edit_family else 24
+    if sum((continuation, archive_extension, plain_symbol, edit_family)) > 1:
         raise ValueError("Choose one extension protocol")
     expected = 8 if archive_extension else (24 if continuation or plain_symbol else 12)
+    if edit_family:
+        expected = 17
+        if old["start_after"] != 1567 or old["screened"] != 600:
+            raise ValueError("Expected complete previous official screening window")
     if old["split"] != digest(split) or len(old["cases"]) != expected:
         raise ValueError("Changed starting registration")
     groups = read(split)
@@ -47,7 +52,7 @@ def register(
     last = max(c["ordinal"] for c in old["cases"])
     if plain_symbol and old["start_after"] != 983:
         raise ValueError("Expected the first balanced archive block")
-    if archive_extension or plain_symbol:
+    if archive_extension or plain_symbol or edit_family:
         last = max(last, old["start_after"] + old["screened"])
     if any(
         "__".join(paths[c["ordinal"] - 1].split("/")) != c["gid"] for c in old["cases"]
@@ -60,7 +65,7 @@ def register(
     seen = Counter()
     cases = []
     for ordinal, path in enumerate(
-        paths[last : last + (300 if continuation else 600)], last + 1
+        paths[last : last + (300 if continuation or edit_family else 600)], last + 1
     ):
         batch, body, sid = path.split("/")
         if body != "default_body":
@@ -139,5 +144,10 @@ if __name__ == "__main__":
         "--plain-symbol",
         action="store_true",
         help="Screen the next untouched official block after the balanced archive study",
+    )
+    p.add_argument(
+        "--edit-family",
+        action="store_true",
+        help="Register the first twelve eligible designs of the next 300 for frozen excess edits",
     )
     register(**vars(p.parse_args()))
