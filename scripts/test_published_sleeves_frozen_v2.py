@@ -153,11 +153,14 @@ def grade(a):
         "records"
     ] != digest(a.out / "queries.jsonl"):
         raise ValueError("Different inputs")
-    a.prefix_batches = None
     pred = predictor(a, proto)
     cases = {(n, h): c for n, h, c, _ in roster(a)}
     rows = []
     for key, r in proto["cases"].items():
+        if key not in pred:
+            if a.prefix_batches is None:
+                raise ValueError(f"Missing frozen prediction for {key}")
+            continue
         roles = r["roles"]
         n, h = r["rank"], r["history"]
         c = cases[n, h]
@@ -180,6 +183,7 @@ def grade(a):
             )
         )
         raw = load_garmentcode(read(inc))
+        input_pass, input_status = score_cut(inc, ref, True)
         arm = (
             10
             * load_yaml(folder / (sid + "_body_measurements.yaml"))["body"][
@@ -240,13 +244,22 @@ def grade(a):
                         selected is not None and selected == (h == "gather")
                     ),
                     "supported": int(msg is not None and len(msg) == bits),
+                    "input_pass": input_pass,
+                    "input_status": input_status,
                     "repair": rp,
                     "edit": ed,
                     "joint": rp * ed,
                     "kept": kept,
                 }
             )
-    save(a.out / "scores.csv", rows)
+    if len(rows) != 3 * len(pred):
+        raise ValueError("Incomplete matched comparison")
+    dest = (
+        "scores.csv"
+        if a.prefix_batches is None
+        else f"scores_prefix{a.prefix_batches}.csv"
+    )
+    save(a.out / dest, rows)
 
 
 if __name__ == "__main__":
@@ -255,8 +268,11 @@ if __name__ == "__main__":
     for k in ("dataset", "study", "baseline", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--train", type=Path)
+    p.add_argument("--prefix-batches", type=int, choices=range(1, 42), metavar="1..41")
     a = p.parse_args()
     if a.stage == "prepare":
+        if a.prefix_batches is not None:
+            p.error("Batch prefixes apply only to grading")
         if not a.train:
             p.error("Provide the actual v2 training JSONL")
         prepare(a)
