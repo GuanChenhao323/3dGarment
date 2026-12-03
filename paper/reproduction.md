@@ -1083,3 +1083,20 @@ python scripts/test_printed_sleeve_constraint_convergence.py configs/xpbd_defaul
 To recreate the paired scores for the aligned run, apply `score_printed_sleeve_pilot.py ALIGNED/aligned3 ALIGNED/aligned3/paired.csv`. For the figure, run `plot_decoded_sleeve_drapes.py ALIGNED/aligned3/paired.csv FINE/paired.csv DECODED/scores.csv FIG.pdf`. The saved traces include both initializations, every failed assembly and all 3 mm thresholds.
 
 For the optional physical comparison of actual midpoint-decoded cuts, print `paper/decoded_sleeve_sewing_supplement.pdf` together with the base pilot. Keep specimen identities blinded until measurement. Once measured, run `python scripts/score_sewn_sleeve_pilot.py readings.csv key.csv reports/printed_sleeve_three_bit_drape.csv new_scores.csv`. The key contains `code,length_mm,role`, with role `reference`, `test`, or `decoded`. The measurements contain `code,cap_mm,receiver_mm,mark_mismatch_mm,drop1_mm,depth1_mm,drop2_mm,depth2_mm,center_path_mm`. The original eight-specimen study may omit the center-path column. Projected distances use the mean of the two mounts; each output identifies the shared reference and alternative cut. The numerical file supplies only cutting decisions.
+
+## Two source histories for one received cut
+
+Use the registered third official sleeve cohort as THIRD and the same pinned GarmentCode checkout on the Python path. BALANCED and CONFIRM are fresh directories in the user's output area. Registration reads candidate metadata in a fixed order, stops at 24 eligible designs or 600 candidates, and excludes training and validation identifiers. Both incoming cuts for each design are generated once from the same program version. Each is scored under both possible source histories. The released natural coefficient and a controlled plain counterpart specify the two targets. The primary design-level indicator requires both stages to pass for all four history/receipt combinations.
+
+```bash
+python scripts/register_sleeve_receipt_confirmation.py DATA THIRD BALANCED --archive-extension
+python scripts/test_paired_archive_histories.py DATA BALANCED BALANCED/paired
+python scripts/test_paired_archive_histories.py DATA BALANCED BALANCED/rate --rate-controls
+python scripts/summarize_paired_archives.py BALANCED/paired/scores.csv BALANCED/rate/scores.csv BALANCED/summary.csv
+python scripts/trace_balanced_sleeve_edits.py DATA BALANCED BALANCED/paired/scores.csv BALANCED/failed_exact.csv
+python scripts/register_sleeve_receipt_confirmation.py DATA BALANCED CONFIRM --plain-symbol
+python scripts/test_paired_archive_histories.py DATA CONFIRM CONFIRM/scored --plain-symbol
+python scripts/summarize_paired_archives.py CONFIRM/scored/scores.csv CONFIRM/summary.csv --expected 17
+```
+
+The registration and initial scoring versions for BALANCED are 0a119a0 and the rate controls are 7bd3c62. The new confirmation uses 707be59 for both. Use a fresh output tree for each checkout since each stored receipt records the scoring source digest. A one-bit type declaration uses the authored plain/gather status. The measured plain symbol uses only the archived edges. For the scalar tolerance comparison run `compare_sleeve_endpoint_codebooks.py DATA STUDY REPLAY OUT --length-conditioned`, adding `--official` for the 24-design test. For physical solver diagnostics use `test_printed_sleeve_constraint_convergence.py CONFIG ALIGNED FINE OUT` with `--gather` for both starts of the 240 mm coupon and `--small-steps` for the plain coupon with forty substeps per frame.

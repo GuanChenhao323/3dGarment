@@ -11,10 +11,10 @@ def read(p):
         return list(csv.DictReader(f))
 
 
-def summarize(main, controls):
+def summarize(main, controls, expected=24):
     arms = defaultdict(lambda: defaultdict(dict))
     hard = set()
-    for filename in (main, controls):
+    for filename in [main, controls] if controls else [main]:
         for r in read(filename):
             rank = int(r["rank"])
             m = r["method"]
@@ -44,7 +44,7 @@ def summarize(main, controls):
             ):
                 hard.add(rank)
     n = set(arms["keep"])
-    if len(n) != 24 or any(
+    if n != set(range(1, expected + 1)) or any(
         set(a) != n or any(len(v) != 4 for v in a.values()) for a in arms.values()
     ):
         raise ValueError("Incomplete fresh cohort")
@@ -52,8 +52,8 @@ def summarize(main, controls):
         for m, arm in arms.items():
             subset_rows = [arm[i] for i in sorted(subset)]
 
-            def pair(h, r):
-                return [v[h, r] for v in subset_rows]
+            def pair(h, r, rows=subset_rows):
+                return [v[h, r] for v in rows]
 
             yield {
                 "group": name,
@@ -81,9 +81,10 @@ def summarize(main, controls):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("main", "controls", "out"):
-        p.add_argument(k, type=Path)
+        p.add_argument(k, type=Path, nargs="?" if k == "controls" else None)
+    p.add_argument("--expected", type=int, default=24)
     a = p.parse_args()
-    rows = list(summarize(a.main, a.controls))
+    rows = list(summarize(a.main, a.controls, a.expected))
     with a.out.open("x", newline="") as f:
         w = csv.DictWriter(f, rows[0])
         w.writeheader()

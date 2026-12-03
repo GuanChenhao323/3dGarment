@@ -1,4 +1,4 @@
-"""On the plain mounted coupon vary only XPBD projections per substep at each resolution."""
+"""Check projection convergence, transfer to a gathered coupon and compare time subdivisions."""
 
 import argparse
 from pathlib import Path
@@ -34,12 +34,16 @@ def run(a):
         k: digest(p / "protocol.json")
         for k, p in (("coarse", a.coarse), ("fine", a.fine))
     }
+    # Keep the original baseline order so reruns can verify the same saved drapes.
+    jobs = [(200, 0, 10, k) for k in (1, 4, 16)]
+    if a.gather:
+        jobs = [(240, seed, 10, k) for seed in (0, 1) for k in (1, 16)]
+    elif a.small_steps:
+        jobs = [(200, 0, 40, 1)]
     stamp.update(
         code=digest(Path(__file__)),
         config=digest(a.config),
-        iterations=[1, 4, 16],
-        length=200,
-        seed=0,
+        cases=jobs,
         wall_seconds=1800,
     )
     if read(a.fine / "protocol.json")["coarse"] != stamp["coarse"] or any(
@@ -50,9 +54,12 @@ def run(a):
     record_json(a.out / "protocol.json", stamp)
     sig = digest(a.out / "protocol.json")
     rows = []
-    for iters in (1, 4, 16):
+    for length, seed, substeps, iters in jobs:
         for spacing, folder in ((8, a.coarse), (4, a.fine)):
-            dest = a.out / f"spacing{spacing}_iter{iters}.json"
+            dest = (
+                a.out
+                / f"cap{length}_start{seed}_mesh{spacing}_steps{substeps}_iter{iters}.json"
+            )
             if not dest.exists():
                 cfg = XPBDConfig.from_yaml(
                     str(a.config),
@@ -63,11 +70,12 @@ def run(a):
                 )
                 if cfg.iterations != 1 or cfg.substeps != 10:
                     raise ValueError("Unexpected numerical baseline")
+                cfg.substeps = substeps
                 cfg.iterations = iters
                 cfg.time_cap_s = stamp["wall_seconds"]
-                mesh, pins, hem = sample(200, 0, spacing)
+                mesh, pins, hem = sample(length, seed, spacing)
                 fixed = mesh.x[pins].copy()
-                assemble(mesh, 200, "flat3")
+                assemble(mesh, length, "flat3" if length == 200 else "aligned3")
                 res = simulate(mesh, None, cfg, pinned=pins.tolist())
                 if (
                     not np.isfinite(res.final).all()
@@ -77,14 +85,14 @@ def run(a):
                 summary = res.summary()
                 d = res.final[hem] - res.final[pins[1]]
                 drop, depth = float(-d[1]), float(d[2])
-                if iters == 1:
-                    ref = read(folder / "cap200_start0.json")
+                if (substeps, iters) == (10, 1):
+                    ref = read(folder / f"cap{length}_start{seed}.json")
                     if max(
                         abs(ref["drop_mm"] - drop), abs(ref["depth_mm"] - depth)
                     ) > 0.01 or quality(ref) != quality({"summary": summary}):
                         raise ValueError("Prior baseline failed replay")
                 _, _, extension = lower_bound(
-                    200, drop, depth, summary["seam_alignment_max_mm"]
+                    length, drop, depth, summary["seam_alignment_max_mm"]
                 )
                 p95, peak = triangle_stretch(mesh, res.final)
                 record_json(
@@ -92,6 +100,9 @@ def run(a):
                     {
                         "protocol": sig,
                         "values": {
+                            "length_mm": length,
+                            "seed": seed,
+                            "substeps": substeps,
                             "mesh_mm": spacing,
                             "iterations": iters,
                             "drop_mm": drop,
@@ -101,6 +112,8 @@ def run(a):
                             "max_principal_extension": peak,
                             "static_frame": summary["static_frame"],
                             "frames": summary["frames_simulated"],
+                            "stop": res.meta["stopped_by"],
+                            "runtime_s": summary["runtime_s"],
                             "gap_mm": summary["seam_alignment_max_mm"],
                             "crossings": summary["penetration"][
                                 "self_intersecting_edges"
@@ -120,4 +133,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("config", "coarse", "fine", "out"):
         p.add_argument(k, type=Path)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--gather", action="store_true")
+    mode.add_argument("--small-steps", action="store_true")
     run(p.parse_args())
