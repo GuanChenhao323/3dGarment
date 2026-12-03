@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,6 +16,7 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_program_cap_ambiguity import canonical
 from redistribute_sleeve_cap_segments import redistribute
+from resolve_plain_sleeve_reach import right_front
 from test_archived_fullness_requests import goal
 from test_shared_sleeve_reach_families import save
 from trace_balanced_sleeve_edits import grade
@@ -23,7 +25,7 @@ from transfer_archived_sleeve_cells import ratio
 from sewable.core.pattern import load_garmentcode
 
 
-def trial(n, c, data, w, baseline):
+def trial(n, c, data, w, baseline, calibrate):
     gid = c["gid"]
     folder = data.joinpath(*gid.split("__"))
     name = folder.name
@@ -48,6 +50,13 @@ def trial(n, c, data, w, baseline):
         reference[h, "repair"] = load_garmentcode(source)
         for e in ("plus10", "half_excess", "double_excess"):
             reference[h, e] = load_garmentcode(native_spec(gid, folder, goal(q, e)))
+    measured = None
+    if calibrate:
+        mark = right_front(reference["plain", "repair"], arm)
+        if mark is not None:
+            measured = math.floor(mark[0] + 0.5)
+            if not 50 <= measured <= 1023:
+                raise ValueError("Calibrated plain reach outside 10-bit domain")
     for h, source in paper.items():
         msg = pack(source)
         for view, receipt in paper.items():
@@ -76,17 +85,31 @@ def trial(n, c, data, w, baseline):
                     cuts["floor"] = probe
             cuts.setdefault("floor", before)
             memo = {}
-            for method, cut, absolute in [
+            policies = [
                 ("original", before, False),
                 ("absolute", before, True),
                 ("floor", cuts["floor"], False),
                 ("both", cuts["floor"], True),
-            ]:
+            ]
+            if calibrate:
+                policies.extend(
+                    (m, cuts["floor"], True)
+                    for m in ("fixed_edit_floor", "source_floor_bit", "source_mm")
+                )
+            for method, cut, absolute in policies:
                 raw = read(cut)
                 qc = ratio(canonical(load_garmentcode(raw)))
                 for e in ("repair", "plus10", "half_excess", "double_excess"):
                     bounded = absolute and e in ("half_excess", "double_excess")
-                    key = (cut, e, bounded)
+                    mark = None
+                    if bounded:
+                        if method == "fixed_edit_floor" or (
+                            method == "source_floor_bit" and measured == 50
+                        ):
+                            mark = 50
+                        elif method == "source_mm":
+                            mark = measured
+                    key = (cut, e, bounded, mark)
                     if key not in memo:
                         if e == "repair":
                             result = raw
@@ -105,6 +128,8 @@ def trial(n, c, data, w, baseline):
                                         value,
                                         absolute=True,
                                         program_bounds=True,
+                                        plain_reach_mm=mark,
+                                        project_evidence=mark is not None,
                                     )
                                 else:
                                     edit_file(cut, dest, arm, value / qc)
@@ -131,6 +156,12 @@ def trial(n, c, data, w, baseline):
                         method=method,
                         stage=e,
                         floor_used=int(cut != before),
+                        calibrated_bits=(
+                            {"source_floor_bit": 1, "source_mm": 10}.get(method, 0)
+                            if measured is not None
+                            else 0
+                        ),
+                        calibrated_plain_mm=measured,
                         **g,
                     )
 
@@ -152,6 +183,7 @@ def run(a):
         protocol,
         {
             "cases": digest(reg),
+            "calibrated_edit": a.calibrated_edit,
             "baseline": digest(a.scores),
             "code": digest(Path(__file__)),
             "handoff": digest(Path(__file__).with_name("adaptive_sleeve_handoff.py")),
@@ -163,10 +195,12 @@ def run(a):
         dest = a.out / f"rank{n}.json"
         if not dest.exists():
             with TemporaryDirectory(dir=a.out) as td:
-                r = list(trial(n, c, a.dataset, Path(td), base))
+                r = list(trial(n, c, a.dataset, Path(td), base, a.calibrated_edit))
             record_json(dest, {"protocol": sig, "rows": r})
         saved = read(dest)
-        if saved["protocol"] != sig or len(saved["rows"]) != 64:
+        if saved["protocol"] != sig or len(saved["rows"]) != (
+            112 if a.calibrated_edit else 64
+        ):
             raise ValueError("Incomplete trace")
         rows.extend(saved["rows"])
     save(a.out / "scores.csv", rows)
@@ -176,4 +210,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("dataset", "study", "scores", "out"):
         p.add_argument(key, type=Path)
+    p.add_argument(
+        "--calibrated-edit",
+        action="store_true",
+        help="Allow one source query at exact equality before later edit requests",
+    )
     run(p.parse_args())
