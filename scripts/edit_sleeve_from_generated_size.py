@@ -7,8 +7,13 @@ from pathlib import Path
 import numpy as np
 from edit_matched_cap_intents import read
 from score_generated_aipparel_sleeves import diameter
-from sleeve_length_feedback import decode
-from test_external_sleeve_length_handoffs import NAMES, lengthen, measurements
+from sleeve_length_feedback import decode_feasible_residue
+from test_external_sleeve_length_handoffs import (
+    MINIMUM_EDITED_REACH_MM,
+    NAMES,
+    lengthen,
+    measurements,
+)
 
 from sewable.core.pattern import load_garmentcode
 
@@ -41,7 +46,9 @@ def transfer_size(source, generated, arm, *, length_message=None):
     if length_message is not None:
         bits, symbol = length_message
         prediction = desired
-        desired = decode(symbol, bits, "residue", prediction=prediction)
+        desired = decode_feasible_residue(
+            symbol, bits, prediction, MINIMUM_EDITED_REACH_MM
+        )
         info.update(
             predicted_reach_mm=prediction,
             requested_reach_mm=desired,

@@ -57,6 +57,16 @@ def decode(symbol, bits, scheme, *, prediction=None, interval=None):
     raise ValueError("Unknown scheme")
 
 
+def decode_feasible_residue(symbol, bits, prediction, minimum):
+    """Unwrap to a bin attainable by a request at or above the native minimum."""
+    if not math.isfinite(minimum) or minimum <= 0:
+        raise ValueError("A positive finite minimum reach is required")
+    raw = decode(symbol, bits, "residue", prediction=prediction)
+    first = nearest(minimum / STEP_MM)
+    first += (symbol - first) % (1 << bits)
+    return max(raw, STEP_MM * first)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("encode", "decode"))

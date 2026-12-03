@@ -9,8 +9,8 @@ from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from register_paired_sleeve_bodies import load_yaml
 from score_generated_aipparel_sleeves import observables, reorigin
-from sleeve_length_feedback import decode, encode
-from test_external_sleeve_length_handoffs import lengthen
+from sleeve_length_feedback import decode, decode_feasible_residue, encode
+from test_external_sleeve_length_handoffs import MINIMUM_EDITED_REACH_MM, lengthen
 from test_paired_release_grading import score
 from test_shared_sleeve_reach_families import save
 
@@ -107,6 +107,8 @@ def run(a):
                 raise ValueError("Zero-message replay differs from native benchmark")
             for bits in (3, 4, 5, 6):
                 for scheme in ("residue", "correction", "absolute"):
+                    if a.feasible_changes and scheme != "residue":
+                        continue
                     if scheme == "absolute" and name == "training_rule":
                         continue
                     symbol = encode(
@@ -115,6 +117,13 @@ def run(a):
                     received = decode(
                         symbol, bits, scheme, prediction=prediction, interval=interval
                     )
+                    raw = received
+                    if a.feasible_changes:
+                        received = decode_feasible_residue(
+                            symbol, bits, prediction, MINIMUM_EDITED_REACH_MM
+                        )
+                        if received == raw:
+                            continue
                     out.append(
                         dict(
                             **identity,
@@ -124,6 +133,7 @@ def run(a):
                             bits=bits,
                             symbol=symbol,
                             decoded_mm=received,
+                            **({"raw_decoded_mm": raw} if a.feasible_changes else {}),
                             **grade(received),
                         )
                     )
@@ -134,4 +144,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "roster", "inputs", "targets", "training", "baselines", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--feasible-changes",
+        action="store_true",
+        help="Only execute residue cases changed by the native minimum reach",
+    )
     run(p.parse_args())

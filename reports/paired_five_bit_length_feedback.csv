@@ -1,0 +1,13 @@
+cohort,method,n,whole,reach_within_3mm,median_reach_mm,generator_residue_wins,generator_residue_losses
+method_development,generator_size_residue,23,18,23,1.2883332041257063,0,0
+method_development,generator_size_correction,23,16,23,0.8410293914894851,3,1
+method_development,none_absolute,23,7,11,3.6641289518275926,12,1
+method_development,training_rule_residue,23,15,18,1.4781752247074564,3,0
+method_development,training_rule_correction,23,13,18,1.1289385076731833,5,0
+method_development,given_length,23,18,23,0.0,1,1
+reserved_replication,generator_size_residue,23,14,22,1.0388320575789294,0,0
+reserved_replication,generator_size_correction,23,14,21,0.6267341904579382,1,1
+reserved_replication,none_absolute,23,7,9,3.8361612463508976,7,0
+reserved_replication,training_rule_residue,23,11,18,1.3972068210417774,3,0
+reserved_replication,training_rule_correction,23,12,18,1.0994015402101809,4,2
+reserved_replication,given_length,23,14,23,0.0,1,1

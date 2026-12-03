@@ -28,6 +28,8 @@ from test_shared_sleeve_reach_families import save
 
 from sewable.core.pattern import load_garmentcode
 
+MINIMUM_EDITED_REACH_MM = 50.0
+
 NAMES = tuple(
     f"{side}_sleeve_{half}" for side in ("right", "left") for half in ("f", "b")
 )
@@ -104,7 +106,7 @@ def lengthen(doc, arm, desired, policy, *, fixed_wrist=False):
     delta = desired - r
     for name, (x, d, sign, hem) in m.items():
         change = delta if policy == "uniform" else delta * d / den
-        final = max(50.0, x + change)
+        final = max(MINIMUM_EDITED_REACH_MM, x + change)
         panel = pat.panels[name]
         panel.vertices[list(hem), 0] -= sign * (final - x)
         panel.sync_edges()
