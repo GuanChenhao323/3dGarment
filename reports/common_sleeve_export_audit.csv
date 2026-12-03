@@ -1,0 +1,4 @@
+rank,status,choice,lower_mm,output,current,older
+1,common_cut,first,0.04173540057962555,1,1,1
+4,separated,separated,8.293011044872824,0,,
+7,common_cut,midpoint,3.6022402787852172,1,1,1
