@@ -1,0 +1,6 @@
+method,designs,available_class,gather_called_plain,plain_called_gather,encoded,compatible_receiver,repair,edit,joint,registered_joint_sleeves,declared_joint_wins,declared_joint_losses
+always_plain,24,24,12,0,23,23,10,9,8,8,9,0
+external_numeric,24,24,0,0,24,23,20,18,17,17,0,0
+external_fine,24,24,0,0,24,23,20,18,17,17,0,0
+external_coarse,24,24,0,0,24,23,20,18,17,17,0,0
+external_archive,24,24,0,0,24,23,20,18,17,17,0,0

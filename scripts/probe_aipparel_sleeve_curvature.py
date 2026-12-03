@@ -35,9 +35,14 @@ def run(a):
             or curve["type"] != "cubic"
             or doc["properties"]["curvature_coords"] != "relative"
         ):
-            raise ValueError(
-                "Probe requires a cubic with controls relative to the chord"
+            deltas.append(
+                {
+                    "history": item["history"],
+                    "rank": item["rank"],
+                    "status": "not_relative_cubic",
+                }
             )
+            continue
         ctrl = curve["params"][1]
         ctrl[1] -= 0.15
         after = load_garmentcode(changed)
