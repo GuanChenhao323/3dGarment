@@ -1,0 +1,266 @@
+"""Replay damaged handoffs against externally published longer-sleeve targets using one target reach."""
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import duckdb
+from adaptive_sleeve_handoff import arcs, width
+from archived_sleeve_ratio import joins
+from edit_matched_cap_intents import read
+from edit_saved_sleeve_request import repair
+from estimate_cap_fullness_from_surface import native_spec
+from export_repair_spec import native_edges
+from fit_whole_sleeve_opening import opening
+from localize_sleeve_damage import digest
+from prepare_recovered_drapes import record_json
+from register_paired_sleeve_bodies import load_yaml
+from semantic_sleeve_edit import pack_class
+from test_paired_release_grading import score
+from test_shared_sleeve_reach_families import save
+
+from sewable.core.pattern import load_garmentcode
+
+NAMES = tuple(
+    f"{side}_sleeve_{half}" for side in ("right", "left") for half in ("f", "b")
+)
+
+
+def measurements(pat, arm):
+    try:
+        torso = {t[0] for s, t in joins(pat)[1].values()}
+    except (KeyError, IndexError, ValueError):
+        return None
+    out = {}
+    for name in NAMES:
+        if name not in pat.panels:
+            return None
+        fit = opening(pat, name, torso, arm)
+        if fit is None:
+            return None
+        panel = pat.panels[name]
+        hem = [
+            (a, b)
+            for a, b in panel.endpoints
+            if a not in fit["vertices"]
+            and b not in fit["vertices"]
+            and abs(panel.vertices[a, 0] - fit["hem_x"]) < 1e-6
+            and abs(panel.vertices[b, 0] - fit["hem_x"]) < 1e-6
+        ]
+        if len(hem) != 1:
+            return None
+        reach = fit["sign"] * (panel.vertices[fit["near"], 0] - fit["hem_x"])
+        out[name] = (reach, arm - fit["span"], fit["sign"], hem[0])
+    return out
+
+
+def lengthen(doc, arm, desired, policy):
+    if desired is None:
+        return None
+    pat = load_garmentcode(doc)
+    m = measurements(pat, arm)
+    if not m:
+        return None
+    r, den, _, _ = m["right_sleeve_f"]
+    delta = desired - r
+    for name, (x, d, sign, hem) in m.items():
+        change = delta if policy == "uniform" else delta * d / den
+        final = max(50.0, x + change)
+        panel = pat.panels[name]
+        panel.vertices[list(hem), 0] -= sign * (final - x)
+        panel.sync_edges()
+    return native_edges(doc, pat)[0]
+
+
+def row_scores(n, h, c, q, a, old, new, work, sp):
+    gid = c["gid"]
+    folder = a.dataset.joinpath(*gid.split("__"))
+    sid = folder.name
+    src = folder / (sid + "_specification.json")
+    if (
+        digest(src) != c["spec"]
+        or digest(folder / (sid + "_design_params.yaml")) != c["design"]
+    ):
+        raise ValueError("Original changed")
+    clean = read(src)
+    ext, goal = [{"pattern": p, "properties": clean["properties"]} for p in (old, new)]
+    ref = load_garmentcode(ext)
+    end = load_garmentcode(goal)
+    match = score(clean, ref)
+    arm = (
+        10 * load_yaml(folder / (sid + "_body_measurements.yaml"))["body"]["arm_length"]
+    )
+    m = measurements(end, arm)
+    refm = measurements(ref, arm)
+    obs = m["right_sleeve_f"][0] if m else None
+    oldreach = refm["right_sleeve_f"][0] if refm else None
+    inc = work / "received.json"
+    record_json(inc, native_spec(gid, folder, q))
+    bits = width(arcs(load_garmentcode(read(inc))))
+    try:
+        msg = pack_class(src, h == "gather")
+    except ValueError as ex:
+        if "do not share a feasible cell" not in str(ex):
+            raise
+        msg = None
+    docs = {"intact_source": clean, "received": read(inc)}
+    for k, b in (("always_plain", "0" * bits), ("archived_class", msg)):
+        docs[k] = None
+        if b and len(b) == bits:
+            dest = work / (k + ".json")
+            repair(inc, b, arm, dest, consistent=False)
+            docs[k] = read(dest)
+    for method, doc in docs.items():
+        orig = score(doc, ref)
+        candidate = score(doc, end)
+        for policy in ("uniform", "fraction"):
+            changed = lengthen(doc, arm, obs, policy) if doc is not None else None
+            result = score(changed, end)
+            yield {
+                "rank": n,
+                "history": h,
+                "external_split": sp,
+                "method": method,
+                "edit_policy": policy,
+                "source_match": match["full"],
+                "source_status": match["status"],
+                "source_max_sleeve_mm": match["sleeve_mm"],
+                "target_reach_mm": obs,
+                "old_reach_mm": oldreach,
+                "unchanged_target": candidate["full"],
+                "repair": orig["full"],
+                "supported": int(changed is not None),
+                "edit_status": result["status"],
+                "edit_sleeve_mm": result["sleeve_mm"],
+                "edit_other_mm": result["other_mm"],
+                "cap_mm": result["cap_mm"],
+                "edit": result["full"],
+                "joint": orig["full"] * result["full"],
+            }
+
+
+def run(a):
+    reg = a.study / "registration.json"
+    meta = read(reg)
+    g = meta["cases"]
+    p = meta["published_plain"]
+    if meta["start_after"] != 2699 or len(g) != 41 or len(p) != 159:
+        raise ValueError("Unexpected roster")
+    wanted = {}
+    for h, group in (("gather", g), ("plain", p)):
+        for n, c in enumerate(group, 1):
+            sid = c["gid"].split("__")[-1]
+            wanted[sid] = (
+                n,
+                h,
+                c,
+                1.0 if h == "gather" else g[(n - 1) % len(g)]["truth"],
+            )
+    if len(wanted) != 200:
+        raise ValueError("Nonunique designs")
+    tab = str(a.snapshot / "gcd-mm.parquet")
+    split = read(a.snapshot / "garmentcodedata_datasplit.json")
+    paths = {v: k for k, values in split.items() for v in values}
+    con = duckdb.connect(config={"threads": 1})
+    con.execute("CREATE TEMP TABLE wanted(idx VARCHAR PRIMARY KEY)")
+    con.executemany("INSERT INTO wanted VALUES (?)", [(k,) for k in wanted])
+    meta_rows = con.execute(
+        "SELECT idx,edit_instruction FROM read_parquet(?) JOIN wanted USING(idx)", [tab]
+    ).fetchall()
+    counts = Counter(k for k, _ in meta_rows)
+    included = {
+        k for k, t in meta_rows if counts[k] == 1 and t == "Make the sleeves longer."
+    }
+    a.out.mkdir(parents=True, exist_ok=True)
+    record_json(
+        a.out / "protocol.json",
+        {
+            "registration": digest(reg),
+            "script": digest(Path(__file__)),
+            "matched": len(included),
+            "unique_with_instruction": sum(
+                counts[k] == 1 and bool(t) for k, t in meta_rows
+            ),
+            "source": "independent published before/after paper",
+            "target_input": "one measured right-front underarm reach in mm, used identically across policies; target paper otherwise used only for scoring",
+            "order": "by roster rank, one row each per policy; all unmatched and unsupported counts retained",
+        },
+    )
+    if not included:
+        raise ValueError("No edits")
+    if a.pilot:
+        included = set(sorted(included, key=lambda k: wanted[k][2]["ordinal"])[:4])
+    con.execute("CREATE TEMP TABLE chosen(idx VARCHAR PRIMARY KEY)")
+    con.executemany("INSERT INTO chosen VALUES (?)", [(k,) for k in sorted(included)])
+    data = con.execute(
+        "SELECT idx, pattern, edited_pattern FROM read_parquet(?, file_row_number=true) JOIN chosen USING(idx) ORDER BY file_row_number",
+        [tab],
+    )
+    rows = []
+    seen = set()
+    sig = digest(a.out / "protocol.json")
+    while chunk := data.fetchmany(1):
+        k, old, new = chunk[0]
+        if k in seen:
+            raise ValueError("Repeated pair")
+        seen.add(k)
+        n, h, c, q = wanted[k]
+        sp = paths.get("/".join(c["gid"].split("__")), "unassigned")
+        stamp = a.out / f"{h}{n}.json"
+        if not stamp.exists():
+            if old and new:
+                with TemporaryDirectory(dir=a.out) as td:
+                    res = list(
+                        row_scores(
+                            n,
+                            h,
+                            c,
+                            q,
+                            a,
+                            json.loads(old),
+                            json.loads(new),
+                            Path(td),
+                            sp,
+                        )
+                    )
+            else:
+                res = [
+                    {
+                        "rank": n,
+                        "history": h,
+                        "external_split": sp,
+                        "method": method,
+                        "edit_policy": policy,
+                        "source_match": 0,
+                        "source_status": "missing_external_pair",
+                        "repair": 0,
+                        "supported": 0,
+                        "edit": 0,
+                        "joint": 0,
+                    }
+                    for method in (
+                        "intact_source",
+                        "received",
+                        "always_plain",
+                        "archived_class",
+                    )
+                    for policy in ("uniform", "fraction")
+                ]
+            record_json(stamp, {"protocol": sig, "rows": res})
+        stored = read(stamp)
+        if stored["protocol"] != sig or len(stored["rows"]) != 8:
+            raise ValueError("Incomplete edit")
+        rows.extend(stored["rows"])
+    if seen != included:
+        raise ValueError("Missing rows")
+    save(a.out / ("pilot4.csv" if a.pilot else "scores.csv"), rows)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ("dataset", "snapshot", "study", "out"):
+        p.add_argument(k, type=Path)
+    p.add_argument("--pilot", action="store_true")
+    run(p.parse_args())
