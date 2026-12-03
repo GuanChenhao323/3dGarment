@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import defaultdict
+from math import comb
 from pathlib import Path
 
 METHODS = ("received_only", "paper_class", "old_code", "declared", "fine", "guarded")
@@ -48,6 +49,15 @@ def summarize(path, expected_designs):
                     != g[n, h, "gather"]["asked_at_source"]
                 ):
                     raise ValueError("Source query changed with later receipt")
+        gains = len(design_pass - old_pass)
+        losses = len(old_pass - design_pass)
+        discordant = gains + losses
+        exact_p = min(
+            1.0,
+            2
+            * sum(comb(discordant, i) for i in range(min(gains, losses) + 1))
+            / 2**discordant,
+        )
         yield {
             "method": method,
             "designs": len(ranks),
@@ -68,8 +78,9 @@ def summarize(path, expected_designs):
             ),
             "joint_handoffs": sum(int(r["joint"]) for r in g.values()),
             "all_four_designs": len(design_pass),
-            "gained_over_old": len(design_pass - old_pass),
-            "lost_from_old": len(old_pass - design_pass),
+            "gained_over_old": gains,
+            "lost_from_old": losses,
+            "paired_exact_two_sided_p": exact_p,
         }
 
 

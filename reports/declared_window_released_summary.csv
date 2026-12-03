@@ -1,7 +1,7 @@
-method,designs,handoffs,supported,false_gather_on_supported,missed_gather_on_supported,correct_class,author_queries_per_two_sources_total,intact_unchanged,joint_handoffs,all_four_designs,gained_over_old,lost_from_old
-received_only,41,164,164,38,44,82,0,82,65,0,0,19
-paper_class,41,164,164,0,6,158,0,82,106,19,0,0
-old_code,41,164,164,0,6,158,0,82,106,19,0,0
-declared,41,164,164,0,0,164,82,82,112,22,3,0
-fine,41,164,164,2,0,162,0,82,111,22,3,0
-guarded,41,164,164,0,0,164,29,82,112,22,3,0
+method,designs,handoffs,supported,false_gather_on_supported,missed_gather_on_supported,correct_class,author_queries_per_two_sources_total,intact_unchanged,joint_handoffs,all_four_designs,gained_over_old,lost_from_old,paired_exact_two_sided_p
+received_only,41,164,164,38,44,82,0,82,65,0,0,19,3.814697265625e-06
+paper_class,41,164,164,0,6,158,0,82,106,19,0,0,1.0
+old_code,41,164,164,0,6,158,0,82,106,19,0,0,1.0
+declared,41,164,164,0,0,164,82,82,112,22,3,0,0.25
+fine,41,164,164,2,0,162,0,82,111,22,3,0,0.25
+guarded,41,164,164,0,0,164,29,82,112,22,3,0,0.25
