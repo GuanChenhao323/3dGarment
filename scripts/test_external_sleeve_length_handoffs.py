@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -111,6 +112,29 @@ def lengthen(doc, arm, desired, policy, *, fixed_wrist=False):
     return native_edges(doc, pat)[0]
 
 
+def replace_sleeve_geometry(original, donor):
+    """Keep the external original and transplant only index-compatible flat sleeve geometry."""
+    a, b = (load_garmentcode(x) for x in (original, donor))
+
+    def attachment(pattern):
+        return Counter(
+            frozenset((s.a, s.b))
+            for s in pattern.stitches
+            if s.a[0] in NAMES or s.b[0] in NAMES
+        )
+
+    if attachment(a) != attachment(b) or not all(
+        k in a.panels and k in b.panels and same_panel(a.panels[k], b.panels[k])
+        for k in NAMES
+    ):
+        return None
+    out = deepcopy(original)
+    for k in NAMES:
+        for field in ("vertices", "edges"):
+            out["pattern"]["panels"][k][field] = donor["pattern"]["panels"][k][field]
+    return out
+
+
 def row_scores(n, h, c, q, a, old, new, work, sp):
     gid = c["gid"]
     folder = a.dataset.joinpath(*gid.split("__"))
@@ -134,15 +158,19 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
     obs = m["right_sleeve_f"][0] if m else None
     oldreach = refm["right_sleeve_f"][0] if refm else None
     inc = work / "received.json"
-    record_json(inc, native_spec(gid, folder, q))
-    bits = width(arcs(load_garmentcode(read(inc))))
+    donor = native_spec(gid, folder, q)
+    incoming = replace_sleeve_geometry(ext, donor) if a.localized else donor
+    bits = 0
+    if incoming is not None:
+        record_json(inc, incoming)
+        bits = width(arcs(load_garmentcode(incoming)))
     try:
         msg = pack_class(src, h == "gather")
     except ValueError as ex:
         if "do not share a feasible cell" not in str(ex):
             raise
         msg = None
-    docs = {"intact_source": clean, "received": read(inc)}
+    docs = {"intact_source": clean, "received": incoming}
     for k, b in (("always_plain", "0" * bits), ("archived_class", msg)):
         docs[k] = None
         if b and len(b) == bits:
@@ -209,6 +237,7 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
                 "external_split": sp,
                 "method": method,
                 "edit_policy": policy,
+                "compatible_donor": int(incoming is not None),
                 "source_match": match["full"],
                 "source_status": match["status"],
                 "source_max_sleeve_mm": match["sleeve_mm"],
@@ -228,6 +257,8 @@ def row_scores(n, h, c, q, a, old, new, work, sp):
 
 
 def run(a):
+    if a.localized and not a.external_holdout:
+        raise ValueError("Localized substitutions require the registered external test")
     if a.instruction:
         if not a.external_holdout or not a.wrist_frame:
             raise ValueError(
@@ -289,6 +320,7 @@ def run(a):
             ),
             "fixed_wrist": a.wrist_frame,
             "instruction_only": digest(a.instruction) if a.instruction else None,
+            "localized_substitution": a.localized,
             "source": "independent published before/after paper",
             "target_input": (
                 "no target measurement; fitted training rule on repaired input"
@@ -385,6 +417,11 @@ if __name__ == "__main__":
         help="Hold each wrist fixed in local paper coordinates, include the external intact originals, and score sleeve outlines after wrist registration.",
     )
     p.add_argument("--external-holdout", action="store_true")
+    p.add_argument(
+        "--localized",
+        action="store_true",
+        help="Substitute only four sleeves on the external original, preserving other panels and stitches",
+    )
     p.add_argument(
         "--instruction",
         type=Path,
