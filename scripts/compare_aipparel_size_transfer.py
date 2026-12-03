@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from calibrate_external_sleeve_length import predict
+from certify_rigid_sleeve_outlines import certify
 from edit_matched_cap_intents import read
 from edit_sleeve_from_generated_size import transfer_size
 from localize_sleeve_damage import digest
@@ -101,6 +102,9 @@ def run(a):
                 p = load_garmentcode(doc)
                 metrics["same_panel_stitch_graph"] = int(links(p) == links(ref))
                 metrics["same_source_stitch_graph"] = int(links(p) == links(orig))
+                if a.rigid:
+                    metrics["same_named_adjacency"] = int(set(links(p)) == set(links(ref)))
+                    metrics.update(certify(p, ref, metrics["sleeve_diameter_lower_mm"]))
                 entry.update(metrics)
             else:
                 entry["status"] = "unavailable"
@@ -120,4 +124,5 @@ if __name__ == "__main__":
         "scores",
     ):
         p.add_argument(k, type=Path)
+    p.add_argument("--rigid", action="store_true")
     run(p.parse_args())
