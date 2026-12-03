@@ -1061,3 +1061,22 @@ python scripts/edit_received_sleeve_fullness.py "$repaired_paper" "$edited_paper
 ```
 
 The symbol is an integer from 0 through 7. A receiver has no use for the original source file after reading its symbol. The three-bit cost is for that integer on a seam with known addressing, representation and range. The avatar measurement is a shared input to the editor.
+
+## Paired image, archive, and curved-seam controls
+
+Run `test_frozen_sleeve_image_intervention.py` to construct the fixed-receipt, two-photo queries, then grade the frozen generation against both CAD executors. Per-design outputs are in `reports/cap_target_image_model_8.csv` and `reports/cap_target_image_connected_8.csv`. Run `score_swapped_sleeve_cells.py DEV TEST OUT` on `reports/cap_archive_code_actions_43.csv` and `reports/cap_archive_code_actions_24.csv` to reproduce the other-design expectation. `test_sleeve_archive_permutations.py DEV TEST OUT` reports block-preserving reassignments and the per-design hindsight maximum.
+
+`trace_archived_sleeve_continuation.py DATA REG FROZEN OUT` reproduces the release, redraft, short-seam and full-pattern trace. For `compare_sleeve_draft_revisions.py DATA REG UPSTREAM OUT`, place the indicated upstream checkout first on `PYTHONPATH`, using the two exact revisions in the script separately. The study checks the actual imported package paths.
+
+The following curved-seam commands use the project Warp 1.9.1 CPU solver, cotton configuration, and the original analytic print geometry. All paths to intermediate studies below are user-chosen output directories. `BASE` is the original printed-curve simulation. `FLAT` is its 3 mm layer-separation rerun. `SMALL` and `HIGH/cap240`, `HIGH/cap264` contain the four-mode basting checks for the first start.
+
+```bash
+python scripts/transfer_curved_sleeve_alignment.py configs/xpbd_default.yaml BASE FLAT SMALL HIGH ALIGNED
+python scripts/refine_printed_sleeve_mesh.py configs/xpbd_default.yaml ALIGNED/aligned3 FINE
+python scripts/drape_decoded_sleeve_cells.py configs/xpbd_default.yaml ALIGNED/aligned3 DECODED
+python scripts/bound_curved_sleeve_extension.py ALIGNED/aligned3/paired.csv FINE/paired.csv stretch.csv
+python scripts/warm_start_curved_sleeve_mesh.py configs/xpbd_default.yaml ALIGNED/aligned3 FINE WARM
+python scripts/test_printed_sleeve_constraint_convergence.py configs/xpbd_default.yaml ALIGNED/aligned3 FINE CONVERGENCE
+```
+
+To recreate the paired scores for the aligned run, apply `score_printed_sleeve_pilot.py ALIGNED/aligned3 ALIGNED/aligned3/paired.csv`. For the figure, run `plot_decoded_sleeve_drapes.py ALIGNED/aligned3/paired.csv FINE/paired.csv DECODED/scores.csv FIG.pdf`. The saved traces include both initializations, every failed assembly and all 3 mm thresholds.
