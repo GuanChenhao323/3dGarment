@@ -108,4 +108,4 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "study", "scores", "output"):
         p.add_argument(k, type=Path)
-    run(**vars(p.parse_args()))
+    run(p.parse_args())
