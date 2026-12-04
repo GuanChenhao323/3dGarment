@@ -1,0 +1,77 @@
+"""Freeze the next consecutive test window before evaluating the edit-disagreement policy."""
+
+import argparse
+from collections import Counter
+from pathlib import Path
+
+from edit_matched_cap_intents import read
+from enroll_independent_unilateral_gathers import split_candidates
+from localize_sleeve_damage import digest
+from prepare_recovered_drapes import record_json
+from register_paired_sleeve_bodies import load_yaml
+
+
+def run(a):
+    first = a.first / "protocol.json"
+    second = a.second / "protocol.json"
+    plan = read(second)
+    if plan["first_window"] != digest(first) or plan["positions"] != [193, 384]:
+        raise ValueError("Expected the two fixed preceding windows")
+    hashes, ordered = split_candidates(a.freeze)
+    if hashes != plan["manifests"] or len(ordered) < 576:
+        raise ValueError("Different test split or incomplete window")
+    previous = {item["gid"] for p in (first, second) for item in read(p)["roster"]}
+    official = read(a.split)
+    heldout = (
+        set(official["test"]) - set(official["training"]) - set(official["validation"])
+    )
+    roster = []
+    for gid in ordered[384:576]:
+        if gid in previous:
+            raise ValueError("Overlapping garment")
+        folder = a.data.joinpath(*gid.split("__"))
+        path = folder / (folder.name + "_design_params.yaml")
+        d = load_yaml(path)["design"]
+        if not d["left"]["enable_asym"]["v"]:
+            continue
+        qs = [x["sleeve"]["connect_ruffle"]["v"] for x in (d["left"], d)]
+        if min(qs) < 1 or gid.replace("__", "/") not in heldout:
+            raise ValueError("Unsupported sleeve domain or shared train/test design")
+        roster.append(
+            dict(
+                gid=gid, design=digest(path), mask="".join(str(int(q > 1)) for q in qs)
+            )
+        )
+    if not roster:
+        raise ValueError("Empty test window")
+    a.out.mkdir(parents=True, exist_ok=True)
+    record_json(
+        a.out / "protocol.json",
+        dict(
+            manifests=hashes,
+            first_window=digest(first),
+            second_window=digest(second),
+            positions=[385, 576],
+            roster=roster,
+            official_split=digest(a.split),
+            versions={
+                n: digest(Path(__file__).with_name(n))
+                for n in (
+                    Path(__file__).name,
+                    "enroll_independent_unilateral_gathers.py",
+                    "test_mixed_export_gather_edits.py",
+                    "compare_mixed_stemnet_edits.py",
+                    "query_mixed_export_disagreements.py",
+                    "test_mixed_missing_gathers.py",
+                )
+            },
+        ),
+    )
+    print("Enrolled", len(roster), dict(Counter(x["mask"] for x in roster)), flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ("freeze", "data", "first", "second", "split", "out"):
+        p.add_argument(k, type=Path)
+    run(p.parse_args())
