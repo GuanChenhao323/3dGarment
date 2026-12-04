@@ -1368,4 +1368,26 @@ Use `summarize_sleeve_area_policies.py calibrated|network|mixed SCORES SUMMARY` 
 
 For the numerically source-equivalent repairs, use `audit_unilateral_assembly_inputs.py ORIGINAL_ASSEMBLY PRECISION.csv`. It compares the actual rest meshes emitted before physics. Use `repeat_unilateral_rest_meshing.py --assembly ORIGINAL_ASSEMBLY --out MESH_REPEATS` for independent, fixed-seed repetitions and a decimal-rounding control. The rest-mesh fingerprints compare unordered points and faces at a 10⁻⁸ mm coordinate grid.
 
-Run `replay_disputed_sleeve_bits.py MIXED_SCORES OUT.csv` for the exploratory source-flag replay. Every decoded mask and both numerical amounts must match an action that was actually scored for that receipt. For the subsequent physical control, use `simulate_rounded_gather_control.py ORIGINAL_ASSEMBLY MESH_REPEATS/scores.csv SYSTEM BODY TEXTURE OUT` after verifying both rounded source documents with `--prepare-only`.
+Run `replay_disputed_sleeve_bits.py MIXED_SCORES OUT.csv` for the exploratory source-flag replay. Every decoded mask and both numerical amounts must match an action that was actually scored for that receipt. For the subsequent simulation control, use `simulate_rounded_gather_control.py ORIGINAL_ASSEMBLY MESH_REPEATS/scores.csv SYSTEM BODY TEXTURE OUT` after verifying both rounded source documents with `--prepare-only`.
+
+## Mixed sleeve failures and independent confirmation
+
+Run the following in the same native garment environment used for the mixed study. `REPLAY.csv` is the output of `replay_disputed_sleeve_bits.py`. Supply a fresh output directory for each study. The optional `--first` for the perimeter and confirmation experiments shares the per-design cache with the full run.
+
+```bash
+python scripts/resolve_mixed_gather_failures.py DATA MIXED MIXED_SCORES.csv REPLAY.csv ATTRIBUTION
+python scripts/summarize_mixed_gather_interventions.py ATTRIBUTION/scores.csv disputed_bits ATTRIBUTION/summary.csv
+
+python scripts/test_draped_sleeve_perimeters.py DATA MIXED REPLAY.csv PERIMETER
+python scripts/summarize_mixed_gather_interventions.py PERIMETER/scores.csv drape_area PERIMETER/summary.csv
+
+python scripts/test_draped_sleeve_perimeters.py DATA MIXED REPLAY.csv BORDERS --split-cap
+python scripts/summarize_mixed_gather_interventions.py BORDERS/scores.csv drape_area BORDERS/summary.csv
+
+python scripts/confirm_sleeve_record_under_bilateral_damage.py FREEZE DATA MIXED NEW_WINDOW
+python scripts/summarize_bilateral_sleeve_records.py NEW_WINDOW/scores.csv NEW_WINDOW/summary.csv
+```
+
+The first intervention substitutes declared amounts only on sides correctly identified as gathered. The second study fixes the previous decisions on which sleeves can receive a positive amount and changes the geometric reading used to fit that amount. Its ideal flat-contour controls use the original paper. The border decomposition also uses the sleeve-cap stitch identity and writes four rows of observed and cut lengths per design.
+
+The independent confirmation uses the next 192 eligible test-manifest positions and enrolls all asymmetric designs in that window. Its decoder has the current editable program and receives either no additional evidence or a short record from the original paper. Each design is graded once with both current amounts set to unity and once with both set to 1.4. The summary requires both repair and edit to pass on each receipt and reports how many designs pass on both receipts together. Each source record is counted once per design.
