@@ -11,6 +11,7 @@ from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from probe_program_cap_ambiguity import canonical
 from register_paired_sleeve_bodies import load_yaml
 from repair_mirrored_sleeve_sides import mirror, select_side
 from semantic_sleeve_edit import emphasize
@@ -20,10 +21,17 @@ from test_paired_release_grading import score
 from test_published_plain_length_collisions import targets
 from test_published_sleeves_frozen_v2 import roster
 from test_shared_sleeve_reach_families import save
+from transfer_archived_sleeve_cells import ratio
 
 from sewable.core.pattern import load_garmentcode
 
-PAIRS = {"below": (1.04, 1.08), "across": (1.05, 1.15), "above": (1.12, 1.16)}
+PAIRS = {
+    "below": (1.04, 1.08),
+    "across": (1.05, 1.15),
+    "above": (1.12, 1.16),
+    "triangle_ac": (1.04, 1.16),
+    "triangle_bc": (1.08, 1.16),
+}
 POLICIES = (
     "received",
     "conditional_class",
@@ -31,10 +39,14 @@ POLICIES = (
     "fixed_bit",
     "adaptive_bit",
     "known_ratio",
+    "measured_adaptive",
+    "measured_1bit",
+    "measured_2bit",
+    "measured_4bit",
 )
 
 
-def decisions(evidence, source_q):
+def decisions(evidence, source_q, measured):
     classes, ratios, whole = evidence
     low, high = sorted(ratios, key=ratios.get)
     separated = ratios[high] - ratios[low] > 1e-8
@@ -52,12 +64,23 @@ def decisions(evidence, source_q):
     chosen = (high if source_q > threshold else low) if separated else "average"
     yield "adaptive_bit", chosen, classes.get(chosen, whole), int(separated), None
     yield "known_ratio", chosen, src_flag, None, source_q
+    for width in (0, 1, 2, 4):
+        reference = measured
+        if width:
+            count = 1 << width
+            cell = min(count - 1, max(0, int((measured - 1) * count / 0.2)))
+            reference = 1 + (cell + 0.5) * 0.2 / count
+        side = (high if reference > threshold else low) if separated else "average"
+        method = f"measured_{width}bit" if width else "measured_adaptive"
+        yield method, side, classes.get(side, whole), width or int(separated), None
 
 
 def execute(obs, original, later, q, arm, folder):
     evidence = side_evidence(obs)
     cache = {}
-    for method, choice, flag, bits, amount in decisions(evidence, q):
+    for method, choice, flag, bits, amount in decisions(
+        evidence, q, ratio(canonical(original))
+    ):
         key = (choice, flag, amount)
         if key not in cache:
             repaired = mirror(obs, choice)
@@ -94,12 +117,12 @@ def run(a):
         a.out / "protocol.json",
         {
             "roster": protocol["source"],
-            "pairs": PAIRS,
+            "pairs": {k: list(v) for k, v in PAIRS.items()},
             "code": digest(Path(__file__)),
             "mirror": digest(
                 Path(__file__).with_name("repair_mirrored_sleeve_sides.py")
             ),
-            "methods": POLICIES,
+            "methods": list(POLICIES),
             "edit_increment": 0.05,
             "cap": 1.2,
             "fixed_threshold": 1.1,
