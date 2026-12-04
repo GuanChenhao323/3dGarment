@@ -47,7 +47,50 @@ def size(v, f, labels, side):
     return area, area / (hi - lo) ** 2
 
 
-def examine(folder, tmp):
+def sleeve_patch(mesh, rest, pose, faces):
+    from test_transverse_sleeve_tape import panel_registration, registered_patch
+
+    surface = cKDTree(10 * rest), 10 * pose, {tuple(sorted(f)) for f in faces}
+    dest = np.full((len(mesh.vertices), 3), np.nan)
+    selected = []
+    for side in SIDES:
+        for half in ("f", "b"):
+            name = side + "_sleeve_" + half
+            panel = mesh.panels[name]
+            triangles, hits, _, final, archived = panel_registration(
+                mesh, surface, name
+            )
+            patch, reason = registered_patch(triangles, hits, final, archived)
+            if patch is None:
+                return {}, reason
+            ids = np.array(
+                [
+                    mesh.verts_loc_glob[name, i]
+                    if i < panel.n_stitches
+                    else panel.glob_offset + i - panel.n_stitches
+                    for i in range(len(panel.panel_vertices))
+                ]
+            )
+            coords = patch / 10
+            matched = np.isfinite(dest[ids, 0])
+            if (
+                np.any(matched)
+                and np.max(np.linalg.norm(dest[ids[matched]] - coords[matched], axis=1))
+                > 0.0001
+            ):
+                return {}, "ambiguous_shared_vertex"
+            dest[ids] = coords
+            selected.extend(ids[triangles])
+    labels = [v if isinstance(v, str) else "stitch_" for v in mesh.stitch_segmentation]
+    sizes = [size(dest, selected, labels, side) for side in SIDES]
+    if any(v is None for v in sizes):
+        return {}, "unmeasurable_sleeve"
+    return dict(
+        zip(("area", "normalized_area"), zip(*sizes, strict=True), strict=True)
+    ), "scored"
+
+
+def examine(folder, tmp, use_panels=False):
     sid = folder.name
     paths = {
         k: folder / (sid + suffix)
@@ -85,6 +128,10 @@ def examine(folder, tmp):
     record_json(sp, doc)
     mesh = BoxMesh(str(sp), scale)
     mesh.load()
+    if use_panels:
+        obs, status = sleeve_patch(mesh, y, z, f)
+        row.update(verified=int(bool(obs)), status=status)
+        return row, obs, fingerprints
     x = np.asarray(mesh.vertices)
     nf = np.asarray(mesh.faces)
     if len(keep) != len(x) or len(labels) != len(x):
@@ -131,6 +178,13 @@ def run(a):
     enrolled = sorted({v["rank"] for v in cases.values()})
     if a.first:
         enrolled = enrolled[:1]
+    former = {}
+    if a.panels:
+        former = {
+            (int(r["rank"]), r["method"]): r
+            for r in table(a.panels / "scores.csv")
+            if r["damaged_side"] == "left"
+        }
     checks = []
     rows = []
     gid_list = list(src)
@@ -139,7 +193,7 @@ def run(a):
         gid = gid_list[n - 1]
         folder = a.dataset.joinpath(*gid.split("__"))
         with TemporaryDirectory(dir=a.out) as td:
-            check, obs, hashes = examine(folder, Path(td))
+            check, obs, hashes = examine(folder, Path(td), bool(a.panels))
         c = cases[f"r{n:03}_left"]
         if hashes["source"] != c["source_digest"]:
             raise ValueError("Changed original paper")
@@ -150,6 +204,10 @@ def run(a):
             selected = (
                 "" if values is None else ("10" if values[0] > values[1] else "01")
             )
+            if a.panels:
+                baseline = former[n, "draped_" + m]
+                if baseline["selected"] and baseline["selected"] != selected:
+                    raise ValueError("Changed previously verified sleeve decision")
             for side in SIDES:
                 action = bank.get((n, side, selected), {})
                 rows.append(
@@ -157,7 +215,7 @@ def run(a):
                         "rank": n,
                         "damaged_side": side,
                         "source": c["source"],
-                        "method": "draped_" + m,
+                        "method": ("panel_draped_" if a.panels else "draped_") + m,
                         "selected": selected,
                         "correct": int(selected == c["source"]),
                         "joint": int(action.get("joint", 0)),
@@ -173,6 +231,9 @@ def run(a):
             "source": digest(Path(__file__)),
             "materials": fingerprints,
             "ranks": enrolled,
+            "whole_registration": digest(a.panels / "protocol.json")
+            if a.panels
+            else None,
         },
     )
     atomic_table(a.out / "surfaces.csv", checks)
@@ -183,5 +244,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("clean", "dataset", "edits", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--panels", type=Path)
     p.add_argument("--first", action="store_true")
     run(p.parse_args())
