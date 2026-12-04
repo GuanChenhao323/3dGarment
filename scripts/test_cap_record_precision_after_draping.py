@@ -97,6 +97,7 @@ def run(a):
             "script": digest(Path(__file__)),
         },
     )
+    evaluated = {}
     flat = []
     rows = []
     avatar, bf, oriented = native_avatar(a.body)
@@ -164,13 +165,18 @@ def run(a):
             )
             if a.prepare_only:
                 continue
-            if tick == 1:
+            key = (digest(spec), digest(start))
+            reused = key in evaluated
+            if reused:
+                q, mesh = evaluated[key]
+            elif tick == 1:
                 q = read(a.follow / "restored_alternative" / step / "drape.json")
                 if q["source_drape_sha256"] != digest(start):
                     raise ValueError("Incorrect baseline start")
                 mesh = Path(q["final_mesh"])
             else:
                 q, mesh = simulate(a, d / "drape", spec, start, chart, box, sim, cfg)
+            evaluated[key] = q, mesh
             start = mesh
             v, f = igl.read_triangle_mesh(str(mesh))
             if not np.array_equal(f, faces):
@@ -204,6 +210,7 @@ def run(a):
             rows.append(
                 dict(
                     **flat[-1],
+                    reused_identical_cut_and_pose=int(reused),
                     step_valid=clean,
                     all_stages_valid=int(valid_path),
                     static=int(q["static"]),

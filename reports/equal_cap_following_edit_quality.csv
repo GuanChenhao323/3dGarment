@@ -1,0 +1,11 @@
+method,step,clean,cloth_pairs,solver_self,solver_body,static,avatar_pairs,cloth_faces,cloth_faces_by_panel,oriented_closed,inside_vertices,deepest_mm,inside_by_label
+source,repair,1,0,0,0,1,0,0,{},1,0,0,{}
+alternative,repair,1,0,0,0,1,0,0,{},1,0,0,{}
+common_receipt,repair,1,0,0,0,1,0,0,{},1,0,0,{}
+restored_source,repair,1,0,0,0,1,0,0,{},1,0,0,{}
+restored_alternative,repair,0,14,8,0,1,0,0,{},1,0,0,{}
+source,edit,1,0,0,0,1,0,0,{},1,0,0,{}
+alternative,edit,1,0,0,0,1,0,0,{},1,0,0,{}
+common_receipt,edit,1,0,0,0,1,0,0,{},1,0,0,{}
+restored_source,edit,1,0,0,0,1,0,0,{},1,0,0,{}
+restored_alternative,edit,0,25,13,0,1,0,0,{},1,0,0,{}
