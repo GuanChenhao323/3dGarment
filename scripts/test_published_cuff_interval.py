@@ -9,7 +9,12 @@ from edit_finished_sleeve_band import RIGHT, band_heights, edit
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from register_paired_sleeve_bodies import load_yaml
-from resolve_source_cuff_interval import allocation_bits, feasible_band, specify
+from resolve_source_cuff_interval import (
+    allocation_bits,
+    endpoint_messages,
+    feasible_band,
+    specify,
+)
 from score_generated_aipparel_sleeves import reorigin
 from test_external_sleeve_length_handoffs import measurements
 from test_paired_release_grading import score
@@ -71,6 +76,20 @@ def run(a):
         # Only this diagnostic reads the authored upper limit.
         cap = arm * load_yaml(dp)["design"]["sleeve"]["cuff"]["cuff_len"]["v"]
         ref = load_garmentcode(reorigin(target))
+        if a.endpoints:
+            for label, count, symbol, height in endpoint_messages(h, interval):
+                out = edit(source, arm, t, split=(t - height, height))
+                rows.append(
+                    dict(
+                        **meta,
+                        method=label,
+                        extra_bits=count,
+                        symbol=symbol,
+                        band_error_mm=abs(height - h),
+                        **score(reorigin(out), ref),
+                    )
+                )
+            continue
         for label, count in (
             ("fixed", 0),
             ("midpoint", 0),
@@ -104,4 +123,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "snapshot", "roster", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--endpoints", action="store_true")
     run(p.parse_args())
