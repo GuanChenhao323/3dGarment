@@ -22,6 +22,7 @@ from test_paired_release_grading import score
 from test_published_sleeves_frozen_v2 import roster
 from test_shared_sleeve_reach_families import save
 from test_source_relative_sleeve_substitution import relative
+from test_submillimeter_plain_sleeve_floor import run_case as floor_case
 
 from sewable.core.pattern import load_garmentcode
 
@@ -93,6 +94,7 @@ def run(a):
     }
     rows = []
     audit = []
+    tolerances = []
     for n, h, c, _ in roster(a):
         if h != "plain":
             continue
@@ -119,6 +121,7 @@ def run(a):
             w = Path(td)
             inc = w / "incoming.json"
             active = False
+            baseline = None
             if (
                 local is not None
                 and msg
@@ -137,6 +140,7 @@ def run(a):
                 if n == a.audit_rank:
                     audit.extend(outline_audit("received", local, target, n))
                     audit.extend(outline_audit("repair", read(cut), target, n))
+                baseline = cut
                 active = bool(result["floor"])
                 if active:
                     dim = right_front(target, arm)
@@ -150,6 +154,13 @@ def run(a):
                         program_bounds=True,
                     )
                     lo, hi = details["right_sleeve_f"]["interval_mm"]
+            for tolerance in a.floor_tolerance_mm:
+                with TemporaryDirectory(dir=w) as stage:
+                    tolerances.extend(
+                        floor_case(
+                            n, target, arm, inc, baseline, prior, Path(stage), tolerance
+                        )
+                    )
             for name in ("default", "floor_bit", "residue3", "rounded_mm"):
                 bounds = None
                 bits = 0
@@ -196,6 +207,9 @@ def run(a):
         p = Path(td) / "scores.csv"
         save(p, rows)
         p.replace(a.output)
+        if tolerances:
+            save(p, tolerances)
+            p.replace(a.output.with_name(a.output.stem + "_tolerance.csv"))
         if a.audit_rank is not None:
             if not audit:
                 raise ValueError(
@@ -210,4 +224,5 @@ if __name__ == "__main__":
     for k in ("dataset", "study", "frozen", "local_grades", "output"):
         p.add_argument(k, type=Path)
     p.add_argument("--audit-rank", type=int)
+    p.add_argument("--floor-tolerance-mm", type=float, nargs="+", default=[])
     run(p.parse_args())

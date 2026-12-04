@@ -34,7 +34,9 @@ def choose_segment_order(predecessors, caps, fallback):
     return min(errors,key=lambda k:(round(errors[k],8),k!=fallback)),errors
 
 
-def opening(raw, name, torso, arm):
+def opening(raw, name, torso, arm, *, floor_tolerance_mm=1e-4):
+    if not np.isfinite(floor_tolerance_mm) or floor_tolerance_mm < 0:
+        raise ValueError("Expected a finite nonnegative sleeve-floor tolerance")
     panel = raw.panels[name]
     partners = {s[1]: t for stitch in raw.stitches for s,t in ((stitch.a,stitch.b),(stitch.b,stitch.a))
                 if s[0]==name}
@@ -58,7 +60,7 @@ def opening(raw, name, torso, arm):
         return None
     span = abs(xy[top,0]-xy[near,0])
     reach = abs(xy[near,0]-origin)
-    if reach<50-1e-4 or arm<=span:
+    if reach<50-floor_tolerance_mm or arm<=span:
         return None
     # Walk from the cap to the hem on the shoulder side, including a standing-shoulder ledge.
     ledge = []
@@ -76,20 +78,20 @@ def opening(raw, name, torso, arm):
     if len(set(used)|set(ledge)|hem_vertices)!=len(xy):
         return None
     allowance = cuff_depth(raw,partners[hem],{name},True) if hem in partners else 0.
-    k = (reach+allowance)/(arm-span)
+    k = ((50. if reach < 50-1e-4 else reach)+allowance)/(arm-span)
     return dict(edges=edges,partners=partners,vertices=list(used),top=top,near=near,
                 ledge=ledge,hem_x=origin,span=span,allowance=allowance,clamped=bool(reach<=50+1e-4),
                 fraction=k,sign=np.sign(xy[near,0]-origin))
 
 
-def plain_reference_interval(raw, caps, arm, reach_mm):
+def plain_reference_interval(raw, caps, arm, reach_mm, *, floor_tolerance_mm=1e-4):
     """A right-front dimension rounded to millimetres bounds a latent sleeve length."""
     if not isinstance(reach_mm, int) or reach_mm < 50:
         raise ValueError("Expected a right-front plain sleeve dimension of at least 50 whole millimetres")
-    return plain_range_interval(raw, caps, arm, max(50., reach_mm - .5), reach_mm + .5)
+    return plain_range_interval(raw, caps, arm, max(50., reach_mm - .5), reach_mm + .5, floor_tolerance_mm=floor_tolerance_mm)
 
 
-def plain_range_interval(raw, caps, arm, lower_mm, upper_mm):
+def plain_range_interval(raw, caps, arm, lower_mm, upper_mm, *, floor_tolerance_mm=1e-4):
     """Map an interval of plain-reference reaches to native sleeve-length bounds."""
     if not (np.isfinite(lower_mm) and np.isfinite(upper_mm) and 50 <= lower_mm <= upper_mm):
         raise ValueError("Invalid plain-reference reach interval")
@@ -97,7 +99,7 @@ def plain_range_interval(raw, caps, arm, lower_mm, upper_mm):
     name = "right_sleeve_f"
     if name not in {s[0] for s,t in caps}:
         return None
-    fit = opening(raw,name,torso,arm)
+    fit = opening(raw,name,torso,arm,floor_tolerance_mm=floor_tolerance_mm)
     if not fit:
         return None
     length = sum(raw.panels[name].edges[i].length() for i in fit["edges"])
@@ -113,10 +115,10 @@ def plain_range_interval(raw, caps, arm, lower_mm, upper_mm):
 
 
 def whole_openings(raw, fallback, caps, arm, *, plain=True, factor=1., keep_floor=False, primary_only=False,
-                   length_evidence=None, program_bounds=False, project_evidence=False):
+                   length_evidence=None, program_bounds=False, project_evidence=False, floor_tolerance_mm=1e-4):
     """Use unchanged paper and stitch topology. Fall back per unsupported panel."""
     torso = {t[0] for s,t in caps}
-    fits = {s[0]:opening(raw,s[0],torso,arm) for s,t in caps}
+    fits = {s[0]:opening(raw,s[0],torso,arm,floor_tolerance_mm=floor_tolerance_mm) for s,t in caps}
     primary = dict(s for s,t in caps)
     result = fallback.copy()
     details = {}

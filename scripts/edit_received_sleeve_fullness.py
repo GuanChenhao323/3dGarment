@@ -26,6 +26,7 @@ def edit_file(
     plain_reach_mm=None,
     plain_reach_range_mm=None,
     project_evidence=False,
+    floor_tolerance_mm=1e-4,
 ):
     if not all(math.isfinite(x) and x > 0 for x in (arm_mm, factor)):
         raise ValueError("Expected positive finite arm length and edit factor")
@@ -44,9 +45,9 @@ def edit_file(
         fallback = repair if absolute and factor == 1 else edited
         evidence = None
         if plain_reach_range_mm is not None:
-            evidence = plain_range_interval(raw, caps, arm_mm, *plain_reach_range_mm)
+            evidence = plain_range_interval(raw, caps, arm_mm, *plain_reach_range_mm, floor_tolerance_mm=floor_tolerance_mm)
         elif plain_reach_mm is not None:
-            evidence = plain_reference_interval(raw, caps, arm_mm, plain_reach_mm)
+            evidence = plain_reference_interval(raw, caps, arm_mm, plain_reach_mm, floor_tolerance_mm=floor_tolerance_mm)
         cut, details = whole_openings(
             raw,
             load_garmentcode(fallback),
@@ -57,6 +58,7 @@ def edit_file(
             program_bounds=program_bounds,
             length_evidence=evidence,
             project_evidence=project_evidence,
+            floor_tolerance_mm=floor_tolerance_mm,
         )
         src = native_edges(fallback, cut)[0]
     encoded = json.dumps(src, sort_keys=True, allow_nan=False).encode()
