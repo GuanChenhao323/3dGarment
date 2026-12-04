@@ -1494,3 +1494,25 @@ For test-time optimization use `--steps 1000` and new output directories for pre
 To exercise the separate message made by the later length edit, run `python scripts/trace_ambiguous_length_updates.py DATA NEW_WINDOW LENGTH_RECORD SHARED_DATA_ROOT EXPERIMENT_ROOT UPDATE_RECEIVER`. The writer uses `apply_sleeve_record.py encode-left-length` on the later authorized design. The receiver reads this one-byte update with `--left-length-update` alongside the original source record and `--measure-current --update-panel-origins`. Test both repair and the subsequent `--remove-gathers` operation. The file-access trace excludes shared-dataset and archived-output reads by the receiver. `reports/independent_chronological_length_update_receiver.csv` contains the per-history measurements. The histories share two paper receipts; report results grouped by garment.
 
 For a completed or partially completed set of cold assemblies, run `python scripts/compare_cold_repair_mesh_inputs.py ASSEMBLY_DIR NEW.csv`. It compares each scored reference/candidate pair once, including every value in the full specification and vertex/triangle counts in the initial box mesh. It also checks equality when both inputs are independently rounded to twelve decimal places. This is an input diagnostic. The frozen simulation results use the original unrounded files.
+
+### Two receipt substitutions with four possible side states
+
+Use the previously enrolled independent second window, the first mixed window and the `full` output of its neutral study for calibration. The experiment directly reads only the enrolled GarmentCode surfaces. Run each native stage with one numerical-library thread. All paths named as output directories belong under the researcher's home.
+
+```bash
+python scripts/test_mixed_export_gather_edits.py DATA FIRST FIRST CALIBRATION PILOT --first
+python scripts/test_mixed_export_gather_edits.py DATA SECOND FIRST CALIBRATION GEOMETRY
+python scripts/compare_mixed_stemnet_edits.py register DATA SECOND INPUTS
+```
+
+In the verified StEm-Net environment run `python scripts/read_unilateral_stemnet_factors.py DATA SECOND INPUTS STEM_ARCHIVE UPSTREAM WEIGHTS BODY OFFICIAL_SPLIT HEAD`. Use another output directory and `--steps 1000` for the published optimization. The geometry and model outputs use the same held-out source mesh for both receipt substitutions. In the native environment, run
+
+```bash
+python scripts/compare_mixed_stemnet_edits.py grade DATA SECOND HEAD HEAD_ACTIONS
+python scripts/query_mixed_export_disagreements.py DATA SECOND GEOMETRY HEAD QUERY_ACTIONS
+python scripts/summarize_mixed_export_edits.py SUMMARY.csv --source geometry GEOMETRY/scores.csv --source forward HEAD_ACTIONS/scores.csv --source query QUERY_ACTIONS/scores.csv
+```
+
+The query uses the unoptimized head and compares native CAD outputs in both directions. When the source is consulted, both flags and six payload bits per active side are packed and the actual transmitted bytes counted. A source holding the original record must be available for this condition. Uniform random selection uses the expected success at the same number of consultations. An abstention counts as a joint failure and is reported separately from an observed wrong side.
+
+For the independent follow-up, run `python scripts/register_third_mixed_sleeve_window.py FREEZE DATA FIRST SECOND OFFICIAL_SPLIT THIRD`. Use THIRD in place of SECOND for the same inference, grading and query commands, with fresh output directories. This retains the first-window calibration. The second window used commit 02b173c for the geometry protocol. The third-window registration also pins the later source-query implementation.
