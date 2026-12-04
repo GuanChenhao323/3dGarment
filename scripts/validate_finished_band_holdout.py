@@ -54,7 +54,9 @@ def register(a):
         )
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate official test entry")
-        window = ids[:160]
+        if a.offset < 0:
+            raise ValueError("Expected a nonnegative window offset")
+        window = ids[a.offset : a.offset + 160]
         designs = {}
         missing = 0
         for sid in window:
@@ -115,7 +117,7 @@ def register(a):
             else "other"
         )
         counts[group] += 1
-        if counts[group] > 12:
+        if len(selected) >= 24 or (not a.first_eligible and counts[group] > 12):
             continue
         rank = len(selected) + 1
         path = a.out / f"source_{rank}.json"
@@ -134,6 +136,9 @@ def register(a):
         a.out / "registration.json",
         {
             "official_test_candidates": len(ids),
+            "offset": a.offset,
+            "first_eligible": a.first_eligible,
+            "registration_script": digest(Path(__file__)),
             "inspected": len(window),
             "missing_source": missing,
             "symmetric_band_programs": len(designs),
@@ -330,5 +335,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Score legal-range finished-length feedback",
     )
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--first-eligible", action="store_true")
     a = p.parse_args()
     (register if a.stage == "register" else grade)(a)
