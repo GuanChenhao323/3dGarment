@@ -1,0 +1,9 @@
+cohort,method,designs,receipts,correct,joint,both_orientations,correct_stable_1pct,correct_stable_5pct,correct_stable_10pct,wrong_stable_1pct,wrong_stable_5pct,wrong_stable_10pct,abstained
+all,material_drape_free,16,32,32,32,16,30,28,20,0,0,0,0
+all,material_drape_one,16,32,32,32,16,32,28,26,0,0,0,0
+all,material_flat_free,16,32,32,32,16,32,30,24,0,0,0,0
+all,material_flat_one,16,32,32,32,16,32,30,28,0,0,0,0
+collision_free,material_drape_free,3,6,6,6,3,4,4,2,0,0,0,0
+collision_free,material_drape_one,3,6,6,6,3,6,4,4,0,0,0,0
+collision_free,material_flat_free,3,6,6,6,3,6,4,2,0,0,0,0
+collision_free,material_flat_one,3,6,6,6,3,6,4,4,0,0,0,0
