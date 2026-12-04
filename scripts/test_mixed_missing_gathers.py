@@ -39,7 +39,7 @@ def infer(grid, obs, threshold):
     return tuple(result)
 
 
-def prepare_actions(data, item):
+def prepare_actions(data, item, received=(1.0, 1.0)):
     gid = item["gid"]
     folder = data.joinpath(*gid.split("__"))
     sid = folder.name
@@ -74,21 +74,26 @@ def prepare_actions(data, item):
     target = (
         relative(src, draft(declared), draft(future(declared))) if mask != "00" else src
     )
+    if any(
+        not lo <= q <= hi
+        for (lo, hi), q in zip((v["range"] for v in leaves), received, strict=True)
+    ):
+        raise ValueError("Received sleeve amount outside template bounds")
     inc = src
-    if mask != "00":
-        neutral = relative(src, draft(declared), draft(plain))
-        for side, bit in zip(SIDES, mask, strict=True):
-            if bit == "1":
+    if received != declared:
+        damaged = relative(src, draft(declared), draft(received))
+        for i, side in enumerate(SIDES):
+            if declared[i] != received[i]:
                 inc = (
-                    replace_side(inc, neutral, side)
-                    if inc is not None and neutral is not None
+                    replace_side(inc, damaged, side)
+                    if inc is not None and damaged is not None
                     else None
                 )
 
     def candidate(qs):
         return (
-            relative(inc, draft(plain), draft(qs))
-            if inc is not None and qs != plain
+            relative(inc, draft(received), draft(qs))
+            if inc is not None and qs != received
             else inc
         )
 

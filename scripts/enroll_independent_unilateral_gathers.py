@@ -12,17 +12,17 @@ from register_paired_sleeve_bodies import load_yaml
 from transfer_sleeve_witnesses import cap_edges
 
 
-def run(a):
+def split_candidates(freeze):
     hashes = {}
     excluded = set()
     for split in ("train", "val"):
         sha = hashlib.sha256()
-        with (a.freeze / f"sft.{split}.jsonl").open("rb") as f:
+        with (freeze / f"sft.{split}.jsonl").open("rb") as f:
             for line in f:
                 sha.update(line)
                 excluded.add(json.loads(line)["garment_id"].split("__")[-1])
         hashes[split] = sha.hexdigest()
-    source = a.freeze / "sft.test.jsonl"
+    source = freeze / "sft.test.jsonl"
     hashes["test"] = digest(source)
     candidates = {}
     with source.open() as f:
@@ -41,6 +41,14 @@ def run(a):
             if sid in candidates:
                 raise ValueError("Ambiguous held-out design identifier")
             candidates[sid] = gid
+    ordered = sorted(
+        candidates.values(), key=lambda g: hashlib.sha256(g.encode()).digest()
+    )
+    return hashes, ordered
+
+
+def run(a):
+    hashes, candidates = split_candidates(a.freeze)
     previous = (
         json.loads((a.include_zero_and_two / "protocol.json").read_text())
         if a.include_zero_and_two
@@ -51,9 +59,7 @@ def run(a):
     roster = []
     enrolled_by_count = Counter()
     counts = Counter()
-    for gid in sorted(
-        candidates.values(), key=lambda g: hashlib.sha256(g.encode()).digest()
-    )[:192]:
+    for gid in candidates[:192]:
         folder = a.data.joinpath(*gid.split("__"))
         cfg = folder / (folder.name + "_design_params.yaml")
         counts["configs_opened"] += 1
