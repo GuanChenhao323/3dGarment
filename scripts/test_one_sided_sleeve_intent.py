@@ -15,6 +15,8 @@ from infer_shared_construction_factors import oriented_lengths
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from probe_program_cap_ambiguity import canonical
+from register_paired_sleeve_bodies import load_yaml
+from repair_mirrored_sleeve_sides import evaluate_mirrors
 from sleeve_source_seam_measurements import calibrated_class
 from test_external_sleeve_length_handoffs import NAMES
 from test_paired_release_grading import score
@@ -120,6 +122,11 @@ def evaluate(a, n, h, c, info, archive):
     packet = (source_value(msg, flag), len(msg))
     if msg and len(msg) != width(arcs(load_garmentcode(source))):
         raise ValueError("Packet width mismatch")
+    arm = (
+        10 * load_yaml(f / (f.name + "_body_measurements.yaml"))["body"]["arm_length"]
+        if a.mirrored
+        else None
+    )
     true_cut = load_garmentcode(source)
     true_edit = load_garmentcode(target) if target is not None else None
     rows = []
@@ -130,6 +137,22 @@ def evaluate(a, n, h, c, info, archive):
         ("both", local),
     ):
         evidence = side_evidence(inc) if inc is not None else None
+        if a.mirrored:
+            actions = evaluate_mirrors(
+                inc,
+                evidence,
+                true_cut,
+                true_edit,
+                arm,
+                sourceflag,
+                flag,
+                packet,
+                expected,
+                a.out,
+                METHODS,
+            )
+            rows.extend(dict(rank=n, history=h, damage=damage, **x) for x in actions)
+            continue
         unchanged = (
             score(inc, true_cut),
             score(inc, true_edit) if true_edit is not None else {"full": 0},
@@ -222,6 +245,15 @@ def run(a):
             "packets": digest(scores),
             "code": digest(Path(__file__)),
             "methods": list(METHODS),
+            **(
+                {
+                    "mirror_receiver": digest(
+                        Path(__file__).with_name("repair_mirrored_sleeve_sides.py")
+                    )
+                }
+                if a.mirrored
+                else {}
+            ),
         },
     )
     all_rows = []
@@ -247,4 +279,5 @@ if __name__ == "__main__":
     for key in ("dataset", "study", "frozen", "out"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--mirrored", action="store_true")
     run(parser.parse_args())
