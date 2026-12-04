@@ -1,0 +1,4 @@
+method,completed,static,self_count,body,triangle_pairs,valid_pair,four_cap_mm,four_hem_mm
+published_target,1,1,0,0,0,1,4.2495667988208504e-14,3.4512060970158374e-14
+received_prediction,1,1,0,7,0,0,4.77948993763741,27.31045899028006
+received_five,1,1,0,0,0,1,4.082576827083881,5.972698942736882

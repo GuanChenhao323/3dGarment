@@ -12,6 +12,7 @@ from calibrate_external_sleeve_length import predict
 from edit_finished_sleeve_band import RIGHT, band_heights, edit
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
+from finished_length_feedback import messages, reachable_range
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from register_paired_sleeve_bodies import load_yaml
@@ -144,7 +145,7 @@ def register(a):
     )
 
 
-def grade_case(source, target, arm, cap, train, info):
+def grade_case(source, target, arm, cap, train, info, maximum_parameter=None):
     p = load_garmentcode(source)
     q = load_garmentcode(target)
     bh, gh = band_heights(p), band_heights(q)
@@ -161,6 +162,30 @@ def grade_case(source, target, arm, cap, train, info):
     decoded = decode_feasible_residue(symbol, 5, predicted, MINIMUM_EDITED_REACH_MM)
     ref = load_garmentcode(reorigin(target))
     rows = []
+    if maximum_parameter is not None:
+        lower, upper = reachable_range(
+            r, band, m["right_sleeve_f"][1], arm, cap, maximum_parameter
+        )
+        for label, bits, value in messages(total, lower, upper):
+            row = dict(
+                **info,
+                method=label,
+                bits=bits,
+                query_rounds=bits - 5 if label == "progressive" else 0,
+                lower_mm=lower,
+                upper_mm=upper,
+                target_finished_mm=total,
+                in_range=int(lower - 1e-7 <= total <= upper + 1e-7),
+                decoded_mm=value,
+            )
+            if value is None or value <= 50:
+                rows.append(dict(**row, status="unavailable", full=0))
+                continue
+            out = edit(source, arm, value, cap=cap)
+            rows.append(
+                dict(**row, error_mm=abs(total - value), **score(reorigin(out), ref))
+            )
+        return rows
     for budget, amt in (("exact", total), ("five", decoded)):
         for method, lim in (
             ("fixed_band", None),
@@ -237,6 +262,7 @@ def grade(a):
         cfg = load_yaml(dp)["design"]
         arm = 10 * load_yaml(bp)["body"]["arm_length"]
         cap = arm * cfg["sleeve"]["cuff"]["cuff_len"]["v"]
+        bound = cfg["sleeve"]["length"]["range"][1] if a.progressive else None
         orig = read(sp)
         meta = {"rank": rank, "group": c["group"]}
         rows += grade_case(
@@ -246,6 +272,7 @@ def grade(a):
             cap,
             train,
             dict(**meta, intervention="published"),
+            bound,
         )
         gid = c["gid"].replace("/", "__")
         leaf = cfg["sleeve"]["length"]
@@ -287,8 +314,9 @@ def grade(a):
                 cap,
                 train,
                 dict(**meta, intervention=name),
+                bound,
             )
-    save(a.out / "scores.csv", rows)
+    save(a.out / ("range_feedback.csv" if a.progressive else "scores.csv"), rows)
 
 
 if __name__ == "__main__":
@@ -297,5 +325,10 @@ if __name__ == "__main__":
     for k in ("data", "snapshot", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--exclude", nargs="+", type=Path, default=[])
+    p.add_argument(
+        "--progressive",
+        action="store_true",
+        help="Score legal-range finished-length feedback",
+    )
     a = p.parse_args()
     (register if a.stage == "register" else grade)(a)
