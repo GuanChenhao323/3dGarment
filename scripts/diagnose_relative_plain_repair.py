@@ -89,7 +89,9 @@ def run(a):
                     method=method,
                     used_floor=active["floor"],
                     reference_right_reach_mm=m,
-                    received_or_repaired_reach_mm=ms["right_sleeve_f"][0],
+                    received_or_repaired_reach_mm=ms["right_sleeve_f"][0]
+                    if ms
+                    else None,
                     **g,
                 )
             )
@@ -106,7 +108,9 @@ def run(a):
                             "edge": i,
                             "kind": e.kind,
                             "is_cap": int((name, i) in caps),
-                            "is_hem": int(set(p.endpoints[i]) == set(ms[name][3])),
+                            "is_hem": int(set(p.endpoints[i]) == set(ms[name][3]))
+                            if ms
+                            else None,
                             "length_error_mm": e.length() - f.length(),
                             "min_contour_mm": lo,
                             "max_contour_mm": hi,

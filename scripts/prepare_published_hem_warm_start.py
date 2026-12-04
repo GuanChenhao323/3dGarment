@@ -92,21 +92,21 @@ def run(a):
         )
         dist, ids = cKDTree(x).query(y[keep], k=2)
         nearest = ids[:, 0]
-        metrics = dict(
-            cold=digest(a.cold / "protocol.json"),
-            config=p["config"],
-            source=c["spec"],
-            release_rest=digest(rest),
-            release_pose=digest(pose),
-            native_vertices=len(x),
-            welded_release_vertices=len(keep),
-            unique_matches=len(set(nearest)),
-            max_rest_mm=float(dist[:, 0].max() * 10),
-            min_second_mm=float(dist[:, 1].min() * 10),
-            orientation_match=bool(
+        metrics = {
+            "cold": digest(a.cold / "protocol.json"),
+            "config": p["config"],
+            "source": c["spec"],
+            "release_rest": digest(rest),
+            "release_pose": digest(pose),
+            "native_vertices": len(x),
+            "welded_release_vertices": len(keep),
+            "unique_matches": len(set(nearest)),
+            "max_rest_mm": float(dist[:, 0].max() * 10),
+            "min_second_mm": float(dist[:, 1].min() * 10),
+            "orientation_match": bool(
                 np.array_equal(oriented(nearest[inv.ravel()[fy]]), oriented(faces))
             ),
-        )
+        }
         ok = (
             len(keep) == len(x) == len(set(nearest))
             and metrics["max_rest_mm"] <= 0.01 < metrics["min_second_mm"]
@@ -140,23 +140,23 @@ def run(a):
             candidate.load()
             candidate.verify(ref / (sid + "_boxmesh.obj"), ref / (sid + "_sim.obj"))
             rows.append(
-                dict(
-                    method=name,
-                    available=1,
-                    reason="",
-                    panels_remapped=len(candidate.panel_quality),
-                    cut=digest(sp),
-                )
+                {
+                    "method": name,
+                    "available": 1,
+                    "reason": "",
+                    "panels_remapped": len(candidate.panel_quality),
+                    "cut": digest(sp),
+                }
             )
         except ValueError as ex:
             rows.append(
-                dict(
-                    method=name,
-                    available=0,
-                    reason=str(ex),
-                    panels_remapped=None,
-                    cut=None,
-                )
+                {
+                    "method": name,
+                    "available": 0,
+                    "reason": str(ex),
+                    "panels_remapped": None,
+                    "cut": None,
+                }
             )
     save(a.out / "cuts.csv", rows)
 
