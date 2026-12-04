@@ -37,6 +37,18 @@ METHODS = (
 )
 
 
+BASE_DAMAGE = {"on_branch": 0, "perturbed": 0.02}
+MARK_DAMAGE = {**BASE_DAMAGE, "minus_six": -0.06, "plus_six": 0.06}
+# method: (shared right-side readings, branch prealignment)
+MARK_METHODS = {
+    "right_marks": (True, False),
+    "right_marks_bit": (True, True),
+    "both_marks": (False, False),
+    "both_marks_bit": (False, True),
+}
+COMPARISONS = ("keep", "shared_bit", "shared_right_rounded", *MARK_METHODS)
+
+
 def readings(c, chord):
     return np.array([arc_length(c, chord), float(B @ c[:, 1])])
 
@@ -76,6 +88,16 @@ def message(pat, roles, method):
     coords = {s: f.coordinates(pat.edge(k)) for s, (k, f) in roles.items()}
     if method == "keep":
         return {}, {}, 0
+    if method in MARK_METHODS:
+        shared, aligned = MARK_METHODS[method]
+        marks = {s: encode(MARKS @ cc[:, 1]) for s, cc in coords.items()}
+        bits = {}
+        if aligned:
+            sign = branch(coords["right"], roles["right"][1].chord)
+            bits = {s: sign for s in roles}
+        if shared:
+            marks = {s: marks["right"] for s in roles}
+        return bits, marks, (6 if shared else 12) + int(aligned)
     bits = {}
     if method == "always_lower":
         bits = {s: 0 for s in roles}
@@ -86,11 +108,19 @@ def message(pat, roles, method):
     if method == "two_bits":
         bits = {s: branch(coords[s], f.chord) for s, (ref, f) in roles.items()}
     obs = {}
-    if method in ("rounded_only", "shared_rounded", "shared_exact"):
+    if method in (
+        "rounded_only",
+        "shared_rounded",
+        "shared_right_rounded",
+        "shared_exact",
+    ):
         obs = {s: readings(coords[s], f.chord) for s, (ref, f) in roles.items()}
         if method != "shared_exact":
             obs = {s: encode(x) for s, x in obs.items()}
+    if method == "shared_right_rounded":
+        obs = {s: obs["right"] for s in roles}
     rate = {
+        "shared_right_rounded": 7,
         "always_lower": 0,
         "shared_bit": 1,
         "two_bits": 2,
@@ -109,6 +139,18 @@ def recover(doc, arm, method, bits, obs):
     result = {}
     for s, (k, f) in roles.items():
         c = f.coordinates(pat.edge(k))
+        if method in MARK_METHODS:
+            if s in bits and branch(c, f.chord) != bits[s]:
+                candidates = roots(c, f.chord, readings(c, f.chord))
+                if bits[s] not in candidates:
+                    return None
+                c = candidates[bits[s]]
+            raw_marks = MARKS @ c[:, 1]
+            delta = decode(obs[s], raw_marks) - raw_marks
+            delta[abs(delta) <= 1.000001] = 0
+            c[:, 1] += np.linalg.solve(MARKS, delta)
+            result[s] = c
+            continue
         raw = readings(c, f.chord)
         values = raw
         if s in obs:
@@ -133,7 +175,7 @@ def recover(doc, arm, method, bits, obs):
     return set_caps(doc, pat, roles, result)
 
 
-def case(a, n, c):
+def case(a, n, c, methods, damages):
     folder = a.data.joinpath(*c["gid"].split("__"))
     sid = folder.name
     sp = folder / (sid + "_specification.json")
@@ -175,18 +217,18 @@ def case(a, n, c):
             target_edit = lengthen(source, arm, desired, "fraction")
             targets = orig, load_garmentcode(target_edit)
         for receiver, incoming in docs.items():
-            for damage in ("on_branch", "perturbed"):
+            for damage, magnitude in damages.items():
                 doc = incoming
-                if eligible and damage == "perturbed":
+                if eligible and magnitude:
                     raw = load_garmentcode(incoming)
                     rr = front_caps(raw, arm)
                     shift = {}
                     for side, (k, f) in rr.items():
                         ct = f.coordinates(raw.edge(k))
-                        ct[1, 1] += 0.02 * f.chord
+                        ct[1, 1] += magnitude * f.chord
                         shift[side] = ct
                     doc = set_caps(incoming, raw, rr, shift)
-                for m in METHODS:
+                for m in methods:
                     fixed = None
                     rate = None
                     if eligible:
@@ -230,14 +272,16 @@ def case(a, n, c):
 
 
 def run(a):
+    methods = COMPARISONS if a.mark_comparison else METHODS
+    damages = MARK_DAMAGE if a.mark_comparison else BASE_DAMAGE
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
         {
             "code": digest(Path(__file__)),
             "registry": digest(a.study / "registration.json"),
-            "methods": list(METHODS),
-            "cap_control_perturbation": 0.02,
+            "methods": list(methods),
+            "cap_control_perturbations": damages,
             "wrist_edit_mm": 20,
         },
     )
@@ -247,7 +291,7 @@ def run(a):
             continue
         p = a.out / f"{n:02}.csv"
         if not p.exists():
-            result = case(a, n, c)
+            result = case(a, n, c, methods, damages)
             with TemporaryDirectory(dir=a.out) as td:
                 tmp = Path(td) / "one.csv"
                 save(tmp, result)
@@ -262,4 +306,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "study", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--mark-comparison", action="store_true")
     run(p.parse_args())
