@@ -1,0 +1,67 @@
+{
+  "anchors": 11674,
+  "interpolated_vertices": 74,
+  "unchanged_faces": 22921,
+  "patch_count": 7,
+  "max_plane_deviation_mm": 0.0,
+  "max_rest_projection_mm": 3.764697078494175e-05,
+  "roundtrip_pose_max_mm": 1.109474730118965,
+  "roundtrip_pose_p95_mm": 0.5643477860387273,
+  "patches": [
+    {
+      "old_faces": 173,
+      "new_faces": 173,
+      "boundary_edges": 41,
+      "interpolated": 62,
+      "roundtrip_max_mm": 1.0569217144350387
+    },
+    {
+      "old_faces": 8,
+      "new_faces": 10,
+      "boundary_edges": 8,
+      "interpolated": 2,
+      "roundtrip_max_mm": 1.109474730118965
+    },
+    {
+      "old_faces": 6,
+      "new_faces": 6,
+      "boundary_edges": 6,
+      "interpolated": 1,
+      "roundtrip_max_mm": 0.5974116591316
+    },
+    {
+      "old_faces": 28,
+      "new_faces": 26,
+      "boundary_edges": 14,
+      "interpolated": 6,
+      "roundtrip_max_mm": 0.1580859582444511
+    },
+    {
+      "old_faces": 7,
+      "new_faces": 7,
+      "boundary_edges": 7,
+      "interpolated": 1,
+      "roundtrip_max_mm": 0.055317030672910876
+    },
+    {
+      "old_faces": 4,
+      "new_faces": 4,
+      "boundary_edges": 4,
+      "interpolated": 1,
+      "roundtrip_max_mm": 0.0006605572386867961
+    },
+    {
+      "old_faces": 5,
+      "new_faces": 5,
+      "boundary_edges": 5,
+      "interpolated": 1,
+      "roundtrip_max_mm": 0.0387710679222472
+    }
+  ],
+  "published_avatar_pairs": 0,
+  "published_inside_vertices": 0,
+  "published_cloth_pairs": 0,
+  "transferred_avatar_pairs": 0,
+  "transferred_inside_vertices": 0,
+  "transferred_cloth_pairs": 0
+}

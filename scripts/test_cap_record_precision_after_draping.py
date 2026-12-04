@@ -1,4 +1,4 @@
-"""Evaluate finer mark quantization on the registered sleeve whose decoded alternative intersected."""
+"""Evaluate finer mark quantization on either registered source history with matched initialization."""
 
 import argparse
 import csv
@@ -53,7 +53,9 @@ def run(a):
         or digest(a.body) != meta["body"]
     ):
         raise ValueError("Changed enrolled case")
-    seed = a.follow / "alternative/repair/input"
+    history = a.history
+    restored = "restored_" + history
+    seed = a.follow / history / "repair/input"
     (chart,) = seed.glob("*_specification.json")
     (box,) = seed.glob("*_boxmesh.obj")
     (initial,) = seed.glob("*_sim.obj")
@@ -67,12 +69,12 @@ def run(a):
     ):
         raise ValueError("Changed initialization")
     docs = {}
-    for name in ("alternative", "restored_alternative", "common_receipt"):
+    for name in (history, restored, "common_receipt"):
         f = a.drapes / name / chart.name
         if digest(f) != meta["cuts"][name]:
             raise ValueError("Changed cut")
         docs[name] = read(f)
-    source = docs["alternative"]
+    source = docs[history]
     orig = Path(read(a.drapes / "source/0/drape.json")["final_mesh"])
     arm = (
         10
@@ -82,8 +84,8 @@ def run(a):
     )
     charts = read(chart)
     values = marks(source, arm)
-    truth = read(a.follow / "alternative" / chart.name)
-    if digest(a.follow / "alternative" / chart.name) != p["edited"]["alternative"]:
+    truth = read(a.follow / history / chart.name)
+    if digest(a.follow / history / chart.name) != p["edited"][history]:
         raise ValueError("Changed edited target")
     record_json(
         a.out / "protocol.json",
@@ -92,7 +94,7 @@ def run(a):
             "body": digest(a.body),
             "ticks_mm": [1, 0.5, 0.25],
             "width_per_mark": 16,
-            "history": "alternative",
+            "history": history,
             "initial": digest(initial),
             "script": digest(Path(__file__)),
         },
@@ -106,13 +108,9 @@ def run(a):
     _, faces = igl.read_triangle_mesh(str(box))
     if not a.prepare_only:
         with (a.follow / "quality.csv").open() as f:
-            refs = {
-                r["step"]: r for r in csv.DictReader(f) if r["method"] == "alternative"
-            }
-        if set(refs) != {"repair", "edit"} or any(
-            int(r["clean"]) != 1 for r in refs.values()
-        ):
-            raise ValueError("Both independently verified target states are required")
+            refs = {r["step"]: r for r in csv.DictReader(f) if r["method"] == history}
+        if set(refs) != {"repair", "edit"}:
+            raise ValueError("Missing independently graded target states")
     for tick in (1, 0.5, 0.25):
         base = a.out / ("tick_" + str(tick))
         base.mkdir(exist_ok=True)
@@ -125,7 +123,7 @@ def run(a):
             "two_marks",
             {s: q * tick for s, q in ints.items()},
         )
-        if tick == 1 and decoded != docs["restored_alternative"]:
+        if tick == 1 and decoded != docs[restored]:
             raise ValueError("Failed baseline replay")
         check = marks(decoded, arm)
         if any(
@@ -170,7 +168,7 @@ def run(a):
             if reused:
                 q, mesh = evaluated[key]
             elif tick == 1:
-                q = read(a.follow / "restored_alternative" / step / "drape.json")
+                q = read(a.follow / restored / step / "drape.json")
                 if q["source_drape_sha256"] != digest(start):
                     raise ValueError("Incorrect baseline start")
                 mesh = Path(q["final_mesh"])
@@ -196,9 +194,7 @@ def run(a):
                     or body["inside_vertices"]
                 )
             )
-            ref = Path(
-                read(a.follow / "alternative" / step / "drape.json")["final_mesh"]
-            )
+            ref = Path(read(a.follow / history / step / "drape.json")["final_mesh"])
             got = tracks(mesh, box, charts, res, arm, d)
             want = tracks(ref, box, charts, res, arm, d)
             distances = {}
@@ -206,12 +202,15 @@ def run(a):
                 if xx.keys() != yy.keys() or len(xx) != 4:
                     raise ValueError("Missing trace")
                 distances[key] = np.mean([curve_distance(xx[k], yy[k]) for k in xx])
-            valid_path &= bool(clean)
+            valid_pair = clean * int(refs[step]["clean"])
+            valid_path &= bool(valid_pair)
             rows.append(
                 dict(
                     **flat[-1],
                     reused_identical_cut_and_pose=int(reused),
                     step_valid=clean,
+                    reference_valid=int(refs[step]["clean"]),
+                    valid_pair=valid_pair,
                     all_stages_valid=int(valid_path),
                     static=int(q["static"]),
                     cloth_pairs=cloth["triangle_pairs"],
@@ -231,4 +230,7 @@ if __name__ == "__main__":
     for k in ("drapes", "follow", "body", "system", "texture", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument(
+        "--history", choices=("source", "alternative"), default="alternative"
+    )
     run(p.parse_args())
