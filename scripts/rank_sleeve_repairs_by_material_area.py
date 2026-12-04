@@ -67,7 +67,7 @@ def observe(mesh, folder, hashes, panel_measure=None):
             raise ValueError("Previously matched sleeve patch failed: " + reason)
         draped.append(area(patch, faces))
         if panel_measure is not None:
-            measures.append(panel_measure(patch, faces))
+            measures.append(panel_measure(name, patch, faces))
     result = {"drape": np.array(draped), "flat": flat_areas(mesh)}
     if panel_measure is not None:
         result["panel_measure"] = np.array(measures)
