@@ -75,3 +75,26 @@ def update_origins(receipt, before, after):
             x + (b - a) for x, a, b in zip(*vectors, strict=True)
         ]
     return out
+
+
+def length_bounds(bounds):
+    lo, hi = bounds
+    if not (isfinite(lo) and isfinite(hi) and lo < hi):
+        raise ValueError("Invalid sleeve length range")
+    return lo, hi
+
+
+def pack_length_update(value, bounds):
+    """Serialize six uniformly spaced bits of authorized sleeve length in one byte."""
+    lo, hi = length_bounds(bounds)
+    if not isfinite(value) or not lo <= value <= hi:
+        raise ValueError("Length outside its shared template range")
+    tick = round((value - lo) / (hi - lo) * LEVELS)
+    return bytes([tick << 2])
+
+
+def unpack_length_update(data, bounds):
+    lo, hi = length_bounds(bounds)
+    if len(data) != 1 or data[0] & 3:
+        raise ValueError("Invalid length update or padding")
+    return lo + (data[0] >> 2) * (hi - lo) / LEVELS

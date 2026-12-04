@@ -1463,3 +1463,30 @@ python scripts/test_sleeve_receiver_initial_placement.py DATA NEW_WINDOW INITIAL
 python scripts/drape_native_sleeve_placement_deltas.py DATA NEW_WINDOW INITIAL_PLACEMENT RIGHT_ASSEMBLY SYSTEM BODY TEXTURE PLACEMENT_COLD --prepare-only
 python scripts/drape_native_sleeve_placement_deltas.py DATA NEW_WINDOW INITIAL_PLACEMENT RIGHT_ASSEMBLY SYSTEM BODY TEXTURE PLACEMENT_COLD
 ```
+
+To reproduce the current-length experiment, withhold the two current fullness values and the left sleeve length while retaining the remaining native template, body and drafting seed. Fit compares all corresponding local edge samples. Ruler mode uses the partial information supplied by the 50 mm sleeve-floor constraint. The optional receiver flag `--measure-left-length` uses the ruler. The two-case diagnostic recreates the same receipt for every matched length before comparing the results of a requested removal of both gathers.
+
+```bash
+python scripts/test_gather_edits_with_hidden_sleeve_length.py DATA NEW_WINDOW INITIAL_PLACEMENT LENGTH_FIT
+python scripts/test_gather_edits_with_hidden_sleeve_length.py DATA NEW_WINDOW INITIAL_PLACEMENT LENGTH_RULER --ruler-only
+python scripts/test_sleeve_receiver_initial_placement.py DATA NEW_WINDOW INITIAL_PLACEMENT SHARED_DATA_ROOT EXPERIMENT_ROOT LENGTH_CLI --hidden-length LENGTH_RULER
+python scripts/challenge_hidden_length_histories.py DATA NEW_WINDOW LENGTH_FIT SAME_RECEIPT
+python scripts/encode_ambiguous_sleeve_length_edit.py DATA NEW_WINDOW LENGTH_FIT LENGTH_RULER SAME_RECEIPT LENGTH_RECORD
+```
+
+The raw export and the exactly welded mesh are two separate observations of the same drape. With `--openings`, compute distances over the mesh with the original vertex indices. With `--export-components`, separately evaluate distances after welding and graph matching on the material components retained in the original export. Add `--audit-order` in a fresh output directory to test a centroid assignment, a topology-only assignment, and an independent vertex and face permutation.
+
+```bash
+python scripts/infer_draped_sleeve_panels_from_receipt.py DATA TEST_ENROLLMENT NETWORK CALIBRATED PARTS --export-components --audit-order
+python scripts/grade_neuraltailor_unilateral_actions.py DATA TEST_ENROLLMENT CALIBRATED PARTS PARTS_ACTIONS
+python scripts/summarize_draped_component_actions.py PARTS PARTS_ACTIONS PARTS/paired_summary.csv
+```
+
+The same nine garments belong to the official GarmentCodeData test split. The StEm-Net experiment checks the released checkpoint MD5, the normalization body, the model source, the split, and the draped mesh against the archived observations. Use the archived StEm-Net inference dependencies for its forward pass. For the 1,000-step run, use the installed Warp supporting `warp.optim.linear` and Kaolin surface distance queries. Keep the legacy Warp required by cloth simulation in its separate environment. A single idle GPU processes the garments serially. Grade the stored predictions in the native drafting environment. The strict decision requires one continuous fullness prediction on each side of 1.1. The unilateral decision takes the larger side under the same one-gather prior as the material-area experiment.
+
+```bash
+python scripts/read_unilateral_stemnet_factors.py DATA TEST_ENROLLMENT NETWORK STEM_ARCHIVE UPSTREAM WEIGHTS BODY OFFICIAL_SPLIT STEM_OUT
+python scripts/grade_neuraltailor_unilateral_actions.py DATA TEST_ENROLLMENT CALIBRATED STEM_OUT STEM_ACTIONS
+```
+
+For test-time optimization use `--steps 1000` and new output directories for prediction and grading.

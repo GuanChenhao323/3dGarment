@@ -3,7 +3,13 @@
 import unittest
 from itertools import product
 
-from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves, update_origins
+from sewable.core.sleeve_record import (
+    pack_length_update,
+    pack_sleeves,
+    unpack_length_update,
+    unpack_sleeves,
+    update_origins,
+)
 
 
 class SleeveRecordTests(unittest.TestCase):
@@ -27,6 +33,24 @@ class SleeveRecordTests(unittest.TestCase):
         wrong_units["properties"]["units_in_meter"] = 1000
         with self.assertRaises(ValueError):
             update_origins(receipt, wrong_units, cut(5, 0))
+
+    def test_later_length_record(self):
+        bounds = (0.15, 1.35)
+        for tick in range(64):
+            wire = bytes([tick << 2])
+            value = unpack_length_update(wire, bounds)
+            self.assertAlmostEqual(
+                value, bounds[0] + tick * (bounds[1] - bounds[0]) / 63
+            )
+            self.assertEqual(pack_length_update(value, bounds), wire)
+        for b in range(256):
+            if b & 3:
+                with self.assertRaises(ValueError):
+                    unpack_length_update(bytes([b]), bounds)
+        with self.assertRaises(ValueError):
+            pack_length_update(2.0, bounds)
+        with self.assertRaises(ValueError):
+            unpack_length_update(b"", bounds)
 
     def test_wire_examples_and_clipping(self):
         for mask, values, wire, expected in (

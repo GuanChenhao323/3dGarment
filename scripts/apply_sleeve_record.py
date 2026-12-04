@@ -13,7 +13,13 @@ from register_paired_sleeve_bodies import load_yaml
 from test_source_relative_sleeve_substitution import relative
 from test_unilateral_hidden_gather_amount import observed
 
-from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves, update_origins
+from sewable.core.sleeve_record import (
+    pack_length_update,
+    pack_sleeves,
+    unpack_length_update,
+    unpack_sleeves,
+    update_origins,
+)
 
 
 def leaves(design):
@@ -48,7 +54,15 @@ def infer_current(pattern, template):
 
 
 def apply(
-    spec, design, body, garment_id, packet, increment, *, update_panel_origins=False
+    spec,
+    design,
+    body,
+    garment_id,
+    packet,
+    increment,
+    *,
+    update_panel_origins=False,
+    remove_gathers=False,
 ):
     settings = leaves(design)
     received = tuple(v["v"] for v in settings)
@@ -56,9 +70,13 @@ def apply(
     planned = unpack_sleeves(packet, bounds)
     if not isfinite(increment) or increment <= 0:
         raise ValueError("Invalid positive edit increment")
-    edited = tuple(
-        min(hi, q + increment) if q > 1 else 1.0
-        for q, (_, hi) in zip(planned, bounds, strict=True)
+    edited = (
+        (1.0, 1.0)
+        if remove_gathers
+        else tuple(
+            min(hi, q + increment) if q > 1 else 1.0
+            for q, (_, hi) in zip(planned, bounds, strict=True)
+        )
     )
 
     @cache
@@ -112,14 +130,34 @@ def main():
         action="store_true",
         help="Apply the native change in initial panel origins alongside each flat edit.",
     )
-    receiver.add_argument(
+    length_input = receiver.add_mutually_exclusive_group()
+    length_input.add_argument(
         "--measure-left-length",
         action="store_true",
         help="Recover an omitted left length from sleeve reach, cuff depth and arm length.",
     )
+    length_input.add_argument(
+        "--left-length-update",
+        type=Path,
+        help="Read the length saved at an authorized later edit.",
+    )
+    receiver.add_argument(
+        "--remove-gathers",
+        action="store_true",
+        help="After repair, remove fullness from both sleeve caps.",
+    )
+    update = commands.add_parser("encode-left-length")
+    update.add_argument("design", type=Path)
+    update.add_argument("record", type=Path)
     a = p.parse_args()
-    spec = json.loads(a.pattern.read_text())
     design = load_yaml(a.design)["design"]
+    if a.command == "encode-left-length":
+        leaf = design["left"]["sleeve"]["length"]
+        data = pack_length_update(leaf["v"], leaf["range"])
+        with a.record.open("xb") as f:
+            f.write(data)
+        return
+    spec = json.loads(a.pattern.read_text())
     if a.command == "encode":
         data = encode(spec, design, a.flags)
         with a.record.open("xb") as f:
@@ -127,6 +165,11 @@ def main():
         return
     if a.measure_current:
         design, _ = infer_current(spec, design)
+    if a.left_length_update:
+        leaf = design["left"]["sleeve"]["length"]
+        leaf["v"] = unpack_length_update(
+            a.left_length_update.read_bytes(), leaf["range"]
+        )
     if a.measure_left_length:
         from infer_received_sleeve_length import ruler_length
 
@@ -142,6 +185,7 @@ def main():
         a.record.read_bytes(),
         a.increment,
         update_panel_origins=a.update_panel_origins,
+        remove_gathers=a.remove_gathers,
     )
     a.out.parent.mkdir(parents=True, exist_ok=True)
     if a.out.exists():

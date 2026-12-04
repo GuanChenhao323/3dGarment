@@ -30,6 +30,8 @@ def receiver(
     *,
     update_panel_origins=False,
     measure_left_length=False,
+    length_update=False,
+    remove_gathers=False,
 ):
     command = [
         sys.executable,
@@ -42,6 +44,12 @@ def receiver(
         gid,
         "outputs",
     ]
+    required = ["input.json", "current.yaml", "record.bin"]
+    if length_update:
+        command.extend(["--left-length-update", "length.bin"])
+        required.append("length.bin")
+    if remove_gathers:
+        command.append("--remove-gathers")
     if measure_current:
         command.append("--measure-current")
     if measure_left_length:
@@ -75,7 +83,7 @@ def receiver(
             hit = re.search(r"= \d+<(/[^>]+)>\s*$", line)
             if hit:
                 opened.add(Path(hit[1]).resolve())
-    for name in ("input.json", "current.yaml", "record.bin"):
+    for name in required:
         if (work / name).resolve() not in opened:
             raise ValueError("Incomplete trace of receiver reads")
     leaks = [p for p in opened if any(p.is_relative_to(root) for root in protected)]
