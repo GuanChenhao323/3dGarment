@@ -1391,3 +1391,11 @@ python scripts/summarize_bilateral_sleeve_records.py NEW_WINDOW/scores.csv NEW_W
 The first intervention substitutes declared amounts only on sides correctly identified as gathered. The second study fixes the previous decisions on which sleeves can receive a positive amount and changes the geometric reading used to fit that amount. Its ideal flat-contour controls use the original paper. The border decomposition also uses the sleeve-cap stitch identity and writes four rows of observed and cut lengths per design.
 
 The independent confirmation uses the next 192 eligible test-manifest positions and enrolls all asymmetric designs in that window. Its decoder has the current editable program and receives either no additional evidence or a short record from the original paper. Each design is graded once with both current amounts set to unity and once with both set to 1.4. The summary requires both repair and edit to pass on each receipt and reports how many designs pass on both receipts together. Each source record is counted once per design.
+
+For the second-window flag comparison, run the following after the bilateral scores have been written. The model receives the original clean test-manifest prompts in enrollment order. The first command reuses the original predictor revision, adapter, configuration and batch size. The second compares 3 mm ruler flags, model flags and explicit program flags with the same six-bit amount encoding and reports exact-plan reuse or a newly executed action. An undecodable model output counts as a failed handoff. Total record length varies with the number of flagged sides.
+
+```bash
+python scripts/predict_frozen_second_window_sleeves.py TEST_MANIFEST NEW_WINDOW CLEAN_500 PINNED_REPO MODEL
+python scripts/compare_second_window_sleeve_record_flags.py DATA NEW_WINDOW MODEL FLAGS
+python scripts/summarize_bilateral_sleeve_records.py FLAGS/scores.csv FLAGS/summary.csv
+```

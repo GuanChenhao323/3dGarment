@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from audit_frozen_native_side_intents import SIDES, interpret
+from audit_frozen_native_side_intents import SIDES, interpret, measure
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
@@ -40,6 +40,7 @@ def run(a):
             inputs=digest(path),
             predictions=digest(raw),
             baseline=digest(a.study / "scores.csv"),
+            fine_ruler=a.fine_ruler,
             script=digest(Path(__file__)),
         ),
     )
@@ -76,11 +77,15 @@ def run(a):
                 raise ValueError("Reference flags changed")
             reference = tuple(float(base[k]) for k in ("left_q", "right_q"))
             case = None
-            for method, mask in (
+            options = [
                 ("ruler", ruler),
                 ("model", inferred_mask),
                 ("source_flags", item["mask"]),
-            ):
+            ]
+            if a.fine_ruler:
+                fine = "".join(str(measure(geom, side, roles)[0]) for side in SIDES)
+                options.append(("fine_ruler", fine))
+            for method, mask in options:
                 qs = encode_reading(mask, ratios, bounds, 6) if mask else None
                 replayed = qs == reference
                 if method == "ruler" and not replayed:
@@ -128,4 +133,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "study", "model", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--fine-ruler", action="store_true")
     run(p.parse_args())

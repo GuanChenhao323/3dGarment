@@ -14,7 +14,9 @@ def summarize(rows):
         if key in methods[r["method"]]:
             raise ValueError("Duplicate receipt")
         methods[r["method"]][key] = r
-    controls = methods["declared"]
+    controls = methods.get("declared") or methods.get("source_flags")
+    if not controls:
+        raise ValueError("Missing declared or native-flag reference")
     ranks = sorted({n for n, arm in controls})
     expected = {(n, arm) for n in ranks for arm in ("plain", "full")}
     if ranks != list(range(1, len(ranks) + 1)):
