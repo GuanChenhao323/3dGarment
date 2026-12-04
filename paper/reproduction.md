@@ -1520,3 +1520,23 @@ For the independent follow-up, run `python scripts/register_third_mixed_sleeve_w
 To reproduce the area-likelihood ablation, run `python scripts/test_mixed_export_likelihood.py DATA COHORT GEOMETRY reports/published_gather_differential_area.csv LIKELIHOOD` first with `--first`, then on the cohort. The estimator uses the sixteen earlier development garments only. It compares a point mass at unity to a uniform active-fullness alternative, integrating each of the four native log-area segments with 32 Gauss--Legendre nodes. Its conditional estimate is the most likely fullness on the segments. The pooled and role-specific variants retain half the sample cross-covariance. The executable control requires the original graph-based area threshold, estimated fullness, and native edit score to reproduce before scoring the alternatives. Retained intermediate files contain per-panel areas and candidate measurements, allowing further readout changes without remeshing.
 
 For a same-device optimization comparison, run `python scripts/extract_stemnet_optimization_start.py OPTIMIZED CPU_FORWARD GPU_START`. This reads the initial prediction stored in each original GPU optimization record, verifies the source mesh and sample seed against its CPU baseline, and records the maximum sleeve-factor and threshold differences. Feed GPU_START to the same native grader as OPTIMIZED. CPU_FORWARD remains a separate forward-only baseline. On the nine-design unilateral roster use `grade_neuraltailor_unilateral_actions.py`; on the mixed roster use the `grade` mode of `compare_mixed_stemnet_edits.py`.
+
+### Fixed-budget access to source records
+
+Use the original mesh-based calibration for the fixed-budget policy. Compute priorities before joining them to any source labels or action outcomes. Each receipt is ranked separately. The same sequence of sixteen posterior draws is used across receipts. A fixture constructs the damaged paper from its source, but only candidate drafting and the two requested edits enter the priority calculation.
+
+```bash
+python scripts/rank_mixed_sleeve_queries.py DATA COHORT LIKELIHOOD reports/published_gather_differential_area.csv PRIORITIES
+python scripts/score_mixed_sleeve_query_budget.py PRIORITIES/priorities.csv LIKELIHOOD/scores.csv QUERY_ACTIONS/scores.csv BUDGET.csv
+```
+
+At zero, one quarter, one half and full coverage the scorer records actual bytes, successful repairs followed by successful edits, how many default failures were corrected, and the intersection of successes across both receipts. Fractional budgets are rounded down. The uniform comparison is its exact expectation under sampling without replacement. Class-risk ranks by the posterior probability of getting either side wrong; request-risk ranks by the frequency of failing either operation and then the mean maximum geometric discrepancy capped at 30 mm. Missing observations lead both lists.
+
+For the single-factor calibration check use the same sixteen development garments as in the original area decomposition. Run `diagnose_unilateral_area_ratios.py` with the original inputs, a fresh output directory and `--include-cut-paper`. Its expanded scalar table is also provided. The native replay verifies each original deformation and discretization number before estimating the new distribution.
+
+```bash
+python scripts/test_mixed_sleeve_area_reference.py DATA COHORT LIKELIHOOD reports/published_gather_differential_area.csv reports/published_gather_cut_paper_area.csv PAPER_CALIBRATION_ACTIONS
+python scripts/audit_mixed_sleeve_input_drapes.py DATA COHORT LIKELIHOOD AVATAR RECEIVED_DRAPE_CONTACT
+```
+
+To enroll the forty-six subsequent garments, run `register_third_mixed_sleeve_window.py FREEZE DATA FIRST SECOND OFFICIAL_SPLIT FOURTH --after-third THIRD`. It reads candidate positions 577 through 960 in the frozen ordering, verifies the three predecessors and official split, and retains all independently adjustable designs.
