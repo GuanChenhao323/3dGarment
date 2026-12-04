@@ -10,8 +10,6 @@ from tempfile import TemporaryDirectory
 
 from adaptive_sleeve_handoff import arcs, width
 from archived_sleeve_ratio import bounds
-from probe_program_cap_ambiguity import canonical
-from transfer_archived_sleeve_cells import ratio
 from edit_matched_cap_intents import read
 from edit_saved_sleeve_request import repair
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
@@ -19,11 +17,13 @@ from grade_frozen_sleeve_profiles import decode, predictor
 from infer_shared_construction_factors import oriented_lengths
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from probe_program_cap_ambiguity import canonical
 from register_paired_sleeve_bodies import load_yaml
 from semantic_sleeve_edit import emphasize, pack_class
 from sleeve_source_seam_measurements import calibrated_class
 from test_selective_sleeve_edit import score_cut
 from test_shared_sleeve_reach_families import save
+from transfer_archived_sleeve_cells import ratio
 from transfer_sleeve_witnesses import cap_edges
 
 from sewable.core.pattern import load_garmentcode
@@ -32,14 +32,26 @@ from sewable.gen.schema import geometry_text
 
 def roster(a):
     meta = read(a.study / "registration.json")
-    if (
+    if "parent" in meta:
+        protocol_path = a.study / "protocol.json"
+        protocol = read(protocol_path)
+        if (
+            digest(protocol_path) != meta["protocol"]
+            or protocol["parent"] != meta["parent"]
+            or meta["parent"] != digest(a.study.parent / "registration.json")
+            or len(meta["cases"]) != 12
+            or len(meta["published_plain"]) != 12
+        ):
+            raise ValueError("Unexpected external test roster")
+    elif (
         meta["start_after"] != 2699
         or len(meta["cases"]) != 41
         or len(meta["published_plain"]) != 159
     ):
         raise ValueError("Unexpected declared-window roster")
     for n, (g, p) in enumerate(
-        zip(meta["cases"], meta["published_plain"][:41], strict=True), 1
+        zip(meta["cases"], meta["published_plain"][: len(meta["cases"])], strict=True),
+        1,
     ):
         yield n, "gather", g, 1.0
         yield n, "plain", p, g["truth"]
@@ -61,7 +73,7 @@ def prepare(a):
     a.out.mkdir(exist_ok=True, parents=True)
     registry = list(roster(a))
     wanted = {c["gid"].split("__")[-1] for _, _, c, _ in registry}
-    if len(wanted) != 82:
+    if len(wanted) != len(registry):
         raise ValueError("Repeated design")
     overlap = set()
     sha = hashlib.sha256()

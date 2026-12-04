@@ -1,0 +1,11 @@
+sample,method,baseline,ranks,gains,losses,net_pp,paired_low_pp,paired_high_pp,comparable_symbols,identical_symbols
+all,model,received_ruler,41,2,13,-6.707317073170732,-10.975609756097562,-2.4390243902439024,0,0
+all,model_upper,received_ruler,41,2,0,1.2195121951219512,0.0,3.048780487804878,0,0
+all,archived_class,model_upper,41,49,0,29.878048780487802,24.390243902439025,35.36585365853659,0,0
+all,bit_model_upper,bit_received_ratio,41,0,0,0.0,0.0,0.0,164,162
+all,bit_model_upper,bit_midrange,41,18,0,10.975609756097562,7.317073170731707,14.634146341463413,164,126
+confirmation,model,received_ruler,33,2,9,-5.303030303030303,-9.848484848484848,-0.7575757575757576,0,0
+confirmation,model_upper,received_ruler,33,2,0,1.5151515151515151,0.0,3.787878787878788,0,0
+confirmation,archived_class,model_upper,33,38,0,28.78787878787879,22.727272727272727,34.84848484848485,0,0
+confirmation,bit_model_upper,bit_received_ratio,33,0,0,0.0,0.0,0.0,132,130
+confirmation,bit_model_upper,bit_midrange,33,14,0,10.606060606060606,6.8181818181818175,15.151515151515152,132,100
