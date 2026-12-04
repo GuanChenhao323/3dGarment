@@ -127,10 +127,10 @@ def observed_lines(tmp, folder, sid, actual, fractions, segmented):
     )
 
 
-def panel_registration(mesh, surface):
-    panel = mesh.panels[PANEL]
+def panel_registration(mesh, surface, name=PANEL):
+    panel = mesh.panels[name]
     ids = [
-        mesh.verts_loc_glob[PANEL, i]
+        mesh.verts_loc_glob[name, i]
         if i < panel.n_stitches
         else panel.glob_offset + i - panel.n_stitches
         for i in range(len(panel.panel_vertices))
