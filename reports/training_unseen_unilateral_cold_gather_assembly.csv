@@ -1,3 +1,4 @@
 step,method,completed,clean,static,solver_self,solver_body,cloth_pairs,avatar_pairs,inside_vertices,valid_pair,cap_mm,hem_mm
 repair,source,1,0,1,82,0,84,0,0,0,,
 repair,unchanged,1,0,1,31,0,32,0,0,0,,
+repair,received_ruler,1,1,1,0,0,0,0,0,0,,

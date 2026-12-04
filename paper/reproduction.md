@@ -1335,3 +1335,7 @@ For the published side audit, run `audit_frozen_native_side_intents.py VALIDATIO
 For the one-gather prior, run `read_published_gather_side_from_render.py TRAIN DATA VALIDATION/clean EDITS PHOTO` and `rank_unilateral_sleeve_evidence.py VALIDATION EDITS WEIGHTS GEOMETRY_TRAIN RANKED`. Both read the original enrollment and action bank. Use `summarize_published_unilateral_damage.py EDITS/damage_action_bank.csv SUMMARY.csv RESULTS...` for per-orientation and per-design outcomes.
 
 Summarize the 42 missing-plain length cases with `summarize_missing_plain_reach.py LENGTHS/all.csv SUMMARY.csv`. To audit the archived draped surfaces of the 16 unilateral source garments, use `read_published_gather_side_from_drape.py VALIDATION/clean DATA EDITS OUTPUT`; pass `--first` in a separate output folder to exercise the first registered case.
+
+For strict local material correspondence, append `--panels WHOLE_SURFACES` to the draped-side command and use a new output folder. Each sleeve contributes a front and back panel, and all four must register. Compare the prior readouts with `apply_archived_unilateral_controls.py BANK GEOMETRY_SCORES RANKED_ARMS OUT.csv`. The assignment of the gathered side is available to the action library only through the method's selected mask.
+
+Use `plot_published_unilateral_edits.py AUDIT/scores.csv GEOMETRY/scores.csv RANKED/arms.csv FIGURE.pdf EDITS/local_results.csv GEOMETRY/local_results.csv RANKED/scores.csv PANEL_DRAPES/scores.csv` to reproduce the design-wise comparison.
