@@ -9,12 +9,12 @@ from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from register_paired_sleeve_bodies import load_yaml
 from scipy.optimize import brentq, minimize_scalar
-from shapely.geometry import Polygon
 from sleeve_curve_witness import MARKS, arc_length
 from test_published_sleeves_frozen_v2 import roster
 from test_shared_sleeve_reach_families import save
 from test_sleeve_curve_witness import front_caps, set_caps
 
+from sewable.core.geometry import polygon_self_intersections, signed_area
 from sewable.core.pattern import load_garmentcode
 
 
@@ -42,8 +42,8 @@ def other_root(c, chord):
 
 def simple(p):
     points = [e.point(t) for e in p.edges for t in np.linspace(0, 1, 65)[:-1]]
-    poly = Polygon(points)
-    return poly.is_valid and poly.area > 0
+    poly = np.asarray(points)
+    return abs(signed_area(poly)) > 0 and not polygon_self_intersections(poly)
 
 
 def run(a):
