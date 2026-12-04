@@ -1,0 +1,14 @@
+{
+  "cold": "11a2f5b52a4570662818d048070e4e0e493390234f5ca98e26339a67a989d383",
+  "config": "ae43f1ad95747da2a09243e41b7efe8b51d1bdce33a4fa2e875c1a9840d0ba75",
+  "source": "bfbb441bf73a9d894870d4db79e1cd3d92257f798547d3d1702bf0ddbcd4342f",
+  "release_rest": "e5569da8633fc34d3977aecf1ed28ee9f18542f0673d43922c24f151a9a851e5",
+  "release_pose": "2fa6399660ebe596e37699714611f67c1066a56c9359395c77270951c1e73aab",
+  "native_vertices": 20549,
+  "welded_release_vertices": 20549,
+  "unique_matches": 20549,
+  "max_rest_mm": 7.64265650694437e-05,
+  "min_second_mm": 0.18191746877130655,
+  "orientation_match": true,
+  "verified": true
+}
