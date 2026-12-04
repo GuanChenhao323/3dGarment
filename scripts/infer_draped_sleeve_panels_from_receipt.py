@@ -11,6 +11,7 @@ from diagnose_native_gather_drape import simulation_settings
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from match_draped_boundary_openings import transfer
+from match_draped_export_components import transfer_parts, welded
 from material_face_correspondence import reference_labels
 from prepare_recovered_drapes import record_json
 from rank_sleeve_repairs_by_material_area import NAMES, mesh_at
@@ -81,10 +82,18 @@ def evaluate(a, n, item, tmp):
     openings = {}
     for label, doc in (("received", case.incoming), ("source", case.source)):
         mesh = mesh_at(doc, tmp, sid, scale)
-        if a.openings and label == "received":
+        if (a.openings or a.export_components) and label == "received":
             vs, fs, labels = template_labels(mesh)
-            extra, ns, nt = transfer(vs, fs, labels, v, f)
-            openings = {"template_loops": ns, "drape_loops": nt}
+            if a.export_components:
+                w, fw = welded(v, f)
+                extra, ns, nt = transfer(vs, fs, labels, w, fw)
+                extra = {"welded_" + name: x for name, x in extra.items()}
+                pieces, openings = transfer_parts(mesh, vs, fs, labels, v, f, fw)
+                extra.update(pieces)
+                openings["duplicates"] = len(v) - len(w)
+            else:
+                extra, ns, nt = transfer(vs, fs, labels, v, f)
+            openings.update(template_loops=ns, drape_loops=nt)
             for name, pred in extra.items():
                 values[name] = {
                     k: float(areas[pred == j].sum()) for j, k in enumerate(KEYS)
@@ -134,10 +143,15 @@ def run(a):
             network=digest(a.network / "measurements.csv"),
             library=digest(a.calibrated / "scores.csv"),
             script=digest(Path(__file__)),
+            export_components=digest(
+                Path(__file__).with_name("match_draped_export_components.py")
+            )
+            if a.export_components
+            else None,
             openings=digest(
                 Path(__file__).with_name("match_draped_boundary_openings.py")
             )
-            if a.openings
+            if a.openings or a.export_components
             else None,
         ),
     )
@@ -160,4 +174,5 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--first", action="store_true")
     p.add_argument("--openings", action="store_true")
+    p.add_argument("--export-components", action="store_true")
     run(p.parse_args())
