@@ -10,6 +10,7 @@ from decode_sleeve_curve_branches import branch
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from read_cap_hem_geodesics import decide, measure
 from register_paired_sleeve_bodies import load_yaml
 from scipy.integrate import quad
 from test_equal_mark_cap_branches import independent_length, other_root, simple
@@ -71,7 +72,8 @@ def evaluate(a, n, c, w):
     }
     if any(v is None for v in changes.values()):
         return {**row, "reason": "missing_second_root"}
-    alt = load_garmentcode(set_caps(doc, orig, roles, changes))
+    alternate = set_caps(doc, orig, roles, changes)
+    alt = load_garmentcode(alternate)
     if any(
         not simple(candidate.panels[ref[0]])
         for candidate in (orig, alt)
@@ -108,12 +110,14 @@ def evaluate(a, n, c, w):
     mesh = BoxMesh(str(w / sp.name), resolution(f.parent))
     mesh.load()
     surface = release_surface(f, sid)
+    patches = {}
     for panel, key in ((FRONT, "front"), (BACK, "back")):
         faces, hits, _, xyz, archive = panel_registration(mesh, surface, name=panel)
         patch, missing = registered_patch(faces, hits, xyz, archive)
         if patch is None:
             row[key + "_missing"] = missing
             continue
+        patches[panel] = patch
         row[key + "_faces"] = len(faces)
         row[key + "_drape_mm2"] = area(patch, faces)
         native = mesh.panels[panel]
@@ -126,6 +130,20 @@ def evaluate(a, n, c, w):
         if "back_drape_mm2" in row:
             reading = row["front_drape_mm2"] * back / row["back_drape_mm2"]
             row.update(calibrated_mm2=reading, calibrated_guess=choose(reading, ao, aa))
+    if a.tapes:
+        other = w / "alternate"
+        other.mkdir()
+        alternate["pattern"]["panel_order"] = doc["pattern"]["panel_order"]
+        record_json(other / sp.name, alternate)
+        altmesh = BoxMesh(str(other / sp.name), resolution(f.parent))
+        altmesh.load()
+        row.update(
+            decide(
+                measure(doc, mesh, arm),
+                measure(alternate, altmesh, arm),
+                measure(doc, mesh, arm, patches),
+            )
+        )
     return row
 
 
@@ -138,6 +156,7 @@ def run(a):
             "code": digest(Path(__file__)),
             "panel": FRONT,
             "control_panel": BACK,
+            "tapes": a.tapes,
         },
     )
     rows = []
@@ -162,4 +181,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "study", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--tapes", action="store_true")
     run(p.parse_args())

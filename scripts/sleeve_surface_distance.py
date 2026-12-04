@@ -40,9 +40,10 @@ def distance(xyz, faces, edges, fraction, station_coords=None):
     points = list(xyz)
     triangles = faces.tolist()
     coords = xyz if station_coords is None else station_coords
+    fractions = np.broadcast_to(fraction, (2,))
     tips = [
-        insert_station(points, triangles, *station_on_edge(coords, e, fraction))
-        for e in edges
+        insert_station(points, triangles, *station_on_edge(coords, e, f))
+        for e, f in zip(edges, fractions, strict=True)
     ]
     pts = np.asarray(points, dtype=float)
     if pts.shape[1] == 2:

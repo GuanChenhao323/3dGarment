@@ -9,6 +9,7 @@ from edit_matched_cap_intents import read
 from identify_equal_length_caps_from_surface import BACK, FRONT, choose, cut_area
 from inspect_matched_cap_drape_contacts import intersections
 from localize_sleeve_damage import digest
+from read_cap_hem_geodesics import decide, measure
 from register_paired_sleeve_bodies import load_yaml
 from test_released_sleeve_area import area
 from test_shared_sleeve_reach_families import save
@@ -18,7 +19,7 @@ from trace_draped_seams import read_obj
 from sewable.core.pattern import load_garmentcode
 
 
-def panel_faces(mesh, name):
+def panel_ids(mesh, name):
     p = mesh.panels[name]
     ids = np.array(
         [
@@ -28,7 +29,11 @@ def panel_faces(mesh, name):
             for i in range(len(p.panel_vertices))
         ]
     )
-    return ids[np.asarray(p.panel_faces)]
+    return ids
+
+
+def panel_faces(mesh, name):
+    return panel_ids(mesh, name)[np.asarray(mesh.panels[name].panel_faces)]
 
 
 def observe(path, mesh, xyz, faces, base, other, back_area):
@@ -95,9 +100,28 @@ def run(a):
         raise ValueError("Back sleeve was changed")
     rows = []
     meshes = {}
+    tapes = {}
+    flat = {}
+    if a.tapes:
+        source_run = Path(read(a.drapes / "source/0/drape.json")["final_mesh"])
+        body = source_run.with_name(
+            source_run.name.replace("_sim.obj", "_body_measurements.yaml")
+        )
+        arm = 10 * load_yaml(body)["body"]["arm_length"]
+
+    def collect(path, mesh, chart):
+        if a.tapes:
+            final = Path(read(path / "drape.json")["final_mesh"])
+            pos, _ = read_obj(final)
+            patches = {k: pos[panel_ids(mesh, k)] for k in (FRONT, BACK)}
+            measured = measure(read(specs[chart]), mesh, arm, patches)
+            tapes[len(rows) - 1] = measured
+
     for name, spec in specs.items():
         mesh = BoxMesh(str(spec), resolution)
         mesh.load()
+        if a.tapes:
+            flat[name] = measure(read(spec), mesh, arm)
         cold = a.drapes / name
         for start in (0, 1):
             path = cold / str(start)
@@ -122,6 +146,7 @@ def run(a):
                     **observe(path, mesh, xyz, faces, *front, back[0]),
                 )
             )
+            collect(path, mesh, name)
             if name == "source" and start == 0:
                 meshes["source"] = (mesh, xyz, faces)
     if a.restarts:
@@ -154,6 +179,9 @@ def run(a):
                     **observe(path, *meshes["source"], *front, back[0]),
                 )
             )
+            collect(path, meshes["source"][0], "source")
+    for i, measured in tapes.items():
+        rows[i].update(decide(flat["source"], flat["alternative"], measured))
     with TemporaryDirectory(dir=a.output.parent) as td:
         p = Path(td) / "scores.csv"
         save(p, rows)
@@ -165,4 +193,5 @@ if __name__ == "__main__":
     p.add_argument("drapes", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--restarts", type=Path)
+    p.add_argument("--tapes", action="store_true")
     run(p.parse_args())
