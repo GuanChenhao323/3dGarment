@@ -1,0 +1,2 @@
+rank,source,changed,method,step,mask,paper_pass,paper_sleeve_mm,cut,reference,valid_reference,valid_candidate,valid_pair,left_cap_mm,right_cap_mm
+309,01,left,receipt_model,repair,11,0,45.98597177347201,63ff5ad1a071003df693fb04ef224b956bb84d8d34328a4b0ba4c74284e31497,b8d24de16b24b30ead56ce5c50079dc2bc7c460d28f7147004cebb6b0105c7cf,1,1,1,9.969171273834966,6.431508589782205
