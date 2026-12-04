@@ -35,14 +35,33 @@ def roster(a):
     if "parent" in meta:
         protocol_path = a.study / "protocol.json"
         protocol = read(protocol_path)
+        counts = (len(meta["cases"]), len(meta["published_plain"]))
+        exhausted = (
+            "training_sha256" in protocol
+            and meta["screened"] == meta["test_candidates"]
+            and all(0 < n <= 12 for n in counts)
+            and (meta["counts"].get("gather", 0), meta["counts"].get("plain", 0))
+            == counts
+        )
         if (
             digest(protocol_path) != meta["protocol"]
             or protocol["parent"] != meta["parent"]
             or meta["parent"] != digest(a.study.parent / "registration.json")
-            or len(meta["cases"]) != 12
-            or len(meta["published_plain"]) != 12
+            or (counts != (12, 12) and not exhausted)
         ):
             raise ValueError("Unexpected external test roster")
+        if exhausted:
+            for i in range(max(counts)):
+                if i < counts[0]:
+                    yield i + 1, "gather", meta["cases"][i], 1.0
+                if i < counts[1]:
+                    yield (
+                        i + 1,
+                        "plain",
+                        meta["published_plain"][i],
+                        meta["cases"][i % counts[0]]["truth"],
+                    )
+            return
     elif (
         meta["start_after"] != 2699
         or len(meta["cases"]) != 41

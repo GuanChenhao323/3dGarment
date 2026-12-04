@@ -25,7 +25,11 @@ def run(a):
         bit = r["training_design_overlap"]
         if bit not in ("1", "0") or exposure.setdefault((n, h), bit) != bit:
             raise ValueError("Exposure varies across conditions or methods")
-    expected = {(n, h) for n in range(1, a.pairs + 1) for h in roles}
+    counts = {
+        "plain": a.plain_count if a.plain_count is not None else a.pairs,
+        "gather": a.pairs,
+    }
+    expected = {(n, h) for h in roles for n in range(1, counts[h] + 1)}
     if set(exposure) != expected or any(
         (n, h, c, m) not in results for n, h in expected for c in conds for m in methods
     ):
@@ -106,5 +110,10 @@ if __name__ == "__main__":
     for k in ("strict", "ease", "archive", "summary", "paired"):
         p.add_argument(k, type=Path)
     p.add_argument("--pairs", type=int, required=True)
+    p.add_argument(
+        "--plain-count",
+        type=int,
+        help="Actual number of plain designs if the registered pool was exhausted",
+    )
     p.add_argument("--expected-unseen", type=int, required=True)
     run(p.parse_args())
