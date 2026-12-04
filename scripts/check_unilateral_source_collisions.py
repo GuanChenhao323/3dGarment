@@ -29,10 +29,18 @@ def replace_side(source, donor, side):
     return mixed
 
 
-def geometry(doc):
+def geometry(doc, placement=True):
     return geometry_text(
-        load_garmentcode(doc), stitch_lengths=True, include_placement=True
+        load_garmentcode(doc), stitch_lengths=True, include_placement=placement
     )
+
+
+def without_placements(doc):
+    d = deepcopy(ordered(doc))
+    for panel in d["pattern"]["panels"].values():
+        panel.pop("rotation", None)
+        panel.pop("translation", None)
+    return d
 
 
 def run(a):
@@ -81,6 +89,35 @@ def run(a):
                         geometry(ordered(from_plain)) == geometry(ordered(from_gather))
                     ),
                 )
+            if a.audit_placements:
+                checks["same_flat_native_sorted"] = (
+                    int(
+                        without_placements(from_plain)
+                        == without_placements(from_gather)
+                    )
+                    if ok
+                    else None
+                )
+                checks["same_flat_geometry_sorted"] = (
+                    int(
+                        geometry(ordered(from_plain), False)
+                        == geometry(ordered(from_gather), False)
+                    )
+                    if ok
+                    else None
+                )
+                checks["different_sleeve_placements"] = (
+                    sum(
+                        any(
+                            from_plain["pattern"]["panels"][k].get(field)
+                            != from_gather["pattern"]["panels"][k].get(field)
+                            for field in ("translation", "rotation")
+                        )
+                        for k in NAMES
+                    )
+                    if ok
+                    else None
+                )
             for stage, distance in bounds.items():
                 rows.append(
                     dict(
@@ -104,4 +141,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("dataset", "study", "frozen", "output"):
         p.add_argument(key, type=Path)
+    p.add_argument("--audit-placements", action="store_true")
     run(p.parse_args())

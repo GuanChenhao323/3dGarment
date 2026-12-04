@@ -1,0 +1,5 @@
+step,method,completed,clean,static,solver_self,solver_body,cloth_pairs,avatar_pairs,inside_vertices,valid_pair,cap_mm,hem_mm
+repair,source,1,1,1,0,0,0,0,0,1,3.344825584649316e-14,4.2715915694395295e-14
+repair,original,1,0,1,6,0,8,0,0,0,,
+repair,midpoint,1,1,1,0,0,0,0,0,1,5.7014273118721395,5.023462461902517
+repair,rounded_mm,1,1,1,0,0,0,0,0,1,5.211112593970583,4.689348531190766
