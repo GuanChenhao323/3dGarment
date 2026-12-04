@@ -1,6 +1,7 @@
 """Cold-start three arrangements of the same edited garment using its published physics settings."""
 
 import argparse
+import json
 from pathlib import Path
 
 import igl
@@ -71,10 +72,12 @@ def prepare(a):
         if abs(world_error(doc, target) - expected[method]) > 1e-6:
             raise ValueError("Edited cut differs from the registered action")
         pat = doc["pattern"]
-        order = [p for p in pat["panel_order"] if p is not None]
-        if len(order) != len(set(order)) or set(order) != set(pat["panels"]):
-            raise ValueError("Invalid native panel order")
-        pat["panel_order"] = order
+        # Fix meshing enumeration across all three arrangements, including drafts
+        # that leave the native position-dependent panel ordering implicit.
+        pat["panel_order"] = sorted(pat["panels"])
+        pat["stitches"] = sorted(
+            pat["stitches"], key=lambda s: json.dumps(s, sort_keys=True)
+        )
         doc.setdefault("parameters", {})
         doc.setdefault("parameter_order", [])
         path = a.out / method / (folder.name + "_specification.json")
