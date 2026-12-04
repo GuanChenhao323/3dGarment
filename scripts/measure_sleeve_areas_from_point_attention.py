@@ -1,7 +1,6 @@
 """Read sleeve areas from NeuralTailor point attention and same-sample reference labels."""
 
 import argparse
-from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,45 +12,12 @@ from diagnose_native_gather_drape import simulation_settings
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
-from rank_sleeve_repairs_by_material_area import NAMES, mesh_at
-from scipy.spatial import cKDTree
+from rank_sleeve_repairs_by_material_area import mesh_at
 from test_neuraltailor_cap_drapes import WEIGHTS, model
 from test_published_single_gather_edits import atomic_table
-from test_transverse_sleeve_tape import panel_registration
+from material_face_correspondence import reference_labels
 
 KEYS = ("left_f", "left_b", "right_f", "right_b")
-
-
-def reference_labels(mesh, rest, pose, areas, expected):
-    y, fy = rest
-    z, fz = pose
-    if y.shape != z.shape or not np.array_equal(fy, fz):
-        raise ValueError("Different released material connectivity")
-    face_ids = {tuple(sorted(f)): i for i, f in enumerate(fy)}
-    if len(face_ids) != len(fy):
-        raise ValueError("Duplicate released triangle")
-    surface = (cKDTree(10 * y), 10 * z, face_ids.keys())
-    labels = np.full(len(fy), -1)
-    for j, name in enumerate(NAMES):
-        faces, hits, _, _, _ = panel_registration(mesh, surface, name)
-        owned = set()
-        for face in faces:
-            candidates = {
-                face_ids[k]
-                for ids in product(*(hits[i] for i in face))
-                if (k := tuple(sorted(ids))) in face_ids
-            }
-            if len(candidates) != 1:
-                raise ValueError("Ambiguous material face correspondence")
-            idx = candidates.pop()
-            if idx in owned or labels[idx] != -1:
-                raise ValueError("Overlapping material face")
-            owned.add(idx)
-        selected = np.asarray(sorted(owned), dtype=int)
-        labels[selected] = j
-        if not np.isclose(areas[selected].sum(), expected[j], rtol=1e-8, atol=1e-4):
-            raise ValueError("Reference area differs from registered source")
-    return labels
 
 
 @torch.no_grad()
