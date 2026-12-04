@@ -1,0 +1,13 @@
+mode,method,mesh,avatar_pairs,cloth_faces,cloth_faces_by_panel,oriented_closed,inside_vertices,deepest_mm,inside_by_label,completed,solver_count,inside_in_start,inside_new
+corrected_start,source,551a70b15b2756435b45a8381f31686a1f72d8264a26addedc31240bfc5c0f86,0,0,{},1,0,0,{},,,,
+cold,published_target,0c68b1ffbdcd720c4b97e02cc03b230bfdab2cd12489bb80023937c43c5cf652,40,13,"{""skirt_front"": 5, ""sl_left_cuff_f"": 4, ""sl_right_cuff_f"": 4}",1,6,3.85872065567199,"{""skirt_front"": 2, ""sl_left_cuff_f"": 2, ""sl_right_cuff_f"": 2}",1,16,,
+cold,received_five,48c46660f5f0b740e90096e2a162e724b8bd2c213c4a634604c599d3e430b639,12,4,"{""sl_left_cuff_f"": 2, ""sl_right_cuff_f"": 2}",1,2,0.2505067664080372,"{""sl_left_cuff_f"": 1, ""sl_right_cuff_f"": 1}",1,6,,
+cold,received_prediction,f39b7a5cb53903bf71113d1cfa5e0b64a1779691be3b14ebce28e271af41caee,10,4,"{""sl_left_cuff_f"": 2, ""sl_right_cuff_f"": 2}",1,2,0.19049491162763668,"{""sl_left_cuff_f"": 1, ""sl_right_cuff_f"": 1}",1,6,,
+cold,archived_five,6f57cd049b1eb115f89fc90903172501de48388c11215625b7877c99e6562744,11,4,"{""sl_left_cuff_f"": 2, ""sl_right_cuff_f"": 2}",1,2,0.25300832048324806,"{""sl_left_cuff_f"": 1, ""sl_right_cuff_f"": 1}",1,6,,
+cold,archived_prediction,2bd81213bde1a1cdd73b6efa09b6803eb91e858aeeda378edae1979b144b3f54,26,12,"{""left_sleeve_b"": 3, ""left_sleeve_f"": 3, ""seam_or_mixed"": 2, ""sl_left_cuff_f"": 2, ""sl_right_cuff_f"": 2}",1,3,0.7469121864173566,"{""sl_left_cuff_f"": 1, ""sl_right_cuff_f"": 1, ""stitch_21"": 1}",1,14,,
+cold,archived_training_rule,ae85a90715307e4a081a86c3368bf5acbf6094d6710d02388494fbe7c5fdd53a,210,54,"{""left_sleeve_f"": 10, ""right_sleeve_b"": 2, ""right_sleeve_f"": 12, ""sl_left_cuff_f"": 16, ""sl_right_cuff_f"": 14}",1,8,2.159410350290033,"{""left_sleeve_f"": 2, ""right_sleeve_f"": 2, ""sl_left_cuff_f"": 2, ""sl_right_cuff_f"": 2}",1,53,,
+cold,archived_given,515f8cd8454de2143be0c47c0487fd6c36ab3fc64ab0de8af8aca65d066f5c98,10,4,"{""sl_left_cuff_f"": 2, ""sl_right_cuff_f"": 2}",1,2,0.12651436776729139,"{""sl_left_cuff_f"": 1, ""sl_right_cuff_f"": 1}",1,6,,
+warm,source,3909c8f11ed77211681a7355e59be588d1645414eb8e233c599a78ac83cc4e6c,0,0,{},1,0,0,{},1,0,0,0
+warm,published_target,ae404e970f8cc9f3746d4545af94ed4f33e41dcc60df8506e737fbe1017f5a91,0,0,{},1,0,0,{},1,0,0,0
+warm,received_five,27b529c4878372d82873dad823400a4c62560ef4c4eb3153d8f9bf04bf584772,0,0,{},1,0,0,{},1,0,0,0
+warm,archived_five,ef776ac170b6a84c62d751acf87748e42430a67b22417ed90c5b1db02502cde0,0,0,{},1,0,0,{},1,0,0,0

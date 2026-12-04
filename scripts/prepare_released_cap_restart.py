@@ -19,7 +19,7 @@ def oriented(faces):
     return faces[np.lexsort((faces[:, 2], faces[:, 1], faces[:, 0]))]
 
 
-def prepare(data, roster, drapes, out):
+def prepare(data, roster, drapes, out, *, remesh_body=None):
     protocol = read(drapes / "protocol.json")
     registry = roster / "registration.json"
     if digest(registry) != protocol["registry"]:
@@ -54,17 +54,51 @@ def prepare(data, roster, drapes, out):
         raise ValueError("Native mesh lost connectivity")
     dist, ids = cKDTree(native).query(a[keep], k=2)
     nearest = ids[:, 0]
-    if (
-        len(keep) != len(native)
-        or len(set(nearest)) != len(native)
-        or dist[:, 0].max() * 10 > 0.01
-        or dist[:, 1].min() * 10 <= 0.01
-    ):
-        raise ValueError("Rest positions do not determine a unique map within 0.01 mm")
-    if not np.array_equal(oriented(nearest[inverse[af]]), oriented(faces)):
-        raise ValueError("Oriented material triangulations differ")
-    dest = np.empty_like(native)
-    dest[nearest] = b[keep]
+    unique = (
+        len(keep) == len(native) == len(set(nearest))
+        and dist[:, 0].max() * 10 <= 0.01
+        and dist[:, 1].min() * 10 > 0.01
+    )
+    matched = unique and np.array_equal(
+        oriented(nearest[inverse.ravel()[af]]), oriented(faces)
+    )
+    details = {}
+    if matched:
+        dest = np.empty_like(native)
+        dest[nearest] = b[keep]
+    elif remesh_body is None:
+        raise ValueError(
+            "Rest positions and oriented faces do not determine an exact map within 0.01 mm"
+        )
+    else:
+        from audit_published_hem_body_contacts import inspect, native_avatar
+        from prepare_recovered_drapes import record_json
+        from transfer_retriangulated_material_patch import transfer
+
+        dest, stats = transfer(a[keep], inverse.ravel()[af], b[keep], native, faces)
+        if digest(remesh_body) != protocol["body"]:
+            raise ValueError("Different avatar")
+        avatar, bf, ok = native_avatar(remesh_body)
+        if not ok:
+            raise ValueError("Oriented avatar required")
+        for tag, x, f in (
+            ("published", b[keep], inverse.ravel()[af]),
+            ("transferred", dest, faces),
+        ):
+            checks, _ = inspect(x, f, ["cloth"] * len(x), avatar, bf, ok)
+            stats[tag + "_avatar_pairs"] = checks["avatar_pairs"]
+            stats[tag + "_inside_vertices"] = checks["inside_vertices"]
+            stats[tag + "_cloth_pairs"] = intersections(x, f)["triangle_pairs"]
+        details["material_transfer"] = stats
+        record_json(out.parent / "material_transfer.json", stats)
+        if any(
+            stats[t + "_" + k]
+            for t in ("published", "transferred")
+            for k in ("avatar_pairs", "inside_vertices", "cloth_pairs")
+        ):
+            raise ValueError(
+                "Published or transferred initial geometry contains intersections"
+            )
     cross = intersections(dest, faces)["triangle_pairs"]
     if cross:
         raise ValueError("Expected a collision-free published starting mesh")
@@ -89,6 +123,7 @@ def prepare(data, roster, drapes, out):
         "release_pose": digest(rpose),
         "native_rest": digest(box),
         "native_pose": digest(pose),
+        **details,
     }
     if out.exists():
         raise FileExistsError(out)

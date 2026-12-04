@@ -50,15 +50,18 @@ def run(a):
         raise ValueError("Cannot register native layout")
     common = a.out / "released"
     if not common.exists():
-        prepare(a.data, a.roster, drapes, common)
+        prepare(
+            a.data,
+            a.roster,
+            drapes,
+            common,
+            remesh_body=a.body if a.allow_retriangulation else None,
+        )
     (pose,) = common.glob("*_sim.obj")
     (chart,) = common.glob("*_specification.json")
     (box,) = common.glob("*_boxmesh.obj")
     stamp = read(common / "metrics.json")
-    if (
-        digest(pose) != stamp["restart_mesh"]
-        or stamp["published_contacts"] != 0
-    ):
+    if digest(pose) != stamp["restart_mesh"] or stamp["published_contacts"] != 0:
         raise ValueError("Changed released initial state")
     for name, folder in (
         ("source", "release"),
@@ -102,4 +105,5 @@ if __name__ == "__main__":
         "out",
     ):
         p.add_argument(k, type=Path)
+    p.add_argument("--allow-retriangulation", action="store_true")
     run(p.parse_args())
