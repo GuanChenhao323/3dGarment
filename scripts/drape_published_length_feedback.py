@@ -51,11 +51,23 @@ def run(a):
         == targets["registry"]
     ):
         raise ValueError("Unmatched garment registries")
-    n = study["rank"]
+    n = study["rank"] + int(a.next_in_roster)
+    if not 1 <= n <= len(ro["cases"]):
+        raise ValueError("No next design in the registered order")
     c = ro["cases"][n - 1]
     d = a.dataset.joinpath(*c["gid"].split("__"))
     sid = d.name
-    arm = 10 * load_yaml(d / (sid + "_body_measurements.yaml"))["body"]["arm_length"]
+    measurements_file = d / (sid + "_body_measurements.yaml")
+    if a.next_in_roster:
+        previous = ro["cases"][study["rank"] - 1]["gid"]
+        ref_dir = a.dataset.joinpath(*previous.split("__"))
+        ref_file = ref_dir / (ref_dir.name + "_body_measurements.yaml")
+        if (
+            d.parent.name != "default_body"
+            or load_yaml(ref_file)["body"] != load_yaml(measurements_file)["body"]
+        ):
+            raise ValueError("The next garment requires a different avatar")
+    arm = 10 * load_yaml(measurements_file)["body"]["arm_length"]
     tp = root / "targets" / f"gather{n}.json"
     if not any(
         r["history"] == "gather" and r["rank"] == n and r["target"] == digest(tp)
@@ -122,6 +134,15 @@ def run(a):
         {
             "registry": study["registry"],
             "rank": n,
+            **(
+                {
+                    "selection": "next gathered design in the same registered order, no drape prescreen",
+                    "selected_after_rank": study["rank"],
+                    "body_measurements": digest(measurements_file),
+                }
+                if a.next_in_roster
+                else {}
+            ),
             "source_selection": digest(a.drapes / "protocol.json"),
             "target": digest(tp),
             "desired_reach_mm": want,
@@ -181,5 +202,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "roster", "generation", "drapes", "system", "texture", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--next-in-roster",
+        action="store_true",
+        help="Run the immediately following gathered design without screening its drape",
+    )
     p.add_argument("--prepare-only", action="store_true")
     run(p.parse_args())
