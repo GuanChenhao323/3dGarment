@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import identify_unfolded_sleeve_cap as unfold
 import numpy as np
 from edit_matched_cap_intents import read
 from identify_equal_length_caps_from_surface import BACK, FRONT, choose, cut_area
@@ -101,6 +102,8 @@ def run(a):
     rows = []
     meshes = {}
     tapes = {}
+    templates = {}
+    mapped = {}
     flat = {}
     if a.tapes:
         source_run = Path(read(a.drapes / "source/0/drape.json")["final_mesh"])
@@ -110,16 +113,22 @@ def run(a):
         arm = 10 * load_yaml(body)["body"]["arm_length"]
 
     def collect(path, mesh, chart):
-        if a.tapes:
+        if a.tapes or a.unfold:
             final = Path(read(path / "drape.json")["final_mesh"])
             pos, _ = read_obj(final)
             patches = {k: pos[panel_ids(mesh, k)] for k in (FRONT, BACK)}
-            measured = measure(read(specs[chart]), mesh, arm, patches)
-            tapes[len(rows) - 1] = measured
+            if a.tapes:
+                tapes[len(rows) - 1] = measure(read(specs[chart]), mesh, arm, patches)
+            if a.unfold:
+                mapped[len(rows) - 1] = unfold.observation(
+                    read(specs[chart]), mesh, patches
+                )
 
     for name, spec in specs.items():
         mesh = BoxMesh(str(spec), resolution)
         mesh.load()
+        if a.unfold:
+            templates[name] = unfold.template(read(spec), mesh)
         if a.tapes:
             flat[name] = measure(read(spec), mesh, arm)
         cold = a.drapes / name
@@ -180,6 +189,10 @@ def run(a):
                 )
             )
             collect(path, meshes["source"][0], "source")
+    for i, value in mapped.items():
+        rows[i].update(
+            unfold.decide(templates["source"], templates["alternative"], value)
+        )
     for i, measured in tapes.items():
         rows[i].update(decide(flat["source"], flat["alternative"], measured))
     with TemporaryDirectory(dir=a.output.parent) as td:
@@ -194,4 +207,5 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--restarts", type=Path)
     p.add_argument("--tapes", action="store_true")
+    p.add_argument("--unfold", action="store_true")
     run(p.parse_args())

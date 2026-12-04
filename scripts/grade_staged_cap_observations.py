@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import identify_unfolded_sleeve_cap as unfold
 import numpy as np
 from audit_published_hem_body_contacts import inspect, native_avatar
 from edit_matched_cap_intents import read
@@ -39,6 +40,7 @@ def run(a):
         )["body"]["arm_length"]
     )
     flat = {}
+    templates = {}
     for name in ("source", "alternative"):
         (sp,) = (a.drapes / name).glob("*_specification.json")
         if digest(sp) != meta["cuts"][name]:
@@ -47,6 +49,8 @@ def run(a):
         mesh.load()
         doc = read(sp)
         flat[name] = measure(doc, mesh, arm)
+        if a.unfold:
+            templates[name] = unfold.template(doc, mesh)
         if name == "source":
             refmesh = mesh
             refdoc = doc
@@ -88,6 +92,14 @@ def run(a):
         tape = decide(
             flat["source"], flat["alternative"], measure(refdoc, refmesh, arm, patch)
         )
+        if a.unfold:
+            tape.update(
+                unfold.decide(
+                    templates["source"],
+                    templates["alternative"],
+                    unfold.observation(refdoc, refmesh, patch),
+                )
+            )
         curves[method] = {k: v[idx] for k, idx in tracks.items()}
         rows.append(
             dict(
@@ -114,4 +126,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("drapes", "stages", "body", "output"):
         p.add_argument(k, type=Path)
+    p.add_argument("--unfold", action="store_true")
     run(p.parse_args())

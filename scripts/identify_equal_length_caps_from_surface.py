@@ -5,6 +5,7 @@ import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import identify_unfolded_sleeve_cap as unfold
 import numpy as np
 from decode_sleeve_curve_branches import branch
 from edit_matched_cap_intents import read
@@ -130,20 +131,29 @@ def evaluate(a, n, c, w):
         if "back_drape_mm2" in row:
             reading = row["front_drape_mm2"] * back / row["back_drape_mm2"]
             row.update(calibrated_mm2=reading, calibrated_guess=choose(reading, ao, aa))
-    if a.tapes:
+    if a.tapes or a.unfold:
         other = w / "alternate"
         other.mkdir()
         alternate["pattern"]["panel_order"] = doc["pattern"]["panel_order"]
         record_json(other / sp.name, alternate)
         altmesh = BoxMesh(str(other / sp.name), resolution(f.parent))
         altmesh.load()
-        row.update(
-            decide(
-                measure(doc, mesh, arm),
-                measure(alternate, altmesh, arm),
-                measure(doc, mesh, arm, patches),
+        if a.unfold:
+            row.update(
+                unfold.decide(
+                    unfold.template(doc, mesh),
+                    unfold.template(alternate, altmesh),
+                    unfold.observation(doc, mesh, patches),
+                )
             )
-        )
+        if a.tapes:
+            row.update(
+                decide(
+                    measure(doc, mesh, arm),
+                    measure(alternate, altmesh, arm),
+                    measure(doc, mesh, arm, patches),
+                )
+            )
     return row
 
 
@@ -157,6 +167,7 @@ def run(a):
             "panel": FRONT,
             "control_panel": BACK,
             "tapes": a.tapes,
+            "unfold": a.unfold,
         },
     )
     rows = []
@@ -182,4 +193,5 @@ if __name__ == "__main__":
     for k in ("data", "study", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--tapes", action="store_true")
+    p.add_argument("--unfold", action="store_true")
     run(p.parse_args())
