@@ -1,0 +1,7 @@
+variant,history,designs,unchanged_pass,unchanged_unsupported,received_pass,received_unsupported,repair_pass,repair_unsupported,edit_pass,edit_unsupported,joint,joint_fail_null_fails,joint_fail_null_passes,joint_pass_null_fails,joint_loss_vs_whole,joint_gain_vs_whole,unchanged_sleeve_fail,unchanged_other_fail,unchanged_cap_fail,unchanged_lost_join,repair_sleeve_fail,repair_other_fail,repair_cap_fail,repair_lost_join
+whole,both,82,49,4,5,4,49,4,66,4,49,32,1,1,0,0,26,8,2,0,26,8,5,0
+whole,gather,41,24,0,3,0,24,0,41,0,24,16,1,1,0,0,16,5,2,0,16,5,4,0
+whole,plain,41,25,4,2,4,25,4,25,4,25,16,0,0,0,0,10,3,0,0,10,3,1,0
+sleeves,both,82,51,4,5,4,52,4,63,4,52,30,0,1,0,3,26,0,2,3,26,0,4,3
+sleeves,gather,41,24,0,3,0,25,0,36,0,25,16,0,1,0,1,16,0,2,3,16,0,4,3
+sleeves,plain,41,27,4,2,4,27,4,27,4,27,14,0,0,0,2,10,0,0,0,10,0,0,0

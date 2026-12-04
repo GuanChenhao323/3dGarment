@@ -1365,3 +1365,5 @@ On the registered ranks 641–768 block, seventeen designs qualified. With the u
 ### 2026-12-04　袖山意图的保存时机与三维袖口验证
 
 82 款来源设计、164 次交接的冻结生成器评分已齐。在几何损坏之前保存类别和缝长比，使替换稿修复及编辑同时通过从 0 款变为 49 款。独立的 22 个体型配对检验了袖口记录随臂长换算的效果。七份袖长装配全部静止，另一样本的弱抽褶三维重复未形成有效比较。逐项假设、方法、对照、失败原因、结果文件与决定见 [12 月 4 日研究日报](daily/2026-12-04.md)。
+
+09:10 补充。同批原参数重制在 33 个修复与编辑失败中也失败 32 个。将几何干预限制到四袖片，整件通过 52/82。见 [替换实验逐款评分](published_sleeve_substitution_drift.csv) 与 [分组统计](published_sleeve_substitution_drift_summary.csv)。
