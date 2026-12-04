@@ -80,6 +80,17 @@ def evaluate(priorities, likelihood, queries):
                         for j in range(hits, min(available, k) + 1)
                         if 0 <= k - j <= total - available
                     ) / comb(total, k)
+                # Condition on observed packet sizes only for retrospective comparison.
+                # The ranking itself has no access to the source packet.
+                size_groups = {}
+                for n in ranks:
+                    size_groups.setdefault(int(queries[n, arm]["bytes"]), set()).add(n)
+                matched_bytes = sum(
+                    len(asked & group)
+                    * sum(source[n] - base[n] for n in group)
+                    / len(group)
+                    for group in size_groups.values()
+                )
                 result[arm] = dict(
                     method=method,
                     arm=arm,
@@ -92,9 +103,13 @@ def evaluate(priorities, likelihood, queries):
                     harmed=sum(source[n] < base[n] for n in asked),
                     missed_failures=sum(not base[n] for n in set(ranks) - asked),
                     uniform_expected=sum(base.values()) + k / total * sum(gains),
-                    missing_first_expected=sum(base.values()) + missing_first_gain(
-                        [bool(int(priorities[n, arm]["missing"])) for n in ranks], gains, k
+                    missing_first_expected=sum(base.values())
+                    + missing_first_gain(
+                        [bool(int(priorities[n, arm]["missing"])) for n in ranks],
+                        gains,
+                        k,
                     ),
+                    matched_packet_sizes_expected=sum(base.values()) + matched_bytes,
                     best_possible=sum(base.values())
                     + sum(sorted(gains, reverse=True)[:k]),
                     descriptive_uniform_tail=tail,
