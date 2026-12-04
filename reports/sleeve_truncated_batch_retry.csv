@@ -1,0 +1,9 @@
+id,rank,history,condition,budget,characters,full_json,prefix_of_long,same_output,front,back,upper
+q036,10,gather,intact,4096,10085,0,1,0,invalid,invalid,
+q036,10,gather,intact,8192,10829,1,1,0,ease,ease,1.038
+q037,10,gather,substituted,4096,10132,0,1,0,invalid,invalid,
+q037,10,gather,substituted,8192,10829,1,1,0,seam_equal,seam_equal,1.0
+q038,10,plain,intact,4096,4206,1,1,1,seam_equal,seam_equal,1.0
+q038,10,plain,intact,8192,4206,1,1,1,seam_equal,seam_equal,1.0
+q039,10,plain,substituted,4096,3316,1,1,1,ease,ease,1.038
+q039,10,plain,substituted,8192,3316,1,1,1,ease,ease,1.038
