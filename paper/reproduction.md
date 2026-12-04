@@ -1433,3 +1433,25 @@ For the point-attention comparison, use the same NeuralTailor environment, origi
 python scripts/measure_sleeve_areas_from_point_attention.py UPSTREAM DATA TEST_ENROLLMENT NETWORK CALIBRATED ATTENTION
 python scripts/grade_neuraltailor_unilateral_actions.py DATA TEST_ENROLLMENT CALIBRATED ATTENTION ATTENTION_ACTIONS
 ```
+
+The mixed-receipt receiver can also run with both current fullness values absent from the shared template. The test below stages the receipt, body, stripped template, seed identifier and binary source record for a fresh process. It compares each output against the measured-current arm scored above and audits successful file opens. Use a new output directory.
+
+```bash
+python scripts/test_binary_sleeve_receiver.py DATA NEW_WINDOW FINE_RULER_SCORES.csv SHARED_DATA_ROOT EXPERIMENT_ROOT MEASURED_CHECK --measured-scores HIDDEN_CURRENT/scores.csv
+```
+
+To test whether a source record preserves a later left-sleeve length edit, generate the independent source, target, subsequent edit and corrupted receipt directly with the native drafting engine. The source record precedes both the length edit and the corruption. The test compares restoring the archive, keeping the receipt, giving the exact current program, and applying the same source record with the updated or stale sleeve length. Each result includes the registered paper checks and the maximum translation error among panel origins.
+
+```bash
+python scripts/test_sleeve_record_after_length_edit.py DATA NEW_WINDOW LENGTH_COMPOSITION --first
+python scripts/test_sleeve_record_after_length_edit.py DATA NEW_WINDOW LENGTH_COMPOSITION
+```
+
+The full-mesh baseline assigns each draped triangle's centroid to the nearest triangle of the labeled rest template, then integrates the areas and reuses the registered candidates and downstream action test. The extended cold solve is restricted to the paper-correct edited candidate on garment 309 that reached the original stopping horizon in motion. It verifies the initial mesh against the original solve before reporting the additional frames.
+
+```bash
+python scripts/infer_draped_sleeve_panels_from_receipt.py DATA TEST_ENROLLMENT NETWORK CALIBRATED PROXIMITY
+python scripts/grade_neuraltailor_unilateral_actions.py DATA TEST_ENROLLMENT CALIBRATED PROXIMITY PROXIMITY_ACTIONS
+python scripts/extend_edited_sleeve_settling.py RIGHT_ASSEMBLY SYSTEM BODY TEXTURE EXTENSION
+```
+
