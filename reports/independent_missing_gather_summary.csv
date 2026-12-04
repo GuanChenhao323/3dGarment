@@ -1,0 +1,7 @@
+method,enrolled,registered_cases,unavailable,side_correct,repair,edit,joint,scored_contours,median_repair_mm,gained_vs_absolute,lost_vs_absolute
+received_plain,9,9,0,0,0,0,0,9,123.91577558606387,0,7
+registered,9,9,0,9,9,9,9,9,6.355287432313019e-14,2,0
+archived_contour,9,9,0,9,9,9,9,9,0.45939670506913943,2,0
+draped_panels,9,9,0,9,7,7,7,9,1.565545705280067,0,0
+archived_contour_ratio,9,9,0,9,9,9,9,9,0.45939670506878033,2,0
+draped_panels_ratio,9,9,0,9,3,3,3,9,3.7727136472980956,0,4
