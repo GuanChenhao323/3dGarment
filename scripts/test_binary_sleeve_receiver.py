@@ -61,13 +61,13 @@ def receiver(work, gid, protected):
             hit = re.search(r"= \d+<(/[^>]+)>\s*$", line)
             if hit:
                 opened.add(Path(hit[1]).resolve())
-    for name in ("input.json", "current.yaml", "record.bin", "body.yaml"):
+    for name in ("input.json", "current.yaml", "record.bin"):
         if (work / name).resolve() not in opened:
             raise ValueError("Incomplete trace of receiver reads")
     leaks = [p for p in opened if any(p.is_relative_to(root) for root in protected)]
     if leaks:
         raise ValueError("Receiver opened protected path: " + str(leaks[0]))
-    return len(opened)
+    return len(opened), (work / "body.yaml").resolve() in opened
 
 
 def run(a):
@@ -136,7 +136,16 @@ def run(a):
                     shutil.copyfile(
                         folder / (sid + "_body_measurements.yaml"), work / "body.yaml"
                     )
-                    nfiles = receiver(work, gid, protected)
+                    nfiles, body_read = receiver(work, gid, protected)
+                    plan_q = tuple(float(reference[k]) for k in ("left_q", "right_q"))
+                    expect_body = plan_q != (q, q) or any(
+                        1 < value < hi
+                        for value, (_, hi) in zip(plan_q, action.bounds, strict=True)
+                    )
+                    if body_read != expect_body:
+                        raise ValueError(
+                            "Unexpected body-file access for the planned CAD operation"
+                        )
                     repair = metric(read(work / "outputs/repaired.json"), action.source)
                     edit = metric(read(work / "outputs/edited.json"), action.target)
                     data = dict(
@@ -159,6 +168,7 @@ def run(a):
                             record_bits=reference["record_bits"],
                             wire_bytes=len(packet),
                             opened_paths=nfiles,
+                            body_read=int(body_read),
                             protected_files_opened=0,
                             joint=repair["full"] * edit["full"],
                             **data,

@@ -1399,3 +1399,20 @@ python scripts/predict_frozen_second_window_sleeves.py TEST_MANIFEST NEW_WINDOW 
 python scripts/compare_second_window_sleeve_record_flags.py DATA NEW_WINDOW MODEL FLAGS
 python scripts/summarize_bilateral_sleeve_records.py FLAGS/scores.csv FLAGS/summary.csv
 ```
+
+## Applying a saved sleeve record
+
+The following commands run in the GarmentCode environment used for the native experiments. `source.json` and `received.json` are native garment specifications. The current design file contains the received sleeve settings and their legal ranges. The body file and garment identifier select the body and native draft seed. For this two-sleeve format, both sides must be independently editable.
+
+```bash
+python scripts/apply_sleeve_record.py encode source.json current_design.yaml sleeve.bin
+python scripts/apply_sleeve_record.py apply received.json current_design.yaml sleeve.bin body.yaml GARMENT_ID recovered
+```
+
+The encoder uses the fine original-paper ruler by default. To supply original program or model flags, pass `--flags` followed by the left and right bits, such as `01` for a right gather. The receiver produces `repaired.json` and `edited.json`. Its default edit increases each originally gathered side by 0.05 within the template range. Each record starts with the two side flags, followed by six bits per gathered sleeve in left-to-right order. Each standalone file has zero padding at the low end of its last byte. A plain or unilateral record occupies one byte, and a bilateral record occupies two.
+
+Use the following to rerun the independent receiver audit on Linux with `strace` available. The separate receiver gets a local body file, current template, damaged pattern, garment identifier and binary record. The outer process traces successful file opens and checks for accesses to the protected shared dataset and experiment output roots. It also verifies that each receiver result reproduces the registered native repair and edit scores. The study deletes staged inputs and filesystem traces after each receipt.
+
+```bash
+python scripts/test_binary_sleeve_receiver.py DATA NEW_WINDOW FINE_RULER_SCORES.csv SHARED_DATA_ROOT EXPERIMENT_ROOT BINARY_CHECK
+```
