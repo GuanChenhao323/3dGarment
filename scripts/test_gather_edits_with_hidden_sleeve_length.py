@@ -7,7 +7,7 @@ from pathlib import Path
 from apply_sleeve_record import apply, encode, infer_current, leaves
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import draft_design
-from infer_received_sleeve_length import fit_length
+from infer_received_sleeve_length import fit_length, ruler_length
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from register_paired_sleeve_bodies import load_yaml
@@ -51,14 +51,19 @@ def one(a, n, item):
     for leaf in leaves(stripped):
         del leaf["v"]
     inferred, _ = infer_current(receipt, stripped)
-    blind, info = fit_length(receipt, inferred, body, gid)
+    if a.ruler_only:
+        info = {}
+        methods = [("ruler", ruler_length(receipt, inferred, body))]
+    else:
+        blind, info = fit_length(receipt, inferred, body, gid)
+        methods = [("current", true), ("stale", old), ("fit", blind)]
     oracle = next(
         r
         for r in table(a.placement / f"r{n:03}.csv")
         if r["method"] == "update_origins"
     )
     rows = []
-    for name, v in (("current", true), ("stale", old), ("fit", blind)):
+    for name, v in methods:
         pair = (None, None)
         if v is not None:
             template = deepcopy(inferred)
@@ -127,6 +132,7 @@ def run(a):
         a.out / "protocol.json",
         {
             "study": digest(p),
+            "ruler_only": a.ruler_only,
             "controls": digest(a.placement / "scores.csv"),
             "fit": digest(Path(__file__).with_name("infer_received_sleeve_length.py")),
             "receiver": digest(Path(__file__).with_name("apply_sleeve_record.py")),
@@ -149,4 +155,5 @@ if __name__ == "__main__":
     for key in ("data", "study", "placement", "out"):
         p.add_argument(key, type=Path)
     p.add_argument("--first", action="store_true")
+    p.add_argument("--ruler-only", action="store_true")
     run(p.parse_args())

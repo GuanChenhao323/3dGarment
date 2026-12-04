@@ -4,7 +4,10 @@ from copy import deepcopy
 from itertools import pairwise
 
 import numpy as np
+from archived_sleeve_ratio import joins
 from estimate_cap_fullness_from_surface import draft_design
+from fit_whole_sleeve_opening import opening
+from register_paired_sleeve_bodies import load_yaml
 from replay_native_gather_edits import topology
 from score_repair_geometry import samples
 
@@ -83,3 +86,30 @@ def fit_length(receipt, inferred, body, gid):
         "sampled_plateau_hi": grid[right],
         "fit_rms_mm": distance(z) ** 0.5,
     }
+
+
+def ruler_length(receipt, inferred, body):
+    leaf = inferred["left"]["sleeve"]["length"]
+    if "v" in leaf:
+        raise ValueError("Current length must be absent")
+    lo, hi = leaf["range"]
+    pat = load_garmentcode(receipt, derive_flip=False)
+    _, caps = joins(pat)
+    torso = {t[0] for _, t in caps.values()}
+    arm = 10 * load_yaml(body)["body"]["arm_length"]
+    exact = []
+    constrained = False
+    for (side, _), (s, _) in caps.items():
+        if side != "left":
+            continue
+        reading = opening(pat, s[0], torso, arm)
+        if reading is None:
+            continue
+        if reading["clamped"]:
+            hi = min(hi, reading["fraction"])
+            constrained = True
+        else:
+            exact.append(reading["fraction"])
+    if lo > hi or not (exact or constrained):
+        return None
+    return float(np.clip(np.median(exact) if exact else (lo + hi) / 2, lo, hi))
