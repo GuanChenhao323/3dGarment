@@ -1,0 +1,5 @@
+cohort,method,designs,receipts,correct,joint,both_orientations,correct_stable_1pct,correct_stable_5pct,correct_stable_10pct,wrong_stable_1pct,wrong_stable_5pct,wrong_stable_10pct,abstained
+all,material_drape_free,1,2,2,2,1,2,2,0,0,0,0,0
+all,material_drape_one,1,2,2,2,1,2,2,0,0,0,0,0
+all,material_flat_free,1,2,2,2,1,2,2,0,0,0,0,0
+all,material_flat_one,1,2,2,2,1,2,2,0,0,0,0,0

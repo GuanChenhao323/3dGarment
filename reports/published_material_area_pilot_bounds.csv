@@ -1,0 +1,17 @@
+cohort,method,limit,receipts,empty,multiple,source_retained,source_ruled_out,unique_correct,unique_wrong
+all,material_drape_free,1.01,2,0,0,2,0,2,0
+all,material_drape_free,1.03,2,0,0,2,0,2,0
+all,material_drape_free,1.05,2,0,0,2,0,2,0
+all,material_drape_free,1.1,2,0,2,2,0,0,0
+all,material_drape_one,1.01,2,0,0,2,0,2,0
+all,material_drape_one,1.03,2,0,0,2,0,2,0
+all,material_drape_one,1.05,2,0,0,2,0,2,0
+all,material_drape_one,1.1,2,0,2,2,0,0,0
+all,material_flat_free,1.01,2,0,0,2,0,2,0
+all,material_flat_free,1.03,2,0,0,2,0,2,0
+all,material_flat_free,1.05,2,0,0,2,0,2,0
+all,material_flat_free,1.1,2,0,2,2,0,0,0
+all,material_flat_one,1.01,2,0,0,2,0,2,0
+all,material_flat_one,1.03,2,0,0,2,0,2,0
+all,material_flat_one,1.05,2,0,0,2,0,2,0
+all,material_flat_one,1.1,2,0,2,2,0,0,0
