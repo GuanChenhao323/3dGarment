@@ -100,6 +100,20 @@ def grade(a, n, item, measurement, library, baseline):
     ):
         j = int(ratio[1] > ratio[0])
         plans["network_ruler"] = (j, float(np.clip(ratio[j], *bounds[j])))
+    if "stemnet" in measurement:
+        head = measurement["stemnet"]
+        factors = head["factors"]
+        labels = [None if q == 1.1 else int(q > 1.1) for q in factors]
+        plans.update(stemnet_threshold=(None, None), stemnet_unilateral=(None, None))
+        if all(head["sleeves"]) and np.isfinite(factors).all():
+
+            def action(j):
+                return j, float(np.clip(factors[j], *bounds[j]))
+
+            if sorted(v for v in labels if v is not None) == [0, 1]:
+                plans["stemnet_threshold"] = action(labels.index(1))
+            if abs(factors[0] - factors[1]) > 1e-12:
+                plans["stemnet_unilateral"] = action(int(factors[1] > factors[0]))
     rows = []
     for method, (side, q) in plans.items():
         fixed = edited = None
