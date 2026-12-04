@@ -83,6 +83,15 @@ def prepare(a):
             gid = json.loads(b)["garment_id"].split("__")[-1]
             if gid in wanted:
                 overlap.add(gid)
+    registration = read(a.study / "registration.json")
+    if "parent" in registration:
+        study_protocol = read(a.study / "protocol.json")
+        if "training_sha256" in study_protocol and (
+            overlap or study_protocol["training_sha256"] != sha.hexdigest()
+        ):
+            raise ValueError(
+                "Independent check detected training overlap or changed training records"
+            )
     cases = {}
     queries = []
     for n, h, c, substitute in registry:
