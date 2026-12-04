@@ -1,0 +1,33 @@
+\paragraph{Unknown side states under two substitutions.}
+We next removed the unilateral prior and gave each of the eighteen independent designs two receipts. In one we set both sleeves to unity; in the other we set both to 1.50. We supplied the same original drape for both. Each arm contained eighteen truly plain and eighteen truly gathered sleeves. The paired substitutions tested whether an editor restored a removed gather and removed excess added to a plain sleeve. All eighteen garments belong to the official StEm-Net test split.
+
+\ifdefined\compactMixedTrace
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{mixed_export_edit_trace.pdf}
+\caption{Repair and further editing on individual garments. Columns group garments by the two source declarations. Within each cell the left half corresponds to the fully plain receipt and the right to the receipt with both settings at 1.50. Correctly identifying both sides can still yield too much contour error for the requested edit.}
+\Description{A grid of garment ranks and methods shows the two receipt outcomes per garment. On several garments every area method finds the same wrong side states even with the true face labels.}
+\label{fig:mixed-export-trace}
+\end{figure*}
+\else
+\begin{table*}[t]
+\caption{Side recovery and native editing on the same eighteen garments under two substitutions. Exact counts garments whose two source flags were recovered. False and Miss count erroneous sleeves among returned predictions. Pass counts garments meeting the full repair and subsequent edit criteria. The last column counts distinct garments that passed on both receipts. Graph matching abstained on one garment in each arm; each abstention is a failed garment.}
+\label{tab:mixed-exports}
+\centering\small
+\begin{tabular}{lrrrrrrrrr}\toprule
+ & \multicolumn{4}{c}{Both sides received plain} & \multicolumn{4}{c}{Both sides received at 1.50} & Both receipts\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Evidence and readout & Exact & False & Miss & Pass & Exact & False & Miss & Pass & Pass\\\midrule
+Keep received paper & 5 & 0 & 18 & 5 & 5 & 18 & 0 & 0 & 0\\
+StEm-Net head & 10 & 7 & 2 & 1 & 10 & 7 & 2 & 1 & 1\\
+StEm-Net head, given side flags & 18 & 0 & 0 & 5 & 18 & 0 & 0 & 5 & 5\\
+Export centers, one-to-one & 11 & 0 & 8 & 9 & 10 & 1 & 8 & 8 & 8\\
+Export adjacency and centers & 11 & 0 & 7 & 9 & 11 & 0 & 7 & 9 & 9\\
+Registered material labels & 11 & 0 & 8 & 9 & 11 & 0 & 8 & 9 & 9\\
+Declared sides and amounts & 18 & 0 & 0 & 18 & 18 & 0 & 0 & 18 & 18\\\bottomrule
+\end{tabular}
+\end{table*}
+\fi
+
+\ifdefined\compactMixedTrace Figure~\ref{fig:mixed-export-trace}\else Table~\ref{tab:mixed-exports}\fi\ separates errors in obtaining the areas from errors in using them. On the fully plain receipts the center assignment reproduced every sleeve-face label. When both incoming sleeves were gathered, it misassigned material on one genuinely plain garment, incorrectly classified the right sleeve as gathered, and produced 74.09\,mm of contour error. Constraining the centers by adjacency recovered that garment. On a different garment the graph search reached its limit of 1,024 mappings and abstained. Supplying every true material label still yielded only nine paired passes in both arms: the fixed area tolerance missed eight gathered sleeves across seven garments, and two further garments had the right side states but inaccurate amounts. The forward StEm-Net head passed on one garment in both arms. Even when supplied the correct side flags it passed only the five entirely plain designs.
+
+Two garments explain why the aggregate outcome changes between repair and editing. Garment 8 had a true left factor of 1.006. Leaving it plain differed by only 1.19\,mm after repair, but the selective increase was then omitted and the error grew to 10.52\,mm. Garment 12 had two larger gathers (1.170 and 1.225). Even with correct panel labels, the area threshold left both sleeves plain, causing 110.86\,mm of repair error and 135.50\,mm after the edit. The independent parameter head recovered both flags on this garment and reduced repair error to 4.65\,mm, still outside tolerance.
