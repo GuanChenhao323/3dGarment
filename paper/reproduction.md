@@ -1351,3 +1351,5 @@ For the continuous experiment, run `summarize_missing_gather_area.py SCORES AVAT
 Run `replay_archived_sleeve_packet.py CLEAN DATA EDITS FROZEN_SIDE_SCORES HIDDEN_AMOUNT_SCORES PACKETS` to encode one side bit and either four or eight ruler bits from the original paper. An executable action is credited only when the decoded side and amount reproduce its arguments. The sender may use either the original-paper generator decision or the geometric ruler for the side. The receiver already has the registered template, parameter bounds, and sleeve correspondence.
 
 Freeze a disjoint test cohort with `enroll_independent_unilateral_gathers.py FREEZE DATA ENROLLMENT`. Run `test_independent_missing_gather_area.py FREEZE DATA ENROLLMENT OUT` to replay the registered interventions and both continuous area readouts. A pilot can use `--first` in a separate directory. Count every enrolled garment in coverage, including unavailable actions and surface registrations.
+
+Grade the separate cohort with `summarize_independent_gather_area.py ENROLLMENT OUT SUMMARY.csv`. It requires a coverage entry for every enrolled design and reports unavailable designs in the denominator.
