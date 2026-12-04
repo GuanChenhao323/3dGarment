@@ -22,6 +22,18 @@ def index(rows, method=None):
     return result
 
 
+def missing_first_gain(missing, gains, budget):
+    """Expected gain when uniform selection first exhausts technical abstentions."""
+    improvement = 0.0
+    for unavailable in (True, False):
+        group = [g for g, m in zip(gains, missing, strict=True) if m == unavailable]
+        if group:
+            take = min(len(group), budget)
+            improvement += take * sum(group) / len(group)
+            budget -= take
+    return improvement
+
+
 def evaluate(priorities, likelihood, queries):
     ranks = sorted({n for n, _ in priorities})
     keys = {(n, arm) for n in ranks for arm in ARMS}
@@ -80,6 +92,9 @@ def evaluate(priorities, likelihood, queries):
                     harmed=sum(source[n] < base[n] for n in asked),
                     missed_failures=sum(not base[n] for n in set(ranks) - asked),
                     uniform_expected=sum(base.values()) + k / total * sum(gains),
+                    missing_first_expected=sum(base.values()) + missing_first_gain(
+                        [bool(int(priorities[n, arm]["missing"])) for n in ranks], gains, k
+                    ),
                     best_possible=sum(base.values())
                     + sum(sorted(gains, reverse=True)[:k]),
                     descriptive_uniform_tail=tail,

@@ -1530,7 +1530,7 @@ python scripts/rank_mixed_sleeve_queries.py DATA COHORT LIKELIHOOD reports/publi
 python scripts/score_mixed_sleeve_query_budget.py PRIORITIES/priorities.csv LIKELIHOOD/scores.csv QUERY_ACTIONS/scores.csv BUDGET.csv
 ```
 
-At zero, one quarter, one half and full coverage the scorer records actual bytes, successful repairs followed by successful edits, how many default failures were corrected, and the intersection of successes across both receipts. Fractional budgets are rounded down. The uniform comparison is its exact expectation under sampling without replacement. Class-risk ranks by the posterior probability of getting either side wrong; request-risk ranks by the frequency of failing either operation and then the mean maximum geometric discrepancy capped at 30 mm. Missing observations lead both lists.
+At zero, one quarter, one half and full coverage the scorer records actual bytes, successful repairs followed by successful edits, how many default failures were corrected, and the intersection of successes across both receipts. Fractional budgets are rounded down. The uniform comparison is its exact expectation under sampling without replacement. A second random baseline prioritizes missing observations, then samples uniformly within the returned cases. Class-risk ranks by the posterior probability of getting either side wrong; request-risk ranks by the frequency of failing either operation and then the mean maximum geometric discrepancy capped at 30 mm. Missing observations lead both lists.
 
 For the single-factor calibration check use the same sixteen development garments as in the original area decomposition. Run `diagnose_unilateral_area_ratios.py` with the original inputs, a fresh output directory and `--include-cut-paper`. Its expanded scalar table is also provided. The native replay verifies each original deformation and discretization number before estimating the new distribution.
 
@@ -1540,3 +1540,12 @@ python scripts/audit_mixed_sleeve_input_drapes.py DATA COHORT LIKELIHOOD AVATAR 
 ```
 
 To enroll the forty-six subsequent garments, run `register_third_mixed_sleeve_window.py FREEZE DATA FIRST SECOND OFFICIAL_SPLIT FOURTH --after-third THIRD`. It reads candidate positions 577 through 960 in the frozen ordering, verifies the three predecessors and official split, and retains all independently adjustable designs.
+
+For the contact-clean shared miss, use the nineteen-design cohort, its frozen geometry and query outputs, its input contact audit and the verified native assembly settings used for garment 353. The selection is the earliest enrolled contact-clean garment that failed without triggering the native edit-disagreement query. Both published CAD outcomes must reproduce before any cold simulation starts.
+
+```bash
+python scripts/assemble_missed_mixed_gather.py DATA THIRD GEOMETRY QUERY_ACTIONS RECEIVED_DRAPE_CONTACT NATIVE_REFERENCE SYSTEM AVATAR TEXTURE COLD --prepare-only
+python scripts/assemble_missed_mixed_gather.py DATA THIRD GEOMETRY QUERY_ACTIONS RECEIVED_DRAPE_CONTACT NATIVE_REFERENCE SYSTEM AVATAR TEXTURE COLD
+```
+
+Each distinct cut receives an independent CPU start. Repeated cuts share their cached simulation. Each candidate cap is compared to the reference for that operation only when both assemblies satisfy the same static, solver, self-intersection and avatar-contact checks. The supplied release mesh is used to select the case and is assessed separately from the new native reference.
