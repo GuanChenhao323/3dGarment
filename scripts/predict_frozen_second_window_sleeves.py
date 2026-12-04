@@ -10,6 +10,38 @@ from tempfile import TemporaryDirectory
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from test_mixed_missing_gathers import prepare_actions
+from sewable.core.pattern import load_garmentcode
+from sewable.gen.schema import geometry_text
+
+
+def receipt_rows(a, roster, original):
+    current = (1.0, 1.0) if a.receipt == "plain" else (1.4, 1.4)
+    for item in roster:
+        r = json.loads(original[item["gid"]])
+        case = prepare_actions(a.data, item, received=current)
+
+        def geometry(doc):
+            return geometry_text(
+                load_garmentcode(doc), stitch_lengths=True, include_placement=True
+            )
+
+        old = r["geometry_text"]
+        if geometry(case.source) != old or case.incoming is None:
+            raise ValueError("Registered native input differs")
+        text = geometry(case.incoming)
+        blocks = [
+            b
+            for m in r["messages"]
+            if m["role"] == "user"
+            for b in m["content"]
+            if b.get("type") == "text" and old in b["text"]
+        ]
+        if len(blocks) != 1 or blocks[0]["text"].count(old) != 1:
+            raise ValueError("Ambiguous geometry replacement")
+        blocks[0]["text"] = blocks[0]["text"].replace(old, text)
+        r["geometry_text"] = text
+        yield json.dumps(r, ensure_ascii=False) + "\n"
 
 
 def run(a):
@@ -33,7 +65,10 @@ def run(a):
     records = a.out / "registered_records.jsonl"
     with TemporaryDirectory(dir=a.out) as td:
         tmp = Path(td) / "records"
-        tmp.write_text("".join(by_id.values()))
+        lines = (
+            receipt_rows(a, cohort["roster"], by_id) if a.receipt else by_id.values()
+        )
+        tmp.write_text("".join(lines))
         if records.exists() and digest(tmp) != digest(records):
             raise ValueError("Registered rows changed")
         tmp.replace(records)
@@ -48,6 +83,10 @@ def run(a):
         a.out / "protocol.json",
         dict(
             clean=digest(a.clean / "batch_protocol.json"),
+            receipt=a.receipt or "original",
+            action_library=digest(
+                Path(__file__).with_name("test_mixed_missing_gathers.py")
+            ),
             cohort=digest(a.enrollment / "protocol.json"),
             records=digest(records),
             runner=digest(Path(__file__).with_name("run_chunked_validation.py")),
@@ -84,4 +123,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("test", "enrollment", "clean", "repo", "out"):
         p.add_argument(k, type=Path)
-    run(p.parse_args())
+    p.add_argument("--receipt", choices=("plain", "full"))
+    p.add_argument("--data", type=Path)
+    a = p.parse_args()
+    if a.receipt and not a.data:
+        p.error("--receipt requires --data")
+    run(a)
