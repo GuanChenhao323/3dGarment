@@ -29,6 +29,34 @@ def summarize(a):
     }
     if set(d) != expected or len(d) != len(data):
         raise ValueError("Incomplete matched trial")
+    control = {}
+    if bool(a.whole_control) != bool(a.relative_control):
+        raise ValueError("Provide both template-free control tables")
+    if a.whole_control:
+        for receipt, path, label in (
+            ("whole", a.whole_control, "whole"),
+            ("relative", a.relative_control, "source_model"),
+        ):
+            rows = [
+                r
+                for r in read(path)
+                if r["variant"] == label and r["stage"] in ("repair", "edit")
+            ]
+            lookup = {
+                (int(r["rank"]), r["history"], r["stage"]): int(r["full"]) for r in rows
+            }
+            if len(lookup) != len(rows) or set(lookup) != {
+                (n, h, t)
+                for n in range(1, 42)
+                for h in ("gather", "plain")
+                for t in ("repair", "edit")
+            }:
+                raise ValueError("Incomplete frozen template-free control")
+            for n in ranks:
+                for h in ("gather", "plain"):
+                    control[n, h, receipt] = (
+                        lookup[n, h, "repair"] * lookup[n, h, "edit"]
+                    )
     out = []
     for group, subset in groups.items():
         for v in ("whole", "relative"):
@@ -47,6 +75,12 @@ def summarize(a):
                         "gains_vs_redraw": 0,
                         "losses_vs_redraw": 0,
                     }
+                    if control:
+                        row.update(
+                            template_free_joint=0,
+                            gains_vs_template_free=0,
+                            losses_vs_template_free=0,
+                        )
                     for n in subset:
                         for h in ("gather", "plain"):
                             if hgroup not in (h, "both"):
@@ -56,6 +90,11 @@ def summarize(a):
                             base = int(d[n, h, v, "redraw", "repair"]["full"]) * int(
                                 d[n, h, v, "redraw", "edit"]["full"]
                             )
+                            if control:
+                                simple = control[n, h, v]
+                                row["template_free_joint"] += simple
+                                row["gains_vs_template_free"] += int(full > simple)
+                                row["losses_vs_template_free"] += int(full < simple)
                             row["designs"] += 1
                             row["both_supported"] += int(
                                 r["status"] == e["status"] == "scored"
@@ -74,4 +113,6 @@ if __name__ == "__main__":
     p.add_argument("input", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--whole-control", type=Path)
+    p.add_argument("--relative-control", type=Path)
     summarize(p.parse_args())

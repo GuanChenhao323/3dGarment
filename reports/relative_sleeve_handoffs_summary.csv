@@ -1,0 +1,10 @@
+history,method,designs,null_pass,input_pass,class_correct_on_supported,both_supported,repair,edit,joint,gain_vs_received_ruler,loss_vs_received_ruler,gain_vs_whole_archive,loss_vs_whole_archive
+both,received_ruler,82,78,6,5,78,6,0,0,0,0,0,49
+both,source_ruler,82,78,6,76,78,76,75,75,75,0,27,1
+both,source_model,82,78,6,78,78,77,77,77,77,0,28,0
+plain,received_ruler,41,37,3,0,37,3,0,0,0,0,0,25
+plain,source_ruler,41,37,3,35,37,35,34,34,34,0,10,1
+plain,source_model,41,37,3,37,37,36,36,36,36,0,11,0
+gather,received_ruler,41,41,3,5,41,3,0,0,0,0,0,24
+gather,source_ruler,41,41,3,41,41,41,41,41,41,0,17,0
+gather,source_model,41,41,3,41,41,41,41,41,41,0,17,0
