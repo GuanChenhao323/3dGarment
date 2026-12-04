@@ -57,7 +57,7 @@ def run(a):
     stamp = read(common / "metrics.json")
     if (
         digest(pose) != stamp["restart_mesh"]
-        or stamp["published_contacts"]["triangle_pairs"] != 0
+        or stamp["published_contacts"] != 0
     ):
         raise ValueError("Changed released initial state")
     for name, folder in (
