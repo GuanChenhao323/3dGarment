@@ -1416,3 +1416,20 @@ Use the following to rerun the independent receiver audit on Linux with `strace`
 ```bash
 python scripts/test_binary_sleeve_receiver.py DATA NEW_WINDOW FINE_RULER_SCORES.csv SHARED_DATA_ROOT EXPERIMENT_ROOT BINARY_CHECK
 ```
+
+For the matched observation-time comparison, run the original predictor on the two actual receipts, holding the archived image, prompt format, adapter and batch size fixed. Use separate output directories for each arm. The input builder verifies the original serialization and retains the original text of an unchanged non-sleeve panel when its reserialization differs.
+
+```bash
+python scripts/predict_frozen_second_window_sleeves.py TEST_MANIFEST NEW_WINDOW CLEAN_500 PINNED_REPO PLAIN --receipt plain --data DATA
+python scripts/predict_frozen_second_window_sleeves.py TEST_MANIFEST NEW_WINDOW CLEAN_500 PINNED_REPO FULL --receipt full --data DATA
+python scripts/grade_second_window_receipt_intents.py NEW_WINDOW MODEL PLAIN FULL DECISIONS
+python scripts/summarize_second_window_receipt_changes.py DECISIONS/scores.csv DECISIONS/sleeves.csv DECISIONS/sensitivity.csv
+python scripts/test_sleeve_records_without_current_settings.py DATA NEW_WINDOW FINE_RULER_SCORES.csv HIDDEN_CURRENT
+```
+
+For the point-attention comparison, use the same NeuralTailor environment, original nine test designs and archived network run as above. The new readouts integrate the released shape network's panel attention and its maximum-weight assignments over exactly the original 2,000 sampled points. The whole triangulated mesh supplies total surface area. The third sample-based readout uses reference labels for those points. All receive the same executable edit test.
+
+```bash
+python scripts/measure_sleeve_areas_from_point_attention.py UPSTREAM DATA TEST_ENROLLMENT NETWORK CALIBRATED ATTENTION
+python scripts/grade_neuraltailor_unilateral_actions.py DATA TEST_ENROLLMENT CALIBRATED ATTENTION ATTENTION_ACTIONS
+```
