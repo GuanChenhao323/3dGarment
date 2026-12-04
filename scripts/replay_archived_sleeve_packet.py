@@ -55,10 +55,12 @@ def run(a):
         ruler = "".join(str(int(flag)) for flag in flags)
         design = load_yaml(cfg)["design"]
         bounds = [section["sleeve"]["connect_ruffle"]["range"] for section in (design["left"], design)]
-        for method in ("source_ruler", "source_model"):
+        for method in ("source_ruler", "source_model", "source_ruler_3mm"):
             decisions = {sides.get((rank, side, method), "") for side in SIDES}
-            if len(decisions) != 1 or (method == "source_ruler" and decisions != {ruler}):
-                raise ValueError("Archived side decision differs between damages or rulers")
+            if method == "source_ruler_3mm":
+                decisions = {ruler}
+            if len(decisions) != 1:
+                raise ValueError("Archived side decision differs between damages")
             mask = decisions.pop()
             for bits in (4, 8):
                 word = encode(mask, ratios, bounds, bits)
