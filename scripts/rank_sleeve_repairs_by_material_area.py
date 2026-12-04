@@ -48,7 +48,7 @@ def flat_areas(mesh):
     )
 
 
-def observe(mesh, folder, hashes):
+def observe(mesh, folder, hashes, panel_measure=None):
     sid = folder.name
     rest, pose = (folder / (sid + suffix) for suffix in ("_boxmesh.ply", "_sim.ply"))
     if digest(rest) != hashes["box"] or digest(pose) != hashes["pose"]:
@@ -58,6 +58,7 @@ def observe(mesh, folder, hashes):
     if not np.array_equal(fy, fz) or y.shape != z.shape:
         raise ValueError("Different material topology")
     surface = (cKDTree(10 * y), 10 * z, {tuple(sorted(face)) for face in fy})
+    measures = []
     draped = []
     for name in NAMES:
         faces, hits, _, final, archive = panel_registration(mesh, surface, name)
@@ -65,7 +66,12 @@ def observe(mesh, folder, hashes):
         if patch is None:
             raise ValueError("Previously matched sleeve patch failed: " + reason)
         draped.append(area(patch, faces))
-    return {"drape": np.array(draped), "flat": flat_areas(mesh)}
+        if panel_measure is not None:
+            measures.append(panel_measure(patch, faces))
+    result = {"drape": np.array(draped), "flat": flat_areas(mesh)}
+    if panel_measure is not None:
+        result["panel_measure"] = np.array(measures)
+    return result
 
 
 def case(a, tmp, n, gid, example, decisions, cases, hashes):
