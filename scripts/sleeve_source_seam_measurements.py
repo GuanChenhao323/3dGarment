@@ -5,7 +5,7 @@ import math
 from archived_sleeve_ratio import joins
 
 
-def features(pat):
+def features(pat, side=None):
     main = list(joins(pat)[1].values())
     caps = {s[0] for s, _ in main}
     torso = {t[0] for _, t in main}
@@ -21,6 +21,13 @@ def features(pat):
         or any(len({r[j] for r in all_pairs}) != len(all_pairs) for j in (0, 1))
     ):
         raise ValueError("Unsupported segmented correspondence")
+    if side is not None:
+        if side not in ("left", "right"):
+            raise ValueError("Unknown sleeve side")
+        main = [(s, t) for s, t in main if s[0].startswith(side + "_")]
+        all_pairs = [(s, t) for s, t in all_pairs if s[0].startswith(side + "_")]
+        if len(main) != 2:
+            raise ValueError("Expected front and back joins on each sleeve")
     for label, rows in [("primary", main), ("full", all_pairs)]:
         lengths = [(pat.edge(s).length(), pat.edge(t).length()) for s, t in rows]
         for step in (0.0, 0.1, 1.0):
@@ -28,7 +35,7 @@ def features(pat):
             def read_length(x, step=step):
                 return math.floor(x / step + 0.5) if step else x
 
-            delta = sum(read_length(s) - read_length(t) for s, t in lengths) / 4
+            delta = sum(read_length(s) - read_length(t) for s, t in lengths) / len(main)
             if step:
                 delta *= step
             yield {
@@ -39,12 +46,12 @@ def features(pat):
             }
 
 
-def calibrated_class(pattern, step):
+def calibrated_class(pattern, step, side=None):
     # Thresholds frozen on the original 24-design development group.
     threshold = {0.1: 0.05, 1.0: 1.0}[step]
     value = next(
         row["mean_excess_mm"]
-        for row in features(pattern)
+        for row in features(pattern, side)
         if row["measure"] == "full" and row["round_mm"] == step
     )
     return value > threshold
