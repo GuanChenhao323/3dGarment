@@ -1455,3 +1455,11 @@ python scripts/grade_neuraltailor_unilateral_actions.py DATA TEST_ENROLLMENT CAL
 python scripts/extend_edited_sleeve_settling.py RIGHT_ASSEMBLY SYSTEM BODY TEXTURE EXTENSION
 ```
 
+The placed-pattern experiment uses the published sleeve-length intervention above and additionally scores the maximum world-space boundary displacement across five samples on every edge. Reproduce the development cold start using the first enrolled design and the edited cut. The three runs share panel and stitch enumeration, physics settings, mean avatar and solver. A cap distance is reported only if reference and candidate settle and pass both contact audits. The standalone receiver exposes the placement update with `--update-panel-origins`. It can be combined with `--measure-current`.
+
+```bash
+python scripts/test_native_sleeve_placement_deltas.py DATA NEW_WINDOW INITIAL_PLACEMENT
+python scripts/test_sleeve_receiver_initial_placement.py DATA NEW_WINDOW INITIAL_PLACEMENT SHARED_DATA_ROOT EXPERIMENT_ROOT PLACEMENT_RECEIVER
+python scripts/drape_native_sleeve_placement_deltas.py DATA NEW_WINDOW INITIAL_PLACEMENT RIGHT_ASSEMBLY SYSTEM BODY TEXTURE PLACEMENT_COLD --prepare-only
+python scripts/drape_native_sleeve_placement_deltas.py DATA NEW_WINDOW INITIAL_PLACEMENT RIGHT_ASSEMBLY SYSTEM BODY TEXTURE PLACEMENT_COLD
+```
