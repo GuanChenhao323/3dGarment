@@ -70,13 +70,13 @@ def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1., ski
     return draft_design(gid, source, design)
 
 
-def draft_design(gid, source, design):
+def draft_design(gid, source, design, *, body_file=None):
     """Execute an explicit parameter dictionary with the registered per-design seed."""
     sid = gid.split("__")[-1]
     seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
     np.random.seed(seed)
     random.seed(seed)
-    body = BodyParameters(str(source / (sid + "_body_measurements.yaml")))
+    body = BodyParameters(str(body_file if body_file is not None else source / (sid + "_body_measurements.yaml")))
     return _plain(MetaGarment(sid, body, design).assembly().spec)
 
 

@@ -23,7 +23,7 @@ from sewable.core.pattern import load_garmentcode
 from sewable.gen.schema import geometry_text
 
 
-def observed(doc):
+def observed(doc, *, fine=False):
     obj = json.loads(
         geometry_text(
             load_garmentcode(doc), stitch_lengths=True, include_placement=True
@@ -36,7 +36,8 @@ def observed(doc):
     for s in SIDES:
         arcs = [lens[joins[s, h]] for h in ("f", "b")]
         ratios.append(sum(a for a, b in arcs) / sum(b for a, b in arcs))
-        flags.append(measure(obj, s, joins)[1] > 3)
+        fine_flag, excess_mm = measure(obj, s, joins)
+        flags.append(bool(fine_flag) if fine else excess_mm > 3)
     return ratios, flags
 
 

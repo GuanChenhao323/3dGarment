@@ -1,0 +1,55 @@
+"""Binary record of the original gather state of two independently editable sleeves."""
+
+from math import isfinite
+
+LEVELS = 63
+
+
+def maxima(bounds):
+    if len(bounds) != 2 or any(
+        not (isfinite(lo) and isfinite(hi) and lo <= 1 < hi) for lo, hi in bounds
+    ):
+        raise ValueError("Expected left and right fullness ranges containing unity")
+    return [hi for lo, hi in bounds]
+
+
+def pack_sleeves(mask, ratios, bounds):
+    """Write two flags, six bits per active side, then zero padding to a byte."""
+    if mask not in ("00", "01", "10", "11") or len(ratios) != 2:
+        raise ValueError("Expected two sleeve settings")
+    payload = int(mask, 2)
+    width = 2
+    for active, ratio, hi in zip(mask, ratios, maxima(bounds), strict=True):
+        if not isfinite(ratio) or ratio <= 0:
+            raise ValueError("Invalid sleeve length ratio")
+        if active == "1":
+            tick = max(1, round((min(hi, max(1.0, ratio)) - 1.0) / (hi - 1.0) * LEVELS))
+            payload = (payload << 6) | tick
+            width += 6
+    pad = (-width) % 8
+    return (payload << pad).to_bytes((width + pad) // 8, "big")
+
+
+def unpack_sleeves(packet, bounds):
+    """Read the canonical byte representation using the shared template bounds."""
+    highs = maxima(bounds)
+    if not packet:
+        raise ValueError("Empty sleeve record")
+    mask = f"{packet[0] >> 6:02b}"
+    width = 2 + 6 * mask.count("1")
+    pad = (-width) % 8
+    value = int.from_bytes(packet, "big")
+    if 8 * len(packet) != width + pad or value & ((1 << pad) - 1):
+        raise ValueError("Invalid record size or padding")
+    remaining = width - 2
+    values = []
+    for active, hi in zip(mask, highs, strict=True):
+        if active == "0":
+            values.append(1.0)
+        else:
+            remaining -= 6
+            tick = (value >> (remaining + pad)) & LEVELS
+            if tick == 0:
+                raise ValueError("Active sleeve has zero code")
+            values.append(1.0 + tick * (hi - 1.0) / LEVELS)
+    return tuple(values)
