@@ -8,7 +8,7 @@ from rank_sleeve_repairs_by_material_area import NAMES
 from test_transverse_sleeve_tape import panel_registration
 
 
-def reference_labels(mesh, rest, pose, areas, expected):
+def reference_labels(mesh, rest, pose, areas, expected=None):
     y, fy = rest
     z, fz = pose
     if y.shape != z.shape or not np.array_equal(fy, fz):
@@ -35,6 +35,8 @@ def reference_labels(mesh, rest, pose, areas, expected):
             owned.add(idx)
         selected = np.asarray(sorted(owned), dtype=int)
         labels[selected] = j
-        if not np.isclose(areas[selected].sum(), expected[j], rtol=1e-8, atol=1e-4):
+        if expected is not None and not np.isclose(
+            areas[selected].sum(), expected[j], rtol=1e-8, atol=1e-4
+        ):
             raise ValueError("Reference area differs from registered source")
     return labels
