@@ -15,6 +15,46 @@ from sewable.core.pattern import load_garmentcode
 from sewable.gen.schema import geometry_text
 
 
+def keep_unedited_panels(archived, source, received):
+    """Carry archived serialization forward only for panels untouched by the substitution."""
+
+    def panels(text):
+        token = '"panels":['
+        start = text.index(token) + len(token)
+        decoder = json.JSONDecoder()
+        entries = []
+        while text[start] != "]":
+            obj, end = decoder.raw_decode(text, start)
+            entries.append((obj["name"], start, end))
+            if text[end] == "]":
+                break
+            if text[end] != ",":
+                raise ValueError("Invalid serialized panel list")
+            start = end + 1
+        return entries
+
+    if archived == source:
+        return received
+    ref = source
+    for a, b, c in reversed(
+        list(zip(panels(archived), panels(source), panels(received), strict=True))
+    ):
+        if len({a[0], b[0], c[0]}) != 1:
+            raise ValueError("Inconsistent panel order")
+        old = archived[a[1] : a[2]]
+        native = source[b[1] : b[2]]
+        if old != native:
+            if "_sleeve_" in a[0] or received[c[1] : c[2]] != native:
+                raise ValueError(
+                    "Archived discrepancy touches an edited or sleeve panel"
+                )
+            ref = ref[: b[1]] + old + ref[b[2] :]
+            received = received[: c[1]] + old + received[c[2] :]
+    if ref != archived:
+        raise ValueError("Archived source differs outside an unchanged panel")
+    return received
+
+
 def receipt_rows(a, roster, original):
     current = (1.0, 1.0) if a.receipt == "plain" else (1.4, 1.4)
     for item in roster:
@@ -27,9 +67,9 @@ def receipt_rows(a, roster, original):
             )
 
         old = r["geometry_text"]
-        if geometry(case.source) != old or case.incoming is None:
+        if case.incoming is None:
             raise ValueError("Registered native input differs")
-        text = geometry(case.incoming)
+        text = keep_unedited_panels(old, geometry(case.source), geometry(case.incoming))
         blocks = [
             b
             for m in r["messages"]
