@@ -1,0 +1,11 @@
+subset,method,designs,receipts,available_designs,class_correct,both_directions_joint,gains,losses,margin_median_mm,margin_over_2mm
+all,paper,21,42,19,16,8,0,0,,
+all,placement,21,42,19,38,19,11,0,0.9643432370814424,4
+diagnostic_four,paper,4,8,2,2,1,0,0,,
+diagnostic_four,placement,4,8,2,4,2,1,0,8.383246383799936,1
+remaining,paper,17,34,17,14,7,0,0,,
+remaining,placement,17,34,17,34,17,10,0,0.9318894115809201,3
+gather,paper,9,18,8,16,8,0,0,,
+gather,placement,9,18,8,16,8,0,0,1.9015372148468082,4
+plain,paper,12,24,11,0,0,0,0,,
+plain,placement,12,24,11,22,11,11,0,0.8125257575295842,0

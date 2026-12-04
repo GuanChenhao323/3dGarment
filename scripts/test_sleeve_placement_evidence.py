@@ -10,6 +10,10 @@ from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from sleeve_source_seam_measurements import calibrated_class
+from stress_sleeve_placement import CHALLENGES
+from stress_sleeve_placement import METHODS as STRESS_METHODS
+from stress_sleeve_placement import evaluate as stress
 from summarize_complete_published_frozen import read as csvrows
 from test_one_sided_sleeve_intent import combine, side_evidence
 from test_published_sleeves_frozen_v2 import roster
@@ -46,6 +50,13 @@ def run(a):
         (int(r["rank"]), r["history"], r["damage"], r["method"]): r
         for r in csvrows(a.prior)
     }
+    original = {}
+    if a.stress_reference:
+        original = {
+            (int(r["rank"]), r["history"], r["damage"]): r
+            for r in csvrows(a.stress_reference)
+            if r["method"] == "placement"
+        }
     grid = [1 + i / 100 for i in range(21)]
     a.out.mkdir(exist_ok=True, parents=True)
     record_json(
@@ -56,6 +67,16 @@ def run(a):
             "prior": digest(a.prior),
             "source": digest(Path(__file__)),
             "grid": grid,
+            **(
+                {
+                    "stress_reference": digest(a.stress_reference),
+                    "stress_code": digest(
+                        Path(__file__).with_name("stress_sleeve_placement.py")
+                    ),
+                }
+                if a.stress_reference
+                else {}
+            ),
         },
     )
     rows = []
@@ -81,6 +102,47 @@ def run(a):
                 ("left", combine(loc, source)),
                 ("right", combine(source, loc)),
             ):
+                if a.stress_reference:
+                    baseline = original[n, h, side]
+                    if int(baseline["available"]) != int(inc is not None):
+                        raise ValueError("Different stress cohort")
+                    if inc is None:
+                        sr = [
+                            {
+                                "challenge": v,
+                                "method": m,
+                                "available": 0,
+                                "selected": None,
+                                "ask": 0,
+                                "repair": 0,
+                                "edit": 0,
+                                "joint": 0,
+                            }
+                            for v in CHALLENGES
+                            for m in STRESS_METHODS
+                        ]
+                    else:
+                        labels, _, geometric = side_evidence(inc)
+                        actions = {
+                            labels[s]: bank[n, h, side, "trust_" + s]
+                            for s in ("left", "right")
+                        }
+                        if set(actions) != {True, False} or any(
+                            int(row["selected"]) != k for k, row in actions.items()
+                        ):
+                            raise ValueError(
+                                "Stress test requires both executed actions"
+                            )
+                        sr = stress(
+                            placements(inc),
+                            refs,
+                            baseline,
+                            actions,
+                            geometric,
+                            calibrated_class(load_garmentcode(source), 0.1),
+                        )
+                    rec.extend(dict(rank=n, history=h, damage=side, **r) for r in sr)
+                    continue
                 if inc is not None:
                     observed = placements(inc)
                     dist = np.sqrt(
@@ -164,4 +226,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("dataset", "study", "frozen", "prior", "out"):
         p.add_argument(key, type=Path)
+    p.add_argument("--stress-reference", type=Path)
     run(p.parse_args())
