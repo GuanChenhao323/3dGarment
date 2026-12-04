@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
 from adaptive_sleeve_handoff import arcs, width
+from bound_pattern_contour_distance import edge_bounds
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
 from edit_saved_sleeve_request import repair
@@ -27,6 +29,45 @@ from sewable.core.pattern import load_garmentcode
 def table(p):
     with p.open() as f:
         return list(csv.DictReader(f))
+
+
+def outline_audit(stage, doc, target, rank):
+    pat = load_garmentcode(doc)
+    # Shift a copy only for the diagnostic. Both CAD operations use the original chart.
+    centered = load_garmentcode(doc)
+    rows = []
+    links = {}
+    for st in target.stitches:
+        links[st.a], links[st.b] = st.b, st.a
+    for name in ("right_sleeve_f", "right_sleeve_b", "left_sleeve_f", "left_sleeve_b"):
+        ref, raw, shifted = (v.panels[name] for v in (target, pat, centered))
+        shift = np.mean(ref.vertices - raw.vertices, axis=0)
+        for i, (x, z, y) in enumerate(
+            zip(raw.edges, shifted.edges, ref.edges, strict=True)
+        ):
+            if x.kind == "arc":
+                raise ValueError(
+                    "This outline diagnostic requires polynomial or line edges"
+                )
+            z.pts = [np.asarray(point) + shift for point in x.pts]
+            low, high = edge_bounds(x, y, 0.025, 0)
+            moved_low, moved_high = edge_bounds(z, y, 0.025, 0)
+            rows.append(
+                {
+                    "rank": rank,
+                    "stage": stage,
+                    "panel": name,
+                    "edge": i,
+                    "kind": x.kind,
+                    "partner": links.get((name, i), ("free", None))[0],
+                    "shift_mm": float(np.linalg.norm(shift)),
+                    "lower_mm": low,
+                    "upper_mm": high,
+                    "centered_lower_mm": moved_low,
+                    "centered_upper_mm": moved_high,
+                }
+            )
+    return rows
 
 
 def run(a):
@@ -51,6 +92,7 @@ def run(a):
         if x["history"] == "plain" and x["variant"] == "source_model"
     }
     rows = []
+    audit = []
     for n, h, c, _ in roster(a):
         if h != "plain":
             continue
@@ -92,6 +134,9 @@ def run(a):
                 for k, p in (("repair", cut), ("edit", ed)):
                     if score(read(p), target)["full"] != int(prior[k]["full"]):
                         raise ValueError("Different localized baseline")
+                if n == a.audit_rank:
+                    audit.extend(outline_audit("received", local, target, n))
+                    audit.extend(outline_audit("repair", read(cut), target, n))
                 active = bool(result["floor"])
                 if active:
                     dim = right_front(target, arm)
@@ -151,10 +196,18 @@ def run(a):
         p = Path(td) / "scores.csv"
         save(p, rows)
         p.replace(a.output)
+        if a.audit_rank is not None:
+            if not audit:
+                raise ValueError(
+                    "Requested diagnostic rank has no executed plain repair"
+                )
+            save(p, audit)
+            p.replace(a.output.with_name(a.output.stem + "_outline.csv"))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "study", "frozen", "local_grades", "output"):
         p.add_argument(k, type=Path)
+    p.add_argument("--audit-rank", type=int)
     run(p.parse_args())
