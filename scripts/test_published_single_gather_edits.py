@@ -57,7 +57,7 @@ def atomic_table(path, rows):
         tmp.replace(path)
 
 
-def one(a, rank, gid, example, decisions):
+def one(a, rank, gid, example, decisions, *, collect_cuts=None):
     f = a.dataset.joinpath(*gid.split("__"))
     cfg = f / (f.name + "_design_params.yaml")
     src = f / (f.name + "_specification.json")
@@ -109,7 +109,6 @@ def one(a, rank, gid, example, decisions):
     native_target = draft(increase(original, truth))
     target = delta(source, native, native_target)
     native_target_pat = load_garmentcode(native_target)
-    decisions[0]
     rows = []
     bank = []
     queries = []
@@ -214,6 +213,8 @@ def one(a, rank, gid, example, decisions):
                 if fixed is not None
                 else None
             )
+            if collect_cuts is not None:
+                collect_cuts(side, label(mask), source, target, fixed, edited)
             rp, ep = metric(fixed, source), metric(edited, target)
             bank.append(
                 {
