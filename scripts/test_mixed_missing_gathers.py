@@ -5,6 +5,7 @@ from copy import deepcopy
 from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 import numpy as np
 from audit_frozen_native_side_intents import SIDES
@@ -38,9 +39,9 @@ def infer(grid, obs, threshold):
     return tuple(result)
 
 
-def evaluate(a, n, item, common, threshold, tmp):
+def prepare_actions(data, item):
     gid = item["gid"]
-    folder = a.data.joinpath(*gid.split("__"))
+    folder = data.joinpath(*gid.split("__"))
     sid = folder.name
     cfg = folder / (sid + "_design_params.yaml")
     sp = folder / (sid + "_specification.json")
@@ -91,6 +92,37 @@ def evaluate(a, n, item, common, threshold, tmp):
             else inc
         )
 
+    @cache
+    def grade(qs):
+        fixed = candidate(qs) if qs is not None else None
+        edited = (
+            relative(fixed, draft(qs), draft(future(qs)))
+            if fixed is not None and qs != plain
+            else fixed
+        )
+        return metric(fixed, src), metric(edited, target)
+
+    return SimpleNamespace(
+        source=src,
+        bounds=tuple(tuple(v["range"]) for v in leaves),
+        declared=declared,
+        incoming=inc,
+        target=target,
+        grade=grade,
+        candidate=candidate,
+    )
+
+
+def evaluate(a, n, item, common, threshold, tmp):
+    gid = item["gid"]
+    folder = a.data.joinpath(*gid.split("__"))
+    sid = folder.name
+    sp = folder / (sid + "_specification.json")
+    actions = prepare_actions(a.data, item)
+    src, inc, target = actions.source, actions.incoming, actions.target
+    declared, mask, plain = actions.declared, item["mask"], (1.0, 1.0)
+    highs = [b[1] for b in actions.bounds]
+    candidate = actions.candidate
     area = material(src)
     obs = None
     grid = []
@@ -158,13 +190,7 @@ def evaluate(a, n, item, common, threshold, tmp):
     rows = []
     for name, qs in methods.items():
         pred = "" if qs is None else "".join(str(int(v > 1.0)) for v in qs)
-        fixed = candidate(qs) if qs is not None else None
-        edited = (
-            relative(fixed, draft(qs), draft(future(qs)))
-            if fixed is not None and pred != "00"
-            else fixed
-        )
-        rp, ep = metric(fixed, src), metric(edited, target)
+        rp, ep = actions.grade(qs)
         rows.append(
             {
                 "rank": n,
