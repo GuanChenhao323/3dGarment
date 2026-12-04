@@ -1,0 +1,3 @@
+subset,designs,requested,auto_executed,auto_failures,requests_on_bad,requests_on_good,always_absolute_joint,always_archive_joint,conditional_joint,uniform_mean_joint,uniform_at_least_observed,uniform_allocations
+all,9,4,5,1,1,3,7,9,8,7.888888888888889,91,126
+after_pilot,8,4,4,1,1,3,6,8,7,7.0,55,70

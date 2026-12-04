@@ -1,0 +1,7 @@
+subset,method,designs,returned,side_exact,repair,edit,joint,scored_contours,median_repair_mm,gained_vs_reference,lost_vs_reference
+all,absolute,9,9,9,7,7,7,9,1.565545705280067,0,0
+all,global,9,9,9,4,4,4,9,2.5693519450187345,1,4
+all,role,9,9,9,6,6,6,9,1.3698214903763297,1,2
+after_pilot,absolute,8,8,8,6,6,6,8,1.571517550081087,0,0
+after_pilot,global,8,8,8,4,4,4,8,2.1201326302648704,1,3
+after_pilot,role,8,8,8,5,5,5,8,1.530637182542618,1,2
