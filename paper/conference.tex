@@ -231,7 +231,47 @@ As an external reconstruction baseline we ran the released NeuralTailor panel an
 \label{fig:continuous-gather}
 \end{figure*}
 
-On the first enrolled contact-free right-gathered source (309), the received model retained a spurious left gather. The repaired cut had a sleeve contour error of 45.99\,mm across the scored sleeves. Both the cold source simulation and the incorrect repair passed the cloth--cloth and cloth--body checks. Against the independently published drape, their left sleeve-cap curve distances were 1.51 and 10.58\,mm, respectively. The corresponding right distances were 3.29 and 5.56\,mm. These distances use each garment's registered body frame and average the front and back cap tracks. The archived generator decision and the normalized surface-area decision yielded the same corrected cut. It also passed both contact checks. Its distance to the released drape fell to 3.79\,mm on the damaged left side and rose to 6.74\,mm on the right. Relative to the cold original, the same comparison changed from 9.97 to 2.73\,mm on the left and from 6.43 to 7.46\,mm on the right. Thus this case shows improvement on the damaged side under both references and a smaller deterioration on the opposite side. Both actions in this simulation used the registered amount.
+We then removed the unilateral prior. In the same fixed window of 192 independent program declarations, eighteen designs had independently adjustable sides and were enrolled: three had no gather, nine had one, and six had two. We neutralized every gathered sleeve, kept an originally plain garment intact, and requested a 0.05 increase on each originally gathered side. The sixteen development garments supplied the largest observed absolute log-area change of a plain panel (0.12765). The receiver fits each side separately and restores a positive fitted amount only when a front or back panel falls outside this plain-panel tolerance.
+
+\begin{table}[t]
+\caption{Recovering mixed intentions on eighteen designs, including 15 truly plain and 21 truly gathered sleeves. Repair+edit counts designs. False and missed gathers count sleeves.}
+\label{tab:mixed-gather}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Evidence and action & Exact sides & False & Missed & Repair+edit\\
+\midrule
+Keep plain & 3 & 0 & 21 & 3\\
+Drape, per-side fit & 10 & 10 & 0 & 8\\
+Drape, plain tolerance & 15 & 1 & 2 & 11\\
+Query disputed sides & 17 & 1 & 0 & 13\\
+Flat area, per-side fit & 18 & 0 & 0 & 18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tolerance restored specificity on true plain sleeves but missed two true gathers on bilaterally gathered designs (Table~\ref{tab:mixed-gather}). Fitting the original flat areas without this threshold passed all eighteen, establishing a positive control for the template and action library. In an exploratory replay we requested one original yes/no flag only on sleeves for which the two drape rules disagreed. We used the unthresholded estimated amount whenever the merged decision indicated a gather. Each resulting pair of amounts exactly matched an executed repair and edit on the same receipt. Eleven flags over nine designs raised the joint count from eleven to thirteen. The remaining false gather was shared by both proposals. This replay assumes an accurate source response and does not test a human operator.
+
+The first enrolled contact-free garment with an original right gather (309) admitted both damage directions (Table~\ref{tab:309}). The archived generator and normalized surface-area decisions produced the same corrected pattern for each damage. Both had access to the original gathering amount. Removing a spurious left gather brought the affected sleeve closer to the published source and moved the opposite sleeve farther away. An independent cold assembly of the original paper gave the same directions of change: the left discrepancy fell from 9.97 to 2.73\,mm and the right rose from 6.43 to 7.46\,mm.
+
+\begin{table*}[t]
+\caption{Repair-stage outcomes on garment 309. Cap distances to the released drape average front and back seam tracks in the body frame. Distances are reported only after both cloth and body contact checks pass.}
+\label{tab:309}
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Received damage & Executed action & Paper error (mm) & Intersecting cloth pairs & Left cap (mm) & Right cap (mm)\\
+\midrule
+Intact & Assemble original & 0 & 0 & 1.51 & 3.29\\
+Extra left gather & Keep both gathers & 45.99 & 0 & 10.58 & 5.56\\
+Extra left gather & Restore right only & $<10^{-12}$ & 0 & 3.79 & 6.74\\
+Right gather deleted & Keep both plain & 63.30 & 0 & 2.60 & 3.65\\
+Right gather deleted & Restore right only & $<10^{-12}$ & 4 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+After deleting the right gather, the incorrect plain sleeve assembled successfully. Restoring the correct cut passed the paper checks but led to four intersecting cloth triangle pairs. The serialized repair preserved the stitch list and its order. Only 21 numeric values changed, by at most $1.8\times10^{-14}$ in native units. Before simulation the mesher emitted 7,586 vertices and 14,935 faces for this cut, compared with 7,585 vertices and 14,933 faces for the original. Matching the sewing contours under the paper tolerance did not preserve the solver's triangle connectivity. Each of the three original-precision inputs reproduced its own rest-mesh fingerprint in two separate, identically seeded meshing processes. The three fingerprints differed. Rounding the input floating-point values to ten decimal places produced one common fingerprint in all six repetitions, with 7,605 vertices and 14,973 faces. Since rounding changed the original triangulation as well, this experiment establishes mesh agreement under rounding. Its effect on the final drape requires a separate cold assembly.
 
 
 \begin{figure*}[t]

@@ -1,0 +1,7 @@
+subset,method,designs,returned,side_exact,repair,edit,joint,scored_contours,median_repair_mm,gained_vs_reference,lost_vs_reference
+all,network_areas,9,5,3,0,0,0,5,82.55574820657706,0,7
+all,network_ruler,9,2,0,0,0,0,2,205.73435751291078,0,7
+all,segmented_drape,9,9,9,7,7,7,9,1.565545705280067,0,0
+after_pilot,network_areas,8,4,2,0,0,0,4,110.3532499860874,0,6
+after_pilot,network_ruler,8,2,0,0,0,0,2,205.73435751291078,0,6
+after_pilot,segmented_drape,8,8,8,6,6,6,8,1.571517550081087,0,0
