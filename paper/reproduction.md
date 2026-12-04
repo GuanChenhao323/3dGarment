@@ -1490,3 +1490,7 @@ python scripts/grade_neuraltailor_unilateral_actions.py DATA TEST_ENROLLMENT CAL
 ```
 
 For test-time optimization use `--steps 1000` and new output directories for prediction and grading.
+
+To exercise the separate message made by the later length edit, run `python scripts/trace_ambiguous_length_updates.py DATA NEW_WINDOW LENGTH_RECORD SHARED_DATA_ROOT EXPERIMENT_ROOT UPDATE_RECEIVER`. The writer uses `apply_sleeve_record.py encode-left-length` on the later authorized design. The receiver reads this one-byte update with `--left-length-update` alongside the original source record and `--measure-current --update-panel-origins`. Test both repair and the subsequent `--remove-gathers` operation. The file-access trace excludes shared-dataset and archived-output reads by the receiver. `reports/independent_chronological_length_update_receiver.csv` contains the per-history measurements. The histories share two paper receipts; report results grouped by garment.
+
+For a completed or partially completed set of cold assemblies, run `python scripts/compare_cold_repair_mesh_inputs.py ASSEMBLY_DIR NEW.csv`. It compares each scored reference/candidate pair once, including every value in the full specification and vertex/triangle counts in the initial box mesh. It also checks equality when both inputs are independently rounded to twelve decimal places. This is an input diagnostic. The frozen simulation results use the original unrounded files.
