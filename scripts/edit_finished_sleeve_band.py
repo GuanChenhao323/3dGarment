@@ -80,6 +80,10 @@ def edit(source, arm, total, *, cap=None, split=None):
     else:
         reach, height = split_length(total, m["right_sleeve_f"][1], arm, cap)
     out = lengthen(source, arm, reach, "fraction")
+    return resize_bands(out, bands, height)
+
+
+def resize_bands(out, bands, height):
     if abs(height - bands[RIGHT]) < 1e-8:
         return out
     pat = load_garmentcode(out)
