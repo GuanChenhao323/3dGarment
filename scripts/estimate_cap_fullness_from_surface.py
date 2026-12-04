@@ -67,6 +67,12 @@ def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1., ski
         if not leaf["range"][0] <= cuff_limit_fraction <= leaf["range"][1]:
             raise ValueError("Cuff limit outside declared range")
         leaf["v"] = cuff_limit_fraction
+    return draft_design(gid, source, design)
+
+
+def draft_design(gid, source, design):
+    """Execute an explicit parameter dictionary with the registered per-design seed."""
+    sid = gid.split("__")[-1]
     seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
     np.random.seed(seed)
     random.seed(seed)
