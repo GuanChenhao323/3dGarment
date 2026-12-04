@@ -3,11 +3,30 @@
 import unittest
 from itertools import product
 
-from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves
+from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves, update_origins
 
 
 class SleeveRecordTests(unittest.TestCase):
     bounds = ((1, 64), (1, 127))
+
+    def test_placement_preserves_existing_offset_and_orientation(self):
+        def cut(x, angle):
+            return {
+                "properties": {"units_in_meter": 100},
+                "pattern": {
+                    "panels": {
+                        "sleeve": {"translation": [x, 5, 2], "rotation": [angle, 0, 0]}
+                    }
+                },
+            }
+
+        receipt = cut(7, 45)
+        self.assertEqual(update_origins(receipt, cut(2, 0), cut(5, 0)), cut(10, 45))
+        self.assertEqual(receipt, cut(7, 45))
+        wrong_units = cut(2, 0)
+        wrong_units["properties"]["units_in_meter"] = 1000
+        with self.assertRaises(ValueError):
+            update_origins(receipt, wrong_units, cut(5, 0))
 
     def test_wire_examples_and_clipping(self):
         for mask, values, wire, expected in (

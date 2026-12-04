@@ -1,5 +1,6 @@
 """Binary record of the original gather state of two independently editable sleeves."""
 
+from copy import deepcopy
 from math import isfinite
 
 LEVELS = 63
@@ -53,3 +54,24 @@ def unpack_sleeves(packet, bounds):
                 raise ValueError("Active sleeve has zero code")
             values.append(1.0 + tick * (hi - 1.0) / LEVELS)
     return tuple(values)
+
+
+def update_origins(receipt, before, after):
+    """Translate panel origins by the native edit while retaining the received orientations."""
+    docs = (receipt, before, after)
+    if len({doc["properties"]["units_in_meter"] for doc in docs}) != 1:
+        raise ValueError("Different panel placement units")
+    panels, initial, final = (doc["pattern"]["panels"] for doc in docs)
+    if panels.keys() != initial.keys() or panels.keys() != final.keys():
+        raise ValueError("Different panel sets")
+    out = deepcopy(receipt)
+    for name in panels:
+        vectors = [
+            group[name].get("translation", ()) for group in (panels, initial, final)
+        ]
+        if any(len(v) != 3 or not all(isfinite(x) for x in v) for v in vectors):
+            raise ValueError(f"Missing or invalid panel translation for {name}")
+        out["pattern"]["panels"][name]["translation"] = [
+            x + (b - a) for x, a, b in zip(*vectors, strict=True)
+        ]
+    return out

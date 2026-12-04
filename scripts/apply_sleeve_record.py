@@ -13,7 +13,7 @@ from register_paired_sleeve_bodies import load_yaml
 from test_source_relative_sleeve_substitution import relative
 from test_unilateral_hidden_gather_amount import observed
 
-from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves
+from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves, update_origins
 
 
 def leaves(design):
@@ -47,7 +47,9 @@ def infer_current(pattern, template):
     return design, tuple(values)
 
 
-def apply(spec, design, body, garment_id, packet, increment):
+def apply(
+    spec, design, body, garment_id, packet, increment, *, update_panel_origins=False
+):
     settings = leaves(design)
     received = tuple(v["v"] for v in settings)
     bounds = [v["range"] for v in settings]
@@ -72,6 +74,8 @@ def apply(spec, design, body, garment_id, packet, increment):
         result = relative(doc, draft(before), draft(after))
         if result is None:
             raise ValueError("Native sleeve edit changed incompatible topology")
+        if update_panel_origins:
+            result = update_origins(result, draft(before), draft(after))
         return result
 
     repaired = move(spec, received, planned)
@@ -103,6 +107,11 @@ def main():
         action="store_true",
         help="Read current fullness from the received paper when both current values are omitted from the template.",
     )
+    receiver.add_argument(
+        "--update-panel-origins",
+        action="store_true",
+        help="Apply the native change in initial panel origins alongside each flat edit.",
+    )
     a = p.parse_args()
     spec = json.loads(a.pattern.read_text())
     design = load_yaml(a.design)["design"]
@@ -114,7 +123,13 @@ def main():
     if a.measure_current:
         design, _ = infer_current(spec, design)
     repaired, edited = apply(
-        spec, design, a.body, a.garment_id, a.record.read_bytes(), a.increment
+        spec,
+        design,
+        a.body,
+        a.garment_id,
+        a.record.read_bytes(),
+        a.increment,
+        update_panel_origins=a.update_panel_origins,
     )
     a.out.parent.mkdir(parents=True, exist_ok=True)
     if a.out.exists():
