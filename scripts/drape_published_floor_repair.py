@@ -210,11 +210,15 @@ def run(a):
     arm, paths = prepare(a)
     if a.prepare_only:
         return
+    score_cold_paths(a, arm, paths, ("source", "original", "midpoint", "rounded_mm"))
+
+
+def score_cold_paths(a, arm, paths, methods):
     body = native_avatar(a.body)
     rows = []
     for step in ("repair", "edit"):
         ref = None
-        for name in ("source", "original", "midpoint", "rounded_mm"):
+        for name in methods:
             path = paths[step, name]
             cap, q = curves(path, 0, a, a.sim, False)
             row = {
