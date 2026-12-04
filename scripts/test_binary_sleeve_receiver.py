@@ -22,7 +22,15 @@ from test_mixed_missing_gathers import prepare_actions
 from test_published_single_gather_edits import atomic_table, metric
 
 
-def receiver(work, gid, protected, measure_current=False, *, update_panel_origins=False):
+def receiver(
+    work,
+    gid,
+    protected,
+    measure_current=False,
+    *,
+    update_panel_origins=False,
+    measure_left_length=False,
+):
     command = [
         sys.executable,
         str(Path(__file__).with_name("apply_sleeve_record.py").resolve()),
@@ -36,6 +44,8 @@ def receiver(work, gid, protected, measure_current=False, *, update_panel_origin
     ]
     if measure_current:
         command.append("--measure-current")
+    if measure_left_length:
+        command.append("--measure-left-length")
     if update_panel_origins:
         command.append("--update-panel-origins")
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")

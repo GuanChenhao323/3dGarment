@@ -112,6 +112,11 @@ def main():
         action="store_true",
         help="Apply the native change in initial panel origins alongside each flat edit.",
     )
+    receiver.add_argument(
+        "--measure-left-length",
+        action="store_true",
+        help="Recover an omitted left length from sleeve reach, cuff depth and arm length.",
+    )
     a = p.parse_args()
     spec = json.loads(a.pattern.read_text())
     design = load_yaml(a.design)["design"]
@@ -122,6 +127,13 @@ def main():
         return
     if a.measure_current:
         design, _ = infer_current(spec, design)
+    if a.measure_left_length:
+        from infer_received_sleeve_length import ruler_length
+
+        value = ruler_length(spec, design, a.body)
+        if value is None:
+            raise ValueError("Cannot measure left sleeve length on this template")
+        design["left"]["sleeve"]["length"]["v"] = value
     repaired, edited = apply(
         spec,
         design,

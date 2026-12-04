@@ -48,6 +48,8 @@ def one(a, rank, item):
     targets = (draft(template, qs), draft(template, edited))
     for leaf in leaves(template):
         del leaf["v"]
+    if a.hidden_length:
+        del template["left"]["sleeve"]["length"]["v"]
     with TemporaryDirectory(dir=Path.home() / "cache") as tmp:
         root = Path(tmp)
         (root / "input.json").write_text(json.dumps(incoming))
@@ -57,7 +59,12 @@ def one(a, rank, item):
             folder / (folder.name + "_body_measurements.yaml"), root / "body.yaml"
         )
         opened, body = receiver(
-            root, gid, a.protected, measure_current=True, update_panel_origins=True
+            root,
+            gid,
+            a.protected,
+            measure_current=True,
+            update_panel_origins=True,
+            measure_left_length=bool(a.hidden_length),
         )
         docs = tuple(
             read(root / "outputs" / name) for name in ("repaired.json", "edited.json")
@@ -65,8 +72,8 @@ def one(a, rank, item):
     errors = [world_error(d, t) for d, t in zip(docs, targets, strict=True)]
     (ref,) = [
         r
-        for r in table(a.placement / f"r{rank:03}.csv")
-        if r["method"] == "update_origins"
+        for r in table((a.hidden_length or a.placement) / f"r{rank:03}.csv")
+        if r["method"] == ("ruler" if a.hidden_length else "update_origins")
     ]
     for x, key in zip(errors, ("repair_world_mm", "edit_world_mm"), strict=True):
         if x is None or abs(x - float(ref[key])) > 1e-6:
@@ -92,6 +99,10 @@ def run(a):
     plan = a.study / "protocol.json"
     if read(a.placement / "protocol.json")["study"] != digest(plan):
         raise ValueError("Different roster")
+    if a.hidden_length and read(a.hidden_length / "protocol.json")["study"] != digest(
+        plan
+    ):
+        raise ValueError("Wrong hidden-length control cohort")
     a.protected = (a.protected_data.resolve(), a.protected_outputs.resolve())
     if not a.data.resolve().is_relative_to(
         a.protected[0]
@@ -103,6 +114,9 @@ def run(a):
         a.out / "protocol.json",
         {
             "study": digest(plan),
+            "hidden_length": digest(a.hidden_length / "scores.csv")
+            if a.hidden_length
+            else None,
             "placement": digest(a.placement / "protocol.json"),
             "receiver": digest(Path(__file__).with_name("apply_sleeve_record.py")),
             "codec": digest(
@@ -135,4 +149,9 @@ if __name__ == "__main__":
     ):
         p.add_argument(name, type=Path)
     p.add_argument("--first", action="store_true")
+    p.add_argument(
+        "--hidden-length",
+        type=Path,
+        help="Use registered ruler results and omit left length from the staged template.",
+    )
     run(p.parse_args())
