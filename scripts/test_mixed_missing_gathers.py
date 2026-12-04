@@ -115,6 +115,8 @@ def prepare_actions(data, item, received=(1.0, 1.0)):
         target=target,
         grade=grade,
         candidate=candidate,
+        draft=draft,
+        future=future,
     )
 
 
