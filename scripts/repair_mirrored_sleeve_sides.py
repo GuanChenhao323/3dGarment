@@ -112,6 +112,7 @@ def evaluate_mirrors(
                     src.write_text(json.dumps(fixed))
                     emphasize(src, arm, dest, flag, authored_q=amount)
                     edited = json.loads(dest.read_text())
+                    dest.unlink()
                 cache[key] = (fixed, edited)
             else:
                 fixed, edited = cache[key]
