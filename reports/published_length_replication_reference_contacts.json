@@ -1,0 +1,32 @@
+{
+  "rank": 3,
+  "protocol": "11a2f5b52a4570662818d048070e4e0e493390234f5ca98e26339a67a989d383",
+  "published_original": {
+    "release": {
+      "vertices": 20549,
+      "faces": 40819,
+      "triangle_pairs": 0,
+      "by_panel": {}
+    },
+    "release_rest": "e5569da8633fc34d3977aecf1ed28ee9f18542f0673d43922c24f151a9a851e5",
+    "release_surface": "2fa6399660ebe596e37699714611f67c1066a56c9359395c77270951c1e73aab",
+    "release_raw_vertices": 21401,
+    "code": "798f5b36907e085dc7bc7e1d3fcbabb6f0ae44ed4199188806d7d6c554231985"
+  },
+  "edited_drapes": {
+    "published_target": {
+      "completed": 1,
+      "static": true,
+      "frame": 448,
+      "self_count": 21,
+      "body": 16,
+      "mesh": "0c68b1ffbdcd720c4b97e02cc03b230bfdab2cd12489bb80023937c43c5cf652",
+      "vertices": 20761,
+      "faces": 41243,
+      "triangle_pairs": 20,
+      "by_panel": {
+        "left_ftorso/right_ftorso": 20
+      }
+    }
+  }
+}
