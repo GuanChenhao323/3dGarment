@@ -1,0 +1,2 @@
+subset,designs,requested,auto_executed,auto_failures,requests_on_bad,requests_on_good,always_absolute_joint,always_archive_joint,conditional_joint,uniform_mean_joint,uniform_at_least_observed,uniform_allocations
+all,16,10,6,0,4,6,12,16,16,14.5,924,8008
