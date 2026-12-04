@@ -53,7 +53,7 @@ def world_error(doc, target):
     return maximum
 
 
-def evaluate(data, n, item):
+def documents(data, item):
     gid = item["gid"]
     folder = data.joinpath(*gid.split("__"))
     params = folder / (folder.name + "_design_params.yaml")
@@ -102,6 +102,11 @@ def evaluate(data, n, item):
         "contour_only": plain,
         "update_origins": shifted,
     }
+    return outputs, targets
+
+
+def evaluate(data, n, item):
+    outputs, targets = documents(data, item)
     rows = []
     for method, pair in outputs.items():
         flat = [metric(d, t)["full"] for d, t in zip(pair, targets, strict=True)]
