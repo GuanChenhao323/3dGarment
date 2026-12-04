@@ -18,6 +18,20 @@ def outcomes(table, key, name, method, budget, steps):
     )
 
 
+def index(data):
+    return {
+        (
+            int(r["rank"]),
+            r["history"],
+            r["input"],
+            r["method"],
+            int(r.get("budget", 0)),
+            float(r.get("delta", 0.05)),
+        ): r
+        for r in data
+    }
+
+
 def run(a):
     data = read(a.actions)
     valid = {int(r["rank"]) for r in read(a.screen) if r["legal"] == "1"}
@@ -48,17 +62,30 @@ def run(a):
         names = ("source_cut", "midpoint", "interactive3")
         budgets = (0,)
         deltas = (0.05,)
-    table = {
-        (
-            int(r["rank"]),
-            r["history"],
-            r["input"],
-            r["method"],
-            int(r.get("budget", 0)),
-            float(r.get("delta", 0.05)),
-        ): r
-        for r in data
-    }
+    table = index(data)
+    previous = None
+    if a.previous_decoder:
+        if not encoded:
+            raise ValueError("Only source archive results can be compared")
+        before = read(a.previous_decoder)
+        previous = index(before)
+        if len(before) != len(previous) or set(previous) != set(table):
+            raise ValueError("Archive input grids differ")
+        for key, row in table.items():
+            fields = ["symbol", "sent_bits", "repair"]
+            upper_limit_symbol = (
+                row["method"] == "branch_record"
+                and int(row["symbol"]) >> (int(row["budget"]) - 1) == 1
+            )
+            if upper_limit_symbol or row["method"] in {
+                "exact",
+                "branch_only",
+                "paper",
+                "limit_only",
+            }:
+                fields.extend(["edit", "joint", "sleeve_upper_mm", "other_upper_mm"])
+            if any(row[f] != previous[key][f] for f in fields):
+                raise ValueError("Changed source packet, input or unmodified control")
     roster = [(n, h) for n in sorted(valid) for h in ("shorter", "longer")]
     if len(table) != len(data) or set(table) != {
         (*k, n, m, b, d)
@@ -90,6 +117,7 @@ def run(a):
                     repaired = edited = joint = gains = losses = split_gains = (
                         split_losses
                     ) = full_designs = 0
+                    decoder_gains = decoder_losses = 0
                     passed = {}
                     for k in roster:
                         rp, ed, val = outcomes(table, k, n, m, b, steps)
@@ -108,6 +136,10 @@ def run(a):
                         losses += val < base
                         split_gains += val > paired
                         split_losses += val < paired
+                        if previous is not None:
+                            old = outcomes(previous, k, n, m, b, steps)[2]
+                            decoder_gains += val > old
+                            decoder_losses += val < old
                         passed[k] = val
                     full_designs = sum(
                         passed[k, "shorter"] and passed[k, "longer"] for k in valid
@@ -131,6 +163,11 @@ def run(a):
                             "losses_vs_split": split_losses if encoded else None,
                         }
                     )
+                    if previous is not None:
+                        output[-1].update(
+                            gains_vs_previous=decoder_gains,
+                            losses_vs_previous=decoder_losses,
+                        )
     with TemporaryDirectory(dir=a.output.parent) as td:
         path = Path(td) / "scores.csv"
         with path.open("w", newline="") as f:
@@ -145,4 +182,5 @@ if __name__ == "__main__":
     p.add_argument("cohort")
     for key in ("screen", "actions", "output"):
         p.add_argument(key, type=Path)
+    p.add_argument("--previous-decoder", type=Path)
     run(p.parse_args())
