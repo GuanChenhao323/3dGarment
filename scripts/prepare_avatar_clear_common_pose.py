@@ -124,18 +124,18 @@ def run(a):
         )
         disp = np.linalg.norm(v - x, axis=1) * 10
         trials.append(
-            dict(
-                offset_mm=delta,
-                direction=mode,
-                inside_vertices=penetration,
-                avatar_pairs=bc,
-                cloth_pairs=cc,
-                flipped_faces=flips,
-                moved_vertices=int(np.count_nonzero(disp)),
-                max_edge_strain=strain,
-                max_displacement_mm=float(disp.max()),
-                inside_depth_mm=max(0, float(-10 * sd.min())),
-            )
+            {
+                "offset_mm": delta,
+                "direction": mode,
+                "inside_vertices": penetration,
+                "avatar_pairs": bc,
+                "cloth_pairs": cc,
+                "flipped_faces": flips,
+                "moved_vertices": int(np.count_nonzero(disp)),
+                "max_edge_strain": strain,
+                "max_displacement_mm": float(disp.max()),
+                "inside_depth_mm": max(0, float(-10 * sd.min())),
+            }
         )
         if (
             delta
