@@ -31,6 +31,22 @@ def encode(spec, design, flags=None):
     return pack_sleeves(flags, ratios, [v["range"] for v in leaves(design)])
 
 
+def infer_current(pattern, template):
+    ratios, active = observed(pattern, fine=True)
+    design = deepcopy(template)
+    values = []
+    for leaf, r, flag in zip(leaves(design), ratios, active, strict=True):
+        if "v" in leaf:
+            raise ValueError("The estimation input must omit both current settings")
+        lo, hi = leaf["range"]
+        if not lo <= 1 < hi:
+            raise ValueError("Unsupported current range")
+        q = max(1.0, min(hi, r)) if flag else 1.0
+        leaf["v"] = q
+        values.append(q)
+    return design, tuple(values)
+
+
 def apply(spec, design, body, garment_id, packet, increment):
     settings = leaves(design)
     received = tuple(v["v"] for v in settings)
@@ -82,6 +98,11 @@ def main():
     )
     receiver.add_argument("out", type=Path)
     receiver.add_argument("--increment", type=float, default=0.05)
+    receiver.add_argument(
+        "--measure-current",
+        action="store_true",
+        help="Read current fullness from the received paper when both current values are omitted from the template.",
+    )
     a = p.parse_args()
     spec = json.loads(a.pattern.read_text())
     design = load_yaml(a.design)["design"]
@@ -90,6 +111,8 @@ def main():
         with a.record.open("xb") as f:
             f.write(data)
         return
+    if a.measure_current:
+        design, _ = infer_current(spec, design)
     repaired, edited = apply(
         spec, design, a.body, a.garment_id, a.record.read_bytes(), a.increment
     )

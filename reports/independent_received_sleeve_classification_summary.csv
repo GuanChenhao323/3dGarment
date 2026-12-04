@@ -1,0 +1,10 @@
+arm,method,designs,correct,complete,false_gather,missed_gather,unknown
+original,frozen,18,18,18,0,0,0
+original,fine_ruler,18,18,18,0,0,0
+original,ruler_3mm,18,15,18,0,3,0
+plain,frozen,18,5,18,0,18,0
+plain,fine_ruler,18,7,18,0,13,0
+plain,ruler_3mm,18,5,18,0,18,0
+full,frozen,18,5,18,18,0,0
+full,fine_ruler,18,5,18,18,0,0
+full,ruler_3mm,18,5,18,18,0,0

@@ -22,7 +22,7 @@ from test_mixed_missing_gathers import prepare_actions
 from test_published_single_gather_edits import atomic_table, metric
 
 
-def receiver(work, gid, protected):
+def receiver(work, gid, protected, measure_current=False):
     command = [
         sys.executable,
         str(Path(__file__).with_name("apply_sleeve_record.py").resolve()),
@@ -34,6 +34,8 @@ def receiver(work, gid, protected):
         gid,
         "outputs",
     ]
+    if measure_current:
+        command.append("--measure-current")
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     trace = work / "opens.log"
     subprocess.run(
@@ -77,7 +79,18 @@ def run(a):
         for r in table(a.scores)
         if r["method"] == "fine_ruler"
     }
+    measured = (
+        {
+            int(r["rank"]): r
+            for r in table(a.measured_scores)
+            if r["method"] == "measured" and r["arm"] == "mixed"
+        }
+        if a.measured_scores
+        else {}
+    )
     roster = plan["roster"]
+    if a.measured_scores and set(measured) != set(range(1, len(roster) + 1)):
+        raise ValueError("Incomplete measured-current scores")
     if set(old) != {
         (i, arm) for i in range(1, len(roster) + 1) for arm in ("plain", "full")
     }:
@@ -97,6 +110,7 @@ def run(a):
         dict(
             study=digest(a.study / "protocol.json"),
             controls=digest(a.scores),
+            measured=digest(a.measured_scores) if a.measured_scores else None,
             receiver=digest(Path(__file__).with_name("apply_sleeve_record.py")),
             codec=digest(
                 Path(__file__).resolve().parents[1] / "sewable/core/sleeve_record.py"
@@ -118,14 +132,35 @@ def run(a):
             d = load_yaml(cfg)["design"]
             packet = encode(read(folder / (sid + "_specification.json")), d)
             here = []
-            for arm, q in (("plain", 1.0), ("full", 1.4)):
-                reference = old[n, arm]
-                action = prepare_actions(a.data, item, received=(q, q))
+            arms = [("plain", (1.0, 1.0)), ("full", (1.4, 1.4))]
+            if a.measured_scores:
+                refs = measured[n]
+                arms = [
+                    (
+                        "mixed",
+                        tuple(float(refs[k]) for k in ("input_left", "input_right")),
+                    )
+                ]
+            for arm, incoming in arms:
+                source_record = old[n, "plain"]
+                reference = measured[n] if a.measured_scores else old[n, arm]
+                draft_input = (
+                    tuple(
+                        float(reference[k])
+                        for k in ("estimated_left", "estimated_right")
+                    )
+                    if a.measured_scores
+                    else incoming
+                )
+                action = prepare_actions(a.data, item, received=incoming)
                 with TemporaryDirectory(dir=scratch) as temp:
                     work = Path(temp)
                     current = deepcopy(d)
-                    for v in leaves(current):
-                        v["v"] = q
+                    for v, q in zip(leaves(current), incoming, strict=True):
+                        if a.measured_scores:
+                            del v["v"]
+                        else:
+                            v["v"] = q
                     (work / "current.yaml").write_text(
                         yaml.safe_dump({"design": current}, sort_keys=False)
                     )
@@ -136,9 +171,13 @@ def run(a):
                     shutil.copyfile(
                         folder / (sid + "_body_measurements.yaml"), work / "body.yaml"
                     )
-                    nfiles, body_read = receiver(work, gid, protected)
-                    plan_q = tuple(float(reference[k]) for k in ("left_q", "right_q"))
-                    expect_body = plan_q != (q, q) or any(
+                    nfiles, body_read = receiver(
+                        work, gid, protected, bool(a.measured_scores)
+                    )
+                    plan_q = tuple(
+                        float(source_record[k]) for k in ("left_q", "right_q")
+                    )
+                    expect_body = plan_q != draft_input or any(
                         1 < value < hi
                         for value, (_, hi) in zip(plan_q, action.bounds, strict=True)
                     )
@@ -165,7 +204,7 @@ def run(a):
                             rank=n,
                             source=item["mask"],
                             arm=arm,
-                            record_bits=reference["record_bits"],
+                            record_bits=source_record["record_bits"],
                             wire_bytes=len(packet),
                             opened_paths=nfiles,
                             body_read=int(body_read),
@@ -192,4 +231,9 @@ if __name__ == "__main__":
     ):
         p.add_argument(name, type=Path)
     p.add_argument("--first", action="store_true")
+    p.add_argument(
+        "--measured-scores",
+        type=Path,
+        help="Trace recovery on mixed receipts with both current values withheld.",
+    )
     run(p.parse_args())

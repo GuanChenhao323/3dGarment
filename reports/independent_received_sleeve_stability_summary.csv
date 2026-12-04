@@ -1,0 +1,4 @@
+method,designs,sleeves,stable_correct,stable_wrong,follows_receipt,opposes_receipt,incomplete,correct_both_receipts,queried_designs,query_bits,correct_after_query
+frozen,18,36,0,0,36,0,0,0,18,36,18
+fine_ruler,18,36,5,0,31,0,0,0,18,31,18
+ruler_3mm,18,36,0,0,36,0,0,0,18,36,18

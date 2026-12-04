@@ -5,7 +5,7 @@ import hashlib
 from copy import deepcopy
 from pathlib import Path
 
-from apply_sleeve_record import apply, encode, leaves
+from apply_sleeve_record import apply, encode, infer_current, leaves
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
@@ -13,23 +13,6 @@ from register_paired_sleeve_bodies import load_yaml
 from summarize_sleeve_material_repair import read as table
 from test_mixed_missing_gathers import prepare_actions
 from test_published_single_gather_edits import atomic_table, metric
-from test_unilateral_hidden_gather_amount import observed
-
-
-def infer_current(pattern, template):
-    ratios, active = observed(pattern, fine=True)
-    design = deepcopy(template)
-    values = []
-    for leaf, r, flag in zip(leaves(design), ratios, active, strict=True):
-        if "v" in leaf:
-            raise ValueError("The estimation input must omit both current settings")
-        lo, hi = leaf["range"]
-        if not lo <= 1 < hi:
-            raise ValueError("Unsupported current range")
-        q = max(1.0, min(hi, r)) if flag else 1.0
-        leaf["v"] = q
-        values.append(q)
-    return design, tuple(values)
 
 
 def mixed_receipt(gid, bounds):
