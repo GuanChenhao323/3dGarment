@@ -62,13 +62,14 @@ def measure(g, side, roles):
     return int(ticks > 1), ticks / 20
 
 
-def interpret(g, raw, side, roles):
+def interpret(g, raw, side, roles, upper):
     lens = oriented_lengths(g)
     edges = {
-        k: {"sleeve": roles[side, k][0], "torso": roles[side, k][1]} for k in ("f", "b")
+        k: {"sleeve": list(roles[side, k][0]), "torso": list(roles[side, k][1])}
+        for k in ("f", "b")
     }
     weights = [lens[roles[side, k]][1] for k in ("f", "b")]
-    ops, interval = decode(raw, edges, weights, 1.20)
+    ops, interval = decode(raw, edges, weights, upper)
     flag = None
     if interval and ops == ["seam_equal", "seam_equal"]:
         flag = 0
@@ -150,12 +151,15 @@ def run(a):
             roles = cap_edges(geom)
             if len(roles) != 4:
                 raise ValueError("Different sleeve interfaces")
-            pred, ops, tape = {}, {}, {}
+            pred, types, ops, tape = {}, {}, {}, {}
             for s in SIDES:
-                pred[s], ops[s] = interpret(geom, raw, s, roles)
+                pred[s], ops[s] = interpret(geom, raw, s, roles, 1.20)
+                types[s], _ = interpret(geom, raw, s, roles, float("inf"))
                 tape[s], _ = measure(geom, s, roles)
             for method, flags in (
                 ("frozen_v2", pred),
+                ("operator_only", types),
+                ("copy_right_operator", dict.fromkeys(SIDES, types["right"])),
                 ("paper_ruler", tape),
                 ("copy_right_model", dict.fromkeys(SIDES, pred["right"])),
                 ("copy_right_ruler", dict.fromkeys(SIDES, tape["right"])),
@@ -203,11 +207,14 @@ def run(a):
         ("asymmetric_program", lambda r: r["asymmetric_program"]),
         ("different_class", lambda r: r["different_class"]),
         ("different_amount", lambda r: r["different_amount"]),
+        ("registered_range", lambda r: r["registered_range"]),
         ("unseen_different_class", lambda r: r["different_class"] and not r["trained"]),
     ):
         for arm in ARMS:
             for m in (
                 "frozen_v2",
+                "operator_only",
+                "copy_right_operator",
                 "paper_ruler",
                 "copy_right_model",
                 "copy_right_ruler",
