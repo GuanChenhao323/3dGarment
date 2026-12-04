@@ -1549,3 +1549,5 @@ python scripts/assemble_missed_mixed_gather.py DATA THIRD GEOMETRY QUERY_ACTIONS
 ```
 
 Each distinct cut receives an independent CPU start. Repeated cuts share their cached simulation. Each candidate cap is compared to the reference for that operation only when both assemblies satisfy the same static, solver, self-intersection and avatar-contact checks. The supplied release mesh is used to select the case and is assessed separately from the new native reference.
+
+For the independent archived-drape comparison run `python scripts/compare_mixed_repair_to_release.py DATA THIRD RECEIVED_DRAPE_CONTACT COLD`. The geometric test verifies the original paper against its cold target and registers all four sleeve-cap curves using the released material correspondences. `python scripts/summarize_cold_sleeve_routes.py COLD OUTPUT.csv` joins the completed comparisons to the native solver and independent triangle/vertex contact checks.
