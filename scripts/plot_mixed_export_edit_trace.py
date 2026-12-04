@@ -24,7 +24,7 @@ def run(reports, dest):
     source = reports / "independent_mixed_export_actions.csv"
     heads = reports / "mixed_export_stemnet_forward_actions.csv"
     series = [
-        ("StEm-Net head", load(heads, "threshold")),
+        ("StEm-Net CPU head", load(heads, "threshold")),
         ("One-to-one centers", load(source, "component_centers_mesh")),
         ("Adjacency and centers", load(source, "component_graph_mesh")),
         ("Known face labels", load(source, "registered")),
@@ -32,6 +32,9 @@ def run(reports, dest):
     optimized = reports / "mixed_export_stemnet_tto_actions.csv"
     if optimized.is_file():
         series.insert(1, ("StEm-Net optimized", load(optimized, "threshold")))
+    start = reports / "mixed_export_stemnet_gpu_start_actions.csv"
+    if start.is_file():
+        series.insert(1, ("StEm-Net GPU start", load(start, "threshold")))
     states = {
         "00": "Plain",
         "10": "Left gather",
@@ -62,7 +65,7 @@ def run(reports, dest):
     plt.rcParams.update(
         {"font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42}
     )
-    fig, ax = plt.subplots(figsize=(7.2, 2.35))
+    fig, ax = plt.subplots(figsize=(7.2, 2.35 + 0.18 * (len(series) - 4)))
     for col, n in enumerate(ordered):
         for row, (_, data) in enumerate(series):
             for half, arm in enumerate(("plain", "both_1.50")):

@@ -104,8 +104,10 @@ On nine additional official test designs, all four panel labels transferred exac
 \centering\small
 \begin{tabular}{lrrr}\toprule
 Drape readout & Returned & Side & Both\\\midrule
-StEm-Net head, threshold & 4 & 4 & 1\\
-StEm-Net head, unilateral prior & 9 & 9 & 2\\
+StEm-Net CPU head, threshold & 4 & 4 & 1\\
+StEm-Net CPU head, unilateral prior & 9 & 9 & 2\\
+StEm-Net GPU start, threshold & 5 & 5 & 2\\
+StEm-Net GPU start, unilateral prior & 9 & 9 & 2\\
 StEm-Net optimized, threshold & 6 & 6 & 0\\
 StEm-Net optimized, unilateral prior & 9 & 9 & 0\\
 Closest template triangle & 9 & 4 & 0\\
@@ -117,7 +119,7 @@ Export adjacency and centers & 9 & 9 & 7\\
 Known material labels & 9 & 9 & 7\\\bottomrule
 \end{tabular}
 \end{table}
-StEm-Net received each full unmarked mesh with its released checkpoint and official body normalization. The larger-side rule grants it the same unilateral prior. It found all nine sides, with sufficient fullness for two paired tasks. The authors' 1,000-step test-time optimization reduced the median repair error from 17.76 to 10.27\,mm and passed zero at 3\,mm. The strict threshold rule instead requires the two sides to fall on opposite sides of 1.10. NeuralTailor's released point-based predictor also passed zero paired tasks. Most of the remaining error in the one-to-one export condition therefore lies in estimating the amount after material identification.
+StEm-Net received each full unmarked mesh with its released checkpoint and official body normalization. The larger-side rule grants it the same unilateral prior. It found all nine sides, with sufficient fullness for two paired tasks. The saved GPU initialization differed from the independent CPU forward pass by up to 0.113 in fullness, despite identical input and sampling seed. Within the same GPU runs, 1,000 optimization steps reduced the median repair error from 17.76 to 10.27\,mm while paired successes fell from two to zero at 3\,mm. The strict threshold rule instead requires the two sides to fall on opposite sides of 1.10. NeuralTailor's released point-based predictor also passed zero paired tasks. Most of the remaining error in the one-to-one export condition therefore lies in estimating the amount after material identification.
 
 \def\compactMixedTrace{1}
 \input{mixed_export_results}
@@ -132,7 +134,7 @@ We repeated meshing in fresh, identically seeded processes on each original sour
 \section{Discussion}
 For these sleeves, a source flag and a measured amount preserve information that a plausible substituted pattern can erase. The later length experiment makes the scope of a record precise: it suffices for some future edits even when it cannot distinguish the histories needed for another. A retained drape provides a second route when material boundaries survive export and the native template is known. The registered-area failures show why perfect piece identification still leaves an editing problem.
 
-Our results concern program-declared intent, independently adjustable sleeves, known bodies and specified edit families. The six-bit budgets are empirical and conditional on the shared template. A welded scan, changed topology, unmatched panel or seam identities, unknown cloth deformation, or a request outside the tested family can require different evidence. The assembly cases demonstrate an error reaching a settled garment and a correction improving the affected side, along with losses on the opposite side and invalid comparisons. Physical seam appearance and sewability remain open. Per-garment scores, numerical checks and reproduction commands accompany the extended study.
+Our results concern program-declared intent, independently adjustable sleeves, known bodies and specified edit families. The six-bit budgets are empirical and conditional on the shared template. A welded scan, changed topology, unmatched panel or seam identities, unknown cloth deformation, or a request outside the tested family can require different evidence. The assembly cases demonstrate an error reaching a settled garment and a correction improving the affected side, along with losses on the opposite side and invalid comparisons. Lee et al.\ measured changes in shoulder-seam relief as added ease varied in muslin under controlled stitching conditions~\cite{muslin}. Our settled cap distances describe position on a digital body. Physical seam appearance and sewability of the repaired sleeves remain open. Per-garment scores, numerical checks and reproduction commands accompany the extended study.
 \begin{thebibliography}{10}
 \bibitem{nt} M. Korosteleva and S.-H. Lee. \href{https://github.com/maria-korosteleva/Garment-Pattern-Estimation}{NeuralTailor: Reconstructing Sewing Pattern Structures from 3D Point Clouds of Garments}. ACM Transactions on Graphics, 2022.
 \bibitem{inverse} L. Jin et al. \href{https://doi.org/10.1109/TVCG.2026.3680930}{InverseDraping: Recovering Sewing Patterns From 3D Garment Surfaces via BoxMesh Bridging}. IEEE Transactions on Visualization and Computer Graphics, 2026.
@@ -146,5 +148,6 @@ Our results concern program-declared intent, independently adjustable sleeves, k
 \bibitem{witsenhausen} H. S. Witsenhausen. \href{https://ieeexplore.ieee.org/document/1055607/}{The Zero-Error Side Information Problem and Chromatic Numbers}. IEEE Transactions on Information Theory, 22(5), 592--593, 1976.
 \bibitem{doshi} V. Doshi, D. Shah and M. M\'edard. \href{https://doi.org/10.1109/ISIT.2007.4557136}{Source Coding with Distortion through Graph Coloring}. IEEE ISIT, 2007.
 \bibitem{diana} FreeSewing contributors. \href{https://freesewing.eu/docs/designs/diana/instructions/}{Diana draped top: attaching the sleeves}. Release 4.10.2.
+\bibitem{muslin} H. Lee, S. Park and Y. Lee. \href{https://doi.org/10.1186/s40691-023-00364-6}{Quantitative analysis of 3D seam shape according to easing conditions for efficient sewing using muslin}. Fashion and Textiles, 2023.
 \end{thebibliography}
 \end{document}
