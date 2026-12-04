@@ -31,6 +31,8 @@ optimized/given_side_states,both_1.50,18,18,18,0,0,7,7,7,7,0,0,5.285344985647828
 optimized/given_side_states,plain,18,18,18,0,0,7,7,7,7,0,0,5.285344985647828,,,
 optimized/threshold,both_1.50,18,18,10,5,4,4,4,4,4,0,0,23.63516830915693,,,
 optimized/threshold,plain,18,18,10,5,4,4,4,4,4,0,0,23.63516830915693,,,
+paper_calibration/by_role_cut_paper,both_1.50,18,17,13,0,4,12,10,10,10,0,0,1.416974308189765,,,
+paper_calibration/by_role_cut_paper,plain,18,17,13,0,4,12,10,10,10,0,0,1.416974308189765,,,
 query/always,both_1.50,18,18,18,0,0,18,18,18,18,18,23,0.9755980035212133,,0,18.0
 query/always,plain,18,18,18,0,0,18,18,18,18,18,23,0.9755980035212133,,0,18.0
 query/centers_edit_disagreement,both_1.50,18,18,12,0,7,12,10,10,10,2,3,1.601112257872708,,8,10.0

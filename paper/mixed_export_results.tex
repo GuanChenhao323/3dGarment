@@ -55,7 +55,10 @@ The next consecutive window contained six plain, nine unilateral and four bilate
 Evidence and readout & First 18 & Next 19\\\midrule
 Keep incoming paper & 0 & 0\\
 StEm-Net CPU parameters & 1 & 4\\
+StEm-Net GPU start & 2 & 3\\
+StEm-Net optimized & 4 & 6\\
 StEm-Net CPU, given source flags & 5 & 5\\
+Optimized, given source flags & 7 & 7\\
 Centers alone & 8 & 12\\
 Graph threshold & 9 & 14\\
 Known face labels, threshold & 9 & 14\\
@@ -67,6 +70,8 @@ Read every source record & 18 (18) & 19 (19)\\\bottomrule
 \end{tabular}
 \end{table}
 
-In the nineteen-design window, querying different flags used five bytes to correct three of the five original failures. Uniformly choosing five records would yield 15.32 successes in expectation. Querying different edits corrected four failures using eighteen bytes; uniform selection at fourteen requests would yield 17.68 successes. If the receiver always queried the technical abstention first and sampled the remaining records uniformly, the respective expectations would be 15.89 and 17.89. Reading every record required 23 bytes. Both rules missed garment 7: both estimators suppressed its right gather ($q=1.062$). Its sleeve errors were 15.59\,mm after repair and 28.16\,mm after editing. Reading one source byte reduced both to 0.38\,mm. The opposite error occurred on garment 15. The right sleeve was originally plain; when both sleeves arrived at 1.50, the threshold retained spurious right fullness ($q=1.108$), leaving 16.62 and 24.23\,mm error. The learned head correctly selected only the left side, triggering a query; both errors fell below 0.33\,mm.
+On the nineteen designs the official 1,000-step optimization increased full passes from three at its actual GPU initialization to six. It gained garments 3, 6 and 14, with no losses. Complete side assignments rose from fourteen to seventeen, yet only one of thirteen garments with a declared gather passed both edits and repairs. Supplying true side flags to the optimized head raised the total to seven. The independent CPU forward run differed from the GPU initialization by up to 0.180 in fullness and two side decisions across 38 sleeves.
+
+In the nineteen-design window, querying different flags used five bytes to correct three of the five original failures. Uniformly choosing five records would yield 15.32 successes in expectation. Querying different edits corrected four failures using eighteen bytes; uniform selection at fourteen requests would yield 17.68 successes. If the receiver always queried the technical abstention first and sampled the remaining records uniformly, the respective expectations would be 15.89 and 17.89. Reading every record required 23 bytes. Both rules missed garment 7: both estimators suppressed its right gather ($q=1.062$). Its sleeve errors were 15.59\,mm after repair and 28.16\,mm after editing. With the true side flags supplied, the optimized neural head estimated the right fullness as 1.042 and still left 5.02\,mm of error. Reading one source byte supplied the amount as well and reduced both contour errors to 0.38\,mm. The opposite error occurred on garment 15. The right sleeve was originally plain; when both sleeves arrived at 1.50, the threshold retained spurious right fullness ($q=1.108$), leaving 16.62 and 24.23\,mm error. The learned head correctly selected only the left side, triggering a query; both errors fell below 0.33\,mm.
 
 We checked each input drape against its default avatar. After merging duplicate export vertices only when their rest and draped positions both coincided exactly, eight of eighteen and six of nineteen drapes had zero self-intersections, cloth--avatar intersections and interior cloth vertices. On the latter six the threshold and role-specific model each passed four CAD cases. Both regression cases (14 and 17) had avatar intersections. Garment 7 had none; garment 15 had 25 intersecting cloth--avatar triangle pairs. All garments remain in the CAD denominator.
