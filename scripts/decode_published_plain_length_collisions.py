@@ -59,13 +59,12 @@ def run(a):
         raise ValueError("Incomplete collision screen")
     rows = []
     for n, c, q in cases:
-        if not any(
-            int(r["rank"]) == n
-            and r["operation"] == "repair"
-            and r["same_native"] == "1"
-            for r in audit
-        ):
+        record = next(
+            r for r in audit if int(r["rank"]) == n and r["operation"] == "repair"
+        )
+        if record["legal"] != "1" or (not a.all_legal and record["same_native"] != "1"):
             continue
+        same_paper = record["same_native"] == "1"
         d = a.dataset.joinpath(*c["gid"].split("__"))
         yaml = d / (d.name + "_design_params.yaml")
         if (
@@ -96,13 +95,14 @@ def run(a):
                 donor = ordered(
                     native_spec(c["gid"], d, q, length_multiplier=(k + delta) / k)
                 )
-                if label == "shorter":
+                if label == "shorter" or not same_paper:
                     p.write_text(json.dumps(donor))
                 elif read(p) != donor:
                     raise ValueError("Different incoming geometry")
                 src = native_spec(c["gid"], d, None, length_multiplier=(k + delta) / k)
                 target = load_garmentcode(src)
-                reach = right_front(target, arm)[0]
+                measured = right_front(target, arm)
+                reach = measured[0] if measured else None
                 edit_target = load_garmentcode(
                     native_spec(
                         c["gid"], d, None, length_multiplier=(k + delta + 0.05) / k
@@ -111,7 +111,7 @@ def run(a):
                 mid = w / (label + "_mid.json")
                 kw = {"absolute": True, "program_bounds": True}
                 details = edit_file(p, mid, arm, 1, **kw)
-                interval = details["right_sleeve_f"]["interval_mm"]
+                interval = details.get("right_sleeve_f", {}).get("interval_mm")
                 for name in (
                     "source_cut",
                     "midpoint",
@@ -122,7 +122,13 @@ def run(a):
                     "interactive3",
                     "rounded_mm",
                 ):
-                    bounds, code, bits, queries = packet(name, reach, interval)
+                    bounds, code, bits, queries = None, None, 0, 0
+                    if (
+                        interval
+                        and interval[1] - interval[0] > 6
+                        and (reach is not None or name == "always_floor")
+                    ):
+                        bounds, code, bits, queries = packet(name, reach, interval)
                     cut = src if name == "source_cut" else read(mid)
                     if bounds is not None:
                         path = w / (label + name + ".json")
@@ -158,8 +164,8 @@ def run(a):
                                 "method": name,
                                 "anchor": anchor,
                                 "source_reach_mm": reach,
-                                "interval_lo_mm": interval[0],
-                                "interval_hi_mm": interval[1],
+                                "interval_lo_mm": interval[0] if interval else None,
+                                "interval_hi_mm": interval[1] if interval else None,
                                 "sent": code,
                                 "bits": bits,
                                 "queries": queries,
@@ -202,4 +208,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "study", "frozen", "collisions", "output"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--all-legal",
+        action="store_true",
+        help="Run all legal registered pairs, including distinguishable receipts",
+    )
     run(p.parse_args())
