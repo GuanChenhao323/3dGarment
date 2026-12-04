@@ -86,6 +86,13 @@ def grade(a, n, item, measurement, library, baseline):
         plans["network_areas"] = select(
             grid, np.array([measurement["areas"][k] for k in keys]), (1.0, 1.0)
         )
+    for label, area_by_panel in measurement.get("sampled_areas", {}).items():
+        if set(area_by_panel) != set(keys):
+            raise ValueError("Incomplete panel-area readout")
+        values = np.asarray([area_by_panel[k] for k in keys])
+        plans[label] = (
+            select(grid, values, (1.0, 1.0)) if np.all(values > 0) else (None, None)
+        )
     ratio = [measurement["ratios"].get(k) for k in ("l", "r")]
     if (
         all(v is not None and np.isfinite(v) and v > 0 for v in ratio)

@@ -18,21 +18,23 @@ def read_surface(path, scale):
     return vertices, faces
 
 
-def sample_points(source, samples, seed):
+def sample_points(source, samples, seed, *, return_faces=False):
     v, f = source
     triangles = v[f]
     double_area = np.linalg.norm(
         np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]), axis=1
     )
     rng = np.random.default_rng(seed)
-    selected = triangles[rng.choice(len(f), size=samples, p=double_area / double_area.sum())]
+    indices = rng.choice(len(f), size=samples, p=double_area / double_area.sum())
+    selected = triangles[indices]
     uv = rng.uniform(size=(samples, 2))
     uv[uv.sum(axis=1) > 1] = 1.0 - uv[uv.sum(axis=1) > 1]
-    return (
+    points = (
         selected[:, 0]
         + uv[:, 0, None] * (selected[:, 1] - selected[:, 0])
         + uv[:, 1, None] * (selected[:, 2] - selected[:, 0])
     )
+    return (points, indices) if return_faces else points
 
 
 def directed(source, destination, samples, seed):
