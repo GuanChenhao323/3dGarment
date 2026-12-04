@@ -92,9 +92,11 @@ def run(a):
                 "clean": clean_ranks,
             },
         )
-        if not clean_ranks:
+        if len(clean_ranks) < a.clean_order:
             return
-        rank = min(clean_ranks)
+        rank = sorted(clean_ranks)[a.clean_order - 1]
+        if a.clean_order > 1:
+            selection = f"Eligible collision-free release number {a.clean_order} in increasing frozen roster rank"
         selection += (
             " and zero independent triangle intersections on the published reference"
         )
@@ -273,4 +275,8 @@ if __name__ == "__main__":
         p.add_argument(k, type=Path)
     p.add_argument("--prepare-only", action="store_true")
     p.add_argument("--require-clean-reference", action="store_true")
-    run(p.parse_args())
+    p.add_argument("--clean-order", type=int, choices=(1, 2), default=1)
+    args = p.parse_args()
+    if args.clean_order != 1 and not args.require_clean_reference:
+        p.error("--clean-order requires --require-clean-reference")
+    run(args)
