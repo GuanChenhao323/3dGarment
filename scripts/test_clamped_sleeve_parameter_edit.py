@@ -163,6 +163,7 @@ def run(a):
                     sleeve["length"]["range"],
                     sleeve["cuff"]["cuff_len"]["range"],
                     a.archive_bits,
+                    use_cells=a.use_length_cells,
                 )
                 rows.extend(
                     {"rank": n, "history": history, **item} for item in outcomes
@@ -254,5 +255,6 @@ if __name__ == "__main__":
     for k in ("dataset", "study", "frozen", "collision_screen", "actions", "output"):
         p.add_argument(k, type=Path)
     p.add_argument("--archive-bits", type=int, nargs="+")
+    p.add_argument("--use-length-cells", action="store_true")
     p.add_argument("--parameter-grades", type=Path)
     run(p.parse_args())

@@ -1,8 +1,10 @@
 """Compare fixed-budget archives for the two active branches of a native sleeve cuff."""
 
 import math
+from statistics import median
 
 from edit_clamped_sleeve_and_cuff import cuff_geometry, edit
+from test_external_sleeve_length_handoffs import measurements
 from test_paired_release_grading import score
 
 from sewable.core.pattern import load_garmentcode
@@ -101,13 +103,56 @@ def receive(method, code, bits, band, arm, k_range, c_range):
     return k, limit
 
 
+def length_from_cell(method, code, bits, bounds, spans, band, arm, fallback):
+    """Resolve a recorded quantization cell using only the received four panels."""
+    if method == "length_only":
+        index, width = code, bits
+    elif method == "split":
+        width = bits // 2
+        index = code >> (bits - width)
+    elif method == "branch_record" and code >> (bits - 1) == 0:
+        width = bits - 1
+        index = code % (1 << width)
+    else:
+        return fallback
+
+    step = (bounds[1] - bounds[0]) / ((1 << width) - 1)
+    center = decode_uniform(index, bounds, width)
+    lo = max(bounds[0], center - step / 2, band / (0.7 * arm))
+    hi = min(bounds[1], center + step / 2)
+    estimates = []
+    for reach, den, _, _ in spans.values():
+        if den <= 0:
+            raise ValueError("Invalid effective arm length")
+        hi = min(hi, (max(50.0, reach) + 3.0 + band) / den)
+        if reach > 50.1:
+            lo = max(lo, (reach - 3.0 + band) / den)
+            estimates.append((reach + band) / den)
+    if hi < lo:
+        return fallback
+    return min(hi, max(lo, median(estimates))) if estimates else (lo + hi) / 2
+
+
 def grade_archives(
-    docs, goals, prior, rp, arm, k, limit, has_cuff, k_range, c_range, budgets
+    docs,
+    goals,
+    prior,
+    rp,
+    arm,
+    k,
+    limit,
+    has_cuff,
+    k_range,
+    c_range,
+    budgets,
+    use_cells=False,
 ):
     rows = []
     for name in ("source_cut", "interactive3"):
         doc = docs[name]
-        _, band = cuff_geometry(load_garmentcode(doc))
+        pat = load_garmentcode(doc)
+        _, band = cuff_geometry(pat)
+        spans = measurements(pat, arm) if use_cells else None
         seen = {}
         for budget in budgets:
             if budget < 3 or budget > 16:
@@ -121,6 +166,20 @@ def grade_archives(
                         method, budget, k, limit, has_cuff, k_range, c_range
                     )
                     params = receive(method, code, budget, band, arm, k_range, c_range)
+                    if use_cells:
+                        params = (
+                            length_from_cell(
+                                method,
+                                code,
+                                budget,
+                                k_range,
+                                spans,
+                                band,
+                                arm,
+                                params[0],
+                            ),
+                            params[1],
+                        )
                 for delta, target in goals.items():
                     key = (delta, *params)
                     if key not in seen:
