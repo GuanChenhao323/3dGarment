@@ -10,6 +10,7 @@ from compare_drape_surfaces import read_surface, sample_points
 from diagnose_native_gather_drape import simulation_settings
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
+from match_draped_boundary_openings import transfer
 from material_face_correspondence import reference_labels
 from prepare_recovered_drapes import record_json
 from rank_sleeve_repairs_by_material_area import NAMES, mesh_at
@@ -77,8 +78,18 @@ def evaluate(a, n, item, tmp):
     values = {}
     diagnostics = []
     chosen = {}
+    openings = {}
     for label, doc in (("received", case.incoming), ("source", case.source)):
         mesh = mesh_at(doc, tmp, sid, scale)
+        if a.openings and label == "received":
+            vs, fs, labels = template_labels(mesh)
+            extra, ns, nt = transfer(vs, fs, labels, v, f)
+            openings = {"template_loops": ns, "drape_loops": nt}
+            for name, pred in extra.items():
+                values[name] = {
+                    k: float(areas[pred == j].sum()) for j, k in enumerate(KEYS)
+                }
+                chosen[name] = pred, areas
         guess = readings(mesh, np.vstack((centers, points)))
         groups = (
             (guess[: len(f)], areas, "mesh"),
@@ -106,7 +117,7 @@ def evaluate(a, n, item, tmp):
                     complete_mm2=lib["drape"][j],
                 )
             )
-    return dict(**base, sampled_areas=values, diagnostics=diagnostics)
+    return dict(**base, sampled_areas=values, diagnostics=diagnostics, **openings)
 
 
 def run(a):
@@ -123,6 +134,11 @@ def run(a):
             network=digest(a.network / "measurements.csv"),
             library=digest(a.calibrated / "scores.csv"),
             script=digest(Path(__file__)),
+            openings=digest(
+                Path(__file__).with_name("match_draped_boundary_openings.py")
+            )
+            if a.openings
+            else None,
         ),
     )
     roster = read(p)["roster"]
@@ -143,4 +159,5 @@ if __name__ == "__main__":
     for name in ("data", "enrollment", "network", "calibrated", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--first", action="store_true")
+    p.add_argument("--openings", action="store_true")
     run(p.parse_args())
