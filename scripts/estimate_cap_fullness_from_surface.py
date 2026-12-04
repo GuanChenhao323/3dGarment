@@ -43,7 +43,7 @@ def estimate(first, last, observed):
     }
 
 
-def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1., skirt_multiplier=1.):
+def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1., skirt_multiplier=1., cuff_limit_fraction=None):
     sid = gid.split("__")[-1]
     design = yaml.safe_load((source / (sid + "_design_params.yaml")).read_text())[
         "design"
@@ -60,6 +60,13 @@ def native_spec(gid, source, factor, *, multiplier=1., length_multiplier=1., ski
             effective.append(design["left"])
         for part in effective:
             part["sleeve"]["length"]["v"] *= length_multiplier
+    if cuff_limit_fraction is not None:
+        if design["left"]["enable_asym"]["v"]:
+            raise ValueError("Cuff limit intervention requires symmetric sleeves")
+        leaf = design["sleeve"]["cuff"]["cuff_len"]
+        if not leaf["range"][0] <= cuff_limit_fraction <= leaf["range"][1]:
+            raise ValueError("Cuff limit outside declared range")
+        leaf["v"] = cuff_limit_fraction
     seed = int(hashlib.sha256(gid.encode()).hexdigest()[:8], 16)
     np.random.seed(seed)
     random.seed(seed)
