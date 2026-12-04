@@ -1,4 +1,4 @@
-"""Freeze the next consecutive test window before evaluating the edit-disagreement policy."""
+"""Enroll a consecutive disjoint sleeve window before evaluating source-query policies."""
 
 import argparse
 from collections import Counter
@@ -17,16 +17,30 @@ def run(a):
     plan = read(second)
     if plan["first_window"] != digest(first) or plan["positions"] != [193, 384]:
         raise ValueError("Expected the two fixed preceding windows")
+    start, stop = 384, 576
+    predecessors = [first, second]
+    if a.after_third:
+        third = a.after_third / "protocol.json"
+        prior = read(third)
+        if (
+            prior["positions"] != [385, 576]
+            or prior["first_window"] != digest(first)
+            or prior["second_window"] != digest(second)
+            or prior["official_split"] != digest(a.split)
+        ):
+            raise ValueError("Changed third-window enrollment")
+        predecessors.append(third)
+        start, stop = 576, 960
     hashes, ordered = split_candidates(a.freeze)
-    if hashes != plan["manifests"] or len(ordered) < 576:
+    if hashes != plan["manifests"] or len(ordered) < stop:
         raise ValueError("Different test split or incomplete window")
-    previous = {item["gid"] for p in (first, second) for item in read(p)["roster"]}
+    previous = {item["gid"] for p in predecessors for item in read(p)["roster"]}
     official = read(a.split)
     heldout = (
         set(official["test"]) - set(official["training"]) - set(official["validation"])
     )
     roster = []
-    for gid in ordered[384:576]:
+    for gid in ordered[start:stop]:
         if gid in previous:
             raise ValueError("Overlapping garment")
         folder = a.data.joinpath(*gid.split("__"))
@@ -51,7 +65,8 @@ def run(a):
             manifests=hashes,
             first_window=digest(first),
             second_window=digest(second),
-            positions=[385, 576],
+            positions=[start + 1, stop],
+            **({"third_window": digest(third)} if a.after_third else {}),
             roster=roster,
             official_split=digest(a.split),
             versions={
@@ -74,4 +89,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("freeze", "data", "first", "second", "split", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--after-third", type=Path)
     run(p.parse_args())
