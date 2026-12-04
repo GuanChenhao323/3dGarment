@@ -1,0 +1,13 @@
+subset,history,condition,policy,designs,corrected_decisions,introduced_class_failure,corrected_then_joint,corrected_but_joint_failed,remaining_rescued_by_source_measured_amount,remaining_failed_with_source_measured_amount,corrected_with_joint_gain,joint_gains,joint_losses,joint_gains_without_class_correction,repair_gains,repair_losses,edit_gains,edit_losses
+all,both,intact,model,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,plain,intact,model,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,gather,intact,model,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,both,intact,ruler,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,plain,intact,ruler,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,gather,intact,ruler,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,both,substituted,model,24,21,0,12,9,0,9,12,12,0,0,10,0,18,0
+all,plain,substituted,model,12,11,0,8,3,0,3,8,8,0,0,7,0,8,0
+all,gather,substituted,model,12,10,0,4,6,0,6,4,4,0,0,3,0,10,0
+all,both,substituted,ruler,24,23,0,14,9,0,9,14,14,0,0,11,0,20,0
+all,plain,substituted,ruler,12,12,0,9,3,0,3,9,9,0,0,7,0,9,0
+all,gather,substituted,ruler,12,11,0,5,6,0,6,5,5,0,0,4,0,11,0

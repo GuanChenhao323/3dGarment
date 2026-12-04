@@ -110,8 +110,8 @@ def run(a):
         p = model[n, h]
         symbol = p["emitted_symbol"]
         flag = p["selected"] == "1"
-        if p["selected"] not in ("0", "1") or not symbol:
-            raise ValueError("Source packet unavailable")
+        if p["selected"] not in ("", "0", "1") or (symbol and not p["selected"]):
+            raise ValueError("Invalid source packet")
         arm = (
             10
             * load_yaml(f / (f.name + "_body_measurements.yaml"))["body"]["arm_length"]
@@ -133,7 +133,7 @@ def run(a):
             with TemporaryDirectory(dir=a.out) as td:
                 root = Path(td)
                 cut = edit = None
-                if inc is not None:
+                if inc is not None and symbol:
                     path = root / "incoming.json"
                     path.write_text(json.dumps(inc))
                     repair(path, symbol, arm, root / "repair.json", consistent=False)
