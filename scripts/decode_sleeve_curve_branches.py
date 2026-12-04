@@ -49,6 +49,21 @@ MARK_METHODS = {
 COMPARISONS = ("keep", "shared_bit", "shared_right_rounded", *MARK_METHODS)
 
 
+CONTROL_METHODS = {
+    "right_controls_2mm": (2, False),
+    "right_controls_2mm_bit": (2, True),
+    "right_controls_6mm": (6, False),
+    "right_controls_6mm_bit": (6, True),
+}
+CONTROL_COMPARISONS = (
+    "keep",
+    "shared_bit",
+    "right_marks",
+    "right_marks_bit",
+    *CONTROL_METHODS,
+)
+
+
 def readings(c, chord):
     return np.array([arc_length(c, chord), float(B @ c[:, 1])])
 
@@ -88,9 +103,14 @@ def message(pat, roles, method):
     coords = {s: f.coordinates(pat.edge(k)) for s, (k, f) in roles.items()}
     if method == "keep":
         return {}, {}, 0
-    if method in MARK_METHODS:
-        shared, aligned = MARK_METHODS[method]
-        marks = {s: encode(MARKS @ cc[:, 1]) for s, cc in coords.items()}
+    if method in MARK_METHODS or method in CONTROL_METHODS:
+        if method in CONTROL_METHODS:
+            tick, aligned = CONTROL_METHODS[method]
+            shared = True
+            marks = {s: encode(2 * cc[:, 1] / tick) for s, cc in coords.items()}
+        else:
+            shared, aligned = MARK_METHODS[method]
+            marks = {s: encode(MARKS @ cc[:, 1]) for s, cc in coords.items()}
         bits = {}
         if aligned:
             sign = branch(coords["right"], roles["right"][1].chord)
@@ -139,12 +159,20 @@ def recover(doc, arm, method, bits, obs):
     result = {}
     for s, (k, f) in roles.items():
         c = f.coordinates(pat.edge(k))
-        if method in MARK_METHODS:
+        if method in MARK_METHODS or method in CONTROL_METHODS:
             if s in bits and branch(c, f.chord) != bits[s]:
                 candidates = roots(c, f.chord, readings(c, f.chord))
                 if bits[s] not in candidates:
                     return None
                 c = candidates[bits[s]]
+            if method in CONTROL_METHODS:
+                tick, _ = CONTROL_METHODS[method]
+                current = c[:, 1] * (2 / tick)
+                delta = decode(obs[s], current) - current
+                delta[abs(delta) <= 1.000001] = 0
+                c[:, 1] += delta * (tick / 2)
+                result[s] = c
+                continue
             raw_marks = MARKS @ c[:, 1]
             delta = decode(obs[s], raw_marks) - raw_marks
             delta[abs(delta) <= 1.000001] = 0
@@ -273,7 +301,9 @@ def case(a, n, c, methods, damages):
 
 def run(a):
     methods = COMPARISONS if a.mark_comparison else METHODS
-    damages = MARK_DAMAGE if a.mark_comparison else BASE_DAMAGE
+    if a.control_comparison:
+        methods = CONTROL_COMPARISONS
+    damages = MARK_DAMAGE if a.control_comparison or a.mark_comparison else BASE_DAMAGE
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
@@ -306,5 +336,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "study", "out"):
         p.add_argument(k, type=Path)
-    p.add_argument("--mark-comparison", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--mark-comparison", action="store_true")
+    group.add_argument("--control-comparison", action="store_true")
     run(p.parse_args())
