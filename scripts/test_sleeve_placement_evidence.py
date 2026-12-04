@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
+import round_sleeve_placement as rounded
 from archived_sleeve_ratio import joins
 from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import native_spec
@@ -23,21 +24,32 @@ from test_source_relative_sleeve_substitution import relative
 from sewable.core.pattern import load_garmentcode
 
 
-def placements(doc):
+def panel_translations(doc):
     pat = load_garmentcode(doc)
     _, pairs = joins(pat)
+    return np.array(
+        [
+            [pat.panels[edge[0]].placement["translation"] for edge in pair]
+            for _, pair in sorted(pairs.items())
+        ],
+        dtype=float,
+    )
 
-    def translation(pair):
-        sleeve, torso = pair
-        return np.subtract(
-            pat.panels[sleeve[0]].placement["translation"],
-            pat.panels[torso[0]].placement["translation"],
-        )
 
-    return np.stack([translation(pair) for _, pair in sorted(pairs.items())])
+def placements(doc):
+    return rounded.relative_positions(panel_translations(doc))
 
 
 def run(a):
+    if a.round_export and not a.stress_reference:
+        raise ValueError("Rounding requires the registered full-precision comparison")
+    coordinate_input = panel_translations if a.round_export else placements
+    challenge = rounded.evaluate if a.round_export else stress
+    levels, methods = (
+        (rounded.STEPS, rounded.METHODS)
+        if a.round_export
+        else (CHALLENGES, STRESS_METHODS)
+    )
     reg = read(a.frozen / "protocol.json")
     if reg["source"] != digest(a.study / "registration.json"):
         raise ValueError("Different test roster")
@@ -69,6 +81,14 @@ def run(a):
             "grid": grid,
             **(
                 {
+                    "rounding_code": digest(Path(rounded.__file__)),
+                    "rounding_steps_mm": list(levels),
+                }
+                if a.round_export
+                else {}
+            ),
+            **(
+                {
                     "stress_reference": digest(a.stress_reference),
                     "stress_code": digest(
                         Path(__file__).with_name("stress_sleeve_placement.py")
@@ -96,7 +116,9 @@ def run(a):
             source = read(src)
             loc = relative(source, native_spec(c["gid"], f, None), read(rp))
             # Both candidates are drafted from the same known template, always overriding the source fullness.
-            refs = np.stack([placements(native_spec(c["gid"], f, q)) for q in grid])
+            refs = np.stack(
+                [coordinate_input(native_spec(c["gid"], f, q)) for q in grid]
+            )
             rec = []
             for side, inc in (
                 ("left", combine(loc, source)),
@@ -118,8 +140,8 @@ def run(a):
                                 "edit": 0,
                                 "joint": 0,
                             }
-                            for v in CHALLENGES
-                            for m in STRESS_METHODS
+                            for v in levels
+                            for m in methods
                         ]
                     else:
                         labels, _, geometric = side_evidence(inc)
@@ -133,8 +155,8 @@ def run(a):
                             raise ValueError(
                                 "Stress test requires both executed actions"
                             )
-                        sr = stress(
-                            placements(inc),
+                        sr = challenge(
+                            coordinate_input(inc),
                             refs,
                             baseline,
                             actions,
@@ -227,4 +249,5 @@ if __name__ == "__main__":
     for key in ("dataset", "study", "frozen", "prior", "out"):
         p.add_argument(key, type=Path)
     p.add_argument("--stress-reference", type=Path)
+    p.add_argument("--round-export", action="store_true")
     run(p.parse_args())

@@ -1,0 +1,2 @@
+rank,enrollment,below_bound_mm,triangle_ac_bound_mm,triangle_bc_bound_mm,triangle_certified,adaptive_bit,class_order,conditional_class,fixed_bit,known_ratio,measured_1bit,measured_2bit,measured_4bit,measured_adaptive,received
+1,gather,4.4459224539852045,13.3377673619556,8.891844907970409,1,1,0,0,0,1,0,1,1,1,0

@@ -17,6 +17,9 @@ def run(a):
     designs = {k[:2] for k in rows}
     levels = ("0.0", "0.25", "0.5", "1.0", "2.0", "to_opposite")
     methods = ("paper", "placement", "guarded", "source_ruler_bit")
+    if a.round_export:
+        levels = ("0.0", "0.1", "0.5", "1.0", "2.0", "5.0")
+        methods = (*methods, "matched_grid", "matched_tie_query")
     keys = {
         (*d, s, c, m)
         for d in designs
@@ -89,6 +92,16 @@ def run(a):
                     "receipt_joint": sum(int(r["joint"]) for r in flat),
                 }
             )
+    if a.round_export:
+        for row, r0 in zip(
+            flips, sorted(designs, key=lambda x: (int(x[0]), x[1])), strict=True
+        ):
+            for side in ("left", "right"):
+                del row[side + "_first_flip_mm"]
+                for step in levels:
+                    row[side + "_moved_mm_at_" + step] = rows[
+                        r0 + (side, step, "placement")
+                    ].get("moved_mm")
     save(a.flips, flips)
     save(a.summary, out)
 
@@ -97,4 +110,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("input", "flips", "summary"):
         p.add_argument(name, type=Path)
+    p.add_argument("--round-export", action="store_true")
     run(p.parse_args())
