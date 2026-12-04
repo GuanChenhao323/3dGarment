@@ -1,0 +1,17 @@
+cohort,anchor,method,registered_designs,legal_designs,histories,interval_over_6mm,answered_histories,interactive_histories,reply_bits,applied_bounds,repair,edit,joint,both_histories_joint,either_history_joint,gained_vs_midpoint,lost_vs_midpoint
+independent,cap,source_cut,12,8,16,2,0,0,0,0,16,0,0,0,0,0,0
+independent,cap,midpoint,12,8,16,2,0,0,0,0,14,0,0,0,0,0,0
+independent,cap,always_floor,12,8,16,2,0,0,0,2,14,0,0,0,0,0,0
+independent,cap,floor_bit,12,8,16,2,2,0,2,2,14,0,0,0,0,0,0
+independent,cap,residue3,12,8,16,2,2,0,6,0,14,0,0,0,0,0,0
+independent,cap,fixed_short3,12,8,16,2,2,0,6,2,15,0,0,0,0,0,0
+independent,cap,interactive3,12,8,16,2,2,2,6,2,16,0,0,0,0,0,0
+independent,cap,rounded_mm,12,8,16,2,2,0,20,2,16,0,0,0,0,0,0
+independent,wrist,source_cut,12,8,16,2,0,0,0,0,16,11,11,5,6,2,0
+independent,wrist,midpoint,12,8,16,2,0,0,0,0,14,9,9,4,5,0,0
+independent,wrist,always_floor,12,8,16,2,0,0,0,2,14,9,9,4,5,0,0
+independent,wrist,floor_bit,12,8,16,2,2,0,2,2,14,9,9,4,5,0,0
+independent,wrist,residue3,12,8,16,2,2,0,6,0,14,9,9,4,5,0,0
+independent,wrist,fixed_short3,12,8,16,2,2,0,6,2,15,10,10,4,6,1,0
+independent,wrist,interactive3,12,8,16,2,2,2,6,2,16,11,11,5,6,2,0
+independent,wrist,rounded_mm,12,8,16,2,2,0,20,2,16,11,11,5,6,2,0

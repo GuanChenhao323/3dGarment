@@ -1,0 +1,17 @@
+cohort,anchor,method,registered_designs,legal_designs,histories,interval_over_6mm,answered_histories,interactive_histories,reply_bits,applied_bounds,repair,edit,joint,both_histories_joint,either_history_joint,gained_vs_midpoint,lost_vs_midpoint
+unseen,cap,source_cut,12,10,20,2,0,0,0,0,20,0,0,0,0,0,0
+unseen,cap,midpoint,12,10,20,2,0,0,0,0,18,0,0,0,0,0,0
+unseen,cap,always_floor,12,10,20,2,0,0,0,2,20,0,0,0,0,0,0
+unseen,cap,floor_bit,12,10,20,2,2,0,2,2,20,0,0,0,0,0,0
+unseen,cap,residue3,12,10,20,2,2,0,6,2,20,0,0,0,0,0,0
+unseen,cap,fixed_short3,12,10,20,2,2,0,6,2,18,0,0,0,0,0,0
+unseen,cap,interactive3,12,10,20,2,2,2,6,2,20,0,0,0,0,0,0
+unseen,cap,rounded_mm,12,10,20,2,2,0,20,2,20,0,0,0,0,0,0
+unseen,wrist,source_cut,12,10,20,2,0,0,0,0,20,16,16,8,8,0,0
+unseen,wrist,midpoint,12,10,20,2,0,0,0,0,18,16,16,8,8,0,0
+unseen,wrist,always_floor,12,10,20,2,0,0,0,2,20,16,16,8,8,0,0
+unseen,wrist,floor_bit,12,10,20,2,2,0,2,2,20,16,16,8,8,0,0
+unseen,wrist,residue3,12,10,20,2,2,0,6,2,20,16,16,8,8,0,0
+unseen,wrist,fixed_short3,12,10,20,2,2,0,6,2,18,16,16,8,8,0,0
+unseen,wrist,interactive3,12,10,20,2,2,2,6,2,20,16,16,8,8,0,0
+unseen,wrist,rounded_mm,12,10,20,2,2,0,20,2,20,16,16,8,8,0,0
