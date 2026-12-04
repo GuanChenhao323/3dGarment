@@ -8,6 +8,7 @@ from bound_pattern_contour_distance import edge_bounds
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from register_paired_sleeve_bodies import load_yaml
+from scipy.integrate import quad
 from scipy.optimize import brentq, minimize_scalar
 from sleeve_curve_witness import MARKS, arc_length
 from test_published_sleeves_frozen_v2 import roster
@@ -38,6 +39,19 @@ def other_root(c, chord):
         return None
     t = brentq(residual, *sorted((mid, far)))
     return trial(t)
+
+
+def independent_length(edge):
+    differences = 3 * np.diff(np.asarray(edge.pts), axis=0)
+
+    def speed(t):
+        weights = np.array([(1 - t) ** 2, 2 * t * (1 - t), t * t])
+        return float(np.linalg.norm(weights @ differences))
+
+    value, error = quad(speed, 0.0, 1.0, epsabs=1e-10, epsrel=1e-12)
+    if error > 1e-7:
+        raise ValueError("Adaptive arclength integral failed to converge")
+    return value
 
 
 def simple(p):
@@ -85,13 +99,17 @@ def run(a):
         gaps = []
         lengths = []
         marks = []
+        independent = []
+        other_marks = []
         for ref, f in roles.values():
             e, g = pat.edge(ref), alt.edge(ref)
             gaps.append(edge_bounds(e, g, 0.02, 0))
             lengths.append(abs(e.length() - g.length()))
             t = 1 / 3 if f.reverse else 2 / 3
             marks.append(float(np.linalg.norm(e.point(t) - g.point(t))))
-        if max(lengths) > 1e-5 or max(marks) > 1e-5:
+            independent.append(abs(independent_length(e) - independent_length(g)))
+            other_marks.append(float(np.linalg.norm(e.point(1 - t) - g.point(1 - t))))
+        if max(lengths + independent) > 1e-5 or max(marks) > 1e-5:
             raise ValueError(
                 "Lengths or two-dimensional marks disagree after native roundtrip"
             )
@@ -99,6 +117,8 @@ def run(a):
         row.update(
             status="matched",
             max_length_error_mm=max(lengths),
+            adaptive_length_error_mm=max(independent),
+            min_one_third_separation_mm=min(other_marks),
             max_mark_error_mm=max(marks),
             profile_low_mm=lo,
             profile_high_mm=max(v[1] for v in gaps),
