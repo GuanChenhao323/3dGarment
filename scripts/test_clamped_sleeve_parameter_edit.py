@@ -7,9 +7,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from decode_published_plain_length_collisions import packet
-from edit_clamped_sleeve_and_cuff import edit
+from edit_clamped_sleeve_and_cuff import cuff_geometry, edit
 from edit_matched_cap_intents import read
 from edit_received_sleeve_fullness import edit_file
+from encode_sleeve_cuff_branch import grade_archives
 from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from localize_sleeve_damage import digest
 from probe_published_plain_sleeve_reach import table
@@ -77,6 +78,18 @@ def run(a):
         (n, h, m) for n in valid for h in ("shorter", "longer") for m in INPUTS
     }:
         raise ValueError("Incomplete previous execution")
+    if bool(a.archive_bits) != bool(a.parameter_grades):
+        raise ValueError(
+            "Archive grading requires exact-parameter control scores and at least one budget"
+        )
+    controls = (
+        {
+            (int(r["rank"]), r["history"], r["input"], r["method"]): r
+            for r in table(a.parameter_grades)
+        }
+        if a.parameter_grades
+        else {}
+    )
     rows = []
     for n, h, c, q in roster(a):
         if h != "plain" or n not in valid:
@@ -114,6 +127,47 @@ def run(a):
                 docs = restored(
                     Path(td), donor, src, arm, old[n, history, "interactive3"]
                 )
+            if a.archive_bits:
+                names = ("source_cut", "interactive3")
+                prior = {
+                    (name, method): controls[n, history, name, method]
+                    for name in names
+                    for method in ("both", "paper")
+                }
+                rp = {
+                    name: score(docs[name], load_garmentcode(src))["full"]
+                    for name in names
+                }
+                if any(
+                    rp[name] != int(old[n, history, name]["repair"]) for name in names
+                ):
+                    raise ValueError("Changed archived repair")
+                goals = {
+                    0.05: wanted,
+                    0.025: load_garmentcode(
+                        native_spec(
+                            c["gid"], d, None, length_multiplier=(length + 0.025) / k
+                        )
+                    ),
+                }
+                pieces, _ = cuff_geometry(load_garmentcode(src))
+                outcomes = grade_archives(
+                    docs,
+                    goals,
+                    prior,
+                    rp,
+                    arm,
+                    length,
+                    sleeve["cuff"]["cuff_len"]["v"],
+                    bool(pieces),
+                    sleeve["length"]["range"],
+                    sleeve["cuff"]["cuff_len"]["range"],
+                    a.archive_bits,
+                )
+                rows.extend(
+                    {"rank": n, "history": history, **item} for item in outcomes
+                )
+                continue
             for name, doc in docs.items():
                 base = old[n, history, name]
                 rp = score(doc, load_garmentcode(src))
@@ -199,4 +253,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("dataset", "study", "frozen", "collision_screen", "actions", "output"):
         p.add_argument(k, type=Path)
+    p.add_argument("--archive-bits", type=int, nargs="+")
+    p.add_argument("--parameter-grades", type=Path)
     run(p.parse_args())
