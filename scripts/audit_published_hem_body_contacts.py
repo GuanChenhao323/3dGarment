@@ -53,6 +53,17 @@ def inspect(v, f, labels, body, body_faces, oriented):
     return row, inside
 
 
+def native_avatar(path):
+    vb, fb = igl.read_triangle_mesh(str(path))
+    vb *= 100
+    vb[:, 1] -= min(0, vb[:, 1].min())
+    solid = trimesh.Trimesh(vb, fb, process=False)
+    oriented = solid.is_watertight and solid.is_winding_consistent
+    if oriented and solid.volume < 0:
+        fb = fb[:, ::-1].copy()
+    return vb, fb, oriented
+
+
 def run(a):
     cold = read(a.cold / "protocol.json")
     prep = read(a.prepared / "registration.json")
@@ -66,13 +77,7 @@ def run(a):
         or prep["cold"] != digest(a.cold / "protocol.json")
     ):
         raise ValueError("Body or pose does not match the static native collider")
-    vb, fb = igl.read_triangle_mesh(str(a.body))
-    vb *= 100
-    vb[:, 1] -= min(0, vb[:, 1].min())
-    solid = trimesh.Trimesh(vb, fb, process=False)
-    oriented = solid.is_watertight and solid.is_winding_consistent
-    if oriented and solid.volume < 0:
-        fb = fb[:, ::-1].copy()
+    vb, fb, oriented = native_avatar(a.body)
     (original,) = (a.prepared / "source").glob("*_sim.obj")
     registration = read(a.warm / "protocol.json")
     if digest(original) != registration["pose"]:
@@ -84,7 +89,15 @@ def run(a):
         return p.with_name(p.stem + "_segmentation.txt").read_text().splitlines()
 
     metrics, reference = inspect(refv, reff, labels(warm_mesh), vb, fb, oriented)
-    rows = [dict(mode="published", method="source", mesh=digest(original), **metrics)]
+    corrected = "pose_correction" in prep
+    rows = [
+        dict(
+            mode="corrected_start" if corrected else "published",
+            method="source",
+            mesh=digest(original),
+            **metrics,
+        )
+    ]
     for mode, root, names in (
         ("cold", a.cold, cold["cuts"]),
         ("warm", a.warm, METHODS),
@@ -112,10 +125,9 @@ def run(a):
                 raise ValueError("Warm material identities changed")
             stats, inside = inspect(v, f, labels(p), vb, fb, oriented)
             if mode == "warm" and reference is not None:
-                stats.update(
-                    inside_already_published=len(inside & reference),
-                    inside_new=len(inside - reference),
-                )
+                field = "inside_in_start" if corrected else "inside_already_published"
+                stats[field] = len(inside & reference)
+                stats["inside_new"] = len(inside - reference)
             rows.append(
                 dict(
                     mode=mode,
