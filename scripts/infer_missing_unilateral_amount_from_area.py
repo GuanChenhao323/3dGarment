@@ -110,8 +110,23 @@ def evaluate(a, n, gid, meta, case, bank, tmp):
             nodes.append((float(q), material(doc) if doc is not None else None))
         grids.append(nodes)
     options = [("registered", idx, declared[idx]), ("received_plain", None, None)]
-    for method, obs in (("archived_contour", material(src)), ("draped_panels", drape)):
-        fits = [side_fit(nodes, obs) for nodes in grids]
+    def paired_areas(areas):
+        # Left/right ratios pair the homologous front and back panels.
+        return areas[:2] / areas[2:]
+
+    observations = [("archived_contour", material(src)), ("draped_panels", drape)]
+    trials = [(method, obs, grids) for method, obs in observations]
+    if a.paired_strain:
+        paired_grids = [
+            [(q, paired_areas(areas) if areas is not None else None) for q, areas in nodes]
+            for nodes in grids
+        ]
+        trials.extend(
+            (method + "_ratio", paired_areas(obs), paired_grids)
+            for method, obs in observations
+        )
+    for method, obs, hypotheses in trials:
+        fits = [side_fit(nodes, obs) for nodes in hypotheses]
         if any(x is None for x in fits) or abs(fits[0][0] - fits[1][0]) < 1e-12:
             options.append((method, None, None))
         else:
@@ -173,6 +188,7 @@ def run(a):
             "edits": digest(a.edits / "protocol.json"),
             "surfaces": digest(a.surfaces / "protocol.json"),
             "ranks": ranks,
+            "paired_strain": a.paired_strain,
         },
     )
     result = []
@@ -201,4 +217,5 @@ if __name__ == "__main__":
     for k in ("clean", "dataset", "edits", "surfaces", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--first", action="store_true")
+    p.add_argument("--paired-strain", action="store_true")
     run(p.parse_args())
