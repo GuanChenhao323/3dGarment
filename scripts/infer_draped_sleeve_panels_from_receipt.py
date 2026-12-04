@@ -88,7 +88,28 @@ def evaluate(a, n, item, tmp):
                 w, fw = welded(v, f)
                 extra, ns, nt = transfer(vs, fs, labels, w, fw)
                 extra = {"welded_" + name: x for name, x in extra.items()}
-                pieces, openings = transfer_parts(mesh, vs, fs, labels, v, f, fw)
+                pieces, openings = transfer_parts(
+                    mesh, vs, fs, labels, v, f, fw, controls=a.audit_order
+                )
+                if a.audit_order:
+                    rng = np.random.default_rng(base["seed"])
+                    so, vo, fo = (rng.permutation(k) for k in (len(fs), len(v), len(f)))
+                    new_f = np.argsort(vo)[f[fo]]
+                    _, new_welded = welded(v[vo], new_f)
+                    replay, _ = transfer_parts(
+                        mesh,
+                        vs,
+                        fs[so],
+                        labels[so],
+                        v[vo],
+                        new_f,
+                        new_welded,
+                        controls=True,
+                    )
+                    openings["permutation_mismatches"] = {
+                        m: int(np.count_nonzero(y[fo] != replay[m]))
+                        for m, y in pieces.items()
+                    }
                 extra.update(pieces)
                 openings["duplicates"] = len(v) - len(w)
             else:
@@ -143,6 +164,7 @@ def run(a):
             network=digest(a.network / "measurements.csv"),
             library=digest(a.calibrated / "scores.csv"),
             script=digest(Path(__file__)),
+            audit_order=a.audit_order,
             export_components=digest(
                 Path(__file__).with_name("match_draped_export_components.py")
             )
@@ -175,4 +197,8 @@ if __name__ == "__main__":
     p.add_argument("--first", action="store_true")
     p.add_argument("--openings", action="store_true")
     p.add_argument("--export-components", action="store_true")
-    run(p.parse_args())
+    p.add_argument("--audit-order", action="store_true")
+    a = p.parse_args()
+    if a.audit_order and not a.export_components:
+        p.error("--audit-order requires --export-components")
+    run(a)

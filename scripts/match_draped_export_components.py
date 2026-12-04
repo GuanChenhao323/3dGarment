@@ -5,9 +5,11 @@ from itertools import islice
 import networkx as nx
 import numpy as np
 from rank_sleeve_repairs_by_material_area import NAMES
+from scipy.optimize import linear_sum_assignment
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
+from scipy.spatial.distance import cdist
 
 
 def welded(v, f):
@@ -68,7 +70,7 @@ def centers(v, f, groups):
     ), weight
 
 
-def transfer_parts(mesh, vs, fs, labels, vt, ft, fw):
+def transfer_parts(mesh, vs, fs, labels, vt, ft, fw, *, controls=False):
     ids = components(vt, ft)
     target, mass = centers(vt, ft, ids)
     nearest = labels[cKDTree(vs[fs].mean(axis=1)).query(vt[ft].mean(axis=1))[1]]
@@ -79,6 +81,9 @@ def transfer_parts(mesh, vs, fs, labels, vt, ft, fw):
         "component_vote_mesh": votes.argmax(axis=0)[ids] - 1,
         "component_graph_mesh": np.full(len(ft), -1),
     }
+    if controls:
+        for m in ("component_centers_mesh", "component_topology_mesh"):
+            parts[m] = np.full(len(ft), -1)
     src, sem = material_ids(mesh, fs)
     details = {"export_parts": len(target), "template_parts": None, "isomorphisms": 0}
     if src is None:
@@ -87,6 +92,11 @@ def transfer_parts(mesh, vs, fs, labels, vt, ft, fw):
     details["template_parts"] = len(source)
     if len(source) != len(target):
         return parts, details
+    if controls:
+        targets, assignment = linear_sum_assignment(cdist(target, source))
+        parts["component_centers_mesh"] = sem[assignment[np.argsort(targets)]][ids]
+    agreed = None
+    consistent = True
     g, h = material_graph(fs, src), material_graph(fw, ids)
     matcher = nx.algorithms.isomorphism.GraphMatcher(h, g)
     best = float("inf")
@@ -96,6 +106,10 @@ def transfer_parts(mesh, vs, fs, labels, vt, ft, fw):
         if n > 1024:
             return parts, details
         order = np.array([mapping[i] for i in range(len(target))])
+        if agreed is None:
+            agreed = sem[order]
+        elif not np.array_equal(agreed, sem[order]):
+            consistent = False
         cost = float(np.linalg.norm(source[order] - target, axis=1).sum())
         if cost < best - 1e-9:
             best, best_labels = cost, sem[order]
@@ -105,6 +119,8 @@ def transfer_parts(mesh, vs, fs, labels, vt, ft, fw):
             and not np.array_equal(best_labels, sem[order])
         ):
             best_labels = None
+    if controls and consistent and agreed is not None:
+        parts["component_topology_mesh"] = agreed[ids]
     if best_labels is not None:
         parts["component_graph_mesh"] = best_labels[ids]
     return parts, details

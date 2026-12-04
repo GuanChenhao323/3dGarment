@@ -39,6 +39,9 @@ def run(a):
                         "drape_loops",
                     )
                 },
+                "permutation_errors": d.get("permutation_mismatches", {}).get(
+                    r["method"]
+                ),
                 "intersection_mm2": intersect,
                 "union_mm2": union,
                 "iou": intersect / union,
