@@ -34,6 +34,7 @@ def analyze(a):
             "study": digest(a.surfaces / "protocol.json"),
             "scores": digest(a.scores),
             "script": digest(Path(__file__)),
+            "include_cut_paper": a.include_cut_paper,
         },
     )
     rows = []
@@ -79,6 +80,11 @@ def analyze(a):
                         "plain_drape_rest": float(drape[1 - idx, k] / rest[1 - idx, k]),
                     }
                 )
+                if a.include_cut_paper:
+                    pair[-1].update(
+                        gathered_drape_paper=float(drape[idx, k] / flat[idx, k]),
+                        plain_drape_paper=float(drape[1 - idx, k] / flat[1 - idx, k]),
+                    )
             atomic_table(dest, pair)
         rows.extend(table(dest))
     atomic_table(a.out / "scores.csv", rows)
@@ -88,4 +94,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("clean", "data", "surfaces", "scores", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--include-cut-paper", action="store_true")
     analyze(p.parse_args())
