@@ -104,6 +104,17 @@ def main(a):
                 ("scaled_calibration_" + b, arm * r["decoded_limit_mm"] / r["arm_mm"])
                 for b, r in data.items()
             )
+            if a.parameter_control:
+                limits = [
+                    (
+                        "scaled_parameter_" + str(row["budget"]),
+                        arm * row["decoded_limit_mm"] / row["arm_mm"],
+                    )
+                    for row in pack["packets"]
+                    if row["rank"] == rank
+                    and row["method"] == "parameter"
+                    and row["budget"] in (5, 8, 10)
+                ]
             cache = {}
             for method, limit in limits:
                 h = min(cb, limit) if method != "received_fixed" else limit
@@ -124,7 +135,12 @@ def main(a):
                         **cache[h],
                     )
                 )
-    save(a.roster / "cuff_size_transfer.csv", rows)
+    output = (
+        "cuff_size_parameter_control.csv"
+        if a.parameter_control
+        else "cuff_size_transfer.csv"
+    )
+    save(a.roster / output, rows)
 
 
 if __name__ == "__main__":
@@ -132,4 +148,5 @@ if __name__ == "__main__":
     p.add_argument("data", type=Path)
     p.add_argument("roster", type=Path)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--parameter-control", action="store_true")
     main(p.parse_args())
