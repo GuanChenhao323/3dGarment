@@ -11,7 +11,7 @@ from adaptive_sleeve_handoff import arcs, width
 from audit_published_sleeve_substitutions import grade, sleeve_geometry
 from edit_matched_cap_intents import read
 from edit_saved_sleeve_request import repair
-from estimate_cap_fullness_from_surface import native_spec
+from estimate_cap_fullness_from_surface import native_spec, registered_spec
 from execute_published_sleeve_photo_decisions import encoded
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
@@ -33,7 +33,7 @@ def relative(source, base, alt):
     return sleeve_geometry(source, result) if result is not None else None
 
 
-def case(a, n, h, c, registered, model):
+def case(a, n, h, c, registered, model, *, model_at_receipt=None):
     f = a.dataset.joinpath(*c["gid"].split("__"))
     src = f / (f.name + "_specification.json")
     path = Path(registered["receipt"])
@@ -76,11 +76,21 @@ def case(a, n, h, c, registered, model):
         )
         if incoming is not None:
             sent.write_text(json.dumps(incoming))
-        for name in ("source_model", "source_ruler", "received_ruler"):
+        methods = ["source_model", "source_ruler", "received_ruler"]
+        if model_at_receipt is not None:
+            if (incoming is None) != (model_at_receipt["paper"] is None):
+                raise ValueError("Changed local substitution eligibility")
+            if incoming is not None:
+                incoming = registered_spec(model_at_receipt["paper"], incoming)
+                sent.write_text(json.dumps(incoming))
+            methods.append("received_model")
+        for name in methods:
             flag = symbol = None
             if name == "source_model":
                 flag = None if model["selected"] == "" else model["selected"] == "1"
                 symbol = model["emitted_symbol"]
+            elif name == "received_model":
+                flag, symbol = model_at_receipt["selected"], model_at_receipt["symbol"]
             elif name == "source_ruler" or incoming is not None:
                 paper = src if name == "source_ruler" else sent
                 flag = calibrated_class(load_garmentcode(read(paper)), 0.1)
