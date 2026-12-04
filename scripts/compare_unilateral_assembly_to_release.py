@@ -32,8 +32,6 @@ def assess(a):
     (_, info) = samples(a.clean)
     folder = a.dataset.joinpath(*list(info)[rank - 1].split("__"))
     sid = folder.name
-    original = folder / (sid + "_specification.json")
-    source = read(original)
     checks = materials["materials"][str(rank)]
     target = next(r for r in table(a.avatar / "scores.csv") if int(r["rank"]) == rank)
     if target["valid"] != "1" or any(
@@ -46,9 +44,16 @@ def assess(a):
     ):
         raise ValueError("Released surface or original paper changed")
     routes = [r for r in table(a.assembly / "routes.csv") if r["step"] == "repair"]
+    compare_repair_routes(a.assembly, folder, rank, routes)
+
+
+def compare_repair_routes(assembly, folder, rank, routes):
+    sid = folder.name
+    original = folder / (sid + "_specification.json")
+    source = read(original)
     ref = routes[0]["reference"]
     plans = [{"method": "source", "changed": "", "cut": ref}] + routes
-    pp = a.assembly / "cuts" / ref / original.name
+    pp = assembly / "cuts" / ref / original.name
     source["pattern"]["panel_order"] = [
         k for k in source["pattern"]["panel_order"] if k is not None
     ]
@@ -64,12 +69,12 @@ def assess(a):
             name,
             len(panel.edges) - 1 - i if panel.meta.get("reversed") else i,
         )
-    scale = load_yaml(a.assembly / "release_config.yaml")["sim"]["config"][
+    scale = load_yaml(assembly / "release_config.yaml")["sim"]["config"][
         "resolution_scale"
     ]
     published, missing = release_curves(folder, sid, ordered_curves(pp, scale, roles))
     complete = not missing and len(published) == 4
-    solver = {r["cut"]: r for r in table(a.assembly / "assemblies.csv")}
+    solver = {r["cut"]: r for r in table(assembly / "assemblies.csv")}
     distances = {}
     rows = []
     for r in plans:
@@ -78,11 +83,11 @@ def assess(a):
             continue
         valid = solver[cut]["valid"] == "1"
         if cut not in distances and valid and complete:
-            p = a.assembly / "cuts" / cut
+            p = assembly / "cuts" / cut
             mesh = Path(read(p / "0/drape.json")["final_mesh"])
             if not mesh.resolve().is_relative_to((p / "0").resolve()):
                 raise ValueError("Unregistered output")
-            with TemporaryDirectory(dir=a.assembly) as tmp:
+            with TemporaryDirectory(dir=assembly) as tmp:
                 cold = read_seams(read(p / original.name), mesh, scale, Path(tmp))
             distances[cut] = {
                 s: float(
@@ -107,7 +112,7 @@ def assess(a):
                 **{s + "_cap_mm": distances.get(cut, {}).get(s) for s in SIDES},
             }
         )
-    atomic_table(a.assembly / "release_cap_scores.csv", rows)
+    atomic_table(assembly / "release_cap_scores.csv", rows)
 
 
 if __name__ == "__main__":
