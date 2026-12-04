@@ -35,6 +35,9 @@ def run(reports, dest):
     start = reports / "mixed_export_stemnet_gpu_start_actions.csv"
     if start.is_file():
         series.insert(1, ("StEm-Net GPU start", load(start, "threshold")))
+    likelihood = reports / "independent_mixed_export_likelihood.csv"
+    if likelihood.is_file():
+        series.append(("Role-specific area model", load(likelihood, "by_role")))
     states = {
         "00": "Plain",
         "10": "Left gather",

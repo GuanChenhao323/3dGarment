@@ -24,6 +24,8 @@ StEm-Net optimized & 10 & 5 & 4 & 4 & 10 & 5 & 4 & 4 & 4\\
 StEm-Net CPU head, given side flags & 18 & 0 & 0 & 5 & 18 & 0 & 0 & 5 & 5\\
 Export centers, one-to-one & 11 & 0 & 8 & 9 & 10 & 1 & 8 & 8 & 8\\
 Export adjacency and centers & 11 & 0 & 7 & 9 & 11 & 0 & 7 & 9 & 9\\
+Graph, pooled area likelihood & 13 & 0 & 4 & 6 & 13 & 0 & 4 & 6 & 6\\
+Graph, role-specific likelihood & 13 & 0 & 4 & 10 & 13 & 0 & 4 & 10 & 10\\
 Registered material labels & 11 & 0 & 8 & 9 & 11 & 0 & 8 & 9 & 9\\
 Declared sides and amounts & 18 & 0 & 0 & 18 & 18 & 0 & 0 & 18 & 18\\\bottomrule
 \end{tabular}
@@ -39,3 +41,7 @@ We explored whether a receiver could consult the stored source record only when 
 
 \paragraph{Modeling paired area changes.}
 The maximum-change rule missed genuine gathers with correctly identified panels. In the sixteen unilateral development garments, front and back log area changes from rest mesh to drape were correlated within a sleeve ($r=0.990$ for plain and $0.898$ for gathered sleeves). Their standard deviations were also smaller for gathered panels (0.0080 and 0.0086) than for plain panels (0.0342 and 0.0375). We used these paired residuals as a proxy for draped-to-cut distortion. For each side let $y$ contain the two observed log areas and $a(q)$ the linearly interpolated native log areas. We compare the score $p_0(y-a(1))$ of a plain sleeve to $(Q-1)^{-1}\int_1^Q p_1(y-a(q))\,dq$ for a gathered sleeve. Both states have prior weight one half. The $p_j$ are bivariate Gaussians with half the sample cross-covariance retained. We also tested a common Gaussian fitted across both roles. If the integrated score favors gathering, we use the most likely active amount for drafting. All calibration data and choices preceded scoring the next disjoint confirmation window.
+
+On these eighteen garments the same graph acquisition returned seventeen cases under each substitution. Both likelihood variants reduced missed true gathers from seven to four among those returns and introduced zero false gathers. Both recovered the complete side assignment on thirteen designs, up from eleven. The pooled likelihood passed both operations on only six garments under both substitutions. Separate plain/gather residual models passed ten, including all nine previous successes and garment 7. Median repair error on the seventeen returns fell from 1.81 to 1.43\,mm for the role-specific model. On garment 12 it restored both intended sides and reduced repair error from 110.86 to 4.23\,mm, still above tolerance. The improvement is one additional completed garment in the window used to diagnose the threshold, so we froze both variants for a separate nineteen-design confirmation.
+
+In that next consecutive window, six garments were plain on both sides, nine were unilateral and four were bilateral. The frozen threshold with graph-constrained matching returned eighteen of nineteen on each receipt, recovered the complete side assignment on sixteen, and passed both CAD operations under both substitutions on fourteen. There was one false gather and one missed gather among returned assignments in each arm. Centers alone passed both receipts on twelve; known material labels on fourteen; retaining the receipt on zero; and supplying the declared state and amount on nineteen. These are the independent results for the frozen area threshold.
