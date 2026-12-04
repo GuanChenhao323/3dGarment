@@ -1,0 +1,13 @@
+subset,method,designs,receipts,passed_all_six,joint,intact_asym_joint,intact_asym_receipts
+all,both_gather,1,6,0,2,0,2
+all,both_plain,1,6,0,2,0,2
+all,declared_sides,1,6,1,6,2,2
+all,one_gather,1,6,0,2,2,2
+all,overall_class,1,6,0,4,0,2
+all,source_ruler_sides,1,6,1,6,2,2
+certified,both_gather,1,6,0,2,0,2
+certified,both_plain,1,6,0,2,0,2
+certified,declared_sides,1,6,1,6,2,2
+certified,one_gather,1,6,0,2,2,2
+certified,overall_class,1,6,0,4,0,2
+certified,source_ruler_sides,1,6,1,6,2,2
