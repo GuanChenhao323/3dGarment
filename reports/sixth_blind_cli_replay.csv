@@ -1,0 +1,5 @@
+rank,history,arm,same_receipt_pair,bytes,dataset_files_opened,joint,repair_mm,edit_mm
+4,00,right_shape,1,3,1,1,0.0,1.2710574864626038e-13
+4,00,both_amount_and_shape,0,3,1,1,0.18730794570076326,0.18730794570081866
+4,11,left_shape,1,3,1,1,0.0,1.2710574864626038e-13
+4,11,both_amount_and_shape,0,3,1,1,0.18730794570076326,0.18730794570081866
