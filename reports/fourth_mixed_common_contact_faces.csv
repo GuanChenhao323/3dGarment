@@ -1,0 +1,6 @@
+rank,method,native_pairs,fixed_pairs,same_rest_pairs,fixed_material_panels,max_common_center_shift_mm,fixed_pairs_shared_with_both
+45,target,0,0,0,{},,0
+45,exact_round_trip,4,0,0,{},,0
+45,both_rounded,9,9,7,"{""right_btorso/right_btorso"": 1, ""right_btorso/right_ftorso"": 2, ""right_btorso/right_sleeve_b"": 2, ""right_ftorso/right_ftorso"": 1, ""right_ftorso/right_sleeve_b"": 2, ""right_ftorso/right_sleeve_f"": 1}",2.6887602093821594,9
+45,left_rounded,0,6,0,"{""right_btorso/right_sleeve_b"": 2, ""right_ftorso/right_ftorso"": 1, ""right_ftorso/right_sleeve_b"": 2, ""right_ftorso/right_sleeve_f"": 1}",,6
+45,right_rounded,0,6,0,"{""right_btorso/right_sleeve_b"": 2, ""right_ftorso/right_ftorso"": 1, ""right_ftorso/right_sleeve_b"": 1, ""right_ftorso/right_sleeve_f"": 2}",,5

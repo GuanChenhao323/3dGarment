@@ -1,0 +1,6 @@
+rank,method,vertices,faces,remapped_panels,max_rest_delta_mm
+45,target,6486,12732,0,0.0
+45,exact_round_trip,6486,12732,0,0.0
+45,both_rounded,6486,12732,4,1.4842403940751616
+45,left_rounded,6486,12732,2,0.15179673172948452
+45,right_rounded,6486,12732,2,1.4842403940751616

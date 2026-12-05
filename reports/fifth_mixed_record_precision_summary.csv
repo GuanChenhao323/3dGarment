@@ -1,0 +1,13 @@
+method,arm,designs,returned,exact,false_gathers,missed_gathers,repair,edit,joint,both_receipts,queries,wire_bytes,median_scored_repair_mm,micro_iou,unexpected_unqueried_failures,uniform_queries_expected_joint
+record/declared_flags_6,both_1.50,44,44,44,0,0,43,43,43,43,44,56,0.7422130420486175,,,
+record/declared_flags_6,plain,44,44,44,0,0,43,43,43,43,44,56,0.7422130420486576,,,
+record/declared_flags_7,both_1.50,44,44,44,0,0,43,43,43,43,44,56,0.5792662470311658,,,
+record/declared_flags_7,plain,44,44,44,0,0,43,43,43,43,44,56,0.5792662470311658,,,
+record/declared_parameters_6,both_1.50,44,44,44,0,0,43,43,43,43,44,56,0.7422130420486175,,,
+record/declared_parameters_6,plain,44,44,44,0,0,43,43,43,43,44,56,0.7422130420486576,,,
+record/declared_parameters_7,both_1.50,44,44,44,0,0,43,43,43,43,44,56,0.5149429283522797,,,
+record/declared_parameters_7,plain,44,44,44,0,0,43,43,43,43,44,56,0.5149429283522489,,,
+record/measured_6,both_1.50,44,44,44,0,0,43,43,43,43,44,56,0.7422130420486175,,,
+record/measured_6,plain,44,44,44,0,0,43,43,43,43,44,56,0.7422130420486576,,,
+record/measured_7,both_1.50,44,44,44,0,0,43,43,43,43,44,56,0.5792662470311658,,,
+record/measured_7,plain,44,44,44,0,0,43,43,43,43,44,56,0.5792662470311658,,,
