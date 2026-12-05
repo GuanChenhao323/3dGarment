@@ -1671,3 +1671,5 @@ Use `scripts/diagnose_native_cap_handoff.py DATA COHORT PAIR_TRIAL OUT` for eval
 Run `scripts/test_native_panel_archive.py DATA COHORT PAIR_TRIAL OUT` to compare full-template redraw, a two-byte version-aware choice between copying and redraw, and exact compressed source panels with the incoming stitch graph. The archive uses a preset dictionary derived from the decoded native template and reports the size without that dictionary as well.
 
 Run `scripts/test_native_draft_selector.py trial DATA COHORT PAIR_TRIAL SCIPY_1_14_1 SCIPY_1_13_1 OUT` under the registered SciPy 1.15.3 environment. The additional paths are import overlays with identical NumPy and curve libraries. The author selects a rendition using the original paper only. All receivers use the same editing displacement.
+
+Use `scripts/test_checked_panel_archive.py DATA COHORT ARCHIVE_TRIAL OUT` to compare sender-verified whole-panel supplements with and without an eight-byte equality marker. Selection can use the declared source and specified next edit. The receiver sees only the incoming cut, template and transmitted bytes.
