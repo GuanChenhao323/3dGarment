@@ -1617,3 +1617,12 @@ Use `summarize_sleeve_copy_collisions.py SCORES OUT.csv` to count mistyped and u
 For the receiver-only measurement comparator run `test_template_sleeve_interval.py DATA COHORT OUT`. It reconstructs the four Cartesian corners and the center of the two decoded rounding intervals from the shared drafting program. A side is retained if its measured ratio lies between the minimum and maximum of the five template measurements; an unavailable grid rejects both sides. A second receiver additionally compares the source nibble for that side. Neither receiver uses the original ratio when deciding whether to copy the panel.
 
 The native three-byte reader and writer are in `sewable/core/sleeve_measurement.py`. Run `check_equal_budget_sleeve_mesh.py DATA SEVENTH PREVIOUS OUT` to replay frozen endpoints from the two three-byte formats, compare eleven-bit measured-state gating at the same budget, and mesh the two unilateral erasures in fresh processes. Both the unchanged and altered sleeve panels are scored against a repeated native source mesh.
+
+For paired equal-length front-cap histories, run the following in the existing GarmentCode environment. SET7 denotes the four-design final cohort and SET6 the preceding cohort. All outputs belong in the user workspace.
+
+```bash
+python scripts/test_equal_length_cap_histories.py "$DATA" "$SET7" "$TRIAL"
+python scripts/audit_equal_length_cap_targets.py "$DATA" "$SET7" "$TRIAL" "$AUDIT"
+python scripts/test_blind_mixed_cap_repair.py "$DATA" "$SET7" "$BLIND7"
+python scripts/test_blind_mixed_cap_repair.py "$DATA" "$SET6" "$BLIND6"
+```
