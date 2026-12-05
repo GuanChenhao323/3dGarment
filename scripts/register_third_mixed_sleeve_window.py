@@ -46,6 +46,22 @@ def run(a):
             raise ValueError("Changed fourth-window enrollment")
         predecessors.append(fourth)
         start, stop = 960, 1344
+    if a.after_fifth:
+        if not a.after_fourth:
+            raise ValueError("Missing fourth-window predecessor")
+        fifth = a.after_fifth / "protocol.json"
+        prior = read(fifth)
+        if (
+            prior["positions"] != [961, 1344]
+            or prior["fourth_window"] != digest(fourth)
+            or prior["third_window"] != digest(third)
+            or prior["second_window"] != digest(second)
+            or prior["first_window"] != digest(first)
+            or prior["official_split"] != digest(a.split)
+        ):
+            raise ValueError("Changed fifth-window enrollment")
+        predecessors.append(fifth)
+        start, stop = 1344, 1728
     hashes, ordered = split_candidates(a.freeze)
     if hashes != plan["manifests"] or len(ordered) < stop:
         raise ValueError("Different test split or incomplete window")
@@ -67,9 +83,11 @@ def run(a):
         if min(qs) < 1 or gid.replace("__", "/") not in heldout:
             raise ValueError("Unsupported sleeve domain or shared train/test design")
         roster.append(
-            dict(
-                gid=gid, design=digest(path), mask="".join(str(int(q > 1)) for q in qs)
-            )
+            {
+                "gid": gid,
+                "design": digest(path),
+                "mask": "".join(str(int(q > 1)) for q in qs),
+            }
         )
     if not roster:
         raise ValueError("Empty test window")
@@ -90,6 +108,18 @@ def run(a):
                     ),
                 }
                 if a.after_fourth
+                else {}
+            ),
+            **(
+                {
+                    "fifth_window": digest(fifth),
+                    "sender_screen": digest(
+                        Path(__file__).with_name(
+                            "screen_unilateral_record_precision.py"
+                        )
+                    ),
+                }
+                if a.after_fifth
                 else {}
             ),
             roster=roster,
@@ -116,4 +146,5 @@ if __name__ == "__main__":
         p.add_argument(k, type=Path)
     p.add_argument("--after-third", type=Path)
     p.add_argument("--after-fourth", type=Path)
+    p.add_argument("--after-fifth", type=Path)
     run(p.parse_args())

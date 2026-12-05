@@ -45,11 +45,15 @@ def run(a):
         ref = index(table(path), "declared_parameters_7")
         inputs = [digest(path)]
         prefix = ""
-    else:
+    elif a.batches:
         ref = index([r for f in a.batches for r in table(f)])
         inputs = [digest(f) for f in a.batches]
         prefix = "full_"
-    if ref.keys() != {(n, arm) for n in range(1, len(roster) + 1) for arm in ARMS}:
+    else:
+        ref, inputs, prefix = None, [], ""
+    if ref is not None and ref.keys() != {
+        (n, arm) for n in range(1, len(roster) + 1) for arm in ARMS
+    }:
         raise ValueError("Incomplete frozen receipt scores")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
@@ -84,11 +88,26 @@ def run(a):
             author_fix, author_edit = author.grade(qs)
             rows = []
             for arm, received in zip(ARMS, ((1.0, 1.0), (1.5, 1.5)), strict=True):
-                baseline = ref[n, arm]
+                received_actions = None
+                if ref is None:
+                    received_actions = prepare_actions(a.data, item, received)
+                    fr, fe = received_actions.grade(q6)
+                    baseline = {
+                        "source_mask": item["mask"],
+                        "repair": fr["full"],
+                        "edit": fe["full"],
+                        "repair_mm": fr["sleeve_mm"],
+                        "edit_mm": fe["sleeve_mm"],
+                        "cap_mm": fe["cap_mm"],
+                    }
+                else:
+                    baseline = ref[n, arm]
                 if baseline["source_mask"] != item["mask"]:
                     raise ValueError("Different garment")
                 if use_extra:
-                    f, g = prepare_actions(a.data, item, received).grade(qs)
+                    if received_actions is None:
+                        received_actions = prepare_actions(a.data, item, received)
+                    f, g = received_actions.grade(qs)
                     fix, edit, rm, em, cap = (
                         f["full"],
                         g["full"],
@@ -138,4 +157,9 @@ if __name__ == "__main__":
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--precision", type=Path)
     g.add_argument("--batches", nargs="+", type=Path)
+    g.add_argument(
+        "--direct",
+        action="store_true",
+        help="Execute both receipt baselines after the author chooses its packet.",
+    )
     run(p.parse_args())
