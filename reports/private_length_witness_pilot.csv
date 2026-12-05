@@ -1,0 +1,13 @@
+rank,receipt,side,method,queried,extra_bytes,verified_lengths,min_length,max_length,topology_conflict,repair_separation_mm,edit_separation_mm,repair_placed_mm,edit_placed_mm,joint
+1,plain,left,fit,0,0,0,,,0,0.0,0.0,0.0,0.0,1
+1,plain,left,always_six_bits,1,1,0,,,0,0.0,0.0,0.0,0.0,1
+1,plain,left,witness_query,0,0,0,,,0,0.0,0.0,0.0,0.0,1
+1,plain,right,fit,0,0,0,,,0,0.0,0.0,0.0,0.0,1
+1,plain,right,always_six_bits,1,1,0,,,0,0.0,0.0,1.0389521904292842,1.0389521904292842,1
+1,plain,right,witness_query,0,0,0,,,0,0.0,0.0,0.0,0.0,1
+1,both,left,fit,0,0,0,,,0,0.0,0.0,0.0,0.0,1
+1,both,left,always_six_bits,1,1,0,,,0,0.0,0.0,0.0,0.0,1
+1,both,left,witness_query,0,0,0,,,0,0.0,0.0,0.0,0.0,1
+1,both,right,fit,0,0,0,,,0,0.0,0.0,47.00134227114421,47.00134227114421,0
+1,both,right,always_six_bits,1,1,0,,,0,0.0,0.0,1.0389521904292842,1.0389521904292842,1
+1,both,right,witness_query,0,0,0,,,0,0.0,0.0,47.00134227114421,47.00134227114421,0

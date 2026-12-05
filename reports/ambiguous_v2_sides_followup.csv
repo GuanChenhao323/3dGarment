@@ -1,0 +1,5 @@
+rank,edition,receipt,flags,forced_side,tie
+1,1.15.3,plain,00,left,1
+1,1.15.3,both,11,right,0
+1,1.14.1,plain,00,left,1
+1,1.14.1,both,11,left,1

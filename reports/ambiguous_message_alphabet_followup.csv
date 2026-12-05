@@ -1,0 +1,13 @@
+rank,side,min_messages_lower,min_messages_upper,representative,midpoint_worst_placed_mm
+1,left,1,1,midpoint,2.8253317069316557
+1,right,1,1,midpoint,1.9047892817607273
+2,left,2,2,separate,
+2,right,2,2,separate,
+3,left,2,2,separate,
+3,right,2,2,separate,
+4,left,1,1,midpoint,1.6576063355396755
+4,right,1,1,midpoint,2.566740793668517
+5,left,2,2,separate,
+5,right,2,2,separate,
+6,left,1,1,midpoint,1.8480272420916768
+6,right,1,1,fixed_0,

@@ -1,0 +1,3 @@
+rank,side,min_messages_lower,min_messages_upper,representative,midpoint_worst_placed_mm
+1,left,2,2,separate,
+1,right,2,2,separate,
