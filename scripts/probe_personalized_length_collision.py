@@ -23,7 +23,16 @@ def canonical(doc):
     return json.dumps(doc, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
-def observation(gid, folder, cfg, receipt, state):
+def observed_doc(doc, sort_stitches):
+    if not sort_stitches:
+        return doc
+    pattern = dict(doc["pattern"])
+    pattern["stitches"] = sorted(pattern["stitches"], key=canonical)
+    return {**doc, "pattern": pattern}
+
+
+def observation(gid, folder, cfg, receipt, state, sort_stitches):
+    receipt = observed_doc(receipt, sort_stitches)
     start = settings(cfg, state, None)
     value, diag = fit_length(
         receipt, start, folder / (folder.name + "_body_measurements.yaml"), gid
@@ -41,7 +50,7 @@ def observation(gid, folder, cfg, receipt, state):
     accepted = []
     for v in sorted(probes):
         candidate = draft_design(gid, folder, settings(cfg, state, v))
-        if canonical(candidate) == canonical(receipt):
+        if canonical(observed_doc(candidate, sort_stitches)) == canonical(receipt):
             accepted.append(v)
     return value, accepted
 
@@ -74,9 +83,12 @@ def run(a):
         a.out / "protocol.json",
         {
             "cohort": digest(plan),
+            "stitch_list_order": "sorted complete oriented entries"
+            if a.sort_stitches
+            else "native order",
             "code": digest(Path(__file__)),
             "rank": a.rank,
-            "observation": "canonical whole native receipt with ordered lists retained; source edition and gather side known; fit and its sampled plateau bounds plus public nominal and range endpoints",
+            "observation": "canonical whole native receipt with selected stitch-list order; source edition and gather side known; fit and its sampled plateau bounds plus public nominal and range endpoints",
             "query": "compare extreme verified compatible lengths at repair and semantic edit; request six-bit field if topology differs or a corresponding placed point is more than 6 mm apart, or no inverse fit; absence of witness is inconclusive",
         },
     )
@@ -90,7 +102,9 @@ def run(a):
     quant = designs(gid, folder, cfg, decoded)
     rows = []
     for state in ("plain", "both"):
-        chosen, accepted = observation(gid, folder, cfg, ref["cuts"][state], state)
+        chosen, accepted = observation(
+            gid, folder, cfg, ref["cuts"][state], state, a.sort_stitches
+        )
         fit = designs(gid, folder, cfg, chosen) if chosen is not None else None
         for side in SIDES:
             peak, a0, b0, rsep, esep, topology = query_witness(
@@ -143,4 +157,9 @@ if __name__ == "__main__":
     for k in ("data", "cohort", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--rank", type=int, default=1)
+    p.add_argument(
+        "--sort-stitches",
+        action="store_true",
+        help="Canonicalize the order of complete stitch entries for both inverse fitting and exact observation checks",
+    )
     run(p.parse_args())
