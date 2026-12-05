@@ -44,13 +44,13 @@ def run(a):
         first = read(a.after / "selection.json")
         if (
             prior["selection"] != digest(a.after / "selection.json")
-            or first["kind"] != plan["kind"]
+            or first["kind"] not in (plan["kind"], "next-six-external-arc-edits-v1")
             or first["source"] != plan["source"]
             or first["manifests"] != plan["manifests"]
             or len(prior["roster"]) != first["target_count"]
         ):
             raise ValueError("Unmatched first prospectively selected cohort")
-        start = prior["counts"]["configs"]
+        start = first.get("skip", 0) + prior["counts"]["configs"]
         plan.update(
             kind="next-six-external-arc-edits-v1",
             after=digest(a.after / "protocol.json"),
