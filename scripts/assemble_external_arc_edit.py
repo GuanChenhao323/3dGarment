@@ -95,12 +95,12 @@ def prepare(a, gid, sample, rank):
         ):
             raise ValueError("Changed registered flat edit")
         routes.append(
-            dict(
-                method=name,
-                cut=store(a.out, sample.name, cut).parent.name,
-                sleeve_mm=grade["sleeve_mm"],
-                segments=sum(map(len, cap_roles(cut).values())),
-            )
+            {
+                "method": name,
+                "cut": store(a.out, sample.name, cut).parent.name,
+                "sleeve_mm": grade["sleeve_mm"],
+                "segments": sum(map(len, cap_roles(cut).values())),
+            }
         )
     atomic_table(a.out / "routes.csv", routes)
 
@@ -123,18 +123,18 @@ def run(a):
         prepare(a, gid, sample, rank)
     record_json(
         a.out / "protocol.json",
-        dict(
-            rank=rank,
-            selection="first different edit topology, independent of arc scores",
-            cohort=digest(plan),
-            bounds=digest(a.bounds / "scores.csv"),
-            arc=digest(a.arc / "scores.csv"),
-            code=digest(Path(__file__)),
-            solver=digest(sim),
-            config=digest(a.config),
-            flat_routes=digest(a.out / "routes.csv"),
-            metric="symmetric mean distance for every sleeve-to-torso edge, only on clean pairs",
-        ),
+        {
+            "rank": rank,
+            "selection": "first different edit topology, independent of arc scores",
+            "cohort": digest(plan),
+            "bounds": digest(a.bounds / "scores.csv"),
+            "arc": digest(a.arc / "scores.csv"),
+            "code": digest(Path(__file__)),
+            "solver": digest(sim),
+            "config": digest(a.config),
+            "flat_routes": digest(a.out / "routes.csv"),
+            "metric": "symmetric mean distance for every sleeve-to-torso edge, only on clean pairs",
+        },
     )
     if a.prepare_only:
         return
@@ -154,12 +154,12 @@ def run(a):
                     raise ValueError("Incomplete correspondence on sleeve cap")
                 for edge in seq:
                     scores.append(
-                        dict(
-                            method=route["method"],
-                            panel=panel,
-                            raw_edge=edge[1],
-                            mean_mm=curve_distance(seq[edge], tracks[panel][edge]),
-                        )
+                        {
+                            "method": route["method"],
+                            "panel": panel,
+                            "raw_edge": edge[1],
+                            "mean_mm": curve_distance(seq[edge], tracks[panel][edge]),
+                        }
                     )
             atomic_table(a.out / "cap_segments.csv", scores)
 
