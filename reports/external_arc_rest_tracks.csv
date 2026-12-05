@@ -1,0 +1,4 @@
+method,segments,vertices,faces,trace_knots,max_remap_mm
+target,5,18178,36028,237,0.0
+keep,5,18044,35760,233,0.0
+arc,5,18201,36074,237,0.0
