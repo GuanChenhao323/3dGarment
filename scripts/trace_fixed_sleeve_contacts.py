@@ -77,7 +77,7 @@ def run(a):
             "fixed": digest(a.fixed / "protocol.json"),
             "code": digest(Path(__file__)),
             "finals": {k: digest(v[0]) for k, v in observations.items()},
-            "tracked": tracked,
+            "tracked": [list(pair) for pair in tracked],
             "sample": "CPU initialization and end of every frame; unchanged native stepping",
             "settings": digest(cfg),
             "texture": digest(a.texture),
