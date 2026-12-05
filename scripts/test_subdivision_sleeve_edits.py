@@ -79,7 +79,7 @@ def sample_chain(row, t):
     return np.concatenate([values[0], *(p[1:] for p in values[1:])])
 
 
-def arc_transfer(a, b, c):
+def arc_transfer(a, b, c, coordinate="arc"):
     if len(b[1]) != len(c[1]):
         raise ValueError("donor segmentation changed")
     t = np.linspace(0.0, 1.0, 257)
@@ -93,7 +93,12 @@ def arc_transfer(a, b, c):
             raise ValueError("degenerate arc sample")
         return distances / distances[-1]
 
-    s, d = stations(source), stations(before)
+    if coordinate == "ordinal":
+        s, d = (np.linspace(0, 1, len(points)) for points in (source, before))
+    elif coordinate == "arc":
+        s, d = stations(source), stations(before)
+    else:
+        raise ValueError("unknown transfer coordinate")
     displacement = after - before
     desired = source + np.column_stack(
         [np.interp(s, d, displacement[:, i]) for i in range(2)]
@@ -134,7 +139,7 @@ def morph(src, before, after, mode="parent"):
             segments = list(split(updated, knot)) if knot is not None else [updated]
         else:
             try:
-                segments, residual = arc_transfer(a, b, c)
+                segments, residual = arc_transfer(a, b, c, mode)
             except ValueError as ex:
                 return None, str(ex), None
             maxerr = max(maxerr, residual)
