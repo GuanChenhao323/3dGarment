@@ -1661,3 +1661,7 @@ Run `scripts/score_sleeve_material_overlap.py TRIAL OUT` for the same-flat-coord
 For a completed base/exchange pair, add `--matched` to score both candidates with one set of weights at reference coordinates covered by both. The output includes every stage and side and flags invalid assemblies.
 
 Run `scripts/bound_released_redraft_sources.py DATA COHORT PAIR_TRIAL OUT` to test whether one short packet and one received paper correspond to two native targets too far apart for any single repair or edit within the 3 mm matched-edge tolerance.
+
+Rebuild the paired material figure from the aggregate ledger with `python scripts/draw_sleeve_material_pairs.py reports/fifth_mixed_material_matched.csv paper/sleeve_material_pairs.pdf`.
+
+Add `--native` to `scripts/replay_crossed_cap_handoff.py DATA COHORT PAIR_TRIAL OUT` to replay the first native pair in separate sender and receiver processes on identical released input. It checks the original pair scores and the number of distinct short and extended packets.

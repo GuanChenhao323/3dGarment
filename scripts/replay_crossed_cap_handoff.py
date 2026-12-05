@@ -1,4 +1,4 @@
-"""Replay the normal-direction ambiguity with and without supplemental control coordinates."""
+"""Replay two source histories on one published receipt in an isolated receiver."""
 
 import argparse
 import json
@@ -26,10 +26,11 @@ def run(a):
         (n, i) for n, i in enumerate(read(plan)["roster"], 1) if i["mask"] == "11"
     )
     grade = a.previous / f"r{rank:03}.csv"
+    received_name = "release" if a.native else "published"
     expected = {
         (r["source"], r["method"]): r
         for r in table(grade)
-        if r["side"] == "left" and r["receipt"] == "published"
+        if r["receipt"] == received_name and (a.native or r["side"] == "left")
     }
     folder = a.data.joinpath(*item["gid"].split("__"))
     config = folder / (folder.name + "_design_params.yaml")
@@ -37,6 +38,11 @@ def run(a):
     act = prepare_actions(a.data, item)
     start = act.draft(act.declared)
     end = act.draft(act.future(act.declared))
+    other_name, other = (
+        ("redraft", start)
+        if a.native
+        else ("normal", change_balance(act.source, "left"))
+    )
     guard = Path(__file__).with_name("replay_blind_sleeve_handoff.py").resolve()
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
@@ -47,8 +53,8 @@ def run(a):
             "cli": digest(CLI),
             "guard": digest(guard),
             "code": digest(Path(__file__)),
-            "sources": ["published", "normal"],
-            "receipt": "shared published cut; left front cap varies",
+            "sources": [received_name, other_name],
+            "receipt": "shared published cut",
         },
     )
     rows = []
@@ -63,14 +69,11 @@ def run(a):
             [sys.executable, CLI, "shared", item["gid"], config, shared], check=True
         )
         prefixes = set()
-        extras = set()
-        for name, source in (
-            ("published", act.source),
-            ("normal", change_balance(act.source, "left")),
-        ):
+        extended = set()
+        for name, source in ((received_name, act.source), (other_name, other)):
             path = private / (name + ".json")
             path.write_text(json.dumps(source))
-            target = relative(source, start, end)
+            target = end if name == "redraft" else relative(source, start, end)
             for mode in ("shape_offset", "sparse_controls"):
                 wire = root / (name + mode + ".bin")
                 result = root / (name + mode)
@@ -100,7 +103,7 @@ def run(a):
                 packet = wire.read_bytes()
                 prefixes.add(packet[:3])
                 if mode == "sparse_controls":
-                    extras.add(packet[3:])
+                    extended.add(packet)
                 rp, ep = (
                     metric(read(result / "repair.json"), source),
                     metric(read(result / "edit.json"), target),
@@ -130,8 +133,16 @@ def run(a):
                         "edit_mm": ep["sleeve_mm"],
                     }
                 )
-        if len(prefixes) != 1 or len(extras) != 2:
-            raise ValueError("Expected identical prefixes and distinct supplements")
+        counts = (1, 2)
+        if a.native:
+            counts = tuple(
+                1 + int(expected[received_name, m]["distinct_messages"])
+                for m in ("shape_offset", "sparse_controls")
+            )
+        if (len(prefixes), len(extended)) != counts:
+            raise ValueError(
+                "Isolated channel distinguishes different sources from the frozen comparison"
+            )
     atomic_table(a.out / "scores.csv", rows)
 
 
@@ -139,4 +150,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "cohort", "previous", "out"):
         p.add_argument(k, type=lambda x: Path(x).resolve())
+    p.add_argument(
+        "--native",
+        action="store_true",
+        help="Use the native redraft at declared settings as the second source",
+    )
     run(p.parse_args())
