@@ -1,0 +1,9 @@
+rank,side,method,panel,attachment,valid_pair,center_mm
+1,right,fixed_placements,right_sleeve_b,0,1,7.2131569313498485
+1,right,fixed_placements,right_sleeve_f,0,1,7.21776393084705
+1,right,fixed_placements,sl_right_cuff_b,1,1,7.360985045722972
+1,right,fixed_placements,sl_right_cuff_f,1,1,7.3609850457238615
+1,right,transfer_placements,right_sleeve_b,0,1,0.06266862497091245
+1,right,transfer_placements,right_sleeve_f,0,1,0.24316934745668375
+1,right,transfer_placements,sl_right_cuff_b,1,1,0.012377508949459012
+1,right,transfer_placements,sl_right_cuff_f,1,1,0.01237750894865565

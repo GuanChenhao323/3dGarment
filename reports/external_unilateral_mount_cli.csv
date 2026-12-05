@@ -1,0 +1,5 @@
+variant,side,same_registered_panels,source_stitches,placed_mm,registered_mm,same_score
+fixed_placements,right,1,1,7.373315470197335,7.373315470197335,1
+transfer_placements,right,1,1,0.08657111716927451,0.08657111716927451,1
+both,right,1,1,0.08657111716927451,0.08657111716927451,1
+identity,right,1,1,0.0,0.0,1

@@ -1,0 +1,5 @@
+rank,stage,side,status,coverage,base_mm,exchange_mm,base_deg,exchange_deg
+4,repair,left,invalid,,,,,
+4,repair,right,invalid,,,,,
+4,edit,left,overlap,1.0,4.020795984598736,2.742369521872864,10.804218878192316,7.60495245403959
+4,edit,right,overlap,1.0,17.23671340449695,16.76324425802783,44.890397409147354,40.924135934454895

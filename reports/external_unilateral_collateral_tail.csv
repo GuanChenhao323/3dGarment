@@ -1,0 +1,5 @@
+rank,edition,side,panels_changed,panels,fields,other_sleeve_exact,placements_exact,flat_lower_mm,flat_upper_mm
+1,1.15.3,left,0,,,1,1,0.0,0.0
+1,1.15.3,right,2,sl_right_cuff_skirt_b|sl_right_cuff_skirt_f,translation,1,0,0.0,0.0
+1,1.14.1,left,0,,,1,1,0.0,0.0
+1,1.14.1,right,2,sl_right_cuff_skirt_b|sl_right_cuff_skirt_f,translation,1,0,0.0,0.0

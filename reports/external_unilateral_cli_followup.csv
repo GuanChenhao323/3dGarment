@@ -1,0 +1,7 @@
+rank,side,command,paper,sleeve_mm,reference_file_equal,untouched_exact,stitches_exact,unscoped_intact_upper_mm,unscoped_same_intact_mesh_panels
+1,left,explicit,1,0.19540329382239813,1,1,1,1.0345658394727079e-13,0
+1,left,both,1,0.19540329382239813,1,1,1,1.0345658394727079e-13,0
+1,left,identity,1,0.0,1,1,1,1.0345658394727079e-13,0
+1,right,explicit,1,0.16825319230865343,1,1,1,1.705325695313731e-13,0
+1,right,both,1,0.16825319230865343,1,1,1,1.705325695313731e-13,0
+1,right,identity,1,0.0,1,1,1,1.705325695313731e-13,0

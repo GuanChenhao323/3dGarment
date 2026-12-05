@@ -1,0 +1,5 @@
+rank,method,stage,paper_mm,status,left_cand_coverage,left_ref_coverage,left_position_mm,left_plane_deg,right_cand_coverage,right_ref_coverage,right_position_mm,right_plane_deg
+4,regenerate,repair,0.6267892558275895,invalid,,,,,,,,
+4,regenerate,edit,0.6267892558275895,valid,1.0,1.0,4.013333078186669,10.796516109632762,1.0,1.0,17.2812742681182,44.939054294544135
+4,four_bit_tag,repair,0.0761742548003816,valid,1.0,1.0,1.4874227857258324,4.040287068988493,1.0,1.0,8.064856180375298,25.22820867713382
+4,four_bit_tag,edit,0.0761742548003249,valid,1.0,1.0,2.74071316191097,7.607747581162,1.0,1.0,16.757502170416608,40.95058325023213
