@@ -1,3 +1,4 @@
 rank,method,stage,paper_mm,valid_reference,valid_candidate,left_cap_mm,right_cap_mm,reference_cloth_pairs,reference_avatar_pairs,reference_inside_vertices,candidate_cloth_pairs,candidate_avatar_pairs,candidate_inside_vertices
 38,base,repair,19.413849159080684,0,0,,,13,0,0,4,0,0
 38,exchange,repair,0.6898787703624263,0,1,,,13,0,0,0,0,0
+38,base,edit,19.413849159080655,1,0,,,0,0,0,5,0,0
