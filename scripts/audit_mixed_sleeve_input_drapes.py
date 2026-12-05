@@ -18,7 +18,8 @@ from test_published_single_gather_edits import atomic_table
 
 def run(a):
     plan = a.cohort / "protocol.json"
-    if read(a.likelihood / "protocol.json")["cohort"] != digest(plan):
+    identity = "enrollment" if a.published_head else "cohort"
+    if read(a.likelihood / "protocol.json")[identity] != digest(plan):
         raise ValueError("Unmatched enrolled cohort")
     body = native_avatar(a.avatar)
     if not body[2]:
@@ -40,7 +41,8 @@ def run(a):
         sample = a.data.joinpath(*item["gid"].split("__"))
         sid = sample.name
         pose = sample / (sid + "_sim.ply")
-        received = read(a.likelihood / f"r{n:03}_measurements.json")["surface"]
+        suffix = ".json" if a.published_head else "_measurements.json"
+        received = read(a.likelihood / f"r{n:03}{suffix}")["surface"]
         if digest(pose) != received:
             raise ValueError("CAD policy used a different draped surface")
         if not dest.exists():
@@ -103,4 +105,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("data", "cohort", "likelihood", "avatar", "out"):
         p.add_argument(key, type=Path)
+    p.add_argument(
+        "--published-head",
+        action="store_true",
+        help="Verify input mesh hashes against the registered official network run.",
+    )
     run(p.parse_args())
