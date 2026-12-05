@@ -76,6 +76,17 @@ def run(a):
             ("rank", "source_edition", "side", "index"),
         ),
     }
+    if a.component is not None:
+        results["joint_waistband_component_edits.csv"] = collect(
+            a.component, sources, 16, keys
+        )
+    if a.midpoints is not None:
+        results["joint_native_midpoints.csv"] = collect(
+            a.midpoints,
+            [("", None)],
+            192,
+            ("source_edition", "side", "interval", "method"),
+        )
     a.out.mkdir(exist_ok=True, parents=True)
     for name, rows in results.items():
         save(a.out, name, rows)
@@ -85,4 +96,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("joint", "waistband", "style", "released", "weld", "grid", "out"):
         p.add_argument(key, type=Path)
+    p.add_argument("--component", type=Path)
+    p.add_argument("--midpoints", type=Path)
     run(p.parse_args())
