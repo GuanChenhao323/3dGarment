@@ -1,0 +1,5 @@
+rank,method,frame,initial_pairs,initial_tracked,final_pairs,first_tracked,frames_with_tracked,terminal_mask_stable_from,gravity_frame,full_mesh_peak_pairs
+45,target,407,155,0,0,114,7,208,10,155
+45,left_rounded,407,155,0,6,95,231,214,10,155
+45,right_rounded,407,155,0,6,99,303,329,10,155
+45,both_rounded,407,155,0,9,149,66,386,10,155
