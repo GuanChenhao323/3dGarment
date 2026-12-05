@@ -19,6 +19,8 @@ from sewable.core.sleeve_record import unpack_sleeves
 def run(a):
     plan = a.cohort / "protocol.json"
     roster = read(plan)["roster"]
+    if not 1 <= a.grade_from <= a.first or (not a.grade and a.grade_from != 1):
+        raise ValueError("Invalid native grading range")
     if not 1 <= a.first <= len(roster) or read(a.geometry / "protocol.json")[
         "cohort"
     ] != digest(plan):
@@ -73,7 +75,7 @@ def run(a):
                     "batch_reply": len(response),
                 }
             )
-            if a.grade:
+            if a.grade and i + 1 >= a.grade_from:
                 received = (1.0, 1.0) if arm == "plain" else (1.5, 1.5)
                 actions = prepare_actions(a.data, roster[i], received)
                 for method, pair in (("base", initial), ("exchange", z), ("full", ref)):
@@ -87,6 +89,8 @@ def run(a):
                             method + "_edit_cap_mm": edit["cap_mm"],
                         }
                     )
+    if a.grade:
+        rows = [r for r in rows if r["rank"] >= a.grade_from]
     atomic_table(a.out, rows)
 
 
@@ -95,6 +99,12 @@ if __name__ == "__main__":
     for name in ("data", "cohort", "geometry", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--first", type=int, required=True)
+    p.add_argument(
+        "--grade-from",
+        type=int,
+        default=1,
+        help="First enrolled rank whose CAD outputs need scoring.",
+    )
     p.add_argument(
         "--grade",
         action="store_true",
