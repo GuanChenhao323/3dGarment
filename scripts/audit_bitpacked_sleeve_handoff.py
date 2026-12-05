@@ -133,6 +133,11 @@ def run(a):
                         "reverse": bitmap,
                         "reply": reply,
                         "interactive": initial + bitmap + reply,
+                        "byte_aligned_direct": sum(map(len, records)),
+                        "byte_aligned_interactive": len(records)
+                        + sum(p[0] >= 248 for p in records)
+                        + bitmap
+                        + reply,
                     }
                 )
     atomic_table(a.out / "scores.csv", rows)
