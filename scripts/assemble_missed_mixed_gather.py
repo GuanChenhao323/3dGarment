@@ -84,6 +84,65 @@ def precision_records(folder):
     }
 
 
+def prepare_settings(a, sample):
+    a.out.mkdir(parents=True, exist_ok=True)
+    archived = read(a.reference / "protocol.json")
+    sim = Path(__file__).with_name("simulate_garmentcode_control.py").resolve()
+    cfg = load_yaml(a.reference / "release_config.yaml")
+    if (
+        archived["settings"] != digest(a.reference / "release_config.yaml")
+        or archived["solver"] != digest(sim)
+        or archived["texture"] != digest(a.texture)
+        or archived["body"] != digest(a.body)
+        or digest(
+            a.system
+            / read(a.system / "system.json")["bodies_default_path"]
+            / "mean_all.obj"
+        )
+        != digest(a.body)
+    ):
+        raise ValueError("Simulator, native body or texture changed")
+    cfg["sim"]["config"] = simulation_settings(
+        sample.parent / "dataset_properties_default_body.yaml"
+    )
+    a.config = a.out / "release_config.yaml"
+    if not a.config.exists():
+        with a.config.open("x") as out:
+            yaml.safe_dump(cfg, out)
+    if load_yaml(a.config) != cfg:
+        raise ValueError("Changed released simulation settings")
+    a.resolution = cfg["sim"]["config"]["resolution_scale"]
+    return sim
+
+
+def simulate_routes(a, sample, sim, routes):
+    body = native_avatar(a.body)
+    quality_rows = []
+
+    @cache
+    def simulate(key):
+        path = a.out / "cuts" / key / (sample.name + "_specification.json")
+        track, row = inspect_cut(path, a, sim, body)
+        quality_rows.append(row)
+        atomic_table(a.out / "assemblies.csv", quality_rows)
+        return track, row["valid"]
+
+    result = []
+    for route in sorted(routes, key=lambda r: r["stage"] != "repair"):
+        ref, ref_ok = simulate(route["reference"])
+        cut, cut_ok = simulate(route["cut"])
+        out = dict(**route, valid_reference=ref_ok, valid_candidate=cut_ok)
+        for side in ("left", "right"):
+            names = [side + "_sleeve_" + h for h in ("f", "b")]
+            out[side + "_cap_mm"] = (
+                float(np.mean([curve_distance(cut[k], ref[k]) for k in names]))
+                if ref_ok and cut_ok
+                else None
+            )
+        result.append(out)
+        atomic_table(a.out / "scores.csv", result)
+
+
 def run(a):
     plan = a.cohort / "protocol.json"
     rowsets = [a.queries, a.geometry, a.contacts]
@@ -119,33 +178,7 @@ def run(a):
     n = min(eligible)
     item = read(plan)["roster"][n - 1]
     sample = a.data.joinpath(*item["gid"].split("__"))
-    a.out.mkdir(parents=True, exist_ok=True)
-    archived = read(a.reference / "protocol.json")
-    sim = Path(__file__).with_name("simulate_garmentcode_control.py").resolve()
-    cfg = load_yaml(a.reference / "release_config.yaml")
-    if (
-        archived["settings"] != digest(a.reference / "release_config.yaml")
-        or archived["solver"] != digest(sim)
-        or archived["texture"] != digest(a.texture)
-        or archived["body"] != digest(a.body)
-        or digest(
-            a.system
-            / read(a.system / "system.json")["bodies_default_path"]
-            / "mean_all.obj"
-        )
-        != digest(a.body)
-    ):
-        raise ValueError("Simulator, native body or texture changed")
-    cfg["sim"]["config"] = simulation_settings(
-        sample.parent / "dataset_properties_default_body.yaml"
-    )
-    a.config = a.out / "release_config.yaml"
-    if not a.config.exists():
-        with a.config.open("x") as out:
-            yaml.safe_dump(cfg, out)
-    if load_yaml(a.config) != cfg:
-        raise ValueError("Changed released simulation settings")
-    a.resolution = cfg["sim"]["config"]["resolution_scale"]
+    sim = prepare_settings(a, sample)
     acts = prepare_actions(a.data, item, (1.0, 1.0))
     if a.precision:
         methods = []
@@ -219,31 +252,7 @@ def run(a):
     )
     if a.prepare_only:
         return
-    body = native_avatar(a.body)
-    quality_rows = []
-
-    @cache
-    def simulate(key):
-        path = a.out / "cuts" / key / (sample.name + "_specification.json")
-        track, row = inspect_cut(path, a, sim, body)
-        quality_rows.append(row)
-        atomic_table(a.out / "assemblies.csv", quality_rows)
-        return track, row["valid"]
-
-    result = []
-    for route in sorted(routes, key=lambda r: r["stage"] != "repair"):
-        ref, ref_ok = simulate(route["reference"])
-        cut, cut_ok = simulate(route["cut"])
-        out = dict(**route, valid_reference=ref_ok, valid_candidate=cut_ok)
-        for side in ("left", "right"):
-            names = [side + "_sleeve_" + h for h in ("f", "b")]
-            out[side + "_cap_mm"] = (
-                float(np.mean([curve_distance(cut[k], ref[k]) for k in names]))
-                if ref_ok and cut_ok
-                else None
-            )
-        result.append(out)
-        atomic_table(a.out / "scores.csv", result)
+    simulate_routes(a, sample, sim, routes)
 
 
 if __name__ == "__main__":
