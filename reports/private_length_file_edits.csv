@@ -1,0 +1,9 @@
+window,rank,receipt,inferred,side,stage,reply_bytes,flat_mm,placed_mm,pass
+followup,2,both,both,left,repair,0,0.0,0.0,1
+followup,2,both,both,left,edit,0,0.0,0.0,1
+followup,2,both,both,right,repair,1,0.0,0.0,1
+followup,2,both,both,right,edit,1,0.0,0.0,1
+followup,3,both,both,left,repair,0,0.6501706112342731,0.6501706112344521,1
+followup,3,both,both,left,edit,0,0.0,0.0,1
+followup,3,both,both,right,repair,0,1.3669013673663812,1.308663513860317,1
+followup,3,both,both,right,edit,0,1.3669013673663812,1.308663513860317,1
