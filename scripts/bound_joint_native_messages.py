@@ -7,7 +7,7 @@ import os
 import subprocess
 import sys
 from functools import cache
-from itertools import combinations
+from itertools import combinations, pairwise
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -65,6 +65,75 @@ def clique_and_cover(edges, cover):
     return best, chosen
 
 
+def refine_bounds(edges, cover, clique, chosen):
+    from scipy.optimize import Bounds, LinearConstraint, milp
+
+    n = len(edges)
+    bounds = Bounds(np.zeros(n), np.ones(n))
+
+    def solve(cost, matrix, lo, hi):
+        result = milp(
+            cost,
+            integrality=np.ones(n),
+            bounds=bounds,
+            constraints=LinearConstraint(matrix, lo, hi),
+            options={"time_limit": 15},
+        )
+        if result.x is None:
+            return []
+        return list(np.flatnonzero(result.x > 0.5))
+
+    forbidden = [(i, j) for i, j in combinations(range(n), 2) if j not in edges[i]]
+    if forbidden:
+        constraint = np.zeros((len(forbidden), n))
+        for k, (i, j) in enumerate(forbidden):
+            constraint[k, [i, j]] = 1
+        proposal = solve(-np.ones(n), constraint, -np.inf, 1)
+    else:
+        proposal = list(range(n))
+    if len(proposal) > len(clique) and all(
+        j in edges[i] for i, j in combinations(proposal, 2)
+    ):
+        clique = proposal
+    coverage = np.array([[int(i in c) for c in cover] for i in range(n)])
+    proposal = solve(np.ones(n), coverage, 1, np.inf)
+    if (
+        proposal
+        and len(proposal) < len(chosen)
+        and set.union(*(cover[i] for i in proposal)) == set(range(n))
+    ):
+        chosen = proposal
+    return clique, chosen
+
+
+def add_midpoints(grid, prior_grid, library, challenge, plan):
+    base = read(library / "protocol.json")
+    trial = read(challenge / "protocol.json")
+    if (
+        base["grid"] != digest(prior_grid / "scores.csv")
+        or trial["library"] != digest(library / "scores.csv")
+        or base["cohort"] != digest(plan)
+        or trial["cohort"] != digest(plan)
+        or base["rank"] != trial["rank"]
+    ):
+        raise ValueError(
+            "The midpoint challenge and the trained dictionary must use the certified grid"
+        )
+    values = {}
+    for row in table(challenge / "scores.csv"):
+        if row["method"] == "uniform":
+            key = int(row["interval"]), int(row["source_edition"]), row["side"]
+            if key in values:
+                raise ValueError("Duplicate off-grid target")
+            values[key] = float(row["length"])
+    mid = [(a + b) / 2 for a, b in pairwise(grid)]
+    if values != {
+        (i, ed, side): v for i, v in enumerate(mid) for ed in range(2) for side in SIDES
+    }:
+        raise ValueError("Expected all 64 verified interstitial targets")
+    return sorted([*grid, *mid])
+
+
 def run(a):
     plan = a.cohort / "protocol.json"
     prior = read(a.grid / "protocol.json")
@@ -75,6 +144,16 @@ def run(a):
         raise ValueError(
             "The registered shared observation requires seventeen histories"
         )
+    lengths = [float(r["length"]) for r in grid]
+    extra = {}
+    if a.include_midpoints:
+        library, challenge = a.include_midpoints
+        lengths = add_midpoints(lengths, a.grid, library, challenge, plan)
+        extra = {
+            "midpoint_scores": digest(challenge / "scores.csv"),
+            "midpoint_source": digest(challenge / "protocol.json"),
+            "refinement": "33 lengths with bounded-time binary optimization; all clique and cover witnesses rechecked",
+        }
     rank = prior["rank"]
     item = read(plan)["roster"][rank - 1]
     gid = item["gid"]
@@ -92,8 +171,9 @@ def run(a):
             "rank": rank,
             "grid": digest(a.grid / "scores.csv"),
             "previous_check": digest(a.grid / "protocol.json"),
+            **extra,
             "observation": "one common incoming 1.14.1 native receipt verified on the fixed grid; source edition and side cross independently",
-            "decoder": "public list of 17 possible private settings; source sends representative index. Greedy clique and greedy passing cover give lower and upper bounds; one-byte uniform packing compared at full native outputs",
+            "decoder": "public list of possible private settings; source sends representative index. Greedy clique and greedy passing cover give lower and upper bounds; one-byte uniform packing compared at full native outputs",
         },
     )
     if (a.out / "scores.csv").exists():
@@ -102,8 +182,7 @@ def run(a):
     values = set()
     for v in range(2):
         for side in SIDES:
-            for i, r in enumerate(grid):
-                value = float(r["length"])
+            for i, value in enumerate(lengths):
                 wire = pack_unilateral_edit(side, v, value, bounds)
                 pick, ed, quant = unpack_unilateral_edit(wire, bounds)
                 if (pick, ed) != (side, v):
@@ -174,6 +253,8 @@ def run(a):
                     if assess(src_id, dst_id)[0]:
                         cover[src_id].add(dst_id)
     clique, chosen = clique_and_cover(edges, cover)
+    if a.include_midpoints:
+        clique, chosen = refine_bounds(edges, cover, clique, chosen)
     rows = []
     for history, (v, side, i, value, code, q) in enumerate(records):
         target = targets[history]
@@ -221,4 +302,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("data", "cohort", "grid", "overlay", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument(
+        "--include-midpoints", type=Path, nargs=2, metavar=("DICTIONARY", "CHALLENGE")
+    )
     run(p.parse_args())
