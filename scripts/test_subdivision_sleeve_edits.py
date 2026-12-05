@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from audit_published_sleeve_substitutions import NAMES
+from audit_published_sleeve_substitutions import NAMES, sleeve_geometry
 from edit_matched_cap_intents import read
 from export_repair_spec import native_edges
 from localize_sleeve_damage import digest
@@ -68,7 +68,52 @@ def chains(p, name):
     return panel, cap, rest, c, t, err
 
 
-def morph(src, before, after):
+def cubic_values(c, t):
+    u = 1 - t
+    return np.column_stack((u**3, 3 * u**2 * t, 3 * u * t**2, t**3)) @ c
+
+
+def sample_chain(row, t):
+    panel, cap = row[:2]
+    values = [cubic_values(np.asarray(panel.edges[i].pts), t) for i in cap]
+    return np.concatenate([values[0], *(p[1:] for p in values[1:])])
+
+
+def arc_transfer(a, b, c):
+    if len(b[1]) != len(c[1]):
+        raise ValueError("donor segmentation changed")
+    t = np.linspace(0.0, 1.0, 257)
+    source, before, after = (sample_chain(row, t) for row in (a, b, c))
+
+    def stations(points):
+        distances = np.r_[
+            0.0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))
+        ]
+        if np.any(np.diff(distances) <= 0):
+            raise ValueError("degenerate arc sample")
+        return distances / distances[-1]
+
+    s, d = stations(source), stations(before)
+    displacement = after - before
+    desired = source + np.column_stack(
+        [np.interp(s, d, displacement[:, i]) for i in range(2)]
+    )
+    segments = []
+    worst = 0.0
+    basis = np.column_stack((3 * t * (1 - t) ** 2, 3 * t**2 * (1 - t)))
+    for i in range(len(a[1])):
+        points = desired[256 * i : 256 * (i + 1) + 1]
+        ends = (1 - t[:, None]) ** 3 * points[0] + t[:, None] ** 3 * points[-1]
+        controls = np.linalg.lstsq(basis, points - ends, rcond=None)[0]
+        curve = np.vstack((points[0], controls, points[-1]))
+        worst = max(
+            worst, float(np.linalg.norm(cubic_values(curve, t) - points, axis=1).max())
+        )
+        segments.append(curve)
+    return segments, worst
+
+
+def morph(src, before, after, mode="parent"):
     parsed = [load_garmentcode(z) for z in (src, before, after)]
     maxerr = 0.0
     for name in sorted(NAMES):
@@ -76,15 +121,23 @@ def morph(src, before, after):
             a, b, c = [chains(p, name) for p in parsed]
         except ValueError as ex:
             return None, str(ex), None
-        maxerr = max(maxerr, a[5], b[5], c[5])
-        if maxerr > 0.01:
+        if mode == "parent":
+            maxerr = max(maxerr, a[5], b[5], c[5])
+        if mode == "parent" and maxerr > 0.01:
             return None, "subdivision residual", maxerr
         panel, cap, rest, original, knot, _ = a
         shapes = [[row[0].edges[i].kind for i in row[2]] for row in (a, b, c)]
         if shapes[0] != shapes[1] or shapes[1] != shapes[2] or "arc" in shapes[0]:
             return None, "other edge mismatch", maxerr
-        updated = original + (c[3] - b[3])
-        segments = list(split(updated, knot)) if knot is not None else [updated]
+        if mode == "parent":
+            updated = original + (c[3] - b[3])
+            segments = list(split(updated, knot)) if knot is not None else [updated]
+        else:
+            try:
+                segments, residual = arc_transfer(a, b, c)
+            except ValueError as ex:
+                return None, str(ex), None
+            maxerr = max(maxerr, residual)
         for i, j, k in zip(rest, b[2], c[2], strict=True):
             segments.append(
                 np.asarray(panel.edges[i].pts)
@@ -102,7 +155,7 @@ def morph(src, before, after):
         for v, pt in vertices.items():
             panel.vertices[v] = pt
         panel.sync_edges()
-    return native_edges(src, parsed[0])[0], "ok", maxerr
+    return sleeve_geometry(src, native_edges(src, parsed[0])[0]), "ok", maxerr
 
 
 def assess(a, rank, item, root):
@@ -138,10 +191,12 @@ def assess(a, rank, item, root):
             ("release", release, None),
         ):
             moved, status, err = morph(source, before, after)
+            warped, arc_status, arc_error = morph(source, before, after, "arc")
             for method, doc in (
                 ("keep", source),
                 ("index", relative(source, before, after)),
                 ("parent", moved),
+                ("arc", warped),
             ):
                 grade = metric(doc, target)
                 rows.append(
@@ -151,13 +206,18 @@ def assess(a, rank, item, root):
                         "source": name,
                         "method": method,
                         "output": int(doc is not None),
-                        "status": status if method == "parent" else grade["status"],
+                        "status": status
+                        if method == "parent"
+                        else arc_status
+                        if method == "arc"
+                        else grade["status"],
                         "reference": int(target is not None),
                         "pass": grade["full"],
                         "sleeve_mm": grade["sleeve_mm"],
                         "other_mm": grade["other_mm"],
                         "cap_mm": grade["cap_mm"],
                         "parent_residual_mm": err if method == "parent" else None,
+                        "arc_fit_sample_mm": arc_error if method == "arc" else None,
                     }
                 )
     return rows
@@ -172,6 +232,7 @@ def run(a):
             "cohort": digest(plan),
             "code": digest(Path(__file__)),
             "method": "reconstruct single cubic from split using tangent ratio; verify controls within 0.01 mm; transfer donor displacement, retain source split parameter, source stitch list and other panels",
+            "arc_field": "normalized source and donor pre-edit arclength; donor displacement at corresponding before/after parameter; 257 evaluations per original cubic and endpoint-constrained least squares; retain original stitches",
             "compare": "frozen six; exact source/edited targets in two executable editions; historical release output-only",
         },
     )
