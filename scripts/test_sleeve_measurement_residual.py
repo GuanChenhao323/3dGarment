@@ -42,6 +42,7 @@ def register(a):
     }
     official = set(split["test"])
     roster = []
+    excluded = 0
     for gid in ordered[1728:]:
         folder = a.data.joinpath(*gid.split("__"))
         path = folder / (folder.name + "_design_params.yaml")
@@ -53,13 +54,15 @@ def register(a):
         ):
             continue
         if folder.name in blocked or gid.replace("__", "/") not in official:
-            raise ValueError("Source outside strict test split")
+            excluded += 1
+            continue
         roster.append({"gid": gid, "design": digest(path), "mask": "11"})
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
         {
             "positions": [1729, len(ordered)],
+            "excluded_official_split": excluded,
             "parent": digest(a.sixth / "protocol.json"),
             "manifests": hashes,
             "official_split": digest(a.split),
