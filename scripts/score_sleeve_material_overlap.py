@@ -138,17 +138,17 @@ def run(a):
                 for x in (base, exchange)
             )
             for side in ("left", "right"):
-                row = dict(
-                    rank=base["rank"],
-                    stage=stage,
-                    side=side,
-                    status="invalid",
-                    coverage=None,
-                    base_mm=None,
-                    exchange_mm=None,
-                    base_deg=None,
-                    exchange_deg=None,
-                )
+                row = {
+                    "rank": base["rank"],
+                    "stage": stage,
+                    "side": side,
+                    "status": "invalid",
+                    "coverage": None,
+                    "base_mm": None,
+                    "exchange_mm": None,
+                    "base_deg": None,
+                    "exchange_deg": None,
+                }
                 if valid:
                     coverage, stats = common_direction(
                         get(base["reference"]),

@@ -86,29 +86,29 @@ def assess(a, rank, item, root):
                     side_bytes(incoming, s) == side_bytes(authored, s) for s in SIDES
                 ]
                 rows.append(
-                    dict(
-                        rank=rank,
-                        source=src,
-                        receipt=receipt,
-                        method=method,
-                        bytes=size,
-                        distinct_messages=distinct,
-                        repair=int(rp["full"]),
-                        edit=int(ep["full"]),
-                        joint=int(rp["full"] and ep["full"]),
-                        repair_mm=rp["sleeve_mm"],
-                        edit_mm=ep["sleeve_mm"],
-                        intact_sides=sum(intact),
-                        intact_preserved=sum(
+                    {
+                        "rank": rank,
+                        "source": src,
+                        "receipt": receipt,
+                        "method": method,
+                        "bytes": size,
+                        "distinct_messages": distinct,
+                        "repair": int(rp["full"]),
+                        "edit": int(ep["full"]),
+                        "joint": int(rp["full"] and ep["full"]),
+                        "repair_mm": rp["sleeve_mm"],
+                        "edit_mm": ep["sleeve_mm"],
+                        "intact_sides": sum(intact),
+                        "intact_preserved": sum(
                             ok and side_bytes(repaired, s) == side_bytes(authored, s)
                             for s, ok in zip(SIDES, intact, strict=True)
                         ),
-                        repaired_endpoint_mm=max(
+                        "repaired_endpoint_mm": max(
                             float(np.linalg.norm(x[[0, -1]] - y[[0, -1]], axis=1).max())
                             for x, y in pairs
                         ),
-                        repaired_cap_upper_mm=max(upper(x, y) for x, y in pairs),
-                    )
+                        "repaired_cap_upper_mm": max(upper(x, y) for x, y in pairs),
+                    }
                 )
     return rows
 
