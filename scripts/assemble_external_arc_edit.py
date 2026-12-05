@@ -86,8 +86,14 @@ def prepare(a, gid, sample, rank):
         and r["source"] == "other"
         and r["donor"] == current["scipy"]
     }
+    # Native program output can omit explicit panel enumeration. Freeze one order
+    # for all three meshes so the integration sees the same panel ordering.
+    panel_order = sorted(target["pattern"]["panels"])
     routes = []
     for name, cut in (("target", target), ("keep", base), ("arc", arc)):
+        if set(cut["pattern"]["panels"]) != set(panel_order):
+            raise ValueError("Changed native panel set")
+        cut["pattern"]["panel_order"] = panel_order
         grade = metric(cut, target)
         if (
             name != "target"
