@@ -1658,3 +1658,4 @@ Run `scripts/assemble_crossed_cap_handoff.py DATA SET6 REPLAY REFERENCE SYSTEM B
 Run `scripts/test_released_redraft_handoff.py DATA COHORT OUT` on each of the two registered bilateral cohorts to compare the released pattern with an independent native redraft at the same declared settings. The keep-input control receives the exact drafting displacement for its follow-up edit. Endpoint gaps are measured separately from full-sleeve scores.
 
 Run `scripts/score_sleeve_material_overlap.py TRIAL OUT` for the same-flat-coordinate surface comparison. Report both directed material coverage fractions and the symmetric, posed-area-weighted 3D position and plane-angle differences over the overlap of corresponding sleeve panels.
+For a completed base/exchange pair, add `--matched` to score both candidates with one set of weights at reference coordinates covered by both. The output includes every stage and side and flags invalid assemblies.
