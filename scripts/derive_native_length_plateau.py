@@ -106,7 +106,7 @@ def run(a):
             "baseline": digest(a.baseline / "scores.csv"),
             "rank": a.rank,
             "proposal": "observe available arm spans and sleeve minimum in the public compiler; intersect both floor branches and the cuff saturation branch; verify both inset endpoints and midpoint as whole receipts",
-            "policy": "ask on an incompatible pair, else use verified middle when available, otherwise frozen receipt fit; retain exact baseline fallback when the fit lacks a placed output",
+            "policy": "ask on an incompatible pair, else use verified middle when available, otherwise frozen receipt fit; use the recorded receiver missing-fit fallback",
         },
     )
     if (a.out / "scores.csv").exists():
@@ -125,7 +125,9 @@ def run(a):
             peak, low, high, rsep, esep, different = query_witness(
                 gid, folder, cfg, matches, side
             )
-            fallback = not base["repair_placed_mm"] or not base["edit_placed_mm"]
+            # The frozen receiver asks with zero exact candidates only when its fit is absent.
+            sparse = records[label, side, "witness_query"]
+            fallback = sparse["queried"] == "1" and sparse["verified_lengths"] == "0"
             asked = peak > 6 or fallback
             midpoint = None
             if len(matches) == 3:
