@@ -67,7 +67,12 @@ def cuts(a, gid, folder):
                 "edit": true["cuts"]["edit_right"],
             }
         }
-        for mode in ("nominal", "copy", "measure"):
+        modes = (
+            ("measure", "component")
+            if a.component_control
+            else ("nominal", "copy", "measure")
+        )
+        for mode in modes:
             dest = tmp / "cut.json"
             subprocess.run(
                 [
@@ -116,6 +121,9 @@ def run(a):
     sim = prepare_settings(a, folder)
     if not (a.out / "routes.csv").exists():
         cuts(a, gid, folder)
+    routes = table(a.out / "routes.csv")
+    if ("component" in {r["method"] for r in routes}) != a.component_control:
+        raise ValueError("Use a separate result directory for the component control")
     record_json(
         a.out / "protocol.json",
         {
@@ -127,7 +135,6 @@ def run(a):
             "cold": "follow-up edit only; require contact-valid target before other cold solves",
         },
     )
-    routes = table(a.out / "routes.csv")
 
     def path(r):
         return a.out / "cuts" / r["cut"] / (folder.name + "_specification.json")
@@ -181,4 +188,5 @@ if __name__ == "__main__":
     ):
         p.add_argument(name, type=lambda v: Path(v).resolve())
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--component-control", action="store_true")
     run(p.parse_args())
