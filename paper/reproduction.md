@@ -1683,3 +1683,5 @@ Use `scripts/audit_native_version_topology.py DATA COHORT OUT` to inspect panel 
 Use `scripts/probe_native_seam_versions.py DATA COHORT OUT SCIPY_VERSION` separately under each pinned environment. Run `scripts/test_native_stitch_archive.py DATA COHORT OUT` to measure exact-panel handoff with received, template or source stitch associations. It preserves the full source stitch ordering and orientation in the third arm and reports unavailable edit references explicitly.
 
 Run `scripts/test_versioned_native_programs.py trial DATA COHORT SCIPY_1_14_1_OVERLAY OUT` in the SciPy 1.15.3 environment for direct source and edit targets from both executable editions. Cross each edition with either incoming edition. The exact-source precision control uses the known source parameters; the two-byte arms decode seven bits per amplitude.
+
+Use `scripts/bound_versioned_program_edits.py DATA COHORT DIRECT_TRIAL SCIPY_1_14_1_OVERLAY OUT` to test for incompatible native targets under one common amplitude record and the same possible receipt. Topology conflicts are reported separately from geometric separation of comparable panels.
