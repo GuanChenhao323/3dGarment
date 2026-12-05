@@ -64,7 +64,9 @@ def summarize(files):
                 edit=sum(int(r["edit"]) for r in rows.values()),
                 joint=sum(joint(r) for r in rows.values()),
                 both_receipts=sum(joint(r) * joint(other[n]) for n, r in rows.items()),
-                queries=sum(int(r.get("query", 0)) for r in rows.values()),
+                queries=sum(
+                    int(r.get("query", method.startswith("record/"))) for r in rows.values()
+                ),
                 wire_bytes=sum(int(r.get("bytes", 0)) for r in rows.values()),
                 median_scored_repair_mm=median(repair_mm) if repair_mm else None,
                 micro_iou=intersection / union if union else None,
