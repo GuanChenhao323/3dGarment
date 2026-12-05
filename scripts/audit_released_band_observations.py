@@ -25,7 +25,7 @@ def run(a):
             "code": digest(Path(__file__)),
             "count": len(roster),
             "measurement": "unedited published native paper; public front/back waistband panel names, body and style; declared waistband width only used for grading",
-            "controls": "median vertical span of two flat panel outlines (129 samples per edge); median shortest native edge of the two panels; mean of four registered side-seam edges",
+            "controls": "median vertical span of two flat panel outlines (129 samples per edge); median shortest native edge of the two panels; style-aware vertical span or half total straight radial-edge length; mean of four registered side-seam edges",
         },
     )
     rows = []
@@ -43,6 +43,7 @@ def run(a):
             "depth_mm": None,
             "outline_error_mm": None,
             "shortest_error_mm": None,
+            "style_error_mm": None,
             "seam_error_mm": None,
         }
         if style in ("StraightWB", "FittedWB"):
@@ -56,15 +57,21 @@ def run(a):
             target = cfg["waistband"]["width"]["v"] * scale
             row.update(depth_mm=target, status="missing_panels")
             if BAND.issubset(pat.panels):
-                heights, shortest = [], []
+                heights, shortest, by_style = [], [], []
                 for name in sorted(BAND):
                     edges = pat.panels[name].edges
                     ys = [e.point(t)[1] for e in edges for t in np.linspace(0, 1, 129)]
                     heights.append(max(ys) - min(ys))
                     shortest.append(min(e.length() for e in edges))
+                    by_style.append(
+                        heights[-1]
+                        if style == "StraightWB"
+                        else sum(e.length() for e in edges if e.kind == "line") / 2
+                    )
                 row.update(
                     outline_error_mm=abs(np.median(heights) - target),
                     shortest_error_mm=abs(np.median(shortest) - target),
+                    style_error_mm=abs(np.median(by_style) - target),
                 )
                 try:
                     readout = waistband_fraction(doc, cfg, body)
