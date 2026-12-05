@@ -4,7 +4,12 @@ import argparse
 from pathlib import Path
 
 import numpy as np
-from apply_joint_native_record import BAND, waistband_fraction
+from apply_joint_native_record import (
+    BAND,
+    outline_height,
+    style_depth,
+    waistband_fraction,
+)
 from edit_matched_cap_intents import read
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
@@ -60,14 +65,9 @@ def run(a):
                 heights, shortest, by_style = [], [], []
                 for name in sorted(BAND):
                     edges = pat.panels[name].edges
-                    ys = [e.point(t)[1] for e in edges for t in np.linspace(0, 1, 129)]
-                    heights.append(max(ys) - min(ys))
+                    heights.append(outline_height(edges))
                     shortest.append(min(e.length() for e in edges))
-                    by_style.append(
-                        heights[-1]
-                        if style == "StraightWB"
-                        else sum(e.length() for e in edges if e.kind == "line") / 2
-                    )
+                    by_style.append(style_depth(edges, style))
                 row.update(
                     outline_error_mm=abs(np.median(heights) - target),
                     shortest_error_mm=abs(np.median(shortest) - target),

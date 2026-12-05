@@ -23,20 +23,43 @@ EDITIONS = ("1.15.3", "1.14.1")
 BAND = {"wb_front", "wb_back"}
 
 
-def waistband_fraction(receipt, cfg, body):
+def outline_height(edges):
+    ys = [e.point(t)[1] for e in edges for t in np.linspace(0, 1, 129)]
+    return max(ys) - min(ys)
+
+
+def style_depth(edges, style):
+    if style == "StraightWB":
+        return outline_height(edges)
+    if style == "FittedWB":
+        return sum(e.length() for e in edges if e.kind == "line") / 2
+    raise ValueError("Unknown waistband style")
+
+
+def waistband_fraction(receipt, cfg, body, *, use_style=False):
     style = cfg["meta"]["wb"]["v"]
     if style is None:
         return None
     if style not in ("StraightWB", "FittedWB"):
         raise ValueError("Missing waistband measurement model for this style")
     pattern = load_garmentcode(receipt, derive_flip=False)
-    seams = [s for s in pattern.stitches if {s.a[0], s.b[0]} == BAND]
-    if len(seams) != 2:
-        raise ValueError("Expected two front-to-back waistband joins")
-    widths = [pattern.edge(address).length() for s in seams for address in (s.a, s.b)]
-    if max(widths) - min(widths) > 1e-4:
-        raise ValueError("The four waistband side depths disagree")
-    value = float(np.mean(widths)) / (10 * body["hips_line"])
+    if use_style:
+        depth = float(
+            np.median(
+                [style_depth(pattern.panels[n].edges, style) for n in sorted(BAND)]
+            )
+        )
+    else:
+        seams = [s for s in pattern.stitches if {s.a[0], s.b[0]} == BAND]
+        if len(seams) != 2:
+            raise ValueError("Expected two front-to-back waistband joins")
+        widths = [
+            pattern.edge(address).length() for s in seams for address in (s.a, s.b)
+        ]
+        if max(widths) - min(widths) > 1e-4:
+            raise ValueError("The four waistband side depths disagree")
+        depth = float(np.mean(widths))
+    value = depth / (10 * body["hips_line"])
     lo, hi = cfg["waistband"]["width"]["range"]
     if not lo - 1e-8 <= value <= hi + 1e-8:
         raise ValueError("Recovered waistband width outside public range")
@@ -51,8 +74,10 @@ def apply_record(gid, cfg, body, receipt, wire, mode):
         raise ValueError("Run the decoder in the recorded source edition")
     cfg = deepcopy(cfg)
     width = None
-    if mode == "measure":
-        width = waistband_fraction(receipt, cfg, load_yaml(body)["body"])
+    if mode in ("measure", "style"):
+        width = waistband_fraction(
+            receipt, cfg, load_yaml(body)["body"], use_style=mode == "style"
+        )
         if width is not None:
             cfg["waistband"]["width"]["v"] = width
     result = {
@@ -80,7 +105,9 @@ def main():
         p.add_argument(name, type=Path)
     p.add_argument("--older-overlay", type=Path, required=True)
     p.add_argument(
-        "--waistband", choices=("nominal", "copy", "measure"), default="measure"
+        "--waistband",
+        choices=("nominal", "copy", "measure", "style"),
+        default="measure",
     )
     a = p.parse_args()
     if a.output.resolve() in {
