@@ -31,7 +31,7 @@ def identical(a, b):
     )
 
 
-def curves(path, start, a, sim, old):
+def curves(path, start, a, sim, old, reader=read_seams):
     dest = path.parent / str(start)
     report = dest / "drape.json"
     if not report.exists():
@@ -87,7 +87,7 @@ def curves(path, start, a, sim, old):
     if not old:
         record_json(marker, stamp)
     with TemporaryDirectory(dir=a.out) as td:
-        tr = read_seams(read(path), mesh, a.resolution, Path(td))
+        tr = reader(read(path), mesh, a.resolution, Path(td))
     if len(tr) != 4:
         raise ValueError("Lost the four right/left front/back cap tracks")
     return tr, quality

@@ -14,6 +14,7 @@ from audit_published_hem_body_contacts import inspect, native_avatar
 from diagnose_native_gather_drape import simulation_settings
 from drape_adaptive_sleeve_handoff import curves
 from drape_length_mark_sleeves import clean
+from drape_transverse_sleeve_repair import read_seams
 from edit_matched_cap_intents import read
 from inspect_matched_cap_drape_contacts import intersections
 from localize_sleeve_damage import digest
@@ -46,8 +47,8 @@ def store(folder, sid, doc):
     return path
 
 
-def inspect_cut(path, a, sim, body):
-    track, quality = curves(path, 0, a, sim, False)
+def inspect_cut(path, a, sim, body, reader=read_seams):
+    track, quality = curves(path, 0, a, sim, False, reader)
     row = dict(
         cut=path.parent.name,
         completed=int(track is not None),
