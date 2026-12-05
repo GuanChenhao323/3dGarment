@@ -1630,3 +1630,17 @@ python scripts/test_blind_mixed_cap_repair.py "$DATA" "$SET6" "$BLIND6"
 For each completed blind mixed trial, run `python scripts/test_blind_sleeve_displacements.py "$DATA" "$COHORT" "$BLIND" "$DISPLACEMENT"`. The known-amplitude arm is an oracle control. The two blind arms estimate the incoming setting from the received geometry.
 
 Use `scripts/assemble_blind_mixed_cap_repair.py DATA SET7 BLIND7 DISPLACEMENT7 REFERENCE SYSTEM BODY TEXTURE OUT` to reconstruct the registered first-garment mixed fault at repair and edit. The script verifies both native CAD endpoints against the saved blind results before simulation. Use `--prepare-only` to register the inputs before a free solver slot.
+
+### Replaying a blind sleeve handoff
+
+In the registered GarmentCode environment, prepare the public drafting template once, create the three-byte packet from the authored paper, then pass the received paper and packet to a fresh process. All output paths below must be new and under the experimenter’s home directory. The template and body are shared inputs; the per-garment packet count assumes they are already available. The edit increases each authored bilateral gather by 0.05 up to its allowed maximum.
+
+```bash
+python scripts/exchange_blind_sleeves.py shared "$GID" "$DESIGN_YAML" "$SHARED_JSON"
+python scripts/exchange_blind_sleeves.py pack "$AUTHORED_JSON" "$DESIGN_YAML" "$PACKET"
+python scripts/exchange_blind_sleeves.py apply "$INCOMING_JSON" "$PACKET" "$SHARED_JSON" "$BODY_YAML" "$OUTPUT"
+```
+
+The shared template omits both fullness values. The last command writes `repair.json` and `edit.json`. To replay the first bilateral garment of each study, run `python scripts/replay_blind_sleeve_handoff.py "$DATA" "$COHORT" "$DISPLACEMENT" "$REPLAY"`. The receiver reads the same ambiguous paper file for two distinct histories. A file-access check in the receiver process rejects reads of the sender’s private directory and shared garment data other than the public body measurements.
+
+For continuous same-orientation cap faults run `python scripts/test_equal_length_cap_station.py "$DATA" "$COHORT" "$STATION"`. Run `python scripts/compare_blind_sleeve_displacements.py "$DATA" "$COHORT" "$DISPLACEMENT" "$MATCHED"` for matched blind repair operators across record types.
