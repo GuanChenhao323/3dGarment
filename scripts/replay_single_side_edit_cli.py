@@ -133,7 +133,7 @@ def run(a):
                 match = json.dumps(cut, sort_keys=True) == json.dumps(
                     ref, sort_keys=True
                 )
-                intact, untouched, stitches = unchanged(cut, source, side)
+                _intact, untouched, stitches = unchanged(cut, source, side)
                 rows.append(
                     {
                         "rank": rank,
