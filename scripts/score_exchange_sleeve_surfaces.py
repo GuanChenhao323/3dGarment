@@ -23,7 +23,7 @@ from trace_draped_seams import read_obj
 from sewable.core.pattern import load_garmentcode
 
 
-def band_samples(xy, xyz, faces, cap):
+def band_samples(xy, xyz, faces, cap, *, material=False):
     # Equal-weight, degree-two triangle quadrature, located on the flat material.
     bary = (np.eye(3) * 3 + np.ones((3, 3))) / 6
     samples = (bary @ xy[faces]).reshape(-1, 2)
@@ -43,10 +43,14 @@ def band_samples(xy, xyz, faces, cap):
     weights = np.repeat(area / 3, 3)[inside]
     if not len(weights) or not np.isfinite(weights).all() or not weights.sum() > 0:
         raise ValueError("Empty or invalid sleeve band")
-    return (bary @ tri).reshape(-1, 3)[inside], weights
+    posed = (bary @ tri).reshape(-1, 3)[inside]
+    if material:
+        face_ids = np.repeat(np.arange(len(faces)), 3)[inside]
+        return xy, xyz, faces, samples[inside], posed, face_ids, weights
+    return posed, weights
 
 
-def patches(folder, scale):
+def patches(folder, scale, *, material=False):
     (spec,) = folder.glob("*_specification.json")
     doc = read(spec)
     if (
@@ -82,8 +86,8 @@ def patches(folder, scale):
         xy = np.asarray(p.panel_vertices) * 10
         tris = np.asarray(p.panel_faces, dtype=np.int64)
         v = np.ascontiguousarray(xyz[panel_ids(mesh, name)])
-        points, weights = band_samples(xy, v, tris, xy[edge.vertex_range])
-        result[name] = (v, tris, points, weights)
+        samples = band_samples(xy, v, tris, xy[edge.vertex_range], material=material)
+        result[name] = samples if material else (v, tris, *samples)
     return result
 
 
