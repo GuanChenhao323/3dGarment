@@ -78,7 +78,11 @@ def run(a):
     if digest(public) != item["design"] or scipy.__version__ != EDITIONS[0]:
         raise ValueError("Changed source or launching edition")
     a.out.mkdir(parents=True, exist_ok=True)
-    modes = ("style",) if a.style_only else ("nominal", "copy", "measure")
+    modes = ("nominal", "copy", "measure")
+    if a.style_only:
+        modes = ("style",)
+    elif a.component_only:
+        modes = ("component",)
     record_json(
         a.out / "protocol.json",
         {
@@ -190,7 +194,9 @@ if __name__ == "__main__":
     for k in ("data", "cohort", "overlay", "out"):
         s.add_argument(k, type=Path)
     s.add_argument("--rank", type=int, required=True)
-    s.add_argument("--style-only", action="store_true")
+    controls = s.add_mutually_exclusive_group()
+    controls.add_argument("--style-only", action="store_true")
+    controls.add_argument("--component-only", action="store_true")
     a = p.parse_args()
     if a.action == "trial":
         run(a)

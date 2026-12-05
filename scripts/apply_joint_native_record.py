@@ -66,6 +66,26 @@ def waistband_fraction(receipt, cfg, body, *, use_style=False):
     return float(np.clip(value, lo, hi))
 
 
+def waistband_component(doc):
+    pattern = load_garmentcode(doc, derive_flip=False)
+    if not BAND <= pattern.panels.keys():
+        raise ValueError("Missing waistband panel")
+    graph = {name: set() for name in pattern.panels}
+    for stitch in pattern.stitches:
+        a, b = stitch.a[0], stitch.b[0]
+        graph[a].add(b)
+        graph[b].add(a)
+    seen = set(BAND)
+    todo = list(BAND)
+    while todo:
+        for name in graph[todo.pop()] - seen:
+            if name.endswith(("ftorso", "btorso")):
+                continue
+            seen.add(name)
+            todo.append(name)
+    return seen
+
+
 def apply_record(gid, cfg, body, receipt, wire, mode):
     side, version, length = unpack_unilateral_edit(
         wire, cfg["left"]["sleeve"]["length"]["range"]
@@ -89,8 +109,13 @@ def apply_record(gid, cfg, body, receipt, wire, mode):
     }
     for name, key in (("repair", side), ("edit", "edit_" + side)):
         doc = draft_design(gid, body.parent, settings(cfg, key, length), body_file=body)
-        if mode == "copy" and cfg["meta"]["wb"]["v"] is not None:
-            for panel in BAND:
+        if mode in ("copy", "component") and cfg["meta"]["wb"]["v"] is not None:
+            panels = BAND
+            if mode == "component":
+                panels = waistband_component(receipt)
+                if panels != waistband_component(doc):
+                    raise ValueError("The waistband attachment graph changed")
+            for panel in panels:
                 doc["pattern"]["panels"][panel] = deepcopy(
                     receipt["pattern"]["panels"][panel]
                 )
@@ -106,7 +131,7 @@ def main():
     p.add_argument("--older-overlay", type=Path, required=True)
     p.add_argument(
         "--waistband",
-        choices=("nominal", "copy", "measure", "style"),
+        choices=("nominal", "copy", "measure", "style", "component"),
         default="measure",
     )
     a = p.parse_args()
