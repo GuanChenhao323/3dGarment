@@ -1665,3 +1665,5 @@ Run `scripts/bound_released_redraft_sources.py DATA COHORT PAIR_TRIAL OUT` to te
 Rebuild the paired material figure from the aggregate ledger with `python scripts/draw_sleeve_material_pairs.py reports/fifth_mixed_material_matched.csv paper/sleeve_material_pairs.pdf`.
 
 Add `--native` to `scripts/replay_crossed_cap_handoff.py DATA COHORT PAIR_TRIAL OUT` to replay the first native pair in separate sender and receiver processes on identical released input. It checks the original pair scores and the number of distinct short and extended packets.
+
+Use `scripts/diagnose_native_cap_handoff.py DATA COHORT PAIR_TRIAL OUT` for evaluator-only attribution on failed native exchanges. It scores the frozen decoded output and independent counterfactual replacements of both back sleeves, all sleeves, or all remaining panels at repair and edit.
