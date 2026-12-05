@@ -1,3 +1,5 @@
 rank,method,stage,paper_mm,valid_reference,valid_candidate,left_cap_mm,right_cap_mm,reference_cloth_pairs,reference_avatar_pairs,reference_inside_vertices,candidate_cloth_pairs,candidate_avatar_pairs,candidate_inside_vertices
 41,base,repair,16.084547015391085,1,1,4.091726592202451,1.4607474787052173,0,0,0,0,0,0
 41,exchange,repair,0.6755791832459592,1,1,1.3685519462190838,0.8671457898834414,0,0,0,0,0,0
+41,base,edit,16.08454701539102,1,1,3.1356187064744434,0.9388030062837921,0,0,0,0,0,0
+41,exchange,edit,0.6755791832459823,1,1,0.7238354338209683,0.4501164083414562,0,0,0,0,0,0

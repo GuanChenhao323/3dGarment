@@ -1,0 +1,9 @@
+rank,side,admissible,clique,extra_fixed_bits_lower_bound,histories
+1,left,4,4,2,published|longitudinal|normal|both
+1,right,4,4,2,published|longitudinal|normal|both
+2,left,4,2,1,published|normal
+2,right,4,4,2,published|longitudinal|normal|both
+3,left,4,2,1,published|normal
+3,right,4,3,2,published|longitudinal|normal
+4,left,4,3,2,published|longitudinal|normal
+4,right,4,4,2,published|longitudinal|normal|both
