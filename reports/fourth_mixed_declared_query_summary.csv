@@ -1,0 +1,17 @@
+method,arm,designs,returned,exact,false_gathers,missed_gathers,repair,edit,joint,both_receipts,queries,wire_bytes,median_scored_repair_mm,micro_iou,unexpected_unqueried_failures,uniform_queries_expected_joint
+query/always,both_1.50,46,46,46,0,0,46,46,46,46,46,65,0.5699272928966594,,0,46.0
+query/always,plain,46,46,46,0,0,46,46,46,46,46,65,0.5699272928966355,,0,46.0
+query/budget_edit_first,both_1.50,46,46,39,1,7,38,38,38,38,29,45,0.6853066238490746,,8,37.5
+query/budget_edit_first,plain,46,46,39,1,7,38,38,38,38,29,45,0.6853066238490226,,8,37.5
+query/budget_enrollment,both_1.50,46,46,37,1,9,36,36,36,36,30,45,0.7209418067294805,,10,38.0
+query/budget_enrollment,plain,46,46,37,1,9,36,36,36,36,30,45,0.7209418067294183,,10,38.0
+query/budget_side_first,both_1.50,46,46,44,0,2,41,41,41,41,31,46,0.6753482525300962,,5,38.5
+query/budget_side_first,plain,46,46,44,0,2,41,41,41,41,31,46,0.6753482525300841,,5,38.5
+query/centers_edit_disagreement,both_1.50,46,46,33,1,13,23,23,23,23,1,1,2.7808536062458984,,23,23.5
+query/centers_edit_disagreement,plain,46,46,33,1,13,23,23,23,23,0,0,2.7808536062458984,,23,23.0
+query/head_edit_disagreement,both_1.50,46,46,45,0,1,45,45,45,45,42,61,0.5848187776426409,,1,44.0
+query/head_edit_disagreement,plain,46,46,45,0,1,45,45,45,45,42,61,0.5848187776426409,,1,44.0
+query/head_side_disagreement,both_1.50,46,46,44,0,2,36,36,36,36,19,27,0.9242123113217247,,10,32.5
+query/head_side_disagreement,plain,46,46,44,0,2,36,36,36,36,19,27,0.924212311321754,,10,32.5
+query/never,both_1.50,46,46,33,1,13,23,23,23,23,0,0,2.7808536062458984,,23,23.0
+query/never,plain,46,46,33,1,13,23,23,23,23,0,0,2.7808536062458984,,23,23.0
