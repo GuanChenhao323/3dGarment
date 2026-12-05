@@ -51,22 +51,22 @@ The next consecutive window contained six plain, nine unilateral and four bilate
 \caption{Garments passing repair and editing for both received patterns. The second cohort was enrolled after fixing the area models and disagreement rules. Query counts are per receipt.}
 \label{tab:mixed-replication}
 \centering\small
-\begin{tabular}{@{}lrr@{}}\toprule
-Evidence and readout & First 18 & Next 19\\\midrule
-Keep incoming paper & 0 & 0\\
-StEm-Net CPU parameters & 1 & 4\\
-StEm-Net GPU start & 2 & 3\\
-StEm-Net optimized & 4 & 6\\
-StEm-Net CPU, given source flags & 5 & 5\\
-Optimized, given source flags & 7 & 7\\
-Centers alone & 8 & 12\\
-Graph threshold & 9 & 14\\
-Known face labels, threshold & 9 & 14\\
-Pooled area likelihood & 6 & 7\\
-Role-specific area likelihood & 10 & 12\\\midrule
-Query on different flags & 15 (11) & 17 (5)\\
-Query on different edits & 17 (16) & 18 (14)\\
-Read every source record & 18 (18) & 19 (19)\\\bottomrule
+\begin{tabular}{@{}lrrr@{}}\toprule
+Evidence and readout & First 18 & Next 19 & Next 46\\\midrule
+Keep incoming paper & 0 & 0 & 0\\
+StEm-Net CPU parameters & 1 & 4 & 5\\
+StEm-Net GPU start & 2 & 3 & 5\\
+StEm-Net optimized & 4 & 6 & 6\\
+StEm-Net CPU, given source flags & 5 & 5 & 10\\
+Optimized, given source flags & 7 & 7 & 10\\
+Centers alone & 8 & 12 & 22\\
+Graph threshold & 9 & 14 & 23\\
+Known face labels, threshold & 9 & 14 & 23\\
+Pooled area likelihood & 6 & 7 & 13\\
+Role-specific area likelihood & 10 & 12 & 21\\\midrule
+Query on different flags & 15 (11) & 17 (5) & 35 (19)\\
+Query on different edits & 17 (16) & 18 (14) & 42 (42)\\
+Read every source record & 18 (18) & 19 (19) & 43 (46)\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -80,3 +80,10 @@ Garment 7 was the only contact-clean input on which the edit-disagreement policy
 
 \paragraph{A fixed number of queries.}
 Selective prediction ranks cases by estimated conditional loss~\cite{franc}. A receiver can estimate this loss for the particular CAD request by sampling plausible left/right fullness from the two fitted marginal posteriors. We used sixteen two-dimensional scrambled Sobol draws with a fixed seed. Each draw produced both a repair and the subsequent edit. We ranked by the fraction disagreeing with the default role-specific response at the same tolerance, breaking ties by the average maximum geometric discrepancy capped at 30\,mm. A class-only rule used the estimated probability of at least one wrong side. Both put missing observations first. On the eighteen designs, at budgets of four and nine records per receipt the class rule passed eleven and fourteen garments (five and eleven bytes), while simulating the request passed twelve and fifteen (six and thirteen bytes). Conditional on randomly choosing the same numbers of one- and two-byte records as the latter rule, the expected counts were 12.22 and 14.74. The extra successful garment at each fixed record count came with a higher byte cost.
+
+\paragraph{Prospectively reserved 46 designs.}
+Eight designs had two plain sleeves, nineteen had one gather and nineteen had two. The graph threshold passed 23 designs under both substitutions. It invented one gather and missed thirteen on the plain receipt. Separate area models traded these for seven false and six missed gathers; they passed 21 designs. The optimized StEm-Net parameters passed six. Its actual GPU start passed five. On the eleven contact-clean inputs the respective threshold and optimized-model counts were four and three. Reading every source record passed ten of those eleven and 43 of all 46. One measured side flag was wrong; two further designs failed with the correct flags. Supplied program declarations and unquantized original settings passed all 46. Querying on flag disagreement cost 27 bytes per receipt and passed 35 designs. Comparing native edits cost 62 bytes and passed 42; reading all records cost 66 bytes.
+
+At record budgets of 11 and 23 in this window the class-only policy passed 28 and 35 designs (12 and 27 bytes); request-risk passed 29 and 33 (15 and 31 bytes). Its cost-matched random expectations were 26.23 and 31.92. On the preceding nineteen designs it passed thirteen and fifteen at budgets of four and nine, compared with fourteen and fifteen for class uncertainty. Simulating the proposed edits did not consistently improve selection over class uncertainty.
+
+For garment 7, the cold-assembled edited reference itself had 15 self-intersecting cloth-triangle pairs. The geometry-only edited candidate had 15 and the one-byte candidate had 16. Both edited comparisons were inadmissible under the contact protocol. The valid improvement on this garment is confined to repair. On garment 353 all four comparisons at the edit stage were valid: restoring the removed left gather reduced its cap distance from 26.83 to 1.12\,mm, and removing the spurious right gather reduced its distance from 16.24 to 0.10\,mm.

@@ -31,6 +31,21 @@ def run(a):
             raise ValueError("Changed third-window enrollment")
         predecessors.append(third)
         start, stop = 576, 960
+    if a.after_fourth:
+        if not a.after_third:
+            raise ValueError("The fourth-window continuation requires its predecessor")
+        fourth = a.after_fourth / "protocol.json"
+        prev = read(fourth)
+        if (
+            prev["positions"] != [577, 960]
+            or prev["third_window"] != digest(third)
+            or prev["second_window"] != digest(second)
+            or prev["first_window"] != digest(first)
+            or prev["official_split"] != digest(a.split)
+        ):
+            raise ValueError("Changed fourth-window enrollment")
+        predecessors.append(fourth)
+        start, stop = 960, 1344
     hashes, ordered = split_candidates(a.freeze)
     if hashes != plan["manifests"] or len(ordered) < stop:
         raise ValueError("Different test split or incomplete window")
@@ -67,6 +82,16 @@ def run(a):
             second_window=digest(second),
             positions=[start + 1, stop],
             **({"third_window": digest(third)} if a.after_third else {}),
+            **(
+                {
+                    "fourth_window": digest(fourth),
+                    "precision_test": digest(
+                        Path(__file__).with_name("test_mixed_record_precision.py")
+                    ),
+                }
+                if a.after_fourth
+                else {}
+            ),
             roster=roster,
             official_split=digest(a.split),
             versions={
@@ -90,4 +115,5 @@ if __name__ == "__main__":
     for k in ("freeze", "data", "first", "second", "split", "out"):
         p.add_argument(k, type=Path)
     p.add_argument("--after-third", type=Path)
+    p.add_argument("--after-fourth", type=Path)
     run(p.parse_args())
