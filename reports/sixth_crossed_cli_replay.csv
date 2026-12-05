@@ -1,0 +1,5 @@
+rank,source,method,bytes,joint,repair_mm,edit_mm
+4,published,shape_offset,3,1,0.0,1.2710574864626038e-13
+4,published,sparse_controls,10,1,0.0,1.2710574864626038e-13
+4,normal,shape_offset,3,0,12.007934684684344,12.01354627957753
+4,normal,sparse_controls,11,1,0.42225447530006205,0.42222057412936465
