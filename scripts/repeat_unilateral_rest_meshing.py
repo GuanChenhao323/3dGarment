@@ -58,19 +58,32 @@ def mesh_one(path, resolution, out):
 def run(a):
     proto = read(a.assembly / "protocol.json")
     if (
-        digest(a.assembly / "routes.csv") != proto["routes"]
+        digest(a.assembly / "routes.csv")
+        != proto["cut_routes" if a.rounding_controls else "routes"]
         or digest(a.assembly / "release_config.yaml") != proto["settings"]
     ):
         raise ValueError("Different assembly")
-    routes = [
-        r
-        for r in table(a.assembly / "routes.csv")
-        if r["method"] == "source_model" and r["step"] == "repair"
-    ]
-    keys = {
-        "source": routes[0]["reference"],
-        **{r["changed"]: r["cut"] for r in routes},
-    }
+    if a.rounding_controls:
+        controls = read(a.assembly / "rounding_controls/protocol.json")
+        if controls["assembly"] != digest(a.assembly / "protocol.json"):
+            raise ValueError("Different rounding controls")
+        keys = {
+            r["method"]: r["cut"]
+            for r in controls["runs"]
+            if r["method"] in ("target", "exact_round_trip")
+        }
+        if len(keys) != 2:
+            raise ValueError("Missing exact-path control")
+    else:
+        routes = [
+            r
+            for r in table(a.assembly / "routes.csv")
+            if r["method"] == "source_model" and r["step"] == "repair"
+        ]
+        keys = {
+            "source": routes[0]["reference"],
+            **{r["changed"]: r["cut"] for r in routes},
+        }
     resolution = load_yaml(a.assembly / "release_config.yaml")["sim"]["config"][
         "resolution_scale"
     ]
@@ -141,6 +154,11 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--one", type=Path)
     p.add_argument("--resolution", type=float)
+    p.add_argument(
+        "--rounding-controls",
+        action="store_true",
+        help="Compare an exact edited target with the same parameters replayed through repair.",
+    )
     args = p.parse_args()
     if args.one:
         mesh_one(args.one, args.resolution, args.out)
