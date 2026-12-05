@@ -116,7 +116,13 @@ def assess(a, rank, item, root):
 def run(a):
     plan = a.cohort / "protocol.json"
     cohort = read(plan)
-    if cohort["positions"] not in ([1345, 1728], [1729, 1878]):
+    if cohort.get("external_native") == "first-six-external-native-handoffs-v1":
+        selection = a.cohort / "selection.json"
+        if cohort["selection"] != digest(selection) or read(selection)["method_files"][
+            Path(__file__).name
+        ] != digest(Path(__file__)):
+            raise ValueError("Changed prospective method or selection")
+    elif cohort.get("positions") not in ([1345, 1728], [1729, 1878]):
         raise ValueError("Wrong native replay cohort")
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
