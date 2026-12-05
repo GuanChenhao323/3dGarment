@@ -131,7 +131,8 @@ def run(a):
                 "settings": digest(task.config),
             },
         )
-        simulate_routes(task, sample, sim, routes)
+        if not a.prepare_only:
+            simulate_routes(task, sample, sim, routes)
 
 
 if __name__ == "__main__":
@@ -150,4 +151,5 @@ if __name__ == "__main__":
     ):
         p.add_argument(name, type=Path)
     p.add_argument("batches", nargs="+", type=Path)
+    p.add_argument("--prepare-only", action="store_true", help="Register all eligible cuts before running a solver.")
     run(p.parse_args())
