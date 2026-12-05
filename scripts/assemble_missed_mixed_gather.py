@@ -46,9 +46,19 @@ def store(folder, sid, doc):
     return path
 
 
+def precision_records(folder):
+    return {
+        (int(r["rank"]), r["method"]): r
+        for r in table(folder / "scores.csv")
+        if r["arm"] == "plain"
+    }
+
+
 def run(a):
     plan = a.cohort / "protocol.json"
     rowsets = [a.queries, a.geometry, a.contacts]
+    if a.precision:
+        rowsets.append(a.precision)
     if any(read(p / "protocol.json")["cohort"] != digest(plan) for p in rowsets):
         raise ValueError("Unmatched digital studies")
     queries = {
@@ -56,13 +66,24 @@ def run(a):
         for r in table(a.queries / "scores.csv")
         if r["arm"] == "plain"
     }
-    eligible = [
-        int(r["rank"])
-        for r in table(a.contacts / "scores.csv")
-        if r["valid"] == "1"
-        and queries[int(r["rank"]), "head_edit_disagreement"]["query"] == "0"
-        and queries[int(r["rank"]), "head_edit_disagreement"]["joint"] == "0"
+    clean_ranks = [
+        int(r["rank"]) for r in table(a.contacts / "scores.csv") if r["valid"] == "1"
     ]
+    if a.precision:
+        precision = precision_records(a.precision)
+        eligible = [
+            n
+            for n in clean_ranks
+            if precision[n, "declared_parameters_6"]["joint"] == "0"
+            and precision[n, "declared_parameters_7"]["joint"] == "1"
+        ]
+    else:
+        eligible = [
+            n
+            for n in clean_ranks
+            if queries[n, "head_edit_disagreement"]["query"] == "0"
+            and queries[n, "head_edit_disagreement"]["joint"] == "0"
+        ]
     if not eligible:
         raise ValueError("No eligible failure")
     n = min(eligible)
@@ -96,24 +117,39 @@ def run(a):
         raise ValueError("Changed released simulation settings")
     a.resolution = cfg["sim"]["config"]["resolution_scale"]
     acts = prepare_actions(a.data, item, (1.0, 1.0))
-    (graph,) = [
-        r
-        for r in table(a.geometry / "scores.csv")
-        if int(r["rank"]) == n
-        and r["arm"] == "plain"
-        and r["method"] == "component_graph_mesh"
-    ]
-    ratios, flags = observed(acts.source, fine=True)
-    packet = pack_sleeves("".join(str(int(f)) for f in flags), ratios, acts.bounds)
+    if a.precision:
+        methods = []
+        for width in (6, 7):
+            name = f"declared_parameters_{width}"
+            record = pack_sleeves(
+                item["mask"], acts.declared, acts.bounds, bilateral_bits=width
+            )
+            expected = precision[n, name]
+            if len(record) != int(expected["bytes"]):
+                raise ValueError("Record size changed")
+            methods.append((name, unpack_sleeves(record, acts.bounds), expected))
+        byte_count = len(record)
+    else:
+        (graph,) = [
+            r
+            for r in table(a.geometry / "scores.csv")
+            if int(r["rank"]) == n
+            and r["arm"] == "plain"
+            and r["method"] == "component_graph_mesh"
+        ]
+        ratios, flags = observed(acts.source, fine=True)
+        packet = pack_sleeves("".join(str(int(f)) for f in flags), ratios, acts.bounds)
+        byte_count = len(packet)
+        if byte_count != int(queries[n, "always"]["bytes"]):
+            raise ValueError("Different source record")
+        methods = [
+            ("geometry", as_pair(graph), graph),
+            ("record", unpack_sleeves(packet, acts.bounds), queries[n, "always"]),
+        ]
     truth = (acts.source, acts.target)
     refs = [store(a.out, sample.name, t) for t in truth]
     routes = []
-    for method, packed, expected in (
-        ("geometry", as_pair(graph), graph),
-        ("record", unpack_sleeves(packet, acts.bounds), queries[n, "always"]),
-    ):
-        if method == "record" and len(packet) != int(expected["bytes"]):
-            raise ValueError("Different source record")
+    for method, packed, expected in methods:
         for stage, doc, target, ref in zip(
             ("repair", "edit"), edited_pair(acts, packed), truth, refs, strict=True
         ):
@@ -147,7 +183,7 @@ def run(a):
             cut_routes=digest(a.out / "routes.csv"),
             reference=digest(a.reference / "protocol.json"),
             settings=digest(a.config),
-            source_bytes=len(packet),
+            source_bytes=byte_count,
             script=digest(Path(__file__)),
         ),
     )
@@ -220,5 +256,10 @@ if __name__ == "__main__":
         "out",
     ):
         p.add_argument(key, type=Path)
+    p.add_argument(
+        "--precision",
+        type=Path,
+        help="Compare declared six- and seven-bit records on the first contact-clean rescue.",
+    )
     p.add_argument("--prepare-only", action="store_true")
     run(p.parse_args())
