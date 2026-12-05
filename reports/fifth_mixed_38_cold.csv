@@ -2,3 +2,4 @@ rank,method,stage,paper_mm,valid_reference,valid_candidate,left_cap_mm,right_cap
 38,base,repair,19.413849159080684,0,0,,,13,0,0,4,0,0
 38,exchange,repair,0.6898787703624263,0,1,,,13,0,0,0,0,0
 38,base,edit,19.413849159080655,1,0,,,0,0,0,5,0,0
+38,exchange,edit,0.6898787703624546,1,1,5.620191557273135,0.7037009541403905,0,0,0,0,0,0

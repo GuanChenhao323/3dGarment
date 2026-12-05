@@ -1626,3 +1626,5 @@ python scripts/audit_equal_length_cap_targets.py "$DATA" "$SET7" "$TRIAL" "$AUDI
 python scripts/test_blind_mixed_cap_repair.py "$DATA" "$SET7" "$BLIND7"
 python scripts/test_blind_mixed_cap_repair.py "$DATA" "$SET6" "$BLIND6"
 ```
+
+For each completed blind mixed trial, run `python scripts/test_blind_sleeve_displacements.py "$DATA" "$COHORT" "$BLIND" "$DISPLACEMENT"`. The known-amplitude arm is an oracle control. The two blind arms estimate the incoming setting from the received geometry.
