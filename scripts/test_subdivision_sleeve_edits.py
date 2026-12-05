@@ -183,6 +183,7 @@ def assess(a, rank, item, root):
         raise ValueError("Changed environment")
     release = read(folder / (folder.name + "_specification.json"))
     rows = []
+    historical = []
     for donor, other in ((first, second), (second, first)):
         before, after = donor["exact_repair"], donor["exact_edit"]
         for name, source, target in (
@@ -192,6 +193,8 @@ def assess(a, rank, item, root):
         ):
             moved, status, err = morph(source, before, after)
             warped, arc_status, arc_error = morph(source, before, after, "arc")
+            if name == "release":
+                historical.append(warped)
             for method, doc in (
                 ("keep", source),
                 ("index", relative(source, before, after)),
@@ -220,7 +223,39 @@ def assess(a, rank, item, root):
                         "arc_fit_sample_mm": arc_error if method == "arc" else None,
                     }
                 )
-    return rows
+    ref = relative(release, second["exact_repair"], second["exact_edit"])
+    agree = metric(historical[0], historical[1])
+    proxy = metric(historical[0], ref)
+    audit = {
+        "rank": rank,
+        "current_output": int(historical[0] is not None),
+        "older_output": int(historical[1] is not None),
+        "both_keep_other_panels": int(
+            all(
+                doc is not None
+                and all(
+                    doc["pattern"]["panels"][n] == v
+                    for n, v in release["pattern"]["panels"].items()
+                    if n not in NAMES
+                )
+                for doc in historical
+            )
+        ),
+        "both_keep_stitches": int(
+            all(
+                doc is not None
+                and doc["pattern"]["stitches"] == release["pattern"]["stitches"]
+                for doc in historical
+            )
+        ),
+        "current_change_mm": metric(historical[0], release)["sleeve_mm"],
+        "donor_agreement_mm": agree["sleeve_mm"],
+        "donor_agreement_pass": agree["full"],
+        "older_index_proxy": int(ref is not None),
+        "proxy_mm": proxy["sleeve_mm"],
+        "proxy_pass": proxy["full"],
+    }
+    return rows, audit
 
 
 def run(a):
@@ -239,11 +274,22 @@ def run(a):
     rows = []
     for rank, item in enumerate(read(plan)["roster"], 1):
         dest = a.out / f"r{rank:03}.csv"
-        if not dest.exists():
+        report = a.out / f"a{rank:03}.csv"
+        if not dest.exists() or not report.exists():
             with TemporaryDirectory(dir=a.out) as tmp:
-                atomic_table(dest, assess(a, rank, item, Path(tmp)))
+                trials, audit = assess(a, rank, item, Path(tmp))
+                atomic_table(report, [audit])
+                atomic_table(dest, trials)
         rows.extend(table(dest))
     atomic_table(a.out / "scores.csv", rows)
+    atomic_table(
+        a.out / "release.csv",
+        [
+            x
+            for i in range(1, len(read(plan)["roster"]) + 1)
+            for x in table(a.out / f"a{i:03}.csv")
+        ],
+    )
 
 
 if __name__ == "__main__":
