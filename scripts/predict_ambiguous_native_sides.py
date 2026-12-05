@@ -213,6 +213,7 @@ def run(a):
                 ret = subprocess.run(
                     [sys.executable, __file__, *sys.argv[1:], "--worker"],
                     env={**os.environ, "CUDA_VISIBLE_DEVICES": gpu},
+                    check=False,
                 ).returncode
             if ret == 0:
                 break
@@ -230,9 +231,11 @@ if __name__ == "__main__":
     p.add_argument("--worker", action="store_true")
     a = p.parse_args()
     if a.worker:
+        import torch
+
         try:
             worker(a)
-        except __import__("torch").OutOfMemoryError:
+        except torch.OutOfMemoryError:
             raise SystemExit(75)
     else:
         run(a)
