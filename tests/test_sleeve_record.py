@@ -72,6 +72,22 @@ class SleeveRecordTests(unittest.TestCase):
             codes.add(packet)
         self.assertEqual(len(codes), 4096)
 
+    def test_bilateral_extension_round_trip_and_legacy_prefix(self):
+        bounds = ((1, 128), (1, 255))
+        for left, right in product(range(1, 128), repeat=2):
+            values = (1 + left, 1 + 2 * right)
+            packet = pack_sleeves("11", values, bounds, bilateral_bits=7)
+            self.assertEqual(packet, ((left << 7) | right).to_bytes(2, "big"))
+            self.assertEqual(unpack_sleeves(packet, bounds), values)
+        for mask in ("00", "01", "10"):
+            self.assertEqual(
+                pack_sleeves(mask, (2, 3), bounds, bilateral_bits=7),
+                pack_sleeves(mask, (2, 3), bounds),
+            )
+        for packet in (bytes.fromhex("0080"), bytes.fromhex("0001")):
+            with self.assertRaises(ValueError):
+                unpack_sleeves(packet, bounds)
+
     def test_noncanonical_frames_are_rejected(self):
         for packet in (b"", b"\x01", b"\x80", b"\xc0\x00", b"\x00\x00", b"\xff\xff"):
             with self.assertRaises(ValueError):

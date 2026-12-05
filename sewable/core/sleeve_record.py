@@ -14,19 +14,24 @@ def maxima(bounds):
     return [hi for lo, hi in bounds]
 
 
-def pack_sleeves(mask, ratios, bounds):
-    """Write two flags, six bits per active side, then zero padding to a byte."""
+def pack_sleeves(mask, ratios, bounds, *, bilateral_bits=6):
+    """Use six bits per active sleeve or the two-byte bilateral extension."""
+    if bilateral_bits not in (6, 7):
+        raise ValueError("Bilateral precision must be six or seven bits")
     if mask not in ("00", "01", "10", "11") or len(ratios) != 2:
         raise ValueError("Expected two sleeve settings")
-    payload = int(mask, 2)
+    bits = bilateral_bits if mask == "11" else 6
+    levels = (1 << bits) - 1
+    # Two bytes headed by 00 are disjoint from all legacy records.
+    payload = 0 if bits == 7 else int(mask, 2)
     width = 2
     for active, ratio, hi in zip(mask, ratios, maxima(bounds), strict=True):
         if not isfinite(ratio) or ratio <= 0:
             raise ValueError("Invalid sleeve length ratio")
         if active == "1":
-            tick = max(1, round((min(hi, max(1.0, ratio)) - 1.0) / (hi - 1.0) * LEVELS))
-            payload = (payload << 6) | tick
-            width += 6
+            tick = max(1, round((min(hi, max(1.0, ratio)) - 1.0) / (hi - 1.0) * levels))
+            payload = (payload << bits) | tick
+            width += bits
     pad = (-width) % 8
     return (payload << pad).to_bytes((width + pad) // 8, "big")
 
@@ -37,7 +42,11 @@ def unpack_sleeves(packet, bounds):
     if not packet:
         raise ValueError("Empty sleeve record")
     mask = f"{packet[0] >> 6:02b}"
-    width = 2 + 6 * mask.count("1")
+    bits = 7 if len(packet) == 2 and mask == "00" else 6
+    if bits == 7:
+        mask = "11"
+    levels = (1 << bits) - 1
+    width = 2 + bits * mask.count("1")
     pad = (-width) % 8
     value = int.from_bytes(packet, "big")
     if 8 * len(packet) != width + pad or value & ((1 << pad) - 1):
@@ -48,11 +57,11 @@ def unpack_sleeves(packet, bounds):
         if active == "0":
             values.append(1.0)
         else:
-            remaining -= 6
-            tick = (value >> (remaining + pad)) & LEVELS
+            remaining -= bits
+            tick = (value >> (remaining + pad)) & levels
             if tick == 0:
                 raise ValueError("Active sleeve has zero code")
-            values.append(1.0 + tick * (hi - 1.0) / LEVELS)
+            values.append(1.0 + tick * (hi - 1.0) / levels)
     return tuple(values)
 
 

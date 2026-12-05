@@ -30,11 +30,23 @@ def leaves(design):
     return [section["sleeve"]["connect_ruffle"] for section in (design["left"], design)]
 
 
-def encode(spec, design, flags=None):
-    ratios, fine_flags = observed(spec, fine=True)
-    if flags is None:
-        flags = "".join(str(int(v)) for v in fine_flags)
-    return pack_sleeves(flags, ratios, [v["range"] for v in leaves(design)])
+def encode(spec, design, flags=None, *, source_program=False, bilateral_bits=6):
+    settings = leaves(design)
+    bounds = [v["range"] for v in settings]
+    if source_program:
+        if flags is not None:
+            raise ValueError(
+                "Choose either the source program or explicit source flags"
+            )
+        ratios = tuple(leaf["v"] for leaf in settings)
+        if not all(1 <= q <= hi for q, (_, hi) in zip(ratios, bounds, strict=True)):
+            raise ValueError("Invalid declared fullness")
+        flags = "".join(str(int(q > 1)) for q in ratios)
+    else:
+        ratios, measured = observed(spec, fine=True)
+        if flags is None:
+            flags = "".join(str(int(v)) for v in measured)
+    return pack_sleeves(flags, ratios, bounds, bilateral_bits=bilateral_bits)
 
 
 def infer_current(pattern, template):
@@ -109,7 +121,14 @@ def main():
         cmd.add_argument("pattern", type=Path)
         cmd.add_argument("design", type=Path)
         cmd.add_argument("record", type=Path)
-    sender.add_argument(
+    sender.add_argument("--bilateral-bits", type=int, choices=(6, 7), default=6)
+    source = sender.add_mutually_exclusive_group()
+    source.add_argument(
+        "--source-program",
+        action="store_true",
+        help="Read the two original fullness settings from the intact design program.",
+    )
+    source.add_argument(
         "--flags",
         choices=("00", "01", "10", "11"),
         help="Original flags from a separate source. Defaults to the fine geometric ruler.",
@@ -159,7 +178,13 @@ def main():
         return
     spec = json.loads(a.pattern.read_text())
     if a.command == "encode":
-        data = encode(spec, design, a.flags)
+        data = encode(
+            spec,
+            design,
+            a.flags,
+            source_program=a.source_program,
+            bilateral_bits=a.bilateral_bits,
+        )
         with a.record.open("xb") as f:
             f.write(data)
         return
