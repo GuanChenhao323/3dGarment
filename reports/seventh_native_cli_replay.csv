@@ -1,0 +1,5 @@
+rank,source,method,bytes,joint,repair_mm,edit_mm
+1,release,shape_offset,3,1,0.0,2.2854333999592643e-13
+1,release,sparse_controls,11,1,0.0,2.2854333999592643e-13
+1,redraft,shape_offset,3,0,6.333365384710377,6.336626410336149
+1,redraft,sparse_controls,4,1,2.1836033794793996,2.183428732960026
