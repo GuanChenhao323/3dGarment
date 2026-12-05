@@ -12,10 +12,31 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
-def summarize(folder):
+def panel_contacts(mesh, registered, expected):
+    import igl
+    from inspect_matched_cap_drape_contacts import intersections
+    from localize_sleeve_damage import digest
+
+    if digest(mesh) != registered["mesh"]:
+        raise ValueError("Cold mesh differs from the saved assembly")
+    vertices, faces = igl.read_triangle_mesh(str(mesh))
+    labels = mesh.with_name(mesh.stem + "_segmentation.txt").read_text().splitlines()
+    counts = intersections(vertices, faces, labels)
+    if (
+        counts["triangle_pairs"] != expected
+        or sum(counts["by_panel"].values()) != expected
+    ):
+        raise ValueError(
+            "Panel localization disagrees with the independent contact count"
+        )
+    return json.dumps(counts["by_panel"], sort_keys=True)
+
+
+def summarize(folder, localize=False):
     rows = read(folder / "scores.csv")
     assemblies = {r["cut"]: r for r in read(folder / "assemblies.csv")}
     output = []
+    groups = {}
     for row in rows:
         result = row.copy()
         for name, field in (("candidate", "cut"), ("reference", "reference")):
@@ -43,6 +64,19 @@ def summarize(folder):
                 )
                 if bool(int(assembly["valid"])) != bool(valid):
                     raise ValueError("Cold validity disagrees with recorded contacts")
+                if localize:
+                    if row[field] not in groups:
+                        registered = json.loads(
+                            (
+                                folder / "cuts" / row[field] / "0/registered.json"
+                            ).read_text()
+                        )
+                        groups[row[field]] = panel_contacts(
+                            Path(d["final_mesh"]),
+                            registered,
+                            int(counters["cloth_pairs"]),
+                        )
+                    quality["cloth_by_panel"] = groups[row[field]]
             result.update(
                 {f"{name}_{k}": v for k, v in {**counters, **quality}.items()}
             )
@@ -59,8 +93,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("assembly", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument(
+        "--localize",
+        action="store_true",
+        help="Verify each registered mesh and attribute intersecting pairs to panels.",
+    )
     args = p.parse_args()
-    rows = summarize(args.assembly)
+    rows = summarize(args.assembly, args.localize)
     if not rows:
         p.error("No completed comparison")
     with TemporaryDirectory(dir=args.out.parent) as tmp:
