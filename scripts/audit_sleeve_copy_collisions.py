@@ -14,6 +14,7 @@ from test_mixed_missing_gathers import prepare_actions
 from test_preserve_intact_sleeve import side_bytes
 from test_published_single_gather_edits import atomic_table, metric
 from test_source_relative_sleeve_substitution import relative
+
 from sewable.core.sleeve_record import unpack_sleeves
 
 
@@ -61,8 +62,7 @@ def run(a):
                                 hi,
                                 q[i]
                                 + (0.45 if received[i] <= q[i] else -0.45)
-                                * (hi - lo)
-                                / 127,
+                                * ((hi - lo) / 127),
                             ),
                         )
                 act = prepare_actions(a.data, item, tuple(received))
