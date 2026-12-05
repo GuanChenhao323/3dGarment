@@ -1,0 +1,7 @@
+method,arm,designs,returned,exact,false_gathers,missed_gathers,repair,edit,joint,both_receipts,queries,wire_bytes,median_scored_repair_mm,micro_iou,unexpected_unqueried_failures,uniform_queries_expected_joint
+record/interval_center,both_1.50,46,46,46,0,0,29,29,29,29,46,46,1.221494022791723,,,
+record/interval_center,plain,46,46,46,0,0,29,29,29,29,46,46,1.221494022791723,,,
+record/interval_graph,both_1.50,46,46,46,0,0,33,33,33,33,46,46,1.221494022791723,,,
+record/interval_graph,plain,46,46,46,0,0,33,33,33,33,46,46,1.221494022791723,,,
+record/modulo_graph,both_1.50,46,46,46,0,0,41,41,41,41,46,46,0.6665600351154077,,,
+record/modulo_graph,plain,46,46,46,0,0,41,41,41,41,46,46,0.6665600351153955,,,

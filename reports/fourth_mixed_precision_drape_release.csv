@@ -1,0 +1,4 @@
+rank,method,damage,cut,valid_cold,matched_cap_curves,valid_pair,left_cap_mm,right_cap_mm
+45,source,,ee229579b7cbd5851daadaec587dbdb8b054f61dc225f526e2ba65acf67ff995,0,4,0,,
+45,declared_parameters_6,both_plain,152dea47696e0c640115fd4eead7fccfea022171b526e7959722147aac30efee,0,4,0,,
+45,declared_parameters_7,both_plain,42200cefe3fa7ebb6d9520ac246f1778f1baec0ffb635a0f8b076060497827d1,1,4,1,0.40277073343098624,1.483728769193111
