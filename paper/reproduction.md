@@ -1648,3 +1648,5 @@ For continuous same-orientation cap faults run `python scripts/test_equal_length
 For the error-budget comparison run `python scripts/certify_sleeve_cap_station.py "$DATA" "$COHORT" "$STATION" "$CERTIFIED"`. This experiment checks sender and receiver reconstructions independently. Run `python scripts/test_crossed_cap_controls.py "$DATA" "$COHORT" "$CROSSED"` to change the normal-handle balance as well. The bilateral control codec and its common-frame contract are in `sewable/core/cap_handoff.py`. Regenerate the synthetic figure with `python scripts/draw_cap_shape_ambiguity.py paper/cap_shape_ambiguity.pdf`.
 
 Run `python scripts/score_sleeve_band_normals.py "$COLD_CASE" "$NORMALS"` to compare local tangent planes for each completed contact-valid route. Pending and excluded routes remain in the same ledger.
+
+Use `scripts/bound_crossed_cap_messages.py DATA COHORT CROSSED OUT` to find pairwise incompatible source histories sharing the original three-byte record, using only cut and edited front panels without proper crossings. Each clique requires as many distinct supplemental messages as it has histories.
