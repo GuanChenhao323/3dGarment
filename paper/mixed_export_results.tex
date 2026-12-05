@@ -105,6 +105,28 @@ For garment 7, the cold-assembled edited reference itself had 15 self-intersecti
 
 \fi
 
+\ifdefined\compactMixedTrace
+\paragraph{Encoding side state and fullness.}
+Three failures on 46 development designs exposed two errors. Measuring sides on the intact paper labeled a plain sleeve with a length ratio of 1.00045 as gathered. Two correctly labeled bilateral gathers needed more than six bits per amplitude. Using declared side flags and seven-bit bilateral amplitudes passed all 46 without increasing the full-record budget. To shorten this record, the first byte encodes a plain pair or one unilateral amplitude directly. For bilateral gathers it sends each amplitude's level modulo eleven. The receiver chooses the nearest compatible level using the drape estimate, a form of quantization with decoder-side information~\cite{sener2025}. When observed side states conflict with the transmitted flags or the observation is missing, the receiver requests a second byte encoding both quotients. The parties share the codec, parameter bounds and garment order.
+
+\begin{table}[t]
+\caption{Frozen evaluation on 44 further garments. Each pass requires successful repair and editing under both incoming substitutions. Bytes count each complete batch for one substitution. Reverse requests use a bitmap over its twelve bilateral designs.}
+\centering\small
+\begin{tabular}{lrrr}\toprule
+Receiver & Forward & Reverse & Pass\\\midrule
+Graph without an author record & 0 & 0 & 22\\
+One byte, StEm-Net CPU estimate & 44 & 0 & 31\\
+One byte, graph estimate & 44 & 0 & 39\\
+Graph with six requested refinements & 50 & 2 & 43\\
+Full declared record & 56 & 0 & 43\\\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{A prospective handoff.}
+The graph missed 12 of 48 intended gathers, correctly identified all 38 plain sleeves it scored, and returned no prediction on one two-plain garment. Ten designs with correct side states still failed a native operation. With one byte per garment, the graph recovered 39 designs. Six requests corrected four bilateral amounts, giving the full receiver's parameters on both receipts for all 44 designs. The full and refined records both failed design 33, whose correct unilateral state carried insufficient amplitude precision. A retrospective sender check on intact paper increased that one amplitude to ten bits and passed all 44 with 53 bytes. On 16 further natural unilateral designs the original precision passed throughout. A controlled test placed the amplitudes of those templates on either side of a rounding boundary. Three templates failed on both sides, and the sender check recovered all six constructed variants.
+
+\paragraph{Which improvements reached the drape?}
+On design 30, refinement changed the right fullness from 1.024 to 1.110 while preserving the left. All three repair assemblies passed contact checks. The right cap's distance to the cold target fell from 2.58 to 0.26\,mm, and to the independently published drape from 2.68 to 0.40\,mm. Right-sleeve surface distance within 50\,mm of the cap on the flat material fell from 2.53 to 0.63\,mm; the left stayed near 0.20\,mm. On development design 45, an exact-parameter round trip produced four intersecting triangle pairs under independent remeshing. Holding material connectivity fixed and copying sub-tolerance boundary coordinates reproduced every target vertex. With both parameters rounded, both meshing procedures produced nine intersections, seven on identical rest-space triangle pairs. The tests distinguish numerical sensitivity from a change in authored fullness.
+\else
 \paragraph{Why reading the record failed.}
 On the plain receipt for design 9, six-bit quantization gave a 2.94\,mm sleeve contour error but a 3.05\,mm cap-length error. On design 45 an intended right gather was only $q=1.00142$; encoding any active sleeve reserves at least one nonzero tick. A two-gather packet has two padding bits. Using one more bit per active sleeve under a shared codec version kept both records at two bytes and reduced the cap-length errors on designs 9 and 45 to 1.61 and 1.75\,mm, respectively. Design 26 had a different failure: the source-paper measurement gave a left ratio of 1.00045 for a declared plain sleeve. Encoding this erroneous flag at finer precision still failed the follow-up edit (10.62\,mm). Using the program state and six-bit original parameters passed both operations on that receipt (0.88\,mm contour error). These three cases motivated a separate prospective comparison.
 
@@ -151,3 +173,5 @@ On development design 45, forwarding the exact parameters through repair and edi
 With both fullness values rounded on design 45, retaining the reference connectivity still gave nine intersecting cloth-triangle pairs. Seven pairs involved the same two unique rest-space triangles under both mesh constructions. Rounding the left or right sleeve alone yielded six intersections in each fixed-mesh run, compared with zero for either edit under independent remeshing. Only the left sleeve panels moved in the left-only intervention, by at most 0.152\,mm in the rest mesh; all six contact pairs belonged to the right torso or right sleeve and also occurred under joint rounding. Five of the six right-only pairs occurred under joint rounding. Contact validity on this garment thus depended jointly on the edit and the discretization.
 
 Of the three prospectively selected repair cases, design 30 settled cleanly for both candidates and the reference. The two decoders agreed on left fullness (1.071); the second byte changed the right factor from 1.024 to 1.110. Refinement reduced its paper discrepancy from 17.72 to 0.70\,mm. The left and right cap distances to the cold reference fell from 1.10 and 2.58 to 0.29 and 0.26\,mm. Against the independently published drape they fell from 1.07 and 2.68 to 0.27 and 0.40\,mm. An additional diagnostic compared corresponding panel surfaces within 50\,mm of each cap on the flat material. The symmetric area-weighted distances on the right fell from 2.53 to 0.63\,mm and on the left stayed near 0.20\,mm. The measured improvement concerns this repair.
+
+\fi
