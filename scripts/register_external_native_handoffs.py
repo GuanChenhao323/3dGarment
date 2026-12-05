@@ -38,6 +38,28 @@ def run(a):
             )
         },
     }
+    start = 0
+    if a.after:
+        prior = read(a.after / "protocol.json")
+        first = read(a.after / "selection.json")
+        if (
+            prior["selection"] != digest(a.after / "selection.json")
+            or first["kind"] != plan["kind"]
+            or first["source"] != plan["source"]
+            or first["manifests"] != plan["manifests"]
+            or len(prior["roster"]) != first["target_count"]
+        ):
+            raise ValueError("Unmatched first prospectively selected cohort")
+        start = prior["counts"]["configs"]
+        plan.update(
+            kind="next-six-external-arc-edits-v1",
+            after=digest(a.after / "protocol.json"),
+            skip=start,
+            endpoint="two direct edition edits; bidirectional arc, index, keep and verified-parent; historical agreement only",
+        )
+        plan["method_files"]["test_subdivision_sleeve_edits.py"] = digest(
+            Path(__file__).with_name("test_subdivision_sleeve_edits.py")
+        )
     record_json(a.out / "selection.json", plan)
     if (a.out / "protocol.json").exists():
         if read(a.out / "protocol.json")["selection"] != digest(
@@ -68,9 +90,14 @@ def run(a):
             ("external-native-handoff-v1/" + s).encode()
         ).digest(),
     )
+    if a.after and (
+        len(candidates) != prior["remaining_candidates"]
+        or candidates[start - 1].replace("/", "__") != prior["roster"][-1]["gid"]
+    ):
+        raise ValueError("Original candidate order changed")
     counts = Counter()
     roster = []
-    for name in candidates[: plan["config_limit"]]:
+    for name in candidates[start : start + plan["config_limit"]]:
         folder = a.data / name
         path = folder / (folder.name + "_design_params.yaml")
         counts["configs"] += 1
@@ -106,7 +133,7 @@ def run(a):
     record_json(
         a.out / "protocol.json",
         {
-            "external_native": "first-six-external-native-handoffs-v1",
+            "external_native": plan["kind"],
             "selection": digest(a.out / "selection.json"),
             "official_split": plan["source"],
             "remaining_candidates": len(candidates),
@@ -120,4 +147,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "split", "freeze", "development", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--after", type=Path)
     run(p.parse_args())
