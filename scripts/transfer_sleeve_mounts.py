@@ -36,11 +36,15 @@ def mounted_panels(doc, side):
 
 
 def move_mounts(cut, before, after, side):
-    members = mounted_panels(cut, side)
-    if members != mounted_panels(before, side) or members != mounted_panels(
-        after, side
-    ):
-        raise ValueError("Different sleeve attachment graph")
+    sides = (side,) if isinstance(side, str) else tuple(side)
+    members = set()
+    for requested in sides:
+        group = mounted_panels(cut, requested)
+        if group != mounted_panels(before, requested) or group != mounted_panels(
+            after, requested
+        ):
+            raise ValueError("Different sleeve attachment graph")
+        members.update(group)
     result = deepcopy(cut)
     native = [
         float(v.get("properties", {}).get("units_in_meter", 100))

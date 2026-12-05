@@ -14,12 +14,74 @@ from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 from summarize_mixed_export_edits import read as table
 from test_external_single_side_edits import unchanged
+from test_external_sleeve_mounts import grade as placed_grade
 from test_paired_release_grading import same_panel
 from test_published_single_gather_edits import atomic_table, metric
 from test_subdivision_sleeve_edits import NAMES, morph
 from test_versioned_native_programs import render
+from transfer_sleeve_mounts import mounted_panels
 
 from sewable.core.pattern import load_garmentcode
+
+
+def verify_mounted_files(a, cli, tmp, source, input_path, before, after, side, target):
+    ledger = read(a.assembly / "protocol.json")
+    if ledger["cut_routes"] != digest(a.assembly / "routes.csv") or ledger[
+        "cohort"
+    ] != digest(a.cohort / "protocol.json"):
+        raise ValueError("Changed native assembly")
+    routes = {r["method"]: r for r in table(a.assembly / "routes.csv")}
+    result = tmp / "mounted.json"
+    rows = []
+    for variant, scope, donor, flags in (
+        ("fixed_placements", side, after, []),
+        ("transfer_placements", side, after, ["--transfer-placement"]),
+        ("both", "both", after, ["--transfer-placement"]),
+        ("identity", "both", before, ["--transfer-placement"]),
+    ):
+        subprocess.run(
+            [
+                sys.executable,
+                cli,
+                input_path,
+                before,
+                donor,
+                result,
+                "--side",
+                scope,
+                *flags,
+            ],
+            check=True,
+        )
+        cut = read(result)
+        intended = source if variant == "identity" else target
+        score = placed_grade(cut, intended, mounted_panels(source, side), side)[
+            "placed_mm"
+        ]
+        if variant == "identity":
+            ref = source
+            expected = 0.0
+        else:
+            route = routes["transfer_placements" if variant == "both" else variant]
+            (path,) = (a.assembly / "cuts" / route["cut"]).glob("*_specification.json")
+            ref = read(path)
+            expected = float(route["placed_mm"])
+        rows.append(
+            {
+                "variant": variant,
+                "side": side,
+                "same_registered_panels": int(
+                    cut["pattern"]["panels"] == ref["pattern"]["panels"]
+                ),
+                "source_stitches": int(
+                    cut["pattern"]["stitches"] == source["pattern"]["stitches"]
+                ),
+                "placed_mm": score,
+                "registered_mm": expected,
+                "same_score": int(abs(score - expected) < 1e-7),
+            }
+        )
+    atomic_table(a.out / "assembly_replay.csv", rows)
 
 
 def run(a):
@@ -36,6 +98,11 @@ def run(a):
         a.out / "protocol.json",
         {
             "mesh": digest(a.mesh / "scores.csv"),
+            **(
+                {"native_assembly": digest(a.assembly / "protocol.json")}
+                if a.assembly
+                else {}
+            ),
             "cli": digest(cli),
             "code": digest(Path(__file__)),
             "source": p["source"],
@@ -86,6 +153,14 @@ def run(a):
             changed = donor["quantized_" + side]
             target = other["exact_" + side]
             after = write("after.json", changed)
+            if a.assembly:
+                frozen = read(a.assembly / "protocol.json")
+                if frozen["rank"] != rank:
+                    raise ValueError("Wrong registered design")
+                if side == frozen["side"]:
+                    verify_mounted_files(
+                        a, cli, tmp, source, src, before, after, side, target
+                    )
             args = (source, donor["quantized_repair"], changed, "arc")
             unscoped = load_garmentcode(morph(*args)[0])
             oracle = morph(*args, side=side)[0]
@@ -157,4 +232,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("data", "cohort", "mesh", "overlay", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument(
+        "--assembly",
+        type=Path,
+        help="Also verify the saved-file placement mode against these independently registered native cuts",
+    )
     run(p.parse_args())
