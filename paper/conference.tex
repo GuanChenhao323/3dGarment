@@ -83,6 +83,12 @@ We recorded a separate six-bit authorized length at the time the designer change
 \end{figure*}
 When both the source edition and intended sleeve were hidden, two designs with four independently drawn sleeve lengths supplied 64 commands. Geometry alone passed 16, either source flag alone passed 32, and both flags with a length fit passed all 64. Packing the two flags and six length bits together also passed all 64 with one byte per command. On a separate garment, 22 shared responses were necessary and sufficient on a grid of 68 histories. At unseen intermediate lengths these same responses covered only 46/64 histories, while the generic byte passed all 64.
 
+\begin{figure}[t]
+\centering\includegraphics[width=.96\linewidth]{joint_midpoint_error.pdf}
+\caption{Preserving a right gather while the left sleeve length varies. Each mark gives the larger repair or edit discrepancy across both source editions. The frozen dictionary uses the adjacent lower setting at each midpoint. Checking every label also failed at all nine intermediate lengths above tolerance.}
+\Description{All original right-gather settings pass. Nine intermediate lengths exceed five millimeters for the frozen dictionary. The generic packet stays below three millimeters.}
+\end{figure}
+
 The receiver can preserve a concurrent change by reading its dimension from the incoming paper. We crossed two source editions with the opposite received edition, varied the true sleeve side and the damaged endpoint, and independently changed waistband depth. On three garments, a uniform record of side, edition and length gave 0/24 paired successes when the decoder restored the nominal waistband. Copying its two panels passed 16/24. Redrafting the connected pieces using either seam depth or a style-aware outline measurement passed 24/24. On a pencil skirt, copying passed the flat test while the welded front and back skirt centers remained more than 41\,mm from their targets. Both the measured-depth edit and copying the full sewn component recovered the skirt centers. The component control passed all 24 commands.
 
 \paragraph{Choosing a mark for multiple edits.}
