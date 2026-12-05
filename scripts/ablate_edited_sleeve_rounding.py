@@ -90,6 +90,7 @@ def run(a):
         )
     out = a.assembly / "rounding_controls"
     out.mkdir(exist_ok=True)
+    a.out = out
     record_json(
         out / "protocol.json",
         {
