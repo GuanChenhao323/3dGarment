@@ -64,7 +64,7 @@ def run(a):
     for stage, state in (("repair", "right"), ("edit", "edit_right")):
         target = draft(length, state)
         b = load_garmentcode(target)
-        truth = ratio(target)
+        truth = np.exp(ratio(target))
         for method, value in (
             ("nearest", float(row["representative_length"])),
             ("uniform", quant),
@@ -78,7 +78,7 @@ def run(a):
             c = load_garmentcode(doc)
             if not comparable(b, c):
                 raise ValueError("Changed panel topology")
-            q = ratio(doc)
+            q = np.exp(ratio(doc))
             for n, panel in b.panels.items():
                 points = placed_boundary(panel)
                 dist = np.linalg.norm(placed_boundary(c.panels[n]) - points, axis=1)
