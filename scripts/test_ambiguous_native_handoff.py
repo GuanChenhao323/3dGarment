@@ -92,84 +92,81 @@ def score(doc, target):
     return flat["full"], flat["sleeve_mm"], world
 
 
-def directions(src, donor, rank):
+def one_receipt(src, donor, rank, receipt_label):
     rows = []
-    for receipt_label in ("plain", "both"):
-        receipt = src[receipt_label]
-        obs = ratio(receipt)
-        incoming = min(
-            ("plain", "both"), key=lambda k: np.linalg.norm(obs - ratio(donor[k]))
-        )
-        longer = SIDES[int(obs[1] > obs[0])]
+    receipt = src[receipt_label]
+    obs = ratio(receipt)
+    incoming = min(
+        ("plain", "both"), key=lambda k: np.linalg.norm(obs - ratio(donor[k]))
+    )
+    longer = SIDES[int(obs[1] > obs[0])]
 
-        @cache
-        def replay(pred, operator):
+    @cache
+    def replay(pred, operator):
+        future = "edit_" + pred if pred in SIDES else "plain"
+        cut = edited = None
+        status = "ok"
+        try:
+            cut = transition(receipt, donor[incoming], donor[pred], "both", operator)
+            edited = transition(
+                cut,
+                donor[pred],
+                donor[future],
+                pred if pred in SIDES else "both",
+                operator,
+            )
+        except (KeyError, ValueError) as exc:
+            status = str(exc)
+        return cut, edited, status
+
+    for hidden in SIDES:
+        # The same edit request ("increase every existing gather") is issued in both histories.
+        bit = bytes([int(hidden == "right")])
+        decoded = SIDES[bit[0]]
+        for method, pred, op in (
+            ("equalize", "plain", "mounted"),
+            ("longer", longer, "mounted"),
+            ("side_flat", decoded, "flat"),
+            ("side_global", decoded, "global"),
+            ("side_mounted", decoded, "mounted"),
+            ("side_donor_redraw", decoded, "redraw"),
+            ("source_edition_redraw", decoded, "source"),
+        ):
             future = "edit_" + pred if pred in SIDES else "plain"
-            cut = edited = None
-            status = "ok"
-            try:
-                cut = transition(
-                    receipt, donor[incoming], donor[pred], "both", operator
-                )
-                edited = transition(
-                    cut,
-                    donor[pred],
-                    donor[future],
-                    pred if pred in SIDES else "both",
-                    operator,
-                )
-            except (KeyError, ValueError) as exc:
-                status = str(exc)
-            return cut, edited, status
-
-        for hidden in SIDES:
-            # The same edit request ("increase every existing gather") is issued in both histories.
-            bit = bytes([int(hidden == "right")])
-            decoded = SIDES[bit[0]]
-            for method, pred, op in (
-                ("equalize", "plain", "mounted"),
-                ("longer", longer, "mounted"),
-                ("side_flat", decoded, "flat"),
-                ("side_global", decoded, "global"),
-                ("side_mounted", decoded, "mounted"),
-                ("side_donor_redraw", decoded, "redraw"),
-                ("source_edition_redraw", decoded, "source"),
-            ):
-                future = "edit_" + pred if pred in SIDES else "plain"
-                if op in ("source", "redraw"):
-                    edition = src if op == "source" else donor
-                    cut, edited, status = edition[pred], edition[future], "ok"
-                else:
-                    cut, edited, status = replay(pred, op)
-                rp, rmm, rworld = score(cut, src[hidden])
-                ep, emm, eworld = score(edited, src["edit_" + hidden])
-                rows.append(
-                    {
-                        "rank": rank,
-                        "source": src["scipy"],
-                        "receipt": receipt_label,
-                        "inferred_receipt": incoming,
-                        "hidden": hidden,
-                        "method": method,
-                        "choice": pred,
-                        "status": status,
-                        "repair_flat": rp,
-                        "edit_flat": ep,
-                        "repair_sleeve_mm": rmm,
-                        "edit_sleeve_mm": emm,
-                        "repair_placed_mm": rworld,
-                        "edit_placed_mm": eworld,
-                        "joint": int(
-                            bool(
-                                rp
-                                and ep
-                                and rworld is not None
-                                and eworld is not None
-                                and max(rworld, eworld) <= 3
-                            )
-                        ),
-                    }
-                )
+            if op in ("source", "redraw"):
+                edition = src if op == "source" else donor
+                cut, edited, status = edition[pred], edition[future], "ok"
+            else:
+                cut, edited, status = replay(pred, op)
+            rp, rmm, rworld = score(cut, src[hidden])
+            ep, emm, eworld = score(edited, src["edit_" + hidden])
+            rows.append(
+                {
+                    "rank": rank,
+                    "source": src["scipy"],
+                    "receipt": receipt_label,
+                    "inferred_receipt": incoming,
+                    "hidden": hidden,
+                    "method": method,
+                    "choice": pred,
+                    "status": status,
+                    "repair_flat": rp,
+                    "edit_flat": ep,
+                    "repair_sleeve_mm": rmm,
+                    "edit_sleeve_mm": emm,
+                    "repair_placed_mm": rworld,
+                    "edit_placed_mm": eworld,
+                    "joint": int(
+                        bool(
+                            rp
+                            and ep
+                            and rworld is not None
+                            and eworld is not None
+                            and max(rworld, eworld) <= 3
+                        )
+                    ),
+                }
+            )
     return rows
 
 
@@ -193,7 +190,12 @@ def assess(a, rank, item, tmp):
         "numpy"
     ] != older["numpy"]:
         raise ValueError("Changed editions")
-    return directions(current, older, rank) + directions(older, current, rank)
+    return [
+        r
+        for src, donor in ((current, older), (older, current))
+        for receipt in ("plain", "both")
+        for r in one_receipt(src, donor, rank, receipt)
+    ]
 
 
 def run(a):
