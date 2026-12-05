@@ -81,6 +81,8 @@ We recorded a separate six-bit authorized length at the time the designer change
 \caption{Two garments for which the original record and the entire received pattern are identical across multiple authorized length histories. Left, the extreme matching histories agree on three downstream actions but separate when both gathers are removed. Right, the largest removal error over all thirteen histories, taking the larger of flat and initially placed boundary error. The dashed line is the 3 mm tolerance.}
 \label{fig:length-update}
 \end{figure*}
+When both the source edition and intended sleeve were hidden, two designs with four independently drawn sleeve lengths supplied 64 commands. Geometry alone passed 16, either source flag alone passed 32, and both flags with a length fit passed all 64. Packing the two flags and six length bits together also passed all 64 with one byte per command.
+
 The receiver can preserve a concurrent change by reading its dimension from the incoming paper. We crossed two source editions with the opposite received edition, varied the true sleeve side and the damaged endpoint, and independently changed waistband depth. On three garments, a uniform record of side, edition and length gave 0/24 paired successes when the decoder restored the nominal waistband. Copying its two panels passed 16/24. Redrafting the connected pieces using either seam depth or a style-aware outline measurement passed 24/24. On a pencil skirt, copying passed the flat test while the welded front and back skirt centers remained more than 41\,mm from their targets. The measured-depth edit recovered both centers.
 
 \paragraph{Choosing a mark for multiple edits.}

@@ -235,6 +235,26 @@ We tested the size of the remaining source message on each of the three positive
 \paragraph{Joint side, source edition and private length.}
 We independently crossed the incoming and required source editions, keeping the private length and public template fixed within a command set. Four incoming patterns (two editions, each plain or gathered on both sides) each admitted four histories (two true sides in either source edition). The receiver compared both right sleeve panels to the four nominal incoming templates. The controlled private edit affected only the left sleeve. It fit length in the inferred incoming edition and tested compatible length extremes after repair and editing in the required source edition. A geometry-only receiver selected the larger sleeve-to-armhole ratio and used its estimate of the incoming edition as its guess for the source. Ablations supplied the true side, the source edition, or both. A direct record used the two spare bits of a six-bit length byte for the side and edition. An adaptive version sent these two flags first and obtained a separate six-bit length reply when compatible settings required incompatible actions. An isolated two-bit header occupies one byte. A separate length reply adds another byte.
 
+On the original two-gather ambiguity case, supplying both flags and fitting length passed 12/16 commands. Choosing the compatible middle or using the direct packed byte passed 16/16. On the two additional garments with two independent private length draws each, both flags and receipt fitting passed all 64 commands. The geometry-only arm passed 16. With just the correct side the receiver passed all 32 commands in matching editions and none of the 32 crossed editions. Supplying only the source edition passed half in each direction. Every one of the 16 distinct incoming files in these additional trials uniquely matched an edition and damage endpoint using the two right panels. This correctly identified the edition that produced the incoming file while leaving the independently varied author edition hidden.
+
+\begin{table}[tb]
+\centering\small
+\caption{Joint repair and edit with unknown source side, edition and length. The first case supplied 16 commands. The additional two garments supplied 64 commands from four different private settings. A byte count includes each source-to-receiver reply rounded separately to whole bytes.}
+\begin{tabular}{lrrrr}\hline
+& \multicolumn{2}{c}{First case} & \multicolumn{2}{c}{Independent draws}\\
+Receiver & Pass / 16 & Bytes & Pass / 64 & Bytes\\\hline
+Geometry only & 4 & 0 & 16 & 0\\
+True side only & 6 & 16 & 32 & 64\\
+Source edition only & 8 & 16 & 32 & 64\\
+Both flags, fit & 12 & 16 & 64 & 64\\
+Both flags, compatible middle & 16 & 16 & 64 & 64\\
+Both flags, query on conflict & 16 & 20 & 64 & 68\\
+Packed flags and length & 16 & 16 & 64 & 64\\\hline
+\end{tabular}
+\end{table}
+
+We also crossed both sides and source editions on each of the earlier 17-length grids while retaining a single common incoming file per garment. On the follow-up garment at rank 5, a clique of 22 incompatible targets and a verified cover by 22 native actions establish an exact alphabet size of 22 for the 68 histories. Five fixed bits suffice. Consider a five-bit format dedicating one bit to each flag and three bits to length. It can express only eight responses for a fixed flag combination. At least ten responses are required in the older-edition, right-gather branch alone (Fig.~\ref{fig:private-length-messages}), so even an optimized length quantizer in that layout cannot cover this grid. A joint dictionary can allocate different numbers of responses to the different construction branches. The general eight-bit record passed all 68 on this garment, with a maximum edited boundary discrepancy of 2.68\,mm.
+
 \paragraph{Concurrent edits outside the sleeve.}
 A compact source record can restore a sleeve and still overwrite an authorized change elsewhere. We independently changed waistband depth on three garments before replacing their sleeve geometry. Each registered command supplied the same one-byte record (side, source edition and private sleeve length). Only the receiver's treatment of the waistband varied. We crossed both edition directions, two damage endpoints and two true sides. Nominal redrafting passed 0/24 paired repair-and-edit commands. Copying the two received waistband panels passed 16/24. Reading depth from their two side joins and redrafting with this value passed 24/24. Copying passed all commands on the two upper garments with straight waistbands. On the garment with a fitted waistband and attached pencil skirt, copying preserved the flat repair but displaced the skirt boundary by 41.52\,mm on the registered follow-up edit. Redrafting the measured width reduced the maximum placed-boundary discrepancy to 0.74\,mm on that command.
 
