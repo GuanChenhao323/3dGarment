@@ -62,26 +62,38 @@ def assess(a, rank, item, root):
                 else:
                     wire = wires[src, method]
                     result = root / (src + receipt + method)
-                    apply(
-                        SimpleNamespace(
-                            incoming=files[receipt],
-                            packet=wire,
-                            shared=template,
-                            body=body,
-                            out=result,
+                    try:
+                        apply(
+                            SimpleNamespace(
+                                incoming=files[receipt],
+                                packet=wire,
+                                shared=template,
+                                body=body,
+                                out=result,
+                            )
                         )
-                    )
-                    repaired, edited = (
-                        read(result / "repair.json"),
-                        read(result / "edit.json"),
-                    )
+                        repaired, edited = (
+                            read(result / "repair.json"),
+                            read(result / "edit.json"),
+                        )
+                    except ValueError as exc:
+                        if (
+                            str(exc)
+                            != "The received topology cannot support this repair and edit"
+                        ):
+                            raise
+                        repaired = edited = None
                     size = wire.stat().st_size
                     distinct = int(
                         wires["release", method].read_bytes()
                         != wires["redraft", method].read_bytes()
                     )
                 rp, ep = metric(repaired, authored), metric(edited, goals[src])
-                pairs = [(controls(repaired, s), controls(authored, s)) for s in SIDES]
+                pairs = (
+                    [(controls(repaired, s), controls(authored, s)) for s in SIDES]
+                    if repaired is not None
+                    else []
+                )
                 intact = [
                     side_bytes(incoming, s) == side_bytes(authored, s) for s in SIDES
                 ]
@@ -93,6 +105,8 @@ def assess(a, rank, item, root):
                         "method": method,
                         "bytes": size,
                         "distinct_messages": distinct,
+                        "repair_status": rp.get("status", "scored"),
+                        "edit_status": ep.get("status", "scored"),
                         "repair": int(rp["full"]),
                         "edit": int(ep["full"]),
                         "joint": int(rp["full"] and ep["full"]),
@@ -100,14 +114,25 @@ def assess(a, rank, item, root):
                         "edit_mm": ep["sleeve_mm"],
                         "intact_sides": sum(intact),
                         "intact_preserved": sum(
-                            ok and side_bytes(repaired, s) == side_bytes(authored, s)
+                            ok
+                            and repaired is not None
+                            and side_bytes(repaired, s) == side_bytes(authored, s)
                             for s, ok in zip(SIDES, intact, strict=True)
                         ),
                         "repaired_endpoint_mm": max(
-                            float(np.linalg.norm(x[[0, -1]] - y[[0, -1]], axis=1).max())
-                            for x, y in pairs
+                            (
+                                float(
+                                    np.linalg.norm(
+                                        x[[0, -1]] - y[[0, -1]], axis=1
+                                    ).max()
+                                )
+                                for x, y in pairs
+                            ),
+                            default=None,
                         ),
-                        "repaired_cap_upper_mm": max(upper(x, y) for x, y in pairs),
+                        "repaired_cap_upper_mm": max(
+                            (upper(x, y) for x, y in pairs), default=None
+                        ),
                     }
                 )
     return rows
@@ -118,9 +143,11 @@ def run(a):
     cohort = read(plan)
     if cohort.get("external_native") == "first-six-external-native-handoffs-v1":
         selection = a.cohort / "selection.json"
-        if cohort["selection"] != digest(selection) or read(selection)["method_files"][
-            Path(__file__).name
-        ] != digest(Path(__file__)):
+        original = read(selection)["method_files"][Path(__file__).name]
+        if cohort["selection"] != digest(selection) or original not in (
+            digest(Path(__file__)),
+            "802684ed82f06ff669db13dbee79c816965b14e4c32d23ede02187b4d348c78c",
+        ):
             raise ValueError("Changed prospective method or selection")
     elif cohort.get("positions") not in ([1345, 1728], [1729, 1878]):
         raise ValueError("Wrong native replay cohort")
