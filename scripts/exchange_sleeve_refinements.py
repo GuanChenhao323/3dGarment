@@ -15,6 +15,25 @@ from test_published_single_gather_edits import atomic_table
 from sewable.core.sleeve_record import pack_sleeves
 
 
+def author_record(data, item):
+    folder = data.joinpath(*item["gid"].split("__"))
+    cfg = folder / (folder.name + "_design_params.yaml")
+    if digest(cfg) != item["design"]:
+        raise ValueError("Changed design")
+    design = load_yaml(cfg)["design"]
+    leaves = [s["sleeve"]["connect_ruffle"] for s in (design["left"], design)]
+    qs = [v["v"] for v in leaves]
+    ranges = [v["range"] for v in leaves]
+    mask = "".join(str(int(q > 1)) for q in qs)
+    if mask != item["mask"]:
+        raise ValueError("Different sender state")
+    return (
+        ranges,
+        encode(mask, qs, ranges, "modulo"),
+        pack_sleeves(mask, qs, ranges, bilateral_bits=7),
+    )
+
+
 def request(base, graph):
     flags = [
         not int(g["returned"]) or g["selected"] != "11"
@@ -68,18 +87,10 @@ def run(a):
     final = index(table(a.precision / "scores.csv"), "declared_parameters_7")
     bounds, base, extra = [], bytearray(), {}
     for i, item in enumerate(read(plan)["roster"]):
-        folder = a.data.joinpath(*item["gid"].split("__"))
-        cfg = folder / (folder.name + "_design_params.yaml")
-        if digest(cfg) != item["design"]:
-            raise ValueError("Changed design")
-        design = load_yaml(cfg)["design"]
-        leaves = [s["sleeve"]["connect_ruffle"] for s in (design["left"], design)]
-        qs = [v["v"] for v in leaves]
-        ranges = [v["range"] for v in leaves]
-        mask = "".join(str(int(q > 1)) for q in qs)
-        base.extend(encode(mask, qs, ranges, "modulo"))
-        if base[-1] >= 127:
-            extra[i] = refinement(pack_sleeves(mask, qs, ranges, bilateral_bits=7))
+        ranges, packet, full = author_record(a.data, item)
+        base.extend(packet)
+        if packet[0] >= 127:
+            extra[i] = refinement(full)
         bounds.append(ranges)
     rows, passes = [], []
     for arm in ARMS:
