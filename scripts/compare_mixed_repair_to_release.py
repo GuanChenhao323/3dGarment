@@ -10,9 +10,21 @@ from summarize_sleeve_material_repair import read as table
 
 def run(a):
     study = read(a.assembly / "protocol.json")
+    if "selection" in study:
+        selection_file = a.assembly.parent / "protocol.json"
+        selection = read(selection_file)
+        if (
+            digest(selection_file) != study["selection"]
+            or selection["cohort"] != study["cohort"]
+            or study["rank"] not in selection["eligible"]
+        ):
+            raise ValueError("Different registered rescue cohort")
+        contacts_hash = selection["contacts"]
+    else:
+        contacts_hash = study["inputs"][2]
     if (
         study["cohort"] != digest(a.cohort / "protocol.json")
-        or study["inputs"][2] != digest(a.contacts / "scores.csv")
+        or contacts_hash != digest(a.contacts / "scores.csv")
         or study["cut_routes"] != digest(a.assembly / "routes.csv")
         or study["settings"] != digest(a.assembly / "release_config.yaml")
     ):
