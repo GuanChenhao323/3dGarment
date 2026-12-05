@@ -1679,3 +1679,5 @@ To enroll the independent native handoff cohort, run `scripts/register_external_
 Run `scripts/test_panel_local_handoff.py DATA COHORT CHECKED OUT` for mixed native-version receipts, comparing a whole-cut 64-bit tag, 64 bits shared among panels, and 16 bits per panel. All three use the same source-selected panel supplement. Full pass and exact unchanged panel counts are scored separately.
 
 Use `scripts/audit_native_version_topology.py DATA COHORT OUT` to inspect panel topology, incident stitch addresses and whether the frozen operator can generate the released paper's intended continuation. Keep unavailable edit targets separate from scored geometric discrepancies.
+
+Use `scripts/probe_native_seam_versions.py DATA COHORT OUT SCIPY_VERSION` separately under each pinned environment. Run `scripts/test_native_stitch_archive.py DATA COHORT OUT` to measure exact-panel handoff with received, template or source stitch associations. It preserves the full source stitch ordering and orientation in the third arm and reports unavailable edit references explicitly.
