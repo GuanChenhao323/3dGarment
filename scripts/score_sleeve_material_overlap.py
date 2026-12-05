@@ -84,7 +84,6 @@ def run(a):
         a.out / "protocol.json",
         {
             "trial": digest(root / "protocol.json"),
-            **({"methods_in_order": a.compare_methods} if a.compare_methods else {}),
             "code": digest(Path(__file__)),
             "sampling": digest(
                 Path(__file__).with_name("score_exchange_sleeve_surfaces.py")
@@ -128,13 +127,10 @@ def run(a):
                         ) / 2
         rows.append(row)
     atomic_table(a.out / "scores.csv", rows)
-    if a.matched or a.compare_methods:
+    if a.matched:
         matched = []
         for stage in ("repair", "edit"):
-            base, exchange = (
-                done[(key, stage)]
-                for key in (a.compare_methods or ("base", "exchange"))
-            )
+            base, exchange = (done[(key, stage)] for key in ("base", "exchange"))
             if base["reference"] != exchange["reference"]:
                 raise ValueError("Different reference for paired candidates")
             valid = all(
@@ -180,11 +176,5 @@ if __name__ == "__main__":
         "--matched",
         action="store_true",
         help="Compare both exchange candidates at the same reference quadrature points",
-    )
-    p.add_argument(
-        "--compare-methods",
-        nargs=2,
-        metavar=("FIRST", "SECOND"),
-        help="Compare these registered methods on the same reference material",
     )
     run(p.parse_args())
