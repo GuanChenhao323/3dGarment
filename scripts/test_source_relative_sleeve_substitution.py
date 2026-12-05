@@ -26,7 +26,19 @@ from test_shared_sleeve_reach_families import save
 from sewable.core.pattern import load_garmentcode
 
 
+def valid_stitch_addresses(doc):
+    pat = doc["pattern"]
+    panels = pat["panels"]
+    return all(
+        side["panel"] in panels
+        and 0 <= int(side["edge"]) < len(panels[side["panel"]]["edges"])
+        for stitch in pat["stitches"] for side in stitch[:2]
+    )
+
+
 def relative(source, base, alt):
+    if not valid_stitch_addresses(source):
+        return None
     if sleeve_geometry(source, base) is None or sleeve_geometry(source, alt) is None:
         return None
     result = transfer(alt, base, source)

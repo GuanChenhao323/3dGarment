@@ -20,7 +20,7 @@ from run_chunked_validation import verified_predictions
 from summarize_complete_published_frozen import read as table
 from test_paired_release_grading import score
 from test_shared_sleeve_reach_families import save
-from test_source_relative_sleeve_substitution import relative
+from test_source_relative_sleeve_substitution import relative, valid_stitch_addresses
 from transfer_sleeve_witnesses import cap_edges
 
 from sewable.core.pattern import load_garmentcode
@@ -40,10 +40,13 @@ def identifier(row):
 
 
 def metric(doc, target):
-    if target is None:
+    if target is None or (doc is not None and not valid_stitch_addresses(doc)):
         return {
-            "status": "target_unavailable",
-            "other_mm":None, "lost":None,"sleeve_ok":0,"other_ok":0,
+            "status": "target_unavailable" if target is None else "invalid_stitch_address",
+            "other_mm": None,
+            "lost": None,
+            "sleeve_ok": 0,
+            "other_ok": 0,
             "full": 0,
             "sleeve_mm": None,
             "cap_mm": None,
