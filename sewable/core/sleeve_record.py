@@ -107,3 +107,21 @@ def unpack_length_update(data, bounds):
     if len(data) != 1 or data[0] & 3:
         raise ValueError("Invalid length update or padding")
     return lo + (data[0] >> 2) * (hi - lo) / LEVELS
+
+
+def pack_unilateral_edit(side, edition, length, bounds):
+    """Store a length tick, source edition index and intended side in one byte."""
+    if side not in ("left", "right") or edition not in (0, 1):
+        raise ValueError("Expected a unilateral sleeve and one of two shared editions")
+    payload = (
+        pack_length_update(length, bounds)[0] | (edition << 1) | int(side == "right")
+    )
+    return bytes([payload])
+
+
+def unpack_unilateral_edit(data, bounds):
+    if len(data) != 1:
+        raise ValueError("A unilateral edit record is exactly one byte")
+    payload = data[0]
+    length = unpack_length_update(bytes([payload & 0xFC]), bounds)
+    return ("right" if payload & 1 else "left"), (payload >> 1) & 1, length

@@ -6,14 +6,29 @@ from itertools import product
 from sewable.core.sleeve_record import (
     pack_length_update,
     pack_sleeves,
+    pack_unilateral_edit,
     unpack_length_update,
     unpack_sleeves,
+    unpack_unilateral_edit,
     update_origins,
 )
 
 
 class SleeveRecordTests(unittest.TestCase):
     bounds = ((1, 64), (1, 127))
+
+    def test_joint_byte_preserves_the_tick_and_distinguishes_all_histories(self):
+        for tick, edition, side in product(range(64), (0, 1), ("left", "right")):
+            wire = pack_unilateral_edit(side, edition, tick, (0, 63))
+            self.assertEqual(
+                wire, bytes([tick * 4 + edition * 2 + int(side == "right")])
+            )
+            self.assertEqual(
+                unpack_unilateral_edit(wire, (0, 63)), (side, edition, tick)
+            )
+        for wire in (b"", b"ab"):
+            with self.assertRaises(ValueError):
+                unpack_unilateral_edit(wire, (0, 63))
 
     def test_placement_preserves_existing_offset_and_orientation(self):
         def cut(x, angle):
