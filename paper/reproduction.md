@@ -1551,3 +1551,9 @@ python scripts/assemble_missed_mixed_gather.py DATA THIRD GEOMETRY QUERY_ACTIONS
 Each distinct cut receives an independent CPU start. Repeated cuts share their cached simulation. Each candidate cap is compared to the reference for that operation only when both assemblies satisfy the same static, solver, self-intersection and avatar-contact checks. The supplied release mesh is used to select the case and is assessed separately from the new native reference.
 
 For the independent archived-drape comparison run `python scripts/compare_mixed_repair_to_release.py DATA THIRD RECEIVED_DRAPE_CONTACT COLD`. The geometric test verifies the original paper against its cold target and registers all four sleeve-cap curves using the released material correspondences. `python scripts/summarize_cold_sleeve_routes.py COLD OUTPUT.csv` joins the completed comparisons to the native solver and independent triangle/vertex contact checks.
+
+### Precision and side flags on the reserved cohorts
+
+Run `test_mixed_record_precision.py DATA FOURTH QUERY_ACTIONS OUTPUT` with the original 46-garment source-query outputs. Per garment and receipt it first reproduces the frozen flags, byte count and native scores, then compares measured flags and ratios, declared flags and measured ratios, and declared flags and parameters. The two-byte variant uses two flags and seven bits of amplitude for each of two active sleeves. The zero- or one-gather format stays identical. Both endpoints must agree on the codec version.
+
+For the next prospective run pass `--after-third THIRD --after-fourth FOURTH` to the enrollment command and give it a new output directory. This registers positions 961 through 1344 (44 garments). Freeze the source-record contrast before inspecting these outcomes. Report any newly failed designs as well as recovered failures.
