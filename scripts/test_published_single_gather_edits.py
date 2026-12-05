@@ -43,6 +43,7 @@ def metric(doc, target):
     if target is None:
         return {
             "status": "target_unavailable",
+            "other_mm":None, "lost":None,"sleeve_ok":0,"other_ok":0,
             "full": 0,
             "sleeve_mm": None,
             "cap_mm": None,

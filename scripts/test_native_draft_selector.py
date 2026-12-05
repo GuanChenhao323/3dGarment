@@ -88,7 +88,8 @@ def assess(a, item, rank, root):
         grades = [metric(c, source) for c in candidates]
         # Minimize lost joins, then maximum discrepancy across the three mm criteria.
         best = min(
-            range(3),
+            (i for i in range(3) if grades[i]["lost"] is not None),
+            default=None,
             key=lambda i: (
                 grades[i]["lost"],
                 max(grades[i][k] for k in ("sleeve_mm", "other_mm", "cap_mm")),
@@ -97,6 +98,25 @@ def assess(a, item, rank, root):
         )
         for receipt, incoming in intended.items():
             for name, idx in [*zip(VERSIONS, range(3), strict=True), ("sender", best)]:
+                if idx is None:
+                    rows.append(
+                        {
+                            "rank": rank,
+                            "source": origin,
+                            "receipt": receipt,
+                            "method": name,
+                            "selected": "unavailable",
+                            "bytes": 0,
+                            "repair": 0,
+                            "edit": 0,
+                            "joint": 0,
+                            "repair_mm": None,
+                            "other_mm": None,
+                            "edit_mm": None,
+                            "other_edit_mm": None,
+                        }
+                    )
+                    continue
                 wire = bytes((header[0] | (idx << 6), header[1]))
                 j = wire[0] >> 6
                 if unpack_sleeves(bytes((wire[0] & 63, wire[1])), act.bounds) != q:
