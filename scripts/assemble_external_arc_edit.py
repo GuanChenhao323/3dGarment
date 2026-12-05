@@ -43,54 +43,99 @@ def all_caps(doc, final_mesh, resolution, tmp):
 
 
 def prepare(a, gid, sample, rank):
-    if digest(sample / (sample.name + "_design_params.yaml")) != read(
-        a.cohort / "protocol.json"
-    )["roster"][rank - 1]["design"]:
+    if (
+        digest(sample / (sample.name + "_design_params.yaml"))
+        != read(a.cohort / "protocol.json")["roster"][rank - 1]["design"]
+    ):
         raise ValueError("Changed source program")
     current = render(gid, sample)
     with TemporaryDirectory(dir=a.out) as tmp:
         dest = Path(tmp) / "old.json"
         subprocess.run(
-            [sys.executable, Path(__file__).with_name("test_versioned_native_programs.py"),
-             "render", gid, sample, dest],
-            env={**os.environ, "PYTHONPATH": str(a.overlay) + os.pathsep + os.environ["PYTHONPATH"]},
+            [
+                sys.executable,
+                Path(__file__).with_name("test_versioned_native_programs.py"),
+                "render",
+                gid,
+                sample,
+                dest,
+            ],
+            env={
+                **os.environ,
+                "PYTHONPATH": str(a.overlay) + os.pathsep + os.environ["PYTHONPATH"],
+            },
             check=True,
         )
         older = read(dest)
-    if (current["scipy"], older["scipy"]) != ("1.15.3", "1.14.1") or current["numpy"] != older["numpy"]:
+    if (current["scipy"], older["scipy"]) != ("1.15.3", "1.14.1") or current[
+        "numpy"
+    ] != older["numpy"]:
         raise ValueError("Wrong executable editions")
     base, target = older["exact_repair"], older["exact_edit"]
     arc, status, _ = morph(base, current["exact_repair"], current["exact_edit"], "arc")
-    if status != "ok" or cap_roles(base) != cap_roles(target) or cap_roles(arc) != cap_roles(target):
+    if (
+        status != "ok"
+        or cap_roles(base) != cap_roles(target)
+        or cap_roles(arc) != cap_roles(target)
+    ):
         raise ValueError("Changed material correspondence")
-    rows = {r["method"]: r for r in table(a.arc / "scores.csv")
-            if int(r["rank"]) == rank and r["source"] == "other" and r["donor"] == current["scipy"]}
+    rows = {
+        r["method"]: r
+        for r in table(a.arc / "scores.csv")
+        if int(r["rank"]) == rank
+        and r["source"] == "other"
+        and r["donor"] == current["scipy"]
+    }
     routes = []
     for name, cut in (("target", target), ("keep", base), ("arc", arc)):
         grade = metric(cut, target)
-        if name != "target" and abs(grade["sleeve_mm"] - float(rows[name]["sleeve_mm"])) > 1e-6:
+        if (
+            name != "target"
+            and abs(grade["sleeve_mm"] - float(rows[name]["sleeve_mm"])) > 1e-6
+        ):
             raise ValueError("Changed registered flat edit")
-        routes.append(dict(method=name, cut=store(a.out, sample.name, cut).parent.name,
-                           sleeve_mm=grade["sleeve_mm"], segments=sum(map(len, cap_roles(cut).values()))))
+        routes.append(
+            dict(
+                method=name,
+                cut=store(a.out, sample.name, cut).parent.name,
+                sleeve_mm=grade["sleeve_mm"],
+                segments=sum(map(len, cap_roles(cut).values())),
+            )
+        )
     atomic_table(a.out / "routes.csv", routes)
 
 
 def run(a):
     plan = a.cohort / "protocol.json"
-    if read(a.bounds / "protocol.json")["source"] != digest(plan) or read(a.arc / "protocol.json")["cohort"] != digest(plan):
+    if read(a.bounds / "protocol.json")["source"] != digest(plan) or read(
+        a.arc / "protocol.json"
+    )["cohort"] != digest(plan):
         raise ValueError("Different source cohorts")
-    rank = min(int(r["rank"]) for r in table(a.bounds / "scores.csv") if r["stage"] == "edit" and r["same_topology"] == "0")
+    rank = min(
+        int(r["rank"])
+        for r in table(a.bounds / "scores.csv")
+        if r["stage"] == "edit" and r["same_topology"] == "0"
+    )
     gid = read(plan)["roster"][rank - 1]["gid"]
     sample = a.data.joinpath(*gid.split("__"))
     sim = prepare_settings(a, sample)
     if not (a.out / "protocol.json").exists():
         prepare(a, gid, sample, rank)
-    record_json(a.out / "protocol.json", dict(
-        rank=rank, selection="first different edit topology, independent of arc scores",
-        cohort=digest(plan), bounds=digest(a.bounds / "scores.csv"), arc=digest(a.arc / "scores.csv"),
-        code=digest(Path(__file__)), solver=digest(sim), config=digest(a.config),
-        flat_routes=digest(a.out / "routes.csv"), metric="symmetric mean distance for every sleeve-to-torso edge, only on clean pairs",
-    ))
+    record_json(
+        a.out / "protocol.json",
+        dict(
+            rank=rank,
+            selection="first different edit topology, independent of arc scores",
+            cohort=digest(plan),
+            bounds=digest(a.bounds / "scores.csv"),
+            arc=digest(a.arc / "scores.csv"),
+            code=digest(Path(__file__)),
+            solver=digest(sim),
+            config=digest(a.config),
+            flat_routes=digest(a.out / "routes.csv"),
+            metric="symmetric mean distance for every sleeve-to-torso edge, only on clean pairs",
+        ),
+    )
     if a.prepare_only:
         return
     body = native_avatar(a.body)
@@ -108,14 +153,31 @@ def run(a):
                 if set(seq) != set(tracks[panel]):
                     raise ValueError("Incomplete correspondence on sleeve cap")
                 for edge in seq:
-                    scores.append(dict(method=route["method"], panel=panel, raw_edge=edge[1],
-                                       mean_mm=curve_distance(seq[edge], tracks[panel][edge])))
+                    scores.append(
+                        dict(
+                            method=route["method"],
+                            panel=panel,
+                            raw_edge=edge[1],
+                            mean_mm=curve_distance(seq[edge], tracks[panel][edge]),
+                        )
+                    )
             atomic_table(a.out / "cap_segments.csv", scores)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("data", "cohort", "bounds", "arc", "overlay", "reference", "system", "body", "texture", "out"):
+    for key in (
+        "data",
+        "cohort",
+        "bounds",
+        "arc",
+        "overlay",
+        "reference",
+        "system",
+        "body",
+        "texture",
+        "out",
+    ):
         parser.add_argument(key, type=lambda v: Path(v).resolve())
     parser.add_argument("--prepare-only", action="store_true")
     run(parser.parse_args())
