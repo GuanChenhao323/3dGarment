@@ -1,0 +1,6 @@
+rank,method,cut,left_q,right_q,changed_panels,paper_mm,paper_pass,completed,valid,cloth_pairs,avatar_pairs,inside_vertices,particles,cloth_by_panel
+45,target,c9a956a10d9c7bb92f822a744a34ba3f16f3e3507aeb96c2c6b88ef6ddc2f556,1.1582986178528007,1.00142063984098,,0.0,1,1,1,0,0,0,6486,{}
+45,both_rounded,24cf5ef82c50b431f9a0ae302b95a36a62347b29ea79796d2b59ce1ee761cea5,1.1574803149606299,1.0078740157480315,left_sleeve_b left_sleeve_f right_sleeve_b right_sleeve_f,1.6079270935815415,1,1,0,9,0,0,6471,"{""right_btorso/right_btorso"": 1, ""right_btorso/right_ftorso"": 2, ""right_btorso/unassigned"": 2, ""right_ftorso/unassigned"": 4}"
+45,exact_round_trip,9af4f1e21400cecfca60c51100ef15b3bd07af70151d3bc69e7da2cb25df3cc2,1.1582986178528007,1.00142063984098,left_sleeve_b left_sleeve_f right_sleeve_b right_sleeve_f,1.1368683772161603e-13,1,1,0,4,0,0,6490,"{""right_ftorso/unassigned"": 3, ""unassigned/unassigned"": 1}"
+45,left_rounded,d9d39060c6af8fcc3812f631695a6f765845c4b3afbc987a4327d9a74512bca4,1.1574803149606299,1.00142063984098,left_sleeve_b left_sleeve_f right_sleeve_b right_sleeve_f,0.15891475931343876,1,1,1,0,0,0,6474,{}
+45,right_rounded,f5e0e91006719854a9a0efe7dee39f64a28b1d64aaa7a8b3c28697313b806eb5,1.1582986178528007,1.0078740157480315,left_sleeve_b left_sleeve_f right_sleeve_b right_sleeve_f,1.6079270935815415,1,1,1,0,0,0,6487,{}

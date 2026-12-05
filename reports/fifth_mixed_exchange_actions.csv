@@ -1,0 +1,7 @@
+method,arm,n,bilateral,forward,reverse,total,repair,edit,joint,failed,both_receipts
+base,plain,44,12,44,0,44,39,39,39,28 30 33 38 41,39
+base,both_1.50,44,12,44,0,44,39,39,39,28 30 33 38 41,39
+exchange,plain,44,12,50,2,52,43,43,43,33,43
+exchange,both_1.50,44,12,50,2,52,43,43,43,33,43
+full,plain,44,12,56,0,56,43,43,43,33,43
+full,both_1.50,44,12,56,0,56,43,43,43,33,43
