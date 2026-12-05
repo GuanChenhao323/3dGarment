@@ -48,6 +48,8 @@ def summarize(folder, localize=False):
                 for k in ("cloth_pairs", "avatar_pairs", "inside_vertices")
             }
             quality = dict(static=None, solver_self=None, solver_body=None)
+            if localize:
+                quality["cloth_by_panel"] = None
             if int(assembly["completed"]):
                 d = json.loads(
                     (folder / "cuts" / row[field] / "0/drape.json").read_text()

@@ -46,6 +46,36 @@ def store(folder, sid, doc):
     return path
 
 
+def inspect_cut(path, a, sim, body):
+    track, quality = curves(path, 0, a, sim, False)
+    row = dict(
+        cut=path.parent.name,
+        completed=int(track is not None),
+        valid=0,
+        cloth_pairs=None,
+        avatar_pairs=None,
+        inside_vertices=None,
+    )
+    if track is not None:
+        mesh = Path(read(path.parent / "0/drape.json")["final_mesh"])
+        v, f = igl.read_triangle_mesh(str(mesh))
+        labels = (
+            mesh.with_name(mesh.stem + "_segmentation.txt").read_text().splitlines()
+        )
+        check, _ = inspect(v, f, labels, *body)
+        cloth = intersections(v, f)["triangle_pairs"]
+        row.update(
+            cloth_pairs=cloth,
+            avatar_pairs=check["avatar_pairs"],
+            inside_vertices=check["inside_vertices"],
+            valid=int(
+                clean(quality)
+                and cloth == check["avatar_pairs"] == check["inside_vertices"] == 0
+            ),
+        )
+    return track, row
+
+
 def precision_records(folder):
     return {
         (int(r["rank"]), r["method"]): r
@@ -195,32 +225,7 @@ def run(a):
     @cache
     def simulate(key):
         path = a.out / "cuts" / key / (sample.name + "_specification.json")
-        track, quality = curves(path, 0, a, sim, False)
-        row = dict(
-            cut=key,
-            completed=int(track is not None),
-            valid=0,
-            cloth_pairs=None,
-            avatar_pairs=None,
-            inside_vertices=None,
-        )
-        if track is not None:
-            mesh = Path(read(path.parent / "0/drape.json")["final_mesh"])
-            v, f = igl.read_triangle_mesh(str(mesh))
-            labels = (
-                mesh.with_name(mesh.stem + "_segmentation.txt").read_text().splitlines()
-            )
-            check, _ = inspect(v, f, labels, *body)
-            cloth = intersections(v, f)["triangle_pairs"]
-            row.update(
-                cloth_pairs=cloth,
-                avatar_pairs=check["avatar_pairs"],
-                inside_vertices=check["inside_vertices"],
-                valid=int(
-                    clean(quality)
-                    and cloth == check["avatar_pairs"] == check["inside_vertices"] == 0
-                ),
-            )
+        track, row = inspect_cut(path, a, sim, body)
         quality_rows.append(row)
         atomic_table(a.out / "assemblies.csv", quality_rows)
         return track, row["valid"]
