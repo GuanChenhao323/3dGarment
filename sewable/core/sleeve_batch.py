@@ -49,6 +49,14 @@ def pack_batch(records, *, residues):
 
 def unpack_batch(data, count, *, residues):
     """Return full source packets, or first-round packets ready for residue decoding."""
+    packets, used = unpack_batch_prefix(data, count, residues=residues)
+    if used != len(data):
+        raise ValueError("Unexpected trailing bytes")
+    return packets
+
+
+def unpack_batch_prefix(data, count, *, residues):
+    """Read a byte-padded record stream from the front of a larger message."""
     if count < 0:
         raise ValueError("Negative garment count")
     pos = 0
@@ -94,6 +102,7 @@ def unpack_batch(data, count, *, residues):
                     raise ValueError("Empty extended unilateral amount")
                 p = bytes([248 + 4 * (2 - state) + (extended >> 8), extended & 255])
         packets.append(p)
-    if (pos + 7) // 8 != len(data) or (pos % 8 and data[-1] & ((1 << (-pos % 8)) - 1)):
-        raise ValueError("Unexpected trailing bytes or padding")
-    return packets
+    used = (pos + 7) // 8
+    if pos % 8 and data[used - 1] & ((1 << (-pos % 8)) - 1):
+        raise ValueError("Unexpected nonzero padding")
+    return packets, used

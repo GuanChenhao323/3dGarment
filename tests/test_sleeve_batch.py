@@ -2,7 +2,7 @@
 
 import unittest
 
-from sewable.core.sleeve_batch import pack_batch, unpack_batch
+from sewable.core.sleeve_batch import pack_batch, unpack_batch, unpack_batch_prefix
 
 
 class SleeveBatchTests(unittest.TestCase):
@@ -23,6 +23,10 @@ class SleeveBatchTests(unittest.TestCase):
             wire = int(bits, 2).to_bytes(len(bits) // 8, "big")
             self.assertEqual(pack_batch(records, residues=residues), wire)
             self.assertEqual(unpack_batch(wire, 5, residues=residues), second)
+            self.assertEqual(
+                unpack_batch_prefix(wire + b"tail", 5, residues=residues),
+                (second, len(wire)),
+            )
             for malformed in (
                 wire[:-1],
                 wire + b"\0",
