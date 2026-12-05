@@ -23,7 +23,7 @@ from sewable.core.pattern import load_garmentcode
 from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves
 
 
-def render(gid, folder):
+def render(gid, folder, *, single_side=False):
     from copy import deepcopy
 
     cfg = load_yaml(folder / (folder.name + "_design_params.yaml"))["design"]
@@ -34,13 +34,15 @@ def render(gid, folder):
     q = unpack_sleeves(wire, bounds)
     out = {"header": wire.hex(), "scipy": scipy.__version__, "numpy": np.__version__}
     for level, amount in (("exact", truth), ("quantized", q)):
-        for stage, setting in (
-            ("repair", amount),
-            (
-                "edit",
-                tuple(min(v + 0.05, b[1]) for v, b in zip(amount, bounds, strict=True)),
-            ),
-        ):
+        updated = tuple(
+            min(v + 0.05, b[1]) for v, b in zip(amount, bounds, strict=True)
+        )
+        steps = {"repair": amount}
+        if single_side:
+            steps.update(left=(updated[0], amount[1]), right=(amount[0], updated[1]))
+        else:
+            steps["edit"] = updated
+        for stage, setting in steps.items():
             design = deepcopy(cfg)
             for section, v in zip((design["left"], design), setting, strict=True):
                 section["sleeve"]["connect_ruffle"]["v"] = v

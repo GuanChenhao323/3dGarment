@@ -118,10 +118,13 @@ def arc_transfer(a, b, c, coordinate="arc"):
     return segments, worst
 
 
-def morph(src, before, after, mode="parent"):
+def morph(src, before, after, mode="parent", *, side=None):
     parsed = [load_garmentcode(z) for z in (src, before, after)]
     maxerr = 0.0
-    for name in sorted(NAMES):
+    if side not in (None, "left", "right"):
+        raise ValueError("Unknown sleeve side")
+    names = [n for n in sorted(NAMES) if side is None or n.startswith(side + "_")]
+    for name in names:
         try:
             a, b, c = [chains(p, name) for p in parsed]
         except ValueError as ex:
@@ -160,7 +163,7 @@ def morph(src, before, after, mode="parent"):
         for v, pt in vertices.items():
             panel.vertices[v] = pt
         panel.sync_edges()
-    return sleeve_geometry(src, native_edges(src, parsed[0])[0]), "ok", maxerr
+    return sleeve_geometry(src, native_edges(src, parsed[0])[0], names), "ok", maxerr
 
 
 def assess(a, rank, item, root):

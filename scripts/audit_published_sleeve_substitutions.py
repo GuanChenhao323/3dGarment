@@ -22,8 +22,8 @@ from test_shared_sleeve_reach_families import save
 from sewable.core.pattern import load_garmentcode
 
 
-def sleeve_geometry(source, donor):
-    """Move only the four local boundary shapes; retain all assembly and placement metadata."""
+def sleeve_geometry(source, donor, names=NAMES):
+    """Move only the selected local sleeve boundary shapes; retain all assembly and placement metadata."""
     src, other = (load_garmentcode(x) for x in (source, donor))
 
     def incident(pattern):
@@ -43,7 +43,7 @@ def sleeve_geometry(source, donor):
     if source.get("properties", {}) != donor.get("properties", {}):
         raise ValueError("Different coordinate conventions")
     result = deepcopy(source)
-    for k in NAMES:
+    for k in names:
         panel = result["pattern"]["panels"][k]
         other_panel = donor["pattern"]["panels"][k]
         panel["vertices"] = deepcopy(other_panel["vertices"])
