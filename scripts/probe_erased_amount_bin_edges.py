@@ -29,7 +29,7 @@ from sewable.core.sleeve_prefix import (
 TICKS = (0.01, 0.25, 0.5, 1, 1.5, 23, 23.5, 47, 47.5, 71, 71.5, 93.5, 94, 94.5, 95)
 
 
-def run(a):
+def diagnostic(a):
     frozen = read(a.original / "protocol.json")
     plan = a.cohort / "protocol.json"
     baseline = a.variable / "rank_2.csv"
@@ -61,7 +61,6 @@ def run(a):
     cfg["left"]["sleeve"]["length"]["v"] = float(ref["length"])
     cfg["left"]["sleeve"]["connect_ruffle"]["v"] = 1.0
     bounds = [b["sleeve"]["connect_ruffle"]["range"] for b in (cfg["left"], cfg)]
-    upper = bounds[1][1]
 
     @cache
     def cut(q):
@@ -71,6 +70,12 @@ def run(a):
 
     if receipt_hash(cut(1.0)) != frozen["receipt"]:
         raise ValueError("Erased receipt differs from the earlier diagnostic")
+    return frozen, bounds, cut
+
+
+def run(a):
+    frozen, bounds, cut = diagnostic(a)
+    upper = bounds[1][1]
     a.out.mkdir(parents=True, exist_ok=True)
     record_json(
         a.out / "protocol.json",
