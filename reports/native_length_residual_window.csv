@@ -1,0 +1,17 @@
+rank,receipt,side,groups,group,sampled,usable,receipt_errors,equal_lengths,low,high,repair_mm,edit_mm,topology,target_errors,witness
+1,both,left,0,,9,9,,0,,,,,0,,0
+1,both,right,0,,9,9,,0,,,,,0,,0
+1,plain,left,0,,9,9,,0,,,,,0,,0
+1,plain,right,0,,9,9,,0,,,,,0,,0
+2,both,left,0,,9,9,,0,,,,,0,,0
+2,both,right,0,,9,9,,0,,,,,0,,0
+2,plain,left,0,,9,9,,0,,,,,0,,0
+2,plain,right,0,,9,9,,0,,,,,0,,0
+3,both,left,0,,9,9,,0,,,,,0,,0
+3,both,right,0,,9,9,,0,,,,,0,,0
+3,plain,left,0,,9,9,,0,,,,,0,,0
+3,plain,right,0,,9,9,,0,,,,,0,,0
+4,both,left,0,,9,9,,0,,,,,0,,0
+4,both,right,0,,9,9,,0,,,,,0,,0
+4,plain,left,0,,9,9,,0,,,,,0,,0
+4,plain,right,0,,9,9,,0,,,,,0,,0

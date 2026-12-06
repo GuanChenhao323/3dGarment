@@ -1757,3 +1757,7 @@ Run `scripts/test_measured_seam_budget.py trial DATA COHORT PREVIOUS_GRID OLDER_
 Render the paired transfer trace with `python scripts/plot_program_split_trace.py reports/joint_native_transfer_initial1.csv reports/joint_native_program_initial1.csv paper/program_split_trace.pdf`.
 
 Run `scripts/screen_unselected_sleeve_collisions.py DATA SEVENTH_ROSTER OUT` under the pinned older edition. It evaluates every entry in the four-garment residual roster outside the previous native windows, probes both receipts on nine evenly spaced legal lengths, and tests each exact duplicate group at its two most distant lengths. Keep the missing-join and target-failure counts when interpreting results.
+
+Regenerate the two-garment transfer comparison with `python scripts/tabulate_native_transfer.py reports paper/native_transfer_rows.tex`. The script verifies all 64 command identifiers and exact source lengths for each garment and checks the recorded transferred outcomes before printing counts and maximum editing errors.
+
+Run `scripts/test_residual_sleeve_length_recovery.py DATA SEVENTH_ROSTER OUT` in the same older edition to score off-grid repair and editing. The frozen fit and geometric ruler receive the substituted pattern and a design with its current left sleeve length deleted. A stored nominal parameter and an author-provided uniform byte serve as controls. Each of the four methods receives the same intended side, source edition and receipt state.
