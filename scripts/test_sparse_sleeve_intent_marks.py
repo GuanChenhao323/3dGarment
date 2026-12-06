@@ -1,6 +1,7 @@
 """Test pre-damage sleeve intent marks when a receipt may already be correct."""
 
 import argparse
+from copy import deepcopy
 from functools import cache
 from itertools import combinations
 from pathlib import Path
@@ -13,6 +14,7 @@ from estimate_cap_fullness_from_surface import draft_design
 from infer_received_sleeve_length import fit_length
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from probe_personalized_length_collision import canonical, observed_doc
 from register_paired_sleeve_bodies import load_yaml
 from screen_unselected_sleeve_collisions import ROSTER
 from summarize_mixed_export_edits import read as table
@@ -94,6 +96,28 @@ def evaluate(data, item, rank, earlier):
                 }
             )
         for rx, receipt in enumerate(MASKS):
+            received_cfg = targets(cfg, receipt, value, False)
+            source_indices = [s for s in range(4) if (s ^ rx).bit_count() <= 1]
+            replay_source = next(s for s in source_indices if s != rx)
+            for source in source_indices:
+                intervened = deepcopy(targets(cfg, MASKS[source], value, False))
+                changed = source ^ rx
+                if changed:
+                    new_branch = received_cfg["left"] if changed == 1 else received_cfg
+                    branch = intervened["left"] if changed == 1 else intervened
+                    branch["sleeve"]["connect_ruffle"]["v"] = new_branch["sleeve"][
+                        "connect_ruffle"
+                    ]["v"]
+                if intervened != received_cfg:
+                    raise ValueError("Mask intervention altered another design setting")
+                if source == replay_source:
+                    replay = draft_design(gid, folder, intervened)
+                    if canonical(observed_doc(replay, True)) != canonical(
+                        observed_doc(cut(receipt, value), True)
+                    ):
+                        raise ValueError(
+                            "One-side corruption did not reproduce the common receipt"
+                        )
             if receipt in ("both", "plain"):
                 (result,) = {r["inferred"] for r in sample if r["receipt"] == receipt}
                 fitted = float(result) if result else None
@@ -126,6 +150,7 @@ def evaluate(data, item, rank, earlier):
                             "method": scheme,
                             "mark": mark,
                             "selected": selected,
+                            "replay_source": MASKS[replay_source],
                             "fitted": fitted,
                             "repair_flat_mm": stages[0][1] if stages else None,
                             "repair_placed_mm": stages[0][2] if stages else None,
