@@ -269,11 +269,11 @@ We next withheld the originally gathered side and admitted undamaged patterns. E
 
 At fixed length, all six pairs of original states per garment had a repair or edit target separation exceeding 6\,mm (smallest across 48 pairs, 128.43\,mm). For any fixed pre-damage symbol and receipt, incompatible targets cannot both pass. We enumerated the source encodings and maximized the possible successes under these conflicts, granting the decoder the exact length. The resulting upper bounds matched the measured 32, 64, 80 and 96 successes at one to four symbols respectively. With only symmetric receipts, three source symbols suffice: the unchanged symmetric source can be read from the received pattern under a one-side corruption. With all four receipts, any two merged source states share two possible receipts and lose at least two of twelve commands per garment--length group. An encoder told the receipt could distinguish the three plausible histories for it, but a record prepared at authoring time must serve every allowed receipt. Three and four symbols both occupy two bits in a fixed-width record.
 
-\begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{sparse_intent_mark_capacity.pdf}
+\begin{figure*}[t]
+\centering\includegraphics[width=.90\textwidth]{sparse_intent_mark_capacity.pdf}
 \caption{The receipt may be correct or changed on one side (L or R). Bars give paired native repair-and-edit successes on four garments and two lengths each, with 48 commands for the symmetric receipts and 96 for all receipts. Horizontal ticks give upper bounds derived from pairs of incompatible target patterns.}
 \label{fig:sparse-mark-capacity}
-\end{figure}
+\end{figure*}
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{program_split_trace.pdf}
