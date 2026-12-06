@@ -68,6 +68,32 @@ def curves(spec, resolution, final):
     return traces
 
 
+def compare(reference, candidate, stage, method):
+    if set(candidate) != set(reference):
+        raise ValueError("Different seam correspondence")
+    for key, truth in reference.items():
+        trace = candidate[key]
+        t = truth[[0, -1]]
+        c = trace[[0, -1]]
+        endpoint = min(float(np.linalg.norm(t - x, axis=1).max()) for x in (c, c[::-1]))
+        yield (
+            {
+                "stage": stage,
+                "method": method,
+                "panel_a": key[0][0],
+                "edge_a": key[0][1],
+                "panel_b": key[1][0],
+                "edge_b": key[1][1],
+                "target_knots": len(truth),
+                "candidate_knots": len(trace),
+                "target_length_mm": length(truth),
+                "length_delta_mm": length(trace) - length(truth),
+                "mean_distance_mm": curve_distance(trace, truth),
+                "endpoint_mm": endpoint,
+            }
+        )
+
+
 def run(a):
     routes = a.assembly / "routes.csv"
     proto = read(a.assembly / "protocol.json")
@@ -105,31 +131,7 @@ def run(a):
         if a.stage == "settled" and not valid(row):
             continue
         candidate = tracks(row["cut"])
-        if set(candidate) != set(reference):
-            raise ValueError("Different seam correspondence")
-        for key, truth in reference.items():
-            trace = candidate[key]
-            t = truth[[0, -1]]
-            c = trace[[0, -1]]
-            endpoint = min(
-                float(np.linalg.norm(t - x, axis=1).max()) for x in (c, c[::-1])
-            )
-            records.append(
-                {
-                    "stage": a.stage,
-                    "method": row["method"],
-                    "panel_a": key[0][0],
-                    "edge_a": key[0][1],
-                    "panel_b": key[1][0],
-                    "edge_b": key[1][1],
-                    "target_knots": len(truth),
-                    "candidate_knots": len(trace),
-                    "target_length_mm": length(truth),
-                    "length_delta_mm": length(trace) - length(truth),
-                    "mean_distance_mm": curve_distance(trace, truth),
-                    "endpoint_mm": endpoint,
-                }
-            )
+        records.extend(compare(reference, candidate, a.stage, row["method"]))
     atomic_table(a.out, records)
 
 
