@@ -3,7 +3,6 @@
 import argparse
 from copy import deepcopy
 from functools import cache
-from math import floor
 from pathlib import Path
 
 import scipy
@@ -19,22 +18,15 @@ from summarize_mixed_export_edits import read as table
 from test_ambiguous_native_handoff import score
 from test_published_single_gather_edits import atomic_table
 
-from sewable.core.sleeve_prefix import pack_prefix, unpack_prefix
+from sewable.core.sleeve_prefix import (
+    pack_center_unilateral,
+    pack_prefix,
+    unpack_center_unilateral,
+    unpack_prefix,
+)
 
 
 TICKS = (0.01, 0.25, 0.5, 1, 1.5, 23, 23.5, 47, 47.5, 71, 71.5, 93.5, 94, 94.5, 95)
-
-
-def center_wire(q, upper):
-    # The side and nonzero state are known. Reuse the 95 right-gather byte values.
-    cell = min(94, floor((q - 1.0) / (upper - 1.0) * 95))
-    return bytes((96 + cell,))
-
-
-def center_decode(wire, upper):
-    if len(wire) != 1 or not 96 <= wire[0] <= 190:
-        raise ValueError("Expected a right-gather byte")
-    return 1.0 + (wire[0] - 96 + 0.5) * (upper - 1.0) / 95
 
 
 def run(a):
@@ -85,7 +77,7 @@ def run(a):
         {
             "script": digest(Path(__file__)),
             "base": digest(a.original / "protocol.json"),
-            "ticks_over_95": TICKS,
+            "ticks_over_95": list(TICKS),
             "receipt": frozen["receipt"],
             "methods": ["endpoint", "center"],
             "edit": 0.05,
@@ -95,10 +87,10 @@ def run(a):
     for tick in TICKS:
         q = 1.0 + (upper - 1.0) * tick / 95
         endpoint = pack_prefix("01", (1.0, q), bounds)
-        center = center_wire(q, upper)
+        center = pack_center_unilateral("01", (1.0, q), bounds)
         for method, wire, value in (
             ("endpoint", endpoint, unpack_prefix(endpoint, bounds)[1]),
-            ("center", center, center_decode(center, upper)),
+            ("center", center, unpack_center_unilateral(center, bounds)[1]),
         ):
             grades = [
                 score(cut(min(upper, value + inc)), cut(min(upper, q + inc)))
