@@ -1753,3 +1753,5 @@ For the program-derived split run `scripts/test_program_derived_sleeve_budget.py
 Run `scripts/audit_transfer_stitch_residuals.py ASSEMBLY OUT_CSV` on this assembly. It verifies route identity and seam correspondence before comparing the signed length difference and ratio at every join after each operation.
 
 Run `scripts/test_measured_seam_budget.py trial DATA COHORT PREVIOUS_GRID OLDER_SCIPY OUT` on the same three garments. Each edition uses five evenly spaced repair drafts per side, selects a monotone intra-sleeve join, and quantizes its mean partner length on the intact authored cut. Balanced and range-proportional codebooks share the same support. The receiver interpolates the native parameter from the transmitted code and its public table. Prospective edit shapes enter scoring only.
+
+Render the paired transfer trace with `python scripts/plot_program_split_trace.py reports/joint_native_transfer_initial1.csv reports/joint_native_program_initial1.csv paper/program_split_trace.pdf`.
