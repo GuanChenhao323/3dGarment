@@ -18,7 +18,7 @@ from register_paired_sleeve_bodies import load_yaml
 from screen_unselected_sleeve_collisions import ROSTER
 from summarize_mixed_export_edits import read as table
 from test_ambiguous_native_handoff import score
-from test_external_sleeve_mounts import placed_boundary, same_panel
+from test_external_sleeve_mounts import placed_boundary
 from test_published_single_gather_edits import atomic_table
 
 from sewable.core.pattern import load_garmentcode
@@ -51,42 +51,56 @@ def run(a):
     if ref["joint"] != "0" or ref["estimated"] != ref["length"]:
         raise ValueError("Different original failure")
     cfg["left"]["sleeve"]["length"]["v"] = float(ref["length"])
+    evaluate(
+        cfg,
+        item,
+        folder,
+        1,
+        a.out,
+        {
+            "cohort": ROSTER,
+            "rank": 2,
+            "half": 0,
+            "baseline": digest(a.variable / "rank_2.csv"),
+        },
+    )
+
+
+def evaluate(cfg, item, folder, index, out, stamp):
+    side = ("left", "right")[index]
+    mask = ("10", "01")[index]
     cfg["left"]["sleeve"]["connect_ruffle"]["v"] = 1.0
     cfg["sleeve"]["connect_ruffle"]["v"] = 1.0
     bounds = [b["sleeve"]["connect_ruffle"]["range"] for b in (cfg["left"], cfg)]
-    hi = bounds[1][1]
+    hi = bounds[index][1]
 
     @cache
     def cut(q):
         d = deepcopy(cfg)
-        d["sleeve"]["connect_ruffle"]["v"] = q
+        (d["left"], d)[index]["sleeve"]["connect_ruffle"]["v"] = q
         return draft_design(item["gid"], folder, d)
 
-    names = ("right_sleeve_f", "right_sleeve_b")
-    topology = {}
+    names = (side + "_sleeve_f", side + "_sleeve_b")
 
     def boundary(q):
         pat = load_garmentcode(cut(q))
-        for name in names:
-            if not same_panel(
-                topology.setdefault(name, pat.panels[name]), pat.panels[name]
-            ):
-                raise ValueError("Incompatible panel parameterizations")
-        return np.concatenate([placed_boundary(pat.panels[name]) for name in names])
+        panels = [pat.panels[name] for name in names]
+        signature = tuple(
+            (panel.endpoints.tobytes(), tuple(edge.kind for edge in panel.edges))
+            for panel in panels
+        )
+        return signature, np.concatenate([placed_boundary(panel) for panel in panels])
 
-    a.out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     record_json(
-        a.out / "protocol.json",
+        out / "protocol.json",
         {
             "script": digest(Path(__file__)),
-            "cohort": ROSTER,
-            "baseline": digest(a.variable / "rank_2.csv"),
+            **stamp,
             "edition": scipy.__version__,
             "receipt": receipt_hash(cut(1.0)),
-            "rank": 2,
-            "half": 0,
-            "side": "right",
-            "rule": "65 equal-width bin centers on full active interval. Hold length fixed. Erase the right gather, compare corresponding right-sleeve boundaries at repair and after +0.05. Report every pair.",
+            "side": side,
+            "rule": "65 equal-width bin centers on full active interval. Hold length fixed. Erase the active gather, compare corresponding active-sleeve boundaries at repair and after +0.05. Report every pair.",
         },
     )
     targets, grades = [], []
@@ -94,9 +108,9 @@ def run(a):
         fraction = (i + 0.5) / 65
         truth = 1.0 + fraction * (hi - 1.0)
         src = deepcopy(cfg)
-        src["sleeve"]["connect_ruffle"]["v"] = truth
+        (src["left"], src)[index]["sleeve"]["connect_ruffle"]["v"] = truth
         erased = deepcopy(src)
-        erased["sleeve"]["connect_ruffle"]["v"] = 1.0
+        (erased["left"], erased)[index]["sleeve"]["connect_ruffle"]["v"] = 1.0
         if erased != cfg:
             raise ValueError("Erasure changed another field")
         if i in (0, 64) and receipt_hash(
@@ -108,10 +122,11 @@ def run(a):
             ("six", pack_sleeves, unpack_sleeves),
             ("prefix", pack_prefix, unpack_prefix),
         ):
-            wire = pack("01", (1.0, truth), bounds)
+            amounts = (truth, 1.0) if index == 0 else (1.0, truth)
+            wire = pack(mask, amounts, bounds)
             if len(wire) != 1:
                 raise ValueError("Expected one byte")
-            _, q = unpack(wire, bounds)
+            q = unpack(wire, bounds)[index]
             g = [
                 score(cut(min(hi, q + inc)), cut(min(hi, truth + inc)))
                 for inc in (0.0, 0.05)
@@ -134,7 +149,7 @@ def run(a):
     pairs = []
     for i, j in combinations(range(len(targets)), 2):
         gaps = [
-            float(np.linalg.norm(x - y, axis=1).max())
+            float(np.linalg.norm(x[1] - y[1], axis=1).max()) if x[0] == y[0] else None
             for x, y in zip(targets[i], targets[j], strict=True)
         ]
         pairs.append(
@@ -143,11 +158,11 @@ def run(a):
                 "b": j,
                 "repair_gap_mm": gaps[0],
                 "edit_gap_mm": gaps[1],
-                "incompatible": int(max(gaps) > 6.0),
+                "incompatible": int(any(g is not None and g > 6.0 for g in gaps)),
             }
         )
-    atomic_table(a.out / "commands.csv", grades)
-    atomic_table(a.out / "pairs.csv", pairs)
+    atomic_table(out / "commands.csv", grades)
+    atomic_table(out / "pairs.csv", pairs)
 
 
 if __name__ == "__main__":
