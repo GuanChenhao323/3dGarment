@@ -7,8 +7,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from test_branch_native_budget import codec, encode, layouts
-from test_target_calibrated_native_budget import grid_layout
 from test_published_single_gather_edits import atomic_table
+from test_target_calibrated_native_budget import grid_layout
 
 
 def run(table, output, target_calibration):
