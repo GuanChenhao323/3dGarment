@@ -5,7 +5,7 @@ and its research extension, **sewing patterns as constrained sketches**, targeti
 
 The [dated research log](reports/daily/) records each day's hypotheses, experiment settings, outcomes and open questions. Entries link to the per-design evidence and include changes of method after failed tests.
 
-For independently editable left and right sleeve gathers, the [sleeve-record tool](scripts/apply_sleeve_record.py) saves original side flags and fullness readings in one or two bytes per garment. Its receiver takes the damaged paper, shared current template, body and record, then writes repaired and edited native paper patterns. See the [commands and test protocol](paper/reproduction.md#applying-a-saved-sleeve-record).
+For independently editable left and right sleeve gathers, the [sleeve-record tool](scripts/apply_sleeve_record.py) saves original side flags and fullness readings in one or two bytes per garment. Its receiver takes the damaged paper, shared current template, body and record, then writes repaired and edited native paper patterns. See the [commands and test protocol](paper/reproduction.md#applying-a-saved-sleeve-record). For a unilateral gather that may be reduced later, the [reduction tool](scripts/apply_gather_reduction.py) separates the original one-byte record, repair, and a later edit into independent commands. It supports a shared menu of reductions or a one-bit reply when the recorded interval straddles the requested cutoff. [Usage and reproduction](paper/reproduction.md#reducing-a-gather-after-handoff).
 
 A vision–language model draws rough panel geometry and states the tailoring rules as a constraint graph
 (`seam_equal, ease, gather, mirror, dart, dimension, tangent, notch_pair, grain, fold`). A geometric solver

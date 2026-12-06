@@ -3,7 +3,9 @@
 import argparse
 import csv
 from collections import Counter
+from math import isfinite
 from pathlib import Path
+from statistics import mean, median
 
 
 METHODS = ("endpoint", "center", "split", "queried", "exact")
@@ -116,9 +118,116 @@ def summarize(folder, include_cad):
             )
 
 
+def summarize_menu(folder, complete):
+    coverage = []
+    totals = []
+    for cohort in ("fourth", "fifth", "sixth"):
+        old = rows(folder / f"natural_reduction_screen_{cohort}.csv")
+        screen = {(int(r["rank"]), float(r["decrement"])): r for r in old}
+        ids = {i for i, d in screen}
+        block = rows(folder / f"natural_reduction_coverage_{cohort}.csv")
+        expected = {
+            (i, m) for i in ids for m in ("endpoint", "center", "split", "menu")
+        }
+        if {(int(r["rank"]), r["method"]) for r in block} != expected or len(
+            block
+        ) != len(expected):
+            raise ValueError("Missing or duplicate fixed-code coverage")
+        for r in block:
+            i, m = int(r["rank"]), r["method"]
+            fraction = float(r["wrong_fraction"])
+            expected_errors = (
+                0
+                if m == "menu"
+                else sum(screen[i, d][m] != screen[i, d]["exact"] for d in REQUESTS)
+            )
+            if (
+                int(r["known_errors"]) != expected_errors
+                or not isfinite(fraction)
+                or not 0 <= fraction <= 1
+            ):
+                raise ValueError("Invalid legal command range or known-menu result")
+        coverage.extend(block)
+        if not complete:
+            continue
+        block = rows(folder / f"natural_reduction_menu_cad_{cohort}.csv")
+        keys = {(i, d, m) for i, d in screen for m in (*METHODS, "menu")}
+        actual = {
+            (int(r["rank"]), float(r["decrement"]), r["method"]): r for r in block
+        }
+        if actual.keys() != keys or len(actual) != len(block):
+            raise ValueError("Incomplete full-cohort CAD replay")
+        for (i, d, m), r in actual.items():
+            old = screen[i, d]
+            if (
+                r["true_survival"] != old["exact"]
+                or r["predicts_survival"] != old["exact" if m == "menu" else m]
+                or int(r["query_bits"]) != (m == "queried") * int(old["query"])
+            ):
+                raise ValueError("Incorrect decision or communication count")
+            r["garment"] = (cohort, i)
+            for stage in ("repair", "reduce", "increase"):
+                mm = r[stage + "_mm"]
+                grade = r[stage + "_pass"]
+                if (
+                    grade not in ("0", "1")
+                    or (mm and (not isfinite(float(mm)) or float(mm) < 0))
+                    or (grade == "1" and (not mm or float(mm) > 3))
+                ):
+                    raise ValueError("Invalid CAD grade")
+        totals.extend(block)
+    for m in ("endpoint", "center", "split", "menu"):
+        g = [r for r in coverage if r["method"] == m]
+        pct = [100 * float(r["wrong_fraction"]) for r in g]
+        print(
+            m,
+            "known errors",
+            sum(int(r["known_errors"]) for r in g),
+            "wrong interval percent, mean/median/max",
+            mean(pct),
+            median(pct),
+            max(pct),
+        )
+    if complete:
+        for m in (*METHODS, "menu"):
+            g = [r for r in totals if r["method"] == m]
+            failures = [
+                r
+                for r in g
+                if any(r[k + "_pass"] == "0" for k in ("repair", "reduce", "increase"))
+            ]
+            garments = {r["garment"] for r in g}
+            bad = {r["garment"] for r in failures}
+            print(
+                m,
+                "passes",
+                len(g) - len(failures),
+                "of",
+                len(g),
+                "garments",
+                len(garments) - len(bad),
+                "of",
+                len(garments),
+                "replies",
+                sum(int(r["query_bits"]) for r in g),
+                "peak final sleeve mm",
+                max(
+                    (float(r["increase_mm"]) for r in g if r["increase_mm"]),
+                    default=None,
+                ),
+            )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("reports", type=Path)
     p.add_argument("--cad", action="store_true")
+    p.add_argument(
+        "--menu",
+        choices=("coverage", "cad"),
+        help="Also audit fixed-menu comparisons on all sources.",
+    )
     a = p.parse_args()
     summarize(a.reports, a.cad)
+    if a.menu:
+        summarize_menu(a.reports, a.menu == "cad")

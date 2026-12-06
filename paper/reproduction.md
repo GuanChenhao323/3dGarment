@@ -1844,3 +1844,21 @@ For the independent right-gather witness, pass `reports/erased_amount_transfer_r
 Generate the edit sequence figure with `python scripts/plot_gather_edit_sequence.py reports paper/gather_edit_sequence.pdf`. For the natural amount follow-up, run `scripts/screen_published_gather_reductions.py screen DATA COHORT HISTORICAL_PREFIX_OUT OUT` in the original natural-amount environment, then call the same script with `replay`. The first stage checks all declarations on each roster at reductions 0.025, 0.05 and 0.10. The second transfers each edit onto the result of the previous edit from an all-plain receipt, and grades against independently redrafted targets on the published cut. The event and control selection is frozen in the screen table.
 
 Audit the natural screens and selected sequential CAD edits with `python scripts/summarize_published_gather_reductions.py reports --cad`. Run the center-transfer auditor on all three pairs of center and prefix tables. The initial fixed-message lower bound uses `python scripts/summarize_late_gather_reductions.py reports/late_reduction_witness.csv`. For each event garment, call `scripts/assemble_natural_gather_reduction.py prepare DATA COHORT TRACE COLD_REFERENCE SYSTEM BODY TEXTURE OUT` using its original natural-amount edition and the default-body cold configuration, then `settle` with the same paths. These runs trace the final cut from its sequential CAD replay.
+
+## Reducing a gather after handoff
+
+Run the commands in the original natural-amount GarmentCode environment from the research checkout. The sender reads the original program. The receiver needs the current template, the body, the garment identifier used by the drafting program and the source byte. These examples use the queryable center convention. They produce new files and directories.
+
+```sh
+python scripts/apply_gather_reduction.py encode original.yaml gather.bin
+python scripts/apply_gather_reduction.py repair current.yaml gather.bin received.json body.yaml "$GID" repaired.json
+python scripts/apply_gather_reduction.py edit template.yaml gather.bin repaired.json body.yaml "$GID" edits --decrement 0.05
+```
+
+The current template contains the two received amounts. When both amounts are absent, `repair --measure-current` uses the existing geometric measurement. The edit template may omit both original and current fullness values. The edit writes `edits/reduced.json` followed by `edits/increased.json`; the second cut increases only remaining gathers by 0.05. A decoder that needs one bit prints a JSON question and exits with code 3 before creating the edits directory. Repeat the same edit command with `--survives yes` if original fullness was strictly above one plus the decrement, or `--survives no` otherwise. Equality flattens the gather.
+
+For a fixed menu, append `--menu 0.025 0.05 0.10` to all three commands. This convention reserves a cell boundary at each supplied threshold. The byte has no format identifier; the encoder and receiver must agree on the convention and menu. For an unlisted decrement the fixed decoder uses its stored estimate. In the standalone regression, the native body is read through a symlink; all temporary staged patterns and templates are removed after grading. Run `scripts/verify_gather_reduction_files.py DATA COHORT NATURAL_SCREEN OUT` for each of the two event cohorts to replay both the registered request and an exact-tie control.
+
+To reproduce the comparison on every natural source, run `scripts/compare_known_gather_menu.py coverage DATA COHORT NATURAL_SCREEN OUT` and then `cad` with the same paths. Continuous command error is reported as the fraction of legal reduction magnitudes giving the wrong survival decision for a fixed decoder. No distribution of actual user requests is assumed.
+
+Use `python scripts/summarize_published_gather_reductions.py reports --menu coverage` to verify fixed-record decision coverage. One-bit replies count answers from a respondent that still has the source amount and knows the requested cutoff. If that cutoff is sent to a separate source, include its communication cost. Among 256 shared alternatives an explicit fixed command index takes eight bits. The one-way and interactive costs are distinct.
