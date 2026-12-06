@@ -19,6 +19,7 @@ from summarize_mixed_export_edits import read as table
 from test_ambiguous_native_handoff import lengths, score
 from test_published_single_gather_edits import atomic_table
 
+from sewable.core.sleeve_prefix import pack_prefix, unpack_prefix
 from sewable.core.sleeve_record import pack_sleeves, unpack_sleeves
 
 
@@ -43,7 +44,7 @@ def scenarios(source, highs):
             yield "shift_" + name, tuple(altered)
 
 
-def evaluate(data, item, rank, private):
+def evaluate(data, item, rank, private, prefix=False):
     gid = item["gid"]
     folder = data.joinpath(*gid.split("__"))
     design = folder / (folder.name + "_design_params.yaml")
@@ -102,6 +103,13 @@ def evaluate(data, item, rank, private):
             )
             packet = pack_sleeves(mask, src, bounds, bilateral_bits=7)
             decoded = unpack_sleeves(packet, bounds)
+            if prefix:
+                wire = pack_prefix(mask, src, bounds)
+                if len(wire) != len(packet):
+                    raise ValueError("Record size changed")
+                revised = unpack_prefix(wire, bounds)
+                if mask in ("11", "00") and revised != decoded:
+                    raise ValueError("Control action changed")
             fixed = tuple(
                 min(1.5, 1 + 0.75 * (hi - 1)) if m == "1" else 1.0
                 for m, hi in zip(mask, highs, strict=True)
@@ -112,12 +120,15 @@ def evaluate(data, item, rank, private):
                     min(hi, max(1.0, q)) if m == "1" else 1.0
                     for m, hi, q in zip(mask, highs, ratios, strict=True)
                 )
-                for method, q in (
+                policies = (
                     ("mask_fixed", fixed),
                     ("mask_ratio", measured),
                     ("packet", decoded),
                     ("exact_amount", src),
-                ):
+                )
+                if prefix:
+                    policies = (("prefix", revised),)
+                for method, q in policies:
                     joint, rf, rp, ef, ep = grade(q, est, src, length)
                     rows.append(
                         {
@@ -134,7 +145,9 @@ def evaluate(data, item, rank, private):
                             "selected_right": q[1],
                             "length": length,
                             "estimated": est,
-                            "packet_bytes": len(packet) if method == "packet" else None,
+                            "packet_bytes": len(packet)
+                            if method in ("packet", "prefix")
+                            else None,
                             "repair_flat_mm": rf,
                             "repair_placed_mm": rp,
                             "edit_flat_mm": ef,
@@ -142,7 +155,7 @@ def evaluate(data, item, rank, private):
                             "joint": joint,
                         }
                     )
-    if len(rows) != 128:
+    if len(rows) != (32 if prefix else 128):
         raise ValueError("Incomplete paired sparse commands")
     return rows
 
@@ -161,6 +174,7 @@ def run(a):
         a.out / "protocol.json",
         {
             "code": digest(Path(__file__)),
+            "prefix": a.prefix,
             "cohort": ROSTER,
             "lengths": digest(rec),
             "edition": scipy.__version__,
@@ -177,7 +191,7 @@ def run(a):
     for rank, item in enumerate(read(plan)["roster"], 1):
         path = a.out / f"rank_{rank}.csv"
         if not path.exists():
-            atomic_table(path, evaluate(a.data, item, rank, private))
+            atomic_table(path, evaluate(a.data, item, rank, private, a.prefix))
         all_rows.extend(table(path))
     atomic_table(a.out / "scores.csv", all_rows)
 
@@ -186,4 +200,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("data", "cohort", "recovery", "out"):
         p.add_argument(name, type=lambda s: Path(s).resolve())
+    p.add_argument("--prefix", action="store_true")
     run(p.parse_args())
