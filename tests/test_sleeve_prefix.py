@@ -1,6 +1,11 @@
 import unittest
 from math import inf, nextafter
 
+from sewable.core.sleeve_menu import (
+    menu_edges,
+    pack_menu_unilateral,
+    unpack_menu_unilateral,
+)
 from sewable.core.sleeve_prefix import (
     pack_center_unilateral,
     pack_prefix,
@@ -59,6 +64,32 @@ class SleevePrefixTest(unittest.TestCase):
                         )
                     self.assertEqual(reduced[side] > 1, source > cutoff)
                     self.assertEqual(reduced[1 - side], 1.0)
+
+    def test_shared_menu_preserves_decisions_at_and_across_each_threshold(self):
+        bounds = ((1, 2), (1, 3))
+        menu = (0.10, 0.025, 0.05, 0.05)
+        for side, (_, upper) in enumerate(bounds):
+            edges = menu_edges(upper, menu)
+            self.assertEqual(len(edges), 96)
+            for d in menu:
+                cut = 1.0 + d
+                self.assertIn(cut, edges)
+                for q in (nextafter(cut, 1.0), cut, nextafter(cut, inf)):
+                    amounts = (q, 1.0) if side == 0 else (1.0, q)
+                    wire = pack_menu_unilateral(
+                        ("10", "01")[side], amounts, bounds, menu
+                    )
+                    decoded = unpack_menu_unilateral(wire, bounds, menu)
+                    self.assertEqual(decoded[side] > cut, q > cut)
+            for k in range(95):
+                wire = bytes([1 + 95 * side + k])
+                decoded = unpack_menu_unilateral(wire, bounds, menu)
+                self.assertEqual(
+                    pack_menu_unilateral(("10", "01")[side], decoded, bounds, menu),
+                    wire,
+                )
+        with self.assertRaises(ValueError):
+            menu_edges(2.0, [i / 100 for i in range(1, 96)])
 
     def test_reject_noncanonical_records(self):
         for word in (
