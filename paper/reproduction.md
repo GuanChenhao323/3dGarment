@@ -1783,7 +1783,7 @@ Run `scripts/compare_sleeve_settling_motion.py ASSEMBLY OUT_CSV` to compare 101 
 From the repository root, reproduce the four-condition count table from the published scalar records with standard Python. Each key comprises a garment, a length stratum, an original side mask and an intervention. Gains and losses refer to the original quantitative packet on the same command.
 
 ```bash
-python scripts/summarize_variable_sleeves.py reports/variable_sparse_sleeve_commands.csv
+python scripts/summarize_variable_sleeves.py reports/variable_sparse_sleeve_commands.csv --prefix reports/variable_sparse_prefix_commands.csv
 ```
 
 For native reproduction on the research server, activate the established GarmentCode environment described above. The variable-fullness experiment uses the older SciPy drafting edition. Choose a fresh persistent experiment output directory. The source tree and the pre-enrolled sleeve lengths are inputs. The commands below read the shared dataset in place.
