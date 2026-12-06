@@ -1,4 +1,17 @@
 # Reproducing the validation experiments
+## Checking the source-record results
+
+Run these commands from the research checkout with Python 3.10 or later. They read the published scalar evidence. Native re-drafting and cloth simulation use the server environments described below.
+
+```sh
+python scripts/summarize_erased_sleeve_bound.py reports/erased_amount_precision_commands.csv reports/erased_amount_precision_pairs.csv --side right
+python scripts/summarize_center_transfer.py --cohort reports/center_transfer_fourth.csv reports/prefix_transfer_fourth.csv --cohort reports/center_transfer_fifth.csv reports/prefix_transfer_fifth.csv --cohort reports/center_transfer_sixth.csv reports/prefix_transfer_sixth.csv
+python scripts/summarize_published_gather_reductions.py reports --cad
+python scripts/summarize_late_gather_reductions.py reports/late_reduction_witness.csv
+```
+
+The four checks cover the fixed increase on a diagnostic sleeve, the two code placements on 59 natural garments, survival decisions and the corresponding selected CAD sequences, and the fixed-message lower bounds for reductions chosen later. Each natural garment contributes both receipt conditions to the second check and three requested reductions to the third.
+
 
 The generator validation uses the ordered IDs and validation-file digests in `~/sim_outputs/gen_v2_val/protocol.json` on the research server. The predictor and scoring environment are pinned to cb107c3b385807e7aa7517e2e17d1240db811677. The four v2 runs use the entry point in `scripts/run_frozen_v2_validation.sh`. A complete eight-example batch is the resume boundary.
 
