@@ -29,6 +29,12 @@ def nearest(levels, value):
     return int(np.argmin(np.abs(levels - value)))
 
 
+def reachable_label(levels, value, radius, plateau):
+    if plateau and value <= levels[0] + radius:
+        return 0
+    return nearest(levels, value)
+
+
 def worker(a):
     if (
         scipy.__version__ != EDITIONS[a.ed]
@@ -129,10 +135,16 @@ def worker(a):
                     float(prior["edit_mm"]),
                 )
             }
+            floor = a.floor and values[0] == values[1]
             for radius in (0.0, 0.5, 1.0, 2.0):
-                lo = nearest(levels, reading - radius)
-                hi = nearest(levels, reading + radius)
-                for code in range(lo, hi + 1):
+                lo = reachable_label(levels, reading - radius, radius, floor)
+                hi = reachable_label(levels, reading + radius, radius, floor)
+                codes = list(range(lo, hi + 1))
+                if floor and lo == 0 and hi > 0:
+                    above = np.nextafter(levels[0] + radius, np.inf)
+                    first_positive = max(1, nearest(levels, above))
+                    codes = [0, *range(first_positive, hi + 1)]
+                for code in codes:
                     if code in grades:
                         continue
                     v = decoded[code]
@@ -145,7 +157,7 @@ def worker(a):
                         g[0][2],
                         g[1][2],
                     )
-                active = [grades[j] for j in range(lo, hi + 1)]
+                active = [grades[j] for j in codes]
                 results.append(
                     {
                         "rank": a.rank,
@@ -204,6 +216,7 @@ def run(a):
             "rank": rank,
             "scores": digest(a.prior / "scores.csv"),
             **extra,
+            "verified_floor_rule": a.floor,
             "radii_mm": [0, 0.5, 1, 2],
             "rule": "Frozen proportional mean seam-length code. Compare every nearest-label cell reachable by any additive error within each radius. No change to source side, version, public calibration or test commands.",
         },
@@ -229,6 +242,7 @@ def run(a):
                     str(ed),
                     a.prior,
                     dest,
+                    *(["--floor"] if a.floor else []),
                     *(["--refined", a.refined] if a.refined is not None else []),
                 ],
                 env=env,
@@ -254,6 +268,11 @@ if __name__ == "__main__":
     for k in ("prior", "out"):
         w.add_argument(k, type=Path)
     for parser in (t, w):
+        parser.add_argument(
+            "--floor",
+            action="store_true",
+            help="Snap readings within the stated error of a public lower plateau to its endpoint",
+        )
         parser.add_argument(
             "--refined",
             type=Path,
