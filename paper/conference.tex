@@ -140,8 +140,17 @@ Known material labels & 9 & 9 & 7\\\bottomrule
 \end{table}
 StEm-Net received each full unmarked mesh with its released checkpoint and official body normalization. The larger-side rule grants it the same unilateral prior. It found all nine sides, with sufficient fullness for two paired tasks. The saved GPU initialization differed from the independent CPU forward pass by up to 0.113 in fullness, despite identical input and sampling seed. Within the same GPU runs, 1,000 optimization steps reduced the median repair error from 17.76 to 10.27\,mm while paired successes fell from two to zero at 3\,mm. NeuralTailor's released point-based predictor also passed zero paired tasks. Most of the remaining error in the one-to-one export condition therefore lies in estimating the amount after material identification.
 
+
+
 \def\compactMixedTrace{1}
 \input{mixed_export_results}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.88\linewidth]{aligned_sleeve_repairs.pdf}
+\caption{Shape of the settled sleeve cap after joint rigid alignment of its front and back tracks. Rows are all damage--stage pairs on garments 309 and 353 for which both the receipt-model output and the corrected cut passed the contact checks against the same target. Each label names the original damage.}
+\Description{Each corrected cut has lower cap-shape error on the changed side. The opposite side improves on garment 353 and worsens on 309.}
+\label{fig:aligned-sleeve-repairs}
+\end{figure*}
 
 \section{From paper to a sewn surface}
 A changed cut may alter the mesh generated for cloth simulation even when the two-dimensional score is within tolerance. We track both sleeves and report failed or moving simulations. On garment 309, which has an intended right gather, the receipt model retained a spurious left gather. Against a cold assembly of the native source, removing that error reduced left-cap distance from 9.97 to 2.73\,mm. The right-cap distance increased from 6.43 to 7.46\,mm. Extending the spurious gather produced 55.13\,mm of paper contour error and a moving garment with 94 intersecting cloth-triangle pairs. The source-correct edited cut gave a valid comparison, with left/right distances of 2.52 and 1.52\,mm to its independently assembled edited target.
@@ -150,12 +159,7 @@ On garment 353 the receipt model flattened an intended left gather. Its sleeve c
 
 To separate placement from curve shape, we fitted a single rigid transform to the named front and back cap tracks on each side, sampling 101 equal-arclength positions per track. On garment 353, removing the spurious right gather reduced the aligned right-cap RMS error from 6.54 to 0.10\,mm. After the requested edit, restoring the missing left gather reduced the aligned left-cap error from 9.21 to 1.24\,mm. On garment 309, removing the spurious left gather improved the aligned left cap (5.75 to 0.98\,mm) but increased the aligned right-cap error (3.78 to 4.19\,mm). Figure~\ref{fig:aligned-sleeve-repairs} includes every contact-valid pair.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.88\linewidth]{aligned_sleeve_repairs.pdf}
-\caption{Shape of the settled sleeve cap after joint rigid alignment of its front and back tracks. Rows are all damage--stage pairs on garments 309 and 353 for which both the receipt-model output and the corrected cut passed the contact checks against the same target. Each label names the original damage.}
-\Description{Each corrected cut has lower cap-shape error on the changed side. The opposite side improves on garment 353 and worsens on 309.}
-\label{fig:aligned-sleeve-repairs}
-\end{figure*}
+
 
 
 We repeated meshing in fresh, identically seeded processes on each original source and two correct repairs. On both garments each distinct native-precision input reproduced its own mesh twice. Independently rounding the inputs to ten decimal places produced a common vertex and connectivity fingerprint across all six repetitions per garment (7,605 vertices on garment 309 and 25,786 on 353). Rounding changed the reference mesh as well. These checks locate a numerical sensitivity before integration. They do not supply a valid drape for an excluded comparison.
