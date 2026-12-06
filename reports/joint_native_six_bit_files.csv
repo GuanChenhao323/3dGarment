@@ -1,0 +1,17 @@
+edition,stratum,side,wire,stage,paper_pass,placed_mm,public_bytes
+0,2,left,0,repair,1,0.0,10601
+0,2,left,0,edit,1,0.0,10601
+0,2,right,1,repair,1,0.0,10601
+0,2,right,1,edit,1,0.0,10601
+0,14,left,0,repair,1,0.0,10601
+0,14,left,0,edit,1,0.0,10601
+0,14,right,28,repair,1,0.5730343272623251,10601
+0,14,right,28,edit,1,0.5730343272623251,10601
+1,2,left,32,repair,1,0.0,10601
+1,2,left,32,edit,1,0.0,10601
+1,2,right,33,repair,1,0.0,10601
+1,2,right,33,edit,1,0.0,10601
+1,14,left,32,repair,1,0.0,10601
+1,14,left,32,edit,1,0.0,10601
+1,14,right,60,repair,1,0.5723670569943037,10601
+1,14,right,60,edit,1,0.5723670569943037,10601

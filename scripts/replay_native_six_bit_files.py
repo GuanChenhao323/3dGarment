@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +24,31 @@ from test_published_single_gather_edits import atomic_table
 
 def write(path, obj):
     path.write_text(json.dumps(obj, allow_nan=False, separators=(",", ":")))
+
+
+def audit_opens(trace, work, body):
+    opened = set()
+    for line in trace.read_text(errors="replace").splitlines():
+        m = re.search(r"= [0-9]+<(/[^>]+)>$", line)
+        if m and "O_DIRECTORY" not in line:
+            opened.add(Path(m.group(1)).resolve())
+    public = {
+        body.resolve(),
+        *(work / k for k in ("public.json", "receipt.json", "record.bin")),
+    }
+    if not public <= opened:
+        raise ValueError("Trace did not identify every required public input")
+    protected = (
+        Path("/home/nvme04/datasets").resolve(),
+        (Path.home() / "sim_outputs").resolve(),
+        Path(__file__).resolve().parents[1] / "reports",
+    )
+    for path in opened - public:
+        if path.is_relative_to(work) and (path.is_dir() or path.name == "cuts.json"):
+            continue
+        if any(path.is_relative_to(root) for root in protected):
+            raise ValueError(f"Decoder opened an unexpected study file: {path}")
+    return len(public)
 
 
 def worker(a):
@@ -61,8 +87,24 @@ def worker(a):
         wire = a.work / "record.bin"
         wire.write_bytes(bytes([int(r["wire"])]))
         result = a.work / "result.json"
+        trace = a.work / "opens.trace"
+        prefix = (
+            [
+                "strace",
+                "-f",
+                "-qq",
+                "-y",
+                "-e",
+                "trace=open,openat,openat2",
+                "-o",
+                str(trace),
+            ]
+            if a.audit
+            else []
+        )
         subprocess.run(
             [
+                *prefix,
                 sys.executable,
                 Path(__file__).with_name("decode_native_six_bit_file.py"),
                 "public.json",
@@ -74,6 +116,10 @@ def worker(a):
             cwd=a.work,
             check=True,
         )
+        evidence = {}
+        if a.audit:
+            evidence["required_inputs_opened"] = audit_opens(trace, a.work, body)
+            trace.unlink()
         got = read(result)
         result.unlink()
         if (got["edition"], got["side"], got["decoded_length"]) != (
@@ -93,6 +139,7 @@ def worker(a):
                 raise ValueError("Different saved-file discrepancy")
             rows.append(
                 {
+                    **evidence,
                     "edition": a.edition,
                     "stratum": r["stratum"],
                     "side": r["side"],
@@ -128,6 +175,7 @@ def run(a):
     record_json(
         a.out / "protocol.json",
         {
+            "audit_opens": a.audit,
             "code": digest(Path(__file__)),
             "receiver": digest(
                 Path(__file__).with_name("decode_native_six_bit_file.py")
@@ -159,6 +207,7 @@ def run(a):
                     work,
                     str(ed),
                     dest,
+                    *(["--audit"] if a.audit else []),
                 ],
                 env=env,
                 check=True,
@@ -175,6 +224,7 @@ if __name__ == "__main__":
     t = sub.add_parser("trial")
     for name in ("data", "cohort", "training", "prior", "overlay", "out"):
         t.add_argument(name, type=Path)
+    t.add_argument("--audit", action="store_true")
     w = sub.add_parser("worker")
     w.add_argument("job", choices=("prepare", "replay"))
     w.add_argument("gid")
@@ -182,6 +232,7 @@ if __name__ == "__main__":
         w.add_argument(name, type=Path)
     w.add_argument("edition", type=int)
     w.add_argument("dest", type=Path)
+    w.add_argument("--audit", action="store_true")
     a = p.parse_args()
     if a.action == "trial":
         run(a)
