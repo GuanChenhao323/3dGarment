@@ -14,6 +14,7 @@ from edit_matched_cap_intents import read
 from estimate_cap_fullness_from_surface import draft_design
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
+from refine_measured_sleeve_decoder import invert
 from register_paired_sleeve_bodies import load_yaml
 from summarize_mixed_export_edits import read as table
 from test_ambiguous_native_handoff import SIDES, score
@@ -49,7 +50,21 @@ def worker(a):
     }
     if len(frozen) != 32:
         raise ValueError("Expected all original proportional records")
-    descriptors = {s: choose_join([readings(cut(v, s)) for v in knots]) for s in SIDES}
+    refined = {}
+    if a.refined is not None:
+        refined = {
+            (r["side"], int(r["stratum"])): r
+            for r in table(a.refined / "scores.csv")
+            if int(r["edition"]) == a.ed
+        }
+        if refined.keys() != frozen.keys():
+            raise ValueError("Refined decoder used different commands")
+
+    @cache
+    def observe(v, side):
+        return readings(cut(v, side))
+
+    descriptors = {s: choose_join([observe(v, s) for v in knots]) for s in SIDES}
     spans = [
         max(0.0, descriptors[s][0]) if descriptors[s][0] > 1e-7 else 0.0 for s in SIDES
     ]
@@ -66,6 +81,17 @@ def worker(a):
             if count > 1
             else np.asarray([values[0]])
         )
+        decoded = [
+            invert(
+                knots,
+                values,
+                tick,
+                lambda v, sign=sign, side=side, key=key: sign * observe(v, side)[key],
+            )[0]
+            if refined
+            else native_length(knots, values, tick)
+            for tick in levels
+        ]
         for i, private in enumerate(challenge(a.gid, grid)):
             prior = frozen[side, i]
             reading = sign * readings(cut(private, side))[key]
@@ -84,6 +110,17 @@ def worker(a):
                 )
             ):
                 raise ValueError("Zero-noise encoder or decoder differs from baseline")
+            if refined:
+                exact = refined[side, i]
+                if (
+                    prior["wire"] != exact["wire"]
+                    or prior["length"] != exact["length"]
+                    or decoded[home] != float(exact["refined_length"])
+                ):
+                    raise ValueError(
+                        "Refined home action differs from the paired exact trial"
+                    )
+                prior = exact
             # Unchanged labels retain the already-scored baseline on the same command.
             grades = {
                 home: (
@@ -98,7 +135,7 @@ def worker(a):
                 for code in range(lo, hi + 1):
                     if code in grades:
                         continue
-                    v = native_length(knots, values, levels[code])
+                    v = decoded[code]
                     g = [
                         score(cut(v, s), cut(private, s))
                         for s in (side, "edit_" + side)
@@ -145,6 +182,20 @@ def run(a):
     if digest(folder / (folder.name + "_design_params.yaml")) != item["design"]:
         raise ValueError("Changed public template")
     a.out.mkdir(parents=True, exist_ok=True)
+    extra = {}
+    if a.refined is not None:
+        source = read(a.refined / "protocol.json")
+        if (
+            source["source_scores"] != digest(a.prior / "scores.csv")
+            or source["rank"] != rank
+        ):
+            raise ValueError("Refined study used another baseline")
+        extra = {
+            "refined_scores": digest(a.refined / "scores.csv"),
+            "inverse_code": digest(
+                Path(__file__).with_name("refine_measured_sleeve_decoder.py")
+            ),
+        }
     record_json(
         a.out / "protocol.json",
         {
@@ -152,6 +203,7 @@ def run(a):
             "cohort": digest(plan),
             "rank": rank,
             "scores": digest(a.prior / "scores.csv"),
+            **extra,
             "radii_mm": [0, 0.5, 1, 2],
             "rule": "Frozen proportional mean seam-length code. Compare every nearest-label cell reachable by any additive error within each radius. No change to source side, version, public calibration or test commands.",
         },
@@ -177,6 +229,7 @@ def run(a):
                     str(ed),
                     a.prior,
                     dest,
+                    *(["--refined", a.refined] if a.refined is not None else []),
                 ],
                 env=env,
                 check=True,
@@ -200,6 +253,12 @@ if __name__ == "__main__":
         w.add_argument(k, type=int)
     for k in ("prior", "out"):
         w.add_argument(k, type=Path)
+    for parser in (t, w):
+        parser.add_argument(
+            "--refined",
+            type=Path,
+            help="Use calibration verified against this exact-readout study",
+        )
     a = p.parse_args()
     if a.cmd == "trial":
         run(a)
