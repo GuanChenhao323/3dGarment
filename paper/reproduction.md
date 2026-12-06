@@ -1783,7 +1783,7 @@ Run `scripts/compare_sleeve_settling_motion.py ASSEMBLY OUT_CSV` to compare 101 
 From the repository root, reproduce the four-condition count table from the published scalar records with standard Python. Each key comprises a garment, a length stratum, an original side mask and an intervention. Gains and losses refer to the original quantitative packet on the same command.
 
 ```bash
-python scripts/summarize_variable_sleeves.py reports/variable_sparse_sleeve_commands.csv --prefix reports/variable_sparse_prefix_commands.csv
+python scripts/summarize_variable_sleeves.py reports/variable_sparse_sleeve_commands.csv --prefix reports/variable_sparse_prefix_commands.csv --receipt reports/variable_receipt_only_commands.csv --bounds reports/variable_receipt_only_bounds.csv
 ```
 
 For native reproduction on the research server, activate the established GarmentCode environment described above. The variable-fullness experiment uses the older SciPy drafting edition. Choose a fresh persistent experiment output directory. The source tree and the pre-enrolled sleeve lengths are inputs. The commands below read the shared dataset in place.
@@ -1809,3 +1809,5 @@ The prefix encoder stores a plain or unilateral cut in one byte and a bilateral 
 To reproduce the noisy-reading comparison, use the measured-seam trial above with `--refined REFINED_TRIAL` for the publicly calibrated inverse and add `--floor` for the endpoint encoding rule. Both runs use the same digital error radii and source commands. For the unquantized observation bound, run `scripts/bound_noisy_sleeve_observation.py DATA COHORT MEASURED_TRIAL OUT` in the older edition on follow-up rank 5. The script first verifies equality of the full received specifications, then intersects the possible readout intervals and checks separation of repair and edit targets at each stage.
 
 Regenerate the three-garment uncertainty figure with `python scripts/plot_seam_readout_robustness.py reports paper/seam_readout_robustness.pdf`.
+
+For the shape comparison on garments 309 and 353, run `scripts/measure_aligned_sleeve_caps.py ASSEMBLY OUT_CSV` separately on the 01 and 10 folders of the published unilateral assembly study. The final mesh must match the existing registered digest and each pair must pass its original settling and contact checks. The two named tracks on one side share a rotation with positive determinant and one translation. Both sides, all valid methods and 51, 101 and 201 points per track are retained.
