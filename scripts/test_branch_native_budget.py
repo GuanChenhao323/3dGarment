@@ -95,7 +95,15 @@ def worker(a):
     ):
         raise ValueError("Wrong native edition")
     rows = table(a.training / "scores.csv")
-    grid, split = layouts(rows, a.ed)
+    if a.transfer_from is None:
+        grid, split = layouts(rows, a.ed)
+    else:
+        donor, start = layouts(table(a.transfer_from / "scores.csv"), a.ed)
+        grid = sorted({float(r["length"]) for r in rows})
+        if len(grid) != 17:
+            raise ValueError("Expected the registered target length interval")
+        fraction = (start - donor[0]) / (donor[-1] - donor[0])
+        split = grid[0] + fraction * (grid[-1] - grid[0])
     values = challenge(a.gid, grid)
     cfg = load_yaml(a.folder / (a.folder.name + "_design_params.yaml"))["design"]
     bounds = cfg["left"]["sleeve"]["length"]["range"]
@@ -155,9 +163,18 @@ def worker(a):
 def run(a):
     plan = a.cohort / "protocol.json"
     old = read(a.training / "protocol.json")
-    if old["cohort"] != digest(plan) or old["rank"] != 5:
+    if old["cohort"] != digest(plan) or (a.transfer_from is None and old["rank"] != 5):
         raise ValueError("Different public training case")
-    item = read(plan)["roster"][4]
+    extra = {}
+    if a.transfer_from is not None:
+        donor = read(a.transfer_from / "protocol.json")
+        if donor["rank"] != 5 or a.transfer_from.resolve() == a.training.resolve():
+            raise ValueError("Expected a distinct rank-five donor")
+        extra["donor"] = digest(a.transfer_from / "scores.csv")
+        extra["transfer"] = (
+            "Fixed branch budgets and normalized prefix from donor, only compatible interval endpoints from target"
+        )
+    item = read(plan)["roster"][old["rank"] - 1]
     gid = item["gid"]
     folder = a.data.joinpath(*gid.split("__"))
     if digest(folder / (folder.name + "_design_params.yaml")) != item["design"]:
@@ -166,6 +183,7 @@ def run(a):
     record_json(
         a.out / "protocol.json",
         {
+            **extra,
             "code": digest(Path(__file__)),
             "cohort": digest(plan),
             "training": digest(a.training / "scores.csv"),
@@ -192,6 +210,7 @@ def run(a):
                     a.training,
                     str(ed),
                     f,
+                    *(["--transfer-from", a.transfer_from] if a.transfer_from else []),
                 ],
                 env=env,
                 check=True,
@@ -206,12 +225,14 @@ if __name__ == "__main__":
     a = sp.add_parser("trial")
     for n in ("data", "cohort", "training", "overlay", "out"):
         a.add_argument(n, type=Path)
+    a.add_argument("--transfer-from", type=Path)
     a = sp.add_parser("worker")
     a.add_argument("gid")
     a.add_argument("folder", type=Path)
     a.add_argument("training", type=Path)
     a.add_argument("ed", type=int)
     a.add_argument("output", type=Path)
+    a.add_argument("--transfer-from", type=Path)
     args = p.parse_args()
     if args.action == "trial":
         run(args)
