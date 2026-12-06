@@ -65,6 +65,27 @@ def infer_current(pattern, template):
     return design, tuple(values)
 
 
+def native_move(design, body, garment_id, *, update_panel_origins=False):
+    @cache
+    def draft(values):
+        d = deepcopy(design)
+        for v, q in zip(leaves(d), values, strict=True):
+            v["v"] = q
+        return draft_design(garment_id, body.parent, d, body_file=body)
+
+    def move(doc, before, after):
+        if before == after:
+            return doc
+        result = relative(doc, draft(before), draft(after))
+        if result is None:
+            raise ValueError("Native sleeve edit changed incompatible topology")
+        if update_panel_origins:
+            result = update_origins(result, draft(before), draft(after))
+        return result
+
+    return move
+
+
 def apply(
     spec,
     design,
@@ -91,23 +112,9 @@ def apply(
         )
     )
 
-    @cache
-    def draft(values):
-        d = deepcopy(design)
-        for v, q in zip(leaves(d), values, strict=True):
-            v["v"] = q
-        return draft_design(garment_id, body.parent, d, body_file=body)
-
-    def move(doc, before, after):
-        if before == after:
-            return doc
-        result = relative(doc, draft(before), draft(after))
-        if result is None:
-            raise ValueError("Native sleeve edit changed incompatible topology")
-        if update_panel_origins:
-            result = update_origins(result, draft(before), draft(after))
-        return result
-
+    move = native_move(
+        design, body, garment_id, update_panel_origins=update_panel_origins
+    )
     repaired = move(spec, received, planned)
     return repaired, move(repaired, planned, edited)
 
