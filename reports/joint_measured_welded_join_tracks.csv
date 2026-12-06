@@ -1,0 +1,5 @@
+stage,method,panel_a,edge_a,panel_b,edge_b,target_knots,candidate_knots,target_length_mm,length_delta_mm,mean_distance_mm,endpoint_mm
+welded,measured6,left_sleeve_b,0,left_sleeve_f,0,39,39,503.8273752041294,1.3965264507465918,0.12054468923558548,1.3633600938325106
+welded,measured6,right_sleeve_b,1,right_sleeve_f,1,33,33,441.1670914518229,0.0,2.999975704285058e-14,0.0
+welded,measured6,left_sleeve_b,3,left_sleeve_f,2,9,10,111.21496341852733,2.0321546158152017,0.5064408217699237,1.3633600938325323
+welded,measured6,right_sleeve_b,4,right_sleeve_f,3,56,56,645.925936069569,0.0,4.42819544666666e-14,0.0

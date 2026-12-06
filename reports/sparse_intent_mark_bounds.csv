@@ -1,0 +1,17 @@
+rank,half,receipts,conflict_edges,before_damage_lower,known_receipt_lower,before_damage_upper_known_length,known_receipt_upper_known_length
+1,0,symmetric_receipts,5,3,3,3,3
+1,0,all_receipts,6,4,3,4,3
+1,1,symmetric_receipts,5,3,3,3,3
+1,1,all_receipts,6,4,3,4,3
+2,0,symmetric_receipts,5,3,3,3,3
+2,0,all_receipts,6,4,3,4,3
+2,1,symmetric_receipts,5,3,3,3,3
+2,1,all_receipts,6,4,3,4,3
+3,0,symmetric_receipts,5,3,3,3,3
+3,0,all_receipts,6,4,3,4,3
+3,1,symmetric_receipts,5,3,3,3,3
+3,1,all_receipts,6,4,3,4,3
+4,0,symmetric_receipts,5,3,3,3,3
+4,0,all_receipts,6,4,3,4,3
+4,1,symmetric_receipts,5,3,3,3,3
+4,1,all_receipts,6,4,3,4,3
