@@ -1,0 +1,5 @@
+stage,method,panel_a,edge_a,panel_b,edge_b,target_knots,candidate_knots,target_length_mm,length_delta_mm,mean_distance_mm,endpoint_mm
+settled,target_repeat,left_sleeve_b,0,left_sleeve_f,0,39,39,383.0035969964898,0.0,4.0662331693521906e-14,0.0
+settled,target_repeat,right_sleeve_b,1,right_sleeve_f,1,33,33,330.41209769803,0.0,2.3351854101645097e-14,0.0
+settled,target_repeat,left_sleeve_b,3,left_sleeve_f,2,9,9,80.98257258958125,0.0,1.3689901948682509e-14,0.0
+settled,target_repeat,right_sleeve_b,4,right_sleeve_f,3,56,56,543.24213613929,0.0,4.237703765661317e-14,0.0
