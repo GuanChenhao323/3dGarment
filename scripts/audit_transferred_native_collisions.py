@@ -37,8 +37,11 @@ def run(table, output):
             codes = []
             for ed in (0, 1):
                 source, start = layouts(donor, ed)
-                split = grid[0] + (grid[-1] - grid[0]) * (start - source[0]) / (
-                    source[-1] - source[0]
+                fraction = (start - source[0]) / (source[-1] - source[0])
+                split = (
+                    start
+                    if rows is donor
+                    else grid[0] + fraction * (grid[-1] - grid[0])
                 )
                 if method != "uniform8":
                     library = codec(method, grid, split)
