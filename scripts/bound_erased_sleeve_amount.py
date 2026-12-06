@@ -86,7 +86,7 @@ def evaluate(cfg, item, folder, index, out, stamp):
         pat = load_garmentcode(cut(q))
         panels = [pat.panels[name] for name in names]
         signature = tuple(
-            (panel.endpoints.tobytes(), tuple(edge.kind for edge in panel.edges))
+            (tuple(map(tuple, panel.endpoints)), tuple(edge.kind for edge in panel.edges))
             for panel in panels
         )
         return signature, np.concatenate([placed_boundary(panel) for panel in panels])
