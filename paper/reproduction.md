@@ -1777,3 +1777,35 @@ The standalone receiver is `scripts/decode_sparse_sleeve_file.py MANIFEST BODY R
 Plot the matched paper and simulated joins with `scripts/plot_transferred_seam_drape.py PAPER_STITCH_CSV WELDED_JOIN_CSV SETTLED_JOIN_CSV OUT_PDF`. Run `scripts/repeat_transferred_sleeve_target.py DATA COHORT ASSEMBLY REFERENCE SYSTEM BODY TEXTURE OUT` in a fresh run directory for the independent same-settings target repeat. The input specification and configuration must match byte for byte.
 
 Run `scripts/compare_sleeve_settling_motion.py ASSEMBLY OUT_CSV` to compare 101 matched fractions of each accepted welded seam. Each cut retains its own rest-arclength interpolation weights through settling. The orientation is chosen on the welded states. The script checks the squared displacement identity including the cross term.
+
+## Independently varying fullness with unilateral damage
+
+From the repository root, reproduce the four-condition count table from the published scalar records with standard Python. Each key comprises a garment, a length stratum, an original side mask and an intervention. Gains and losses refer to the original quantitative packet on the same command.
+
+```bash
+python scripts/summarize_variable_sleeves.py reports/variable_sparse_sleeve_commands.csv
+```
+
+For native reproduction on the research server, activate the established GarmentCode environment described above. The variable-fullness experiment uses the older SciPy drafting edition. Choose a fresh persistent experiment output directory. The source tree and the pre-enrolled sleeve lengths are inputs. The commands below read the shared dataset in place.
+
+```bash
+data=/home/nvme04/datasets/garment/garmentcode-v2/data
+study="$HOME/sim_outputs/independent_unilateral_3cf2e0a"
+cohort="$study/seventh_residual_bc6c682"
+recovery="$cohort/offgrid_recovery_b8615b7"
+out="$HOME/sim_outputs/variable_amount_reproduction"
+py="$HOME/venvs/sewable/bin/python"
+export PYTHONPATH="$HOME/venvs/garment-scipy-1.14.1-py310:$PYTHONPATH"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+"$py" scripts/test_variable_sparse_sleeves.py "$data" "$cohort" "$recovery" "$out/base"
+"$py" scripts/test_variable_sparse_sleeves.py "$data" "$cohort" "$recovery" "$out/prefix" --prefix
+"$py" scripts/compare_variable_sleeve_receipts.py "$data" "$cohort" "$out/base" "$out/receipt"
+"$py" scripts/check_unilateral_amount_precision.py "$data" "$cohort" "$out/base" "$out/neighbors.csv" 2
+"$py" scripts/summarize_variable_sleeves.py "$out/base/scores.csv" --prefix "$out/prefix/scores.csv" --receipt "$out/receipt/scores.csv" --bounds "$out/receipt/bounds.csv"
+```
+
+The prefix encoder stores a plain or unilateral cut in one byte and a bilateral cut in two. The independent natural-amount transfer uses the original experiment's default drafting edition. Run `scripts/transfer_sleeve_prefix_records.py DATA COHORT OUT` on each of the fourth, fifth and sixth archived cohorts. The script checks the older one-byte record against its historical results before scoring the new record. These transfer cohorts retain the original flat-cut and cap-join scoring conditions.
+
+To reproduce the noisy-reading comparison, use the measured-seam trial above with `--refined REFINED_TRIAL` for the publicly calibrated inverse and add `--floor` for the endpoint encoding rule. Both runs use the same digital error radii and source commands. For the unquantized observation bound, run `scripts/bound_noisy_sleeve_observation.py DATA COHORT MEASURED_TRIAL OUT` in the older edition on follow-up rank 5. The script first verifies equality of the full received specifications, then intersects the possible readout intervals and checks separation of repair and edit targets at each stage.
+
+Regenerate the three-garment uncertainty figure with `python scripts/plot_seam_readout_robustness.py reports paper/seam_readout_robustness.pdf`.
