@@ -28,10 +28,14 @@ def write(path, obj):
 
 def audit_opens(trace, work, body):
     opened = set()
+    created = set()
     for line in trace.read_text(errors="replace").splitlines():
         m = re.search(r"= [0-9]+<(/[^>]+)>$", line)
         if m and "O_DIRECTORY" not in line:
-            opened.add(Path(m.group(1)).resolve())
+            path = Path(m.group(1)).resolve()
+            opened.add(path)
+            if path.is_relative_to(work) and "O_CREAT" in line and "O_EXCL" in line:
+                created.add(path)
     public = {
         body.resolve(),
         *(work / k for k in ("public.json", "receipt.json", "record.bin")),
@@ -43,7 +47,7 @@ def audit_opens(trace, work, body):
         (Path.home() / "sim_outputs").resolve(),
         Path(__file__).resolve().parents[1] / "reports",
     )
-    for path in opened - public:
+    for path in opened - public - created:
         if path.is_relative_to(work) and (path.is_dir() or path.name == "cuts.json"):
             continue
         if any(path.is_relative_to(root) for root in protected):
