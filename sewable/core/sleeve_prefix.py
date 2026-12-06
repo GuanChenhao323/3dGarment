@@ -1,6 +1,6 @@
 """Prefix code with 95 levels for a single gather and 127 levels per bilateral gather."""
 
-from math import floor, isfinite
+from math import floor, inf, isfinite, nextafter
 
 from .sleeve_record import maxima, pack_sleeves, unpack_sleeves
 
@@ -59,3 +59,34 @@ def unpack_center_unilateral(wire, bounds):
     side, cell = divmod(wire[0] - 1, 95)
     q = 1.0 + (cell + 0.5) * (bounds[side][1] - 1.0) / 95
     return (q, 1.0) if side == 0 else (1.0, q)
+
+
+def reduce_center_unilateral(wire, bounds, decrement, *, survives=None):
+    """Reduce a recorded gather. Return None when the decoder needs a survival bit."""
+    original = unpack_center_unilateral(wire, bounds)
+    if not isfinite(decrement) or decrement < 0:
+        raise ValueError("Expected a finite nonnegative fullness decrement")
+    side, cell = divmod(wire[0] - 1, 95)
+    cutoff, upper = 1.0 + decrement, bounds[side][1]
+    if cutoff <= 1.0:
+        return original
+    if cutoff >= upper:
+        return (1.0, 1.0)
+
+    def encode(q):
+        amounts = (q, 1.0) if side == 0 else (1.0, q)
+        return pack_center_unilateral(("10", "01")[side], amounts, bounds)
+
+    above = nextafter(cutoff, inf)
+    q = original[side]
+    if encode(cutoff) == wire == encode(above):
+        if survives is None:
+            return None
+        if type(survives) is not bool:
+            raise ValueError("Expected a binary survival answer")
+        if not survives:
+            return (1.0, 1.0)
+        high = 1.0 + (cell + 1) * (upper - 1.0) / 95
+        q = max(above, (cutoff + high) / 2)
+    reduced = 1.0 + max(0.0, q - cutoff)
+    return (reduced, 1.0) if side == 0 else (1.0, reduced)
