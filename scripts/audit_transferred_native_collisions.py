@@ -7,10 +7,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from test_branch_native_budget import codec, encode, layouts
+from test_target_calibrated_native_budget import grid_layout
 from test_published_single_gather_edits import atomic_table
 
 
-def run(table, output):
+def run(table, output, target_calibration):
     groups = defaultdict(list)
     with table.open(newline="") as stream:
         for row in csv.DictReader(stream):
@@ -33,7 +34,12 @@ def run(table, output):
         witness = [row for row in rows if row["clique_member"] == "1"]
         if len(witness) != int(rows[0]["lower_symbols"]):
             raise ValueError("Incomplete incompatibility witness")
-        for method in ("uniform6", "shaped6", "joint6", "uniform8"):
+        methods = (
+            ("shaped6", "joint6")
+            if target_calibration
+            else ("uniform6", "shaped6", "joint6", "uniform8")
+        )
+        for method in methods:
             codes = []
             for ed in (0, 1):
                 source, start = layouts(donor, ed)
@@ -43,6 +49,8 @@ def run(table, output):
                     if rows is donor
                     else grid[0] + fraction * (grid[-1] - grid[0])
                 )
+                if target_calibration:
+                    _, split = grid_layout(rows, ed)
                 if method != "uniform8":
                     library = codec(method, grid, split)
                 for r in witness:
@@ -81,5 +89,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("grid", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--target-calibration", action="store_true")
     a = p.parse_args()
-    run(a.grid, a.output)
+    run(a.grid, a.output, a.target_calibration)
