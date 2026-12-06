@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 
 
-def summarize(results, historical):
+def summarize(results, historical, more=()):
     def load(path):
         with path.open(newline="") as stream:
             rows = list(csv.DictReader(stream))
@@ -15,9 +15,18 @@ def summarize(results, historical):
             raise ValueError("Repeated receipt")
         return keyed
 
-    new, old = load(results), load(historical)
-    if new.keys() != old.keys():
-        raise ValueError("Mismatched historical commands")
+    new, old = {}, {}
+    included = set()
+    for cohort, (result, baseline) in enumerate([(results, historical), *more]):
+        if result.resolve() in included or baseline.resolve() in included:
+            raise ValueError("A cohort file was supplied twice")
+        included.update((result.resolve(), baseline.resolve()))
+        a, b = load(result), load(baseline)
+        if a.keys() != b.keys() or not a:
+            raise ValueError("Mismatched or empty historical commands")
+        for (rank, arm), row in a.items():
+            new[(cohort, rank), arm] = row
+            old[(cohort, rank), arm] = b[rank, arm]
     garments = sorted({i for i, _ in new})
     if set(new) != {(i, a) for i in garments for a in ("plain", "both_1.50")}:
         raise ValueError("Incomplete paired receipts")
@@ -71,6 +80,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("historical", type=Path)
+    parser.add_argument(
+        "--also",
+        nargs=2,
+        type=Path,
+        action="append",
+        default=[],
+        metavar=("RESULTS", "HISTORICAL"),
+    )
     a = parser.parse_args()
-    for k, v in summarize(a.results, a.historical).items():
+    for k, v in summarize(a.results, a.historical, a.also).items():
         print(k, v)
