@@ -1,0 +1,15 @@
+panel_a,panel_b,phase,pairs
+left_btorso,left_sleeve_b,initial_only,31
+left_ftorso,left_sleeve_f,initial_only,32
+left_sleeve_b,left_sleeve_b,initial_only,7
+left_sleeve_b,wb_back,initial_only,11
+left_sleeve_f,left_sleeve_f,initial_only,5
+left_sleeve_f,wb_front,initial_only,4
+right_btorso,right_ftorso,final_only,2
+right_btorso,right_sleeve_b,initial_only,65
+right_ftorso,right_ftorso,final_only,33
+right_ftorso,right_sleeve_f,initial_only,58
+right_sleeve_b,right_sleeve_b,initial_only,36
+right_sleeve_f,right_sleeve_f,initial_only,42
+wb_back,wb_back,initial_only,3
+wb_front,wb_front,initial_only,3
