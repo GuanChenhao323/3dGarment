@@ -16,7 +16,6 @@ from test_published_single_gather_edits import atomic_table
 
 from sewable.core.pattern import load_garmentcode
 
-
 COUNT = 257
 STEP = 2**-16
 BASE = 1 + 3 / 64
@@ -58,14 +57,26 @@ def write_chunks(out, name, indices, evaluate):
 def run(a):
     frozen, bounds, cut = diagnostic(a)
     upper = bounds[1][1]
-    check_actions(upper)
-    a.out.mkdir(parents=True, exist_ok=True)
-    record_json(
-        a.out / "protocol.json",
+    evaluate(
+        cut,
+        upper,
+        "right",
+        a.out,
         {
-            "code": digest(Path(__file__)),
             "base_protocol": digest(a.original / "protocol.json"),
             "receipt": frozen["receipt"],
+        },
+    )
+
+
+def evaluate(cut, upper, side, out, provenance):
+    check_actions(upper)
+    out.mkdir(parents=True, exist_ok=True)
+    record_json(
+        out / "protocol.json",
+        {
+            "code": digest(Path(__file__)),
+            **provenance,
             "count": COUNT,
             "first_source": BASE,
             "step": STEP,
@@ -77,7 +88,7 @@ def run(a):
 
     def panels(q):
         p = load_garmentcode(cut(q))
-        return [p.panels["right_sleeve_" + half] for half in ("f", "b")]
+        return [p.panels[f"{side}_sleeve_{half}"] for half in ("f", "b")]
 
     plain = panels(1.0)
     reference = [placed_boundary(p) for p in plain]
@@ -101,7 +112,7 @@ def run(a):
             "incompatible": int(mm is not None and mm > 6),
         }
 
-    write_chunks(a.out, "witness", range(1, COUNT), witness)
+    write_chunks(out, "witness", range(1, COUNT), witness)
     middle = (COUNT - 1) // 2
     # Only receiver-side information enters these representatives. No amount is recorded.
     rep = {
@@ -109,8 +120,9 @@ def run(a):
         "reduce": 1 + middle * STEP,
         "increase": 1 + middle * STEP + 0.05,
     }
-    for stage in rep:
-        fixed = cut(rep[stage])
+
+    def evaluate_stage(stage, representative):
+        fixed = cut(representative)
         plain_cut = cut(1.0)
 
         def query(i):
@@ -125,13 +137,16 @@ def run(a):
                 "index": i,
                 "reply": reply,
                 "target": target,
-                "decoded": 1.0 if reply == 0 else rep[stage],
+                "decoded": 1.0 if reply == 0 else representative,
                 "pass": int(ok and placed is not None and placed <= 3),
                 "flat_mm": flat,
                 "placed_mm": placed,
             }
 
-        write_chunks(a.out, stage, range(COUNT), query)
+        write_chunks(out, stage, range(COUNT), query)
+
+    for stage, representative in rep.items():
+        evaluate_stage(stage, representative)
 
 
 if __name__ == "__main__":
