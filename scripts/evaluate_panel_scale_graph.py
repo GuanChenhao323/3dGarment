@@ -13,6 +13,7 @@ from localize_sleeve_damage import digest
 from measure_secondary_gather_edit import decode
 from prepare_recovered_drapes import record_json
 from score_repair_geometry import samples
+from solve_local_seam_graph import solve_local
 from solve_panel_scale_graph import solve_scales
 from test_frozen_seam_memory import parsed
 from test_seams_after_coordinate_repair import manifests
@@ -20,7 +21,7 @@ from test_seams_after_coordinate_repair import manifests
 from sewable.gen.schema import text_to_pattern
 
 
-def assess(clean, damaged, prediction, trace, rank):
+def assess(clean, damaged, prediction, trace, rank, solver):
     if clean["messages"][-1] != damaged["messages"][-1]:
         raise ValueError("Different source declarations")
     truth = clean["messages"][-1]["content"][0]["text"]
@@ -50,8 +51,13 @@ def assess(clean, damaged, prediction, trace, rank):
         "predicted": predicted,
         "declared": [oracle[k][0] for k in keys if len(oracle.get(k, ())) == 1],
     }
+    if solver is solve_local:
+        arms["unguarded"] = predicted
     for method, ops in arms.items():
-        out = solve_scales(received, ops) if ops else received
+        if method == "unguarded":
+            out = solve_local(received, ops, guard=False)
+        else:
+            out = solver(received, ops) if ops else received
         passed, valid = valid_seams(out, graph) if ops else (before, initial_valid)
         coords = samples(out)
         errors = np.linalg.norm(coords - original, axis=1)
@@ -94,6 +100,8 @@ def assess(clean, damaged, prediction, trace, rank):
 
 
 def run(a):
+    solver = solve_local if a.local else solve_scales
+    path = "solve_local_seam_graph.py" if a.local else "solve_panel_scale_graph.py"
     ids, preds, paths = manifests(a.root, None, a.cohort)
     count = len(ids) if a.limit is None else a.limit
     if not 1 <= count <= len(ids):
@@ -105,7 +113,7 @@ def run(a):
             "cohort": a.cohort,
             "n": count,
             "code": digest(Path(__file__)),
-            "solver": digest(Path(__file__).with_name("solve_panel_scale_graph.py")),
+            "solver": digest(Path(__file__).with_name(path)),
             "inputs": [digest(p) for p in paths],
         },
     )
@@ -129,7 +137,7 @@ def run(a):
             ):
                 raise ValueError("Mismatched enrollment")
             seen.add(cr["design_id"])
-            for row in assess(cr, dr, pred, trace, rank):
+            for row in assess(cr, dr, pred, trace, rank, solver):
                 if writer is None:
                     writer = csv.DictWriter(f, fieldnames=list(row))
                     writer.writeheader()
@@ -144,4 +152,5 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--local", action="store_true")
     run(parser.parse_args())
