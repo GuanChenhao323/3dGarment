@@ -71,8 +71,11 @@ def summarize(a, b, control):
         raise ValueError("Inputs changed")
     merged = []
     for x, y, z in zip(*map(table, paths), strict=True):
-        if any(x[k] != y[k] for k in x.keys() & y.keys()) or any(
-            x[k] != z[k] for k in x.keys() & z.keys()
+        # Controls are summed in panel completion order vs original stitch order.
+        if any(
+            (not abs(x[k] - r[k]) <= 1e-8) if k.endswith("_mae") else x[k] != r[k]
+            for r in (y, z)
+            for k in x.keys() & r.keys()
         ):
             raise ValueError("Unpaired controls")
         for r in (x, y):
