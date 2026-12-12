@@ -33,3 +33,37 @@ done
 ```
 
 The [prediction counts](../reports/pair_readout_predictions_500.csv) cover 13,498 generated stitches on 496 valid designs in each arm. Counts alone do not measure correctness. Compare all 500 inputs, retaining rejected outputs as failures. This is a development experiment.
+
+## What changed when we changed the relation?
+
+The [fixed-direction results](../reports/pair_readout_verified_summary_500.csv) compare all arms on the same generated geometry. Of 1,451 matched non-equal seams, the opener got 876 classes and directions correct, the two-edge program head 1,057. Both verified 43 designs. The [switch analysis](../reports/pair_readout_switches_500.csv) considers only the 14 cases where program and equality disagreed on verification. Each intervention replaces complete reference operations on one disjoint error class. A type correction therefore supplies the associated direction and amount as well. Amount corrections apply only to cases with the right type and direction. Error causes are counted by seam and intervention successes by design.
+
+The nested policy preserves predicted gathers. Solve a second problem in which each predicted ease becomes equality. If every tightened relation has residual at most 3 mm and there are no cut failures, select this candidate. Otherwise retain the original prediction-based solution. Cache the equality control when the tightened drawing contains no gathers. Keep the original codes intact. Compare with always tightening and with the original projection on the same predictions. This policy was designed after examining the development cases.
+
+The [free-boundary run](../reports/free_pair_verified_summary_500.csv) is separate. It keeps the learned relation types and lets unstitched straight edges turn. It tightens the non-equal residual target to zero, preserving the 3 mm acceptance criterion. The margin control uses 2.99 mm. This experiment uses the plain generator only.
+
+## Run the additional controls
+
+Complete the fixed-direction comparisons first. Use the development paths from the parent study. Neither the original validation data nor model outputs should be written to the code checkout.
+
+```bash
+d="$OUT/anonymous/full"
+r="$d/readout"
+s="$d/shared_length"
+base=("$PAIR" "$REF" "$d/pred" "$d/score")
+readout=("$d/plain_pred" "$d/plain_score" "$r/pred" "$r/score")
+python -B scripts/audit_pair_switches.py "${base[@]}" "${readout[@]}" "$r/switch"
+for flag in --first ""; do
+  for mode in "" --full; do
+    python -B scripts/free_pair_readout.py "${base[@]}" "${readout[@]}" "$r/free" $flag $mode
+  done
+  args=("${base[@]}" "$s/solve" "$s/check" "${readout[@]}" "$r/nested")
+  python -B scripts/nested_ease.py "${args[@]}" $flag
+  for stage in "" --merge; do
+    python -B scripts/rematch_nested_ease.py "${args[@]}" "$s/rematch" "$s/paired" "$r/replay" $flag $stage
+  done
+  python -B scripts/given_graph_radius.py "$PAIR" "$FEATURES" "$d/data" "$d/fit" "$d/plain" "$r/given" $flag
+done
+```
+
+The last command is a privileged diagnostic. It uses the correct anonymous action sequence including connectivity, flip and endpoint order. Each network still draws every vertex, curve type and placement using the image and the given graph. Reference operation codes enter after drawing, with correspondence supplied by the reference addresses. We measure the smallest whole-curve displacement satisfying all reference operations simultaneously within each linear program. The radius is conditional on the allowed deformations. A feasible minimum need not pass cutting checks, and a failed check on one minimizer does not rule out another minimizer. The vertex error averages Euclidean distance at known indices within each drawing, then averages over valid drawings. It is reported in micrometres.

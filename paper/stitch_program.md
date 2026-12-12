@@ -521,3 +521,20 @@ A separate [plain serial control](../reports/serial_plain_summary_500.csv) learn
 The [full rematch audit](../reports/shared_lengths_summary_500.csv) on the same 500 inputs recorded 65 independent T2 passes with predicted declarations, 56 with equality and 31 with measured supervision. Of the 65, 22 lacked complete matching. The [paired difference](../reports/shared_lengths_contrasts_500.csv) against equality was 1.8 percentage points for T2 (95% bootstrap interval 0.6 to 3.2) and 2.0 points for verified passes (0.8 to 3.4). Contour IoU increased by 0.00232 (0.00113 to 0.00350). The pairing F1 difference was 0.00104 (−0.00461 to 0.00649). Holding predicted operations fixed and replacing the endpoint solver raised verified passes from 24 to 43 at an IoU cost of 0.00185.
 
 The [matched generator comparison](../reports/paired_lengths_contrasts_500.csv) changes the interpretation. With the same shared-length solver, plain generation followed by equality and joint generation followed by predicted operations each verified 43 designs. Twelve were gained and twelve lost (difference interval −2.0 to 2.0 percentage points). Applying the separately trained operation predictor to plain drawings verified 49 designs, gaining ten and losing four against equality (−0.2 to 2.6 points). This last condition requires a second trained network. The benefit on fixed drawings alone gives insufficient evidence for joint generation.
+
+The [comparison after rematching](../reports/paired_lengths_full_contrasts_500.csv) shows why the denominator matters. Joint prediction passed T2 on 65 designs versus 77 for plain generation plus equality. Requiring complete matching reduced these counts to 43 and 44. The paired intervals for contour IoU and pairing F1 differences both included zero. The same 111 unseen structures yielded no verified pass in either condition.
+
+### When the predicted operation is uncertain
+
+An ease allowance defines an interval of acceptable lengths. For nonnegative allowance $e$ and raw lengths $a,b$, the residual $\max(0,a/(1+e)-b,b-a)$ is bounded above by $|a-b|$. The same bound holds with the edges reversed. For a gather, $|a/r-b|$ can be large even when $a=b$. Thus an equality solution can protect against errors in the direction or amount of ease. It can destroy a gather.
+
+We froze the plain image generator and trained a [shared network on ordered pairs of its edge states](../docs/pair-readout.md). A first projection used predicted operations. The [14 designs where verification disagreed with equality](../reports/pair_readout_switches_500.csv) motivated a second projection that conservatively treats predicted ease as equality while retaining the predicted gathers. We use this second solution only if all its tightened constraints meet 3 mm and the cut checks pass. Selection uses the predicted pattern alone. We keep the predicted operation codes for evaluation. The fallback and the additional projection share the 10 mm budget from the same initial drawing.
+
+| Frozen geometry and pair predictor | Equality | Predicted | Always tighten ease | Conditional tightening |
+|---|---:|---:|---:|---:|
+| Plain, program labels | 43 | 43 | 52 | 53 |
+| Plain, measured labels | 43 | 27 | 48 | 48 |
+| Joint, program labels | 33 | 43 | 42 | 43 |
+| Joint, measured labels | 33 | 17 | 33 | 33 |
+
+These are [verified successes among 500 development images](../reports/nested_ease_verified_summary_500.csv). The joint rows use the same program-trained drawings and their corresponding or crossed predictions. On the plain drawings with program labels, the conditional strategy added ten successes and lost none against equality. The number of previously passing seams made invalid increased from 60 to 82 while the total number of violating seams fell from 2,250 to 2,098. Always tightening was within one design of conditional tightening. The [paired comparisons](../reports/nested_ease_verified_contrasts_500.csv) are exploratory because the same inputs motivated and evaluated this strategy. Neither model verified any unseen structure.

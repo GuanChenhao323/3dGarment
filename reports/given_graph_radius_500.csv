@@ -1,0 +1,7 @@
+support,n,arm,valid,generation_rejected,seams,over,raw_ok,cut_fail,fixed,free,free_only,cut_witness,within_20,within_50,infeasible,vertex_um
+total,500,joint,500,0,14266,11586,0,87,62,83,21,80,180,385,4,48782
+total,500,plain,500,0,14266,11087,0,92,83,92,9,90,190,394,4,46499
+seen,389,joint,389,0,9550,7615,0,56,60,81,21,78,169,322,2,46331
+seen,389,plain,389,0,9550,7242,0,54,82,91,9,89,175,327,1,44372
+unseen,111,joint,111,0,4716,3971,0,31,2,2,0,2,11,63,2,57372
+unseen,111,plain,111,0,4716,3845,0,38,1,1,0,1,15,67,3,53953
