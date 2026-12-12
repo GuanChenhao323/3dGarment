@@ -1,0 +1,47 @@
+# Joint closure and seam lengths on generated contours
+
+The input is the original masked serial program prediction from a single development image. It supplies every panel, edge, stitch and flip. The same drawing is decoded with equality, predicted operations from measured supervision, predicted operations from program supervision, and the independent reference operations on the matched subset. Only the last condition uses reference data for solving. Incomplete matches can leave that condition with fewer constraints. The other three always use all predicted stitches.
+
+This is an experiment in constrained decoding after an image model. It does not retrain the action model. It cannot repair the count, order or incidence of predicted seams. Results apply to the 500 development inputs only.
+
+## Variables and geometry
+
+For edge \(i\) from vertex \(s\) to \(t\), let \(P_i(u)\) be the original millimetre curve, \(L_i\) its length and \(d_i=x_t-x_s\) its chord. Assign one displacement \(v_s\) to each panel vertex. The optimization also gives each edge a signed change in raw length \(h_i\). Decode a point by
+
+\[
+ P_i'(u) = P_i(u)+v_s+\frac{h_i}{L_i}\big(P_i(u)-x_s\big).
+\]
+
+Require \(v_t-v_s=(h_i/L_i)d_i\). Thus each transformed endpoint agrees with its neighbour. Summing the endpoint equations around a panel gives a closed contour. Positive scaling preserves the shape of each normalized curve, including its chord direction. The transformed length is \(L_i+h_i\), exactly linear in the unknown. Bézier handles transform with the same scale. A circular arc retains its side and major/minor branch while its radius scales. Near-zero lengths and diameter-clamped arcs are translation-only. The implementation checks the materialized lengths and endpoint equations numerically. Incident unit tangent directions are preserved wherever the original tangents are nonzero.
+
+Let \(z=L_b+h_b\) denote the finished length on the receiving edge. Eliminate it by substitution. For plain and gathered seams require \(z\) near \(L_a+h_a\) and \((L_a+h_a)/r\), respectively. For allowable ease \(e\), require \(z\) near the interval \([(L_a+h_a)/(1+e), L_a+h_a]\). In each case the distance to the point or interval is the directed error in millimetres. Endpoint order matters for the last two operations. A nonnegative slack per seam pays only for error beyond 2.99 mm. A seam already within the 3 mm check cannot increase its excess. Minimize the sum of slacks plus \(0.02\sum_s\|v_s\|_1\). This is a soft coupling with an independent 3 mm acceptance test. The physical raw lengths can still disagree with a rule.
+
+## Whole-curve motion
+
+The endpoint budget is 10 mm in L1. For a linear segment this covers every intermediate point by convexity. For a curve impose the same budget on the point displacement using \(\|(x,y)\|_1=\max(|x+y|,|x-y|)\). Only the two extreme values of each diagonal projection of \(P_i(u)-x_s\) are needed. Bound Bézier extrema conservatively by the control hull. For an arc take its endpoints and all radial diagonal directions belonging to its sweep. With the extrema fixed, the four absolute-value constraints become linear inequalities. No motion is certified outside the chosen curve family.
+
+The lower bound on the new length is the smaller of the original length and the larger of 5% of that length and 1.00001 mm. Try the full solution followed by halves down to one eighth. All fractions preserve the linear closure constraints. Reject new degeneracies, new T1 failures, any new violation of a previously met proposed rule or failure to reduce total excess. Otherwise retain the original contour. Recheck all proposed and transferred relations on the decoded curves.
+
+The [previous solver](../scripts/solve_local_seam_graph.py) fixes interior control points and locks arc endpoints. It linearizes other edge lengths about the input vertices. Both solvers enforce a 10 mm vertex budget. The new method changes the movement family and its cut guard, so their end-to-end difference alone cannot isolate the cause of an improvement. Compare operation sources within a solver to assess the effect of predicted relations.
+
+## Evaluation and failure analysis
+
+A match is determined on the generated drawing before solving. Retain it when counting repairs and new errors, and grade T2 with the independent reference transfer. Unmatched predicted stitches receive the evaluator's equality default and at least one match is required. Strict T2 additionally needs a full match. Rematch the final drawing to compute panel IoU, Chamfer distance, stitch F1 and stable directed success with no T1 failure. Verified success is the intersection of that stable test with T2. Overall means of IoU and F1 include failed generations with zero credit. Chamfer is averaged over valid drawings only. Paired confidence intervals use 10,000 resamples of designs. Keep all 500 designs and the same 111 unseen graphs as in the [serial study](anonymous-pattern-study.md).
+
+On any transferred violation, first check the predicted operation on the same pair. Count an unmet prediction as unresolved, even when the predicted operation differs from the reference. Within that category tabulate how many would pass when using the reference-only plan. A satisfied prediction that fails reference grading can have the wrong operation type, the wrong long side or a different amount. In the last group, freeze the receiver and replace the other length algebraically by the nearest length that exactly meets the predicted rule. Count a margin case if this suffices under reference grading. This scalar diagnostic says nothing about the feasibility of moving the adjoining edges. The complete subset uses drawings with full initial matches. The all subset retains failed designs.
+
+## Reproduction
+
+Use the frozen serial outputs and environment from the [anonymous study](anonymous-pattern-study.md). Each stage checks input hashes and retains per-design evidence only in the research account. The first eight cases exercise all three interfaces. Their sealed records are reused when scoring the 500 designs.
+
+```bash
+d="$OUT/anonymous/full"
+s="$d/shared_length"
+for flag in --first ""; do
+  python -B scripts/solve_shared_lengths.py "$d/pred" "$d/score" "$s/solve" $flag
+  python -B scripts/diagnose_shared_lengths.py "$d/pred" "$d/score" "$s/solve" "$s/errors" $flag
+  python -B scripts/score_shared_lengths.py "$PAIR" "$REF" "$d/pred" "$d/score" "$s/solve" "$s/rematch" $flag
+done
+```
+
+[PatternGSL](https://arxiv.org/html/2606.24564v1) describes relative curve parameters and explicitly indexed stitches. Here the shared quantity is the length after accounting for the sewing operation. We test whether that quantity can couple the changes to all edges around a closed boundary. The image model still has to predict the operation and the incident edges.
