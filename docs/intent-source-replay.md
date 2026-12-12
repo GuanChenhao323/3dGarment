@@ -55,3 +55,21 @@ The proposal function receives no reference labels. The grader retains the origi
 python -B scripts/score_panel_exchange.py "$PAIR" "$REF" "$CONDITIONED" "$OUT/exchange" --first
 python -B scripts/score_panel_exchange.py "$PAIR" "$REF" "$CONDITIONED" "$OUT/exchange"
 ```
+
+## Replication on joint model proposals
+
+The second replay uses the program arm of the separately trained joint image generator on the same validation images. Use the completed evaluation from the [incidence study](image-incidence-study.md). JOINT contains the geometry and program fits and the evaluation folder. Keep the original panel exchange method and thresholds.
+
+```bash
+python -B scripts/score_joint_exchange.py "$PAIR" "$REF" "$JOINT" "$OUT/joint_exchange" --first
+python -B scripts/score_joint_exchange.py "$PAIR" "$REF" "$JOINT" "$OUT/joint_exchange"
+```
+
+The second run re-solves both projections without reference inputs. It requires agreement with the archived endpoints within 0.0000001 mm of maximum vertex L1 difference before scoring. The [timing table](../reports/joint_exchange_timing_500.csv) starts at the first projection and ends after guarded exchange. It excludes model inference, parsing, construction of the equality plan and all independent grading. The 500 complete solves all took less than one second on the shared server with a single CPU thread. This sample covers only the named joint model's outputs.
+
+| Source on the same 500 inputs | Changed designs | Predicted violations resolved | Reference fixes | New reference violations | Stable cut before and after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Conditioned](../reports/panel_exchange_summary_500.csv) | 46 | 153 | 79 | 0 | [61 to 63](../reports/panel_exchange_paired_500.csv) |
+| [Joint](../reports/joint_exchange_summary_500.csv) | 37 | 73 | 39 | 0 | [64 to 64](../reports/joint_exchange_paired_500.csv) |
+
+Reference fixes count the initially matched reference stitches whose residual crosses the 3 mm threshold. These are seam counts. The stable cut column counts complete designs and additionally checks matching after the move. A zero count of new violations in these rows does not guarantee that other inputs are safe. The two runs share designs and training sources.

@@ -1,0 +1,5 @@
+step,n,median_us,p95_us,below_second
+program,500,13016,34721,500
+equal,500,13135,34246,500
+exchange,500,3863,14184,500
+total,500,30650,84390,500
