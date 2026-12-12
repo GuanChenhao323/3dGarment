@@ -1,0 +1,6 @@
+arm,n,generation_rejected,polygon,iteration,zero_chord,metric,invalid,valid,panels,unclosable_fixed,unclosable,over_10,max_vertex_um,t1_fail,new_cut,orientation,cut_ok,median_vertex_um
+raw,500,4,0,0,0,0,0,496,4764,0,0,0,0,100,0,0,396,0
+independent,500,4,20,1,0,0,0,475,4764,99,31,454,608156,98,66,10,377,26616
+equal,500,4,22,1,0,0,0,473,4764,147,42,455,715161,139,122,18,334,41666
+measured,500,4,26,0,0,0,0,470,4764,141,43,452,714363,97,72,13,373,32300
+program,500,4,27,0,0,0,0,469,4764,141,45,451,688804,95,70,14,374,33001
