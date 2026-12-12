@@ -154,3 +154,33 @@ On the 500 validation designs, the additional history changed 178 of 40,124 deci
 We replayed the archived 453 image outputs with the reference declarations for matched stitches. For this diagnostic we held the correspondence fixed and tested directed errors at 3 mm. Arc endpoints and interior Bézier controls stayed fixed. Each movable vertex had an independent 10 mm L1 displacement limit. We relaxed shared vertices across edges to obtain an optimistic interval for each length. For straight edges we used the extrema of chord length. For Bézier edges the evaluator's positive weighted sum of speeds is convex in the endpoints. A supporting plane and the chord give lower bounds, and checking pairs of displacement vertices gives an upper bound. We certified failure only if the smallest possible directed error in the product of the two intervals exceeded 3.000001 mm. Passing this test does not establish feasibility.
 
 Of 8,291 matched stitches, 1,496 exceeded tolerance before repair and 714 afterwards. The bound ruled out 454 of the remaining violations. One missing reference and one rejection counted as failures. Of 453 designs, 177 had complete correspondence, 121 also passed the directed check and at most 128 could do so under these restrictions. Requiring exact structure additionally reduced the three counts to 126, 86 and 91. Legacy T2 with complete correspondence also passed 121 designs but disagreed on four individual decisions. The upper bounds apply only to the directed metric on these fixed generations with the specified degrees of freedom. Changing the initial geometry, pairing or representation changes the question.
+
+### Calibration with verbatim validation answers
+
+How would a generator score if it reproduced the target exactly? We decoded the 500 validation answers from the full paired study, retaining all cases. Independent matching recovered all 14,266 stitched declarations with the same types, parameters and directed roles. The target constructor separately counted 142 equality relations on unstitched edges in 34 designs. None shared an edge with a stitch. The following results use reference answers directly and measure no image prediction ability.
+
+| Validation designs | Count | T2 before | T2 after | Directed before | Directed after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All | 500 | 282 | 448 | 289 | 462 |
+| No flagged stitch | 419 | 282 | 406 | 289 | 419 |
+| At least one flagged stitch | 81 | 0 | 42 | 0 | 43 |
+
+The two checks passed together on 281 answers before the declared solve and 446 afterwards. Legacy T2 checks relative ease and can swap seam sides. The directed criterion uses the declared sides with a uniform 3 mm tolerance. Repeating the directed check on archived harvest geometry and its original parameters found 664 violations. Rounding only the parameters left the total unchanged. Decoding the full target introduced 10 violations and cleared 22 relative to the archive, leaving 652. Thus serialization accounts for few of the observed violations.
+
+The harvest had previously tagged 300 stitches as uncertain or as having an unexplained program mismatch. These include 132 of the 135 residual violations after solving and all 104 certified impossible cases at stitch level. These tags partly depend on length discrepancies in the source. We use them as a sensitivity analysis. They cannot independently establish label quality. We keep the full denominator and the original primary comparison. Reproducing reference geometry and satisfying the declared relation can reward different coordinates, so we report fidelity alongside constraint satisfaction. The count tables can be reconciled with `python scripts/summarize_program_targets.py`.
+
+### Secondary outcomes for the crossed validation experiment
+
+For each design we record whether the initial generation parses, reproduces the exact cyclic structure, has complete reference correspondence and avoids a certified violation. The last three conditions together give an optimistic upper bound for directed success under the fixed solver budget. We replay the unrounded geometry and verify that its serialized output agrees with the saved solver trace. A successful directed repair requires exact structure, complete correspondence and every matched reference residual at most 3 mm. The same reference operations grade all interventions. Rejections and failed solves receive zero success for the affected method. For each outcome the interaction is the paired program-minus-geometry difference with links first minus the same difference with shapes first. We report gains and losses within each order. The deployment contrast compares predicted rules with equal-length repair. The raw contrast isolates changes before the solver. The eight-image pilot checks execution only.
+
+### Are irreparable generated seams inherited from the reference?
+
+For each matched stitch in the separate archived 453-image cohort, we traced the frozen correspondence to the reference edge addresses, respecting the declared direction. We assigned the pre-existing harvest flags first, then checked whether the unflagged reference itself met the directed tolerance. These attributes were unavailable to the generator and solver.
+
+| Matched reference | Stitches | Initial violations | After declared solve | Certified impossible |
+| --- | ---: | ---: | ---: | ---: |
+| Flagged | 95 | 88 | 71 | 56 |
+| Unflagged, above 3 mm | 205 | 164 | 34 | 4 |
+| Unflagged, at most 3 mm | 7,991 | 1,244 | 609 | 394 |
+
+Of the 454 certified violations, 394 mapped to unflagged reference seams within tolerance. This leaves a substantial discrepancy even after accounting for the condition of the target. Incorrect correspondence remains a possible explanation. As a narrower diagnostic, 91 outputs had exact structure, complete matching and only unflagged reference stitches within tolerance. Of these, 66 passed after the declared solve. At least one stitch was certified impossible in 23 of the remaining 25 designs. Changing the optimizer alone could recover at most two more designs in this subset. The subset depends on the output and cannot serve as the denominator for a generator comparison. Run `python scripts/summarize_reach_sources.py` to reproduce these counts.
