@@ -109,3 +109,16 @@ class IndependentScores(unittest.TestCase):
             self.assertEqual(result["primary"]["n"], 1)
             self.assertEqual(result["geometry_raw"]["t2"], 0)
             self.assertEqual(result["program_predicted"]["t2"], 1)
+
+    def test_ratio_intervention_preserves_wrong_type_and_side(self):
+        from diagnose_generated_gather_ratios import replace
+
+        a, b, c, d, e, f = [[p, 0] for p in "abcdef"]
+        original = [["gather", a, b, 1.2], ["gather", c, d, 1.3], ["seam_equal", e, f]]
+        ref = [["gather", a, b, 1.5], ["gather", d, c, 1.6], ["gather", e, f, 1.7]]
+        ops, eligible, changed = replace(original, ref)
+        self.assertEqual(original[0][-1], 1.2)
+        self.assertEqual(ops[0][-1], 1.5)
+        self.assertEqual(ops[1:], original[1:])
+        self.assertEqual(eligible, changed)
+        self.assertEqual(len(changed), 1)
