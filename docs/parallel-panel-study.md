@@ -49,3 +49,33 @@ At supplied partner indices the two learned heads predict independently from the
 The [decode audit](../reports/slots_decode_pilot_32.csv) counts 28, 31 and 30 accepted drawings from plain, geometry and program, respectively. The [layout audit](../reports/slots_layouts_pilot_32.csv) gives ten correct panel counts per arm but zero matching ordered length vectors. Supplying the correct count yielded two matching length vectors per arm. Even after supplying the lengths, no arm recovered an entire target graph. The controls with known partners missed all 93 ease and 167 gather types in the 960 reference seams. Both heads reached the same pooled type and direction scores as the equality-only control.
 
 Across the [15 scoring conditions](../reports/slots_scores_pilot_32.csv), no design passed the complete-match criterion. The [paired table](../reports/slots_contrasts_pilot_32.csv) retains rejections. The one plain raw T2 pass matched only one reference seam and failed the cut check. This is an interface pilot with 24 optimization steps per arm. No benefit from the proposed representation is established here.
+
+## Where structure is lost
+
+The [two program models](../reports/layout_control_summary_500.csv) saw the same inputs, training order and epochs. Their compute, architectures and losses differ. Of 500 validation images, serial prediction produced 498 parsed patterns and recovered 131 exact cyclic graphs. Parallel prediction produced 500 and recovered 75. It got more panel counts right (326 versus 283) but fewer whole ordered edge-count vectors (118 versus 137). Neither recovered one of the 111 target graphs outside the 10,000 training patterns. Novelty refers to the full graph including flips, with equivalence under panel relabeling and cyclic edge offsets. A graph outside this sample may still be attainable by the component library.
+
+On those 111 images, supplying the true panel count kept the parallel model at two correct ordered vectors and zero exact graphs. Supplying every panel's edge count in source order raised its exact graph count to 14, compared with one for the serial model. The latter is constrained to emit delimiters at the prescribed positions and leave enough edges to close outstanding links. With these fixed slots, mean per-design partner F1 was 0.761 versus 0.217. The [paired difference](../reports/layout_control_contrasts_500.csv) was 0.544 with a 95% bootstrap interval of 0.500 to 0.587. Shifting images by one row with wraparound reduced the parallel score to 0.420. Here F1 checks fixed indices without flips. Geometric matching is a separate task. The lookup baseline returns the most frequent training pairing for a given ordered vector, breaking ties by first occurrence. Missing vectors count as failures. Only 23 of 111 ordered vectors occurred in training, rising to 48 when ignoring order.
+
+[Once all partner addresses are supplied](../reports/slots_relations_500.csv), program supervision recovers 12,563 of 14,266 directed classes, compared with 11,823 using measured lengths. For gathers the ordering reverses (1,754 versus 1,861 of 2,592). The overall rate masks errors on the smaller classes.
+
+## Predicting the layout independently
+
+A separate 418,318-parameter network takes the same standardized image descriptors. A count classifier predicts the number of panels. A 128-unit GRU predicts each boundary length from the image embedding, the previous length, the position and the remaining count. Training minimizes the sum of count and non-padding length cross-entropy with teacher forcing. At inference we feed back each greedy prediction. All three frozen slot models receive the same proposed vector. This adds training cost to each pipeline. The comparison to the original parallel models is an intervention on the layout module, with no claim of equal compute.
+
+Use the two studies' completed predictions. Keep their directory conventions and environment variables. The comparison reads reference geometry only after prediction digests are sealed. It checks the equality of the complete saved predictions wherever the new and original length vectors agree.
+
+```bash
+for part in pilot full; do
+  a="$OUT/anonymous/$part"
+  s="$OUT/slots/$part"
+  l="$OUT/layout/$part"
+  python -B scripts/train_layout.py "$FEATURES" "$a/data" "$s/fit" "$l/fit"
+  python -B scripts/predict_layout.py "$FEATURES" "$a/data" "$s/fit" "$l/fit" "$l/pred"
+  for flag in --first ""; do
+    python -B scripts/compare_layout_control.py "$PAIR" "$REF" "$FEATURES" "$a/data" "$a/fit" "$a/pred" "$s/fit" "$s/pred" "$l/control" $flag
+    python -B scripts/compare_layout.py "$PAIR" "$REF" "$a/data" "$s/pred" "$l/pred" "$l/check" $flag
+  done
+done
+```
+
+The [pilot](../reports/layout_greedy_pilot_32.csv) recovered no exact graph. On [500 development images](../reports/layout_greedy_500.csv), the shared planner recovered 141 ordered vectors. All came from the 407 with training support. For the program arm, matches increased from 75 to 85 exact graphs (14 gains and four losses), while the number of predicted ordered vectors outside training fell from 249 to 49. These counts refer to designs, including repeats. Among 111 unseen graphs the ordered count fell from two to one and exact matches stayed at zero. The same planner and plain head recovered 95 graphs overall. This experiment provides no evidence of a topology advantage for the program head.
