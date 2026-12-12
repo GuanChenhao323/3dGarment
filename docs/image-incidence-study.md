@@ -274,3 +274,15 @@ For the separate 16-step image-language model pilots, run the following with STU
 ```bash
 python -B scripts/audit_stitch_counts.py "$STUDY" "$REF" "$STUDY/count_diagnostic"
 ```
+
+## Final projection with a reserved ease margin
+
+Continue after the intersection study. Preserve all original predictions and the program-conditioned panels. For a predicted upper bound e and drawn receiving length B in mm, the final solver uses max(0, (1+e)B/(B+3) − 1) internally. If B stays fixed and this bound is positive, the 3 mm solver tolerance extends to the originally predicted upper limit. Recheck the actual nonlinear solution because B can move. The external reference, grading threshold and 10 mm endpoint budget stay fixed. The paired excess-length error compares signed arc differences for the same matched reference ease seams.
+
+```bash
+args=("$PAIR" "$REF" "$y" "$jbd" "$jbd/evaluation" "$jbd/intersection" "$jbd/margin")
+python -B scripts/reserve_ease_margin.py "${args[@]}" --pilot
+python -B scripts/reserve_ease_margin.py "${args[@]}"
+```
+
+For the separate generator without named masks or named seam candidates, follow the [anonymous pattern study](anonymous-pattern-study.md).

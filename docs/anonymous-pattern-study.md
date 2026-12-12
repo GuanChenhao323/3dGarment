@@ -1,0 +1,59 @@
+# Anonymous boundary generation from an image
+
+This development study removes the list of named panel masks and named seam candidates from the image model. The model has to generate a panel count, a cyclic contour for each panel, the partner edges including flips, and a program to solve on those edges. We keep the training file order of panels and the original cyclic start of each contour. The ordering can convey structural regularities. No one has established generalization to a different ordering or a new drafting system.
+
+## Representation
+
+A boundary event consumes one edge. It leaves that edge free, opens a seam or closes a live seam. An opening stores the flip and which of the two ordered sides will come first in the compiled stitch. A closure uses the rank from the most recently opened live seam. Removing the pointer immediately prevents reusing its edge. A seam may join two edges of the same panel. The program head emits one code at the opening. The compiler keeps the code attached to its ordered edge pair through sorting and renaming.
+
+A separator is legal after three edges. Termination also requires at least one completed seam and no pending pointer. Each panel receives an ordinal identifier upon construction. The plan has a 320-event budget and at most 128 open pointers. The masks prevent invalid actions but permit sequences that fail to terminate. We retain the failed sequences in the archive and score them as failures. The unmasked control stops at the first illegal action. Each successful stream defines the length of every vertex list, curve list and placement array.
+
+Each edge carries a starting vertex relative to the panel centroid, a line, quadratic, cubic or circular-arc type, and up to four curve parameters. The network also predicts a centroid and a six-coordinate placement per edge, averaged within each panel. The targets use a fixed scale per coordinate followed by the inverse hyperbolic sine. The final edge ends at the initial vertex. We use the existing parser to reject malformed geometry. A closed loop alone does not establish a positive area, a valid cut or a usable assembled garment.
+
+## Training and separation of information
+
+The input is the cached 1,440-dimensional image descriptor of the [image study](image-incidence-study.md). No additional render or source pattern is provided at inference. Training geometry is stripped of names. Each data arm is read separately. Only the program arm receives the ordered declaration. The geometry arm computes classes and log ratios from arc lengths, with a 0.1 mm ratio floor, a 1 mm equality threshold and a 1.10 ratio threshold. The geometry pass creates the shared coordinate and event arrays. The program pass must reproduce their ordered checksum before its labels can be used.
+
+An image encoder provides 48 features per design. A 96-unit causal LSTM predicts boundary actions from the image, prior action and three counts (panel index, local edge index and number of pending pointers). Count embeddings saturate at 48. The legal-action mask uses the actual counts. A second 96-unit LSTM reads the completed event stream in reverse. The two contexts feed the rule head and continuous drawing head. At an opener, the drawing head receives the model's predicted rule distribution and amount outputs. Teacher forcing supplies training actions, never the correct relation as drawing input. At inference both directions process the model's proposed structure. The two trained heads are evaluated on both generated structures to isolate the effect of changing the solver inputs with geometry held fixed.
+
+Training uses a single CPU thread. The two arms share initialization seed 1212, batch size 32, the same length-bucketed order, AdamW, cosine decay from 0.003 to 0.0003 and gradient norm clipping at 1.0. Loss terms in log order are event cross entropy, curve cross entropy, vertex error, curve parameter error, centre and placement error, rule class cross entropy and amount error. Their weights are 1, 0.4, 1.5, 0.8, 0.6, 0.4 and 1.0. Pilot training uses 128 designs for six epochs. Full development training uses 10,000 designs for 18 epochs. Inference uses the final models only.
+
+## Reproduction
+
+Use the server environment and the PAIR, FEATURES and REF variables from the image study. REF must identify the frozen validation source. Place OUT under the user's home directory. All intermediate targets, models, per-case evidence and predictions stay on that server. The preparation step reads the existing training records and image feature cache. Leave the separate test reservation untouched.
+
+```bash
+export PYTHONPATH="$PWD/scripts:$PWD:$HOME/GarmentCode"
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  d="$OUT/anonymous/$part"
+  python -B scripts/prepare_anonymous.py "$PAIR" "$FEATURES" "$d/data" "${opt[@]}"
+  python -B scripts/train_anonymous.py "$FEATURES" "$d/data" "$d/fit"
+  python -B scripts/predict_anonymous.py "$FEATURES" "$d/data" "$d/fit" "$d/pred"
+  if [[ "$part" == full ]]; then
+    python -B scripts/score_anonymous.py "$PAIR" "$REF" "$d/pred" "$d/score" --first
+  fi
+  python -B scripts/score_anonymous.py "$PAIR" "$REF" "$d/pred" "$d/score"
+done
+```
+
+The full study first checks eight cases and then reuses them in the 500-design replay. The primary diagnostic compares the program model with its own predicted rules against the unmodified geometry model. Additional comparisons apply equality or either learned head to the same generated drawing. The declared arm uses independent matched reference declarations and is privileged. Results for the unmasked control are separate. The paired score intervals resample designs. Unmatched, rejected and nonterminating designs remain in all success rates. Chamfer distance is conditional on valid drawings. A stable pass requires all reference and generated seams to match, directed residuals within tolerance before and after rematching, unchanged identities and a passing cut check. This development diagnostic is separate from the reserved 2,000-design comparison.
+
+## Topology and search diagnostics
+
+The structural audit reads the image proposals after they are written. It computes exact cyclic keys independently of panel names and contour start, with the same seam involution and flip convention used in the earlier image study. A novel proposal contributes to exact recovery only if its key matches the input design's reference key. Matching after collapsing consecutive free edges is a separate endpoint.
+
+```bash
+d="$OUT/anonymous/full"
+python -B scripts/audit_anonymous_plans.py "$PAIR" "$d/pred" "$d/topology"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/beam_anonymous.py "$FEATURES" "$d/data" "$d/fit" "$d/pred" "$d/beam" "${opt[@]}"
+  python -B scripts/score_anonymous_beam.py "$PAIR" "$d/pred" "$d/beam" "$d/beam_score/$part" "${opt[@]}"
+done
+```
+
+Width one must reproduce the archived masked actions on the first eight inputs. At each step we retain eight prefixes with the largest cumulative log probabilities under the original network distribution. Illegal actions cannot enter the beam. Terminated prefixes persist without further cost and can be displaced by higher-scoring prefixes. Unfinished candidates at step 320 are discarded. We compare the highest cumulative score with the largest mean log probability per event within the same final set. The any column uses the reference to check each metric independently across candidates. It is a diagnostic upper bound for this beam. It cannot serve as an image-only model or establish cut quality. The greedy decoder is a separate run and may be absent from that final set.
