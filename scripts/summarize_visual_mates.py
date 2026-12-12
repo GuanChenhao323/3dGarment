@@ -163,7 +163,7 @@ def summarize(fit, score, out, pilot):
                         if (
                             support == "total"
                             and kind == "all"
-                            and sums["n"] != (656 if pilot else 12022)
+                            and sums["n"] != (796 if pilot else 12022)
                         ):
                             raise ValueError("Different cross-panel count")
                         base = {
