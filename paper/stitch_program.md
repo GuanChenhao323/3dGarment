@@ -213,3 +213,18 @@ Can a completed seam supply the missing parameter? A prior panel pair becomes el
 | Each method's own partner predictions | 8,603 | 8,594 |
 
 The direct predictor achieved 8,640 joint hits. The program method corrected 664 and lost 13 relative to direct with reference history. With its own history it corrected 29 and lost 75. The design-averaged difference between program and geometry supervision with predicted history was −0.052 percentage points (95% paired interval −0.127 to 0.025). All methods still received true anchor lengths and topology. These results argue against unconditional reuse in the present estimator. They leave open whether image-conditioned generation can identify the initial multiplier. Tables in `reports/mate_forecast_500.csv` and `reports/mate_transfer_500.csv` include 10,000 design bootstrap replicates summarized by percentile intervals, seed 1212. The contrasts are exploratory.
+
+### Do image features help recover the parameter?
+
+We crossed two input conditions (pooled image descriptors or zeros) with two types of supervision on the same 10,000 training and 500 validation designs. The five geometry classes bin the measured ratio by direction and magnitude, with a 1 mm equality tolerance and a 1.10 large-ratio threshold. The program classes use the declared type and side. Both networks also predict a signed log length ratio and a scalar parameter conditional on class. We used identical architectures, initializations, shuffled design batches and 2,512 updates per fit. We retained the final model from each of three seeds. Images contribute 12 by 12 cells of grayscale darkness, contrast and gradient orientation counts. As in the preceding probe, every method receives correct structural context and the reference length of the first edge. The model does not generate the panel in this experiment.
+
+| After projection, pooled over stitches and seeds | Length within 3 mm | Directed pass | Joint hit |
+| --- | ---: | ---: | ---: |
+| Geometry bins, zero input | 72.60% | 72.42% | 70.17% |
+| Program, zero input | 71.04% | 75.48% | 70.73% |
+| Geometry bins, image | 76.37% | 76.00% | 73.56% |
+| Program, image | 74.41% | 79.60% | 74.08% |
+
+The program model improved directed validity at a cost in length fidelity. For paired comparisons we give each design equal weight, averaging seeds within design. Against the projected image geometry control, the average joint improvement was 0.71 percentage points (95% design bootstrap interval 0.20 to 1.26). The change on the 111 structurally unseen designs was 0.66 points (−0.28 to 1.61). The estimated change was positive for equal seams (+1.11 points), with inconclusive differences for ease (−0.32) and gather (−0.91). Within the visual program model, projection alone improved the joint rate by 0.14 points (−0.16 to 0.42). The measurements do not isolate a reliable benefit of projection itself.
+
+Aligned images improved the visual program model by 5.79 points over the same model with validation images shifted cyclically by one design, and by 3.18 points over the separately trained zero-input program model. While 87.94% of true gathers were identified with the correct direction, just 25.50% had both correct direction and absolute factor error at most 0.05. Replacing only parameters of correctly classified and oriented relations with their reference values improved the joint rate by 11.75 points. Replacing the remaining relation types and directions added 4.99 points. These diagnostic substitutions use information unavailable to the predictor. See [the reproduction protocol](../docs/visual-mate-study.md) and the [paired effects](../reports/visual_mate_contrasts_500.csv).
