@@ -1,0 +1,10 @@
+support,kind,n,ambiguous,addressed,blocked,blocked_min,coupled,feasible,cut_witness,chosen_feasible,raw_over,raw_clean,equal_over,equal_clean,program_over,program_clean
+total,all,236,65,4518,96,308,20,120,119,118,2861,1,919,80,772,101
+total,exact,142,43,2750,60,205,12,70,69,68,1766,0,612,38,494,59
+total,free,94,22,1768,36,103,8,50,50,50,1095,1,307,42,278,42
+seen,all,226,64,4128,89,275,18,119,118,117,2598,1,836,79,694,100
+seen,exact,141,42,2689,59,194,12,70,69,68,1727,0,587,38,472,59
+seen,free,85,22,1439,30,81,6,49,49,49,871,1,249,41,222,41
+unseen,all,10,1,390,7,33,2,1,1,1,263,0,83,1,78,1
+unseen,exact,1,1,61,1,11,0,0,0,0,39,0,25,0,22,0
+unseen,free,9,0,329,6,22,2,1,1,1,224,0,58,1,56,1
