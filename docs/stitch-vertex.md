@@ -106,3 +106,38 @@ done
 ```
 
 The [first eight full rematches](../reports/stitch_vertex_projected_8.csv) check the distinction between eligible and verified designs. With the program drawing and program projection one eligible design passes initial checks and T2, but none verifies after rematching. With measured geometry, one design verifies under each policy and none of these verified cases has an exact graph. This subset tests the pipeline only.
+
+## Verified outcomes on all 500 designs
+
+All 6,000 solver calls returned a result. A retained initial drawing also counts as a successful return. The [verification table](../reports/stitch_vertex_gate_500.csv) counts a design only after the independent checks above. Each cell gives verified designs followed by how many of them also have the exact reference topology.
+
+| Drawing | Equality | Measured rules | Program rules |
+|---|---:|---:|---:|
+| Prefix | 44 / 25 | 55 / 36 | 58 / 39 |
+| Paired | 55 / 32 | 68 / 44 | 75 / 51 |
+| Measured | 56 / 30 | 69 / 43 | 74 / 48 |
+| Program | 54 / 30 | 65 / 41 | 72 / 48 |
+
+Two interventions matter. First, holding program projection fixed, moving from prefix to paired geometry gains 18 verified designs and loses one. Second, holding paired geometry fixed, moving from equality to program projection gains 20 and loses none. The [design-paired differences](../reports/stitch_vertex_gate_paired_500.csv) are +3.4 percentage points (95% interval +1.8 to +5.2) and +4.0 (+2.4 to +5.8), respectively. Within the paired drawing, the initial 8,748 matched checks give 1,912 violations under equality and 1,718 under program projection. These are development estimates after comparisons across multiple arms.
+
+The smaller source comparison is uncertain. On the same paired drawings, program projection gains nine verified designs over measured projection and loses two (two-sided sign p = 0.0654). Comparing fully program-conditioned drawing and projection with fully measured drawing and projection yields ten gains and seven losses. Using the program outputs inside the vertex head as well as in the solver does not improve the verified total over using paired geometry with program projection.
+
+Of the 111 unseen designs, prefix geometry yields zero verified designs under every policy. Paired, measured and program geometry yield one, two and one respectively under every policy. None of these verified designs has exact topology. The overall increase therefore cannot establish improved verification on new structures.
+
+## How many reference structures account for the gains?
+
+The [grouped sensitivity check](../reports/stitch_vertex_topology_500.csv) uses the 325 exact reference topologies on the 500 designs and repeats the calculation after merging adjacent free edges, leaving 267 groups. For each paired comparison, sum the verification differences within each group and then randomize the sign of each group sum. The two-sided probability is exact under this symmetry assumption. The groupings and contrasts are exploratory.
+
+* With paired geometry fixed, the 20 gains from program projection over equality occur in only four exact topologies. Nine come from one topology. Both groupings give p = 0.125. Nineteen of the 20 also have exact structure, yet these gains still come from only four groups.
+* With program projection fixed, replacing prefix geometry with paired geometry produces positive net gains in 12 exact groups and a net loss in one. Removing the largest positive group leaves a gain of 14 designs. The two-sided probabilities are 0.00220 for exact groups and 0.00391 for merged groups. Requiring exact verified graphs as well gives 13 gains and one loss across designs, with grouped probabilities 0.0195 and 0.0313.
+* Comparing program geometry and rules with measured geometry and rules gives four positive and three negative exact groups. Removing the largest positive group reduces the net difference to zero.
+
+These results support testing paired geometry further. The distinct claim that program-derived relations improve verification across diverse structures remains open. A geometry comparison against the prefix also includes the extra coordinate head. The local control isolates the partner inputs in the raw study only. A matched local-versus-paired projection is needed to attribute the downstream gain to those inputs.
+
+```bash
+for part in first all; do
+  flag=""
+  if [[ "$part" == first ]]; then flag=--first; fi
+  "${py[@]}" scripts/audit_vertex_topology.py "$PAIR" "$REF" "$v/score/full" "$v/grade/gate" "$v/topology/$part" $flag
+done
+```
