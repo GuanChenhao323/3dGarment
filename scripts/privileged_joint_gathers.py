@@ -50,7 +50,7 @@ def replace(ops, truth, mode):
             same = t[0] == "gather" and tuple(t[1]) == tuple(r[1])
             out.append(r if same or mode == "declared" else t)
         elif mode == "declared" and t[0] == "gather":
-            out.append(["seam_equal", *k])
+            out.append(["seam_equal", list(k[0]), list(k[1])])
         else:
             out.append(t)
     return out
