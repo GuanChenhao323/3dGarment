@@ -5,6 +5,7 @@
 \acmJournal{TOG}
 \usepackage{tikz}
 \begin{document}
+\setlength{\emergencystretch}{3em}
 \title{When Should Unequal Sewing Edges Stay Unequal?}
 \subtitle{Testing construction intent through repair and editing}
 \author{Anonymous}
@@ -233,6 +234,7 @@ A transverse measurement can distinguish a large sleeve-cap gather from a plain 
 \caption{Recovering a plain or gathered sleeve from one simulated measurement. Each cohort has four designs, two authored histories per design and two simulated observations per history. Columns count correct binary choices and patterns passing both repair and a subsequent 10\% fullness edit.}
 \label{tab:transverse}
 \centering
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{lrrrr}\toprule
 &\multicolumn{2}{c}{First four}&\multicolumn{2}{c}{Next four}\\
 Measurement & Choice & Both & Choice & Both\\\midrule
@@ -495,12 +497,12 @@ On the 24 confirmation garments, five released meshes lacked a vertex in a track
 \label{fig:adaptiveplain}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering\includegraphics[width=.94\textwidth]{cap_width_covariance.pdf}
 \caption{Left, correlations of the normalized changes in sleeve width after draping across 30 calibration garments. Right, repair and further editing of unseen garments using raw readings, mean correction alone, diagonal weighting or full covariance weighting.}
 \Description{Seven width stations have positively correlated errors. Diagonal weighting passed seven of thirteen validation garments and five of twelve test garments, compared with five and three using two uncorrected widths.}
 \label{fig:capcov}
-\end{figure}
+\end{figure*}
 
 The nominal endpoint simulations use a bending parameter of 1. The eight released targets use 100 or 500. Four designs also had two prior simulations of the same plain cut at each material setting. We verified the shared cut against its hash and transferred the measured change in all seven widths to the full-range predictor. This corrected none of those four strong-gather repairs. Two designs had settled, contact-free controls across both materials. The other two had contacts or incomplete settling. A correction measured on a plain sleeve therefore did not resolve the discrepancy at stronger gathers in this test.
 
@@ -1605,6 +1607,7 @@ A receiver can also treat the encoded length as an interval and intersect it wit
 \centering
 \caption{Edit error bounds in mm for two authored lengths with identical incoming paper. Joint passes require the entire repair and subsequent wrist-anchored edit to meet the 3 mm criterion. The fixed range spans 50--100 mm. Shorter and longer refer to two histories of the same garment.}
 \label{tab:plaincollision}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrr}
 \toprule
 Source information & Shorter & Longer & Joint passes\\
@@ -1667,6 +1670,7 @@ We fix each cubic's endpoints and the two control points' projections along the 
 \begin{table}[t]
 \centering
 \caption{Complete source recovery and successful published extension on the same designs (joint passes out of 24). In the first column only the right front cap's second handle changes. The next two damage the second handle or both handles on both arms. All offsets act along the chord normal. The intact drawing passes both stages on 20.}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{lrrr}\toprule
 Source information & Right only & Both, one & Both, two\\\midrule
 No archive, keep drawing & 0 & 0 & 0\\
