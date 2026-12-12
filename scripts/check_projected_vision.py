@@ -26,7 +26,7 @@ def compare(train, query, original, ranked):
             [hits(train, q, r) for q, r in zip(query, ids, strict=True)]
         )
     summary = [
-        dict(method=k, n=n, **dict(zip(FIELDS, x.sum(0), strict=True)))
+        dict(method=k, n=n, **dict(zip(FIELDS, x.sum(0).tolist(), strict=True)))
         for k, x in stats.items()
     ]
     effects = []
