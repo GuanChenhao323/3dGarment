@@ -1,0 +1,69 @@
+# What does a vertex need to know about its sewing partners?
+
+## Where the count-matched drawings diverge
+
+We reuse the [count experiment](remaining-counts.md) and apply increasingly specific equivalence tests to each generated pattern and its own reference. All counts below are cumulative. The [full table](../reports/sewn_order_500.csv) intersects every test with the independent geometric correspondence result.
+
+| Arm | Valid | Both counts | Panel multigraph | Sewn order | With flips | Free gaps | All edges |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Plain | 496 | 225 | 221 | 221 | 213 | 212 | 129 |
+| Prefix | 500 | 247 | 242 | 241 | 232 | 230 | 133 |
+| Forecast | 500 | 235 | 228 | 227 | 219 | 218 | 132 |
+| Shifted | 500 | 156 | 151 | 150 | 146 | 146 | 83 |
+| True counts, diagnostic | 500 | 346 | 316 | 313 | 303 | 301 | 183 |
+
+The multigraph includes isolated panels, parallel stitches and self-seams. To compare sewn order, delete all unstitched edges and keep one placeholder on a panel without stitches. Compare the cyclic successor and partner maps up to rotation and panel renaming. First ignore flips, then require them. Reinsert each maximal unstitched run as a single edge for the free-gap test, including runs across the boundary origin. Finally require every original subdivision. A loss at one step describes the first failed test. It does not imply that other aspects agree.
+
+Of the 232 oriented matches in the prefix arm, 138 have complete geometric correspondence. Of the 133 exact matches, 90 have complete correspondence. Even identical connectivity and subdivision allow geometric misalignment. Conversely, four of 142 complete correspondences fail the orientation test. On the 111 unseen designs only 21 match both counts and 12 match orientation. A vertex decoder cannot recover missing stitches.
+
+## From edge relations to vertex coordinates
+
+[PatternGSL, Section 3.2](https://arxiv.org/html/2606.24564v1) represents stitches with explicit references to panel edges. [AutoSew](https://arxiv.org/abs/2602.22052) uses contour geometry to infer sewing connections. Here an image model makes its own connections. We test whether the opposite endpoints of those connections inform the geometry it should draw. [SewFusion, Eq. 7](https://arxiv.org/html/2609.23548v1) exposes a geometry learner to generated topology during training. Our added coordinate heads train on reference action sequences and encounter predicted action sequences at evaluation. This leaves a possible distribution shift.
+
+Freeze the image generator, its prefix head and the [paired operation predictors](pair-readout.md). Every arm receives exactly the same generated actions. We replay the frozen drawing and verify it against the saved prefix drawing before generating any alternatives. Each vertex receives its own 96-dimensional state, two panel-relative coordinates, and two messages, one per incident boundary edge. The input has 156 entries.
+
+* The 11 local entries per edge are the scaled chord vector, unit direction, chord length, four curve probabilities, a stitch indicator and the flip bit. The chord is divided by 120 mm. The shared features include the image and action context.
+* In the paired arm, 11 further entries give the partner's first nine geometric entries and the coordinates of the corresponding endpoint. For a flipped stitch the start corresponds to the opposite end. Unstitched edges receive zeros. Chords keep their original panel orientation.
+* The measured and program arms also receive five probabilities and two predicted log gather factors from their respective frozen operation predictors. The probabilities cover equality and both directions of ease and gather. We exchange the two directional roles and their factors on the opposite side. No reference declaration is supplied at evaluation.
+* Local and paired controls zero the excluded channels. All four heads have the same dimensions and 21,410 trainable parameters. Only the last two consume separately trained operation predictors. Their supervised predictor budgets match. The shared inference driver computes both for all arms to save their outputs for subsequent experiments.
+
+The residual network has hidden widths 96 and 64 with SiLU activations and a zero-initialized output layer. The target is the inverse hyperbolic sine of the centered vertex divided by 120 mm. Optimize smooth L1 with transition 0.1, seed 1212, AdamW at 0.003, cosine decay to 0.0003, weight decay 0.01 and gradient norm limit 1. Use the original batch order over 10,000 training images for 18 epochs, each with 734,308 vertices. Curve parameters, placement, stitch endpoints and flips stay fixed. The output is a new initial drawing. No movement budget or post-generation projection applies to this training step.
+
+## Independent checks
+
+All 500 drawings stay in the denominator. Rejections receive zero correspondence, IoU, F1 and pass credit. Cut failures count valid drawings with at least one T1 failure. We apply two measurements to every valid drawing.
+
+1. Transfer the independent reference declarations to the original prefix drawing. Keep those edge addresses throughout. Count violations above 3 mm, newly passing checks and newly failing checks.
+2. Match panels and edges again for each new drawing. Report panel IoU, stitch F1, matched checks, violations and complete correspondence. The clean count requires complete correspondence, no violations and no cut failure. The stable count tests identical per-stitch correspondence, including unmatched entries. Neither is a substitute for downstream T2 and verification.
+
+All paired estimates use 10,000 resamples of designs. They are exploratory. Failed generations can reduce raw violation counts, so the valid count and positive pass credit must accompany them. A change in the set of matched seams can also reduce apparent error. Only the fixed-address pass count compares the same reference operations directly.
+
+## Reproduction
+
+Use the Bash environment and sealed private paths in [the count study](remaining-counts.md#reproduction). The existing paired operation heads are in `$r/fit`. Use a new directory under the home tree for `v`. The pilot trains the new heads on 128 training examples for two epochs and evaluates the first eight outputs of the full frozen prefix model. Run the first eight again with the full head before the remaining designs.
+
+```bash
+set -e
+v="$dest/vertex"
+blind="$dest/decode/full/blind"
+for flag in --first ""; do
+  "${py[@]}" scripts/audit_sewn_order.py "$PAIR" "$REF" "$d/plain_pred" "$dest/decode/full" "$dest/score/full" "$v/order" $flag
+done
+train=("${base[@]}" "$r/fit")
+for part in pilot full; do
+  flags=()
+  if [[ "$part" == pilot ]]; then flags=(--small); fi
+  "${py[@]}" scripts/train_stitch_vertex.py "${train[@]}" "$v/fit/$part" "${flags[@]}"
+  for flag in --first ""; do
+    if [[ "$part" == pilot && -z "$flag" ]]; then break; fi
+    "${py[@]}" scripts/predict_stitch_vertex.py "${train[@]}" "$d/plain_pred" "$blind" "$v/fit/$part" "$v/pred/$part" $flag
+    "${py[@]}" scripts/score_stitch_vertex.py "$PAIR" "$REF" "$blind" "$dest/score/full" "$v/pred/$part" "$v/score/$part" $flag
+  done
+done
+```
+
+The programs keep the generated action paths, operation predictions, vertex coordinates and per-design reference transfers in the private study folders. Only aggregate counts and paired statistics are published.
+
+## First eight full-model drawings
+
+The [implementation check](../reports/stitch_vertex_8.csv) contains 138 original matched operations. The prefix, local, paired, measured and program arms leave 96, 101, 91, 92 and 92 fixed-address violations. Relative to the prefix, the program arm repairs 21 and introduces 17. After rematching it has 88 violations on 135 matched operations. Only four of its eight designs retain the entire prefix correspondence. The two scores therefore answer different questions.

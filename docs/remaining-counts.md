@@ -136,3 +136,5 @@ for k, rows in sorted(groups.items()):
                            for m in ("prefix", "forecast", "true_counts")))
 PY
 ```
+
+The [ordered sewing audit](stitch-vertex.md) separates incidence, direction and subdivision errors at equal counts. It motivates testing geometric information from the opposite panel at each vertex.
