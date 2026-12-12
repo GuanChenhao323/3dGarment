@@ -1,0 +1,5 @@
+kind,n,total,same,failed,eligible,candidate,accepted,moved,reversed,unsupported,conflict,role_diff,amount_diff
+seam_equal,128,2903,214,0,2689,989,830,245,0,109,50,0,0
+ease,128,280,14,0,266,57,37,10,0,20,0,0,0
+gather,128,788,24,0,764,154,86,16,0,66,2,0,0
+total,128,3971,252,0,3719,1200,953,271,0,195,52,0,0
