@@ -59,3 +59,23 @@ def test_features_ignore_hidden_rgb():
 
     assert np.array_equal(extract((0, 0, 0, 0)), extract((255, 255, 255, 255)))
     assert not np.array_equal(extract((0, 0, 0, 255)), extract((255, 255, 255, 255)))
+
+
+def test_model_decoding_and_reference_factor_isolation():
+    from score_visual_mates import decode, measure
+
+    x, y = pair()
+    logits = np.array([0.0, 0.0, 0.0, 0.0, 1.0])
+    prior = np.zeros(5)
+    amount = np.full(5, np.log(1.25))
+    out = logits, prior, amount
+    cat, val, raw, post = decode(100, *out)
+    assert cat == ("gather", False) and raw == 100 and val == 1.25 and post == 125
+    measured = measure(x, y, out)
+    assert measured["project_both"] == 0 and measured["factor_both"] == 1
+    logits[3] = 2
+    wrong = measure(x, y, out)
+    assert (
+        wrong["project_both"] == wrong["factor_both"] == 0 and wrong["oracle_both"] == 1
+    )
+    assert not wrong["gather_match"]
