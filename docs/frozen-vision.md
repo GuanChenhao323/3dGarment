@@ -104,3 +104,24 @@ For each pilot and full run, use the cell data, fit and prediction directories f
 ```bash
 python -B scripts/audit_generated_vision.py "$PAIR" "$FEATURES" "$CELL_DATA" "$CELL_FIT" "$CELL_PRED" "$v" "$v/check" "$root/generated/$part" "${flag[@]}"
 ```
+
+## Do the structural gains survive independent sewing checks?
+
+We reconstituted the two score tables from per-design records for the original serial models. Keep grammar masking, training targets and the local endpoint solver fixed and substitute projected features for the cell descriptors. The geometry-supervised arm also has an auxiliary head trained on measured targets. Here both drawing arms use the program head for projection. This experiment is distinct from the [shared-vertex transfer](reachable-vertex.md#transfer-to-projected-image-features).
+
+| Training | Features | Parsed | Exact | Complete | Independent T2 | Verified | Exact and verified | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Measured | Cells | 493 | 132 | 145 | 45 | 29 | 16 | .6689 | .6558 |
+| Measured | Projected | 499 | 156 | 170 | 38 | 27 | 13 | .7145 | .6950 |
+| Program | Cells | 498 | 131 | 147 | 36 | 24 | 14 | .6791 | .6671 |
+| Program | Projected | 495 | 154 | 176 | 41 | 30 | 13 | .7118 | .6968 |
+
+The [paired comparisons](../reports/serial_vision_verification_paired_500.csv) on program-supervised drawings gained 51 complete correspondences and lost 22 (+5.8 percentage points, 95% bootstrap interval 2.4 to 9.2). Independent verification gained 14 and lost eight (+1.2 points, −0.6 to 3.2). Mean IoU increased by 0.03270 (0.02119 to 0.04432) and F1 by 0.02971 (0.01003 to 0.04982). On measured-supervised drawings verification gained seven and lost nine. None of the four conditions verified any of the 111 unseen structures. Better visual input improved drawing fidelity without clear evidence of higher verification.
+
+See [legal paired outcomes](../reports/serial_vision_verification_500.csv), [all projected scores](../reports/projected_serial_500.csv) and [within-model contrasts](../reports/projected_serial_paired_500.csv). To reproduce, use the original serial predictions and scores from the [anonymous study](anonymous-pattern-study.md) and the projected model above.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/compare_serial_vision.py "$CELL_PRED" "$CELL_SCORE" "$root/projected/full/pred" "$root/projected/full/score" "$root/paired_vision" $flag
+done
+```
