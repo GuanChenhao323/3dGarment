@@ -331,3 +331,21 @@ for flag in --first ""; do
   "${py[@]}" scripts/transfer_gather_mode.py score "$PAIR" "$REF" "$Q/full/draw" "$Q/full/grade" "$Q/modal_fixed" "$Q/modal_score" $flag
 done
 ```
+
+### Which nonmodal designs are geometrically attainable?
+
+The [projected joint feasibility table](../reports/transfer_feasibility_500.csv) repeats the isolated interval and shared-vertex tests on each drawing's own complete initial correspondences. The number of complete cases changes with the drawing. The three rows therefore describe different subsets. The constraints within a row refer to the same initial addresses. The two rejected paths stay in the 500-input totals and have no matched operation group.
+
+| Coordinates | Fully matched with nonmodal gather | Individually blocked | Further joint failure | Reference feasible | Reference and predicted program feasible | Jointly feasible after correcting amounts |
+|---|---:|---:|---:|---:|---:|---:|
+| Position | 58 | 40 | 6 | 12 | 1 | 8 |
+| Measured direct | 63 | 42 | 1 | 20 | 1 | 14 |
+| Program direct | 57 | 35 | 1 | 21 | 1 | 14 |
+
+For program-direct drawings, 15 of the 21 reference witnesses pass the cut test. Correcting only the predicted magnitudes on the right pairs and donor sides gives 14 joint solutions, eight of whose returned witnesses pass cutting. Joint feasibility is more restrictive than grading a soft solver that may compromise its supplied rules. This intervention neither regenerates the drawing nor supplies a usable test-time correction. No head verified a complete design with a matched nonmodal gather under program projection.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/audit_transfer_feasibility.py "$Q/full/draw" "$Q/full/grade" "$Q/radius" $flag
+done
+```
