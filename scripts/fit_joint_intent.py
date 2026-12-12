@@ -22,7 +22,7 @@ from sewable.gen.stitch_program import ARMS, expand
 from sewable.gen.train import target_of
 
 
-def labels(obj, arm, lookup):
+def labels(obj, arm, lookup, stats):
     g = {k: v for k, v in obj.items() if k != "relations"}
     if (arm == "program") != ("relations" in obj) or arm not in ARMS:
         raise ValueError("Wrong supervision")
@@ -33,8 +33,10 @@ def labels(obj, arm, lookup):
         j = lookup[("seam", *a, *b, flip)]
         if ops is None:
             lengths = [float(curve(panels[k], idx).length()) for k, idx in (a, b)]
-            if min(lengths) <= 0 or not all(map(math.isfinite, lengths)):
-                raise ValueError("Nonpositive arc length")
+            if min(lengths) < 0 or not all(map(math.isfinite, lengths)):
+                raise ValueError("Invalid arc length")
+            stats["zero_arc_pairs"] += int(min(lengths) == 0)
+            stats["floored_pairs"] += int(min(lengths) < 0.1)
             cls, _, amount = geometry_targets(*lengths)
         else:
             op = ops[i]
@@ -49,7 +51,7 @@ def labels(obj, arm, lookup):
         yield j, cls, amount if cls else 0.0
 
 
-def supervision(paired, arm, dec, y):
+def supervision(paired, arm, dec, y, stats):
     path = paired / f"{arm}.train.jsonl"
     if digest(path) != read(paired / "paired.json")["train"][arm]["sha256"]:
         raise ValueError("Changed supervision")
@@ -61,7 +63,7 @@ def supervision(paired, arm, dec, y):
             if rec["split"] != "train" or rec["design_id"] in ids:
                 raise ValueError("Training split changed")
             ids.add(rec["design_id"])
-            group = sorted(labels(json.loads(target_of(rec)), arm, lut))
+            group = sorted(labels(json.loads(target_of(rec)), arm, lut, stats))
             if [x[0] for x in group] != [
                 j for j in np.flatnonzero(y[i]) if dec.v[j][0] == "seam"
             ]:
@@ -181,7 +183,9 @@ def run(paired, features, out, pilot):
         folder = out / arm
         folder.mkdir()
         (folder / "inventory.npy").hardlink_to(out / "inventory.npy")
-        labels_, offsets = supervision(paired, arm, d, y)
+        stats = {"zero_arc_pairs": 0, "floored_pairs": 0} if arm == "geometry" else {}
+        labels_, offsets = supervision(paired, arm, d, y, stats)
+        print(arm, len(labels_), stats, flush=True)
         torch.manual_seed(SEED)
         net = Joint(x.shape[1], d)
         with torch.no_grad():
@@ -236,6 +240,8 @@ def run(paired, features, out, pilot):
                 "arm": arm,
                 "history": history,
                 "batches": batches,
+                "stats": stats,
+                "targets": len(labels_),
                 "files": {
                     name: digest(folder / name)
                     for name in ("net.pt", "prob.npy", "inventory.npy")
