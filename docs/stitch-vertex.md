@@ -184,3 +184,5 @@ With program projection fixed, [paired minus local geometry](../reports/stitch_v
 For paired geometry with program projection, 484 originally matched stitches become unmatched and 290 change reference partners. They are counted over the entire cohort, including designs that never verified. On unseen designs only five pass T2 and one verifies. The priority is now to address structural coverage and cut failures while retaining the same-width and measured controls. All numbers are on the development split. No official 2,000-input comparison is reported here.
 
 [Cut fallback results](cut-panels.md) show how many failed panels can be replaced while retaining passing predicted seams and a common displacement bound.
+
+The [sewn-order generation study](port-stream.md) tests whether removing unstitched actions during causal generation improves structural coverage.
