@@ -202,3 +202,22 @@ for flag in --first ""; do
   "${py[@]}" scripts/audit_gather_strips.py "$v/pred/full" "$R/pred/full" "$R/control/pred" "$R/grade" "$R/strips" $flag
 done
 ```
+
+## Crossed development results for direct losses
+
+Both coordinate heads trained for 18 epochs with 301,662 seam labels per epoch and produced 500 valid initial drawings. All solver outputs were valid. See [all six conditions](../reports/direct_control_500.csv) and their [paired comparisons](../reports/direct_control_paired_500.csv).
+
+| Coordinate loss | Projection | T2 | Strict T2 | Verified | Exact and verified | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Measured | Equal | 144 | 73 | 70 | 40 | .6943 | .6863 |
+| Measured | Measured | 148 | 84 | 82 | 52 | .6970 | .6868 |
+| Measured | Program | 152 | 92 | 89 | 59 | .6962 | .6887 |
+| Program | Equal | 143 | 71 | 67 | 38 | .6949 | .6857 |
+| Program | Measured | 146 | 81 | 79 | 50 | .6975 | .6889 |
+| Program | Program | 156 | 90 | 87 | 58 | .6968 | .6918 |
+
+**Source of coordinate supervision.** At fixed program projection, replacing measured with declared training targets gained one verification and lost three. With equality or measured projection, the replacement gained none and lost three. The difference between the two coordinate heads is small and gives no evidence that program labels improve vertex prediction over this measured control.
+
+**Source of predicted operations.** At fixed program-trained coordinates, program projection gained 21 and lost one against equality (+4.0 percentage points, 95% design bootstrap interval 2.4 to 5.8). Against measured projection, it gained ten and lost two (+1.6 points, 0.4 to 3.0). At fixed measured coordinates, program projection gained nine and lost two against measured projection (+1.4 points, 0.2 to 2.8). These two comparisons reuse the same actions and predicted operations. The reported intervals are exploratory and unadjusted.
+
+**Combined systems.** Program training and projection together gained ten verifications and lost five against measured training and projection (+1.0 point, −0.4 to 2.6). The T2 difference was +1.6 points (−0.6 to 3.8). Mean differences were −0.00021 in IoU and +0.00498 in stitch F1. The two intervals include zero. All six combinations verified just two designs in the 111 unseen cases, with no exact graph verified. The three projections do not change the generated graph.
