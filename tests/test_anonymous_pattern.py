@@ -24,7 +24,12 @@ def specimen():
         {
             "name": n,
             "verts": [[0, 0], [30, 0], [30, 40], [0, 40]],
-            "edges": [["line"], ["quad", [1, -2]], ["arc", 2], ["cubic", [-1, 0], [1, 0]]],
+            "edges": [
+                ["line"],
+                ["quad", [1, -2]],
+                ["arc", 2],
+                ["cubic", [-1, 0], [1, 0]],
+            ],
             "place": [0, 0, 0, 0, 0, 0],
         }
         for n in names
@@ -81,3 +86,93 @@ def test_non_stack_closing_order():
         kind, side, v = decode_rule(s)
         assert side == (cls - 1) % 2 and kind == ("gather" if cls >= 3 else "ease")
         assert v == pytest.approx(1.2 if cls >= 3 else 0.2)
+
+
+def test_shape_and_target_provenance_are_separate():
+    from prepare_anonymous import convert
+
+    o = specimen()
+    g = {k: v for k, v in o.items() if k != "relations"}
+    geo = convert(g, "geometry")
+    program = convert(o, "program")
+    np.testing.assert_array_equal(geo[0], program[0])
+    np.testing.assert_array_equal(geo[1], program[1])
+    assert not np.array_equal(geo[2], program[2])
+    with pytest.raises(ValueError):
+        convert(o, "geometry")
+    with pytest.raises(ValueError):
+        convert(g, "program")
+
+
+def test_action_mask_matches_compiler():
+    pytest.importorskip("torch")
+    from anonymous_model import legal
+    from anonymous_pattern import VOCAB, advance
+
+    for state in ((0, 0, 0, 0), (0, 3, 1, 0), (1, 3, 0, 1), (0, 1, 128, 1)):
+        mask = legal(state)
+        for t in range(VOCAB):
+            if mask[t]:
+                advance(state, t)
+            else:
+                with pytest.raises(ValueError):
+                    advance(state, t)
+
+
+def test_backward_context_excludes_padding_and_forward_plan_is_causal():
+    torch = pytest.importorskip("torch")
+    from anonymous_model import Anonymous
+    from predict_anonymous import trajectory
+    from torch.nn.utils.rnn import pad_sequence
+
+    torch.set_num_threads(1)
+    net = Anonymous(5).eval()
+    image = torch.zeros(1, 5)
+    a = trajectory([OPEN, CLOSE, FREE, END])
+    b = trajectory([OPEN, CLOSE, FREE, FREE, NEXT, FREE, FREE, FREE, END])
+    with torch.no_grad():
+        one = net(image, a[None], torch.tensor([len(a)]))
+        two = net(
+            image.expand(2, -1),
+            pad_sequence([a, b], batch_first=True),
+            torch.tensor([len(a), len(b)]),
+        )
+    for x, y in zip(one, two, strict=True):
+        torch.testing.assert_close(x[0], y[0, : len(a)])
+    torch.testing.assert_close(two[0][0, :4], two[0][1, :4])
+
+
+def test_no_truncation_repair():
+    torch = pytest.importorskip("torch")
+    from anonymous_model import Anonymous
+    from anonymous_pattern import LIMIT
+
+    net = Anonymous(5).eval()
+    with torch.no_grad():
+        net.next_event.weight.zero_()
+        net.next_event.bias.zero_()
+        net.next_event.bias[END] = 10
+        net.next_event.bias[FREE] = 5
+    assert net.propose(torch.zeros(1, 5), False)[0]["status"] == "illegal"
+    r = net.propose(torch.zeros(1, 5), True)[0]
+    assert r["status"] == "limit" and r["actions"] == [FREE] * LIMIT
+
+
+def test_margin_and_orientation():
+    pytest.importorskip("torch")
+    from reserve_ease_margin import interior, proposal
+    from score_stitch_program import parse_output
+
+    from sewable.gen.stitch_program import compact
+
+    assert interior(0.01, 100) == 0
+    assert interior(0.1, 0) == 0
+    assert (1 + interior(0.09, 130)) * 133 == pytest.approx(1.09 * 130)
+    g, *_ = supervision(specimen())
+    p, _, _ = parse_output(compact(g), "geometry")
+    for side in (0, 1):
+        codes = [["ease", side, 0.2], ["gather", 0, 1.2]]
+        actual = proposal(g, codes)
+        receiving = p.edge(tuple(g["stitches"][0][1 - side])).length()
+        assert actual[0] == ["ease", side, interior(0.2, receiving)]
+        assert actual[1] == codes[1] and codes[0][2] == 0.2
