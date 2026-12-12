@@ -33,6 +33,13 @@ STEPS = (
 )
 
 
+def same_methods(training, evaluation):
+    # Drawings are keyed by method name. Preserve multiplicity when comparing inventories.
+    return len(set(training)) == len(training) and sorted(training) == sorted(
+        evaluation
+    )
+
+
 def sequence(exact, r):
     counts = [exact] + [
         exact * r[k]
@@ -103,7 +110,7 @@ def run(paired, refs, pred, out, first):
     files = sealed(pred, part)
     n = 8 if first else 500
     if (
-        TRAIN != METHODS
+        not same_methods(TRAIN, METHODS)
         or len(files) != n
         or (meta["small"] and not first)
         or meta["code"] != digest(Path(__file__).with_name("transfer_vertex.py"))

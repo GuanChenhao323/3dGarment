@@ -25,3 +25,13 @@ def test_rejected_design_contributes_zero():
         and t["exact_verified"] == 0
         for t in table
     )
+
+
+def test_method_keys_allow_permutations_but_reject_missing_or_duplicate_entries():
+    from grade_transfer_vertex import TRAIN, same_methods
+
+    assert same_methods(TRAIN, METHODS)
+    assert same_methods(METHODS[::-1], METHODS)
+    assert not same_methods(TRAIN[:-1], METHODS)
+    assert not same_methods((TRAIN[0], TRAIN[0], TRAIN[1]), METHODS)
+    assert not same_methods(("a", "a"), ("a", "a"))
