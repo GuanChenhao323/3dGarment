@@ -1,0 +1,16 @@
+kind,n,metric,program,measured,higher,lower,tied,p_ppm
+same,148,verified,42,42,0,0,148,1000000
+same,148,exact_verified,22,22,0,0,148,1000000
+same,148,cut_directed,42,42,0,0,148,1000000
+ratio,200,verified,15,12,5,2,193,453125
+ratio,200,exact_verified,15,12,5,2,193,453125
+ratio,200,cut_directed,15,12,5,2,193,453125
+direction,8,verified,0,0,0,0,8,1000000
+direction,8,exact_verified,0,0,0,0,8,1000000
+direction,8,cut_directed,0,0,0,0,8,1000000
+location,140,verified,1,0,1,0,139,1000000
+location,140,exact_verified,1,0,1,0,139,1000000
+location,140,cut_directed,1,0,1,0,139,1000000
+generation_rejected,4,verified,0,0,0,0,4,1000000
+generation_rejected,4,exact_verified,0,0,0,0,4,1000000
+generation_rejected,4,cut_directed,0,0,0,0,4,1000000
