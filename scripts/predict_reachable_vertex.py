@@ -79,7 +79,13 @@ def solve(d, codes):
         return {"status": "generation_rejected"}
     g = d["geometry"]
     p = parse_output(compact(g), "geometry")[0]
-    ops = sorted(expand(g, restrict(codes)), key=lambda s: pair(*s[1:3]))
+    active = restrict(codes)
+    # Match the original solver's canonical endpoint ordering for pure equality.
+    ops = (
+        sorted(expand(g, active), key=lambda s: pair(*s[1:3]))
+        if any(active)
+        else [["seam_equal", *k] for k in sorted(pair(s.a, s.b) for s in p.stitches)]
+    )
     return project({"program": ops}, p)["program"]
 
 
