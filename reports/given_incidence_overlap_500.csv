@@ -1,0 +1,3 @@
+support,n,strata,standard_n,ref_pass_ppm,image_exact_ppm,image_complete_ppm,image_directed_ppm,image_ceiling_ppm,given_complete_ppm,given_ceiling_ppm,given_transfer_ceiling_ppm,given_directed_ppm,given_transfer_ppm,given_declared_ppm,given_iou_ppm,given_f1_ppm
+seen,220,32,90,377652,213579,94866,40912,53368,345742,148495,84349,79184,67579,114478,693152,762375
+unseen,90,32,90,344444,22222,44444,0,0,233333,22222,0,0,0,11111,653720,708506
