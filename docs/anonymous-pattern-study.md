@@ -93,3 +93,36 @@ done
 ```
 
 The scoring pass independently reconstructs training support and validation keys. Rejected drawings and limit failures contribute zero. The eligible and changed columns count designs with at least one qualifying vote or at least one changed action, respectively. The paired differences use aligned votes minus the indicated control. All image indices, per-design records and network outputs remain on the server.
+
+## Independent solver outcomes on the serial drawings
+
+The [full development table](../reports/anonymous_solver_summary_500.csv) includes masked and unmasked decoding. We focus on the grammar-masked program generator. It returned 498 parsed drawings for 500 images. After independent transfer, 147 drawings had complete correspondence. This criterion uses the geometric matcher and differs from exact graph isomorphism. Two rejected generations remain in the denominator. Thirteen valid drawings lack any matched seam.
+
+| Model producing the geometry | Intervention | Independent T2 | T2 with complete correspondence | Stable directed pass | Mean IoU | Pairing F1 |
+|---|---|---:|---:|---:|---:|---:|
+| Program | Raw | 0 | 0 | 0 | 0.6787 | 0.6650 |
+| Program | Equality | 30 | 19 | 18 | 0.6780 | 0.6664 |
+| Program | Measured-length head | 24 | 17 | 12 | 0.6792 | 0.6686 |
+| Program | Program head | 36 | 25 | 24 | 0.6791 | 0.6671 |
+| Program | Reference declarations on matched seams | 31 | 25 | 26 | 0.6795 | 0.6589 |
+| Measured-length supervision | Equality | 39 | 25 | 25 | 0.6680 | 0.6584 |
+
+Stable directed pass requires complete transfer, passing directed residuals before and after rematching, unchanged correspondence and a passing T1 cut check. It does not itself require T2. Consult the [T2 source replay](../reports/t2_sources_serial_summary_500.csv) and [paired transitions](../reports/t2_sources_serial_paired_500.csv) for the intersection. The program's native T2 count of 39 becomes 38 after transfer, 36 after requiring evidence of a match, 25 after requiring complete correspondence and 24 after adding stability.
+
+On the same program geometry, [paired changes](../reports/anonymous_solver_contrasts_500.csv) in stable pass were seven gains and one loss, or +1.2 percentage points. The 95% paired bootstrap interval was +0.2 to +2.4 points. Only eight images were discordant. The two-sided exact binomial probability for seven versus one under equal chances is 0.0703. These are exploratory estimates on repeatedly examined development data. Across generators, the program result instead has nine gains and ten losses against equality on the measured-length model. The latter has auxiliary supervision and is not the formal plain comparator.
+
+Among 111 unseen structures, 109 program drawings parsed and five had complete correspondence. No intervention achieved a stable pass on this subset. Relative to equality the program repaired 131 and lost 177 passing matched seams here. The [rule audit](../reports/program_use_serial_500.csv) counts 1,897 unmatched non-equality predictions overall, including 897 on the unseen subset. Their correctness remains unidentified.
+
+### Precision audit
+
+The bytewise comparison of two equality projections stopped on differing endpoint order. We retained the original files and added a separate check. Only for wholly equal programs, when every archived outcome and every violating seam index agrees, do we count displacements of at most 1e-10 mm per coordinate as numerically unchanged. Thirteen designs qualified. Their maximum coordinate difference was 5.68434e-14 mm. This convention affects a binary use diagnostic only. All original scores, failed cases, tolerances and vertex arrays are preserved.
+
+```bash
+a="$OUT/anonymous/full"
+for flag in --first ""; do
+  python -B scripts/replay_t2_sources.py serial "$a/pred" "$a/score" "$a/replay" $flag
+  python -B scripts/audit_vertex_precision.py serial "$a/pred" "$a/score" "$a/precision$flag" $flag
+done
+```
+
+See the [fragment study](anonymous-fragments.md) for an attempt to produce new structures and an independent test of local backtracking.
