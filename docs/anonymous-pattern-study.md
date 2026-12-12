@@ -57,3 +57,20 @@ done
 ```
 
 Width one must reproduce the archived masked actions on the first eight inputs. At each step we retain eight prefixes with the largest cumulative log probabilities under the original network distribution. Illegal actions cannot enter the beam. Terminated prefixes persist without further cost and can be displaced by higher-scoring prefixes. Unfinished candidates at step 320 are discarded. We compare the highest cumulative score with the largest mean log probability per event within the same final set. The any column uses the reference to check each metric independently across candidates. It is a diagnostic upper bound for this beam. It cannot serve as an image-only model or establish cut quality. The greedy decoder is a separate run and may be absent from that final set.
+
+## Prefix and image checks
+
+```bash
+d="$OUT/anonymous/full"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--first); fi
+  python -B scripts/audit_anonymous_prefix.py "$PAIR" "$FEATURES" "$d/data" "$d/fit" "$d/pred" "$d/prefix/$part" "${opt[@]}"
+done
+```
+
+Use the 500 development images, with the first eight as a replay check. The shifted control gives design i the image at i−1 modulo 500. Both evaluations provide the correct previous actions, panel index, edge index and open-seam count. The legal greedy decisions with the aligned image must reproduce each saved trajectory through the first reference disagreement. A step in the prefix has its entire history and next action in one training example. The branch is the first action that breaks that support. The suffix contains all subsequent actions. Negative log probabilities in the event table are means per token in millionths of a natural log unit after masking. Rows overlap across event partitions.
+
+A ring discards geometry, starts at the least cyclic rotation and records free edges, self-seam offsets, stitch flips and repeated neighbour identity within a panel. It omits the neighbour's edge index. Every ring can be present separately even if no training garment instantiates the target pairing or relative phase. A complete component retains both directed successor and stitch involution. Encoding disagreement is sensitive to order, so structural success is assessed separately.
+
+Of 111 designs with novel exact cyclic keys, 104 have support for every individual ring. Only three have support for every complete component. The geometry and program models first disagree within a supported prefix on 107 and 108 of these designs, respectively. With the correct history, the program model misses 60 of 111 first unsupported decisions. It misses 1,011 of 12,906 events overall with aligned images and 2,431 after shifting images. The gap establishes image dependence under teacher forcing. It does not measure free-running recovery. See the [design counts](../reports/anonymous_prefix_500.csv) and [event counts](../reports/anonymous_prefix_events_500.csv).
