@@ -180,7 +180,7 @@ def evaluate(table, obj):
     return stats
 
 
-def run(paired, out):
+def run(paired, out, *, evaluator=evaluate, implementation=__file__):
     cfg = read(paired / "paired.json")
     paths = {s: paired / ("program." + s + ".jsonl") for s in ("train", "val")}
     for s, path in paths.items():
@@ -192,6 +192,7 @@ def run(paired, out):
         out / "protocol.json",
         {
             "script": digest(Path(__file__)),
+            "predictor": digest(Path(implementation)),
             "inputs": digest(paired / "paired.json"),
             "support": None if cfg["smoke"] else digest(support),
             "neighbors": K,
@@ -225,7 +226,7 @@ def run(paired, out):
     for i, (obj, row) in enumerate(zip(source("val"), labels, strict=True), 1):
         if i != int(row["rank"]):
             raise ValueError("Wrong support order")
-        groups = evaluate(table, obj)
+        groups = evaluator(table, obj)
         for name in ("all", "seam_equal", "ease", "gather"):
             results.append(
                 {
