@@ -86,3 +86,26 @@ class Correspondence(unittest.TestCase):
         self.assertEqual(row["first_difference"], "sewn_edge_order")
         self.assertTrue(row["same_adjacency"])
         self.assertFalse(row["same_order"])
+
+    def test_reverse_gather_is_retained_in_directed_score(self):
+        from audit_directed_seams import measure
+
+        from sewable.check import check_pattern
+
+        g = panels()
+        for v in g["panels"][0]["verts"]:
+            v[0] *= 1.25
+        ops = [
+            ["gather", ["b", 0], ["a", 0], 1.25],
+            ["seam_equal", ["b", 1], ["a", 1]],
+            ["gather", ["a", 2], ["b", 2], 1.25],
+        ]
+        p, graph, _ = text_to_pattern(
+            compact({**g, "constraints": ops}), provenance="harvested"
+        )
+        row = measure(p, ops, check_pattern(p, graph).to_json())
+        self.assertEqual(row["n"], 3)
+        self.assertEqual(row["legacy_fail"], 0)
+        self.assertEqual(row["directed_only"], 1)
+        self.assertEqual(row["gather_over"], 1)
+        self.assertEqual(row["reversed_over"], 1)
