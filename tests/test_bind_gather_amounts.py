@@ -76,3 +76,22 @@ def test_unchanged_denominators_and_independent_violations():
     ]:
         with pytest.raises(ValueError):
             check({**ref, **bad}, ref, base, top)
+
+
+def test_error_partition_and_compressed_trace():
+    from attribute_bound_amounts import classify, failed
+
+    op = ops()[0]
+    rev = [op[0], op[2], op[1], op[3]]
+    eq = ["seam_equal", *op[1:3]]
+    ease = ["ease", *op[1:]]
+    assert [classify(t, op) for t in (op, rev, eq, ease)] == [
+        "oriented",
+        "reverse",
+        "false_equal",
+        "false_ease",
+    ]
+    assert classify(op, eq) == "missed" and classify(ease, eq) == "other"
+    assert failed({"a": {"bad": [1, 2]}, "b": {"same_as": "a"}}, "b") == {1, 2}
+    with pytest.raises(ValueError):
+        failed({"a": {"same_as": "a"}}, "a")
