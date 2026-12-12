@@ -171,7 +171,7 @@ def run(serial, grade, pred, score, bounded, out, first):
                         oracle,
                         ops,
                         blocks,
-                        lambda op: any(
+                        lambda op, p=p: any(
                             isinstance(p.edge(tuple(k)), Arc) for k in op[1:3]
                         ),
                     )
