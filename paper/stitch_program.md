@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Working manuscript, 12 December 2026. The quantitative results below audit archived image generations. The paired generator experiment is pending.*
+*Working manuscript, 13 December 2026. The results below use development images. The reserved 2,000-design paired experiment is pending.*
 
 ## Research question
 
@@ -603,3 +603,17 @@ Of the 670 nonmodal gathers left outside tolerance, [241 fail an optimistic indi
 We kept the generated panel and stitch structure fixed while predicting the number of consecutive free edges. At the same budget of eight alternatives, conditioning on preceding counts increased [exact graph recall](../reports/joint_run_pool_500.csv) from 156 to 187 of 500 designs. Rank-one accuracy changed from 129 to 130. None of the eight reachable failures on unseen structures were recovered. Selecting by training frequency yielded 131 exact graphs and [60 verified designs](../reports/joint_run_seam_summary_500.csv) with learned program ratios.
 
 A privileged selector could replace 58 incorrect originals with exact graphs. Under the most favorable graph correspondence and reference declarations, [only 31 of these 58](../reports/joint_run_alignment_summary_500.csv) admitted a simultaneous solution within our 10 mm deformation family. Twenty-five failed even when each seam could choose lengths independently. The next generator comparison should test whether the initial geometry admits the intended lengths before attributing failures to the relation predictor.
+
+### Amount prediction and simultaneous feasibility
+
+We separate identifying a stitch from choosing its construction parameters. For example, [Learning Sewing Patterns via Latent Flow Matching of Implicit Fields](https://arxiv.org/html/2601.17740v1) learns pairwise stitch compatibility and subdivides edges to flatten many-to-many assignments in Section 3.3. Our diagnostic keeps the generated pairing intact and intervenes on the directed gather magnitude.
+
+With privileged reference magnitudes replacing only correctly directed predicted gathers, [verified designs](../reports/substitute_amount_summary_500.csv) increased from 58 to 64 on the program head and from 54 to 63 on the measured head. All gains were on seen structures. For the 311 nonmodal violations discussed above, the program intervention fixed 176. Four additional gathers regressed. The remaining 139 violations were spread across 59 drawings.
+
+Preserving all satisfied predicted and matched reference operations, [124 of these violations](../reports/substitute_amount_conflicts_500.csv) could be brought within tolerance individually. The [maximum total across simultaneous solutions](../reports/substitute_amount_maximum_500.csv) was 102, with witnesses for 100 that introduced no new cutting defects. The bounds condition on the chosen correspondence, substituted amounts and deformation family. They demonstrate how testing seams in isolation overestimates what can be repaired on a closed drawing.
+
+### Predicting amounts for a bounded drawing
+
+We fit a [distribution over 129 log-spaced ratios](../docs/gather-distribution.md) using the donor and receiver features. Two decoders use identical distributions. One takes the median. The other chooses the ratio with the largest predicted probability of satisfying the 3 mm tolerance assuming an unchanged receiver and exact projection. Among 690 correctly directed matched gathers, the second rule increased the number within this estimated tolerance from 215 to 227. After joint projection, the order reversed, with 189 passing for the median and 181 for the tolerance rule.
+
+Across all 872 matched reference gathers, the median [recovered 47 and lost 23](../reports/gather_distribution_seams_500.csv) relative to the original program predictor. The change in [verified designs](../reports/gather_distribution_contrasts_500.csv) was just two gains and no losses (58 to 60 out of 500). Rematched stitch F1 fell by 0.00327 (95% design bootstrap interval −0.00649 to −0.00023). Neither decoder verified a design on the unseen structures. We find no clear whole-design advantage from this additional prediction head.

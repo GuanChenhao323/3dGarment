@@ -1,0 +1,13 @@
+kind,method,n,matched,within,solved,log_ppm
+gather,program,500,690,182,166,99469
+gather,modal_program,500,690,128,139,285049
+gather,median,500,690,215,189,95357
+gather,band,500,690,227,181,112036
+mode,program,500,111,96,89,6236
+mode,modal_program,500,111,111,102,0
+mode,median,500,111,111,101,0
+mode,band,500,111,111,96,10522
+other,program,500,579,86,77,117342
+other,modal_program,500,579,17,37,339695
+other,median,500,579,104,88,113638
+other,band,500,579,116,85,131497
