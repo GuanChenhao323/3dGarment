@@ -145,3 +145,34 @@ python -B scripts/audit_bridge_connectivity.py "$BRIDGE" "$B/score" "$B/addresse
 ```
 
 The address flags may overlap. A duplicate means that the response named the same unordered pair twice. Reuse means the input geometry assigned one edge to multiple stitches. These are distinct errors. The shared rejection sensitivity table counts each design with edge reuse as failed in every arm. Its input counts (including matched and complete) still describe the original pre-check geometry. Only eligibility, pass outcomes, geometry scores and executed checks change. All official archived results are retained.
+
+## How much can local subdivision or partner choice recover?
+
+For the archived bridge, run the following after the address and reuse audit. This is a structural upper bound within a restricted family of splits. The number of sub-edges is exactly the original endpoint multiplicity. We retain every link, flip and unstitched edge and enumerate local orders after checking counts. We do not change the original evaluations.
+
+```bash
+python -B scripts/audit_bridge_subdivision.py "$BRIDGE" "$B/score" "$B/connectivity" "$ARCHIVE_REF" "$B/subdivision"
+```
+
+For the 500 validation images, retain the full study variables and the original coupled output z. The intervention replaces the panel names, then also the number of edges, then also the boundary positions used in seams. The prior control takes the last condition and replaces image scores by training frequency. For the new pairing method, let M be the number of training examples with both endpoint masks and H the number that also contain the proposed named pair and flip. Its score before the original normalization is (H + 8p)/(M + 8), where p is the original predicted probability. The decoder still enforces exactly one partner per active position. Only the image-only rerun enters drawing.
+
+```bash
+v="$OUT/inventory"
+y="$OUT/conditioned"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/diagnose_image_inventory.py "$PAIR" "$f" "$g" "$a" "$v" "${opt[@]}"
+  python -B scripts/condition_image_pairs.py "$PAIR" "$f" "$g" "$v" "$v/conditional" "${opt[@]}"
+done
+python -B scripts/decode_conditioned_graphs.py "$f" "$g" "$y/graphs"
+python -B scripts/draw_image_incidence.py "$PAIR" "$FEATURES" "$f" "$y/graphs" "$y/draw"
+python -B scripts/infer_incidence_rules.py "$FEATURES" "$f" "$y/graphs" "$y/draw" "$VISUAL" "$y/rules"
+python -B scripts/reuse_unchanged_drawings.py "$d" "$r" "$s" "$z/panels" "$z/score" "$z/shape" "$y" initial
+python -B scripts/couple_image_drawings.py "$PAIR" "$FEATURES" "$f" "$y/graphs" "$y/draw" "$y/rules" "$y/panels" --pilot
+python -B scripts/couple_image_drawings.py "$PAIR" "$FEATURES" "$f" "$y/graphs" "$y/draw" "$y/rules" "$y/panels"
+python -B scripts/score_incidence_rules.py "$PAIR" "$REF" "$y/draw" "$y/rules" "$y/old"
+bash scripts/finish_conditioned_images.sh "$(command -v python)" "$PAIR" "$REF" "$f" "$y" "$d" "$r" "$s" "$z"
+```
+
+Use directories on the same home filesystem. Unchanged immutable derived cases use hard links. The comparison checks both proposals and the full drawing before sharing results. In the second stage the saved input digests must also agree. Keep the two studies' checkpoints immutable.

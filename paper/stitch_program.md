@@ -348,3 +348,23 @@ At the same coupled drawing budget, program supervision gained 30 T2 passes and 
 ### Why archived programs were rejected
 
 In the separate archived study, 46 of the 59 rejected responses inherited repeated use of an edge in the input stitch list. Among the remaining 13, twelve had the wrong number of relations and an address discrepancy, and one failed JSON parsing. The [address audit](../reports/bridge_addresses_453.csv) and [collision breakdown](../reports/bridge_connectivity_453.csv) distinguish pair identity from edge reuse. A shared rejection rule for all arms retained the 453 inputs and left every T2 count unchanged. With this additional check the predicted-minus-equality IoU difference narrowed from −.0886 to −.0155 and F1 from −.0596 to −.0077. This [sensitivity analysis](../reports/bridge_gate_453.csv) and its [paired intervals](../reports/bridge_gate_contrasts_453.csv) isolate an evaluation asymmetry. The original archived scores remain unchanged.
+
+### Does the improvement survive a new correspondence?
+
+We reconstructed and rematched 3,000 solved outputs across the six conditions. All 340 complete directed successes across conditions kept their original ordered reference edge pairs, passed the newly transferred declarations and passed the cut checks. For coupled program supervision, all 74 successes survived. Other outputs did change correspondence. Across all 500 program-conditioned joint drawings, 7,800 of the original 8,907 matched seams retained their reference, 650 lost a match and 457 switched reference or orientation. Another 640 acquired a match. Counting matches alone would hide most of these changes.
+
+| Coupled method | Stable complete passes | IoU | Stitch F1 | Chamfer (mm) |
+|---|---:|---:|---:|---:|
+| Equality | 63 | .6751 | .6694 | 22.10 |
+| Geometry supervision | 54 | .6845 | .6708 | 21.45 |
+| Program supervision | 74 | .6845 | .6706 | 21.47 |
+
+Relative to coupled equality, program supervision gained .00936 IoU (95% paired interval .00696 to .01183) and .00120 stitch F1 (−.00854 to .01076). Relative to geometry supervision, the intervals for both included zero. The [rematched scores](../reports/coupled_image_shapes_500.csv) and [paired contrasts](../reports/coupled_image_shape_contrasts_500.csv) support the complete-pass comparison for the sampled development population. The two stable successes on unseen structures provide little evidence of generalization.
+
+### Where the image model loses structure
+
+We examined whether a repeated edge in an archived stitch list could stand for a longer edge joined to several shorter ones. [Cao et al., Section 3.3](https://arxiv.org/pdf/2601.17740) use fractional subdivision to turn multi-edge matches into pairwise seams. We tested a restricted combinatorial condition. Split each endpoint into as many consecutive segments as there are incident stitches, retaining all links, flips and free edges. Only three of 46 archived cases could match the reference seam count and multiset of panel edge counts. Across their 24 possible local orders, none matched the reference cyclic structure. This [bound](../reports/bridge_subdivision_46.csv) leaves open methods that also revise links or panel segmentation.
+
+In the separate image study, the training vocabulary contained every required local factor under its original name for 107 of 111 unseen designs. The decoder recovered only three complete cyclic structures. Supplying the correct panel names raised this to four. Supplying the edge counts as well raised it to nine. Supplying the complete set of active boundary positions raised it to 13. One unsolved design remained in the denominator. The [interventions](../reports/image_inventory_500.csv) isolate a substantial remaining partner-selection problem.
+
+We therefore estimated candidate pair probabilities conditional on the active boundary positions of the two panels. We combined counts from training with the original image probability, giving it the weight of eight observations. Keeping the image-predicted positions fixed, reranking recovered 154 of 500 structures compared with 135 previously (25 gains and six losses). All changes in exact recovery occurred on seen structures. Among unseen designs the number of correct named pairs decreased from 2,869 to 2,843. With correct positions supplied, the same reranking increased exact recovery from 200 to 394 overall and from 13 to 54 on unseen structures. These [paired counts](../reports/conditional_pairs_500.csv) motivate testing joint selection of boundary positions and partner links. Exact structure recovery alone cannot establish the quality of the final sewn design.
