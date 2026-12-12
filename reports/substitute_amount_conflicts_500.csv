@@ -1,0 +1,13 @@
+kind,scope,policy,n,targets,closed,backtracked,full,inside,clean,covered
+mode,single,predicted,8,8,0,2,2,8,8,8
+mode,single,reference,8,8,0,2,2,8,8,8
+mode,single,both,8,8,0,2,2,8,8,8
+mode,all,predicted,6,8,0,1,1,6,6,8
+mode,all,reference,6,8,0,1,1,6,6,8
+mode,all,both,6,8,0,1,1,6,6,8
+other,single,predicted,139,139,3,19,5,124,124,124
+other,single,reference,139,139,3,19,5,125,125,125
+other,single,both,139,139,3,19,5,124,124,124
+other,all,predicted,59,139,3,5,1,30,29,41
+other,all,reference,59,139,3,5,1,31,30,42
+other,all,both,59,139,3,5,1,30,29,41
