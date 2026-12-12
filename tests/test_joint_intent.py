@@ -106,3 +106,88 @@ def test_conditional_mass_and_shared_gradient():
             torch.isfinite(layer.weight.grad).all()
             and layer.weight.grad.abs().sum() > 0
         )
+
+
+def test_discordance_distinguishes_direction_from_amount():
+    from audit_joint_disagreements import classify
+
+    gather = ["gather", A, B, 1.3]
+    assert classify(gather, ["gather", A, B, 1.2]) == "aligned_gather"
+    assert classify(gather, ["gather", B, A, 1.3]) == "reversed_gather"
+    assert classify(["seam_equal", A, B], gather) == "false_gather"
+    assert classify(gather, ["ease", A, B, 0.1]) == "missed_gather"
+
+
+def test_ease_intersection_preserves_the_original_program():
+    pytest.importorskip("torch")
+    from tighten_predicted_ease import action
+
+    ease = ["ease", 1, 0.12]
+    gather = ["gather", 0, 1.2]
+    codes = [0, ease, gather]
+    assert action(codes) == ("tightened", [0, 0, gather])
+    assert codes == [0, ["ease", 1, 0.12], ["gather", 0, 1.2]]
+    assert action([0, ease]) == ("equal", [0, 0])
+    assert action([0, gather]) == ("visual_program", [0, gather])
+
+
+def test_two_correct_counts_can_hide_swaps():
+    from compare_joint_structures import CONDITIONS, compare
+
+    scores = {}
+    for a, v in CONDITIONS:
+        scores[a, v] = [
+            {
+                "rank": i,
+                "unseen": 0,
+                "valid": 1,
+                "search_failed": 0,
+                "supported": 1,
+                "pred": 1,
+                "target": 1,
+                "tp": 1,
+                "novel": 0,
+                "roster": 1,
+                "panels": 1,
+                "runs": 1,
+                "exact": int((a == "geometry") == (i == 1)),
+            }
+            for i in (1, 2)
+        ]
+    _, effects = compare(scores)
+    row = next(
+        r
+        for r in effects
+        if r["support"] == "total"
+        and r["control"] == "geometry"
+        and r["arm"] == "program"
+        and r["metric"] == "exact"
+    )
+    assert (row["higher"], row["lower"], row["ppm"]) == (1, 1, 0)
+    scores["program", "rerank"][0]["rank"] = 2
+    with pytest.raises(ValueError):
+        compare(scores)
+
+
+def test_failed_arm_and_equal_control_are_distinct():
+    pytest.importorskip("torch")
+    from grade_joint_intent import extract, summarize
+
+    g = extract({"outcome": "empty"})
+    p = extract({"outcome": "empty"})
+    p["coupled_visual_program"].update(valid=1, failed=0, t2=1)
+    table = [{"rank": 1, "geometry": g, "program": p, "unseen": 1}]
+    totals, effects = summarize(table)
+    assert all(r["valid"] + r["failed"] == 1 for r in totals)
+    main = next(
+        r
+        for r in effects
+        if r["support"] == "total"
+        and r["method"] == "coupled_visual_program"
+        and r["control"] == "geometry"
+        and r["baseline"] == "raw"
+        and r["metric"] == "t2"
+    )
+    assert main["higher"] == 1
+    with pytest.raises(ValueError):
+        summarize(table + table)
