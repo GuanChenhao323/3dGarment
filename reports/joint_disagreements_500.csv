@@ -1,0 +1,5 @@
+metric,winner,n,complete,unseen,contains_gather,contains_ease,loser_cut,loser_over,only_loser_bad,only_winner_bad,no_only_loser_bad,plain_seams,plain_designs,false_gather_seams,false_gather_designs,false_ease_seams,false_ease_designs,missed_ease_seams,missed_ease_designs,missed_gather_seams,missed_gather_designs,reversed_ease_seams,reversed_ease_designs,reversed_gather_seams,reversed_gather_designs,aligned_ease_seams,aligned_ease_designs,aligned_gather_seams,aligned_gather_designs
+stable_cut,visual_program,18,18,0,18,3,0,36,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36,18
+stable_cut,equal,10,10,0,0,10,0,16,16,0,0,2,1,0,0,1,1,1,1,0,0,2,1,0,0,10,6,0,0
+t2,visual_program,25,20,1,25,5,0,50,50,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50,25
+t2,equal,25,8,5,0,17,1,19,19,0,14,3,2,2,1,3,3,2,2,0,0,2,1,0,0,7,3,0,0
