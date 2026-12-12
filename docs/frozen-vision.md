@@ -125,3 +125,24 @@ for flag in --first ""; do
   python -B scripts/compare_serial_vision.py "$CELL_PRED" "$CELL_SCORE" "$root/projected/full/pred" "$root/projected/full/score" "$root/paired_vision" $flag
 done
 ```
+
+## Pure geometry control under the local solver
+
+The additional [pure geometry model](../reports/projected_plain_500.csv) trains without a relation loss. Train and predict as in the [transfer study](reachable-vertex.md#transfer-to-projected-image-features). The plain model produces 498 valid drawings and two action-limit failures. The program-supervised generator produces 495 valid drawings. All 500 contribute to each rate. For the plain drawings the learned cross-policy outputs come from replaying the generated action paths through separately supervised networks. Only raw and equality projection on the plain model avoid any learned operation readout.
+
+| Drawing | Policy | Complete | Independent T2 | Strict T2 | Stable and cuttable | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Plain | Raw | 172 | 0 | 0 | 0 | .7191 | .6938 |
+| Plain | Equal | 172 | 46 | 32 | 30 | .7182 | .6914 |
+| Plain | Program | 172 | 52 | 37 | 34 | .7192 | .6929 |
+| Program | Raw | 176 | 0 | 0 | 0 | .7121 | .6936 |
+| Program | Equal | 176 | 40 | 30 | 28 | .7108 | .6986 |
+| Program | Program | 176 | 41 | 33 | 30 | .7118 | .6968 |
+
+The [paired differences](../reports/projected_plain_paired_500.csv) give 41 T2 gains and zero losses for the program system against raw plain generation. Against plain generation with equal projection there are 11 gains and 16 losses (−1.0 percentage point, 95% interval −3.0 to 1.0). Stable and cuttable results gain nine and lose nine. This check requires complete coverage, directed tolerances, passing cut geometry and unchanged correspondence. Verification additionally requires T2. A positive comparison with untouched geometry is insufficient to attribute a gain to learned rules.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/score_serial_plain.py "$PAIR" "$REF" "$root/projected/full/pred" "$root/projected/full/score" "$Q/full/plain_pred" "$Q/full/plain_score" $flag
+done
+```
