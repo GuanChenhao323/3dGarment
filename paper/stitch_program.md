@@ -92,3 +92,36 @@ A triangle pair can touch along an intended seam. We therefore also counted inte
 The source pattern identified a strapless design with attachment labels unavailable in the generated representation. As a diagnostic we selected the free edges whose mean initial height exceeded the midpoint of each garment's vertical range. For each of the 50 selected vertices we recorded the height at frame 39 and prevented subsequent downward displacement below that level. This intervention uses knowledge of the garment class. It cannot establish performance under automatic placement.
 
 With continuous support, the reference ended at frame 239 with zero nonadjacent intersecting pairs and a mean seam gap of 1.878 mm. Releasing the same support at frame 120 led to a fall, 139 such pairs and a smaller gap of 0.095 mm. Under continuous support the raw, equalized and predicted variants ended with 62, 75 and 73 pairs respectively. All three showed nonadjacent intersections in every one of the last 30 frames. In this example the predicted repair improved the two-dimensional T2 status from failure to warning without improving this three-dimensional outcome.
+
+## Structural coverage relative to training
+
+[PatternGSL](https://lagrangeli.github.io/PatternGSL/) predicts panel geometry and stitch topology from one image. [GarmentImage](https://arxiv.org/abs/2505.02592) investigates generalization across topologies through a raster representation. We ask whether a generator recovers the particular structure requested by a held-out design and whether that structure satisfies independent seam declarations. Producing a graph absent from training is insufficient evidence for recovering the intended design.
+
+### Three nested comparisons
+
+We index only the geometry arm's training targets for each experiment. First, a simple undirected panel graph retains isolated panels and one link per pair of distinct panels that share stitches. It ignores self-seams and repeated links. Second, we retain oriented panel boundaries, sewn edge pairs and stitch flips, collapsing each consecutive run of unsewn edges into one segment. Third, the exact incidence test retains every such segment. In this section “exact” describes the oriented combinatorial structure. It does not require identical coordinates or curve types.
+
+We compute exact isomorphism on simple panel graphs. For the other two tests, a boundary edge has a directed successor and at most one stitched partner. Within each connected component, a chosen root determines a unique traversal by visiting the successor before the partner. We record the transition table including flips, minimize it over roots of a least-frequent invariant colour, then sort the component tables. Any isomorphism preserves the candidate root set and its tables. Conversely, equal tables give a bijection preserving both transitions. Reused seam endpoints in generations fail both ordered tests. Across all 451 independently gradable archive cases the exact comparison agreed with the separate directed graph isomorphism check.
+
+### Archived geometry generator
+
+The archived 4B geometry generator used 9,420 training records from 6,700 designs. These contained 538 simple panel graphs, 1,655 structures after merging unsewn runs, and 2,604 exact structures. Each input belongs to one row below according to the first level at which its target is absent from training. We retain the rejected output and the input lacking an independent grading reference. Structural recovery can be measured from the original target for the latter, but it receives zero for T2 and the joint endpoint. Joint success requires exact structure, full independent seam correspondence and T2 success.
+
+| Target support in training | Inputs | Panel graph recovered | Merged-run structure recovered | Exact structure recovered | T2 passes | Joint successes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Panel graph absent | 15 | 1 | 0 | 0 | 0 | 0 |
+| Panel graph seen, merged-run structure absent | 28 | 8 | 2 | 0 | 0 | 0 |
+| Only exact structure absent | 49 | 28 | 14 | 3 | 3 | 0 |
+| Exact structure seen | 361 | 283 | 255 | 173 | 97 | 54 |
+
+Of the 15 designs with unseen panel connectivity, 14 elicited a generated panel graph outside the training inventory, but only one recovered the target connectivity. For the 92 designs lacking an exact training match, only three recovered the exact structure. None met all three criteria. With the correspondence fixed, just one of these three also has a complete seam match. This caps the joint endpoint at 1/92 for any coordinate-only adjustment of these generations, compared to 125/361 for seen structures. Comparing predicted and equal-length repairs on the same geometry therefore cannot establish a gain in structural coverage.
+
+The sole eligible unseen example (rank 308) had 29 equal-length and two ease declarations. One equal-length seam missed its target by 3.65 mm. Both the all-equal rule and the privileged declarations repaired it under the same 10 mm per-vertex movement budget. The former used the full budget and reduced panel IoU from 0.89586 to 0.87953. The latter moved at most 0.659 mm and yielded IoU 0.89586. This selected case illustrates a possible cost of imposing unnecessary equalities. It provides no evidence that a learned predictor recovers the correct rules.
+
+The 92 inputs had median panel and stitch counts of 14 and 40, compared with 6 and 24 for the other 361. As an exploratory sensitivity analysis we compared strata with identical target panel and stitch counts that contained both groups. These 29 strata cover 43 of 92 unseen and 122 of 361 seen designs. Weighting both groups by the unseen design frequencies within this overlap, exact recovery was 2.3% versus 28.7%, while T2 was 4.7% versus 6.1%. Adding camera view left 27 unseen designs and reversed the T2 contrast. Further matching total boundary edge count left just five per group. These comparisons do not isolate a causal effect of novelty.
+
+### Paired image study
+
+The 10,000 paired training designs comprise 868 panel graphs, 2,276 merged-run structures and 3,533 exact structures. Of 500 validation designs, 14 lack a training match in panel connectivity, 49 first differ in merged-run structure, 48 first differ in exact structure and 389 have a complete structural match. The groups were assigned before paired model decoding. All are drawn from the same procedural source. They measure recombination relative to this training set and do not establish coverage outside the component library.
+
+Run `python scripts/summarize_stitch_novelty.py reports` to reproduce the count comparisons. The server-side index is built by `scripts/audit_stitch_novelty.py`. After both arms have been independently graded, `scripts/score_stitch_support.py` stratifies their existing scores, checks the denominator and verifies that successful solver calls preserve the stitch list and boundary indexing.
