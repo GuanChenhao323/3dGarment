@@ -67,3 +67,21 @@ The programs keep the generated action paths, operation predictions, vertex coor
 ## First eight full-model drawings
 
 The [implementation check](../reports/stitch_vertex_8.csv) contains 138 original matched operations. The prefix, local, paired, measured and program arms leave 96, 101, 91, 92 and 92 fixed-address violations. Relative to the prefix, the program arm repairs 21 and introduces 17. After rematching it has 88 violations on 135 matched operations. Only four of its eight designs retain the entire prefix correspondence. The two scores therefore answer different questions.
+
+## What changed on the development set?
+
+All five arms generated 500 parseable drawings. The [raw summary](../reports/stitch_vertex_500.csv) separates the two measurements. The first three error columns use the original 8,602 matched declarations. Gains and losses are counted relative to the prefix drawing. The final column uses a fresh assignment.
+
+| Arm | Fixed violations | Repaired | Introduced | Complete | Cut failures | IoU | F1 | Rematched violations / matched |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Prefix | 6,261 | 0 | 0 | 142 | 93 | 0.6944 | 0.6811 | 6,261 / 8,602 |
+| Local | 6,117 | 799 | 655 | 150 | 78 | 0.6991 | 0.6844 | 6,189 / 8,672 |
+| Paired | 5,640 | 1,414 | 793 | 153 | 80 | 0.6994 | 0.6905 | 5,772 / 8,748 |
+| Measured | 5,568 | 1,460 | 767 | 152 | 88 | 0.6999 | 0.6844 | 5,621 / 8,663 |
+| Program | 5,553 | 1,477 | 769 | 154 | 83 | 0.6998 | 0.6896 | 5,653 / 8,735 |
+
+The clearest isolated change is access to the opposite geometry. With [paired resampling](../reports/stitch_vertex_paired_500.csv), the paired decoder reduces fixed-address violations by 0.954 per design relative to local geometry (95% interval 0.780 to 1.132). The corresponding differences in IoU, F1 and complete correspondence have intervals containing zero.
+
+Relative to the prefix, program conditioning gains 15 complete drawings and loses three, a gain of 2.4 percentage points (0.8 to 4.2). Its IoU rises by 0.0054 and F1 by 0.0084. Relative to the paired decoder, it removes 0.174 additional fixed-address violations per design (0.002 to 0.350). This small exploratory effect depends on the comparison. Relative to measured supervision the reduction is only 0.030 (−0.118 to 0.180). After independent rematching the program arm has 32 more violations and 72 more matched references than measured supervision. We cannot attribute a reliable advantage to the source of operation labels.
+
+Among the 111 unseen designs, the prefix has four complete drawings and each new decoder has five. All five arms have zero clean drawings across the entire development cohort. The next comparison must test whether improvements survive explicit projection and rematching.
