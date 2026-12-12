@@ -1,0 +1,13 @@
+support,n,mode,candidates,within_limit,count,ordered,unordered,novel_target,ordered_novel,recoverable,covered_recoverable
+total,500,greedy,500,500,319,141,145,93,0,212,85
+total,500,joint_mode,500,500,317,141,146,93,0,212,87
+total,500,top_count,4000,4000,319,258,264,93,4,212,143
+total,500,multi_count,32000,32000,493,351,364,93,12,212,181
+seen,389,greedy,389,389,281,140,143,5,0,198,85
+seen,389,joint_mode,389,389,277,139,141,5,0,198,87
+seen,389,top_count,3112,3112,281,249,252,5,1,198,142
+seen,389,multi_count,24896,24896,388,330,337,5,2,198,177
+unseen,111,greedy,111,111,38,1,2,88,0,14,0
+unseen,111,joint_mode,111,111,40,2,5,88,0,14,0
+unseen,111,top_count,888,888,38,9,12,88,3,14,1
+unseen,111,multi_count,7104,7104,105,21,27,88,10,14,4

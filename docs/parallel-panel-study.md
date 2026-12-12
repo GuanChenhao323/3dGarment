@@ -79,3 +79,29 @@ done
 ```
 
 The [pilot](../reports/layout_greedy_pilot_32.csv) recovered no exact graph. On [500 development images](../reports/layout_greedy_500.csv), the shared planner recovered 141 ordered vectors. All came from the 407 with training support. For the program arm, matches increased from 75 to 85 exact graphs (14 gains and four losses), while the number of predicted ordered vectors outside training fell from 249 to 49. These counts refer to designs, including repeats. Among 111 unseen graphs the ordered count fell from two to one and exact matches stayed at zero. The same planner and plain head recovered 95 graphs overall. This experiment provides no evidence of a topology advantage for the program head.
+
+## Does the right layout appear in the candidate list?
+
+For each image retain the eight most likely panel counts. Run a separate width-eight beam of boundary lengths at each count. Score a sequence by adding the log probability of the count to those of the successive lengths, with no length normalization. The first eight proposals use the highest-ranked count. The pooled set has 64 candidates and need not include the greedy vector. The joint mode is the highest scoring sequence retained. At scoring time we discard candidates beyond the original event limit. All 32,000 development proposals were within it. We save the full list before reading reference layouts and check identical proposals on replay.
+
+```bash
+for part in pilot full; do
+  a="$OUT/anonymous/$part"
+  s="$OUT/slots/$part"
+  l="$OUT/layout/$part"
+  for flag in --first ""; do
+    python -B scripts/beam_layout.py "$FEATURES" "$a/data" "$s/fit" "$l/fit" "$s/pred" "$l/pred" "$PAIR" "$REF" "$l/beam" $flag
+  done
+done
+```
+
+[Smoke run](../reports/layout_beam_pilot_32.csv) and [development run](../reports/layout_beam_500.csv). Counts below refer to images with at least one matching candidate. The last column intersects ordered matches with the 14 cases where the frozen program matcher recovers the exact graph given the correct ordered lengths. This diagnostic leaves out solutions in different panel orders. It checks neither geometry nor independent seam satisfaction.
+
+| Selection | Ordered match of 500 | Ordered match of 111 unseen graphs | Ordered match of 88 unseen graphs with new layouts | Intersection of 14 |
+|---|---:|---:|---:|---:|
+| Greedy | 141 | 1 | 0 | 0 |
+| Best retained by joint probability | 141 | 2 | 0 | 0 |
+| Eight at the most likely count | 258 | 9 | 3 | 1 |
+| All 64 | 351 | 21 | 10 | 4 |
+
+The pool covers the panel count on 105 of 111 unseen graphs and the edge-count multiset on 27. Reordering alone cannot recover the missing 84 multisets within this pool. A reranker restricted to these candidates has little scope to recover unseen layouts. The next comparison should change the evidence or the way local candidates compose, while keeping the validation split and accounting for proposals that remain absent.
