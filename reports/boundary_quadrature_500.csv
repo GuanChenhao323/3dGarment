@@ -1,0 +1,4 @@
+method,n,valid,matched,previous,over,fixed,harmed,above_10,max_nm,metric,mesh25,mesh10,lost
+raw,500,496,8187,5862,5862,0,0,1,16683,6,7,4,0
+equal_count,500,496,8187,1529,1529,0,0,1,20310,177,133,86,0
+median_count,500,496,8187,1454,1454,0,0,1,27662,164,135,92,0

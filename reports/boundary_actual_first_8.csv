@@ -1,0 +1,10 @@
+method,stage,n,valid,failures,issues,maximum_nm,matched,previous,over,fixed,harmed,edges,warnings,threshold_changes
+raw,metric,8,8,0,0,0,136,96,96,0,0,566,8,0
+raw,mesh25,8,8,0,2,0,136,96,96,0,0,566,0,0
+raw,mesh10,8,8,0,2,0,136,96,96,0,0,566,0,0
+equal_count,metric,8,8,0,0,0,136,27,31,0,4,566,0,0
+equal_count,mesh25,8,8,0,2,0,136,27,35,0,8,566,0,0
+equal_count,mesh10,8,8,0,2,0,136,27,34,0,7,566,0,0
+median_count,metric,8,8,0,0,0,136,27,30,0,3,566,0,0
+median_count,mesh25,8,8,0,2,0,136,27,34,0,7,566,0,0
+median_count,mesh10,8,8,0,2,0,136,27,34,0,7,566,0,0
