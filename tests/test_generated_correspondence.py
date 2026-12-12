@@ -109,3 +109,16 @@ class Correspondence(unittest.TestCase):
         self.assertEqual(row["directed_only"], 1)
         self.assertEqual(row["gather_over"], 1)
         self.assertEqual(row["reversed_over"], 1)
+
+    def test_count_control_never_repairs_pairing_or_missing_fields(self):
+        from audit_generated_counts import acceptance
+
+        g = panels()
+        self.assertEqual(acceptance(compact(g)), "strict")
+        g["meta"]["n_stitches"] = 1
+        self.assertEqual(acceptance(compact(g)), "counts_only")
+        g["stitches"].append(g["stitches"][0])
+        self.assertEqual(acceptance(compact(g)), "rejected")
+        g["stitches"].pop()
+        del g["meta"]["n_stitches"]
+        self.assertEqual(acceptance(compact(g)), "rejected")
