@@ -63,3 +63,52 @@ python -B scripts/compare_tied_incidence.py "$PAIR" "$f" "$g" "$a" "$OUT/tied" "
 ```
 
 Summary differences use the same 10,000 paired design resamples and seed 1212 throughout. The ppm fields multiply means by one million, including mean counts for violation comparisons. Lower violation counts and fewer harms are preferable. For binary endpoints divide ppm by 10,000 for percentage points. The structural contrasts use joint minus the stated control, tied contrasts use tied minus joint, and the five-arm solver contrasts use visual program minus the stated control. The cut tables give both names explicitly. Intervals describe sampling designs for fixed fitted models. They do not include model refitting or correct for exploring multiple choices.
+
+## Drawing with known connectivity
+
+To isolate coordinate errors, supply the correct panel names, boundary counts, stitches and flips on all 500 development inputs. Keep the coordinates, curves and learned relation predictions image conditioned. Retain direct named indices for independent scoring. Geometric rematching is a separate measurement. Of 111 designs with a cyclic structure absent from training, only 23 have full geometric correspondence, even when supplied the correct connectivity. See the [named scores](../reports/given_incidence_summary_500.csv), [overlap audit](../reports/given_incidence_overlap_500.csv) and [motion bounds](../reports/curve_motion_ceiling_500.csv).
+
+For the unseen group, estimate one vector of interpolation weights per panel jointly across all panels. Freeze donor sets, curve tokens, stitch references and the two heads' predictions on the original draft. Linearize length residuals at the draft using the donor displacements. Penalize seam slack beyond 1 mm with unit weight and the L1 change in interpolation coefficients with weight 2. Each panel stays on the simplex, with each coefficient between 0.25 and 2 times its initial value and total variation at most 0.5. Continuous vertices move at most 40 mm in L1 from the initial mean. Rounding both drawings to integer coordinates can add up to 2 mm. Apply the same 10 mm endpoint step to each drawing. The drawing budget changes between independent and coupled runs. Compare relation sources within the same drawing mode.
+
+Run after the full split above. The first four unseen designs are replayed from their checkpoints during the full run. Use new output roots for independent reruns.
+
+```bash
+set -euo pipefail
+u="$OUT/given"
+q="$u/score"
+b="$u/coupled"
+python -B scripts/given_incidence.py "$PAIR" "$FEATURES" "$f" "$u"
+python -B scripts/infer_incidence_rules.py "$FEATURES" "$f" "$u/given" "$u/draw" "$VISUAL" "$u/rules"
+for part in pilot all; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/score_given_incidence.py "$PAIR" "$REF" "$a" "$u" "$q" "${opt[@]}"
+done
+python -B scripts/summarize_given_incidence.py "$q" "$a" "$s" "$u/summary"
+for part in pilot all; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/curve_motion_ceiling.py "$d" "$r" "$s" "$u" "$q" "$u/motion/$part" "${opt[@]}"
+  python -B scripts/generate_coupled_panels.py "$PAIR" "$FEATURES" "$f" "$u" "$q" "$b/panels" "${opt[@]}"
+  python -B scripts/score_coupled_panels.py "$PAIR" "$REF" "$u" "$q" "$b/panels" "$b/score" "${opt[@]}"
+  python -B scripts/check_coupled_shapes.py "$PAIR" "$REF" "$u" "$q" "$b/panels" "$b/score" "$b/shape" "${opt[@]}"
+done
+python -B scripts/summarize_coupled.py "$b/score/scores.csv" "$b/endpoints"
+python -B scripts/summarize_coupled.py "$b/shape/shapes.csv" "$b/contours" --shape
+```
+
+Each arm must retain every design. The endpoint replay checks the exact vertices and failing seam indices of all four independent controls. The shape audit restores the final coordinates, verifies the same named failures, and recomputes boundary matching, panel IoU, symmetric Chamfer and stitch F1. Summary fields ending in um use micrometres and ppm fields use one million units per point on the 0–1 scale. In the coupled contrast tables divide the three x1e6 columns by one million to recover the mean paired difference and percentile limits in the **original column units**, including for metrics already expressed in ppm. Higher and lower count designs and always compare A against B.
+
+## Separate archived-output comparison
+
+The archived bridge starts from 453 previously evaluated generations and a second-stage predictor. Keep it separate from the 500 validation renders above. Set BRIDGE to the original full prediction directory produced by predict_generated_relations.py and ARCHIVE_REF to the original freeze_v2_len test JSONL on the server. Use a new results directory B. The archive is development evidence because it has been analyzed repeatedly.
+
+```bash
+python -B scripts/score_generated_relations.py "$BRIDGE" "$ARCHIVE_REF" "$B/score"
+python -B scripts/summarize_generated_relations.py "$B/score/scores.csv" --all
+python -B scripts/compare_bridge_outputs.py "$B/score/scores.csv" "$B/paired"
+python -B scripts/diagnose_generated_gather_ratios.py "$BRIDGE" "$B/score" "$ARCHIVE_REF" "$B/ratio"
+python -B scripts/audit_directed_seams.py "$BRIDGE" "$B/score" "$B/directed" --bridge
+```
+
+The paired table uses prediction minus each control. The all rows retain failed inputs and invalid programs. Common rows condition on successful scoring in every arm. Chamfer includes only the reported cd_n designs. Ratios from reference declarations and the matched-declaration arm are privileged diagnostics. The direction audit rechecks all matched seams on the original four outputs. It keeps missing or invalid outputs as failures.

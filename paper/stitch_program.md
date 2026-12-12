@@ -301,3 +301,31 @@ The default line search introduced T1 failures on 31 previously passing designs.
 | Local cut check | 23 | 0 | 1,107 | 48 | 2,414 | 60 |
 
 The local policy reduced the average number of independent violations by 0.574 per design relative to the original (95% paired interval 0.418 to 0.744 fewer). The count decreased for 103 designs and increased for 20. Seven more previously passing seams failed. Mean IoU changed by −.00011 and stitch F1 by −.00069. The paired intervals for both included zero. Every policy passed exactly the same 60 designs on the combined endpoint. The [outcomes](../reports/cut_guard_summary_500.csv) and [differences](../reports/cut_guard_contrasts_500.csv) support local cut protection on this development sample. They provide no evidence of additional complete successes.
+
+## Attaching programs to archived image generations
+
+We applied a second-stage relation predictor to 453 previously analyzed image generations, preserving the original geometry for projection. Matching was fixed before the solver ran. Of 11,418 generated seams in evaluable inputs, 8,291 had a matching reference declaration. Unmatched seams use the evaluation protocol's equality fallback. Only 177 designs had complete correspondence. We report the protocol T2 result, a stricter result requiring complete correspondence, and a further check that enforces the declared direction. One missing reference and one rejected generation remain in every denominator. The predictor rejected 59 additional outputs. Failures score zero for success, IoU and F1.
+
+| Method | T2 | Complete and T2 | Also directed | IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|
+| Original | 100 | 75 | 72 | .7753 | .7625 |
+| Equality | 127 | 86 | 83 | .7721 | .7580 |
+| Predicted | 137 | 105 | 101 | .6835 | .6983 |
+| Matched declarations, privileged | 151 | 121 | 119 | .7750 | .7528 |
+
+Relative to equality, prediction gained 21 T2 passes and lost 11. The difference was 2.21 percentage points (95% paired bootstrap interval −0.22 to 4.64). The stricter complete endpoint gained 20 and lost one. Across all inputs the predictor reduced IoU by .0886. Among the 392 designs evaluated successfully by all arms the IoU difference was +.0028. This conditional result excludes the predictor's failures. Replacing only the ratios of correctly directed predicted gathers with their matched declarations increased T2 from 137 to 141. Better ratios alone cannot restore a missing seam or an invalid program. These [archived outcomes](../reports/bridge_summary_453.csv) and [contrasts](../reports/bridge_contrasts_453.csv) concern a fixed geometry generator on development data. The primary paired study requires fresh inputs and comparable training budgets.
+
+## Coupling coordinate estimation across panels
+
+For 111 development designs whose cyclic sewing structure was unseen in training, we supplied the true panel inventory, edge counts, pairing and flips. Even with these inputs, 1,003 of 4,716 named seams were outside a conservative endpoint motion bound on the initial drawings. Of these, 949 passed on the reference geometry. We therefore let the seam program influence the initial drawing by jointly fitting panel interpolation weights. Every method subsequently had the same 10 mm endpoint allowance. The new drawing stage adds a separate motion budget. See the [protocol](../docs/image-incidence-study.md) for the input restrictions and paired replay.
+
+| Relation source | Independent final violations | Joint draft violations | Joint final violations | All named seams pass | Also passes cut checks |
+|---|---:|---:|---:|---:|---:|
+| Equality | 2,362 | 1,496 | 1,316 | 9 | 9 |
+| Geometry supervision | 2,421 | 1,587 | 1,389 | 2 | 2 |
+| Program supervision | 2,427 | 1,532 | 1,369 | 10 | 10 |
+| Reference declarations, privileged | 2,351 | 1,158 | 839 | 19 | 18 |
+
+For program supervision, joint drawing reduced final violations on 108 designs and tied on three. Within the joint budget, program supervision gained eight complete passes over geometry supervision and one over equality, with no losses on either comparison. Equality produced 53 fewer violations in aggregate. Program supervision incurred an average of 0.48 additional violations per design relative to equality (95% paired interval −0.30 to 1.30). Thus the [results](../reports/coupled_summary_111.csv) and [paired comparisons](../reports/coupled_contrasts_111.csv) support further investigation of joint drawing. They leave the benefit of learned declarations over a simple equality rule uncertain. Supplied connectivity removes a central source of generation errors.
+
+We independently rematched all 888 solved drawings. With program supervision, coupling increased mean IoU from .6586 to .6657 and reduced mean Chamfer from 25.18 to 24.73 mm. Relative to coupled equality, the program improved IoU by .0102 (95% paired interval .0046 to .0161) but reduced stitch F1 by .0355 (−.0623 to −.0092). All input pairs and flips were fixed. Changes in F1 therefore measure sensitivity of geometric correspondence to the new outlines. The [shape scores](../reports/coupled_shapes_111.csv) and [paired estimates](../reports/coupled_shape_contrasts_111.csv) show why both evaluations are needed.

@@ -1,0 +1,9 @@
+mode,method,n,iou_ppm,f1_ppm,cd_um
+independent,equal,111,656672,702844,25281
+independent,visual_geometry,111,658663,702760,25187
+independent,visual_program,111,658572,702811,25176
+independent,declared,111,659462,709761,25112
+coupled,equal,111,655475,736202,25392
+coupled,visual_geometry,111,664448,710724,24791
+coupled,visual_program,111,665680,700710,24728
+coupled,declared,111,670702,722580,24245
