@@ -11,6 +11,7 @@ from fit_image_incidence import factors
 
 def dummy(x, y, i=0):
     return {
+        "meta": {},
         "panels": [
             {"name": k, "verts": [[0, 0], [1, 0], [0, 1]], "edges": [["line"]] * 3}
             for k in (x, y)
@@ -53,3 +54,21 @@ def test_free_slot_and_fixed_flip():
         assert row["status"] == status
         if p:
             assert row["stitches"] == [[["x", 1], ["y", 0], 1]]
+
+
+def test_structural_score_invariant_to_names_and_sensitive_to_flip():
+    from score_image_incidence import grade
+    from stitch_topology import Inventory, structure
+
+    train = dummy("x", "y")
+    gt = dummy("a", "b")
+    inventory = Inventory()
+    inventory.add(structure(train))
+    vocab = set(factors(train))
+    g = {"sizes": {"x": 3, "y": 3}, "stitches": train["stitches"], "status": "ok"}
+    s = grade(inventory, gt, g, vocab)
+    assert s["exact"] == 1 and s["tp"] == 0 and s["supported"] == 0
+    g["stitches"][0][-1] = 0
+    s = grade(inventory, gt, g, vocab)
+    assert s["exact"] == 0 and s["novel"] == 1
+    assert grade(inventory, gt, {"status": "search_failed"}, vocab)["valid"] == 0
