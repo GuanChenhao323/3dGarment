@@ -53,3 +53,36 @@ for flag in --first ""; do
   "${py[@]}" scripts/grade_reachable_vertex.py "$PAIR" "$REF" "$R/pred/full" "$v/pred/full" "$v/score/full" "$v/grade/full" "$R/grade" $flag
 done
 ```
+
+## Fixed correspondence diagnostic
+
+Freeze the original paired head's correspondences across all heads. Seven designs have none. The 493 with at least one match contribute 8,748 addresses. The 153 initially complete designs contribute 2,620. Only this diagnostic conditions on coverage. It uses privileged reference rules and asks whether any solution exists under the geometry restrictions and 10 mm budget.
+
+| Training | Feasible among 493 | Feasible among 153 | Cuttable witness among 153 | Individually blocked designs among 153 | Joint failures only among 153 |
+|---|---:|---:|---:|---:|---:|
+| Original paired head | 211 | 88 | 87 | 48 | 17 |
+| Measured interval | 240 | 99 | 97 | 45 | 9 |
+| Program interval | 249 | 100 | 97 | 40 | 13 |
+| Program direct | 300 | 109 | 106 | 37 | 7 |
+
+[Counts](../reports/vertex_feasibility_500.csv) and [paired contrasts](../reports/vertex_feasibility_paired_500.csv) show 21 gains and zero losses for direct supervision against the original head on complete designs. The observed increase is 13.73 percentage points (paired bootstrap interval 8.50 to 19.61). The particular LP witness can fail the cut check even if another solution passes it. Independent rematching and predicted rules are required to evaluate generated garments.
+
+For two adjacent seam inequalities, combine coefficients at shared vertices and form a convex combination of the rows. For a combined inequality c + Σ wᵢ·uᵢ ≤ 0, a positive value of c − 10 Σ ‖wᵢ‖∞ certifies infeasibility under per-vertex L1 bounds. Evaluate endpoints and changes of the active absolute component. This certificate accounts for only one of the original 17 joint failures in the complete subset. Retain global panel constraints.
+
+## Direct supervision control
+
+Cross direct training on measured or program targets with equal, measured and program projection policies. Training uses zero slack for both direct objectives. At inference all policies share the same movement budget. Replay the original program drawing and projection before accepting a new case.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/audit_vertex_feasibility.py "$R/pred/full" "$v/pred/full" "$v/score/full" "$R/diagnostic" $flag
+done
+for part in pilot full; do
+  flag=()
+  if [[ "$part" == pilot ]]; then flag=(--small); fi
+  "${py[@]}" scripts/direct_vertex_control.py train "${train[@]}" "$R/fit/$part" "$R/control/$part" "${flag[@]}"
+done
+for flag in --first ""; do
+  "${py[@]}" scripts/direct_vertex_control.py predict "${train[@]}" "$blind" "$v/pred/full" "$R/fit/full" "$R/pred/full" "$R/control/full" "$R/control/pred" $flag
+done
+```
