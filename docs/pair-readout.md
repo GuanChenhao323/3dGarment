@@ -67,3 +67,15 @@ done
 ```
 
 The last command is a privileged diagnostic. It uses the correct anonymous action sequence including connectivity, flip and endpoint order. Each network still draws every vertex, curve type and placement using the image and the given graph. Reference operation codes enter after drawing, with correspondence supplied by the reference addresses. We measure the smallest whole-curve displacement satisfying all reference operations simultaneously within each linear program. The radius is conditional on the allowed deformations. A feasible minimum need not pass cutting checks, and a failed check on one minimizer does not rule out another minimizer. The vertex error averages Euclidean distance at known indices within each drawing, then averages over valid drawings. It is reported in micrometres.
+
+## Source geometry control
+
+Run the [same-address comparison](../reports/given_graph_barriers_500.csv) after both given-graph runs.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/given_graph_barriers.py "$PAIR" "$r/given" "$r/barriers" $flag
+done
+```
+
+The reference rows check the source coordinates with exactly the same declarations. The column `blocked` counts seams that cannot pass even when each edge is allowed its own interval of attainable lengths under the 10 mm movement bound. The column `new_blocked` restricts these to seams whose source coordinates already met the declaration. The column `isolated` counts drawings without any such isolated obstruction, and `coupled` counts those that nevertheless fail the joint problem. This relaxation can overestimate attainable lengths. All comparisons preserve source edge indices, so a poor IoU match cannot itself cause these failures.

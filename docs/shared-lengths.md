@@ -104,3 +104,5 @@ done
 ```
 
 The [first verification pass](../reports/free_boundary_verified_summary_500.csv) counted 43 successes in both fixed implementations, 45 with rotation and 51 with rotation and the tighter non-equal target. Tightening alone gave 41. In the [paired comparison](../reports/free_boundary_verified_contrasts_500.csv), tightening with rotation added six successes and lost none. No condition verified an unseen graph. Full rematching is required to assess fidelity across all inputs.
+
+The [full rematch](../reports/free_boundary_full_summary_500.csv) on the joint generator yielded 79 T2 passes for the tightened free-boundary arm. Only 53 were complete matches and 51 survived stable verification. [Tightening relative to the same rotating-boundary solver](../reports/free_boundary_full_contrasts_500.csv) added six T2 passes while both fidelity difference intervals included zero. The fixed rerun and the archived implementation agreed on verified success per design, but differed on reassignment counts (302 and 307). Keep them separate for fidelity comparisons.

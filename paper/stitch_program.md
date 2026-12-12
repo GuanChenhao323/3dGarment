@@ -538,3 +538,15 @@ We froze the plain image generator and trained a [shared network on ordered pair
 | Joint, measured labels | 33 | 17 | 33 | 33 |
 
 These are [verified successes among 500 development images](../reports/nested_ease_verified_summary_500.csv). The joint rows use the same program-trained drawings and their corresponding or crossed predictions. On the plain drawings with program labels, the conditional strategy added ten successes and lost none against equality. The number of previously passing seams made invalid increased from 60 to 82 while the total number of violating seams fell from 2,250 to 2,098. Always tightening was within one design of conditional tightening. The [paired comparisons](../reports/nested_ease_verified_contrasts_500.csv) are exploratory because the same inputs motivated and evaluated this strategy. Neither model verified any unseen structure.
+
+### Is the correct graph enough?
+
+To isolate geometric prediction, we gave each frozen image model the complete reference action stream, including seam addresses, flip bits and endpoint order. Each network still predicted all curve types, coordinates and placements. Only after decoding did we use reference declarations to find the minimum displacement necessary to meet every directed seam test, with unstitched straight boundaries free to rotate. These [conditional drawings](../reports/given_graph_radius_500.csv) do not count as image-only generations.
+
+| Drawing | All operations pass initially, out of 500 | Feasible at 10 mm, out of 500 | Feasible at 10 mm, out of 111 unseen |
+|---|---:|---:|---:|
+| Reference | 289 | 471 | 104 |
+| Joint generator given graph | 0 | 83 | 2 |
+| Plain generator given graph | 0 | 92 | 1 |
+
+The [same-address audit](../reports/given_graph_barriers_500.csv) separates local length conflicts from competition for shared vertices. On the 111 unseen designs, at least one seam already failed an isolated length-interval test in 106 joint and 107 plain drawings. Three additional drawings in each arm survived this relaxation but failed the joint feasibility test. For the joint generator, 947 of 1,020 individually blocked seams had passed on the source drawing before any correction. Among these 947, 529 were equality constraints, 91 were ease allowances and 327 were gathers. Changing topology prediction alone would leave a substantial geometric bottleneck. These feasibility counts apply to the specified curve family and precede cut acceptance. Unseen graphs here come from the same drafting system and do not establish coverage outside its component library.
