@@ -1,0 +1,11 @@
+model,support,mode,n,valid,exact,complete,both,wrong_flip,all_flips,complete_not_exact,complete_flip_only,complete_collapsed,exact_incomplete,exact_panel_error,exact_edge_error,exact_near,exact_tied,predicted,reference,matched,correct_role,non_equal,correct_non_equal,wrong_side,over_raw,over_equal,over_program,pass_equal,pass_program,changed_assignment,shape_extra_um,placement_saved_um,complete_gain,complete_loss,matched_gain,matched_loss,both_gain,both_loss,all_flips_gain,all_flips_loss,pass_equal_gain,pass_equal_loss,pass_program_gain,pass_program_loss
+parallel,total,base,500,500,75,70,54,28,70,16,0,16,21,16,5,15,8,12936,14266,5926,5508,809,534,27,5001,3559,3679,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+parallel,total,placement,500,500,75,80,57,28,78,23,2,19,18,13,5,12,11,12936,14266,6673,6058,1204,785,43,5650,4140,4253,7,7,302,171154,413862560,15,5,185,40,8,5,13,5,0,0,0,0
+parallel,seen,base,389,389,75,70,54,9,70,16,0,16,21,16,5,15,8,9001,9550,4705,4348,697,462,20,3996,2857,2935,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+parallel,seen,placement,389,389,75,80,57,9,78,23,2,19,18,13,5,12,11,9001,9550,5245,4747,985,640,31,4462,3276,3351,7,7,204,102869,253444678,15,5,128,26,8,5,13,5,0,0,0,0
+parallel,unseen,base,111,111,0,0,0,19,0,0,0,0,0,0,0,0,0,3935,4716,1221,1160,112,72,7,1005,702,744,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+parallel,unseen,placement,111,111,0,0,0,19,0,0,0,0,0,0,0,0,0,3935,4716,1428,1311,219,145,12,1188,864,902,0,0,98,68285,160417882,0,0,57,14,0,0,0,0,0,0,0,0
+parallel,exact,base,75,75,75,54,54,0,54,0,0,0,21,16,5,15,8,1347,1347,1166,1081,209,144,9,969,641,654,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+parallel,exact,placement,75,75,75,57,57,0,57,0,0,0,18,13,5,12,11,1347,1347,1180,1081,238,161,17,975,651,661,7,7,18,5348,11670170,8,5,10,7,8,5,8,5,0,0,0,0
+parallel,different,base,425,425,0,16,0,28,16,16,0,16,0,0,0,0,0,11589,12919,4760,4427,600,390,18,4032,2918,3025,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+parallel,different,placement,425,425,0,23,0,28,21,23,2,19,0,0,0,0,0,11589,12919,5493,4977,966,624,26,4675,3489,3592,0,0,284,165806,402192390,7,0,175,33,0,0,5,0,0,0,0,0
