@@ -596,6 +596,8 @@ All 15 program gains over equality used a reference ratio of 1.10. We repeated t
 
 The distinction matters at the level of individual seams. On [760 matched gathers with other reference ratios](../reports/modal_gather_seams_500.csv), learned program ratios brought 65 seams into tolerance and pushed 23 out relative to the constant. Of these 760 gathers, 670 still failed. On 112 gathers at 1.10, learned ratios lost 13 and gained none. Verifying an entire design requires all its seams and the correspondence checks to pass.
 
+Of the 670 nonmodal gathers left outside tolerance, [241 fail an optimistic individual length bound](../reports/modal_gather_barriers_500.csv) under the current deformation restrictions. Of the remaining failures, the program head missed 111 gathers, reversed seven and got the location and direction right for 311. A correct directed address leaves both magnitude errors and geometric coupling unresolved.
+
 ### Can more accurate boundary subdivision unlock the solver?
 
 We kept the generated panel and stitch structure fixed while predicting the number of consecutive free edges. At the same budget of eight alternatives, conditioning on preceding counts increased [exact graph recall](../reports/joint_run_pool_500.csv) from 156 to 187 of 500 designs. Rank-one accuracy changed from 129 to 130. None of the eight reachable failures on unseen structures were recovered. Selecting by training frequency yielded 131 exact graphs and [60 verified designs](../reports/joint_run_seam_summary_500.csv) with learned program ratios.

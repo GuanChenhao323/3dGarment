@@ -127,3 +127,21 @@ The [seam comparison](../reports/modal_gather_seams_500.csv) partitions 8,187 ma
 | Other operations | 7,315 | 1,199 | 1,195 | 168 | 164 |
 
 The learned program ratios yield 0.084 more passing nonmodal gathers per design (interval 0.042 to 0.128). They lose 0.026 passing modal gathers per design (interval −0.040 to −0.014). These intervals describe a repeatedly inspected development set. They do not account for selection or clustering by topology. The high failure rate on nonmodal gathers limits the whole-design result.
+
+### Bounds on matched gather lengths
+
+```bash
+for part in first all; do
+  flag=""
+  if [ "$part" = first ]; then flag=--first; fi
+  python -B scripts/audit_modal_barriers.py "$d/plain_pred" "$r/pred" "$d/plain_score" "$r/free" "$m/pred" "$m/score" "$m/barriers/$part" $flag
+done
+```
+
+The [ordered partition](../reports/modal_gather_barriers_500.csv) tests geometry before inspecting predicted roles. For a reference gather with ratio r and two independent length intervals [a, A] and [b, B], even the most favorable residual is at least max(0, a/r − B, b − A/r). We flag an obstruction if this exceeds 3.000001 mm. The first relaxation (`mobile`) allows rotation of the chord and ignores interior motion while preserving curve shape up to a similarity. The second (`blocked`) adds only the extra obstructions due to fixed sewn directions, curve support and scale restrictions. The categories are disjoint. The remaining rows describe missed gathers, reversed directions and correct directed gather locations. The last category ignores magnitude. Passing the interval test does not guarantee joint feasibility or a clean cut.
+
+On 760 nonmodal matched gathers, 220 fail the first bound and 21 more fail the second. Among the remaining 519, the program head misses 124, reverses 7 and chooses the correct direction for 388. The respective failure counts after projection are 111, 7 and 311. Of 42 net gains over constant magnitude, 40 occur in the correctly directed group. Two net gains on missed gathers can arise from moving other edges of the same drawing. We should next substitute independent reference magnitudes only at correctly directed addresses while keeping the same drawing and predicted incidence. This would test how much residual error survives even with privileged magnitudes.
+
+### Full rematch
+
+The [full summaries](../reports/modal_gather_full_summary_500.csv) reproduce the verification counts. Program predictions with learned and constant magnitudes yielded 97 and 98 T2 passes, respectively. The [paired difference](../reports/modal_gather_full_contrasts_500.csv) was one gain and two losses. Learned magnitudes increased mean panel IoU by 0.002228 (design bootstrap interval 0.001100 to 0.003371). The stitch F1 difference was 0.004363 (−0.001031 to 0.009908). The data support a small contour difference on this development set. The F1 interval includes zero.
