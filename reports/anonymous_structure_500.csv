@@ -1,0 +1,13 @@
+support,arm,mode,n,valid,panel_count,stitch_count,panels,runs,exact,novel,novel_correct,unique_graphs
+total,geometry,unmasked,500,483,278,227,240,215,132,83,0,188
+total,geometry,legal,500,493,279,227,240,215,132,93,0,198
+total,program,unmasked,500,480,279,235,244,220,131,87,0,197
+total,program,legal,500,498,283,236,244,220,131,104,0,214
+seen,geometry,unmasked,389,379,256,219,229,210,132,41,0,125
+seen,geometry,legal,389,385,256,219,229,210,132,47,0,131
+seen,program,unmasked,389,378,252,223,230,212,131,38,0,127
+seen,program,legal,389,389,255,224,230,212,131,48,0,137
+unseen,geometry,unmasked,111,104,22,8,11,5,0,42,0,83
+unseen,geometry,legal,111,108,23,8,11,5,0,46,0,87
+unseen,program,unmasked,111,102,27,12,14,8,0,49,0,88
+unseen,program,legal,111,109,28,12,14,8,0,56,0,95
