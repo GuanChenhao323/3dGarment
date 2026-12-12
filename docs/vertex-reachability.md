@@ -91,3 +91,17 @@ for folder in map(Path, sys.argv[1:]):
         print(name, Counter(r["budget"]["ceiling"] - r[name]["ceiling"] for r in rows))
 PY
 ```
+
+## Independent rematching results on 500 images
+
+All rows below use the visual program operations and count only original complete correspondences preserved through both the vertex and solver steps. Read the [unrestricted](../reports/vertex_unrestricted_summary_500.csv) and [bounded](../reports/vertex_bounded_summary_500.csv) tables separately. The extra 10 mm clipping in the second column applies before a separate solver budget.
+
+| Vertex loss | Unrestricted | Clipped |
+|---|---:|---:|
+| Original generator | 24 | 24 |
+| Coordinate fit | 27 | 25 |
+| Direct residual | 28 | 27 |
+| Measured budget | 23 | 20 |
+| Program budget | 26 | 23 |
+
+Against the direct loss the program budget objective gained five and lost seven designs [without clipping](../reports/vertex_unrestricted_contrasts_500.csv), and gained two and lost six [with clipping](../reports/vertex_bounded_contrasts_500.csv). All ten entries were zero on the 111 unseen structures. These results do not support switching to the budget objective.

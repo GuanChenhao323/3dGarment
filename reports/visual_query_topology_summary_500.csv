@@ -1,0 +1,10 @@
+support,n,method,valid,limit,generation_rejected,panel_count,multiset,ordered,seam_count,exact,novel
+total,500,plain,496,4,0,273,135,135,232,129,96
+total,500,pooled,500,0,0,301,136,135,247,128,114
+total,500,query,499,1,0,305,136,135,249,127,110
+seen,389,plain,387,2,0,240,132,132,213,128,46
+seen,389,pooled,389,0,0,267,133,133,226,128,56
+seen,389,query,389,0,0,261,133,133,226,127,57
+unseen,111,plain,109,2,0,33,3,3,19,1,50
+unseen,111,pooled,111,0,0,34,3,2,21,0,58
+unseen,111,query,110,1,0,44,3,2,23,0,53
