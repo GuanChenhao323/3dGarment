@@ -72,3 +72,25 @@ def test_structural_score_invariant_to_names_and_sensitive_to_flip():
     s = grade(inventory, gt, g, vocab)
     assert s["exact"] == 0 and s["novel"] == 1
     assert grade(inventory, gt, {"status": "search_failed"}, vocab)["valid"] == 0
+
+
+def test_panel_blends_coordinates_and_votes_for_curve_kind():
+    import json
+
+    from draw_image_incidence import edge, panel
+
+    candidates = []
+    for h in [10, 20]:
+        candidates.append(
+            json.dumps(
+                {
+                    "verts": [[0, 0], [10, 0], [0, h]],
+                    "edges": [["line"], ["quad", [0, h]], ["arc", float(h)]],
+                    "place": [0, 0, 0, 0, 0, 0],
+                }
+            )
+        )
+    shape = panel("a", candidates, np.array([0.0, 0.0]))
+    assert shape["verts"][-1] == [0, 15]
+    assert shape["edges"] == [["line"], ["quad", [0, 15]], ["arc", 15.0]]
+    assert edge([["arc", 3.0], ["arc", -3.0]], [1, 1]) == ["line"]
