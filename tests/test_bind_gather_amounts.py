@@ -45,3 +45,34 @@ def test_donor_exclusion_and_complete_linkage():
     assert update(ops(), lengths, links, "self")[0][3] == 100
     shared = update(ops(), lengths, links, "program_shared")
     assert shared[1][3] == shared[0][3] and shared[2][3] == 1.6
+
+
+def test_unchanged_denominators_and_independent_violations():
+    from summarize_bound_amounts import COUNTS, check
+
+    ref = dict.fromkeys(COUNTS, 0)
+    ref.update(
+        matched=3,
+        called=2,
+        eligible=1,
+        gather=2,
+        before=2,
+        over=1,
+        fixed=1,
+        gather_over=1,
+        motion_um=10000,
+    )
+    base = {"matched": "3", "over": "2", "complete": "0", "ceiling": "0"}
+    top = {"same_exact": "1"}
+    check(ref, ref, base, top)
+    check(dict(ref, over=0, fixed=2, gather_fixed=1, gather_over=0), ref, base, top)
+    for bad in [
+        {"close": 2},
+        {"eligible": 0},
+        {"gather_over": 0},
+        {"directed": 1},
+        {"over": 0},
+        {"motion_um": 10001},
+    ]:
+        with pytest.raises(ValueError):
+            check({**ref, **bad}, ref, base, top)
