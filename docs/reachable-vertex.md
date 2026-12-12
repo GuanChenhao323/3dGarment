@@ -182,3 +182,23 @@ for flag in --first ""; do
   "${py[@]}" scripts/audit_direct_transitions.py "$v/pred/full" "$v/score/full" "$v/solve" "$R/pred/full" "$R/grade" "$R/diagnostic" "$R/transitions" $flag
 done
 ```
+
+## Can a predicted rule and the intended gather both hold?
+
+Use the program-direct head's own initial correspondences. They yield 986 matched reference gathers on 235 designs. The earlier figure of 989 used the position control's addresses. The [conflict table](../reports/gather_strips_500.csv) uses the same 986 for all three projection policies.
+
+For a reference donor of length A and receiver of length B, a ratio r requires B between A/r − 3 and A/r + 3. For a reversed predicted gather of ratio s the bounds become s(A − 3) and s(A + 3). Equality centers the band at A with half-width 3. For each edge take the isolated length interval allowed by positive scaling, curve support and the 10 mm budget. Eliminate B by requiring every lower line to lie below every upper line at a common A in its interval. A nonempty intersection admits a pair of lengths in this relaxation. Panel closure or shared endpoints may still exclude it. We compared the test to 100 random linear programs.
+
+| Policy | Above 3 mm | Reference infeasible | Predicted infeasible next | Separately possible but incompatible | Both compatible in isolation |
+|---|---:|---:|---:|---:|---:|
+| Equal | 933 | 218 | 255 | 428 | 32 |
+| Measured | 799 | 218 | 37 | 380 | 164 |
+| Program | 767 | 218 | 33 | 367 | 149 |
+
+The four failure columns assign the first applicable category. In the program arm, 587 reference errors pass the predicted rule and 18 predicted errors pass the reference. Among the 367 conflicts, 115 requested equality, 10 reversed the donor and 242 predicted the correct side but an incompatible ratio. Of 320 matched gathers on 76 initially complete designs with gathers, 222 fail after program projection. These include 55 reference-infeasible cases, 11 prediction-infeasible cases, 110 conflicts and 46 compatible cases. Compared with equal projection the program arm recovers 185 reference gathers and regresses on 19 across all inputs. Over the 111 unseen designs the net gain is nine (15 recoveries, six regressions). These descriptive counts do not imply independent seam observations or guarantee improvements in entire garments.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/audit_gather_strips.py "$v/pred/full" "$R/pred/full" "$R/control/pred" "$R/grade" "$R/strips" $flag
+done
+```
