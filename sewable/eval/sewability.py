@@ -230,7 +230,8 @@ def intent_transfer(pred_pattern: Pattern, gt_pattern: Pattern, gt_graph: Option
             per.append(rec)
             continue
         ga, gb = emap.get(a), emap.get(b)
-        gc = _relation_for(gt_graph, ga, gb) if ga is not None and gb is not None else None
+        # A construction relation alone does not make two edges a reference stitch.
+        gc = _relation_for(gt_graph, ga, gb) if frozenset((ga, gb)) in gt_stitch else None
         if gc is not None and _intent_source(gc, gt_stitch.get(frozenset([ga, gb]))) != "declared":
             gc = None   # the GT itself declares no intent here: nothing to borrow
         if gc is not None:

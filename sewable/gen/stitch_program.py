@@ -91,7 +91,7 @@ def expand(g, codes):
     return ops
 
 
-def pack(g, constraints):
+def pack(g, constraints, *, excluded=None):
     """Program supervision is keyed by unordered edge identity, independent of list order."""
     mapping = {}
     for op in constraints:
@@ -104,7 +104,17 @@ def pack(g, constraints):
             raise ValueError("Ambiguous reference relation")
         mapping[key] = op
     keys = list(_stitches(g))
-    if set(keys) != set(mapping):
+    if not set(keys).issubset(mapping):
+        raise ValueError("A stitch has no reference relation")
+    unused = mapping.keys() - set(keys)
+    if unused and excluded is None:
+        raise ValueError("Unexpected relations outside the stitch list")
+    edges = {e for k in keys for e in k}
+    for k in unused:
+        if edges.intersection(k):
+            raise ValueError("Unpaired constraint reuses a stitched edge")
+        excluded[mapping[k][0]] += 1
+    if len(keys) != len(mapping) - len(unused):
         raise ValueError("Reference and geometry have different pairings")
     codes = []
     for k, (a, _, _) in zip(keys, g["stitches"], strict=True):
@@ -120,7 +130,7 @@ def compact(obj):
     return json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
-def targets(record):
+def targets(record, *, excluded=None):
     if (
         record["split"] not in ("train", "val")
         or record["task"] != "geo2con"
@@ -137,7 +147,7 @@ def targets(record):
     constraints = json.loads(record["messages"][-1]["content"][0]["text"])[
         "constraints"
     ]
-    codes = pack(g, constraints)
+    codes = pack(g, constraints, excluded=excluded)
     return {"geometry": compact(g), "program": compact({**g, "relations": codes})}
 
 

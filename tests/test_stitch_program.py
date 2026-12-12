@@ -85,3 +85,25 @@ class StitchProgram(unittest.TestCase):
             targets({**record(), "split": "test"})
         with self.assertRaises(ValueError):
             decode(record()["geometry_text"], "geometry")
+
+    def test_unstitched_relations_never_supply_training_or_grading_labels(self):
+        from collections import Counter
+
+        from sewable.eval.sewability import intent_transfer
+        from sewable.gen.schema import text_to_pattern
+
+        g = panels()
+        ops = expand(g, [0, 0, ["gather", 1, 1.25]])
+        raw = text_to_pattern(compact(g))[0]
+        g["stitches"].pop()
+        g["meta"]["n_stitches"] = 2
+        excluded = Counter()
+        self.assertEqual(pack(g, ops, excluded=excluded), [0, 0])
+        self.assertEqual(excluded, {"gather": 1})
+        gt, truth, _ = text_to_pattern(
+            compact({**g, "constraints": ops}), provenance="harvested"
+        )
+        self.assertEqual(len(truth.constraints), 3)
+        _, info = intent_transfer(raw, gt, truth)
+        self.assertEqual(info["n_gt_match"], 2)
+        self.assertEqual(info["n_unmatched"], 1)
