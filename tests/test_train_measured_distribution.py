@@ -28,3 +28,17 @@ def test_same_steps_each_epoch():
         check_budget(a, a[::-1])
     with pytest.raises(ValueError):
         check_budget(a, a[:1])
+
+
+def test_adjacent_merge_order_and_ties():
+    import numpy as np
+    from train_measured_distribution import regroup
+
+    x = [np.array([i]) for i in range(6)]
+    sizes = np.array([4, 0, 2, 1, 2, 8])
+    result = regroup(x, sizes, 4)
+    assert [r.tolist() for r in result] == [[0], [2, 3], [4], [5]]
+    merged = regroup(x, sizes, 1)
+    assert merged[0].tolist() == [0, 2, 3, 4, 5]
+    with pytest.raises(ValueError):
+        regroup(x, sizes, 6)

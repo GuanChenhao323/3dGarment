@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 import torch
 from predict_stitch_program import digest, read, record_json
-from train_anonymous import batches
-from train_gather_distribution import HIGH, LOW, grid, ordered, provenance, train
+from torch.nn.functional import log_softmax
+from train_anonymous import SEED, batches
+from train_gather_distribution import HIGH, LOW, grid, network, ordered, provenance
 from train_pair_readout import backbone, extract
 
 
@@ -33,6 +34,55 @@ def check_budget(a, b):
         or any(x["steps"] != y["steps"] for x, y in zip(a, b, strict=True))
     ):
         raise ValueError("Unmatched optimizer steps")
+
+
+def regroup(chunks, sizes, limit):
+    """Merge adjacent nonempty groups, breaking ties by the earliest boundary."""
+    groups = [(x, int(sizes[x].sum())) for x in chunks if sizes[x].sum()]
+    if not 0 < limit <= len(groups):
+        raise ValueError("Not enough nonempty batches")
+    while len(groups) > limit:
+        j = min(range(len(groups) - 1), key=lambda i: groups[i][1] + groups[i + 1][1])
+        (a, u), (b, v) = groups[j : j + 2]
+        groups[j : j + 2] = [(np.concatenate((a, b)), u + v)]
+    return [x for x, _ in groups]
+
+
+def train(samples, offsets, orders, budget):
+    torch.manual_seed(SEED)
+    net = network()
+    opt = torch.optim.AdamW(net.parameters(), lr=0.003, weight_decay=0.01)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, len(orders), eta_min=0.0003)
+    history = []
+    for epoch, h in enumerate(orders):
+        chunks = batches(offsets, epoch)
+        if hashlib.sha256(np.concatenate(chunks).tobytes()).hexdigest() != h:
+            raise ValueError("Different batch schedule")
+        sizes = np.array([len(a) for a, _ in samples])
+        if budget is not None:
+            chunks = regroup(chunks, sizes, budget[epoch]["steps"])
+        total = 0.0
+        n = steps = 0
+        for idx in chunks:
+            x, y = [torch.cat([samples[i][j] for i in idx]) for j in (0, 1)]
+            if not len(x):
+                continue
+            opt.zero_grad(set_to_none=True)
+            loss = -(log_softmax(net(x), dim=1) * y).sum(1).mean()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(
+                net.parameters(), 1.0, error_if_nonfinite=True
+            )
+            opt.step()
+            steps += 1
+            n += len(x)
+            total += float(loss.detach()) * len(x)
+        if n != int(sizes.sum()):
+            raise ValueError("Dropped observations")
+        sched.step()
+        history.append({"n": n, "steps": steps, "loss": total / n})
+        print("epoch", epoch + 1, n, steps, round(total / n, 5), flush=True)
+    return net, history
 
 
 def run(features, data, serial, plain, original, out, small):
@@ -102,7 +152,7 @@ def run(features, data, serial, plain, original, out, small):
         samples = [ordered(s[0], s[j + 2]) for s in points]
         if sum(len(s[0]) for s in samples) != int((y[:, 0] >= 3).sum()):
             raise ValueError("Lost gather")
-        model, history = train(samples, offsets, orders)
+        model, history = train(samples, offsets, orders, histories[0] if j else None)
         histories.append(history)
         if j == 0 and not small:
             state = torch.load(
