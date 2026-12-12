@@ -53,7 +53,7 @@ def reconcile(first, second):
     return second
 
 
-def describe(group):
+def describe(group, predictors=PREDICTORS, baseline="direct"):
     enrolled = len(group)
     group = [r for r in group if r["n"]]
     n = sum(r["n"] for r in group)
@@ -61,7 +61,7 @@ def describe(group):
         return []
     arr = np.array(
         [
-            [(r[m + "_both"] - r["direct_both"]) / r["n"] for m in PREDICTORS]
+            [(r[m + "_both"] - r[baseline + "_both"]) / r["n"] for m in predictors]
             for r in group
         ]
     )
@@ -89,7 +89,7 @@ def describe(group):
             "lo_ppm": round(lo[i] * 1e6),
             "hi_ppm": round(hi[i] * 1e6),
         }
-        for i, m in enumerate(PREDICTORS)
+        for i, m in enumerate(predictors)
     ]
 
 

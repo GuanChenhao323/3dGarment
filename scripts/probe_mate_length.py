@@ -180,7 +180,7 @@ def evaluate(table, obj):
     return stats
 
 
-def run(paired, out, *, evaluator=evaluate, implementation=__file__):
+def run(paired, out, *, evaluator=evaluate, implementation=__file__, trainer=fit):
     cfg = read(paired / "paired.json")
     paths = {s: paired / ("program." + s + ".jsonl") for s in ("train", "val")}
     for s, path in paths.items():
@@ -214,7 +214,7 @@ def run(paired, out, *, evaluator=evaluate, implementation=__file__):
             raise ValueError("Missing designs")
 
     stats = Counter()
-    table = fit(source("train"), stats)
+    table = trainer(source("train"), stats)
     record_json(out / "training.json", dict(stats))
     print(stats, flush=True)
     if cfg["smoke"]:
