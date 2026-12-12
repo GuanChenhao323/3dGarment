@@ -106,6 +106,7 @@ def run(root, source, cal, out, pilot):
                 "failed": int(d["failed"]),
                 "blocked": int(d["blocked"]),
             }
+            flags = {k: int(v) for k, v in flags.items()}
             counts[group, op[0]].update(flags)
             per.update(flags)
             if group in ("uncertain_drift", "uncertain_other", "unexplained"):

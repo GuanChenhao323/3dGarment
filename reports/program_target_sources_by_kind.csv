@@ -1,0 +1,14 @@
+source,kind,n,native,ratio_only,decoded,introduced,removed,failed,blocked
+lineage_factor,ease,60,3,3,3,0,0,0,0
+lineage_factor,gather,141,0,0,0,0,0,0,0
+lineage_factor,seam_equal,6,0,0,0,0,0,0,0
+other,ease,1016,10,10,9,0,1,0,0
+other,gather,2253,16,16,16,4,4,0,0
+other,seam_equal,10490,335,335,329,6,12,3,0
+uncertain_drift,ease,5,5,5,5,0,0,1,1
+uncertain_drift,gather,22,22,22,22,0,0,9,9
+uncertain_other,gather,2,2,2,2,0,0,0,0
+uncertain_other,seam_equal,2,2,2,2,0,0,0,0
+unexplained,ease,8,8,8,8,0,0,6,4
+unexplained,gather,174,174,174,173,0,1,73,56
+unexplained,seam_equal,87,87,87,83,0,4,43,34
