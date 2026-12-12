@@ -498,3 +498,22 @@ A local correction can fail even if the relation is known. We kept the original 
 We tested whether the generator can anticipate this limit. A [small vertex head](../docs/vertex-reachability.md) reads each incident edge and its partner. All four variants begin at the same program-supervised generator. We compare fitting vertices alone, directly penalizing declared seam error and penalizing a lower bound on the error left after correction. The last loss uses either declared relations or relations inferred from training lengths.
 
 Direct supervision left the fewest individually blocked stitches, 923 of 8,375 matched stitches across all valid drawings. The declared and measured budget losses left 982 and 980, respectively. They admitted exactly the same 70 designs under the necessary whole-pattern test. Large drawing offsets prompted an exploratory repeat with a second 10 mm limit on generation and fixed panel centroids. Both losses again admitted the same designs, now 67. Under either movement condition, every completely matched drawing with a training-unseen graph remained blocked. These results give no evidence of an advantage for program declarations in this auxiliary loss on the fixed assignments. They leave open the effect of executing predicted relations on new drawings.
+
+### Coupling the two sides of a seam through a finished length
+
+We let a predicted curve change length while keeping its direction and normalized shape. If an edge of length $L$ changes by $h$, its endpoints must move by displacements whose difference is $h/L$ times the original chord. Each panel vertex has one displacement shared by its incident edges. The sum of the new chords therefore remains zero. We express both material lengths relative to the same finished seam length. For gathering, the long side contributes its material length divided by the predicted gathering ratio. For ease, it contributes an interval. This makes the tolerance constraints linear in the length changes. We [bound movement over each curve](../docs/shared-lengths.md) by 10 mm in L1 and check the resulting contours for new cutting errors.
+
+On the same 500 development images, a verified success requires complete initial correspondence, all directed reference errors within 3 mm, preservation of the same assignments when rematched, no T1 failure and independent T2 success. Two generations reached the sequence limit. They remain in the denominator. We [independently rechecked every potential success](../reports/shared_lengths_verified_500.csv).
+
+| Operation source on the frozen program generator | Verified designs | Also exact graph | Verified with non-equal reference operations |
+|---|---:|---:|---:|
+| Uniform equality | 33 | 21 | 7 |
+| Predicted from measured-length supervision | 17 | 13 | 6 |
+| Predicted from program supervision | 43 | 28 | 17 |
+| Reference on matched stitches, diagnostic | 48 | 33 | 22 |
+
+Against uniform equality, program prediction gained eleven designs and lost one. The difference was 2.0 percentage points (paired bootstrap 95% interval 0.8 to 3.4). All twelve discordant designs had at least one non-equal reference operation. Both methods verified the same 26 all-equality designs. No verified successes occurred on the 111 unseen graphs. These comparisons were developed on the same validation cohort and are exploratory.
+
+The [minimum-radius calculation](../reports/shared_lengths_radius_500.csv) separates three barriers to correcting the 147 completely matched drawings. At a 10 mm radius, 83 survived a relaxed endpoint test, 75 survived independent fixed-direction curve checks, and just 52 admitted a simultaneous closed solution with reference declarations before checking cuts. The soft decoder met the directed criterion on 50 with these declarations. This small gap suggests limited room to improve the fixed-direction family by tuning its objective alone.
+
+A separate [plain serial control](../reports/serial_plain_summary_500.csv) learned geometry and pairing without a relation loss. With the earlier endpoint solver, it achieved 28 stable directed passes under equality and 30 with the frozen program predictor. The generator trained with declarations reached 24 under its own predicted relations. A benefit from changing relations on fixed geometry therefore does not establish that joint training improves generation.

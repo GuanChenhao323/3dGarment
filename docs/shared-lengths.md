@@ -61,3 +61,22 @@ for flag in --first ""; do
   python -B scripts/minimum_seam_radius.py "$d/pred" "$d/score" "$s/solve" "$s/radius" $flag
 done
 ```
+
+## Checks and controls
+
+Use the original control model and reference files from the same development split. The [fixed summary](../reports/shared_lengths_fixed_500.csv) measures errors at the original addresses. The [error analysis](../reports/shared_lengths_errors_500.csv) splits violations by whether they satisfy the proposed rule. The [radius table](../reports/shared_lengths_radius_500.csv) reports diagnostic feasibility under the reference operations.
+
+The [success check](../reports/shared_lengths_verified_500.csv) starts from all 500 outputs. Stable success implies complete original correspondence, directed success and no cutting failure. Check that gate on each input. For every eligible output, rebuild the curves, re-evaluate reference errors and T2, and independently rematch stitches. All other outputs receive zero success. This is sufficient for a stable success count. The separate full replay is needed to assess T2 without the gate, lost correspondences and fidelity on all valid drawings. The non-equal and gather counts are nested subsets of verified successes by reference operation, with the same overall denominator.
+
+Run the [plain control](vertex-reachability.md) before the second loop. Its original image decoder never trained against either operation source. Crossed predictions additionally use the frozen measured and program models. Only its equality projection provides a no-relation-supervision comparison to joint generation with this solver.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/check_shared_success.py "$PAIR" "$REF" "$d/pred" "$d/score" "$s/solve" "$s/check" $flag
+done
+for flag in --first ""; do
+  for mode in solve stable score; do
+    python -B scripts/plain_shared_lengths.py "$PAIR" "$REF" "$d/pred" "$d/score" "$d/plain_pred" "$d/plain_score" "$s/plain" "$mode" $flag
+  done
+done
+```
