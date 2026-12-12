@@ -279,3 +279,55 @@ for flag in --first ""; do
   "${py[@]}" scripts/probe_vertex_amount.py score "$R/control/probe" "$R/control/grade" "$R/pred/full" "$R/control/pred" "$R/control/radius" "$R/control/amount" $flag
 done
 ```
+
+## Projected-feature transfer on 500 development images
+
+All three vertex heads replayed the same generated actions. Of 500 inputs, 498 yielded drawings and two hit the action limit. Both failures are counted. The [score table](../reports/transfer_vertex_500.csv) contains the full set of outcomes under independent checking.
+
+| Coordinate training | Projection | Complete | T2 | Strict T2 | Verified | Exact and verified | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Position | Equal | 166 | 100 | 66 | 64 | 37 | .7196 | .7130 |
+| Position | Measured | 166 | 112 | 77 | 76 | 49 | .7225 | .7090 |
+| Position | Program | 166 | 120 | 85 | 83 | 56 | .7220 | .7125 |
+| Measured direct | Equal | 177 | 133 | 82 | 78 | 48 | .7175 | .7063 |
+| Measured direct | Measured | 177 | 141 | 93 | 89 | 59 | .7209 | .7121 |
+| Measured direct | Program | 177 | 152 | 101 | 98 | 68 | .7202 | .7105 |
+| Program direct | Equal | 167 | 138 | 81 | 79 | 47 | .7173 | .7091 |
+| Program direct | Measured | 167 | 143 | 91 | 90 | 58 | .7207 | .7057 |
+| Program direct | Program | 167 | 155 | 99 | 99 | 67 | .7203 | .7032 |
+
+**Controls.** In the [within-image comparisons](../reports/transfer_vertex_t2_sources_paired_500.csv), fixing program-direct drawings and replacing equality with the learned program gained 20 verifications with no loss (+4.0 percentage points, paired 95% interval 2.4 to 5.8). Against measured projection the gain was nine with no loss (+1.8 points, 0.8 to 3.0). Replacing both measured components with both program components gained 11 and lost one (+2.0 points, 0.8 to 3.4). At fixed program projection, the coordinate training substitution gained two and lost one. The alternative with measured coordinate supervision therefore deserves retention.
+
+**Fidelity.** Against position training with equality projection, switching both the training loss and policy to program supervision added 35 verifications with zero losses. Mean IoU changed by +0.00069 (−0.00091 to +0.00229) and F1 by −0.00983 (−0.01879 to −0.00106). The measured-direct coordinate head with program projection gained 34 verifications with zero losses and a mean F1 change of −0.00253 (−0.01222 to +0.00708). A small interval around the difference is not a test of equivalence.
+
+**Effect of the image representation.** At fixed program-direct training and program projection, [projected versus cell features](../reports/vertex_transfer_paired_500.csv) increased IoU by 0.02350 (0.01335 to 0.03364). Independent T2 changed from 156 to 155. Verification changed from 87 to 99 (26 gains and 14 losses, two-sided exact p = 0.0807). This is a second representation of the same development images. Both models use the same seed and split.
+
+**Where success stops.** The [projected replay](../reports/transfer_vertex_t2_sources_500.csv) gave 238 native passes, 157 transferred, 155 independently matched and 99 strict. All 99 strict cases verified. Of the 166 generated graphs exactly matching the target, 112 also had complete initial correspondence, and 67 verified. On the 111 unseen inputs, seven had complete correspondence, four verified and zero verified with exact structure.
+
+To reproduce the cross-feature table, keep the cell experiment's paths. Let `Q` point to the projected transfer study.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/compare_vertex_transfer.py "$R/control/replay" "$Q/full/grade" "$Q/full/draw" "$R/control/pred" "$R/control/grade" "$v/score/full" "$Q/cross" $flag
+done
+```
+
+### Projected model with a fixed gather amount
+
+On the same program-direct drawing use the direction and location decisions of each readout and recompute the projection with the single training mode. The [overall results](../reports/transfer_gather_mode_500.csv) retain the two action-limit failures. The [matched-operation groups](../reports/transfer_gather_mode_changes_500.csv) classify only the 498 parsed drawings.
+
+| Role predictor | Amount | Reference errors | T2 | Verified | Exact and verified | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Measured | Fixed 1.10 | 1,405 | 154 | 101 | 69 | .7180 | .7108 |
+| Measured | Learned | 1,350 | 143 | 90 | 58 | .7207 | .7057 |
+| Program | Fixed 1.10 | 1,385 | 158 | 102 | 70 | .7179 | .7089 |
+| Program | Learned | 1,306 | 155 | 99 | 67 | .7203 | .7032 |
+
+With program roles, learning the ratio [gained no verifications and lost three](../reports/transfer_gather_mode_paired_500.csv) relative to the constant. It reduced matched seam errors by 79 and improved mean IoU by 0.00243 (0.00114 to 0.00370). The 23 complete designs with only modal reference gathers all verified with the fixed amount and 20 verified with the regressed amount. Among 57 complete designs containing other ratios, none verified with either choice. Among the other 87 complete designs, 79 verified under either program policy. Holding the amount fixed, switching measured roles to program roles gained only one verification. The groups do not identify a unique cause for all errors, since the predicted roles and edges can be wrong as well.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/transfer_gather_mode.py predict "$root/projected/full/data" "$Q/full/draw" "$Q/modal_fixed" $flag
+  "${py[@]}" scripts/transfer_gather_mode.py score "$PAIR" "$REF" "$Q/full/draw" "$Q/full/grade" "$Q/modal_fixed" "$Q/modal_score" $flag
+done
+```
