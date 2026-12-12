@@ -64,7 +64,7 @@ def observations(obj):
         y, j = b
         s = curve(panels[x], i)
         length = float(s.length())
-        if not math.isfinite(length) or length <= 0:
+        if not math.isfinite(length) or length < 0:
             raise ValueError("Unusable anchor")
         prefix = Prefix(
             x,
@@ -79,7 +79,7 @@ def observations(obj):
         )
         # Only the labels below see the second shape or the reference relation.
         target = float(curve(panels[y], j).length())
-        if not math.isfinite(target) or target <= 0:
+        if not math.isfinite(target) or target < 0:
             raise ValueError("Unusable target")
         yield prefix, Answer(
             target,
@@ -93,10 +93,16 @@ def keys(x):
     return (x[:-1], x[:4], x[:2])
 
 
-def fit(rows):
+def fit(rows, stats=None):
     table = defaultdict(list)
     for obj in rows:
         for x, y in observations(obj):
+            if stats is not None:
+                stats["cross_panel"] += 1
+                stats["zero_anchor"] += int(x.length == 0)
+                stats["zero_target"] += int(y.length == 0)
+            if x.length == 0:
+                continue  # A ratio cannot be learned. Apply the same mask to both predictors.
             # Training outputs are second/first length ratios and directed rule labels.
             item = (x.length, y._replace(length=y.length / x.length))
             for key in keys(x):
@@ -151,6 +157,8 @@ def score(table, x, y):
     pred["declared"] = execute(x.length, *cat, y.factor)
     result = {
         "n": 1,
+        "zero_anchor": int(x.length == 0),
+        "zero_target": int(y.length == 0),
         "typed_supported": int(amount is not None),
         "inferred_category": int(cat == guess),
         **{"level" + str(i): int(level == i) for i in range(4)},
@@ -204,7 +212,10 @@ def run(paired, out):
         if i != cfg["sizes"][s]:
             raise ValueError("Missing designs")
 
-    table = fit(source("train"))
+    stats = Counter()
+    table = fit(source("train"), stats)
+    record_json(out / "training.json", dict(stats))
+    print(stats, flush=True)
     if cfg["smoke"]:
         labels = [{"rank": i, "exact": -1} for i in range(1, cfg["sizes"]["val"] + 1)]
     else:

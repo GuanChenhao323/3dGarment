@@ -47,3 +47,18 @@ def test_nearest_and_no_forward_visibility_for_self_seams():
     table = {x[:2]: [(i, y) for i in range(120)]}
     level, vals = neighbors(table, x)
     assert level == 2 and len(vals) == 31
+
+
+def test_zero_lengths_keep_validation_denominator_and_skip_undefined_training_ratios():
+    from collections import Counter
+
+    obj = sample("program")
+    for p in obj["panels"]:
+        p["verts"][0] = p["verts"][1]
+    stats = Counter()
+    table = fit([obj], stats)
+    assert stats == {"zero_target": 1, "zero_anchor": 1, "cross_panel": 3}
+    x, y = next(observations(obj))
+    assert neighbors(table, x)[1]
+    d = score(table, x, y)
+    assert d["n"] == d["zero_anchor"] == d["zero_target"] == 1
