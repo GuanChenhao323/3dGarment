@@ -102,8 +102,11 @@ def solve(d, rules):
         return {k: {"status": "generation_rejected"} for k in POLICIES}
     obj = d["geometry"]
     p = parse_output(compact(obj), "geometry")[0]
+    equality = [["seam_equal", *k] for k in sorted(pair(s.a, s.b) for s in p.stitches)]
     ops = {
         m: sorted(expand(obj, codes), key=lambda op: pair(*op[1:3]))
+        if any(codes)
+        else equality
         for m, codes in rules.items()
     }
     return project(ops, p)
