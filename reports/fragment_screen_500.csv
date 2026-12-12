@@ -1,0 +1,7 @@
+support,mode,n,valid,offered,splices,picked,novel,ordered,exact,sum_graph,any_graph,any_ordered,exact_gains,exact_losses,any_graph_gains,any_graph_losses
+total,whole,500,500,28568,0,0,0,144,136,128,344,354,0,0,0,0
+total,mixed,500,500,31998,24000,59,39,151,141,141,303,320,11,6,5,46
+seen,whole,389,389,21464,0,0,0,143,136,128,344,341,0,0,0,0
+seen,mixed,389,389,24894,18672,28,16,148,140,140,300,308,10,6,2,46
+unseen,whole,111,111,7104,0,0,0,1,0,0,0,13,0,0,0,0
+unseen,mixed,111,111,7104,5328,31,23,3,1,1,3,12,1,0,3,0
