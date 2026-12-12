@@ -176,3 +176,51 @@ bash scripts/finish_conditioned_images.sh "$(command -v python)" "$PAIR" "$REF" 
 ```
 
 Use directories on the same home filesystem. Unchanged immutable derived cases use hard links. The comparison checks both proposals and the full drawing before sharing results. In the second stage the saved input digests must also agree. Keep the two studies' checkpoints immutable.
+
+## Compare final shapes and jointly choose boundary positions
+
+Continue with the full validation variables above. Use separate pilot and full folders for the two comparison tables. The inference step considers the masks of the original and retrieved graphs and the four highest scoring masks per candidate name. Additional names require predicted presence of at least 0.2. Each candidate link requires its two active endpoint masks. Each occupied position has exactly one partner. Use the original image probabilities, the conditioned probabilities above, and their centered version with 0.5 subtracted before normalization. Each solve has limits of 2,000 nodes and 12 seconds. Only the uncentered conditional output continues to drawing. The reference enters scoring after the proposals are fixed.
+
+```bash
+jb="$OUT/boundary"
+jbd="$jb/drawing"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/compare_image_reranking.py "$s" "$z/score" "$a" "$z/shape" "$y" "$y/comparison/$part" "${opt[@]}"
+  python -B scripts/joint_boundary_partners.py "$f" "$g" "$jb" "${opt[@]}"
+  python -B scripts/score_joint_boundary.py "$PAIR" "$f" "$g" "$y/graphs" "$a" "$jb" "$jb/score/$part" "${opt[@]}"
+done
+python -B scripts/export_joint_boundary.py "$g" "$jb" "$jbd/graphs"
+python -B scripts/draw_image_incidence.py "$PAIR" "$FEATURES" "$f" "$jbd/graphs" "$jbd/draw"
+python -B scripts/infer_incidence_rules.py "$FEATURES" "$f" "$jbd/graphs" "$jbd/draw" "$VISUAL" "$jbd/rules"
+args=("$PAIR" "$REF" "$FEATURES" "$f" "$y" "$jbd" "$jbd/evaluation")
+python -B scripts/evaluate_joint_drawings.py "${args[@]}" --pilot
+python -B scripts/evaluate_joint_drawings.py "${args[@]}"
+```
+
+The paired evaluation reuses a design only if its drawing and its predicted relations match. Failed searches contribute zero to success, IoU and F1. Chamfer distance is conditional on valid geometry. Preserve the output directory between the eight-design pilot and the full run. Use fresh directories for a changed protocol.
+
+## Edit the first proposed gather
+
+Return to the original coupled drawings. The first study uses the 18 stable designs with a predicted gather. The audit tests the first proposal in generated edge order on all 500 inputs. Apply a 5% relative increase to the predicted ratio, measured ratio or training mode. For evaluation, multiply the independent reference ratio by 1.05. Require the correct target, type and direction, a residual within 3 mm, no newly broken matched seam and no new cutting failure. The assembly control uses the two preselected designs, their original reference patterns and the same procedural body. Run in the server environment with Warp, CGAL and ezdxf.
+
+```bash
+ed="$OUT/gather_edits"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/edit_image_gathers.py "$r" "$z/panels" "$z/score" "$z/shape" "$ed" "${opt[@]}"
+done
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/assemble_image_edits.py "$ed" "$ed/assembly" "${opt[@]}"
+done
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/control_image_edits.py "$PAIR" "$REF" "$ed" "$ed/assembly" "$ed/control" "${opt[@]}"
+  python -B scripts/audit_image_edit_targets.py "$PAIR" "$r" "$z/panels" "$z/score" "$z/shape" "$ed" "$ed/audit" "${opt[@]}"
+done
+```
