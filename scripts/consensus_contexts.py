@@ -147,13 +147,17 @@ def run(features, data, serial, plain, pilot, out, first):
         files[name] = digest(dest)
         counts = aggregate(rows)
         total.update(counts)
-        if start == 0 and not first:
-            if read(out / "first.json") != {
+        if (
+            start == 0
+            and not first
+            and read(out / "first.json")
+            != {
                 "source": stamp,
                 "files": files,
                 "counts": dict(total),
-            }:
-                raise ValueError("Pilot changed")
+            }
+        ):
+            raise ValueError("Pilot changed")
         print(end, total["used"], total["designs"], flush=True)
     record_json(
         out / ("first.json" if first else "done.json"),
