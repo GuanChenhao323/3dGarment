@@ -83,3 +83,15 @@ def test_reuse_is_not_a_duplicate_pair():
     gated = shared_gate(data, {1})
     assert [r["t2"] for r in gated] == ["0", "0", "1", "1"]
     assert data[0]["t2"] == "1"
+
+
+def test_split_shared_address_needs_correct_order_and_flip():
+    from audit_bridge_subdivision import compare
+
+    a, b = {"p": 3, "q": 4}, {"p": 4, "q": 4}
+    s = [(("p", 0), ("q", 0), 0), (("p", 0), ("q", 1), 1)]
+    g = [(("p", 1), ("q", 0), 0), (("p", 0), ("q", 1), 1)]
+    counts = compare(a, s, b, g)
+    assert counts["tested_orders"] == 2 and counts["valid_orders"] == 1
+    assert not compare(a, s, b, [(x, y, 0) for x, y, f in g])["possible"]
+    assert not compare(a, s, a, g)["tested_orders"]
