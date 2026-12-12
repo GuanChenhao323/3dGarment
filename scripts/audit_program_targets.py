@@ -61,7 +61,8 @@ def measure(p, ops, lengths):
 
 
 def audit(i, text, ref):
-    if text != targets(ref)["program"]:
+    excluded = Counter()
+    if text != targets(ref, excluded=excluded)["program"]:
         raise ValueError("Expected exact supervised answer")
     gt, truth = reference(ref)
     p, ops, err = parse_output(text, "program")
@@ -78,13 +79,32 @@ def audit(i, text, ref):
     assigned = matched_ops(grade)
     missing = len(ops) - len(assigned)
     changed = len(set(map(key, assigned)) - set(map(key, ops)))
+    pre, post = (checked(q, grade)[0] for q in (p, out))
+
+    def failures(report):
+        checks = Counter(
+            x["check"]
+            for x in report["items"]
+            if x["level"] in ("T0", "T2") and x["status"] == "fail"
+        )
+        return {k: checks[k] for k in ("ease_ratio", "gather_ratio", "seam_length")} | {
+            "other": sum(
+                v
+                for k, v in checks.items()
+                if k not in ("ease_ratio", "gather_ratio", "seam_length")
+            )
+        }
+
     row = dict(
         rank=i,
         matched=len(assigned),
         missing=missing,
         changed=changed,
-        t2=int(t2_from_report(checked(p, grade)[0])),
-        repaired_t2=int(t2_from_report(checked(out, grade)[0])),
+        **{"unstitched_" + k: excluded[k] for k in ("seam_equal", "ease", "gather")},
+        **failures(pre),
+        **{"post_" + k: v for k, v in failures(post).items()},
+        t2=int(t2_from_report(pre)),
+        repaired_t2=int(t2_from_report(post)),
         **{
             k: sum(d[k] for d in details)
             for k in ("stored", "over", "introduced", "cleared", "failed", "blocked")
@@ -143,6 +163,15 @@ def run(source, refs, out, pilot):
         seams.extend(details)
         if i % 50 == 0:
             print(i, flush=True)
+    if not pilot:
+        totals = Counter(
+            {
+                k: sum(r["unstitched_" + k] for r in rows)
+                for k in ("seam_equal", "ease", "gather")
+            }
+        )
+        if totals != Counter(manifest["val"]["unstitched_relations"]):
+            raise ValueError("Unstitched supervision changed")
     write(out / "cases.csv", rows)
     write(out / "seams.csv", seams)
     summary = {
