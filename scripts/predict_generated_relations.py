@@ -1,9 +1,12 @@
 """Run the frozen relation predictor on archived image-generated free-form patterns."""
 
 import argparse
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
+import yaml
 from localize_sleeve_damage import digest
 from prepare_recovered_drapes import record_json
 
@@ -67,10 +70,14 @@ def run(a):
     ref = json.loads((a.root / "gen_v2_val/clean/batch_protocol.json").read_text())
     adapter = Path(ref["adapter"])
     cfg_path = Path("configs/sft_qwen3vl_4b_gen_v2.yaml")
+    original = subprocess.check_output(
+        ["git", "show", f"{ref['revision']}:{cfg_path.as_posix()}"]
+    )
     if (
         digest(adapter / "adapter_model.safetensors") != ref["adapter_sha256"]
         or digest(adapter / "adapter_config.json") != ref["adapter_config_sha256"]
-        or digest(cfg_path) != ref["config_sha256"]
+        or hashlib.sha256(original).hexdigest() != ref["config_sha256"]
+        or yaml.safe_load(original) != yaml.safe_load(cfg_path.read_bytes())
     ):
         raise ValueError("Frozen predictor changed")
     a.out.mkdir(parents=True, exist_ok=True)
@@ -81,6 +88,8 @@ def run(a):
             "archive": ARCHIVE,
             "adapter": ref["adapter_sha256"],
             "config": ref["config_sha256"],
+            "current_yaml": digest(cfg_path),
+            "config_revision": ref["revision"],
             "source": digest(a.root / "sft/geomonly/sft.test.jsonl"),
             "script": digest(Path(__file__)),
             "batch": a.batch,
