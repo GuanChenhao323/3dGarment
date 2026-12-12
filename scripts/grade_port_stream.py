@@ -144,6 +144,21 @@ def summarize(rows):
     return initial, table, tests
 
 
+def score_archive(root, script):
+    cfg = read(root / "protocol.json")
+    files = sealed(root, "all")
+    tables = {"all/summary.csv", "all/contrasts.csv"}
+    expected = {f"case_{i:03d}.json" for i in range(1, 501)}
+    if (
+        cfg["code"] != digest(Path(__file__).with_name(script + ".py"))
+        or cfg["helpers"] != signature(cfg["helpers"])
+        or set(files) != expected | tables
+        or any(digest(root / k) != files[k] for k in tables)
+    ):
+        raise ValueError("Stale scores")
+    return cfg, files
+
+
 def run(paired, refs, draw, topology, prior, solved, old, out, first):
     if not out.resolve().is_relative_to(Path.home().resolve()):
         raise ValueError("Home only")
@@ -153,9 +168,9 @@ def run(paired, refs, draw, topology, prior, solved, old, out, first):
     inputs = sealed(draw, part)
     cfg = read(topology / "protocol.json")
     ts = read(topology / "done.json")
-    base, rf = archive(prior, "score_stitch_vertex")
+    base, rf = score_archive(prior, "score_stitch_vertex")
     solution, sf = archive(solved, "solve_stitch_vertex")
-    ctrl, cf = archive(old, "grade_stitch_vertex")
+    ctrl, cf = score_archive(old, "grade_stitch_vertex")
     if (
         len(inputs) != n
         or pred["code"] != digest(Path(__file__).with_name("draw_port_stream.py"))
