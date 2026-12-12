@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Start after the 4B smoke validation has taken its lock. One designated device only.
 set -euo pipefail
+source scripts/wait_stitch_device.sh
 python_bin=$1
 small=$2
 study=$3
@@ -14,7 +15,7 @@ export CUDA_VISIBLE_DEVICES="$gpu"
 exec 7>>"$study/queue8b.lock"
 flock -n 7
 guard() {
-    git diff --quiet "$base" -- sewable/ scripts/train_stitch_program.py scripts/predict_stitch_program.py \
+    git diff --quiet "$base" -- scripts/wait_stitch_device.sh sewable/ scripts/train_stitch_program.py scripts/predict_stitch_program.py \
         scripts/score_stitch_program.py scripts/solve_local_seam_graph.py scripts/run_stitch_smoke_validation.sh \
         scripts/queue_stitch_8b.sh scripts/prepare_stitch_8b.py configs/stitch_8b_sha256.json configs/sft_qwen3vl_8b.yaml
     test "$(realpath "$study/holdout")" = "$(realpath "$small/holdout")"
@@ -44,15 +45,8 @@ flock -n 9
 for arm in geometry program; do
     guard
     test ! -e "$study/smoke/run_$arm"
-    for k in 1 2 3; do
-        sleep 5
-        read -r free util < <(nvidia-smi -i "$gpu" --query-gpu=memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ,)
-        echo "$(date -Is) $arm free=$free util=$util"
-        if (( free < 68000 || util > 5 )); then
-            echo "Card busy, stop before $arm"
-            exit 1
-        fi
-    done
+    wait_stitch_device "$gpu" "8B train $arm"
+    guard
     "$python_bin" -B -u scripts/train_stitch_program.py "$study/smoke" "$study/holdout" --train "$arm" > "$study/smoke_$arm.log" 2>&1
     test -s "$study/smoke/run_$arm/final/adapter_model.safetensors"
     echo "$(date -Is) $arm finished"

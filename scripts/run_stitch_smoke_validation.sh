@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Queue once, after the existing 4B smoke trainer has locked its queue.
 set -euo pipefail
+source scripts/wait_stitch_device.sh
 python_bin=$1
 study=$2
 gpu=$3
@@ -16,7 +17,7 @@ exec 9>>"$study/smoke_queue.lock"
 echo "$(date -Is) waiting for smoke training"
 flock 9
 check_code() {
-    git diff --quiet "$base" -- sewable/ scripts/predict_stitch_program.py \
+    git diff --quiet "$base" -- scripts/wait_stitch_device.sh sewable/ scripts/predict_stitch_program.py \
         scripts/score_stitch_program.py scripts/solve_local_seam_graph.py \
         scripts/train_stitch_program.py scripts/run_stitch_smoke_validation.sh || {
         echo "Study code changed"
@@ -33,15 +34,8 @@ test ! -e "$study/score_validation8"
 "$python_bin" -B scripts/predict_stitch_program.py "$study/smoke" "$study/validation8" prepare "$study/holdout" --split val --n 8
 for arm in geometry program; do
     check_code
-    for k in 1 2 3; do
-        sleep 5
-        read -r free util < <(nvidia-smi -i "$gpu" --query-gpu=memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ,)
-        echo "$(date -Is) $arm free=$free util=$util"
-        if (( free < 68000 || util > 5 )); then
-            echo "Card busy, stopped before $arm"
-            exit 1
-        fi
-    done
+    wait_stitch_device "$gpu" "validation $arm"
+    check_code
     "$python_bin" -B -u scripts/predict_stitch_program.py "$study/smoke" "$study/validation8" predict "$arm" --batch 2
 done
 check_code

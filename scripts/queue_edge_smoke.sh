@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Serialize the validation-only 2x2 feasibility experiment after the existing 8B queue.
 set -euo pipefail
+source scripts/wait_stitch_device.sh
 py=$1
 small=$2
 large=$3
@@ -18,7 +19,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_VISIBLE_DEVICES=""
 guard() {
-    git diff --quiet "$base" -- sewable/ scripts/{edge_program,edge_reach,seam_reach,fit_edge_ablation,evaluate_edge_ablation,predict_stitch_program,score_stitch_program,solve_local_seam_graph,stitch_topology,compare_visible_repairs,repair_rectangular_panels,trace_sparse_repairs}.py scripts/queue_edge_smoke.sh
+    git diff --quiet "$base" -- scripts/wait_stitch_device.sh sewable/ scripts/{edge_program,edge_reach,seam_reach,fit_edge_ablation,evaluate_edge_ablation,predict_stitch_program,score_stitch_program,solve_local_seam_graph,stitch_topology,compare_visible_repairs,repair_rectangular_panels,trace_sparse_repairs}.py scripts/queue_edge_smoke.sh
     test "$(basename "$refs")" = sft.val.jsonl
     test -s "$refs"
     "$py" -B - "$src" "$study" "$inputs" "$large" <<'PY'
@@ -66,15 +67,8 @@ test -s "$large/score_validation8/summary.json"
 test ! -e "$out"
 ready() {
     guard
-    for k in 1 2 3; do
-        sleep 5
-        read -r free util < <(nvidia-smi -i "$gpu" --query-gpu=memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ,)
-        echo "$(date -Is) $1 free=$free util=$util"
-        if (( free < 68000 || util > 5 )); then
-            echo "Busy card, stopping before $1"
-            exit 1
-        fi
-    done
+    wait_stitch_device "$gpu" "$1"
+    guard
 }
 for order in links_first shapes_first; do
     for arm in geometry program; do
