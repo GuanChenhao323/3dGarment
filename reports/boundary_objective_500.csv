@@ -1,0 +1,12 @@
+support,pool,n,exact,unavailable,failed,identical,higher,tied,lower,dominated,name_loss,mask_loss,link_loss
+total,all,500,165,4,1,124,1,0,370,216,122,331,277
+total,inside,347,160,0,0,124,0,0,223,130,37,195,179
+total,outside,149,5,0,1,0,1,0,147,86,85,136,98
+total,unsupported,4,0,4,0,0,0,0,0,0,0,0,0
+seen,all,389,161,0,0,121,1,0,267,159,76,237,198
+seen,inside,295,156,0,0,121,0,0,174,104,27,153,138
+seen,outside,94,5,0,0,0,1,0,93,55,49,84,60
+unseen,all,111,4,4,1,3,0,0,103,57,46,94,79
+unseen,inside,52,4,0,0,3,0,0,49,26,10,42,41
+unseen,outside,55,0,0,1,0,0,0,54,31,36,52,38
+unseen,unsupported,4,0,4,0,0,0,0,0,0,0,0,0
