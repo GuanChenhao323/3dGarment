@@ -74,3 +74,22 @@ Use the 500 development images, with the first eight as a replay check. The shif
 A ring discards geometry, starts at the least cyclic rotation and records free edges, self-seam offsets, stitch flips and repeated neighbour identity within a panel. It omits the neighbour's edge index. Every ring can be present separately even if no training garment instantiates the target pairing or relative phase. A complete component retains both directed successor and stitch involution. Encoding disagreement is sensitive to order, so structural success is assessed separately.
 
 Of 111 designs with novel exact cyclic keys, 104 have support for every individual ring. Only three have support for every complete component. The geometry and program models first disagree within a supported prefix on 107 and 108 of these designs, respectively. With the correct history, the program model misses 60 of 111 first unsupported decisions. It misses 1,011 of 12,906 events overall with aligned images and 2,431 after shifting images. The gap establishes image dependence under teacher forcing. It does not measure free-running recovery. See the [design counts](../reports/anonymous_prefix_500.csv) and [event counts](../reports/anonymous_prefix_events_500.csv).
+
+## Neighbour votes from aligned and shifted image embeddings
+
+The frozen pre-run decision and the [prefix counts](../reports/anonymous_prefix_500.csv) were committed in 3a549ef. For each model we compute cosine similarities of the validation and training images using its frozen image embedding. The 32 nearest designs are ranked with stable ties in training order. At each step a neighbour contributes its next action if the panel ordinal, current panel's action prefix, and number of live seams match and that action is legal. Its previous panels may differ. When three or more neighbours qualify, their empirical distribution receives weight 0.25 and the masked network distribution receives 0.75. The original network supplies all drawing and relation outputs. Neither model reads validation labels at inference.
+
+In the shifted condition only the neighbour list is shifted by one across the full 500 validation images. The recurrent model keeps its own image. For each network we first disable voting and require exact reproduction of all previously saved masked actions and termination statuses. The pilot takes the first eight images. Run the complete comparison only after the pilot passes.
+
+```bash
+d="$OUT/anonymous/full"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  v="$d/vote/$part"
+  python -B scripts/panel_vote.py "$FEATURES" "$d/data" "$d/fit" "$d/pred" "$v" "${opt[@]}"
+  python -B scripts/score_panel_vote.py "$PAIR" "$d/pred" "$v" "$v/grade"
+done
+```
+
+The scoring pass independently reconstructs training support and validation keys. Rejected drawings and limit failures contribute zero. The eligible and changed columns count designs with at least one qualifying vote or at least one changed action, respectively. The paired differences use aligned votes minus the indicated control. All image indices, per-design records and network outputs remain on the server.
