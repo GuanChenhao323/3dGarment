@@ -22,3 +22,16 @@ def test_limit_and_zero_coverage(monkeypatch):
         row["program"]["verified"] = 1
         with pytest.raises(ValueError):
             m.summarize([row], False, full)
+
+
+def test_only_discard_placement_for_topology():
+    import numpy as np
+    from anonymous_pattern import CLOSE, END, FREE, OPEN, draw
+
+    tokens = [OPEN, FREE, CLOSE, END]
+    x = np.zeros((4, 14))
+    x[:3, :2] = [[0, 0], [50, 0], [0, 60]]
+    g, _ = draw(tokens, [0, 0, 0, -1], x)
+    g["panels"][0]["place"] = [0.1] * 6
+    assert m.action_key(g) == tokens
+    assert g["panels"][0]["place"] == [0.1] * 6

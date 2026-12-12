@@ -131,6 +131,15 @@ def scores(item, metrics, old, truth, before, complete, goal=None):
     return row
 
 
+def action_key(obj):
+    # Topology uses neither 3D placement nor declarations. Re-averaging
+    # floating-point placements in the training round trip is not idempotent.
+    panels = [{**p, "place": [0.0] * len(p["place"])} for p in obj["panels"]]
+    return supervision(
+        {**obj, "panels": panels, "relations": [0] * len(obj["stitches"])}
+    )[1]
+
+
 def assess(i, d, r, ref, base, given, full):
     row = {"rank": i, "unseen": base["unseen"], "checks": {}}
     if not i == r["rank"] == d["rank"] == base["rank"]:
@@ -146,7 +155,7 @@ def assess(i, d, r, ref, base, given, full):
     if given:
         g, truth = ground(
             json.loads(target_of(ref)),
-            supervision({**obj, "relations": [0] * len(obj["stitches"])})[1],
+            action_key(obj),
         )
         if g["stitches"] != obj["stitches"]:
             raise ValueError("Different given partners")
