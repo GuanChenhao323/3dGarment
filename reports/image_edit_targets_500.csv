@@ -1,0 +1,17 @@
+group,method,n,proposed,unmatched,wrong,correct,common,already,target_ok,moved,below_floor,failed,harmed,new_cut,local_ok,rescued,lost
+total,unchanged,500,326,165,20,141,48,8,8,0,0,0,0,0,8,0,0
+total,predicted,500,326,165,20,141,48,8,52,313,0,0,9,19,51,48,5
+total,measured,500,326,165,20,141,48,8,45,291,22,0,7,16,43,38,3
+total,training_mode,500,326,165,20,141,48,8,41,312,0,0,8,18,39,39,8
+stable,unchanged,18,18,0,0,18,18,0,0,0,0,0,0,0,0,0,0
+stable,predicted,18,18,0,0,18,18,0,18,18,0,0,0,0,18,18,0
+stable,measured,18,18,0,0,18,18,0,13,18,0,0,0,0,13,13,0
+stable,training_mode,18,18,0,0,18,18,0,18,18,0,0,0,0,18,18,0
+common,unchanged,48,48,0,0,48,48,0,0,0,0,0,0,0,0,0,0
+common,predicted,48,48,0,0,48,48,0,39,48,0,0,0,0,39,39,0
+common,measured,48,48,0,0,48,48,0,32,48,0,0,0,0,32,32,0
+common,training_mode,48,48,0,0,48,48,0,37,48,0,0,0,0,37,37,0
+other,unchanged,93,93,0,0,93,0,8,8,0,0,0,0,0,8,0,0
+other,predicted,93,93,0,0,93,0,8,13,90,0,0,4,7,12,9,5
+other,measured,93,93,0,0,93,0,8,13,89,1,0,3,6,11,6,3
+other,training_mode,93,93,0,0,93,0,8,4,89,0,0,4,5,2,2,8
