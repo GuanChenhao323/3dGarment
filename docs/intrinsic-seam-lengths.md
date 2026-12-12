@@ -97,3 +97,7 @@ The [full scores](../reports/metric_free_full_summary_500.csv) agree with every 
 ## Full rematching of adjustable targets
 
 The [adjustable results](../reports/adjust_metric_full_summary_500.csv) reproduce every shared field of the gated table. With the program head, changing from fixed to adjustable targets increased verified successes from 74 to 76 and valid drawings from 469 to 496. Mean panel IoU increased from 0.6450 to 0.6718. Because failures contribute zeros, this contrast combines coverage with drawing accuracy. Tightening predicted ease gave 90 verified successes and 170 T2 passes. Of the 90, only 34 met the additional 10 mm vertex screen. Consult the [contrasts](../reports/adjust_metric_full_contrasts_500.csv) and the separate [whole-curve experiment](pair-readout.md#bounded-comparison-with-a-common-policy-for-ease) before interpreting this as an improvement under a displacement constraint.
+
+## Matched controls after full rematching
+
+The [six-arm table](../reports/metric_factorial_full_summary_500.csv) agrees with all 18 rows of the gated results on every shared column. With learned lengths, both conservative program and measured supervision retained similar mean IoU (0.6717 and 0.6719). The corresponding F1 values were 0.6656 and 0.6616. For the program arm, switching to the original drawing's lengths reduced verification from 90 to 89 and F1 from 0.6656 to 0.6579. See the [paired differences](../reports/metric_factorial_full_contrasts_500.csv). Earlier movement checks remain essential for these unconstrained generation variants.
