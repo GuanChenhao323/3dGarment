@@ -657,3 +657,9 @@ On the [same 500 development images](../docs/measured-distribution.md), equality
 ### Separating gather location and magnitude
 
 In the [crossed comparison](../docs/measured-distribution.md), changing only the amount predictor left the same designs verified with either role head. Using declared role targets added one verification with either amount head. On the 760 matched nonmodal gathers, program amounts reduced violations by two under the program role head and increased them by four under the measured role head. The ten net recoveries across all stitches for two program heads versus two measured heads comprised 34 topology groups with gains and 29 with losses (exploratory grouped sign p = 0.411). These data do not establish an advantage for program supervision over geometry-derived supervision.
+
+### How much could better gather declarations recover?
+
+With the [same generated pairs and movement budget](../docs/measured-distribution.md), supplying the independent ratio at correctly directed gathers reduced matched violations from 1,454 to 1,209. Correcting gather categories and directions at all matched stitches as well reduced this to 1,024. Verified designs increased from 60 to 64 and 66 respectively. These are privileged diagnostics using the scoring declarations. They cannot serve as inference results.
+
+After the wider substitution, 355 of 500 designs lacked complete correspondence despite having a valid drawing. Another four failed generation and 75 failed an independent length check with complete correspondence. All 66 remaining designs verified. The results separate two open problems. Better ratio estimates can recover local passes. Whole-design validation also requires generated pairs that can be aligned with the intended construction.

@@ -143,3 +143,67 @@ done
 ```
 
 The [first eight cases](../reports/privileged_joint_8.csv) had 27 independent violations with the program head. The amount intervention changed 13 declarations on three designs and reduced violations to 21. The declared intervention changed 14 declarations on the same number of designs and also yielded 21 violations. No design verified in any arm. This small check is for the implementation.
+
+### What accurate rules can change
+
+Under the [full privileged intervention](../reports/privileged_joint_summary_500.csv), three outputs in each arm kept the first projection after a cut rejection. There were no first-stage failures or node-limit fallbacks. Four rejected generations remained in each denominator.
+
+| Input to solver | Changed operations | Changed rule sets | Violations | T2 | Verified | Exact and verified |
+|---|---:|---:|---:|---:|---:|---:|
+| Predicted median | 0 | 0 | 1,454 | 100 | 60 | 40 |
+| Matched amounts | 579 | 144 | 1,209 | 104 | 64 | 42 |
+| Matched gather declarations | 948 | 211 | 1,024 | 105 | 66 | 43 |
+
+The [amount substitutions](../reports/privileged_joint_seams_500.csv) recovered 245 of the 660 nonmodal gather errors and introduced two, leaving 417. Supplying all matched gather declarations left 325. Relative to prediction, 337 nonmodal errors were fixed and two introduced. The latter intervention also recovered 123 ordinary passes and lost 27. One additional modal gather failed. Changing one seam can alter adjacent seams.
+
+The [paired totals](../reports/privileged_joint_contrasts_500.csv) give 0.490 fewer errors per input for amounts alone (95% design bootstrap interval 0.390 to 0.594) and 0.860 fewer with the matched gather declarations (0.716 to 1.018). The six additional verified designs in the latter arm came from five reference topologies. One previously passing T2 design failed while six gained T2. No previously verified design was lost.
+
+Only 141 inputs had a complete original match. With the matched declarations, 66 of these passed all independent lengths and all 66 survived cutting, rematching and T2. Of the 434 inputs that did not verify, four failed generation, 355 had incomplete correspondence and 75 had complete matches but failed at least one length check. An incomplete reference match can reflect the generated structure or the assignment algorithm. On the 111 training-unseen designs, the error count fell from 436 to 380 with amounts and 320 with matched declarations. None of the five complete matches passed all length checks.
+
+The next comparison should distinguish failed generation of seam structure from failure to assign corresponding edges. Improving conditional amount prediction has a separate, measurable target on matched nonmodal gathers. The results do not justify a new global threshold or a claim of better simulation.
+
+To reproduce the stage counts, continue with the same private development directory.
+
+```bash
+python -B - "$j/privileged" <<'PY'
+from pathlib import Path
+import hashlib
+import json
+import sys
+root = Path(sys.argv[1])
+manifest = json.loads((root / 'all/done.json').read_text())
+rows = []
+for name, expected in manifest["files"].items():
+    content = (root / name).read_bytes()
+    assert hashlib.sha256(content).hexdigest() == expected
+    rows.append(json.loads(content))
+for method in ("median_count", "amount", "declared"):
+    for scope in ("all", "unseen"):
+        group = [r[method] for r in rows if scope == "all" or r["unseen"]]
+        keys = ("valid", "complete", "directed", "cut_directed", "stable_cut", "verified")
+        print(method, scope, len(group), [sum(r[k] for r in group) for k in keys])
+PY
+```
+
+## Separate GPU serialization pilot
+
+The Qwen3-VL-4B-Instruct pilot used 128 training examples, 16 updates at global batch size eight and an 8,192-token generation budget. Four adapters operated on the same first eight validation images. All predictions entered the denominator. This pilot does not share the 500-image generator above.
+
+| Output order | Supervision | Valid JSON | Compiled |
+|---|---|---:|---:|
+| Links first | [Geometry](../reports/edge_json_links_first_geometry_8.csv) | 0/8 | 0/8 |
+| Links first | [Program](../reports/edge_json_links_first_program_8.csv) | 0/8 | 0/8 |
+| Shapes first | [Geometry](../reports/edge_json_shapes_first_geometry_8.csv) | 3/8 | 0/8 |
+| Shapes first | [Program](../reports/edge_json_shapes_first_program_8.csv) | 2/8 | 0/8 |
+
+The three parseable geometry predictions had incomplete sewing plans. The two parseable program predictions had invalid seam opening codes. The other 27 outputs failed JSON parsing. All 32 failed the official compilation and scoring path. We cannot compare the effect of the solver on this pilot or infer the performance of longer training. Keep the original outputs in private storage.
+
+The driver is [queue_edge_smoke.sh](../scripts/queue_edge_smoke.sh). With the sealed study root in `EDGE`, the original validation manifest in `INPUTS` and a private audit directory in `AUDIT`, repeat the output inspection without training or sampling.
+
+```bash
+for order in links_first shapes_first; do
+  for arm in geometry program; do
+    python -B scripts/audit_edge_json.py "$EDGE" "$INPUTS" "$order" "$arm" "$AUDIT/${order}_$arm"
+  done
+done
+```
