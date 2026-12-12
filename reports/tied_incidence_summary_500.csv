@@ -1,0 +1,4 @@
+support,method,n,valid,search_failed,unpaired,dangling,supported,novel,roster,pred,target,tp,panels,runs,exact,available,excluded,lost_candidate
+total,tied,500,500,0,0,0,496,239,171,14437,14266,9563,264,194,139,494,110,0
+seen,tied,389,389,0,0,0,389,155,163,9661,9550,6703,239,186,136,389,57,0
+unseen,tied,111,111,0,0,0,107,84,8,4776,4716,2860,25,8,3,105,53,0

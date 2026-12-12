@@ -1,0 +1,13 @@
+support,baseline,metric,n,gain,loss,delta_ppm,lo_ppm,hi_ppm
+total,joint,panels,500,7,1,12000,2000,24000
+total,joint,runs,500,4,0,8000,2000,16000
+total,joint,exact,500,4,0,8000,2000,16000
+total,joint,roster,500,3,1,4000,-4000,12000
+seen,joint,panels,389,5,1,10283,0,23136
+seen,joint,runs,389,4,0,10283,2571,20566
+seen,joint,exact,389,4,0,10283,2571,20566
+seen,joint,roster,389,3,1,5141,-5141,15424
+unseen,joint,panels,111,2,0,18018,0,45045
+unseen,joint,runs,111,0,0,0,0,0
+unseen,joint,exact,111,0,0,0,0,0
+unseen,joint,roster,111,0,0,0,0,0

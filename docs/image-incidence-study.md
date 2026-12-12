@@ -1,0 +1,65 @@
+# Image-conditioned sewing graphs
+
+## Question and scope
+
+Given a single render, can we recover a new arrangement of panels by predicting which boundary edges need partners and choosing those partners together? The archived generator often failed before geometry optimization could help. This diagnostic generates panel counts, names, boundary slots and seam pairs from image features. It then draws curves and predicts executable relations on the generated edges. It uses the 10,000 training and 500 development inputs of the [visual study](visual-mate-study.md). The reserved test cohort plays no role.
+
+The named slot vocabulary limits generalization. The decoder may recombine local states into a sewing graph absent from training. It cannot invent an unseen named seam pair. The coordinate estimate interpolates training panels. The independently trained visual heads attach relations after drawing. A jointly trained free-form image generator remains a separate comparison.
+
+## Local prediction and global decoding
+
+The training labels mark each present panel name, each boundary mask and each undirected pair of named edges with its flip. A mask is one bit per cyclic edge of a named panel. A one marks an edge that needs a stitch. We fit 3,259 binary outputs with a shared two-hidden-layer network using the cached 1,440-dimensional image descriptor. Standardization uses training statistics. Training uses 32 epochs, batch size 128, AdamW and seed 1212. The 128-design implementation check uses three epochs and the first 32 validation inputs. Its features and weights are separate from the 500-design results.
+
+A selected name earns 1.5 times its estimated probability minus one. A selected mask earns half its probability. A selected seam earns its probability multiplied by the mean of the inverse maximum numbers of sewn slots for its two panel names in training. This normalization limits the influence of finely segmented panels. The scores are heuristic utilities. All decoders receive the same scores.
+
+* Retrieval selects the highest-scoring complete training graph.
+* Sequential decoding selects the best positive combined name and mask score for each name, then runs maximum-weight matching on the active slots. Unpaired slots remain free in the output. We count them separately.
+* Joint decoding uses binary decisions for names, masks and seams. For each name the sum of selected masks equals its presence. For each address the number of selected incident seams equals its selected occupancy. The integer optimizer can always select a training graph. We check that its optimum scores at least as highly as retrieval. An empty result or unsuccessful search counts as failure.
+* The exploratory tied variant adds equality between decisions that have identical columns across training designs. We introduced this restriction after inspecting validation errors. It keeps all training graphs and may lose new combinations. A feasible previous optimum can be reused directly.
+
+Panel graph recovery compares undirected simple connectivity including isolated vertices. Run recovery merges each consecutive run of free edges before comparing oriented contours. Exact recovery keeps all slots and flips, allowing renaming, panel permutation and cyclic shifts. The roster compares names and boundary sizes. The column tp counts exact named edge pairs with correct flip and differs from geometric stitch F1. Supported counts designs whose reference local factors occur in training under their original names. Available additionally requires the learned equalities. Neither is an accuracy measure. Novel means the predicted cyclic structure is absent from training.
+
+## Drawing, grading and cut checks
+
+Use the original joint graph for the geometry experiment. For each predicted name and boundary size we rank corresponding training panels by standardized image mean squared distance plus twice the fraction of disagreeing boundary neighbors, including flips. We retain at most 12 panels. The best and last neighbors receive relative weights 1 and exp(−2), interpolated in distance with a minimum bandwidth of 1e−6. Vertices and translations use weighted means in millimeters. A weighted vote selects the edge type and the corresponding subset predicts the controls. Rotation follows the nearest panel. The solver receives either equalities, predicted relations learned from geometric ratios, predictions trained on program declarations, or matched reference declarations for a privileged diagnostic. It also leaves one copy unchanged.
+
+Correspondences come from the unchanged prediction and the independent full validation reference. Recompute IoU, Chamfer and stitch F1 after moving the geometry. Keep T2, T2 with complete correspondence, the complete directed 3 mm check, and the same directed check with exact topology separate. A blocked seam exceeds the optimistic length interval bound for the frozen degrees of freedom. The ceiling counts complete predictions without such a certificate. It can overestimate attainable success.
+
+The cut study uses the visual program predictions. Each comparison begins with the same linear-program step. Global backtracking additionally rejects a new T1 failure. Local backtracking separates moving vertices into connected components using all predicted relations, including those already within tolerance. Each component must lower its predicted excess residual without breaking a previously satisfied prediction. Recheck all affected panels together. For any new T1 failure reduce the step of every component incident on the affected panel. Both variants allow scale factors 1, 1/2, 1/4, 1/8 and zero. A new issue is an additional failure at a panel, check and optional edge or vertex. Self-intersection uses panel-level presence. This check does not certify the absence of intersections in a panel that already failed. Introduced counts only previously passing designs that now fail. Cut-directed requires both T1 and complete directed success. The cut study is exploratory and was prompted by initial validation failures.
+
+## Reproduction
+
+Run inside the server research environment. Reuse the full paired directory, feature cache and the pilot and full visual fits from [the visual protocol](visual-mate-study.md). Set PAIR, FEATURES and VISUAL to these directories, REF to the original frozen sft.val.jsonl and OUT to a fresh directory under home. Keep all examples, models, generated panels and traces on the server. Run from the repository root.
+
+```bash
+set -euo pipefail
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
+export PYTHONPATH="$PWD/scripts:$PWD:${PYTHONPATH:-}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+for split in pilot all
+do
+  args=()
+  if [[ "$split" == pilot ]]; then args=(--pilot); fi
+  f="$OUT/fit/$split"
+  g="$OUT/graphs/$split"
+  a="$OUT/structure/$split"
+  d="$OUT/draw/$split"
+  r="$OUT/rules/$split"
+  s="$OUT/score/$split"
+  c="$OUT/cut/$split"
+  python -B scripts/fit_image_incidence.py "$PAIR" "$FEATURES" "$f" "${args[@]}"
+  python -B scripts/decode_image_incidence.py "$f" "$g" "${args[@]}"
+  python -B scripts/score_image_incidence.py "$PAIR" "$f" "$g" "$a" "${args[@]}"
+  python -B scripts/tie_image_incidence.py "$f" "$g" "$OUT/tied/$split" "${args[@]}"
+  python -B scripts/draw_image_incidence.py "$PAIR" "$FEATURES" "$f" "$g" "$d" "${args[@]}"
+  python -B scripts/infer_incidence_rules.py "$FEATURES" "$f" "$g" "$d" "$VISUAL" "$r" "${args[@]}"
+  python -B scripts/score_incidence_rules.py "$PAIR" "$REF" "$d" "$r" "$s" "${args[@]}"
+  python -B scripts/summarize_incidence_rules.py "$s" "$a" "$OUT/summary/$split" "${args[@]}"
+  python -B scripts/replay_cut_guard.py "$PAIR" "$REF" "$d" "$r" "$s" "$c" "${args[@]}"
+  python -B scripts/summarize_cut_guard.py "$s" "$c" "$OUT/cut_summary/$split" "${args[@]}"
+done
+python -B scripts/score_image_incidence.py "$PAIR" "$f" "$OUT/tied/all" "$OUT/tied/grade"
+python -B scripts/compare_tied_incidence.py "$PAIR" "$f" "$g" "$a" "$OUT/tied" "$OUT/compare"
+```
+
+Summary differences use the same 10,000 paired design resamples and seed 1212 throughout. The ppm fields multiply means by one million, including mean counts for violation comparisons. Lower violation counts and fewer harms are preferable. For binary endpoints divide ppm by 10,000 for percentage points. The structural contrasts use joint minus the stated control, tied contrasts use tied minus joint, and the five-arm solver contrasts use visual program minus the stated control. The cut tables give both names explicitly. Intervals describe sampling designs for fixed fitted models. They do not include model refitting or correct for exploring multiple choices.
