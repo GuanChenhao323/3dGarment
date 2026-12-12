@@ -556,3 +556,20 @@ The [same-address audit](../reports/given_graph_barriers_500.csv) separates loca
 With the plain generator, [conditional tightening with program supervision](../reports/nested_ease_full_summary_500.csv) yielded 86 T2 passes and 53 complete T2 passes. The respective equality counts were 77 and 44. The [paired IoU difference](../reports/nested_ease_full_contrasts_500.csv) was +0.00301 (0.00181 to 0.00426), while the stitch F1 difference was −0.00277 (−0.00871 to 0.00298). Under identical conditional tightening, [program versus measured supervision](../reports/nested_ease_cross_500.csv) gained six verified designs and lost one (difference +1.0 percentage point, interval 0.0 to 2.2). Always tightening achieved the same two T2 counts as conditional tightening and introduced fewer individual seam violations, 66 versus 82.
 
 We also [replayed two implementations](../reports/fixed_rematch_precision_500.csv) of the fixed-direction solver on the joint model. Fourteen of 498 valid outputs had differing F1 scores. Every such pair had different panel assignments despite a maximum absolute difference below $10^{-9}$ mm in coordinates, controls and radii. No T2 or verified outcomes changed. This sensitivity limits the interpretation of small F1 differences.
+
+### Generating geometry with a shared finished seam length
+
+We let the solver vary one common length per stitch as it closes each panel. Predicted gathers preserve their specified ratio. We assigned equality to ordinary and ease seams in both supervised arms after observing failures with the wider ease interval. The [decoder](../docs/intrinsic-seam-lengths.md) starts from lengths measured on the preliminary image-generated drawing or predicted by an additional head. All arms use the same generated seam addresses. Independent reference operations remain fixed during scoring.
+
+| Initialization | Relation training target | Verified / 500 | Also exact graph | Also within 10 mm at vertices |
+|---|---|---:|---:|---:|
+| Drawing | Equality only | 73 | 41 | 40 |
+| Drawing | Measured geometry | 82 | 51 | 49 |
+| Drawing | Program declarations | 89 | 58 | 49 |
+| Length head | Equality only | 75 | 42 | 29 |
+| Length head | Measured geometry | 83 | 51 | 36 |
+| Length head | Program declarations | 90 | 58 | 34 |
+
+The last two columns are separate subsets of the [verified designs](../reports/metric_factorial_verified_summary_500.csv). Four generation failures remain in every denominator. With the learned initialization, program supervision gained 18 verified designs and lost three against equality. Against measured supervision, it gained nine and lost two (two-sided [exact paired test](../reports/metric_factorial_checks_500.csv), p = 0.0654, Holm-adjusted p = 0.445 across nine contrasts). Both initializations changed [the same eleven outcomes](../reports/metric_factorial_overlap_500.csv). We cannot attribute the advantage over equality specifically to program labels. Each arm verified three of the 111 unseen designs, with zero also recovering the exact graph.
+
+The program arm with the length head [moved vertices](../reports/metric_factorial_decode_500.csv) by more than 10 mm on 441 of 496 valid drawings. Its [median maximum vertex displacement](../reports/metric_factorial_movement_500.csv) among verified designs was 13.04 mm, compared with 9.15 mm when initialized from the drawing. Vertex displacement measures changes to the preliminary drawing and cannot establish fidelity to the target. These exploratory comparisons reuse the development set. A bounded comparison must enforce the same motion limits along complete curves.

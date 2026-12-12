@@ -79,3 +79,13 @@ for flag in --first ""; do
   done
 done
 ```
+
+## Paired evidence audit
+
+After the full gate run, use the same shell variables as above.
+
+```bash
+python -B scripts/audit_metric_evidence.py "$e/cross" "$e/cross_score/gate" "$e/evidence"
+```
+
+The audit verifies all 500 drawing and gate digests. For each outcome and support subset, [checks](../reports/metric_factorial_checks_500.csv) reports two-sided exact McNemar probabilities from the discordant counts. Divide p_ppm and holm_ppm by one million. Holm adjustment covers the nine contrasts within that outcome and subset. Earlier development choices and other outcomes remain outside this adjustment. [Overlap](../reports/metric_factorial_overlap_500.csv) compares the signed per-input program versus measured differences across initializations. [Movement](../reports/metric_factorial_movement_500.csv) conditions on verified designs. Its within column counts those whose maximum endpoint L1 displacement is at most 10 mm. This screen cannot certify control points or curve interiors. Orientation is a chord polygon area sign diagnostic.
