@@ -79,3 +79,27 @@ def test_model_decoding_and_reference_factor_isolation():
         wrong["project_both"] == wrong["factor_both"] == 0 and wrong["oracle_both"] == 1
     )
     assert not wrong["gather_match"]
+
+
+def test_generated_context_cannot_see_partner_vertices_and_flip_is_retained():
+    from infer_visual_archive import MODELS, context, operation
+    from score_stitch_program import reference
+    from score_visual_archive import rule_hits, validate
+
+    from tests.test_stitch_program import record
+
+    p = reference(record())[0]
+    xs, _ = context(p)
+    p.panels["b"].vertices += 13
+    p.panels["b"].sync_edges()
+    assert context(p)[0] == xs
+    out = (np.array([0, 0, 0, 0, 1]), np.zeros(5), np.full(5, np.log(1.5)))
+    ops = [operation(x, out) for x in xs]
+    assert ops[0] == ["gather", ["b", 0], ["a", 0], 1.5]
+    pred = {m: ops for m in MODELS}
+    pred["self"] = 0
+    assert len(validate(p, pred)) == 3
+    assert rule_hits(ops, [["gather", ["a", 0], ["b", 0], 1.5]]) == (0, 0)
+    pred[MODELS[0]] = ops[1:]
+    with pytest.raises(ValueError):
+        validate(p, pred)
