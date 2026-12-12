@@ -141,3 +141,29 @@ for part in first all; do
   "${py[@]}" scripts/audit_vertex_topology.py "$PAIR" "$REF" "$v/score/full" "$v/grade/gate" "$v/topology/$part" $flag
 done
 ```
+
+## Same-width vertex control after projection
+
+We added this comparison after seeing the four-arm study. The [local drawing](../reports/stitch_vertex_local_500.csv) was frozen in the initial vertex experiment. We keep the original three projection policies, their saved predictions and the 10 mm limit. Within each policy only the extra partner features in the vertex head change. Both heads use the same architecture, training images, labels, seed and training order. The frozen action representation can already encode pairing context in either arm.
+
+| Policy | Verified local | Verified paired | Newly verified | Lost | Exact and verified, local → paired | Shared violations, local → paired |
+|---|---:|---:|---:|---:|---:|---:|
+| Equality | 41 | 55 | 14 | 0 | 25 → 32 | 2,223 → 1,852 |
+| Measured | 53 | 68 | 15 | 0 | 37 → 44 | 2,010 → 1,704 |
+| Program | 56 | 75 | 19 | 0 | 40 → 51 | 2,011 → 1,666 |
+
+Under program projection the [paired increase](../reports/stitch_vertex_local_paired_500.csv) is 3.8 percentage points (95% design bootstrap interval 2.2 to 5.6). The [topology sensitivity analysis](../reports/stitch_vertex_local_topology_500.csv) finds gains in 15 exact groups or 12 groups after collapsing free runs. Removing the largest group leaves 16 additional verified designs in either grouping. The exact-topology requirement reduces the gain to 11 designs across eight exact groups. Under equality alone the 14 gains span 12 exact groups. These exploratory results isolate an effect of supplying the partner geometry under three policies. They do not identify a unique benefit of program supervision.
+
+Tradeoffs remain. Under program projection, drawings with a cut failure rise from 71 to 77 (19 new failures and 13 recoveries). Among unseen designs, verification rises only from zero to one. Although common-address violations there fall from 628 to 523, complete correspondence remains five for each initial drawing arm. Neither produces a verified exact graph on this subset.
+
+```bash
+local_args=("$v/pred/full" "$v/local")
+scores=("$PAIR" "$REF" "$v/score/full" "$v/grade/gate")
+for flag in --first ""; do
+  "${py[@]}" scripts/compare_local_vertex.py "${local_args[@]}" $flag
+  "${py[@]}" scripts/compare_local_vertex.py "${local_args[@]}" $flag --score "${scores[@]}"
+  rematch=("$PAIR" "$REF" "$v/pred/full" "$v/score/full" "$v/local" "$v/local_rematch")
+  "${py[@]}" scripts/rematch_local_vertex.py "${rematch[@]}" $flag
+  "${py[@]}" scripts/rematch_local_vertex.py "${rematch[@]}" $flag --partner "$v/grade/full"
+done
+```
