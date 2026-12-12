@@ -1,0 +1,5 @@
+support,n,clusters,no_isolated,blocked,feasible,cut_witness,ambiguous
+total,58,34,33,65,31,30,2
+incomplete,17,17,5,41,4,3,1
+verified,26,13,26,0,26,26,0
+remaining,15,12,2,24,1,1,1
