@@ -48,7 +48,7 @@ class VerticalSupport:
         return x
 
 
-def run(original, controls, out):
+def run(original, controls, out, cases, scores, repairs_only=False):
     out.mkdir(exist_ok=True, parents=True)
     config = read(original / "protocol.json")
     if read(controls / "protocol.json")["base"] != digest(
@@ -63,6 +63,9 @@ def run(original, controls, out):
         out / "protocol.json",
         {
             "code": digest(Path(__file__)),
+            "repairs_only": repairs_only,
+            "cases": digest(cases / "protocol.json"),
+            "scores": digest(scores / "protocol.json"),
             "original": digest(original / "protocol.json"),
             "controls": digest(controls / "protocol.json"),
             "counter": digest(Path(__file__).with_name("diagnose_assembly_stages.py")),
@@ -75,6 +78,8 @@ def run(original, controls, out):
         ("equal", 240),
         ("predicted", 240),
     ]:
+        if repairs_only and name not in ("equal", "predicted"):
+            continue
         dest = out / f"{name}_{release}.json"
         path = (
             controls / "004_procedural_reference"
@@ -89,7 +94,14 @@ def run(original, controls, out):
             != read(path / "result.json")["xpbd"]["sha256"]
         ):
             raise ValueError("Mismatched input")
-        p = Pattern.from_json(source["pattern"])
+        if name in ("equal", "predicted"):
+            from trace_generated_assembly import prepare
+
+            p, _, replayed = prepare(cases, scores, 4, name)
+            if replayed["pattern"] != source["pattern"]:
+                raise ValueError("Changed repair")
+        else:
+            p = Pattern.from_json(source["pattern"])
         mesh = mesh_pattern(p, config["mesh_mm"], use_triangle=True)
         mesh.x = place_metadata(mesh, p)
         ids, n = upper(mesh)
@@ -149,6 +161,7 @@ def run(original, controls, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("original", "controls", "out"):
+    for key in ("original", "controls", "out", "cases", "scores"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--repairs-only", action="store_true")
     run(**vars(parser.parse_args()))
