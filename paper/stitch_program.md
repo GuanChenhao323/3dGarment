@@ -76,3 +76,11 @@ A strict decoder accepted 304 raw outputs. Recomputing only the two existing int
 ## Reproduction
 
 Run `python scripts/summarize_generated_structure.py reports` in the repository. The script checks ordered ranks and paired denominators in the three per-design count tables. Private source images, predictions and reference designs stay on the research server. The development archive is distinct from the reserved main study.
+
+## Two-design downstream diagnostic
+
+We selected pilot rank 1 for a gather edit and rank 4 for a change from T2 failure to warning after solving predicted relations. We exported and simulated each of the raw, equalized and predicted variants, plus one edit of rank 1. DXF export and simulation consumed the same pattern independently. All seven exports passed the line comparisons and external DXF audit with deviations below 0.007 mm. Increasing the first predicted gather ratio by 5% reduced the requested residual from 10.50 to 6.75 mm. The edit exceeded the 3 mm tolerance and lacked independent confirmation of the same directed gather.
+
+We added the two reference patterns on the procedural body and replayed both the reference and raw patterns on a mean body. Mesh connectivity, rest geometry and initial positions were checked across bodies. None of the 13 CPU XPBD runs reached the static criterion within 240 frames. All had self-intersections at the last frame. In every reference run the entire garment ended below zero on the vertical axis. On rank 4 the reference started with zero intersecting triangle pairs on both bodies, rising to 42 and 84 by frame index 40. The predicted variant on the procedural body ended with a mean seam gap of 0.19 mm and 463 intersecting pairs. Under these assembly conditions a small gap cannot establish successful draping. The two selected examples do not estimate population performance.
+
+The server-side sequence is `trace_generated_assembly.py`, `control_generated_assembly.py`, then `summarize_generated_assembly.py` in `scripts/`. See `reports/generated_assembly_pilot.csv` for the scalar measurements. Frame 0 follows the first integration step. The final intersection count uses the final state at native precision. The edit row carries its parent T2 status.
