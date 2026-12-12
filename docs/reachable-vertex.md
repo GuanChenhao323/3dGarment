@@ -221,3 +221,37 @@ Both coordinate heads trained for 18 epochs with 301,662 seam labels per epoch a
 **Source of predicted operations.** At fixed program-trained coordinates, program projection gained 21 and lost one against equality (+4.0 percentage points, 95% design bootstrap interval 2.4 to 5.8). Against measured projection, it gained ten and lost two (+1.6 points, 0.4 to 3.0). At fixed measured coordinates, program projection gained nine and lost two against measured projection (+1.4 points, 0.2 to 2.8). These two comparisons reuse the same actions and predicted operations. The reported intervals are exploratory and unadjusted.
 
 **Combined systems.** Program training and projection together gained ten verifications and lost five against measured training and projection (+1.0 point, −0.4 to 2.6). The T2 difference was +1.6 points (−0.6 to 3.8). Mean differences were −0.00021 in IoU and +0.00498 in stitch F1. The two intervals include zero. All six combinations verified just two designs in the 111 unseen cases, with no exact graph verified. The three projections do not change the generated graph.
+
+## Independent scoring on the same vertices
+
+On all 500 inputs the [replay](../reports/vertex_t2_sources_500.csv) recovered every previously reported independent T2, strict T2 and verification result for every projected policy. With the program-direct head, delivering the unsolved program changed native T2 from four to seven passes. The drawing stayed fixed, independent T2 stayed at 12, and eight designs verified either way.
+
+| Program-direct drawing | Native T2 | Transferred T2 | At least one match | Full coverage | Verified |
+|---|---:|---:|---:|---:|---:|
+| Raw | 4 | 12 | 12 | 9 | 8 |
+| Unsolved program | 7 | 12 | 12 | 9 | 8 |
+| Equal projection | 191 | 145 | 143 | 71 | 67 |
+| Measured projection | 241 | 147 | 146 | 81 | 79 |
+| Program projection | 246 | 158 | 156 | 90 | 87 |
+
+At the final program coordinates, 92 designs passed only the delivered declarations and four passed only transferred checks. Of 158 transferred passes, two lacked a match and 66 had incomplete coverage. One further design failed cutting and two violated the directed tolerance. No additional design failed rematching at this stage.
+
+The [paired comparisons](../reports/vertex_t2_sources_paired_500.csv) give 79 verification gains and no losses from executing the program on the same starting drawing. Replacing both the raw position control and its lack of projection with program-direct training and projection changes mean IoU by −0.00257 (95% bootstrap interval −0.00382 to −0.00134) and F1 by +0.00131 (−0.00658 to 0.00908). This changes two experimental factors. Use the equality and measured controls to isolate the benefit specific to executable rules.
+
+## Is a variable magnitude necessary?
+
+Keep the same program-direct drawings, role predictions and donor directions. Replace each predicted gather amount with 1.10, the unique training mode after rounding to five decimals, and recompute projection. The [outcome table](../reports/direct_gather_mode_500.csv) and [paired differences](../reports/direct_gather_mode_paired_500.csv) show that learned program magnitudes reduce seam errors from 1,329 to 1,263 and increase mean IoU by 0.00151 (0.00025 to 0.00282). They gain one verification and lose two (88 to 87). T2 drops from 159 to 156. With measured roles, the learned amounts verify 79 designs and the same constant verifies 85. The constant itself uses the program training labels.
+
+The [stratified changes](../reports/direct_gather_mode_changes_500.csv) use independent initial matches. Ordinary denotes no matched reference gather. Modal requires at least one and every matched gather at 1.10. Other requires at least one different ratio. On partial matches these names describe only observed references. The program role predictor with a fixed amount improves verification over equality by 22 gains in the modal group and one loss in the ordinary group. Among the 53 complete designs with another ratio, only one verifies with the learned amount and none with the constant.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/direct_gather_mode.py predict "${train[1]}" "$v/pred/full" "$R/pred/full" "$R/control/pred" "$R/control/fixed" $flag
+  "${py[@]}" scripts/direct_gather_mode.py score "$PAIR" "$REF" "$R/control/pred" "$R/control/grade" "$R/control/fixed" "$R/control/modal" $flag
+  "${py[@]}" scripts/audit_direct_feasibility.py "$v/pred/full" "$R/pred/full" "$R/control/pred" "$R/control/grade" "$R/control/radius" $flag
+done
+```
+
+### Joint feasibility beyond the training mode
+
+Among the 53 initial drawings with full coverage and a nonmodal reference gather, 29 fail an isolated length bound and six more fail joint closure. A reference-only linear program admits 18 solutions. Fifteen of the returned witnesses also pass the cut check. Requiring the predicted program simultaneously leaves four solutions. Replacing only ratios on correctly oriented predicted gathers by the true amount leaves 13. The measured policy moves from two to 12 under the same intervention. These counts concern feasibility of simultaneous constraints, without a guarantee of successful rematching. The soft projection may still satisfy the reference by violating a predicted instruction. [Full diagnostic](../reports/direct_feasibility_500.csv).
