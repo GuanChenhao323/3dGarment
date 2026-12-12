@@ -6,6 +6,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
+
 
 def load(path):
     with path.open() as f:
@@ -116,6 +118,25 @@ def summarize(folder):
             "t2": sum(r[mode + "_t2"] for r in valid),
             "t2_changed": sum(r[mode + "_t2"] != r["base_t2"] for r in valid),
         }
+    # Joint resampling by design includes failures as zeros in all three arms.
+    rng = np.random.default_rng(1212)
+    by_design = np.zeros((len(base), 3))
+    modes = ("base", "reverse", "placement")
+    for r in valid:
+        for j, mode in enumerate(modes):
+            by_design[r["rank"] - 1, j] = (
+                2 * r[mode + "_matches"] / (r["n_pred"] + r["n_gt"])
+            )
+    delta = by_design[:, 1:] - by_design[:, :1]
+    means = np.concatenate(
+        [
+            delta[rng.integers(0, len(base), (250, len(base)))].mean(axis=1)
+            for _ in range(40)
+        ]
+    )
+    for j, mode in enumerate(modes[1:]):
+        report[mode]["f1_delta"] = float(delta[:, j].mean())
+        report[mode]["delta_95"] = np.percentile(means[:, j], [2.5, 97.5]).tolist()
     return report
 
 
