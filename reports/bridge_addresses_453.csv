@@ -1,0 +1,3 @@
+status,n,invalid_json,malformed,wrong_count,off_graph,duplicate,absent,invalid_value,address_issue,count_and_value_ok,address_only
+ok,392,0,0,0,0,0,0,0,0,392,0
+schema_rejected,59,1,0,26,19,6,13,1,27,32,1

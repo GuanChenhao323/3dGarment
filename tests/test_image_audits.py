@@ -46,10 +46,40 @@ def test_stitch_identity_is_direction_sensitive():
 
 def test_rejection_cannot_be_success():
     r = dict.fromkeys(
-        ["valid", "drawing_failed", "rejected", "solver_failed", "directed", "ceiling", "complete", "cut_directed", "t1_fail", "motion_um", "drawing_max", "t2"],
+        [
+            "valid",
+            "drawing_failed",
+            "rejected",
+            "solver_failed",
+            "directed",
+            "ceiling",
+            "complete",
+            "cut_directed",
+            "t1_fail",
+            "motion_um",
+            "drawing_max",
+            "t2",
+        ],
         0,
     )
     r["rejected"] = 1
     check(r)
     with pytest.raises(ValueError):
         check({**r, "t2": 1})
+
+
+def test_reuse_is_not_a_duplicate_pair():
+    from audit_bridge_connectivity import reuse, shared_gate
+
+    assert reuse(STITCHES) == 0
+    graph = [[A, B, 0], [A, D, 1]]
+    assert reuse(graph) == 1
+    assert not diagnose(
+        json.dumps({"constraints": [["seam_equal", A, B], ["seam_equal", A, D]]}), graph
+    )["address_issue"]
+    data = [
+        {"rank": i, "arm": m, "t2": "1"} for i in (1, 2) for m in ("raw", "predicted")
+    ]
+    gated = shared_gate(data, {1})
+    assert [r["t2"] for r in gated] == ["0", "0", "1", "1"]
+    assert data[0]["t2"] == "1"
