@@ -1,0 +1,13 @@
+support,n,method,available_both,available_oriented,available_collapsed,available_exact,both,oriented,collapsed,exact,both8,oriented8,collapsed8,exact8
+total,500,cells,495,438,437,389,184,180,178,104,284,258,255,188
+total,500,spatial,495,438,437,389,233,226,220,135,337,310,307,237
+total,500,projected,495,438,437,389,236,230,222,135,329,301,298,228
+total,500,shift_projected,495,438,437,389,3,2,0,0,15,5,3,1
+seen,389,cells,389,389,389,389,178,175,173,104,261,247,244,188
+seen,389,spatial,389,389,389,389,224,221,216,135,306,291,289,237
+seen,389,projected,389,389,389,389,228,226,219,135,297,283,281,228
+seen,389,shift_projected,389,389,389,389,3,2,0,0,12,4,2,1
+unseen,111,cells,106,49,48,0,6,5,5,0,23,11,11,0
+unseen,111,spatial,106,49,48,0,9,5,4,0,31,19,18,0
+unseen,111,projected,106,49,48,0,8,4,3,0,32,18,17,0
+unseen,111,shift_projected,106,49,48,0,0,0,0,0,3,1,1,0

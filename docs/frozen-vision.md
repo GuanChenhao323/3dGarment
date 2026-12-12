@@ -64,3 +64,22 @@ for part in pilot full; do
   python -B scripts/score_anonymous.py "$PAIR" "$REF" "$v/pred" "$v/score"
 done
 ```
+
+## Full development retrieval
+
+The [original-width retrieval](../reports/vision_probe_summary_500.csv) and [fixed-width comparison](../reports/projected_vision_summary_500.csv) cover 10,000 training images and 500 validation queries. The training bank contains exact structures for 389 queries. Full quadrant features and their fixed-width projection each give 135 correct first choices. This count exceeds the 104 cell hits and zero shifted projected hits, triggering the predeclared generation experiment. The [projected comparison](../reports/projected_vision_contrasts_500.csv) gained 47 exact designs and lost 16 against cells (+6.2 percentage points, paired 95% bootstrap interval 3.2 to 9.4). See also the [unprojected comparisons](../reports/vision_probe_contrasts_500.csv).
+
+| Descriptor | Exact first | Exact among eight | Oriented first | Oriented among eight | Unseen oriented first | Unseen oriented among eight |
+|---|---:|---:|---:|---:|---:|---:|
+| Cells | 104 | 188 | 180 | 258 | 5 | 11 |
+| Quadrants | 135 | 237 | 226 | 310 | 5 | 19 |
+| Projected | 135 | 228 | 230 | 301 | 4 | 18 |
+| Shifted projected | 0 | 1 | 2 | 5 | 0 | 1 |
+
+The [ordered-seam audit](../reports/vision_order_500.csv) removes unstitched edges, preserves isolated panels, and compares cyclic order, partners and direction as in the [sewing sequence study](port-stream.md). Of 111 exact structures absent from training, 106 have a training example with both counts, 49 have a matching oriented sewing graph and 48 also have matching free runs. No ranking of this bank can recover the other 62 oriented structures. Among those 111 inputs, projected features gained three oriented first choices and lost four compared with cells. Among eight candidates they gained eight and lost one. The [paired differences](../reports/vision_order_paired_500.csv) are exploratory. Availability among eight requires a reference to score. We never select a prediction with this criterion.
+
+With the directories above, run the additional audit after each projected retrieval check. The training of the generators takes no input from this audit.
+
+```bash
+python -B scripts/audit_vision_order.py "$PAIR" "$root/$part" "$v/features" "$v/check" "$root/order/$part" "${flag[@]}"
+```

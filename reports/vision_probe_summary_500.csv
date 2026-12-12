@@ -1,0 +1,9 @@
+method,n,supported_panels,supported_sizes,supported_exact,panels,multiset,exact,panels8,multiset8,exact8
+cells,500,499,437,389,229,108,104,415,200,188
+global,500,499,437,389,296,133,129,449,235,221
+spatial,500,499,437,389,300,140,135,455,251,237
+fusion,500,499,437,389,277,120,117,436,226,215
+shift_cells,500,499,437,389,59,2,0,169,7,5
+shift_global,500,499,437,389,43,0,0,147,3,2
+shift_spatial,500,499,437,389,52,0,0,139,6,3
+shift_fusion,500,499,437,389,59,2,0,143,5,2

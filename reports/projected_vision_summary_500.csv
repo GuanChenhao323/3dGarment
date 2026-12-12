@@ -1,0 +1,5 @@
+method,n,panels,multiset,exact,panels8,multiset8,exact8
+cells,500,229,108,104,415,200,188
+spatial,500,300,140,135,455,251,237
+projected,500,298,140,135,445,242,228
+shift_projected,500,50,0,0,137,4,1
