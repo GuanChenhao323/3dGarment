@@ -13,15 +13,16 @@ from localize_sleeve_damage import digest
 from measure_secondary_gather_edit import decode
 from prepare_recovered_drapes import record_json
 from score_repair_geometry import samples
+from seam_preflight import compare_flags
 from solve_local_seam_graph import solve_local
 from solve_panel_scale_graph import solve_scales
-from test_frozen_seam_memory import parsed
+from test_frozen_seam_memory import parsed, read_view
 from test_seams_after_coordinate_repair import manifests
 
 from sewable.gen.schema import text_to_pattern
 
 
-def assess(clean, damaged, prediction, trace, rank, solver):
+def assess(clean, damaged, prediction, trace, rank, solver, clean_prediction=None):
     if clean["messages"][-1] != damaged["messages"][-1]:
         raise ValueError("Different source declarations")
     truth = clean["messages"][-1]["content"][0]["text"]
@@ -51,7 +52,10 @@ def assess(clean, damaged, prediction, trace, rank, solver):
         "predicted": predicted,
         "declared": [oracle[k][0] for k in keys if len(oracle.get(k, ())) == 1],
     }
-    if solver is solve_local:
+    if clean_prediction is not None:
+        source = text_to_pattern("{}", geometry_text=clean["geometry_text"])[0]
+        arms = compare_flags(source, received, keys, predicted, clean_prediction)
+    elif solver is solve_local:
         arms["unguarded"] = predicted
     for method, ops in arms.items():
         if method == "unguarded":
@@ -75,6 +79,10 @@ def assess(clean, damaged, prediction, trace, rank, solver):
             "intact_points": intact.sum(),
             "intact_moved_over_1mm": int((intact & (motion > 1)).sum()),
         }
+        if clean_prediction is not None:
+            coded = method in ("clean_model", "clean_ruler")
+            row["bits"] = len(keys) if coded else 0
+            row["bytes"] = (len(keys) + 7) // 8 if coded else 0
         for kind in ("seam_equal", "ease", "gather"):
             group = {k for k, t in enrolled.items() if t == kind}
             row.update(
@@ -100,9 +108,24 @@ def assess(clean, damaged, prediction, trace, rank, solver):
 
 
 def run(a):
+    if a.preflight and not a.local:
+        raise ValueError("--preflight requires --local")
     solver = solve_local if a.local else solve_scales
     path = "solve_local_seam_graph.py" if a.local else "solve_panel_scale_graph.py"
     ids, preds, paths = manifests(a.root, None, a.cohort)
+    priors = [None] * len(ids)
+    provenance = {}
+    if a.preflight:
+        folder = a.root / (
+            "paired_replication128/pred_clean" if a.cohort == "replication" else "clean"
+        )
+        meta, priors = read_view(folder, len(ids))
+        if meta["ids"] != ids or Path(meta["records"]) != paths[0]:
+            raise ValueError("Clean predictions are not paired")
+        provenance = {
+            "preflight": digest(Path(__file__).with_name("seam_preflight.py")),
+            "prior": digest(folder / "raw.jsonl"),
+        }
     count = len(ids) if a.limit is None else a.limit
     if not 1 <= count <= len(ids):
         raise ValueError("Invalid pilot size")
@@ -110,6 +133,7 @@ def run(a):
     record_json(
         a.out / "protocol.json",
         {
+            **provenance,
             "cohort": a.cohort,
             "n": count,
             "code": digest(Path(__file__)),
@@ -137,7 +161,7 @@ def run(a):
             ):
                 raise ValueError("Mismatched enrollment")
             seen.add(cr["design_id"])
-            for row in assess(cr, dr, pred, trace, rank, solver):
+            for row in assess(cr, dr, pred, trace, rank, solver, priors[rank - 1]):
                 if writer is None:
                     writer = csv.DictWriter(f, fieldnames=list(row))
                     writer.writeheader()
@@ -153,4 +177,5 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--local", action="store_true")
+    parser.add_argument("--preflight", action="store_true")
     run(parser.parse_args())
