@@ -1,0 +1,4 @@
+support,n,valid,complete,exact_complete,mobile,isolated,joint,within_20,within_50,infeasible,directed,cut_directed,missed,unseen_exact_joint
+total,500,498,147,92,83,75,52,87,125,0,50,50,2,0
+seen,389,389,142,92,83,75,52,86,120,0,50,50,2,0
+unseen,111,109,5,0,0,0,0,1,5,0,0,0,0,0

@@ -6,19 +6,19 @@ This is an experiment in constrained decoding after an image model. It does not 
 
 ## Variables and geometry
 
-For edge \(i\) from vertex \(s\) to \(t\), let \(P_i(u)\) be the original millimetre curve, \(L_i\) its length and \(d_i=x_t-x_s\) its chord. Assign one displacement \(v_s\) to each panel vertex. The optimization also gives each edge a signed change in raw length \(h_i\). Decode a point by
+For edge $i$ from vertex $s$ to $t$, let $P_i(u)$ be the original millimetre curve, $L_i$ its length and $d_i=x_t-x_s$ its chord. Assign one displacement $v_s$ to each panel vertex. The optimization also gives each edge a signed change in raw length $h_i$. Decode a point by
 
-\[
+$$
  P_i'(u) = P_i(u)+v_s+\frac{h_i}{L_i}\big(P_i(u)-x_s\big).
-\]
+$$
 
-Require \(v_t-v_s=(h_i/L_i)d_i\). Thus each transformed endpoint agrees with its neighbour. Summing the endpoint equations around a panel gives a closed contour. Positive scaling preserves the shape of each normalized curve, including its chord direction. The transformed length is \(L_i+h_i\), exactly linear in the unknown. Bézier handles transform with the same scale. A circular arc retains its side and major/minor branch while its radius scales. Near-zero lengths and diameter-clamped arcs are translation-only. The implementation checks the materialized lengths and endpoint equations numerically. Incident unit tangent directions are preserved wherever the original tangents are nonzero.
+Require $v_t-v_s=(h_i/L_i)d_i$. Thus each transformed endpoint agrees with its neighbour. Summing the endpoint equations around a panel gives a closed contour. Positive scaling preserves the shape of each normalized curve, including its chord direction. The transformed length is $L_i+h_i$, exactly linear in the unknown. B茅zier handles transform with the same scale. A circular arc retains its side and major/minor branch while its radius scales. Near-zero lengths and diameter-clamped arcs are translation-only. The implementation checks the materialized lengths and endpoint equations numerically. Incident unit tangent directions are preserved wherever the original tangents are nonzero.
 
-Let \(z=L_b+h_b\) denote the finished length on the receiving edge. Eliminate it by substitution. For plain and gathered seams require \(z\) near \(L_a+h_a\) and \((L_a+h_a)/r\), respectively. For allowable ease \(e\), require \(z\) near the interval \([(L_a+h_a)/(1+e), L_a+h_a]\). In each case the distance to the point or interval is the directed error in millimetres. Endpoint order matters for the last two operations. A nonnegative slack per seam pays only for error beyond 2.99 mm. A seam already within the 3 mm check cannot increase its excess. Minimize the sum of slacks plus \(0.02\sum_s\|v_s\|_1\). This is a soft coupling with an independent 3 mm acceptance test. The physical raw lengths can still disagree with a rule.
+Let $z=L_b+h_b$ denote the finished length on the receiving edge. Eliminate it by substitution. For plain and gathered seams require $z$ near $L_a+h_a$ and $(L_a+h_a)/r$, respectively. For allowable ease $e$, require $z$ near the interval $[(L_a+h_a)/(1+e), L_a+h_a]$. In each case the distance to the point or interval is the directed error in millimetres. Endpoint order matters for the last two operations. A nonnegative slack per seam pays only for error beyond 2.99 mm. A seam already within the 3 mm check cannot increase its excess. Minimize the sum of slacks plus $0.02\sum_s\|v_s\|_1$. This is a soft coupling with an independent 3 mm acceptance test. The physical raw lengths can still disagree with a rule.
 
 ## Whole-curve motion
 
-The endpoint budget is 10 mm in L1. For a linear segment this covers every intermediate point by convexity. For a curve impose the same budget on the point displacement using \(\|(x,y)\|_1=\max(|x+y|,|x-y|)\). Only the two extreme values of each diagonal projection of \(P_i(u)-x_s\) are needed. Bound Bézier extrema conservatively by the control hull. For an arc take its endpoints and all radial diagonal directions belonging to its sweep. With the extrema fixed, the four absolute-value constraints become linear inequalities. No motion is certified outside the chosen curve family.
+The endpoint budget is 10 mm in L1. For a linear segment this covers every intermediate point by convexity. For a curve impose the same budget on the point displacement using $\|(x,y)\|_1=\max(|x+y|,|x-y|)$. Only the two extreme values of each diagonal projection of $P_i(u)-x_s$ are needed. Bound B茅zier extrema conservatively by the control hull. For an arc take its endpoints and all radial diagonal directions belonging to its sweep. With the extrema fixed, the four absolute-value constraints become linear inequalities. No motion is certified outside the chosen curve family.
 
 The lower bound on the new length is the smaller of the original length and the larger of 5% of that length and 1.00001 mm. Try the full solution followed by halves down to one eighth. All fractions preserve the linear closure constraints. Reject new degeneracies, new T1 failures, any new violation of a previously met proposed rule or failure to reduce total excess. Otherwise retain the original contour. Recheck all proposed and transferred relations on the decoded curves.
 
@@ -45,3 +45,19 @@ done
 ```
 
 [PatternGSL](https://arxiv.org/html/2606.24564v1) describes relative curve parameters and explicitly indexed stitches. Here the shared quantity is the length after accounting for the sewing operation. We test whether that quantity can couple the changes to all edges around a closed boundary. The image model still has to predict the operation and the incident edges.
+
+## How much movement is necessary?
+
+Only the original drawings with complete independent stitch assignments enter this reference diagnostic. The all-input count is preserved alongside the conditional count. We use three nested tests at 10 mm.
+
+1. Allow each chord to turn and change length within the L1 endpoint budget. Scale its arc length in proportion to chord length and ignore the rest of the curve for the movement bound. Reject a seam only when the resulting two intervals cannot overlap under the reference relation and tolerance.
+2. Restore fixed directions and the complete movement constraints, but let edges translate independently. In diagonal coordinates, the maximum allowed fractional length change times the larger diagonal span must be at most twice the budget. A common translation can centre the two intervals independently. Apply the implementation's positive length floors and fixed-arc cases as well.
+3. Restore the cyclic panel constraints. Minimize a single maximum displacement with the reference residual constraints imposed at 3 mm, independent of the soft decoder. Use one origin translation per panel and integrate successive edge changes around the boundary. Each sum of changes around a panel must vanish. Check each finite optimum by reconstructing its curves. No T1 checks enter the optimum, and isolated feasibility does not imply a joint solution.
+
+Two isolated equal-length requirements on opposite edges of a 100 mm wide rectangle, matched to widths 130 and 70 mm on two other rectangles, illustrate the distinction. Each match can meet a 3 mm tolerance using 6.75 mm per vertex in isolation. With fixed directions the opposite lengths coincide, and the two other rectangles must each change width by at least 27 mm at the minimax solution. The required radius becomes 13.5 mm.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/minimum_seam_radius.py "$d/pred" "$d/score" "$s/solve" "$s/radius" $flag
+done
+```
