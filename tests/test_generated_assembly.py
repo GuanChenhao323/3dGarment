@@ -41,3 +41,14 @@ def test_reject_mixed_control_protocol(tmp_path):
     with pytest.raises(ValueError, match="Wrong control protocol"):
         run(tmp_path, controls)
     assert not (tmp_path / "rollup.csv").exists()
+
+
+def test_intersections_exclude_virtually_shared_seam_vertices():
+    import numpy as np
+    from diagnose_assembly_stages import nonlocal_hits
+
+    faces = np.arange(9).reshape(3, 3)
+    nodes = np.array([0, 1, 2, 3, 4, 0, 6, 7, 8])
+    hits = np.array([[0, 1], [1, 2], [2, 0]])
+    assert nonlocal_hits(faces, nodes, hits).tolist() == [False, True, True]
+    assert nonlocal_hits(faces, nodes, hits[:0]).size == 0
