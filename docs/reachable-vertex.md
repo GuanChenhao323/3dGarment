@@ -255,3 +255,27 @@ done
 ### Joint feasibility beyond the training mode
 
 Among the 53 initial drawings with full coverage and a nonmodal reference gather, 29 fail an isolated length bound and six more fail joint closure. A reference-only linear program admits 18 solutions. Fifteen of the returned witnesses also pass the cut check. Requiring the predicted program simultaneously leaves four solutions. Replacing only ratios on correctly oriented predicted gathers by the true amount leaves 13. The measured policy moves from two to 12 under the same intervention. These counts concern feasibility of simultaneous constraints, without a guarantee of successful rematching. The soft projection may still satisfy the reference by violating a predicted instruction. [Full diagnostic](../reports/direct_feasibility_500.csv).
+
+## Does the image inform the amount on a fixed action path?
+
+[Learning Sewing Patterns via Latent Flow Matching of Implicit Fields, Section 4.1](https://arxiv.org/html/2601.17740v1) combines semantic and pixel-level visual evidence. Here we probe two already-trained encoders separately. Hold the generated cell-model paths, program-direct drawings and initial reference matches fixed. Recompute both program readouts on the same generated action history. For the shifted control replace each image vector by that of the preceding design, with wraparound. The action history still contains original image information. These paired shifts test the incremental image input given the generated actions. Projected readouts may also face a distribution change when they read cell-model histories.
+
+First let each readout choose its own gather locations and sides. Then freeze the original cell model's choices and extract the amount channel for the selected side from every readout. The cell replay reproduces the original predictions. On a correctly oriented reference gather with generated donor length A, predicted ratio s and reference ratio r, measure whether the requested receiver lengths differ by at most 3 mm, i.e. A |1/s − 1/r| ≤ 3. This checks amount accuracy before projection. Separately require simultaneous feasible lengths for the full set of predicted and reference rules. This last measure uses privileged information.
+
+| Readout | Correct donors / 986 | Within 3 mm / 772 fixed donors | Nonmodal within / 658 | Compatible isolated bands / 772 | Jointly possible / 153 | Jointly possible with nonmodal gathers / 53 |
+|---|---:|---:|---:|---:|---:|---:|
+| Cell | 772 | 214 | 118 | 332 | 91 | 4 |
+| Cell shifted | 514 | 164 | 67 | 230 | 85 | 0 |
+| Projected | 779 | 191 | 86 | 297 | 91 | 2 |
+| Projected shifted | 536 | 164 | 86 | 224 | 81 | 0 |
+
+The [amount table](../reports/vertex_amount_500.csv) and [paired differences](../reports/vertex_amount_paired_500.csv) show more correct donor choices for aligned images in both models. The cell model gains 0.100 in-tolerance amounts per input over shifting (95% design bootstrap interval 0.032 to 0.172). The projected gain is 0.054 (−0.016 to 0.120). The two identical counts of 86 are aggregate totals and do not imply identical seam decisions. Among the 177 eligible nonmodal gathers on complete designs, the respective counts are 38, 11, 32 and 21. We retain the cell readout in the fixed-path comparison. Feature replacement alone did not resolve amount prediction.
+
+Run after both frozen backbones, both paired rule predictors, the original joint feasibility check and direct control. Use the cell study's `train` array and the projected study's `args` array. Each contains five paths. The blind folder belongs to the cell model.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/probe_vertex_amount.py predict "${train[@]}" "${args[@]}" "$blind" "$v/pred/full" "$R/control/probe" $flag
+  "${py[@]}" scripts/probe_vertex_amount.py score "$R/control/probe" "$R/control/grade" "$R/pred/full" "$R/control/pred" "$R/control/radius" "$R/control/amount" $flag
+done
+```
