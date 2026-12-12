@@ -329,3 +329,22 @@ For 111 development designs whose cyclic sewing structure was unseen in training
 For program supervision, joint drawing reduced final violations on 108 designs and tied on three. Within the joint budget, program supervision gained eight complete passes over geometry supervision and one over equality, with no losses on either comparison. Equality produced 53 fewer violations in aggregate. Program supervision incurred an average of 0.48 additional violations per design relative to equality (95% paired interval −0.30 to 1.30). Thus the [results](../reports/coupled_summary_111.csv) and [paired comparisons](../reports/coupled_contrasts_111.csv) support further investigation of joint drawing. They leave the benefit of learned declarations over a simple equality rule uncertain. Supplied connectivity removes a central source of generation errors.
 
 We independently rematched all 888 solved drawings. With program supervision, coupling increased mean IoU from .6586 to .6657 and reduced mean Chamfer from 25.18 to 24.73 mm. Relative to coupled equality, the program improved IoU by .0102 (95% paired interval .0046 to .0161) but reduced stitch F1 by .0355 (−.0623 to −.0092). All input pairs and flips were fixed. Changes in F1 therefore measure sensitivity of geometric correspondence to the new outlines. The [shape scores](../reports/coupled_shapes_111.csv) and [paired estimates](../reports/coupled_shape_contrasts_111.csv) show why both evaluations are needed.
+
+## Coupling drawings when the image model predicts connectivity
+
+We next removed the supplied panel and stitch graph. The image decoder and two relation heads stayed fixed. Among 500 validation designs, 130 had complete correspondence on the common draft, three had none, and 8,907 stitches had a matched declaration. We held these assignments fixed through the drawing and endpoint steps. All 1,500 coupled drawings decoded and ran to completion.
+
+| Drawing | Supervision | T2 | Complete directed | Failed cut checks | Matched violations |
+|---|---|---:|---:|---:|---:|
+| Independent | Equality | 64 | 46 | 72 | 2,673 |
+| Independent | Geometry | 59 | 43 | 52 | 2,714 |
+| Independent | Program | 82 | 60 | 55 | 2,701 |
+| Coupled | Equality | 107 | 63 | 57 | 1,300 |
+| Coupled | Geometry | 87 | 54 | 40 | 1,387 |
+| Coupled | Program | 117 | 74 | 40 | 1,242 |
+
+At the same coupled drawing budget, program supervision gained 30 T2 passes and lost none relative to geometry supervision. Relative to equality, it gained 24 and lost 14, a difference of 2.0 percentage points (95% paired bootstrap interval −0.4 to 4.4). The complete directed difference was 2.2 points (0.2 to 4.2). All complete directed passes also passed the cut checks. Of 111 unseen structures, only four had full initial correspondence. Coupled equality and coupled program supervision both passed two. The [frozen results](../reports/coupled_image_summary_500.csv) and [contrasts](../reports/coupled_image_contrasts_500.csv) describe performance under the original assignment. Assessing whether the new shapes preserve that assignment requires rematching the final drawings.
+
+### Why archived programs were rejected
+
+In the separate archived study, 46 of the 59 rejected responses inherited repeated use of an edge in the input stitch list. Among the remaining 13, twelve had the wrong number of relations and an address discrepancy, and one failed JSON parsing. The [address audit](../reports/bridge_addresses_453.csv) and [collision breakdown](../reports/bridge_connectivity_453.csv) distinguish pair identity from edge reuse. A shared rejection rule for all arms retained the 453 inputs and left every T2 count unchanged. With this additional check the predicted-minus-equality IoU difference narrowed from −.0886 to −.0155 and F1 from −.0596 to −.0077. This [sensitivity analysis](../reports/bridge_gate_453.csv) and its [paired intervals](../reports/bridge_gate_contrasts_453.csv) isolate an evaluation asymmetry. The original archived scores remain unchanged.

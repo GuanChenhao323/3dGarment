@@ -112,3 +112,36 @@ python -B scripts/audit_directed_seams.py "$BRIDGE" "$B/score" "$B/directed" --b
 ```
 
 The paired table uses prediction minus each control. The all rows retain failed inputs and invalid programs. Common rows condition on successful scoring in every arm. Chamfer includes only the reported cd_n designs. Ratios from reference declarations and the matched-declaration arm are privileged diagnostics. The direction audit rechecks all matched seams on the original four outputs. It keeps missing or invalid outputs as failures.
+
+## Coupling the image-predicted graph
+
+This rerun uses the complete 500-image development split. The graph decoder, training donor neighborhoods, two relation predictors and projection code are frozen. Generation receives only the image features and previously generated structure, drawing and rule proposals, plus the training library. No declared arm participates. Independent arms reuse the verified scores from the original image study.
+
+Use the full-split variables from the first code block and a fresh directory. Eight pilot inputs are included in the 500 after verification. All case files, predictions and references stay on the server.
+
+```bash
+set -euo pipefail
+z="$OUT/image_coupled"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/couple_image_drawings.py "$PAIR" "$FEATURES" "$f" "$g" "$d" "$r" "$z/panels" "${opt[@]}"
+  python -B scripts/score_coupled_images.py "$PAIR" "$REF" "$d" "$r" "$s" "$z/panels" "$z/score" "${opt[@]}"
+  python -B scripts/summarize_coupled_images.py "$s" "$z/score" "$a" "$z/tables/$part" "${opt[@]}"
+  python -B scripts/rematch_coupled_images.py "$PAIR" "$REF" "$d" "$s" "$z/panels" "$z/score" "$z/rematch" "${opt[@]}"
+  python -B scripts/summarize_coupled_images.py "$s" "$z/score" "$a" "$z/tables/${part}_shapes" --rematch "$z/rematch" "${opt[@]}"
+done
+```
+
+The first score freezes the assignment from the original draft. Each generated stitch keeps its original transferred reference, even if the drawing changes. The directed endpoint requires complete correspondence and checks all matched relations with the declared argument order. The cut endpoint adds T1. The second score independently rematches each final drawing, verifies the archived shape metrics and records changes of reference edge or direction for each original stitch. Stable success requires passing both directed checks and keeping every ordered reference edge pair. Failed designs remain in success, IoU and F1 denominators. Chamfer uses the valid count. Image-only contrast columns ending in ppm are differences on the native scale multiplied by one million, including for IoU and F1.
+
+## Diagnosing archived address failures
+
+Use the archived variables from the previous section with the original predictions and scores.
+
+```bash
+python -B scripts/audit_bridge_addresses.py "$BRIDGE" "$B/score" "$B/addresses"
+python -B scripts/audit_bridge_connectivity.py "$BRIDGE" "$B/score" "$B/addresses" "$B/connectivity"
+```
+
+The address flags may overlap. A duplicate means that the response named the same unordered pair twice. Reuse means the input geometry assigned one edge to multiple stitches. These are distinct errors. The shared rejection sensitivity table counts each design with edge reuse as failed in every arm. Its input counts (including matched and complete) still describe the original pre-check geometry. Only eligibility, pass outcomes, geometry scores and executed checks change. All official archived results are retained.
