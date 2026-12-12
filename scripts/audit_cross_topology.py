@@ -80,8 +80,7 @@ def run(paired_dir, refs, pred, diag, mixed, out, first):
         or d["source"] != digest(diag / "protocol.json")
         or c["source"] != digest(mixed / "protocol.json")
         or read(pred / "sealed.json")["paired"] != digest(paired_dir / "paired.json")
-        or read(diag / "protocol.json")["source"]
-        != read(mixed / "protocol.json")["prior"]
+        or digest(diag / "protocol.json") != read(mixed / "protocol.json")["prior"]
     ):
         raise ValueError("Unpaired scores")
     cases = cohort(paired_dir, refs)
