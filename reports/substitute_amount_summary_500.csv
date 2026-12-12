@@ -1,0 +1,7 @@
+method,support,n,rejected,designs,changes,previous,verified,prior_exact,exact_verified,higher,lower,ppm,lo_ppm,hi_ppm
+program,total,500,4,180,639,58,64,38,42,6,0,12000,4000,22000
+program,seen,389,2,140,495,58,64,38,42,6,0,15424,5141,28278
+program,unseen,111,2,40,144,0,0,0,0,0,0,0,0,0
+measured,total,500,4,189,656,54,63,34,41,9,0,18000,8000,30000
+measured,seen,389,2,149,512,54,63,34,41,9,0,23136,10283,38560
+measured,unseen,111,2,40,144,0,0,0,0,0,0,0,0,0
