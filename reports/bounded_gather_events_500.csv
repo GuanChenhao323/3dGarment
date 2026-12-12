@@ -1,0 +1,7 @@
+method,control,n,clusters,largest,unseen,exact,has_gather,only_gather_failure,passes_directed,gather,ease,seam_equal
+program,equal,15,2,9,0,15,15,15,0,30,0,0
+equal,program,0,0,0,0,0,0,0,0,0,0,0
+measured,equal,12,2,9,0,12,12,12,0,24,0,0
+equal,measured,1,1,1,0,1,0,0,0,0,1,0
+program,measured,6,3,3,0,6,5,5,0,5,1,0
+measured,program,2,1,2,0,2,2,2,0,2,0,0
