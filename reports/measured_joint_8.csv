@@ -1,0 +1,10 @@
+support,method,n,valid,matched,complete,over,fixed,harmed,t1_fail,t2,strict,verified,exact_verified,post_complete,lost,reassigned,iou_ppm,f1_ppm,cd_um
+total,equal_count,8,8,136,1,27,69,0,2,1,0,0,0,1,1,10,651349,580027,19914
+total,measured,8,8,136,1,28,68,0,2,1,0,0,0,1,0,8,653033,586787,19714
+total,median_count,8,8,136,1,27,69,0,2,1,0,0,0,1,0,6,652050,577342,19774
+seen,equal_count,6,6,97,1,18,48,0,1,1,0,0,0,1,0,2,640796,616944,21495
+seen,measured,6,6,97,1,17,49,0,1,1,0,0,0,1,0,2,646545,613611,21236
+seen,median_count,6,6,97,1,16,50,0,1,1,0,0,0,1,0,0,646811,610278,21261
+unseen,equal_count,2,2,39,0,9,21,0,1,0,0,0,0,0,1,8,683006,469276,15170
+unseen,measured,2,2,39,0,11,19,0,1,0,0,0,0,0,0,6,672500,506313,15146
+unseen,median_count,2,2,39,0,11,19,0,1,0,0,0,0,0,0,6,667764,478536,15314

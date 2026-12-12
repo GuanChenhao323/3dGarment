@@ -639,3 +639,9 @@ In the [128-input training audit](../reports/training_contexts_128.csv), 116 gen
 The same 3 mm tolerance can yield different decisions after rounding or sampling. In the [boundary audit](../docs/boundary-transfer.md), 37 of the 60 verified median designs retained every original length pass on the metric DXF sew lines and both simulation boundaries. Only ten of the 23 affected designs exceeded the limit by more than 0.01 mm. Independent quadrature left all curve decisions unchanged. The result depends on distance to the threshold and the chosen discretization.
 
 Of the 17 verified designs with a predicted gather, increasing its factor by 5% met the edited target in 16 drawings and 15 across formats. Starting from the measured ratio achieved the same counts. All targeted reference factors were 1.10. Neither of the two reference assembly controls converged in 240 frames. These checks leave the benefit for editing and physical assembly unresolved.
+
+### Can measured ratios recover declared gathers?
+
+For the [training-label comparison](../docs/measured-distribution.md), we distinguish ordinary operations from gathers in either direction. Among 301,662 training stitches, applying the 1.10 ratio rule after a 1 mm equality check disagreed with 6,087 declarations. Even choosing a common ratio threshold on these labels left 5,393 disagreements. This is a restricted result for a single threshold and a fixed measured direction. It leaves open what a model can infer from the rest of the drawing.
+
+We compare inference on the same generated drawings after training both the role and ratio heads on either measured or declared labels. The distribution heads each took 5,366 updates and used every selected label once per epoch. The number of selected labels and some batch boundaries differed.

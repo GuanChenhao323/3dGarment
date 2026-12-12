@@ -71,3 +71,5 @@ See the [paired raw baselines](../reports/protected_baselines_summary_500.csv), 
 The [confidence and tolerance experiment](gather-gate.md) checks whether abstaining on uncertain gathers recovers these ordinary seams.
 
 The [boundary audit](boundary-transfer.md) follows the same matched operations through DXF precision, rest mesh sampling, ratio edits and two CPU assembly controls.
+
+The [supervision comparison](measured-distribution.md) keeps this solver and the original generated drawings fixed while replacing both operation heads with predictors trained on measured ratios.
