@@ -1,6 +1,7 @@
 """Read actual DXF layer 14 and triangulated rest boundaries for the same frozen drawings."""
 
 import argparse
+import itertools
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -28,7 +29,6 @@ from sewable.compile.dxf import (
     write_dxf,
 )
 from sewable.pipeline.mesh import check_mesh, mesh_pattern
-import itertools
 
 
 def segments(loop, starts):
