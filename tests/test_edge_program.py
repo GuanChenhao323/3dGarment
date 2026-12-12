@@ -1,0 +1,66 @@
+import copy
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+from sewable.gen.stitch_program import compact, targets
+from tests.test_stitch_program import record
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from edge_program import ARMS, ORDERS, compile_text, encode, open_links, prompt
+
+
+def sample(arm):
+    g = json.loads(targets(record())[arm])
+    for p in g["panels"]:
+        p["place"] = [0] * 6
+    return g
+
+
+@pytest.mark.parametrize("arm", ARMS)
+def test_lossless_both_orders(arm):
+    g = sample(arm)
+    before = copy.deepcopy(g)
+    docs = [encode(g, arm, k) for k in ORDERS]
+    assert json.loads(docs[0]) == json.loads(docs[1])
+    for text, k in zip(docs, ORDERS, strict=True):
+        assert compile_text(text, arm, k) == compact(g)
+        with pytest.raises(ValueError):
+            compile_text(text, arm, next(i for i in ORDERS if i != k))
+    assert g == before
+    assert prompt("dummy", docs[0])[:-1] == prompt("dummy", docs[1])[:-1]
+
+
+def test_direction_closure_order_self_seam_free_edge():
+    names = ["a", "b"]
+    rows = [[[-1, 0], [-4, ["gather", 0, 1.3]], [-3, ["ease", 1, 0.1]], 1], [2, 0, 1]]
+    ss, codes = open_links(names, rows, "program")
+    assert ss == [
+        [["a", 0], ["b", 0], 0],
+        [["a", 3], ["a", 2], 0],
+        [["b", 2], ["a", 1], 1],
+    ]
+    assert codes == [0, ["ease", 1, 0.1], ["gather", 0, 1.3]]
+
+
+def test_plan_checks():
+    for bad in (
+        [[1, 0, 0]],
+        [[-2, 0, 1]],
+        [[-1, 1, 0]],
+        [[True, 0, 0]],
+        [[[-1, 0], 2, 1]],
+        [[[-1, ["gather", 1, 0.2]], 1, 0]],
+        [[[-4, 0], 0, 0]],
+    ):
+        with pytest.raises(ValueError):
+            open_links(["a"], bad, "program")
+    for bad in ([[1, 0, 0]], [[-1, 1, 1]], [[-1, 0, 0]], [[[-1, 0], 1, 0]]):
+        with pytest.raises(ValueError):
+            open_links(["a"], bad, "geometry")
+    obj = json.loads(encode(sample("program"), "program", ORDERS[0]))
+    obj["shapes"][0][0].pop()
+    with pytest.raises(ValueError):
+        compile_text(compact(obj), "program", ORDERS[0])
