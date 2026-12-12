@@ -56,3 +56,33 @@ class Correspondence(unittest.TestCase):
     def test_unattainable_individual_panel_choices_are_not_combined(self):
         _, possible = options(np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]]))
         self.assertEqual(set(possible(0, 1)), {(0, 1), (1, 2)})
+
+    def test_renaming_and_cyclic_starts_preserve_topology(self):
+        from audit_generated_topology import compare
+
+        raw = panels()
+        g = text_to_pattern(compact(raw))[0]
+        raw["panels"][0]["name"] = "renamed"
+        for stitch in raw["stitches"]:
+            stitch[0] = ["renamed", (stitch[0][1] + 1) % 4]
+        p = text_to_pattern(compact(raw))[0]
+        row = compare(p, g)
+        self.assertEqual(row["first_difference"], "none")
+        self.assertFalse(row["identical_edge_pairs"])
+        p.stitches[0].flip = not p.stitches[0].flip
+        self.assertEqual(compare(p, g)["first_difference"], "flip")
+
+    def test_wrong_pairing_with_same_counts(self):
+        from audit_generated_topology import compare
+
+        raw = panels()
+        g = text_to_pattern(compact(raw))[0]
+        raw["stitches"][0][0], raw["stitches"][1][0] = (
+            raw["stitches"][1][0],
+            raw["stitches"][0][0],
+        )
+        p = text_to_pattern(compact(raw))[0]
+        row = compare(p, g)
+        self.assertEqual(row["first_difference"], "sewn_edge_order")
+        self.assertTrue(row["same_adjacency"])
+        self.assertFalse(row["same_order"])
