@@ -1,0 +1,11 @@
+model,support,mode,n,valid,exact,complete,both,wrong_flip,all_flips,complete_not_exact,complete_flip_only,complete_collapsed,exact_incomplete,exact_panel_error,exact_edge_error,exact_near,exact_tied,predicted,reference,matched,correct_role,non_equal,correct_non_equal,wrong_side,over_raw,over_equal,over_program,pass_equal,pass_program,changed_assignment,shape_extra_um,placement_saved_um,complete_gain,complete_loss,matched_gain,matched_loss,both_gain,both_loss,all_flips_gain,all_flips_loss,pass_equal_gain,pass_equal_loss,pass_program_gain,pass_program_loss
+serial,total,base,500,498,131,147,92,22,143,55,4,50,39,36,3,26,3,13924,14174,8375,7947,1504,1187,77,6386,4185,4113,19,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+serial,total,placement,500,498,131,178,112,23,173,66,5,60,19,18,1,6,4,13924,14174,9396,8806,1959,1499,94,7259,4917,4868,19,24,246,116785,429961341,32,1,198,13,21,1,31,1,0,0,0,0
+serial,seen,base,389,389,131,142,92,7,139,50,3,46,39,36,3,26,3,9506,9550,6279,5985,1169,946,64,4799,3000,2882,19,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+serial,seen,placement,389,389,131,171,112,8,167,59,4,54,19,18,1,6,4,9506,9550,7002,6599,1478,1156,76,5417,3503,3404,19,24,163,73801,289788113,30,1,133,8,21,1,29,1,0,0,0,0
+serial,unseen,base,111,109,0,5,0,15,4,5,1,4,0,0,0,0,0,4418,4624,2096,1962,335,241,13,1587,1185,1231,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+serial,unseen,placement,111,109,0,7,0,15,6,7,1,6,0,0,0,0,0,4418,4624,2394,2207,481,343,18,1842,1414,1464,0,0,83,42984,140173228,2,0,65,5,0,0,2,0,0,0,0,0
+serial,exact,base,131,131,131,92,92,0,92,0,0,0,39,36,3,26,3,2535,2535,2213,2134,419,366,12,1641,972,846,9,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+serial,exact,placement,131,131,131,112,112,0,112,0,0,0,19,18,1,6,4,2535,2535,2362,2254,491,409,17,1774,1085,962,9,14,31,14262,41613783,21,1,27,3,21,1,21,1,0,0,0,0
+serial,different,base,367,367,0,55,0,22,51,55,4,50,0,0,0,0,0,11389,11639,6162,5813,1085,821,65,4745,3213,3267,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+serial,different,placement,367,367,0,66,0,23,61,66,5,60,0,0,0,0,0,11389,11639,7034,6552,1468,1090,77,5485,3832,3906,10,10,215,102523,388347558,11,0,171,10,0,0,10,0,0,0,0,0
