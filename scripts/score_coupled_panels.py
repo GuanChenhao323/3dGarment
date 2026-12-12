@@ -9,6 +9,7 @@ from generate_coupled_panels import ARMS, programs
 from guard_cut_geometry import failures
 from predict_stitch_program import digest, read, record_json
 from score_given_incidence import bad
+from score_given_incidence import key as seam_key
 from score_stitch_program import ERRORS, parse_output, reference
 from seam_reach import impossible
 from solve_local_seam_graph import solve_local
@@ -25,6 +26,8 @@ def case(i, raw, candidates, prop, base, ref):
     plans = programs(g, prop)
     truth = base["trace"]["declarations"]
     plans["declared"] = truth
+    # The frozen endpoint replay orders by unordered address, including equalities.
+    plans["equal"].sort(key=seam_key)
     before = set(base["trace"]["direct"])
     if before != bad(p0, truth) or decoded(gt) != decoded(p0):
         raise ValueError("Reference changed")
