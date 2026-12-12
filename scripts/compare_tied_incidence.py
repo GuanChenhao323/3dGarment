@@ -29,7 +29,7 @@ def run(paired, fit, original, scores, restricted, out):
         or digest(original / "graphs.json")
         != read(original / "protocol.json")["graphs"]
         or digest(original / "protocol.json")
-        != read(restricted / "protocol.json")["source"]
+        != read(restricted / "all" / "protocol.json")["source"]
     ):
         raise ValueError("Mismatched evaluation")
     lut = {tuple(k): j for j, k in enumerate(cfg["vocabulary"])}
@@ -44,7 +44,7 @@ def run(paired, fit, original, scores, restricted, out):
         return [r for r in rows(path / "rows.csv") if r["method"] == "joint"]
 
     old = table(original, scores)
-    new = table(restricted, restricted / "grade")
+    new = table(restricted / "all", restricted / "grade")
     data = []
     for i, (r, g, a, b) in enumerate(
         zip(records(val), plans, old, new, strict=True), 1
