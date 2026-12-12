@@ -93,3 +93,53 @@ done
 ```
 
 The [first eight cases](../reports/cross_gather_8.csv) required two fresh solves per mixed combination.
+
+### Development results for the four combinations
+
+All [four arms](../reports/cross_gather_summary_500.csv) used the same 8,187 matches with 141 complete original correspondences. With a program role and measured amount, 142 cases required fresh solutions. With a measured role and program amount, 145 did. The other cases followed the reuse rules above.
+
+| Role | Amount | Violations | Verified | T2 | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|
+| Measured | Measured | 1,464 | 59 | 99 | 0.673291 | 0.662943 |
+| Measured | Program | 1,461 | 59 | 99 | 0.673287 | 0.661513 |
+| Program | Measured | 1,464 | 60 | 100 | 0.672991 | 0.662124 |
+| Program | Program | 1,454 | 60 | 100 | 0.673073 | 0.660034 |
+
+Changing to the program amount head left [whole verification unchanged on every design](../reports/cross_gather_contrasts_500.csv) for either role predictor. Changing to the program role head recovered one design under each amount predictor, with no losses. All four paired 95% design bootstrap intervals for the mean difference in total violations included zero.
+
+The [seam counts](../reports/cross_gather_seams_500.csv) show why the small aggregate advantage is hard to attribute. With program roles, replacing measured amounts with program amounts fixed a net two nonmodal gathers, one modal gather and seven ordinary seams. With measured roles it cost four nonmodal gathers while gaining one modal gather and six ordinary seams. A change in the ratio of a gather can also move a neighboring ordinary edge. On the 111 inputs with training-unseen topology the two mixed arms had 430 and 431 errors respectively for program and measured roles. None of the four arms verified any unseen design.
+
+### Topology sensitivity for seam counts
+
+The [grouped sensitivity analysis](../reports/cross_gather_topology_500.csv) is exploratory. We added it after inspecting the original measured versus program results. For each design, take the control's error count minus the method's error count, using the same independent matched addresses. Sum these differences within each of the 325 canonical reference topologies. Keep groups with zero difference. Test the absolute total by exactly enumerating the distribution of independent sign flips of group sums via integer convolution. The test assumes sign symmetry between the two methods within each group under the null. It preserves the weight of repeated designs. The column `drop_max_gain` subtracts the largest positive group from the total. No multiplicity adjustment was made.
+
+```bash
+for part in first full; do
+  flag=""
+  if [ "$part" = first ]; then flag=--first; fi
+  "${py[@]}" scripts/audit_cross_topology.py "$PAIR" "$REF" "$d/plain_pred" "$m/grade" "$c/grade" "$c/topology/$part" $flag
+done
+```
+
+The two program heads together recovered ten net passes over the two measured heads. Of the 325 groups, 34 favored program and 29 favored measured. The largest positive group contributed four net passes and the two-sided grouped sign p-value was 0.411. For nonmodal gathers the net gain was three, with 12 positive and 11 negative groups (p = 0.713). Against equality the program arm gained 109 modal and 63 nonmodal passes but lost 97 ordinary passes. The net effect across all seams was positive in 57 groups and negative in 55 (p = 0.166). The measured arm exhibited the same tradeoff. We see little support for preferring the program head based on the aggregate alone.
+
+## Privileged joint projection
+
+Two diagnostics preserve every original generated pair. Only matched stitches can receive privileged information. Both interventions keep all unmatched operations and use equality for ordinary seams. The independent check continues to evaluate ease against its original declaration.
+
+* **Amount** replaces only the ratio where the prediction has already identified the correct gather pair and direction.
+* **Declared** replaces the role, direction and ratio at every matched pair, treating a declared ordinary seam as equality. A wrong prediction at an unmatched address stays in the solve.
+
+Both interventions use the supplied continuous ratio without grid rounding. The solver starts from the raw drawing for each changed set of operations and repeats the two projection stages. It uses the same 10 mm movement budget, cut checks and rematching as the original method. The point masses in the diagnostic record describe supplied ratios. The optimization counts passing operations. A failed first projection keeps the original median result and records a failure. A rejected second projection keeps the new first projection.
+
+These substitutions use the same declarations as the evaluator. They measure sensitivity to the predictions on fixed pairs. They provide neither an inference method nor a bound on all possible corrections. In particular, neither can repair a missing segment or change a pairing. [Learning-based Seam Correspondence Reconstruction in Sewing Patterns, Section 4.3.5](https://arxiv.org/html/2607.21213v1) handles unequal segment counts by matching groups of seam segments and partitioning intervals. Here such changes would alter the grading addresses. Testing that alternative would require a separate correspondence protocol before decoding.
+
+Run the diagnostic only with the development paths defined above.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/privileged_joint_gathers.py "$PAIR" "$REF" "${inputs[@]}" "$j/privileged" $flag
+done
+```
+
+The [first eight cases](../reports/privileged_joint_8.csv) had 27 independent violations with the program head. The amount intervention changed 13 declarations on three designs and reduced violations to 21. The declared intervention changed 14 declarations on the same number of designs and also yielded 21 violations. No design verified in any arm. This small check is for the implementation.
