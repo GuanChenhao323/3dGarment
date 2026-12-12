@@ -64,3 +64,42 @@ def test_plan_checks():
     obj["shapes"][0][0].pop()
     with pytest.raises(ValueError):
         compile_text(compact(obj), "program", ORDERS[0])
+
+
+def test_history_never_reads_current_rules_or_future_coordinates():
+    from probe_edge_history import history
+
+    g = sample("program")
+    x = json.loads(encode(g, "program", "links_first"))
+    y = copy.deepcopy(x)
+    y["links"][0][1][1] = 0
+    a, b = list(history(x)), list(history(y))
+    assert a[:2] == b[:2]
+    assert a[2][0] == b[2][0] and a[2][1] != b[2][1]
+    y = copy.deepcopy(x)
+    y["shapes"] = []
+    y["links"][0][1][1][2] = 0.13
+    assert list(history(y)) == a
+
+
+def test_decision_gains_are_paired_and_noop_without_variation():
+    from probe_edge_history import compare, fit
+
+    def as_row(g):
+        return {
+            "messages": [
+                {"role": "assistant", "content": [{"type": "text", "text": compact(g)}]}
+            ]
+        }
+
+    plain = sample("program")
+    other = copy.deepcopy(plain)
+    other["relations"][0] = ["gather", 0, 1.4]
+    other["stitches"][1][2] = 0
+    x, y = map(as_row, (plain, other))
+    baseline = compare(fit([x] * 3), y)
+    assert baseline["changed"] == 0 and baseline["plain_bits"] == baseline["typed_bits"]
+    res = compare(fit([x] * 12 + [y] * 9), y)
+    assert (
+        res["gain"] == 1 and res["harm"] == 0 and res["typed_bits"] < res["plain_bits"]
+    )
