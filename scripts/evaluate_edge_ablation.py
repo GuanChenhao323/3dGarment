@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import edge_reach
 from edge_program import ARMS, ORDERS, compile_text, prompt
 from fit_edge_ablation import check
 from predict_stitch_program import batches, digest, read, record_json
@@ -154,6 +155,15 @@ def score(study, inputs, out, refs):
             "score": digest(Path(__file__).with_name("score_stitch_program.py")),
             "solver": digest(Path(__file__).with_name("solve_local_seam_graph.py")),
             "adapters": sorted(adapters),
+            "secondary": {
+                k: digest(Path(__file__).with_name(k + ".py"))
+                for k in (
+                    "edge_reach",
+                    "seam_reach",
+                    "stitch_topology",
+                    "evaluate_edge_ablation",
+                )
+            },
             "generations": {
                 o + "_" + a: hashlib.sha256(compact(v).encode()).hexdigest()
                 for (o, a), v in outputs.items()
@@ -161,6 +171,7 @@ def score(study, inputs, out, refs):
         },
     )
     rows = {k: [] for k in ORDERS}
+    diagnostics = []
     for i, x in enumerate(cases):
         r = truth[x["garment_id"]]
         if (
@@ -173,9 +184,15 @@ def score(study, inputs, out, refs):
         for (order, arm), texts in outputs.items():
             data, trace = evaluate(i + 1, order, arm, texts[i], gt)
             rows[order].extend(data)
+            diagnostics.append(edge_reach.measure(order, arm, data, trace, gt[0]))
             record_json(
                 dest / f"{order}_{arm}_{i+1:04d}.json", json.loads(compact(trace))
             )
+    record_json(dest / "reach.json", edge_reach.summarize(diagnostics, len(cases)))
+    with (dest / "reach.csv").open("x", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(diagnostics[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(diagnostics)
     for k, v in rows.items():
         record_json(dest / f"{k}.json", summarize(v, len(cases)))
         with (dest / f"{k}.csv").open("x", newline="") as f:
