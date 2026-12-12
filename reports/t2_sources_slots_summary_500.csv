@@ -1,0 +1,16 @@
+support,n,method,valid,native,transferred,independent,strict,verified,native_only,transfer_only,gate_loss,partial,missing_reference,extra_stitch,cut_failure,unstable_or_directed,original_directed_loss,rematch_loss,native_warn,reference_warn,changed_checks,changed_on_matched,native_only_matched,transfer_only_matched
+total,500,base_raw,500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,113,113,28,85
+total,500,base_equal,500,13,13,13,9,9,0,0,0,4,4,3,0,0,0,0,0,0,202,202,111,91
+total,500,program_raw,500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,101,101,30,71
+total,500,program_equal,500,9,9,9,7,7,0,0,0,2,2,2,0,0,0,0,0,0,199,199,108,91
+total,500,program_solved,500,9,9,9,7,7,0,0,0,2,2,2,0,0,0,0,0,0,541,202,148,54
+seen,389,base_raw,389,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,101,101,25,76
+seen,389,base_equal,389,13,13,13,9,9,0,0,0,4,4,3,0,0,0,0,0,0,185,185,104,81
+seen,389,program_raw,389,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,86,86,25,61
+seen,389,program_equal,389,9,9,9,7,7,0,0,0,2,2,2,0,0,0,0,0,0,175,175,94,81
+seen,389,program_solved,389,9,9,9,7,7,0,0,0,2,2,2,0,0,0,0,0,0,379,171,125,46
+unseen,111,base_raw,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,12,3,9
+unseen,111,base_equal,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,7,10
+unseen,111,program_raw,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,15,5,10
+unseen,111,program_equal,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,24,14,10
+unseen,111,program_solved,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,162,31,23,8
