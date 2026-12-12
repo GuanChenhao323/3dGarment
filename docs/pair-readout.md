@@ -97,3 +97,33 @@ python -B scripts/audit_bounded_gathers.py "${base[@]}" "$d/plain_pred" "$d/plai
 The [full results](../reports/bounded_gather_full_summary_500.csv) use prior for the original program predictor and anchor for the original measured predictor, both with ease intervals. The [paired contrasts](../reports/bounded_gather_full_contrasts_500.csv) use 10,000 design-level resamples and a two-sided sign test ignoring ties. Counts refer to all 500 images. Divide scaled IoU, F1, paired means, bounds and probabilities by one million. Chamfer is averaged over valid drawings only.
 
 [Disagreement categories](../reports/bounded_gather_mechanism_500.csv) are assigned before grading. Differences in the set of gathered seams take priority over direction differences, followed by ratios. [Replay](../reports/bounded_gather_events_500.csv) inspects discordant cases and counts failing reference operations on the losing drawing. [Topology sensitivity](../reports/bounded_gather_clusters_500.csv) groups designs by exact reference contour isomorphism. Let each topology contribute its net number of wins. Enumerate the distribution of the sum under independent sign flips of these contributions by discrete convolution. The reported probability includes absolute sums at least as large as observed. This sensitivity assumes sign symmetry across independent topology groups. It does not correct selection on the development set.
+
+## Does a predicted gather need its own ratio?
+
+All 15 additional verified designs in the original program versus equality comparison used two reference gathers with ratio 1.10. We therefore chose a constant-ratio diagnostic after inspecting development results. We verified that 1.10 is also the unique mode among training gathers after rounding to five decimals (2,818 of 55,096). This constant uses program supervision even in the measured-head diagnostic. Each head still predicts where to gather and in which direction. Both controls reuse the bounded geometry policy, projecting every other seam as equality. The control cannot establish how well an unlabelled system would perform.
+
+Run after the bounded comparison, keeping the full-model directories above. The solver receives training labels, predicted drawings and predicted rules. It never receives development references. The scorer checks archived input digests, independently replays the original residuals and compares corrected drawings on the same initial reference matches. The second pass recomputes correspondence on every drawing, including those that fail the first checks.
+
+```bash
+m="$r/modal"
+for flag in --first ""; do
+  python -B scripts/solve_modal_gather.py "$d/data" "$d/plain_pred" "$r/pred" "$m/pred" $flag
+done
+for flag in --first ""; do
+  for mode in "" --full; do
+    python -B scripts/score_modal_gather.py "$PAIR" "$REF" "$d/plain_pred" "$d/plain_score" "$r/free" "$r/bounded" "$r/bounded_score" "$m/pred" "$m/score" $flag $mode
+  done
+done
+```
+
+The [verification counts](../reports/modal_gather_verified_summary_500.csv) include all 500 designs. The [paired comparisons](../reports/modal_gather_verified_contrasts_500.csv) count designs gained and lost. Keeping the program head's predicted locations and directions but setting every ratio to 1.10 verified 60 designs. The learned ratios verified 58, with zero gains and two losses relative to the constant. The measured head verified 59 with the constant and 54 with learned ratios. Equality verified 43.
+
+The [seam comparison](../reports/modal_gather_seams_500.csv) partitions 8,187 matched reference operations. A fix changes a residual above 3 mm to one within tolerance, and harm is the reverse. Each design contributes its number of fixes minus harms in each group, including zeros. Divide ppm values by one million for the mean change in passing seams per design and its 95% paired bootstrap interval over designs. This comparison omits unmatched seams. Groups can overlap at the design level.
+
+| Reference group | Matched | Over tolerance with constant, program head | Over tolerance with learned ratio | Fixed | Harmed |
+|---|---:|---:|---:|---:|---:|
+| Gather at 1.10 | 112 | 10 | 23 | 0 | 13 |
+| Other gathers | 760 | 712 | 670 | 65 | 23 |
+| Other operations | 7,315 | 1,199 | 1,195 | 168 | 164 |
+
+The learned program ratios yield 0.084 more passing nonmodal gathers per design (interval 0.042 to 0.128). They lose 0.026 passing modal gathers per design (interval −0.040 to −0.014). These intervals describe a repeatedly inspected development set. They do not account for selection or clustering by topology. The high failure rate on nonmodal gathers limits the whole-design result.

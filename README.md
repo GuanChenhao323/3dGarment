@@ -3,6 +3,8 @@
 Research code for FYP-2026-038 ("Automated 3D Garment Simulation Pipeline from 2D Pattern Pieces using XPBD")
 and its research extension, **sewing patterns as constrained sketches**, targeting SIGGRAPH Asia 2027.
 
+The [free-form generation draft](paper/stitch_program.md) tracks image-to-pattern experiments. See [joint boundary prediction](docs/joint-free-runs.md) for the candidate and selection tests, and [gather controls](docs/pair-readout.md#does-a-predicted-gather-need-its-own-ratio) for the learned and constant ratios. These studies use 500 development designs. The 2,000-design paired test remains open.
+
 The [dated research log](reports/daily/) records each day's hypotheses, experiment settings, outcomes and open questions. Entries link to the per-design evidence and include changes of method after failed tests.
 
 For independently editable left and right sleeve gathers, the [sleeve-record tool](scripts/apply_sleeve_record.py) saves original side flags and fullness readings in one or two bytes per garment. Its receiver takes the damaged paper, shared current template, body and record, then writes repaired and edited native paper patterns. See the [commands and test protocol](paper/reproduction.md#applying-a-saved-sleeve-record). For a unilateral gather that may be reduced later, the [reduction tool](scripts/apply_gather_reduction.py) separates the original one-byte record, repair, and a later edit into independent commands. It supports a shared menu of reductions or a one-bit reply when the recorded interval straddles the requested cutoff. [Usage and reproduction](paper/reproduction.md#reducing-a-gather-after-handoff).
