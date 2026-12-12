@@ -1,0 +1,7 @@
+support,method,n,proposed,unmatched,false_gather,correct,reverse,missed,false_equal,false_ease
+total,program,500,2420,1523,187,690,20,162,101,86
+total,measured,500,2381,1494,186,666,35,171,103,83
+seen,program,389,1471,799,114,544,14,115,70,44
+seen,measured,389,1470,798,121,522,29,122,75,46
+unseen,program,111,949,724,73,146,6,47,31,42
+unseen,measured,111,911,696,65,144,6,49,28,37

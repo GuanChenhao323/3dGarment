@@ -1,0 +1,13 @@
+support,method,n,valid,matched,over,fixed,harmed,t1_fail,t2,verified,exact_verified,complete,lost,reassigned,iou_ppm,f1_ppm,cd_um
+total,median_count,8,8,136,27,69,0,2,1,0,0,1,0,6,652050,577342,19774
+total,program_measured,8,8,136,29,67,0,2,1,0,0,1,0,8,652843,586787,19754
+total,measured_program,8,8,136,26,70,0,2,1,0,0,1,0,6,652606,577342,19694
+total,measured,8,8,136,28,68,0,2,1,0,0,1,0,8,653033,586787,19714
+seen,median_count,6,6,97,16,50,0,1,1,0,0,1,0,0,646811,610278,21261
+seen,program_measured,6,6,97,17,49,0,1,1,0,0,1,0,2,646545,613611,21236
+seen,measured_program,6,6,97,16,50,0,1,1,0,0,1,0,0,646811,610278,21261
+seen,measured,6,6,97,17,49,0,1,1,0,0,1,0,2,646545,613611,21236
+unseen,median_count,2,2,39,11,19,0,1,0,0,0,0,0,6,667764,478536,15314
+unseen,program_measured,2,2,39,12,18,0,1,0,0,0,0,0,6,671737,506313,15306
+unseen,measured_program,2,2,39,10,20,0,1,0,0,0,0,0,6,669991,478536,14994
+unseen,measured,2,2,39,11,19,0,1,0,0,0,0,0,6,672500,506313,15146

@@ -67,3 +67,23 @@ for flag in --first ""; do
   "${py[@]}" scripts/evaluate_replay_contexts.py "${grading[@]}" "$c/main/solve" "$c/main/score" $flag
 done
 ```
+
+## Full training correspondence
+
+Of 10,000 training inputs, 116 generations reached the length limit and 2,022 reproduced the action sequence. Keep their original supervision. Across the remaining 7,862, the [full audit](../reports/training_contexts_10000.csv) found 78,072 candidate matches for 255,169 stitches. The second matcher lacked support for 11,406 and disagreed on 4,929. Among conflicts, 14 had different oriented classes and another ten had different log amounts. No conflicting match was used.
+
+| Declared role | Stitches on changed sequences | Confirmed | Fraction |
+|---|---:|---:|---:|
+| Equal | 187,358 | 53,497 | 28.55% |
+| Ease | 19,805 | 2,594 | 13.10% |
+| Gather | 48,006 | 5,646 | 11.76% |
+
+The substitution affected 5,782 designs and 61,737 stitches. In 21,835 cases the stitch index changed and in 30 the sides swapped. The low coverage on gathers limits the extent to which a change in training context can address missed or reversed gathers. The original head reproduced the reference weights and predictions, and both arms used 301,662 targets per epoch.
+
+## Development result
+
+Only 80 of 500 inputs required a fresh projection with the replay head. The [directional counts](../reports/replay_context_roles_500.csv) meet the stated aggregate role criterion. False gathers fell from 187 to 178, correctly directed gathers rose from 690 to 692, and reversals stayed at 20. Unmatched proposals fell from 1,523 to 1,509. Only twelve designs had a different false gather count. Nine improved and three regressed ([paired effects](../reports/replay_context_role_effects_500.csv), two-sided sign p = 0.146).
+
+The [independent errors](../reports/replay_context_summary_500.csv) declined from 1,454 to 1,447. Among ordinary seams 10 errors were fixed and two introduced. Among nonmodal gathers one was fixed and two introduced ([address counts](../reports/replay_context_seams_500.csv)). The mean paired change was −0.014 errors per input with a 95% design bootstrap interval of −0.034 to +0.002. There were no changes in which designs passed T2 or whole verification ([comparisons](../reports/replay_context_contrasts_500.csv)). On 111 inputs with unseen topology, correctly directed gathers fell from 146 to 145. Both heads had 436 independent errors and zero verified designs there.
+
+Keep the original head as the comparison point. The improvement on ordinary seams is small and the replay intervention did not resolve the generalization or nonmodal gather failures.

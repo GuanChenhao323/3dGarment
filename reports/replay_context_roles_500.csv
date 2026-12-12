@@ -1,0 +1,7 @@
+support,n,method,proposed,unmatched,false_gather,correct,reverse,missed,false_equal,false_ease
+total,500,teacher,2420,1523,187,690,20,162,101,86
+total,500,replay,2399,1509,178,692,20,160,95,83
+seen,389,teacher,1471,799,114,544,14,115,70,44
+seen,389,replay,1468,800,107,547,14,112,65,42
+unseen,111,teacher,949,724,73,146,6,47,31,42
+unseen,111,replay,931,709,71,145,6,48,30,41

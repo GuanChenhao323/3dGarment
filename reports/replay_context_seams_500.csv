@@ -1,0 +1,9 @@
+kind,n,designs,method,control,matched,over,previous,fixed,harmed,higher,lower,ppm,lo_ppm,hi_ppm
+gather,500,218,replay,equal_count,872,663,834,187,16,94,11,342000,264000,428000
+gather,500,218,replay,median_count,872,663,662,1,2,1,2,-2000,-8000,4000
+mode,500,58,replay,equal_count,112,2,111,109,0,56,0,218000,166000,274000
+mode,500,58,replay,median_count,112,2,2,0,0,0,0,0,0,0
+other,500,175,replay,equal_count,760,661,723,78,16,43,12,124000,70000,188000
+other,500,175,replay,median_count,760,661,660,1,2,1,2,-2000,-8000,4000
+ordinary,500,490,replay,equal_count,7315,784,695,47,136,15,59,-178000,-262000,-104000
+ordinary,500,490,replay,median_count,7315,784,792,10,2,6,1,16000,2000,34000

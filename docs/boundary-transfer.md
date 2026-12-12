@@ -84,3 +84,51 @@ for mode in edits pilot assembly; do
   "${py[@]}" scripts/trace_boundary_edits.py "$PAIR" "$REF" "${inputs[@]}" "$b/files" "$b/edits" "$mode"
 done
 ```
+
+## Full correction result
+
+Across all 500 development inputs, the [combined checks](../reports/boundary_guard_500.csv) count an independent address once if it fails anywhere. Retention requires whole verification after rematching and no original length violation in any of the four representations.
+
+| Role policy | Correction | Failing addresses | Fixed | Newly failing | Retained designs | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|
+| Equality | Original | 1,804 | 0 | 0 | 30 | 0.660657 |
+| Equality | Fixed | 1,608 | 196 | 0 | 43 | 0.658669 |
+| Equality | Scaled | 1,535 | 269 | 0 | 43 | 0.659537 |
+| Median | Original | 1,721 | 0 | 0 | 37 | 0.660034 |
+| Median | Fixed | 1,541 | 181 | 1 | 57 | 0.659932 |
+| Median | Scaled | 1,475 | 247 | 1 | 60 | 0.660641 |
+
+For median, scaled correction reduced failures by 0.492 per input relative to original (95% paired design bootstrap interval 0.422 to 0.566) and by 0.132 relative to a fixed buffer (0.092 to 0.176). The latter comparison gained three retained designs and lost none (two-sided sign p = 0.25). The [paired differences](../reports/boundary_guard_contrasts_500.csv) give a mean F1 change of +0.000607 relative to original (−0.001696 to +0.003117). The decline seen in the pilot did not persist across the cohort.
+
+Two limitations affect interpretation. First, curve violations for median actually increased from 1,454 to 1,455. The same designs passed T2 and whole verification before and after scaling. The benefit is in preserving checks downstream. Second, on unseen topology the scaled median had 444 combined failures versus 412 for scaled equality. Neither method verified any design there. A better export margin cannot recover the missing correspondence.
+
+The `max_um` and `mean_um` columns measure the largest L1 vertex movement per design from the previous projection, with zeros for unchanged or rejected cases. The two alternatives can sit on different sides of the generated drawing. This explains the 17.232 mm maximum between median projections. The grader separately checks every changed result against the 10 mm budget measured from the raw generation.
+
+### Checking the corrected drawings
+
+We [wrote and reread](../reports/boundary_scaled_files.csv) every originally verified drawing under its own scaled policy, including unchanged drawings. The equality set is nested inside the median set. This gives 103 policy-specific exports and 206 triangulations across 60 distinct designs. All 526 equality and 824 median matches passed each of the three downstream checks. There were no threshold discrepancies or file or mesh check failures. The largest displacement from raw generation in either set was 10 mm. This test validates discretized length transfer on selected designs. It does not establish successful dynamical assembly.
+
+Of the 247 fixes with scaled median, 245 were on ordinary seams, one on a 1.10 gather and one on a different gather. The new failure was a nonmodal gather. Thus the margin mainly protects ordinary seams. To reproduce this partition, compare the independent address sets in the previous outputs.
+
+```bash
+python -B - "$b/score" "$j/grade" <<'PY'
+import collections
+import json
+import sys
+from pathlib import Path
+score, labels = map(Path, sys.argv[1:])
+changes = collections.Counter()
+for rank in range(1, 501):
+    name = f"case_{rank:03d}.json"
+    arms = json.loads((score / name).read_text())["data"]["median_count"]
+    classes = json.loads((labels / name).read_text())["labels"]
+    before = set(arms["original"]["bad"])
+    after = set(arms["scaled"]["bad"])
+    changes.update(("fixed", classes[i]) for i in before - after)
+    changes.update(("harmed", classes[i]) for i in after - before)
+print(changes)
+PY
+for flag in --first ""; do
+  "${py[@]}" scripts/verify_scaled_boundaries.py "${inputs[@]}" "$b/guard" "$b/score" "$b/readback" $flag
+done
+```

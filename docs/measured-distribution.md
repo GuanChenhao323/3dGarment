@@ -59,3 +59,37 @@ for flag in --first ""; do
   "${py[@]}" scripts/evaluate_measured_distribution.py score "$PAIR" "$REF" "${inputs[@]}" "$m/solve" "$m/grade" $flag
 done
 ```
+
+## Development comparison on 500 images
+
+The [full results](../reports/measured_joint_summary_500.csv) keep all four failed generations in the denominator. Violation counts refer only to 8,187 independently matched stitches on 496 valid drawings. Only 141 inputs have a complete original correspondence.
+
+| Training source | Violations | T2 | Verified | Exact and verified | Mean IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Equality | 1,529 | 82 | 43 | 23 | 0.670588 | 0.660657 |
+| Measured geometry | 1,464 | 99 | 59 | 39 | 0.673291 | 0.662943 |
+| Program | 1,454 | 100 | 60 | 40 | 0.673073 | 0.660034 |
+
+Against measured supervision the program arm gained one verified design, with no losses. Only one reference topology contributed to this difference. The [paired results](../reports/measured_joint_contrasts_500.csv) give a mean difference of −0.020 violations per input (95% design bootstrap interval −0.064 to +0.024). The IoU difference was −0.000217 (−0.000672 to +0.000197) and the stitch F1 difference was −0.002910 (−0.007775 to +0.001779). The measured arm itself gained 17 verified designs and lost one relative to equality. A sign test flipping differences by topology gives p = 0.5 for that contrast.
+
+The [role audit](../reports/measured_joint_roles_500.csv) found 690 correct directed gathers under program supervision and 666 under measured supervision. The two heads made 20 and 35 reversals and 187 and 186 false gather proposals respectively. Unmatched proposals numbered 1,523 and 1,494. At matched addresses the program arm [fixed 30 gather errors and introduced 23](../reports/measured_joint_seams_500.csv). Four net recoveries came from 112 gathers at 1.10 and three from the other 760. It also fixed 50 ordinary errors and introduced 47.
+
+Of 111 designs with topology absent from training, only five had complete original correspondence. None verified under any policy. Equality gave 408 violations, measured supervision 426 and program supervision 436. Nine of the ten additional errors of program over measured were on ordinary seams. The improvement over equality on the whole development set therefore does not establish the necessity of program labels or generalization to new topology.
+
+## Separating role and amount supervision
+
+Use four combinations on the same 500 drawings. In the tables, `median_count` uses both program heads and `measured` uses both geometry-trained heads. For mixed names the first word gives the source of the role predictor. The second gives the source of the amount predictor. Each contrast switches one component to program supervision. A negative difference in the independent error count favors the program component.
+
+The two role heads agree on all directed gather locations on 348 valid designs. Of these, 146 have no predicted gathers. If the role lists coincide we can reuse the result with the requested amount head, since the latter reads only the frozen edge features and their orientation. If a role head proposes no gathers we reuse equality. A failed drawing inherits the recorded failure. Every other mixed prediction requires a new projection and rematch. Reuse checks both positions and directions before comparing ratios.
+
+After completing the previous commands, continue in the same Bash session.
+
+```bash
+c="$m/cross"
+for flag in --first ""; do
+  "${py[@]}" scripts/cross_gather_supervision.py project "${base[@]}" "$d/plain_pred" "$r/pred" "$u/fit" "$m/full" "$c/solve" $flag
+  "${py[@]}" scripts/cross_gather_supervision.py score "$PAIR" "$REF" "${inputs[@]:0:4}" "$j/grade" "$m/solve" "$m/grade" "$c/solve" "$c/grade" $flag
+done
+```
+
+The [first eight cases](../reports/cross_gather_8.csv) required two fresh solves per mixed combination.

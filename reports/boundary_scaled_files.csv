@@ -1,0 +1,7 @@
+method,stage,n,valid,issues,matched,over,threshold_changes,maximum_nm,warnings,changed,max_raw_um,passed_all
+equal_count,metric,43,43,0,526,0,0,0,0,16,10000,43
+equal_count,mesh25,43,43,0,526,0,0,0,0,16,10000,43
+equal_count,mesh10,43,43,0,526,0,0,0,0,16,10000,43
+median_count,metric,60,60,0,824,0,0,0,0,26,10000,60
+median_count,mesh25,60,60,0,824,0,0,0,0,26,10000,60
+median_count,mesh10,60,60,0,824,0,0,0,0,26,10000,60
