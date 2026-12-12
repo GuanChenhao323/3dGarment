@@ -160,6 +160,29 @@ def recover(lut, ids, test, raw, base, topology, refs):
     return results
 
 
+def size_table(test, path):
+    with path.open("x", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["rank", "panels", "seams", "edges", "self_seams", "curved", "back"])
+        for i, r in enumerate(test, 1):
+            g = json.loads(target_of(r))
+            edges = [e for p in g["panels"] for e in p["edges"]]
+            (image,) = r["images"]
+            if not image.endswith(("_front.png", "_back.png")):
+                raise ValueError("Unexpected view")
+            w.writerow(
+                [
+                    i,
+                    len(g["panels"]),
+                    len(g["stitches"]),
+                    len(edges),
+                    sum(s[0][0] == s[1][0] for s in g["stitches"]),
+                    sum(e[0] != "line" for e in edges),
+                    int(image.endswith("_back.png")),
+                ]
+            )
+
+
 def run(root, paired, audit, out, pilot):
     old = root / "sft/geomonly"
     saved = read(root / "runs/e0_4b_geomonly/train_config.json")["data"]
@@ -207,6 +230,7 @@ def run(root, paired, audit, out, pilot):
         )
         if archive:
             test = list(records(old / "sft.test.jsonl"))
+            size_table(test, out / "size.csv")
             wanted = {x["garment_id"] for x in test}
             truth = {
                 x["garment_id"]: x for x in records(refs) if x["garment_id"] in wanted

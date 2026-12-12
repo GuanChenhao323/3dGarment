@@ -77,7 +77,40 @@ class IndependentScores(unittest.TestCase):
             self.assertEqual(set(inference.model_input(case)), {"images", "messages"})
             with self.assertRaises(ValueError):
                 inference.model_input({**case, "geometry_text": "leak"})
-            manifest = {"cases": [case], "split": "val"}
+            from score_stitch_support import run as stratify
+
+            train = d / "geometry.train.jsonl"
+            train.write_text(
+                compact(
+                    {
+                        "task": "img2pat",
+                        "design_id": "other",
+                        "split": "train",
+                        "messages": [
+                            {
+                                "role": "assistant",
+                                "content": [
+                                    {"type": "text", "text": self.texts["geometry"]}
+                                ],
+                            }
+                        ],
+                    }
+                )
+                + "\n"
+            )
+            inference.record_json(
+                d / "paired.json",
+                {
+                    "sizes": {"train": 1},
+                    "smoke": True,
+                    "train": {"geometry": {"sha256": inference.digest(train)}},
+                },
+            )
+            manifest = {
+                "cases": [case],
+                "split": "val",
+                "paired": inference.digest(d / "paired.json"),
+            }
             inference.record_json(d / "inputs.json", manifest)
             ref = {**self.r, **case, "split": "val"}
             (d / "ref.jsonl").write_text(compact(ref) + "\n")
@@ -109,6 +142,11 @@ class IndependentScores(unittest.TestCase):
             self.assertEqual(result["primary"]["n"], 1)
             self.assertEqual(result["geometry_raw"]["t2"], 0)
             self.assertEqual(result["program_predicted"]["t2"], 1)
+            stratify(d, d, d / "results", d / "ref.jsonl", d / "strata")
+            by_support = inference.read(d / "strata/support.json")
+            self.assertEqual(by_support["seen"]["program_predicted"]["joint"], 1)
+            self.assertEqual(by_support["seen"]["geometry_raw"]["joint"], 0)
+            self.assertEqual(by_support["unseen"]["program_predicted"]["n"], 0)
 
     def test_ratio_intervention_preserves_wrong_type_and_side(self):
         from diagnose_generated_gather_ratios import replace

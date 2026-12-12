@@ -76,3 +76,55 @@ def test_cycle_order_and_gaps_match_independent_isomorphism():
     bad.panels["a"].endpoints = [(0, 1), (1, 0), (2, 3), (3, 2)]
     with pytest.raises(ValueError):
         decoded(bad)
+
+
+def test_support_uses_reference_and_keeps_rejected_methods():
+    from score_stitch_program import METHODS, assess, reference
+    from score_stitch_support import compare, rollup
+
+    from sewable.gen.stitch_program import targets
+    from tests.test_stitch_program import record
+
+    r = record()
+    gt = reference(r)
+    output = targets(r)
+    lut = Inventory()
+    rows = []
+    for i in (1, 2):
+        if i == 2:
+            lut.add(decoded(gt[0]))
+        for a in METHODS:
+            text = output[a] if i == 1 else ""
+            group, trace = assess(i, a, text, *gt)
+            table = {(i, a, s["method"]): s for s in group}
+            rows += compare(lut, r, {"rank": i}, a, trace, table)
+    summary = rollup(rows, 2)
+    assert summary["all"]["program_predicted"]["n"] == 2
+    assert summary["new_panels"]["program_predicted"]["exact"] == 1
+    assert summary["seen"]["geometry_raw"]["exact"] == 0
+    with pytest.raises(ValueError, match="Incomplete"):
+        rollup(rows[:-1], 2)
+    rows[0]["group"] = "seen"
+    with pytest.raises(ValueError, match="Different target"):
+        rollup(rows, 2)
+
+
+def test_equal_size_standardization():
+    from summarize_stitch_novelty import overlap
+
+    data = [
+        {"size": n, "seen": flag, "same_exact": hit, "joint": hit, "t2": hit}
+        for n, flag, hit in (
+            (1, 0, 1),
+            (1, 0, 0),
+            (1, 1, 0),
+            (2, 0, 1),
+            (2, 1, 1),
+            (2, 1, 1),
+            (3, 0, 1),
+        )
+    ]
+    r = overlap(data, ["size"])
+    assert r["n_unseen"] == 3 and r["n_seen"] == 3
+    assert r["joint"]["seen_standardized"] == pytest.approx(1 / 3)
+    assert r["joint"]["unseen"] == pytest.approx(2 / 3)
