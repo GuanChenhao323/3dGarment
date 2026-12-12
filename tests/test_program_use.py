@@ -24,3 +24,12 @@ def test_missing_and_unmatched():
     assert compare(None, [], x, x, {})["failed"]
     r = compare([["gather", ["p", 1], ["p", 2], 1.3]], [], x, x, {})
     assert r["unmatched_non_equal"] == 1 and not r["comparable"]
+
+
+def test_counts_and_scores_are_separate():
+    from audit_conditioned_use import merge_outcomes
+
+    r = merge_outcomes({"equal": 17}, {"equal": {"t2": 1}, "visual_program": {"t2": 0}})
+    assert r["equal"] == 17
+    assert r["scores"]["equal"]["t2"] == 1
+    assert r["scores"]["visual_program"]["t2"] == 0

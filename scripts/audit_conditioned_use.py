@@ -86,8 +86,16 @@ def inspect(root, i, drawing, rules, layout):
         "rank": i,
         "unseen": int(layout["unseen"]),
         "source": digest(root / "shape" / name),
+        **merge_outcomes(result, outcomes),
+    }
+
+
+def merge_outcomes(result, outcomes):
+    return {
         **result,
-        **{m: {k: outcomes[m].get(k, 0) for k in ARM_METRICS} for m in (BASE, TREAT)},
+        "scores": {
+            m: {k: outcomes[m].get(k, 0) for k in ARM_METRICS} for m in (BASE, TREAT)
+        },
     }
 
 
@@ -109,7 +117,7 @@ def run(root, out, first):
             {"support": s, "n": n, **{k: sum(x[k] for x in sub) for k in FIELDS}}
         )
         a, b = (
-            np.array([[r[m][k] for k in ARM_METRICS] for r in sub])
+            np.array([[r["scores"][m][k] for k in ARM_METRICS] for r in sub])
             for m in (TREAT, BASE)
         )
         units = np.array([1e6 if k.endswith("_ppm") else 1 for k in ARM_METRICS])
