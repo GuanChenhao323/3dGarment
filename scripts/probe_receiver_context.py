@@ -177,10 +177,11 @@ def run(features_path, data, serial, plain, relations, paired, fit, out, first):
         ):
             raise ValueError("Unpaired topology diagnostic")
         f = out / f"case_{i:03d}.json"
+        obj = json.loads(target_of(b))
+        geometry = json.loads(target_of(a))
         if not f.exists():
-            obj = json.loads(target_of(b))
             g, tokens, _, _, _, order, codes = supervision(obj)
-            neutral = {**json.loads(target_of(a)), "relations": [0] * len(order)}
+            neutral = {**geometry, "relations": [0] * len(order)}
             if supervision(neutral)[1] != tokens:
                 raise ValueError("Labels changed topology")
             outputs = {
@@ -200,13 +201,16 @@ def run(features_path, data, serial, plain, relations, paired, fit, out, first):
         r = read(f)
         if r["source"] != stamp or r["rank"] != i:
             raise ValueError("Wrong diagnostic cache")
+        expected = sum(1 for c in obj["relations"] if c and c[0] == "gather")
+        if r["count"] != len(geometry["stitches"]) or len(r["pairs"]) != expected:
+            raise ValueError("Missing self-stitch or gather")
         del r["pred"]
         rows.append(r)
         seals[f.name] = digest(f)
         if i % 100 == 0:
             print(i, flush=True)
     if len(rows) != (8 if first else 500) or (
-        not first and sum(r["count"] for r in rows) != 12022
+        not first and sum(r["count"] for r in rows) != 14266
     ):
         raise ValueError("Wrong denominator")
     finish(out, "first" if first else "all", seals, {"summary.csv": summary(rows)})
