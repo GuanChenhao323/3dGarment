@@ -86,3 +86,11 @@ for flag in --first ""; do
   "${py[@]}" scripts/direct_vertex_control.py predict "${train[@]}" "$blind" "$v/pred/full" "$R/fit/full" "$R/pred/full" "$R/control/full" "$R/control/pred" $flag
 done
 ```
+
+Score each drawing before projection and independently rematch the result of each policy. Compare training targets at each fixed policy, policies at each fixed training target, and the two end-to-end combinations. Count every input in the IoU and F1 means. Chamfer is conditional on valid drawings.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/grade_direct_control.py "$PAIR" "$REF" "$R/control/pred" "$R/pred/full" "$v/score/full" "$R/control/grade" $flag
+done
+```
