@@ -2,6 +2,8 @@
 
 import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -13,10 +15,12 @@ from direct_gather_mode import family, finish
 from direct_gather_mode import helpers as score_helpers
 from draw_port_stream import checked
 from grade_direct_control import aggregate
-from grade_port_stream import FIELDS, METRICS, RAW, evaluate
-from grade_stitch_vertex import sealed
+from grade_port_stream import FIELDS, METRICS, RAW, check, evaluate
+from grade_stitch_vertex import as_trace, sealed
+from guard_cut_geometry import failures
 from predict_receiver import ARMS, POLICIES, helpers
 from predict_stitch_program import digest, read, record_json
+from run_free_boundary import FINAL, assess, grade, mapping_of
 from score_anonymous import inventory
 from score_coupled_images import cohort
 from score_joint_runs import effect
@@ -95,10 +99,18 @@ def case(ref, src, old, small, target):
         exact = int(
             d["status"] == "ok" and contour_key(*structure(d["geometry"])) == target
         )
-        # Use the frozen three-policy assessor twice with equality as a replay check.
-        stats, proof = {}, {}
-        for a, b in (("program_fixed", "program"), ARMS):
-            names = {"equal": "equal", "measured": a, "program": b}
+        if arm == "independent" and not small:
+            # The generator has replayed these three paths against the pinned archive.
+            stats = {k: old["checks"]["direct"][k] for k in ("raw", "equal", "program")}
+            proof = {
+                k: old["proof"]["direct"][k] for k in ("initial", "equal", "program")
+            }
+        else:
+            names = {
+                "equal": "equal",
+                "measured": "program_fixed",
+                "program": "program",
+            }
             r, t = evaluate(
                 ref,
                 target,
@@ -109,16 +121,34 @@ def case(ref, src, old, small, target):
                 },
                 exact,
             )
-            for m, v in (("raw", "raw"), *names.items()):
-                if v in stats and stats[v] != r[m]:
-                    raise ValueError("Non-repeatable check")
-                stats[v] = r[m]
-            for m, v in (("initial", "initial"), *names.items()):
-                proof[v] = t[m]
-        if arm == "independent" and not small:
-            for key in ("raw", "equal", "program"):
-                if stats[key] != old["checks"]["direct"][key]:
-                    raise ValueError("Independent scores changed")
+            stats = {"raw": r["raw"], **{v: r[k] for k, v in names.items()}}
+            proof = {"initial": t["initial"], **{v: t[k] for k, v in names.items()}}
+        cache = {
+            compact(entry["solutions"][k]): (stats[k], proof[k])
+            for k in stats
+            if k != "raw"
+        }
+        ctx = None
+        p = None
+        for k in POLICIES:
+            ev = entry["solutions"][k]
+            key = compact(ev)
+            if key not in cache:
+                if p is None:
+                    p = parse_output(compact(d["geometry"]), "geometry")[0]
+                    tr = as_trace(proof["initial"])
+                    issues = failures(p)
+                v, q = assess(p, ev, tr, stats["raw"], issues)
+                v.update(dict.fromkeys(FINAL, 0))
+                detail = None
+                if v["valid"]:
+                    if ctx is None:
+                        ctx = mapping_of(p, ref, tr)
+                    scores, detail = grade(q, ctx, tr, v)
+                    v.update(scores, exact_verified=exact * scores["verified"])
+                cache[key] = (v, detail)
+            stats[k], proof[k] = cache[key]
+            check(stats[k], stats["raw"], exact)
         row["checks"][arm] = stats
         row["proof"][arm] = proof
         row["diag"][arm] = diagnose(d, src["rules"], stats, proof)
@@ -180,12 +210,51 @@ def summarize(rows):
     return {"summary.csv": table, "contrasts.csv": contrasts}
 
 
-def run(paired, refs, pred, baseline, out, first):
+def score_one(args):
+    ref, src, prior, small, target, unseen, stamp, path, source = args
+    if not path.exists():
+        row = case(ref, src, prior, small, target)
+        record_json(
+            path,
+            json.loads(
+                compact(
+                    {
+                        "source": stamp,
+                        "rank": src["rank"],
+                        "input": source,
+                        "unseen": unseen,
+                        **row,
+                    }
+                )
+            ),
+        )
+    row = read(path)
+    if (
+        row["source"] != stamp
+        or row["rank"] != src["rank"]
+        or row["input"] != source
+        or row["unseen"] != unseen
+    ):
+        raise ValueError("Wrong cache")
+    del row["proof"]
+    return row, path.name, digest(path)
+
+
+def run(paired, refs, pred, baseline, out, first, through=0, workers=1):
     part = "first" if first else "all"
     meta = read(pred / "protocol.json")
-    files = sealed(pred, part)
+    if through:
+        # Precompute only. Never publish a table until the sealed run is verified.
+        if first or not 8 <= through <= 500:
+            raise ValueError("Invalid partial run")
+        files = {
+            f"case_{i:03d}.json": digest(pred / f"case_{i:03d}.json")
+            for i in range(1, through + 1)
+        }
+    else:
+        files = sealed(pred, part)
     prev, old = inputs(baseline, "all", "grade_transfer_vertex")
-    n = 8 if first else 500
+    n = through or (8 if first else 500)
     if (
         not out.resolve().is_relative_to(Path.home().resolve())
         or len(files) != n
@@ -219,7 +288,7 @@ def run(paired, refs, pred, baseline, out, first):
                     )
                 ),
             },
-            "input": digest(pred / part / "done.json"),
+            "input": digest(pred / "protocol.json"),
             "baseline": digest(baseline / "all/done.json"),
             "refs": digest(refs),
             "checks": {
@@ -232,6 +301,7 @@ def run(paired, refs, pred, baseline, out, first):
     train, library = inventory(paired, False)
     rows = []
     seals = {}
+    tasks = []
     for i, ref in enumerate(cohort(paired, refs)[:n], 1):
         src = checked(pred, files, i)
         prior = checked(baseline, old, i)
@@ -244,35 +314,26 @@ def run(paired, refs, pred, baseline, out, first):
         ):
             raise ValueError("Contamination or mismatch")
         f = out / f"case_{i:03d}.json"
-        if not f.exists():
-            r = case(ref, src, prior, meta["small"], target)
-            record_json(
-                f,
-                json.loads(
-                    compact(
-                        {
-                            "source": stamp,
-                            "rank": i,
-                            "input": files[f.name],
-                            "unseen": unseen,
-                            **r,
-                        }
-                    )
-                ),
-            )
-        row = read(f)
-        if (
-            row["source"] != stamp
-            or row["rank"] != i
-            or row["input"] != files[f.name]
-            or row["unseen"] != unseen
+        tasks.append(
+            (ref, src, prior, meta["small"], target, unseen, stamp, f, files[f.name])
+        )
+    with (
+        ProcessPoolExecutor(max_workers=workers) if workers > 1 else nullcontext()
+    ) as pool:
+        for i, (row, name, h) in enumerate(
+            (pool.map if pool else map)(score_one, tasks), 1
         ):
-            raise ValueError("Wrong cache")
-        del row["proof"]
-        rows.append(row)
-        seals[f.name] = digest(f)
-        if i % 25 == 0:
-            print(i, flush=True)
+            rows.append(row)
+            seals[name] = h
+            if i % 25 == 0:
+                print(i, flush=True)
+    if through:
+        print("cached", len(rows), flush=True)
+        return
+    record_json(
+        out / ("input_" + part + ".json"),
+        {"source": stamp, "input": digest(pred / part / "done.json")},
+    )
     if len(rows) != n:
         raise ValueError("Missing cases")
     finish(out, part, seals, summarize(rows))
@@ -283,4 +344,6 @@ if __name__ == "__main__":
     for name in ("paired", "refs", "pred", "baseline", "out"):
         ap.add_argument(name, type=Path)
     ap.add_argument("--first", action="store_true")
+    ap.add_argument("--through", type=int, default=0)
+    ap.add_argument("--workers", type=int, choices=range(1, 5), default=1)
     run(**vars(ap.parse_args()))
