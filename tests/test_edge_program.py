@@ -103,3 +103,30 @@ def test_decision_gains_are_paired_and_noop_without_variation():
     assert (
         res["gain"] == 1 and res["harm"] == 0 and res["typed_bits"] < res["plain_bits"]
     )
+
+
+def test_same_scoring_and_failure_count():
+    from evaluate_edge_ablation import evaluate, identity, verify_batch, visible
+    from score_stitch_program import reference, summarize
+
+    case = {"rank": 1, "images": ["render"], "design_id": "d", "garment_id": "g"}
+    assert set(visible(case)) == {"images", "messages"}
+    with pytest.raises(ValueError):
+        visible({**case, "names": []})
+    with pytest.raises(ValueError):
+        verify_batch([case], {"prefix": identity([case]), "ranks": [1], "texts": []})
+    gt = reference(record())
+    tables = []
+    for order in ORDERS:
+        rows = []
+        for arm in ARMS:
+            data, trace = evaluate(1, order, arm, encode(sample(arm), arm, order), gt)
+            assert trace["compile_error"] is None
+            rows.extend(data)
+            failed, err = evaluate(2, order, arm, "", gt)
+            assert err["compile_error"] and not any(x["t2"] for x in failed)
+            rows.extend(failed)
+        tables.append(summarize(rows, 2))
+    assert tables[0] == tables[1]
+    assert tables[0]["program_predicted"]["t2"] == 1
+    assert tables[0]["program_predicted"]["n"] == 2
