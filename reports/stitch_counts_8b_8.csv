@@ -1,0 +1,5 @@
+arm,version,n,max_train,min_open,max_open,min_unique_open,edited,opened,above_train,geometry_valid,valid,matched,complete,t2,strict
+geometry,original,8,31,0,0,0,0,0,0,2,2,1,0,1,0
+geometry,derived,8,31,0,0,0,4,0,0,3,3,2,0,2,0
+program,original,8,31,930,930,930,0,2,2,2,2,2,0,2,0
+program,derived,8,31,930,930,930,2,2,2,2,2,2,0,2,0
