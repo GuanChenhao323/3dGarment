@@ -1,0 +1,17 @@
+support,n,method,actions,parsed,distinct,any,top_four,top,rerank
+total,500,independent,3968,3968,3716,156,148,129,129
+total,500,joint,3968,3968,3781,187,176,130,130
+seen,389,independent,3096,3096,2853,155,147,128,129
+seen,389,joint,3096,3096,2919,186,175,129,130
+unseen,111,independent,872,872,863,1,1,1,0
+unseen,111,joint,872,872,862,1,1,1,0
+eligible,83,independent,664,664,618,27,19,1,1
+eligible,83,joint,664,664,632,58,47,1,2
+reachable,73,independent,584,584,541,27,19,1,1
+reachable,73,joint,584,584,554,58,47,1,2
+single,21,independent,168,168,146,19,17,1,1
+single,21,joint,168,168,150,20,20,1,2
+multiple,52,independent,416,416,395,8,2,0,0
+multiple,52,joint,416,416,404,38,27,0,0
+unseen_reachable,8,independent,64,64,64,0,0,0,0
+unseen_reachable,8,joint,64,64,64,0,0,0,0
