@@ -1,0 +1,9 @@
+mode,method,n,n_seams,valid,rejected,failed,before,blocked,ceiling,draft_pass,after,pass_all,cut_pass,t1_fail,fixed,harmed,drawing_max,solve_max_um,mean_vertex_um,motion_um
+independent,equal,111,4716,111,0,0,2714,1003,3,0,2362,0,0,23,415,63,0,10000,60325,2506
+independent,visual_geometry,111,4716,111,0,0,2714,1003,3,0,2421,0,0,14,354,61,0,10000,60183,2127
+independent,visual_program,111,4716,111,0,0,2714,1003,3,0,2427,0,0,15,348,61,0,10000,60161,2186
+independent,declared,111,4716,111,0,0,2714,1003,3,0,2351,1,1,15,363,0,0,10000,60053,2118
+coupled,equal,111,4716,111,0,0,1496,649,14,2,1316,9,9,14,248,68,41,10000,59834,12782
+coupled,visual_geometry,111,4716,111,0,0,1587,550,15,1,1389,2,2,9,231,33,41,10000,58616,11451
+coupled,visual_program,111,4716,111,0,0,1532,529,15,3,1369,10,10,6,192,29,41,10000,58483,11417
+coupled,declared,111,4716,111,0,0,1158,386,27,4,839,19,18,8,319,0,41,10000,57462,11904
