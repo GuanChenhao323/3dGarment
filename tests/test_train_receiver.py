@@ -53,3 +53,12 @@ def test_batch_preserves_incidence():
     r = [torch.zeros(4, 1)] * 7
     r[2] = torch.tensor([[0, 1], [3, 0]])
     assert pack([r, r])[2].tolist() == [[0, 1], [3, 0], [4, 5], [7, 4]]
+
+
+def test_zero_length_only_for_non_gathers():
+    import pytest
+
+    z = torch.zeros(1, 2)
+    assert auxiliary(z, z, z, z) == 0
+    with pytest.raises(ValueError, match="Degenerate"):
+        auxiliary(z, z, torch.tensor([[3.0, 0.2]]), z)

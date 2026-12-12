@@ -55,7 +55,7 @@ def shape_targets(cache, data):
         size = lengths(
             120 * (y[b].sinh() - y[a].sinh()), k, 60 * xy[a, 2:6].sinh()
         ).view(-1, 2)
-        if not torch.isfinite(size).all() or (size <= 0).any():
+        if not torch.isfinite(size).all() or (size < 0).any():
             raise ValueError("Invalid edge length")
         rows.append((x, y, idx, kind, c, labels[:, 1], size))
     return rows
@@ -115,6 +115,8 @@ def auxiliary(scale, amount, labels, size):
     if len(rows) == 0:
         return (scale.sum() + amount.sum()) * 0
     side = labels[rows, 0].long() - 3
+    if (size[rows] <= 0).any():
+        raise ValueError("Degenerate training gather")
     target = (size[rows, 1 - side] / 120).log()
     a = F.smooth_l1_loss(scale[rows, side], target, beta=0.1)
     b = F.smooth_l1_loss(amount[rows, side], labels[rows, 1], beta=0.05)
