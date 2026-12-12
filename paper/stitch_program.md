@@ -273,3 +273,31 @@ This question differs from predicting correspondences on supplied contours, as i
 The [sequential decoder](../reports/image_incidence_summary_500.csv) left 749 requested slots without partners across 218 designs. Joint selection filled every request and gained 15 exact matches while losing three (2.40 percentage points, paired 95% interval 0.80 to 4.00). All net gains were on seen structures. Against whole-graph retrieval the joint decoder lost 9.40 points (−12.40 to −6.60). On the unseen subset it produced 86 novel structures and recovered only three correct ones. Local feasibility and output novelty give weak evidence of recovering a requested design.
 
 After inspecting errors, we [tied decisions](../reports/tied_incidence_summary_500.csv) that were always simultaneously present or absent across the 10,000 training designs. This imposed 928 equalities and excluded 110 previous predictions, none of which was an exact match. Reoptimizing recovered four seen structures and no further unseen structures. The equality restriction excluded two additional unseen targets under their given names. We retained the original joint graph for the drawing experiment.
+
+### Executing relations on the generated incidence graphs
+
+For each predicted boundary, local kernel regression estimates vertices and curve controls using visual similarity and agreement of neighboring stitch addresses. The two frozen visual ensembles then predict relations on the same generated geometry. Both use the earlier generated edge and image, and fall back to equality on within-panel seams. We recompute shape and pairing metrics after projection while grading seam constraints with the original correspondence. All 500 predictions parsed. Three had no independent match and remained in the denominator.
+
+| Treatment | T2 | Complete + T2 | Complete + directed | Exact + complete + directed | IoU | Stitch F1 | T1 failures |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raw | 47 | 38 | 33 | 25 | .6815 | .6749 | 24 |
+| Equal | 64 | 48 | 46 | 30 | .6801 | .6733 | 72 |
+| Visual geometry | 59 | 47 | 43 | 31 | .6817 | .6703 | 52 |
+| Visual program | 82 | 65 | 60 | 46 | .6816 | .6760 | 55 |
+| Matched declarations | 84 | 72 | 72 | 55 | .6819 | .6676 | 44 |
+
+Compared with the geometry head, the program head gained 23 T2 passes and lost none (+4.60 percentage points, paired design interval 2.80 to 6.60). For complete directed success it gained 18 and lost one (+3.40 points, 1.80 to 5.20). Compared with equal-length repair, the latter difference was +2.80 points (1.20 to 4.60). Program versus geometry improved stitch F1 by .00576 (.00154 to .01004), while the panel IoU difference was −.00004 (−.00025 to .00015). The program head fixed 813 original violations and introduced 41. Equality fixed more (941) and introduced more (141). Fewer violations in aggregate did not guarantee more complete garments passed.
+
+The [full comparison](../reports/incidence_rules_summary_500.csv) and [paired effects](../reports/incidence_rules_contrasts_500.csv) isolate relation supervision after geometry generation. Of 130 complete correspondences, at most 80 could satisfy the independent directed check under the endpoint restrictions. Among 111 unseen targets only four had complete correspondence. Each contained at least one certified violation beyond this budget. All five treatments failed on all 111 for complete directed success. Any improvement on this subset requires changing an earlier output or the solver's degrees of freedom. The effect of training one model to generate both the graph and the geometry remains open.
+
+### Protecting cut geometry while solving a predicted program
+
+The default line search introduced T1 failures on 31 previously passing designs. We explored two additional policies, each using the same initial endpoint step and the same 10 mm L1 limit. The first reduces the step globally until the predicted seam checks and cut checks both allow it. The second uses independent scales for components of coupled endpoints, reducing steps on affected panels if the assembled outline introduces a new cut failure. The policies never see reference declarations.
+
+| Step acceptance | T1 failures | Newly failing designs | Fixed seams | Newly failing seams | Remaining violations | T1 + complete directed passes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 55 | 31 | 813 | 41 | 2,701 | 60 |
+| Global cut check | 24 | 0 | 756 | 40 | 2,757 | 60 |
+| Local cut check | 23 | 0 | 1,107 | 48 | 2,414 | 60 |
+
+The local policy reduced the average number of independent violations by 0.574 per design relative to the original (95% paired interval 0.418 to 0.744 fewer). The count decreased for 103 designs and increased for 20. Seven more previously passing seams failed. Mean IoU changed by −.00011 and stitch F1 by −.00069. The paired intervals for both included zero. Every policy passed exactly the same 60 designs on the combined endpoint. The [outcomes](../reports/cut_guard_summary_500.csv) and [differences](../reports/cut_guard_contrasts_500.csv) support local cut protection on this development sample. They provide no evidence of additional complete successes.

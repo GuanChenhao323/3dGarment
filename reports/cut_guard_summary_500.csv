@@ -1,0 +1,4 @@
+method,n,valid,t1_fail,introduced,new_issue,complete,directed,cut_directed,exact_cut_directed,matched,before,over,fixed,harmed,moved,changed,max_um,iou_ppm,f1_ppm,cd_n,cd_um
+original,500,500,55,31,34,130,60,60,46,8907,3473,2701,813,41,426,0,10000,681612,676049,500,21614
+global_guard,500,500,24,0,0,130,60,60,46,8907,3473,2757,756,40,424,34,10000,681525,675217,500,21621
+local_guard,500,500,23,0,0,130,60,60,46,8907,3473,2414,1107,48,440,190,10000,681503,675357,500,21624
