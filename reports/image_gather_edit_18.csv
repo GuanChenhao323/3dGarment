@@ -1,0 +1,4 @@
+method,n,valid,failed,below_floor,correct_side,already,target_ok,others_harmed,t1_fail,pass_all,rescued,lost,moved,dxf_pass,dxf_error
+unchanged,18,18,0,0,18,0,0,0,0,0,0,0,0,18,0
+predicted,18,18,0,0,18,0,18,0,0,18,18,0,18,18,0
+measured,18,18,0,0,18,0,13,0,0,13,13,0,18,18,0
