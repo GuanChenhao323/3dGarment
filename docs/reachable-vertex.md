@@ -94,3 +94,56 @@ for flag in --first ""; do
   "${py[@]}" scripts/grade_direct_control.py "$PAIR" "$REF" "$R/control/pred" "$R/pred/full" "$v/score/full" "$R/control/grade" $flag
 done
 ```
+
+## Interpreting a T2 pass
+
+Use the [same five definitions of T2 and verification](intent-source-replay.md) on the initial and final geometry. The raw view delivers the drawing without rules. The unsolved view attaches the predicted gather program at exactly the same coordinates. Equality is the default at every other stitch. The two views must agree on independent outcomes. Projected views deliver the rules used for that projection. Reconstruct each projection from the saved step. Check every independently graded T2, strict T2 and verification bit again. Partition strict passes that fail verification by the first failure of cutting, directed length or stable rematching. Each case keeps all methods, including length-limit failures. A missing reference and an extra predicted stitch can occur together.
+
+Use the original vertex study variables, with `$v/grade/full` pointing to the full rematch. The cell-feature runs rely only on previously sealed solutions and scores.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/replay_vertex_t2.py "$PAIR" "$REF" "$v/pred/full" "$v/score/full" "$v/solve" "$v/grade/full" "$R/control/pred" "$R/control/grade" "$R/control/replay" $flag
+done
+```
+
+## Transfer to projected image features
+
+Start from [the frozen vision experiments](frozen-vision.md) with `$root/projected/{pilot,full}` containing the prepared features, data and serial fits. Assign a fresh directory under the home folder to `Q`. Use the Python command array and thread limits from the original vertex study. Keep evaluation references outside training and generation.
+
+The projected model takes the same number of input channels as the cell model. Feature extraction has additional cost. Train the position and two direct heads on the same frozen states. Verify every target and input tensor before fitting. Use the prefix-only action sequence without count hints. Save all drawings, policies and solver steps privately, including rejected designs. The pilot of the additional heads uses a subset of the full frozen model's training data. It checks two epochs on 128 designs and eight predictions. Both full evaluation and the eight-case checks define unseen structure against the 10,000-design training inventory.
+
+```bash
+set -e
+f="$root/projected/full"
+base=("$f/features" "$f/data" "$f/fit" "$Q/full/plain")
+for part in pilot full; do
+  src="$root/projected/$part"
+  d="$Q/$part"
+  mkdir -p "$d"
+  "${py[@]}" scripts/train_serial_plain.py "$src/features" "$src/data" "$src/fit" "$d/plain"
+  "${py[@]}" scripts/predict_serial_plain.py "$src/features" "$src/data" "$src/fit" "$d/plain" "$d/plain_pred"
+  "${py[@]}" scripts/train_pair_readout.py "$src/features" "$src/data" "$src/fit" "$d/plain" "$d/relations"
+done
+for part in pilot full; do
+  flag=()
+  if [[ "$part" == pilot ]]; then flag=(--small); fi
+  d="$Q/$part"
+  "${py[@]}" scripts/train_remaining_counts.py "${base[@]}" "$d/counts" "${flag[@]}"
+  "${py[@]}" scripts/predict_remaining_counts.py "${base[@]}" "$Q/full/plain_pred" "$d/counts" "$d/decode"
+done
+args=("${base[@]}" "$Q/full/relations")
+for part in pilot full; do
+  flag=()
+  if [[ "$part" == pilot ]]; then flag=(--small); fi
+  d="$Q/$part"
+  "${py[@]}" scripts/transfer_vertex.py train "${args[@]}" "$d/vertex" "${flag[@]}"
+  for check in --first ""; do
+    if [[ "$part" == pilot && -z "$check" ]]; then break; fi
+    "${py[@]}" scripts/transfer_vertex.py predict "${args[@]}" "$Q/full/plain_pred" "$Q/full/decode/blind" "$d/vertex" "$d/draw" $check
+    "${py[@]}" scripts/grade_transfer_vertex.py "$PAIR" "$REF" "$d/draw" "$d/grade" $check
+  done
+done
+```
+
+The scores table counts exact graphs that survive each check. The overall verification column also includes geometrically consistent results on graphs with different subdivision. The summary and paired tables use the same definitions and contrasts for both image representations.

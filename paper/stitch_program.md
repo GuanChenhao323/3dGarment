@@ -8,6 +8,12 @@ A garment designer can change a sleeve outline while keeping a cuff fixed. For a
 
 We study whether a generator can keep the freedom to draw individual panel contours while stating relations that a solver can enforce across panels. A procedural pattern supplies both geometry and construction decisions during training. At inference, the system must draw its own panels and name its own stitch endpoints from the design image. We test the resulting design against independent reference declarations and measure how much its contour and connectivity change.
 
+## Relation to existing sewing models
+
+A seam correspondence, a prescribed amount of fullness and a generated edge length are distinct quantities. [Learning-based Seam Correspondence Reconstruction in Sewing Patterns](https://arxiv.org/html/2607.21213v1) starts from existing panels and handles complex correspondences, including branching and many-to-one joins. Our image generator must produce both panels and stitch addresses. We currently model one edge per side of each stitch. A correspondence establishes where a join occurs, but leaves open whether, for instance, the longer edge should be shortened or gathered.
+
+[EASE](https://arxiv.org/html/2606.29419v1) specifies material allowance relative to the body with local scale fields and regularizes length, straightness and curvature along corresponding boundaries. Here seam ease bounds a directed length discrepancy between two cut edges. A gather declares an intended ratio. Neither parameter specifies how much room a garment provides around a body. The question we test is whether predicting the construction decision from an image improves the drawing when all methods can adjust vertices by the same amount.
+
 ## Method
 
 ### A program indexed by the generated stitches
@@ -29,6 +35,14 @@ We report the fraction of matched seams exceeding 3 mm. A separate legacy T2 che
 We collect declared relations by unordered edge pair and recover argument order from the declaration. Every supervised stitch must have exactly one relation. Construction declarations without a corresponding stitch do not provide labels for this experiment. The model sees an image and a common instruction. Training targets omit measured arc lengths. The geometry model stops after emitting panels and stitches. The program model appends its relations.
 
 The local solver linearizes changes in length at endpoints of violated joins. It freezes incident circular arc endpoints, budgets at most 10 mm of $L_1$ displacement per movable vertex, and tests the proposed step and successive halvings against nonlinear lengths. A step must improve the excess residual objective and preserve joins already within tolerance under the supplied program. This safeguard cannot protect against an erroneous program. All evaluation arms use an independent reference map fixed before repair.
+
+### Image generation with a shared vertex solver
+
+The later anonymous-panel experiments separate the source of geometry supervision from the choice of sewing rules at inference. A frozen image-conditioned generator proposes a sequence of panel boundaries, seam openings and closing partners. A residual action head uses the generated prefix. We retain the same action sequence for each coordinate head. Each vertex receives local edge information and features of the two opposite stitch endpoints where available. All heads see the same features, including zeroed relation slots. The position control minimizes a smooth L1 coordinate loss. Two more heads add a penalty on directed length errors above 3 mm, using either measured training geometry or construction declarations. The [interval variant](../docs/reachable-vertex.md#training-objective) discounts errors that independent edge scaling could correct. The direct variant penalizes the full excess. Both use reference action histories for training and generated histories at inference.
+
+A separate predictor reads pairs of generated edge states. The restricted policy executes predicted gathers and requests equality elsewhere, including predictions classified as ease. The reference check retains the original directed ease declarations. The solution uses one shared displacement per vertex. For a sewn chord $c$ with arc length $L$ and length change $δ$, endpoint motions satisfy $u_b-u_a=(δ/L)c$. Positive scaling preserves the curve shape. Unsewn straight edges can rotate. A linear program trades residual slack against displacement under a 10 mm L1 budget, with conservative constraints on curve interiors. Equality targets 2.99 mm and predicted gathers target zero residual. We try the full step and up to three halvings, rejecting new cutting failures and violations of previously passing predicted joins. The independent check can still expose regressions.
+
+This architecture uses a generator and separately trained readouts. It tests executable relations on generated geometry. A comparison between readouts on a frozen generator does not establish the effect of jointly training an image model to emit a complete program. The earlier sequence model and its local solver are a separate experiment.
 
 ## Evaluation design
 
