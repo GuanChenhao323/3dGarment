@@ -172,7 +172,8 @@ def validate(rows, source, kind):
                 raise ValueError("Original scoring changed")
     elif kind == "screen" and b["exact"] != source["mixed"]["exact"]:
         raise ValueError("Changed graph")
-    for s in rows.values():
+    for mode in ALIGN:
+        s = rows[mode]
         if (
             s["exact"] != s["exact_incomplete"] + s["both"]
             or s["exact_incomplete"] != s["exact_panel_error"] + s["exact_edge_error"]

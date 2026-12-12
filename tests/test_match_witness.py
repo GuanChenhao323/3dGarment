@@ -43,3 +43,20 @@ def test_bounded_placement():
         c, d = rng.random((2, 5, 8)) * 4
         a, b = regularize(c, d)
         assert total(c, b) <= total(c, a) + 2.00000001 and total(d, b) <= total(d, a)
+
+
+def test_archived_row_has_metadata():
+    pytest.importorskip("torch")
+    from audit_match_witness import FIELDS, validate
+
+    row = {
+        "rank": 1,
+        "unseen": 1,
+        "base": dict.fromkeys(FIELDS, 0),
+        "placement": dict.fromkeys(FIELDS, 0),
+        "evidence": {},
+    }
+    validate(row, None, "parallel")
+    row["placement"]["exact"] = 1
+    with pytest.raises(ValueError):
+        validate(row, None, "parallel")
