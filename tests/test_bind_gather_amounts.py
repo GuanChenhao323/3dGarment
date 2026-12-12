@@ -1,0 +1,47 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+from tests.test_edge_program import sample
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from bind_gather_amounts import estimate, fit, groups, role, update
+
+
+def ops():
+    return [["gather", ["a", i], ["b", i], 1.6] for i in range(3)]
+
+
+def test_inverse_median():
+    x = [(120, 100), (150, 100), (200, 100)]
+    assert estimate(x, 1.9) == pytest.approx(1.5)
+    assert estimate([(120, 100), (120, 80)], 1.4) == pytest.approx(1.4)
+    assert estimate([(98, 101)], 1.3) == 1.1
+    assert estimate([(0, 100)], 1.3) == 1.3
+
+
+def test_bindings_need_distinct_values_and_support():
+    def example(r):
+        g = sample("program")
+        g["relations"] = [["gather", 0, r]] * 3
+        return g
+
+    assert not fit([example(1.4)] * 10)["program"]
+    assert not fit([example(1.3 + i * 0.01) for i in range(7)])["program"]
+    links = fit([example(1.3 + i * 0.01) for i in range(8)])
+    assert len(links["program"]) == 3 and not links["geometry"]
+
+
+def test_donor_exclusion_and_complete_linkage():
+    a, b, c = map(role, ops())
+    links = {"program": {(a, b), (b, c)}}
+    assert groups([c, b, a], links["program"]) == [[a, b], [c]]
+    lengths = {a: (175, 100), b: (125, 100), c: (150, 100)}
+    out = update(ops(), lengths, links, "program_peers")
+    assert out[0][3] == 1.25
+    lengths[a] = (1500, 15)
+    assert update(ops(), lengths, links, "program_peers")[0][3] == 1.25
+    assert update(ops(), lengths, links, "self")[0][3] == 100
+    shared = update(ops(), lengths, links, "program_shared")
+    assert shared[1][3] == shared[0][3] and shared[2][3] == 1.6
