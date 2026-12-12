@@ -1,0 +1,7 @@
+support,method,proposed,retained,unmatched,false_gather,correct,reverse,removed_false,removed_correct,removed_reverse,removed_unmatched,fixed_here,harmed_here,fixed_else,harmed_else
+total,majority,2420,2234,1396,159,663,16,28,27,4,127,19,6,5,9
+total,coverage,2420,696,348,28,318,2,159,372,18,1175,78,46,62,51
+seen,majority,1471,1367,737,97,523,10,17,21,4,62,12,6,5,7
+seen,coverage,1471,471,183,18,268,2,96,276,12,616,43,38,43,37
+unseen,majority,949,867,659,62,140,6,11,6,0,65,7,0,0,2
+unseen,coverage,949,225,165,10,50,0,63,96,6,559,35,8,19,14

@@ -35,3 +35,32 @@ for part in pilot full; do
   nice -n19 python -B scripts/probe_frozen_vision.py "$PAIR" "$FEATURES" "$root/features" "$root/$part" $flag
 done
 ```
+
+## Feeding the free generator
+
+The original 1,440-dimensional input width is held fixed. We standardize the 10,240 quadrant channels with training statistics, clip to five standard deviations and multiply by a fixed Gaussian matrix with seed 1213 and entries of variance 1/1,440. The generator then applies its usual normalization. This preserves the trainable parameter count. The cost of a frozen pretrained vision tower is additional. We record source hashes, training statistics digests and projection matrix digest. Raw feature arrays and individual rankings stay on the research server.
+
+The [projected pilot](../reports/projected_vision_summary_128.csv) had 11 first-choice exact hits, compared with 12 before projection, six for cell features and one when shifting projected queries. Recall among eight candidates was 23, 22, 14 and two respectively. See [paired results](../reports/projected_vision_contrasts_128.csv). The 128-design training runs used the original six epochs, batch orders, geometry arrays and training labels. On the first 32 validation images, [both new generators](../reports/projected_generation_32.csv) exhausted the action limit on every input with or without the legal mask. The original cell models also exhausted the limit for all 32 with the mask. This verifies that the same training and scoring path can be executed. These runs give no evidence of successful free generation.
+
+The full development comparison proceeds only when projected first-choice exact topology counts exceed both cell and shifted-query counts on 500 validation designs. This criterion selects a research direction. The validation data are used for model development. The 2,000-input test is separate.
+
+```bash
+set -e
+for part in pilot full; do
+  flag=()
+  if [[ "$part" == pilot ]]; then flag=(--pilot); fi
+  v="$root/projected/$part"
+  python -B scripts/project_frozen_vision.py "$PAIR" "$FEATURES" "$root/features" "$v/features" "${flag[@]}"
+  python -B scripts/check_projected_vision.py "$PAIR" "$v/features" "$root/$part" "$v/check" "${flag[@]}"
+  if [[ "$part" == full ]]; then
+    python -B -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["advance"] else 1)' "$v/check/decision.json" || break
+  fi
+  python -B scripts/prepare_anonymous.py "$PAIR" "$v/features" "$v/data" "${flag[@]}"
+  python -B scripts/train_anonymous.py "$v/features" "$v/data" "$v/fit"
+  python -B scripts/predict_anonymous.py "$v/features" "$v/data" "$v/fit" "$v/pred"
+  if [[ "$part" == full ]]; then
+    python -B scripts/score_anonymous.py "$PAIR" "$REF" "$v/pred" "$v/score" --first
+  fi
+  python -B scripts/score_anonymous.py "$PAIR" "$REF" "$v/pred" "$v/score"
+done
+```
