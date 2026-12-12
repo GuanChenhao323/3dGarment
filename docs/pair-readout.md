@@ -79,3 +79,21 @@ done
 ```
 
 The reference rows check the source coordinates with exactly the same declarations. The column `blocked` counts seams that cannot pass even when each edge is allowed its own interval of attainable lengths under the 10 mm movement bound. The column `new_blocked` restricts these to seams whose source coordinates already met the declaration. The column `isolated` counts drawings without any such isolated obstruction, and `coupled` counts those that nevertheless fail the joint problem. This relaxation can overestimate attainable lengths. All comparisons preserve source edge indices, so a poor IoU match cannot itself cause these failures.
+
+## Bounded comparison with a common policy for ease
+
+Use the same variables as the free-boundary run. Both training targets now share one interpretation of predicted ease. Project it as equality and retain directed gathers. The solver targets a residual of 2.99 mm for equality and zero for gathers. Reference evaluation always uses 3 mm. A 10 mm L1 limit holds on each curve via diagonal support bounds, with both endpoints checked on straight edges. Only unstitched straight edges can rotate. Outputs with new cutting defects are disallowed. The solve step records a pointer to the original equality output for predictions without gathers, or to the corresponding unmodified head for predictions without ease. Other cases are recomputed in the original sorted constraint order. The scoring step resolves those pointers against the sealed archive.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/bounded_gathers.py "$d/plain_pred" "$r/pred" "$r/bounded" $flag
+  for mode in "" --full; do
+    python -B scripts/score_bounded_gathers.py "${base[@]}" "${readout[@]}" "$r/free" "$r/bounded" "$r/bounded_score" $flag $mode
+  done
+done
+python -B scripts/audit_bounded_gathers.py "${base[@]}" "$d/plain_pred" "$d/plain_score" "$r/free" "$r/bounded" "$r/bounded_score" "$r/audit"
+```
+
+The [full results](../reports/bounded_gather_full_summary_500.csv) use prior for the original program predictor and anchor for the original measured predictor, both with ease intervals. The [paired contrasts](../reports/bounded_gather_full_contrasts_500.csv) use 10,000 design-level resamples and a two-sided sign test ignoring ties. Counts refer to all 500 images. Divide scaled IoU, F1, paired means, bounds and probabilities by one million. Chamfer is averaged over valid drawings only.
+
+[Disagreement categories](../reports/bounded_gather_mechanism_500.csv) are assigned before grading. Differences in the set of gathered seams take priority over direction differences, followed by ratios. [Replay](../reports/bounded_gather_events_500.csv) inspects discordant cases and counts failing reference operations on the losing drawing. [Topology sensitivity](../reports/bounded_gather_clusters_500.csv) groups designs by exact reference contour isomorphism. Let each topology contribute its net number of wins. Enumerate the distribution of the sum under independent sign flips of these contributions by discrete convolution. The reported probability includes absolute sums at least as large as observed. This sensitivity assumes sign symmetry across independent topology groups. It does not correct selection on the development set.

@@ -573,3 +573,19 @@ We let the solver vary one common length per stitch as it closes each panel. Pre
 The last two columns are separate subsets of the [verified designs](../reports/metric_factorial_verified_summary_500.csv). Four generation failures remain in every denominator. With the learned initialization, program supervision gained 18 verified designs and lost three against equality. Against measured supervision, it gained nine and lost two (two-sided [exact paired test](../reports/metric_factorial_checks_500.csv), p = 0.0654, Holm-adjusted p = 0.445 across nine contrasts). Both initializations changed [the same eleven outcomes](../reports/metric_factorial_overlap_500.csv). We cannot attribute the advantage over equality specifically to program labels. Each arm verified three of the 111 unseen designs, with zero also recovering the exact graph.
 
 The program arm with the length head [moved vertices](../reports/metric_factorial_decode_500.csv) by more than 10 mm on 441 of 496 valid drawings. Its [median maximum vertex displacement](../reports/metric_factorial_movement_500.csv) among verified designs was 13.04 mm, compared with 9.15 mm when initialized from the drawing. Vertex displacement measures changes to the preliminary drawing and cannot establish fidelity to the target. These exploratory comparisons reuse the development set. A bounded comparison must enforce the same motion limits along complete curves.
+
+### Which topologies benefit from explicit gathers?
+
+We applied the same conservative ease policy to both label sources in the [bounded solver](../docs/pair-readout.md). All three arms start from exactly the same 496 valid image-generated drawings. They preserve the preliminary panel structure and constrain displacement along the complete curves to 10 mm in L1. The [development results](../reports/bounded_gather_full_summary_500.csv) retain four generation failures.
+
+| Operation source | T2 | T2 with full initial correspondence | Verified | Verified and exact graph | Panel IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Equality | 81 | 44 | 43 | 23 | 0.6703 | 0.6613 |
+| Measured geometry | 92 | 56 | 54 | 34 | 0.6733 | 0.6641 |
+| Program | 97 | 60 | 58 | 38 | 0.6729 | 0.6635 |
+
+Compared with equality, the program arm gained 15 verified designs and lost none. On these 15 designs, [replay of the equality solutions](../reports/bounded_gather_events_500.csv) isolated 30 violations, all on independently declared gathers. All 15 recovered the reference graph exactly. The [paired IoU difference](../reports/bounded_gather_full_contrasts_500.csv) was +0.00256 (95% design bootstrap interval 0.00134 to 0.00378). For stitch F1 the difference was +0.00214 (−0.00404 to 0.00808).
+
+The gains were [concentrated in two of 325 reference topologies](../reports/bounded_gather_clusters_500.csv), accounting for nine and six designs. Both occurred in training. A sensitivity analysis that flips the signed effect jointly within a topology gives p = 0.5, compared with 0.000061 for independent design flips. On the 111 unseen designs, five had complete initial correspondence and none passed verification. The results support a mechanism for correcting gathers on two familiar structures. Transfer to new structures remains open.
+
+Against measured supervision, program supervision gained six and lost two (p = 0.289 by the design-level exact test). Of 200 designs where [only predicted ratios differed](../reports/bounded_gather_mechanism_500.csv), five improved and two regressed. The other gain occurred among 140 designs with disagreement on gather location. These comparisons provide little evidence that program supervision itself is necessary for the observed improvements.
