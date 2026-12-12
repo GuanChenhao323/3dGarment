@@ -167,3 +167,18 @@ for flag in --first ""; do
   "${py[@]}" scripts/rematch_local_vertex.py "${rematch[@]}" $flag --partner "$v/grade/full"
 done
 ```
+
+## Fidelity after every projection
+
+The [four-arm rematch](../reports/stitch_vertex_projected_500.csv) and [local control](../reports/stitch_vertex_fidelity_500.csv) cover all 7,500 drawing and policy combinations. All verification flags agree with the earlier pass. T2 here follows the development checker. It can credit designs with incomplete correspondence. The stricter column additionally requires complete initial correspondence. Verification also requires independent coverage, cut checks and stable rematching.
+
+| Geometry and policy | T2 | T2 with complete initial match | Verified | Complete after rematch | IoU | F1 | Chamfer, mm |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Local, program | 93 | 58 | 56 | 151 | 0.6980 | 0.6883 | 19.264 |
+| Paired, equality | 101 | 57 | 55 | 154 | 0.6956 | 0.6877 | 19.310 |
+| Paired, measured | 112 | 70 | 68 | 153 | 0.6980 | 0.6882 | 19.196 |
+| Paired, program | 120 | 78 | 75 | 154 | 0.6975 | 0.6891 | 19.221 |
+
+With program projection fixed, [paired minus local geometry](../reports/stitch_vertex_fidelity_paired_500.csv) increases T2 by 5.4 percentage points (95% design bootstrap interval 3.4 to 7.6). The stricter increase is 4.0 points (2.2 to 6.0). Differences in IoU (−0.00048, interval −0.00131 to +0.00037), F1 (+0.00075, −0.00732 to +0.00865) and Chamfer (−0.044 mm, −0.155 to +0.056) are small on average. These intervals do not establish equivalence. With the paired drawing held fixed, [program versus equality projection](../reports/stitch_vertex_projected_paired_500.csv) increases T2 by 3.8 points and IoU by 0.00187. Compared with measured projection, the T2 difference is +1.6 points and the IoU difference is −0.00052.
+
+For paired geometry with program projection, 484 originally matched stitches become unmatched and 290 change reference partners. They are counted over the entire cohort, including designs that never verified. On unseen designs only five pass T2 and one verifies. The priority is now to address structural coverage and cut failures while retaining the same-width and measured controls. All numbers are on the development split. No official 2,000-input comparison is reported here.
