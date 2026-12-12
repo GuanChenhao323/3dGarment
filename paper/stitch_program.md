@@ -667,3 +667,7 @@ After the wider substitution, 355 of 500 designs lacked complete correspondence 
 ### Can reassignment alone recover the missing correspondences?
 
 In the [structural audit](../docs/remaining-counts.md), 264 of the 355 incomplete drawings had a different number of stitches from their references. Another 11 had incompatible panel multigraphs despite equal stitch counts. Among the remaining 80 cases, 78 admitted a map preserving cyclic order and stitch flips, including 41 that required merging consecutive free edges for comparison. Under the original displacement budget, 21 of these 78 admitted a joint solution meeting the reference length tolerances. This analysis uses reference topology and declarations. It motivates intervening before the stitch sequence is complete.
+
+### How much can global counts guide the generator?
+
+We added a [remaining-count signal](../docs/remaining-counts.md) to the next-event predictor. In a matched control the head saw counts accumulated so far. Predicting both totals from the image produced 146 complete correspondences on 500 inputs, compared with 142 for the control. The paired difference was 0.8 percentage points (95% bootstrap interval −1.6 to 3.2). Mean stitch F1 fell from 0.681 to 0.650. Giving the same predictor the correct totals raised complete correspondence to 184, but only six of 111 designs with unseen reference topology were complete. The decoder can use accurate global counts, yet even with privileged access it often misses the intended construction.

@@ -67,3 +67,72 @@ done
 ```
 
 The pilot trains the added modules for two epochs on the first 128 examples and scores eight designs. It reuses the full frozen model. The paired tables use 10,000 bootstrap resamples of designs and two-sided sign tests on untied outcomes. Intervals are descriptive and unadjusted for multiple comparisons. The 2,000-input test remains untouched.
+
+## What changed on the 500 development inputs?
+
+The [aggregate scores](../reports/remaining_counts_500.csv) separate agreement on both output counts, exact directed topology, topology after collapsing free runs, and complete geometric correspondence. All four original failures reached the action limit. Every additional arm produced 500 valid drawings.
+
+| Arm | Both counts | Exact | Collapsed | Complete | IoU | Stitch F1 | Complete on unseen / 111 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Plain | 225 | 129 | 212 | 141 | 0.6743 | 0.6631 | 5 |
+| Prefix | 247 | 133 | 230 | 142 | 0.6944 | 0.6811 | 4 |
+| Forecast | 235 | 132 | 218 | 146 | 0.6831 | 0.6500 | 1 |
+| Shifted | 156 | 83 | 146 | 103 | 0.5995 | 0.5218 | 2 |
+| Reference counts, diagnostic | 346 | 183 | 301 | 184 | 0.7032 | 0.7085 | 6 |
+
+Each residual head has 17,569 trainable parameters. The image classifier adds 227,538. It predicts both counts correctly for 203 designs, including only eight on unseen topologies. In the [paired comparisons](../reports/remaining_counts_paired_500.csv) the forecast gains 20 complete drawings over the prefix control and loses 16. The net gain of 0.8 percentage points has a 95% design bootstrap interval of −1.6 to +3.2. IoU falls by 0.0113 (−0.0191 to −0.0034) and F1 by 0.0312 (−0.0478 to −0.0147). The forecast beats shifted counts by 8.6 percentage points on complete correspondence. Misaligned guidance can damage a drawing.
+
+Supplying reference counts instead of forecasts gains 40 complete drawings and loses two. Relative to the prefix control this diagnostic gains 46 and loses four. Even with correct counts, 154 drawings do not realize both totals. Only six of 111 unseen designs achieve complete correspondence. This limits the case for improving the classifier alone.
+
+### Did the decoder follow the plan?
+
+This exploratory breakdown conditions on realized outputs. It describes where the failures occur and cannot be used to select a method at inference.
+
+| Plan correct | Output follows plan | Output counts correct | Designs | Complete with prefix | Complete with forecast | Complete with reference counts |
+|---|---|---|---:|---:|---:|---:|
+| No | No | No | 183 | 9 | 0 | 23 |
+| No | No | Yes | 40 | 9 | 14 | 13 |
+| No | Yes | No | 74 | 4 | 0 | 16 |
+| Yes | No | No | 8 | 0 | 0 | 0 |
+| Yes | Yes | Yes | 195 | 120 | 132 | 132 |
+
+The forecast yields 132 complete drawings on the 203 correct plans compared with 120 for the prefix control. On the 297 incorrect plans the corresponding counts are 14 and 22. All 14 forecast successes there depend on departing from the incorrect plan. Hard enforcement would prevent those recoveries. We retain the prefix model as a control and do not advance forecast guidance to projection. A subsequent test should isolate how much pair structure can be inferred when counts agree, especially on unseen topologies.
+
+To reproduce the breakdown after scoring, use the same shell and private output directory.
+
+```bash
+python -B - "$dest/decode/full" "$dest/score/full" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+decode, score = map(Path, sys.argv[1:])
+def read(p):
+    return json.loads(p.read_bytes())
+def check(p, expected):
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == expected
+seal = read(score/"done.json")
+check(score/"protocol.json", seal["source"])
+check(decode/"diagnostic/done.json", read(score/"protocol.json")["diagnostic"])
+check(decode/"diagnostic/protocol.json", read(decode/"diagnostic/done.json")["source"])
+check(decode/"blind/done.json", read(decode/"diagnostic/protocol.json")["blind"])
+root = decode/"blind/forecast"
+check(root/"sealed.json", read(decode/"blind/done.json")["files"]["forecast"])
+for name in ("draw.json", "counts.json"):
+    check(root/name, read(root/"sealed.json")["files"][name])
+plans, draws = (read(root/k) for k in ("counts.json", "draw.json"))
+assert len(plans) == len(draws) == 500
+groups = {}
+for i, (plan, draw) in enumerate(zip(plans, draws, strict=True), 1):
+    name = f"case_{i:03d}.json"
+    check(score/name, seal["files"][name])
+    r = read(score/name)
+    assert r["rank"] == draw["rank"] == i and draw["status"] == "ok"
+    g = draw["geometry"]
+    follows = plan == [len(g["panels"]) - 1, len(g["stitches"])]
+    f = r["forecast"]
+    key = (f["plan_both"], int(follows), f["both"])
+    groups.setdefault(key, []).append(r)
+for k, rows in sorted(groups.items()):
+    print(*k, len(rows), *(sum(x[m]["complete"] for x in rows)
+                           for m in ("prefix", "forecast", "true_counts")))
+PY
+```
