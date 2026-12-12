@@ -176,3 +176,63 @@ def test_margin_and_orientation():
         receiving = p.edge(tuple(g["stitches"][0][1 - side])).length()
         assert actual[0] == ["ease", side, interior(0.2, receiving)]
         assert actual[1] == codes[1] and codes[0][2] == 0.2
+
+
+def test_beam_mask_has_the_same_language():
+    torch = pytest.importorskip("torch")
+    from anonymous_model import legal
+    from anonymous_pattern import MAX_LIVE
+    from beam_anonymous import mask
+
+    states = [
+        (1, edge, live, done)
+        for edge in (0, 2, 3, 7)
+        for live in (0, 1, 17, MAX_LIVE)
+        for done in (0, 2)
+    ]
+    a = mask(torch.tensor(states), torch.zeros(len(states), dtype=torch.bool))
+    np.testing.assert_array_equal(a.numpy(), np.stack([legal(s) for s in states]))
+    finished = mask(torch.tensor(states), torch.ones(len(states), dtype=torch.bool))
+    assert finished[:, 0].all() and not finished[:, 1:].any()
+
+
+def test_beam_coverage_is_separate_from_selection():
+    pytest.importorskip("torch")
+    from score_anonymous_beam import classify, shape
+
+    simple = [OPEN, CLOSE, FREE, END]
+    target = [OPEN, FREE, FREE, CLOSE, FREE, END]
+    paths = [{"actions": simple, "logp": -1.0}, {"actions": target, "logp": -1.1}]
+    result = classify(paths, shape(target))
+    assert (
+        not result["sum"]["exact"]
+        and result["mean"]["exact"]
+        and result["any"]["exact"]
+    )
+    assert not classify([], shape(target))["sum"]["valid"]
+    with pytest.raises(ValueError):
+        classify(paths[::-1], shape(target))
+
+
+def test_padding_never_resurrects_a_dead_beam():
+    torch = pytest.importorskip("torch")
+    from anonymous_model import Anonymous
+    from beam_anonymous import search
+
+    net = Anonymous(5).eval()
+    with torch.no_grad():
+        net.next_event.weight.zero_()
+        net.next_event.bias.zero_()
+        net.next_event.bias[OPEN] = 5
+        net.next_event.bias[CLOSE] = 6
+        net.next_event.bias[END] = 10
+    x = torch.zeros(2, 5)
+    greedy = net.propose(x, True)
+    paths = search(net, x, 1)
+    assert all(
+        a[0]["actions"] == b["actions"] for a, b in zip(paths, greedy, strict=True)
+    )
+    for group in search(net, x):
+        assert 0 < len(group) <= 8
+        for path in group:
+            assert path["actions"][-1] == END and min(path["actions"]) >= END
