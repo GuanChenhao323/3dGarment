@@ -224,3 +224,53 @@ for part in pilot full; do
   python -B scripts/audit_image_edit_targets.py "$PAIR" "$r" "$z/panels" "$z/score" "$z/shape" "$ed" "$ed/audit" "${opt[@]}"
 done
 ```
+
+## Isolating search and scoring errors
+
+These commands use the full validation variables above, with the conditional drawing replay completed. The objective audit recomputes the stored feasible score under the same image probabilities and training counts. It then scores the named reference assignment for evaluation alone. A deficit greater than 0.00002 rules out recovering that named assignment by expanding the pool under an unchanged objective and exact search. An alternative indexing of the same cyclic structure may still succeed.
+
+```bash
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/audit_boundary_objective.py "$PAIR" "$f" "$g" "$jb" "$jb/score/full" "$jb/objective/$part" "${opt[@]}"
+  python -B scripts/audit_joint_disagreements.py "$y" "$jbd" "$jbd/evaluation" "$jbd/discordance/$part" "${opt[@]}"
+  python -B scripts/tighten_predicted_ease.py "$PAIR" "$REF" "$FEATURES" "$f" "$y" "$jbd" "$jbd/evaluation" "$jbd/intersection" "${opt[@]}"
+done
+```
+
+The discordance audit uses the original frozen reference matches. It counts a seam when the losing design violates its independent directed tolerance and the winning design satisfies it. It records the reverse separately. Each design may have multiple seam categories. The interval experiment retains the model proposals in their original files. During drawing and projection it uses equality in place of predicted ease, which satisfies either orientation of the ease interval. A prediction with no ease reuses the program solution. A prediction with ease and no gather reuses the equality solution. A mixed design is drawn, projected and independently rematched. All three arms are scored against identical original declarations. For every matched reference ease seam we also compare the final signed length difference with the corresponding signed difference in the reference geometry. Only designs valid in all arms with such a match contribute to this error. The reported units are micrometres. The bootstrap for this error uses per-design means in mm, stored as millionths of a mm.
+
+## Matched joint image encoders
+
+Use the frozen training and validation inputs. The trainable trunk, conditional mask head, link indices, architecture, seed and batch order are matched. The amount head sees the shared image representation and an embedding of a single link including the flip. It predicts one of five categories and the log length ratio or log of one plus the ease bound. Geometry supervision derives categories and amounts from the measured training curves with a 0.1 mm floor for ratios. Program supervision uses the ordered declaration on the same stitch. The recorded counts of floored and zero-length pairs refer to the geometry arm. Cross both heads on each generated graph, including self-seams. Run both heads before the draw is scored. The initializer for contours still interpolates training panels and both models share the named factor vocabulary.
+
+```bash
+joint="$OUT/joint_intent"
+for part in pilot full; do
+  opt=()
+  if [[ "$part" == pilot ]]; then opt=(--pilot); fi
+  python -B scripts/fit_joint_intent.py "$PAIR" "$FEATURES" "$joint/$part" "${opt[@]}"
+  for arm in geometry program; do
+    dir="$joint/$part/$arm"
+    python -B scripts/decode_image_incidence.py "$dir" "$dir/decode" "${opt[@]}"
+    if [[ "$part" == pilot ]]; then
+      python -B scripts/draw_image_incidence.py "$PAIR" "$FEATURES" "$dir" "$dir/decode" "$dir/draw" --pilot
+      python -B scripts/infer_joint_intent.py "$FEATURES" "$joint/$part" "$arm" "$dir/decode" "$dir/draw" "$dir/rules"
+      python -B scripts/score_incidence_rules.py "$PAIR" "$REF" "$dir/draw" "$dir/rules" "$dir/score" --pilot
+    else
+      python -B scripts/score_image_incidence.py "$PAIR" "$dir" "$dir/decode" "$dir/structure"
+    fi
+  done
+done
+bash scripts/replay_joint_intent.sh "$(command -v python)" "$PAIR" "$REF" "$FEATURES" "$joint/full" "$(git rev-parse HEAD)"
+python -B scripts/compare_joint_structures.py "$joint/full" "$joint/comparison"
+```
+
+The replay fixes the predicted boundary positions and reranks their partners before drawing. Structural scoring includes the original and reranked graphs. The image-only replay grades seven outcomes on each source graph. They are the unmodified drawing and the three rule choices (equality and the two predicted heads) with either independent or coupled drawing. The names visual_geometry and visual_program identify the two new joint heads in these tables. Both sources are checked against the same reference designs. The raw drawing has zero displacement. Coupled drawing is limited to 42 mm vertex L1 movement during drawing and the final solver to 10 mm. Compare within a drawing mode when isolating the contribution of the relation head. Record failures as zero success and zero IoU and F1, and condition Chamfer on valid drawings.
+
+For the separate 16-step image-language model pilots, run the following with STUDY equal to the directory containing smoke, validation8 and score_validation8. This audit checks eight validation generations only. It preserves the generated panels, stitches and relations, including invalid lists. The original score remains frozen.
+
+```bash
+python -B scripts/audit_stitch_counts.py "$STUDY" "$REF" "$STUDY/count_diagnostic"
+```
