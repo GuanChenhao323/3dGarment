@@ -33,3 +33,27 @@ def test_counts_and_scores_are_separate():
     assert r["equal"] == 17
     assert r["scores"]["equal"]["t2"] == 1
     assert r["scores"]["visual_program"]["t2"] == 0
+
+
+def test_matched_transitions():
+    from trace_rule_switch import compare as trace_events
+
+    ops = [["gather", ["a", i], ["b", i], 1.4] for i in range(4)]
+    trace = {
+        "before": [0, 2],
+        "equal": {"bad": [0, 1]},
+        "visual_program": {"bad": [2, 3]},
+        "oracle": ops,
+    }
+    pred = [
+        ops[0],
+        ["gather", ["b", 1], ["a", 1], 1.4],
+        ["seam_equal", ["a", 2], ["b", 2]],
+        ["ease", ["a", 3], ["b", 3], 0.02],
+    ]
+    assert [x[1:] for x in trace_events(trace, pred)] == [
+        ("correct_role", "new_repair"),
+        ("side_error", "protected"),
+        ("unchanged", "lost_repair"),
+        ("type_error", "new_damage"),
+    ]
