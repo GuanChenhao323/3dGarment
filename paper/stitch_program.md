@@ -184,3 +184,32 @@ For each matched stitch in the separate archived 453-image cohort, we traced the
 | Unflagged, at most 3 mm | 7,991 | 1,244 | 609 | 394 |
 
 Of the 454 certified violations, 394 mapped to unflagged reference seams within tolerance. This leaves a substantial discrepancy even after accounting for the condition of the target. Incorrect correspondence remains a possible explanation. As a narrower diagnostic, 91 outputs had exact structure, complete matching and only unflagged reference stitches within tolerance. Of these, 66 passed after the declared solve. At least one stitch was certified impossible in 23 of the remaining 25 designs. Changing the optimizer alone could recover at most two more designs in this subset. The subset depends on the output and cannot serve as the denominator for a generator comparison. Run `python scripts/summarize_reach_sources.py` to reproduce these counts.
+
+### Does predicting a rule help forecast the other edge?
+
+We tested a conditional task to separate the difficulty of identifying a relation from that of executing it. [SewFusion](https://arxiv.org/abs/2609.23548) examines the mismatch between training and generated topology contexts. [Casey et al.](https://arxiv.org/abs/2504.13178) study solver feedback for constraint prediction in CAD. Here we measure the effects of predicted context and independently test whether satisfying a relation preserves the intended length.
+
+The probe receives the reference panel order and names, edge counts, stitch addresses and flip, plus the curve type and length of the earlier edge. It predicts a scalar length for the later panel without seeing its shape or an image. The data contain 257,390 cross-panel stitches in 10,000 training designs. Both ratio estimators skip three training anchors of zero length. The validation cohort contains 12,022 cross-panel stitches in 500 designs, including 11 zero-length targets. Within-panel stitches are outside this diagnostic. A joint hit requires both absolute target length error and directed reference residual at most 3 mm. This probe has no coordinate budget and measures neither panel closure nor full-pattern success.
+
+We retrieve up to 31 examples nearest in anchor length among matches on all discrete inputs. On a miss we back off first to the names and local edge indices and then to names only. The direct predictor scales the anchor by the median observed length ratio. The rule predictor takes the most common directed relation class and its median parameter. For ease it initially picks the midpoint of the permitted interval in ratio space. A second version projects the direct estimate onto the nearest admissible length. For a long edge of length $L$ and ease bound $e$, the partner may lie anywhere in $[L/(1+e),L]$. When conditioning on a supplied class absent from the neighborhood we retain the direct estimate.
+
+| Information and estimator | Length hits | Directed passes | Joint hits |
+| --- | ---: | ---: | ---: |
+| Direct ratio | 8,935 | 8,903 | 8,640 |
+| Predicted rule, midpoint for ease | 8,261 | 9,198 | 8,223 |
+| Predicted rule, nearest projection | 8,625 | 9,186 | 8,591 |
+| Reference class and side, estimated parameter, projection | 9,208 | 9,885 | 9,178 |
+| Full reference rule, projection | 11,218 | 12,022 | 11,218 |
+
+Relative to the direct predictor, the mean paired change in joint hit rate across designs was −0.32 percentage points for the predicted projection (95% bootstrap interval −0.85 to 0.20). With reference class and direction the change was +4.26 points. With the full declaration it reached +18.62 points. These last two interventions use privileged information. For the 1,089 ease stitches, executing the full rule at the midpoint produced 445 joint hits, compared with 928 for projection. The exploratory choice of projection followed the initial midpoint experiment.
+
+### Reusing a multiplier across panels
+
+Can a completed seam supply the missing parameter? A prior panel pair becomes eligible only when both panels precede the one being predicted and its measured length ratio is at least 1.10. We associate a donor and recipient by their panel names and edge indices. We keep links observed at least eight times with at least 80% directional agreement. Geometry supervision requires the donor multiplier to reproduce the recipient length within 3 mm and the recipient long-to-short ratio to reach 1.10. Program supervision requires equal declared gather factors. The estimate uses the median of the oriented donor ratios, falling back to the direct predictor when no link fires.
+
+| Source of previously completed lengths | Geometry supervision | Program supervision |
+| --- | ---: | ---: |
+| Reference partner lengths | 9,328 | 9,291 |
+| Each method's own partner predictions | 8,603 | 8,594 |
+
+The direct predictor achieved 8,640 joint hits. The program method corrected 664 and lost 13 relative to direct with reference history. With its own history it corrected 29 and lost 75. The design-averaged difference between program and geometry supervision with predicted history was −0.052 percentage points (95% paired interval −0.127 to 0.025). All methods still received true anchor lengths and topology. These results argue against unconditional reuse in the present estimator. They leave open whether image-conditioned generation can identify the initial multiplier. Tables in `reports/mate_forecast_500.csv` and `reports/mate_transfer_500.csv` include 10,000 design bootstrap replicates summarized by percentile intervals, seed 1212. The contrasts are exploratory.
