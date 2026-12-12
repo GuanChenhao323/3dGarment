@@ -1,0 +1,7 @@
+method,n,reused,generation_rejected,iteration,zero_chord,metric,invalid,valid,t1_fail,new_cut,cut_ok,orientation,over_10,motion_um,steps,median_vertex_um
+equal,500,496,4,0,0,0,0,496,158,137,338,22,449,648548,1579,33568
+measured,500,228,4,0,0,0,0,496,113,85,383,16,443,687994,1509,23755
+program,500,496,4,0,0,0,0,496,111,84,385,17,441,601059,1511,24020
+equal_raw,500,66,4,1,0,0,0,495,157,136,338,17,407,607419,1557,29434
+geometry_raw,500,68,4,1,0,0,0,495,111,87,384,14,398,487086,1491,20356
+program_raw,500,264,4,1,0,0,0,495,111,85,384,16,399,501482,1492,20295
