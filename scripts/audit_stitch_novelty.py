@@ -102,16 +102,35 @@ def recover(lut, ids, test, raw, base, topology, refs):
         enrollment(lut, ids, test), raw, base, topology, strict=True
     ):
         gid = x["garment_id"]
-        if r["split"] != "test" or gid != r["garment_id"] or b["status"] != t["status"]:
+        if (
+            r["split"] != "test"
+            or gid != r["garment_id"]
+            or x["id"] != r["id"]
+            or b["status"] != t["status"]
+        ):
             raise ValueError("Changed cohort")
         if gid in refs:
             ref = refs[gid]
+            # Old prompts use their own render. The v2 grading record can name
+            # the other camera and encodes circular arcs by signed sagitta.
+            old = json.loads(target_of(r))
+            new = json.loads(ref["geometry_text"])
+            row["view_changed"] = int(ref["images"] != r["images"])
             if (
                 ref["design_id"] != r["design_id"]
-                or ref["images"] != r["images"]
+                or ref["body_id"] != r["body_id"]
+                or ref["split"] != "test"
+                or old["stitches"] != [s[:3] for s in new["stitches"]]
+                or any(
+                    {k: v for k, v in x1.items() if k != "edges"}
+                    != {k: v for k, v in x2.items() if k != "edges"}
+                    for x1, x2 in zip(old["panels"], new["panels"], strict=True)
+                )
                 or lut.keys(structure(json.loads(ref["geometry_text"]))) != keys
             ):
-                raise ValueError("Different reference topology or image")
+                raise ValueError("Different reference panels or topology")
+        else:
+            row["view_changed"] = ""
         pred = text_to_pattern(x["text"])[0]
         valid = not pred.meta["rejected"]
         status = (
