@@ -94,3 +94,15 @@ def test_panel_blends_coordinates_and_votes_for_curve_kind():
     assert shape["verts"][-1] == [0, 15]
     assert shape["edges"] == [["line"], ["quad", [0, 15]], ["arc", 15.0]]
     assert edge([["arc", 3.0], ["arc", -3.0]], [1, 1]) == ["line"]
+
+
+def test_training_coactivation_is_exact_and_preserves_retrieval():
+    from tie_image_incidence import equalities, obeys
+
+    x = np.array([[1, 1, 1, 0], [0, 0, 1, 1], [1, 1, 0, 0]])
+    tie = equalities(x)
+    assert tie.shape == (1, 4)
+    assert all(obeys(np.flatnonzero(r), tie) for r in x)
+    assert not obeys([1, 2, 3], tie)
+    assert obeys([0, 1, 3], tie)
+    assert equalities(np.eye(3)).shape == (0, 3)
