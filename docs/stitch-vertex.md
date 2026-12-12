@@ -85,3 +85,24 @@ The clearest isolated change is access to the opposite geometry. With [paired re
 Relative to the prefix, program conditioning gains 15 complete drawings and loses three, a gain of 2.4 percentage points (0.8 to 4.2). Its IoU rises by 0.0054 and F1 by 0.0084. Relative to the paired decoder, it removes 0.174 additional fixed-address violations per design (0.002 to 0.350). This small exploratory effect depends on the comparison. Relative to measured supervision the reduction is only 0.030 (−0.118 to 0.180). After independent rematching the program arm has 32 more violations and 72 more matched references than measured supervision. We cannot attribute a reliable advantage to the source of operation labels.
 
 Among the 111 unseen designs, the prefix has four complete drawings and each new decoder has five. All five arms have zero clean drawings across the entire development cohort. The next comparison must test whether improvements survive explicit projection and rematching.
+
+## Crossed projection protocol
+
+We keep prefix, paired, measured and program drawings. Each goes through the [same bounded projection](pair-readout.md) under equality for all stitches, measured predictions or program predictions. The predictions use the same frozen states and addresses across all four drawings. For this comparison only directed gathers retain their predicted factors. Both learned policies request equality for ordinary and ease operations. Independent scoring uses the original reference operation and direction, including the ease range. The per-curve L1 displacement limit is 10 mm relative to the particular initial drawing. A vertex prediction is part of the generator, so this limit does not constrain differences between initial drawings.
+
+Read the two error columns together. The drawing-specific count (`over`) uses the addresses matched before projecting that drawing. The shared count (`shared_over`) always uses the original prefix mapping. The latter gives all valid arms the same 8,602 checks, including when the new drawing changes geometric correspondence. A comparison of `over` within one drawing isolates projection policy. Its denominator can change across drawings. The shared count is a diagnostic because a moved boundary can have a different preferred correspondence.
+
+An output must have complete initial correspondence, pass every matched reference relation and have a clean cut to qualify for verification. We check the qualifying outputs for T2 and independently rematch them. All matched declarations must still pass at the same reference addresses. This first pass gives the verified count over all 500 inputs. The second pass computes post-projection IoU, F1 and T2 for the rest and checks every previously computed verification result. Identical solution records within a drawing reuse their checks. One design remains one observation, regardless of how many projections coincide.
+
+Run from the same shell after generating and scoring the raw drawings. The optional `--follow` switch on the first grading pass checks each closed record as the solver proceeds and requires a match to the final digest list before publishing a table.
+
+```bash
+proj=("$PAIR" "$REF" "$v/pred/full" "$v/score/full" "$v/solve" "$v/grade")
+for flag in --first ""; do
+  "${py[@]}" scripts/solve_stitch_vertex.py "$v/pred/full" "$v/solve" $flag
+  "${py[@]}" scripts/grade_stitch_vertex.py "${proj[@]}" $flag
+  "${py[@]}" scripts/grade_stitch_vertex.py "${proj[@]}" $flag --full
+done
+```
+
+The [first eight full rematches](../reports/stitch_vertex_projected_8.csv) check the distinction between eligible and verified designs. With the program drawing and program projection one eligible design passes initial checks and T2, but none verifies after rematching. With measured geometry, one design verifies under each policy and none of these verified cases has an exact graph. This subset tests the pipeline only.
