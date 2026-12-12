@@ -83,3 +83,24 @@ With the directories above, run the additional audit after each projected retrie
 ```bash
 python -B scripts/audit_vision_order.py "$PAIR" "$root/$part" "$v/features" "$v/check" "$root/order/$part" "${flag[@]}"
 ```
+
+## Free generation with projected images
+
+We checked the paired training data bytewise. Shape arrays, measured targets and program targets all match across the two feature treatments. The model, seed, number of epochs, batch size and per-epoch order digests must also agree. Both models generate edges and partners from the image with the legal mask. The geometry arm here uses auxiliary relations calculated from training lengths, as in the [anonymous generation experiment](anonymous-pattern-study.md). The program arm receives training declarations. These heads differ from the later vertex-only ablation.
+
+| Features and supervision | Valid / 500 | Correct counts | Oriented | Exact | Unseen oriented / 111 | New order correct / 62 |
+|---|---:|---:|---:|---:|---:|---:|
+| Cells, measured | 493 | 225 | 216 | 132 | 5 | 0 |
+| Projected, measured | 499 | 272 | 258 | 156 | 8 | 0 |
+| Cells, program | 498 | 232 | 221 | 131 | 8 | 0 |
+| Projected, program | 495 | 261 | 247 | 154 | 10 | 1 |
+
+The [generated structures](../reports/generated_vision_500.csv) show that image features improve exact matches for designs with training support. On the program arm, projection gained 36 exact matches and lost 13 (+4.6 percentage points, 95% design bootstrap interval 2.0 to 7.4). On the measured arm the change was +4.8 points (1.8 to 8.0). The [paired difference](../reports/generated_vision_paired_500.csv) between program and measured supervision using projected features was −0.4 points (−2.8 to 2.0). This comparison measures structural agreement before solving.
+
+None of the four arms produced any exact matches on the 111 unseen designs. Among the 62 with no training example of the target directed sewing order, the projected program arm emitted 38 orders outside training. One matched its target orientation and free runs but missed the subdivision. Two other designs had the right panel and seam counts. All remaining 59 had wrong counts or failed generation. Producing novel graphs alone does not demonstrate control of a requested design.
+
+For each pilot and full run, use the cell data, fit and prediction directories from the corresponding original anonymous experiment. The pilot uses the first 32 validation inputs and a 128-image training inventory.
+
+```bash
+python -B scripts/audit_generated_vision.py "$PAIR" "$FEATURES" "$CELL_DATA" "$CELL_FIT" "$CELL_PRED" "$v" "$v/check" "$root/generated/$part" "${flag[@]}"
+```
