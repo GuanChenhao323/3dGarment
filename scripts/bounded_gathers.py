@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from compare_visible_repairs import pair
 from free_pair_readout import project
 from metric_policy_factorial import restrict
 from predict_stitch_program import digest, read, record_json
@@ -40,7 +41,7 @@ def plan(obj, pred):
         elif c == pred[m]:
             reuse[m] = m
         else:
-            fresh[m] = ops
+            fresh[m] = sorted(ops, key=lambda op: pair(*op[1:3]))
     return kind, reuse, fresh
 
 
