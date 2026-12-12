@@ -1,0 +1,6 @@
+arm,n,generation_rejected,iteration,zero_chord,metric,invalid,valid,t1_fail,new_cut,cut_ok,orientation,over_10,motion_um,steps,median_vertex_um
+equal,500,4,0,0,0,0,496,158,137,338,22,449,648548,1579,33568
+measured,500,4,0,0,0,0,496,113,85,383,16,437,687994,1502,23298
+program,500,4,0,0,0,0,496,111,84,385,16,434,595792,1503,23328
+anchor,500,4,1,0,0,0,495,111,85,384,16,387,501482,1486,19798
+robust,500,4,0,0,0,0,496,111,84,385,17,441,601059,1511,24020
