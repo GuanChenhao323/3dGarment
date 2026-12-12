@@ -125,3 +125,26 @@ The 92 inputs had median panel and stitch counts of 14 and 40, compared with 6 a
 The 10,000 paired training designs comprise 868 panel graphs, 2,276 merged-run structures and 3,533 exact structures. Of 500 validation designs, 14 lack a training match in panel connectivity, 49 first differ in merged-run structure, 48 first differ in exact structure and 389 have a complete structural match. The groups were assigned before paired model decoding. All are drawn from the same procedural source. They measure recombination relative to this training set and do not establish coverage outside the component library.
 
 Run `python scripts/summarize_stitch_novelty.py reports` to reproduce the count comparisons. The server-side index is built by `scripts/audit_stitch_novelty.py`. After both arms have been independently graded, `scripts/score_stitch_support.py` stratifies their existing scores, checks the denominator and verifies that successful solver calls preserve the stitch list and boundary indexing.
+
+## Development ablation of generation order
+
+In the original program arm the decoder emits coordinates and stitch addresses before the relation list. The auxiliary loss can change the learned weights. During a single left-to-right decode, however, a newly emitted relation cannot change an earlier coordinate token. [SewFusion, §3](https://arxiv.org/pdf/2609.23548) already conditions panel geometry on discrete topology, including stitch tags. Our additional question concerns directed construction rules. Do they improve later decisions when made available before drawing the contours?
+
+### Compiling boundary decisions into constraints
+
+The decoder first supplies panel names. It then emits two arrays in one of two orders. The shape array holds vertices, curve parameters and placement. The link array has one row per panel and one slot per boundary edge. A zero leaves the edge free. A negative integer opens a seam. Its magnitude is $1 + 2b + f$, where $b$ indicates that this first encounter corresponds to the second argument in the original ordered stitch and $f$ is the flip bit. A positive integer closes the corresponding open seam, counting from the most recent and removing it from the pending list. This permits non-nested pairings and same-panel darts. In the program arm each opener additionally carries its directed rule. The compiler knows the two edge addresses and the rule as soon as the second edge is encountered. No coordinate or measured length is required. Missing partners, reused slots, malformed rules and incompatible shape counts cause rejection.
+
+We cross links-first and shapes-first decoding with and without rules. All four use a shared instruction, the same image and panel name convention, and paired optimization settings. Both orders contain the same fields. The principal diagnostic is the difference between the rule effects under the two orders. We also compare the raw and solved outputs of each program model. A change between orders alone could reflect the benefit of seeing stitch topology earlier. The experiment remains separate from the reserved main comparison.
+
+| Split | Designs | Original geometry tokens | New geometry tokens | Original program tokens | New program tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 10,000 | 17,545,377 | 12,414,669 | 18,847,916 | 13,984,855 |
+| Validation | 500 | 825,849 | 585,524 | 887,611 | 659,935 |
+
+All 10,500 targets round-tripped exactly in both arms and both orders. The order swap preserved token counts separately on every design. Program targets used 25.8% fewer training tokens than the original program serialization and 12.65% more than the new geometry-only targets. These counts exclude the common prompt. They do not measure runtime or model performance.
+
+### How predictive are earlier rule labels?
+
+We fit a count model without images using the 10,000 training designs. Given the reference panel names and the exact prior sequence of boundary actions, it predicts the next action, including end-of-panel decisions. A second predictor additionally reads the types and argument sides of previous openers. It never sees the current rule, future slots, continuous factors or coordinates. The baseline assigns one pseudocount uniformly across valid pointer indices and the six remaining symbols. Where the training prefix has multiple rule histories and the queried history is present, the second predictor uses its counts with four pseudocounts distributed according to the baseline. Otherwise both predictors coincide.
+
+On the 500 validation designs, the additional history changed 178 of 40,124 decisions, correcting 129 and spoiling 49. The design-averaged accuracy gain was 0.243 percentage points (95% design bootstrap interval 0.161 to 0.327, 10,000 resamples, seed 1212). The average reduction in log loss was 0.0195 bits per decision. Among 111 structurally unseen designs only 3,574 of 12,906 decisions had an exact training prefix. The accuracy gain there was 0.089 percentage points. This diagnostic uses correct earlier decisions. It provides limited evidence of predictive information and does not measure image-conditioned generation, error propagation or successful sewing. No adapter comparison for this ablation has completed.
