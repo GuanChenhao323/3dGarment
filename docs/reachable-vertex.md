@@ -147,3 +147,38 @@ done
 ```
 
 The scores table counts exact graphs that survive each check. The overall verification column also includes geometrically consistent results on graphs with different subdivision. The summary and paired tables use the same definitions and contrasts for both image representations.
+
+## Development outcomes with identical predicted rules
+
+All four heads yielded 500 valid drawings. They share the prefix actions, the frozen predicted program policy and the 10 mm projection budget. The [summary](../reports/reachable_vertex_500.csv) measures excess over 3 mm at the original position head's 8,748 matched addresses before and after projection. Whole-garment outcomes use each head's independent correspondence. Strict T2 additionally requires complete initial correspondence. Verification also requires directed tolerances, the cutting checks and stable rematching.
+
+| Training | Fixed violations before → after | Complete | T2 | Strict T2 | Verified | Exact and verified | Cut failure | IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Position | 5,772 → 1,718 | 153 | 120 | 78 | 75 | 51 | 77 | .6975 | .6891 |
+| Measured interval | 5,488 → 1,622 | 152 | 132 | 85 | 83 | 55 | 77 | .6968 | .6894 |
+| Program interval | 5,589 → 1,564 | 153 | 131 | 83 | 81 | 54 | 74 | .6978 | .6894 |
+| Program direct | 3,877 → 1,286 | 153 | 156 | 90 | 87 | 58 | 77 | .6968 | .6918 |
+
+The [paired results](../reports/reachable_vertex_paired_500.csv) show 15 verification gains and three losses from position to program direct. The increase is 2.4 percentage points (95% design bootstrap interval 0.8 to 4.0). Of the 36 additional T2 passes on net, 24 are explained by the increase in incomplete passes from 42 to 66. The number of complete matches is unchanged, with eight gains and eight losses. The difference in mean IoU is −0.00069 (−0.00163 to 0.00024) and the F1 difference is +0.00274 (−0.00574 to 0.01127). Total cut failures remain 77 but 24 regressions offset 24 recoveries.
+
+With program supervision held fixed, direct training gained nine verifications and lost three against the interval loss, a 1.2 point difference (−0.2 to 2.6). With interval training held fixed, program supervision gained four and lost six against measured supervision. These are exploratory comparisons at a single seed. They motivate a matched measured-direct control. Of the 111 designs whose topology was absent from training, only five had complete initial correspondence in each arm. The direct model verified two and the position control one. No exact graph verified on this subset.
+
+### Which seams improved?
+
+We [replayed the saved solutions](../reports/direct_transitions_500.csv) at the original 8,748 reference addresses on identical generated stitch paths. The table compares post-solve coordinates under the same frozen rule predictions. A recovery crosses from above 3 mm in the position control to within tolerance under direct training. A regression crosses the other way.
+
+| Independent reference | Addresses | Position violations | Recovered | Regressed | Direct violations |
+|---|---:|---:|---:|---:|---:|
+| Equal | 7,157 | 793 | 524 | 126 | 395 |
+| Ease | 602 | 144 | 38 | 7 | 113 |
+| Gather | 989 | 781 | 31 | 28 | 778 |
+
+Equality accounts for 398 of the 432 net recoveries. Gathers represent 989 of 8,748 addresses and 778 of 1,286 remaining errors. The frozen execution policy maps ease to equality, so a reduction on ease addresses can occur without correct classification. These seam counts are clustered by design.
+
+In a post hoc diagnostic, 137 designs had the same complete correspondence at both initial drawings and retained every assignment after both projections. Verification rose from 74 to 84 on this subset, gaining 12 and losing two. Of those 12 gains, 11 eliminated all pre-existing fixed-address violations and one already had none. Of the 19 violations eliminated among the gains, 17 were equality errors. The two losses had no directed violations in either solution. This subset is selected on outcomes and is used only to inspect mechanism. The 500-input result remains the comparison.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/audit_direct_transitions.py "$v/pred/full" "$v/score/full" "$v/solve" "$R/pred/full" "$R/grade" "$R/diagnostic" "$R/transitions" $flag
+done
+```
