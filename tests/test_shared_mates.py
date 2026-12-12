@@ -49,3 +49,18 @@ def test_minimum_support_and_independent_masks():
     obj["relations"] = [0, 0, 0]
     links = train([obj] * 8, Counter())[1]
     assert len(links) == 2 and all(k == "geometric" for k, _ in links)
+
+
+def test_rollout_does_not_have_access_to_earlier_target_lengths():
+    from roll_mate_length import evaluate, rollout
+
+    obj = repeated()
+    model = train([obj] * 8, Counter())
+    a, b, c = list(events(obj))
+    first, second, third = rollout(model, [[a[0]], [b[0], c[0]]])
+    assert first["shared"] == (125, 0)
+    assert second["shared"] == third["geometric"] == (125, 1)
+    obj["panels"][1]["verts"][1][0] = 300
+    modified = list(events(obj))
+    assert modified[1][2][0][1] == 3
+    assert evaluate(model, obj)["all"]["rule_roll_both"] == 2
