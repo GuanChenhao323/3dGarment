@@ -1,0 +1,4 @@
+support,n,valid,failed,predicted,equal,ease,gather,uses_non_equal,matched,any_matched,ref_non_equal,matched_pred_non_equal,correct_non_equal,wrong_side,false_non_equal,missed_non_equal,unmatched_non_equal,comparable,same_vertices,different_vertices,moved,fixed_vs_equal,harmed_vs_equal,stable_added,stable_lost,directed_added,directed_lost,roundoff_only,max_equal_delta_1e18_mm
+total,500,500,0,12936,10112,747,2077,424,5926,480,809,805,534,27,143,147,2019,500,136,364,488,308,428,0,0,0,0,0,0
+seen,389,389,0,9001,7032,642,1327,319,4705,374,697,696,462,20,122,123,1273,389,128,261,378,236,314,0,0,0,0,0,0
+unseen,111,111,0,3935,3080,105,750,105,1221,106,112,109,72,7,21,24,746,111,8,103,110,72,114,0,0,0,0,0,0
