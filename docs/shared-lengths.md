@@ -80,3 +80,27 @@ for flag in --first ""; do
   done
 done
 ```
+
+## Paired generation and boundary controls
+
+The [program-generator replay](../reports/shared_lengths_summary_500.csv) reports full rematching. The [paired generation control](../reports/paired_lengths_summary_500.csv) compares the two generators on the same input ranks. Check the fast gate against full rematching per design, including failures, before interpreting differences. A [single-backbone readout](pair-readout.md) tests whether the plain decoder's own edge states support directed prediction.
+
+In the boundary variant, allow an unstitched straight edge to rotate. Require the new chord's projection onto its old unit direction to exceed or equal the original domain's lower bound. This preserves a positive length bound and keeps the program linear. Shared vertex displacements still close each panel. Stitched edges and curves preserve their original directions. Keep the 10 mm displacement limit and the independent 3 mm evaluation. The tight variants change the soft target from 2.99 to 0 mm on non-equal operations only. The fixed rerun controls for changes in the linear program implementation, including ties.
+
+On the [147 complete matches](../reports/free_boundary_radius_500.csv), 134 have eligible straight boundaries. With reference operations the hard feasibility count at 10 mm rises from 52 to 62. All ten newly feasible drawings have exact graph agreement. This calculation precedes cut checks and rematching.
+
+```bash
+for stage in stable program both; do
+  for flag in --first ""; do
+    python -B scripts/compare_shared_generators.py "$d/score" "$s/solve" "$s/check" "$s/rematch" "$d/plain_score" "$s/plain" "$s/paired" "$stage" $flag
+  done
+done
+for flag in --first ""; do
+  python -B scripts/probe_free_boundary.py "$d/pred" "$d/score" "$s/solve" "$s/radius" "$s/free" $flag
+  for mode in "" --full; do
+    python -B scripts/run_free_boundary.py "$PAIR" "$REF" "$d/pred" "$d/score" "$s/solve" "$s/check" "$s/variants" $flag $mode
+  done
+done
+```
+
+The [first verification pass](../reports/free_boundary_verified_summary_500.csv) counted 43 successes in both fixed implementations, 45 with rotation and 51 with rotation and the tighter non-equal target. Tightening alone gave 41. In the [paired comparison](../reports/free_boundary_verified_contrasts_500.csv), tightening with rotation added six successes and lost none. No condition verified an unseen graph. Full rematching is required to assess fidelity across all inputs.
