@@ -1,10 +1,10 @@
 import pytest
 
 pytest.importorskip("torch")
+from score_anonymous import KEYS
 from score_repair_head import (
     ALL,
     EXTRA,
-    KEYS,
     METHODS,
     fixed,
     reduce_rows,
