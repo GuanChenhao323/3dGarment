@@ -1,0 +1,4 @@
+support,n,valid,failed,predicted,equal,ease,gather,uses_non_equal,matched,any_matched,ref_non_equal,matched_pred_non_equal,correct_non_equal,wrong_side,false_non_equal,missed_non_equal,unmatched_non_equal,comparable,same_vertices,different_vertices,moved,fixed_vs_equal,harmed_vs_equal,stable_added,stable_lost,directed_added,directed_lost
+total,32,30,2,357,357,0,0,0,0,0,0,0,0,0,0,0,0,30,30,0,27,0,0,0,0,0,0
+seen,12,12,0,112,112,0,0,0,0,0,0,0,0,0,0,0,0,12,12,0,11,0,0,0,0,0,0
+unseen,20,18,2,245,245,0,0,0,0,0,0,0,0,0,0,0,0,18,18,0,16,0,0,0,0,0,0

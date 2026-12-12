@@ -1,0 +1,16 @@
+support,n,method,valid,native,transferred,independent,strict,verified,native_only,transfer_only,gate_loss,partial,missing_reference,extra_stitch,cut_failure,unstable_or_directed,original_directed_loss,rematch_loss,native_warn,reference_warn,changed_checks,changed_on_matched,native_only_matched,transfer_only_matched
+total,32,base_raw,28,5,5,1,0,0,0,0,4,1,1,1,0,0,0,0,0,0,0,0,0,0
+total,32,base_equal,28,20,20,1,0,0,0,0,19,1,1,1,0,0,0,0,0,0,0,0,0,0
+total,32,program_raw,30,3,3,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+total,32,program_equal,30,25,25,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,0,0,0,0
+total,32,program_solved,30,25,25,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,0,0,0,0
+seen,12,base_raw,10,2,2,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+seen,12,base_equal,10,6,6,1,0,0,0,0,5,1,1,1,0,0,0,0,0,0,0,0,0,0
+seen,12,program_raw,12,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+seen,12,program_equal,12,11,11,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0
+seen,12,program_solved,12,11,11,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,20,base_raw,18,3,3,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,20,base_equal,18,14,14,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,20,program_raw,18,2,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,20,program_equal,18,14,14,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,20,program_solved,18,14,14,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0
