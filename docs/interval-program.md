@@ -24,6 +24,22 @@ The [prediction code](../scripts/draw_interval_program.py) reads the image embed
 
 The [grader](../scripts/grade_interval_program.py) checks initial correspondence against the archived E start, then independently rematches projected geometry. All 500 designs, including rejected generations, remain in design-level counts. Joint success requires [correct instructions](rule-recovery.md) for every reference stitch and verified geometry. T2 retains the equality default for unmatched outputs. We distinguish a correct amount on the target receiver from a projected residual within 3 mm with the correct donor. These two local tests use the same E addresses, which differ from the Prior anchors. Paired contrasts resample designs and are exploratory.
 
+## What changes after executing the instructions?
+
+The [independent scores](../reports/interval_execution.csv) include 15 rejections in every arm. All 485 returned projections could be evaluated, and the initial reference map completely matched 183 designs. The two local columns count the correct donor and a residual within 3 mm on the projected drawing.
+
+| Policy | T2 | Verified | Joint | Joint and exact graph | Frequent / 119 | Other / 917 | Mean IoU | Pair F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| EE | 242 | 92 | 36 | 28 | 0 | 0 | .688468 | .713441 |
+| ES | 179 | 110 | 53 | 46 | 107 | 42 | .693706 | .709004 |
+| Categorical | 172 | 109 | 85 | 63 | 105 | 52 | .693703 | .709168 |
+| Interval | 172 | 109 | 84 | 62 | 106 | 49 | .693766 | .707987 |
+| Measured | 161 | 104 | 49 | 38 | 114 | 43 | .694087 | .707474 |
+
+At identical program supervision, adding the endpoint loss gains one geometry verification and loses one. It loses one joint success and gains none. Both models pass T2 on 172 designs, with two changes each way. At identical endpoint loss, program labels gain 35 joint successes, five geometry verifications and 11 T2 passes over measured labels, without losses on those metrics. The [paired differences](../reports/interval_execution_contrasts.csv) condition on one fit. With only five discordant geometry verifications, the two-sided sign test for that comparison gives p = .0625.
+
+Interval improves verification over EE by 17 designs but loses 70 T2 passes on net. On the 111 unseen targets all methods verify four designs. Interval and Categorical each attain four joint successes, only one with the exact contour graph. Improving the instruction reader alone leaves the upstream correspondence limit in place. We retain the categorical and lookup baselines and do not promote the endpoint loss.
+
 ## Additional control with solved geometry held fixed
 
 We registered the three new fits before training. After the eight-design pilot, we added a [fixed-geometry comparison](../scripts/compare_interval_instructions.py) to measure whether these fits recover better instructions than an existing [allowance lookup](ease-completion.md). This control retains the solved ES coordinates and the E reference mapping on every image. Lookup attaches ease to some plain outputs of Separate. It never changes its gathers. No policy gets a second solve. The attached instructions are assessed against target declarations even when the fixed drawing fails to implement them.
@@ -50,6 +66,29 @@ At the same label source, adding the endpoint loss leaves the joint success set 
 
 Each joint success also satisfies every attached instruction within 3 mm on ES. Across all 500 designs only 184 satisfy all attached Interval instructions on that geometry. Letting the interval head project its own instructions raises this self-consistency count to 192. Self-consistency does not check the reference. Independent scoring after projection is a separate experiment.
 
+## Does the training histogram explain the source difference?
+
+After inspecting the fixed-geometry comparison we [fit a histogram control](../scripts/train_prevalence_control.py). It gets the program's three training totals and no program label at an individual seam for this fit. Backbone, features and endpoint loss remain unchanged. Sort measured nonzero absolute log ratios from largest to smallest in the original training order. Assign 55,096 gathers and then 22,573 ease seams, leaving 223,993 plain seams. Read donor and amount from the measured lengths. This control receives aggregate program information.
+
+In the full training set the cutoffs correspond to 10.368% excess for gather and 4.823% for ease. At the lower cutoff 41 of 135 tied cases receive ease. We clip 1,435 inferred allowances to 10% and 24 inferred gather ratios to three. Comparison to Measured changes both the frequency and assigned targets through this deterministic procedure. It cannot isolate a change of prior probability alone. The [blind predictor](../scripts/read_prevalence_control.py) and [fixed-coordinate grader](../scripts/grade_prevalence_control.py) use the original ES comparison, with no fit on validation labels.
+
+The [three-count fit](../reports/interval_prevalence.csv) reaches 48 joint successes compared with 49 using measured labels. Correct plain instructions increase from 6,692 to 7,004, while hits on the 119 matched 1.1× gathers fall from 117 to two. The estimated lower threshold for gathering exceeds 1.1. This discontinuity complicates interpretation of the [paired differences](../reports/interval_prevalence_contrasts.csv).
+
+We therefore added a second [training control](../scripts/train_ease_count.py) after seeing this loss. Keep all 56,552 measured gather labels with their original direction and value. Among measured ease labels, retain the 22,573 largest measured ratios and set the rest to plain. The lower boundary is 4.545% excess, taking 38 of 72 ties in original order. This leaves 222,537 plain seams. Both count controls use the same model, loss, order, features and evaluation. The count row in each table refers to that table's adjustment.
+
+The [ease-count adjustment](../reports/interval_ease_count.csv) retains 117 of 119 frequent-ratio hits and reaches 60 joint successes. Relative to this stronger control, Interval [gains 27 designs and loses three](../reports/interval_ease_count_contrasts.csv). Interval recovers 223 more plain requests, 50 more ease requests and one more frequent-ratio gather. It recovers one fewer gather at other ratios, giving a net gain of 273 correct instructions.
+
+![Four training conditions with identical generated geometry](../paper/interval_control.svg)
+
+We [bootstrap entire target graphs](../scripts/cluster_interval_controls.py) with replacement, keeping each group's designs together, and repeat after collapsing consecutive free edges. Each of 10,000 draws reselects the best of Measured, the three-count control and the ease-count control separately for each metric. We divide by the number of sampled designs. These [intervals](../reports/interval_clusters.csv) account for repetition within groups and selection among these three comparisons. They condition on one fit per arm and the exploratory development protocol.
+
+| Grouping | Groups | Net-positive / negative groups vs ease count | Minimum gap after dropping any one group | Joint difference, 95% interval (pp) |
+|---|---:|---:|---:|---:|
+| Exact contour graph | 325 | 18 / 1 | 20 designs | 4.8 [2.33, 7.68] |
+| Merged free edges | 267 | 13 / 0 | 18 designs | 4.8 [1.96, 8.46] |
+
+With exact graph recovery also required, joint success is 62 versus 46. On exact graph resampling the interval for added correct plain instructions is 0.30 to 0.56 per design. For ease it is −0.017 to 0.043 and for nonmodal gathers −0.056 to 0.016. The data support better whole-program recovery at fixed geometry and fewer plain errors. They do not establish superior continuous amount estimation.
+
 ## Reproduction
 
 Continue from [closure replay](closure-cross.md#replay) and use the five frozen input paths in the args array from [signed feed](signed-feed.md#reproduction). Choose a new directory I in the server home. The commands use one CPU thread. Only the grader receives evaluation references.
@@ -65,8 +104,25 @@ for stage in pilot full; do
   "${py[@]}" scripts/draw_interval_program.py "${args[@]}" "$I/full" "$P" "$G/draw" "$F/draw" "$U/blind" "$I/draw" "${flags[@]}"
   "${py[@]}" scripts/grade_interval_program.py "$PAIR" "$REF" "$G/draw" "$F/draw" "$U/blind" "$U/grade" "$I/draw" "$I/grade" "${flags[@]}"
 done
+cmp reports/interval_execution.csv "$I/grade/all/scores.csv"
+cmp reports/interval_execution_contrasts.csv "$I/grade/all/contrasts.csv"
 # EaseRun is the earlier add_ease_instructions archive, including the Separate lookup.
 run_both scripts/compare_interval_instructions.py "$PAIR" "$REF" "$G/draw" "$F/draw" "$U/blind" "$U/grade" "$I/draw" "$EaseRun/blind" "$I/attach"
 cmp reports/interval_instructions.csv "$I/attach/all/rules.csv"
 cmp reports/interval_instruction_contrasts.csv "$I/attach/all/contrasts.csv"
+"${py[@]}" scripts/train_prevalence_control.py "${args[@]}" "$I/count_pilot" --small
+"${py[@]}" scripts/train_prevalence_control.py "${args[@]}" "$I/count_fit"
+run_both scripts/read_prevalence_control.py "${args[@]}" "$I/count_fit" "$P" "$I/draw" "$I/count_draw"
+run_both scripts/grade_prevalence_control.py "$PAIR" "$REF" "$G/draw" "$U/blind" "$U/grade" "$I/attach" "$I/count_draw" "$I/count_grade"
+cmp reports/interval_prevalence.csv "$I/count_grade/all/rules.csv"
+cmp reports/interval_prevalence_contrasts.csv "$I/count_grade/all/contrasts.csv"
+"${py[@]}" scripts/train_ease_count.py "${args[@]}" "$I/ease_pilot" --small
+"${py[@]}" scripts/train_ease_count.py "${args[@]}" "$I/ease_fit"
+run_both scripts/evaluate_ease_count.py predict "${args[@]}" "$I/ease_fit" "$P" "$I/draw" "$I/ease_draw"
+run_both scripts/evaluate_ease_count.py grade "$PAIR" "$REF" "$G/draw" "$U/blind" "$U/grade" "$I/attach" "$I/ease_draw" "$I/ease_grade"
+cmp reports/interval_ease_count.csv "$I/ease_grade/all/rules.csv"
+cmp reports/interval_ease_count_contrasts.csv "$I/ease_grade/all/contrasts.csv"
+run_both scripts/cluster_interval_controls.py "$PAIR" "$REF" "$I/count_grade" "$I/ease_grade" "$I/clusters"
+cmp reports/interval_clusters.csv "$I/clusters/all/control.csv"
+python -B scripts/plot_interval_control.py
 ```
