@@ -91,7 +91,7 @@ def inspect(p, q, gt, truth, i):
         "summary": summary,
         "maps": [[[int(a), int(b)] for a, b in m] for m in maps],
         "scores": v,
-        "witness": witness,
+        "witness": [list(v) for v in witness],
     }
 
 
