@@ -1,0 +1,17 @@
+method,n,subset,scope,targets,feasible,clean
+independent,500,all,none,21,21,20
+independent,500,all,hit,21,18,17
+independent,500,all,miss,21,11,10
+independent,500,all,both,21,1,0
+independent,500,prior_clean,none,19,19,19
+independent,500,prior_clean,hit,19,16,16
+independent,500,prior_clean,miss,19,10,10
+independent,500,prior_clean,both,19,0,0
+within,500,all,none,22,22,22
+within,500,all,hit,22,19,19
+within,500,all,miss,22,14,12
+within,500,all,both,22,4,2
+within,500,prior_clean,none,21,21,21
+within,500,prior_clean,hit,21,18,18
+within,500,prior_clean,miss,21,13,12
+within,500,prior_clean,both,21,3,2
