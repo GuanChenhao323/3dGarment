@@ -27,6 +27,23 @@ The [paired comparison](../reports/closure_cross_contrasts.csv) isolates project
 
 Each start has 183 complete correspondences, 176 in common. In the [linear feasibility check](../reports/closure_cross_capacity.csv), 124 E and 143 S starts admit a solution within 10 mm, with 117 designs feasible under both. On unseen topologies only four starts per policy even have complete matches. All four verify already. Substituting reference declarations at projection cannot recover missing pairs.
 
+## Which T2 checks change?
+
+A [replay of the checker](../scripts/replay_cross_checks.py) partitions failed designs by whether a failed seam has an independent match. We set aside rejections and designs with zero matched stitches. The remaining failure categories are exclusive. A default is an unmatched generated stitch scored as plain. The reference gives no instruction for that address.
+
+| Policy | Rejected | No matches | Pass | Defaults only | References only | Both |
+|---|---:|---:|---:|---:|---:|---:|
+| EE | 15 | 5 | 242 | 3 | 226 | 9 |
+| ES | 15 | 5 | 179 | 79 | 99 | 123 |
+| SE | 15 | 4 | 150 | 64 | 137 | 130 |
+| SS | 15 | 4 | 179 | 68 | 101 | 133 |
+| ED | 15 | 5 | 293 | 3 | 173 | 11 |
+| SD | 15 | 4 | 219 | 96 | 66 | 100 |
+
+At the same E start, all 33 T2 gains under S projection correct at least one frequent-ratio gather. Of 96 losses, 73 fail only on unmatched defaults, nine only on matched references and 14 on both. In these losses 492 of 493 failing defaults are at predicted gathers. Matched failures consist of 19 plain and 33 ease seams, including 18 and 31 at predicted gathers respectively. At the S start only four passes are lost, three on defaults alone. The [partition](../reports/closure_check_states.csv) and [paired failures](../reports/closure_check_changes.csv) retain the original metric. Neither a pass on an unmatched default nor a failure identifies the intended operation.
+
+The [interval study](interval-program.md) tests competing directed ease and gather requests at the E start. Even perfect classification on matched edges need not resolve failures at unmatched edges.
+
 ## Fixed reference addresses
 
 [Freeze the Prior map](../scripts/audit_closure_anchors.py) to compare residuals on exactly 8,983 matched seams in 477 designs including partial matches. This map differs from the independently rematched whole-design scores. Before projection, 1,123 E and 997 S seams exceed tolerance. The [final counts](../reports/closure_anchor_moves.csv) are EE 1,095, ES 1,078, SE 1,154 and SS 978. S projection fixes 147 and harms 130 from E, versus 236 and 60 from S, an interaction of −159 errors.
@@ -82,6 +99,9 @@ Continue from the [geometry controls](geometry-controls.md#reproduction), the [s
 set -euo pipefail
 run_both scripts/cross_closure_rules.py "$G/draw" "$F/draw" "$U/blind"
 run_both scripts/grade_closure_rules.py "$PAIR" "$REF" "$G/draw" "$F/draw" "$G/grade" "$U/blind" "$U/grade"
+run_both scripts/replay_cross_checks.py "$G/draw" "$F/draw" "$U/blind" "$U/grade" "$U/checks"
+cmp reports/closure_check_states.csv "$U/checks/all/states.csv"
+cmp reports/closure_check_changes.csv "$U/checks/all/changes.csv"
 run_both scripts/audit_closure_anchors.py "$G/draw" "$F/draw" "$G/grade" "$H/grade" "$U/blind" "$U/anchor"
 run_both scripts/attribute_closure_errors.py "$U/anchor" "$H/grade" "$F/draw" "$G/draw" "$C/draw" "$U/roles"
 roots=("$H/grade" "$F/draw" "$F/grade" "$C/draw" "$C/grade" "$G/grade" "$G/draw")

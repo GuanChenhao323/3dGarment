@@ -58,3 +58,43 @@ def test_decode_roles():
     ]
     assert 0 < codes[1][2] == codes[2][2] < 0.1
     assert 1.1 < codes[3][2] == codes[4][2] < 3.0
+
+
+def test_interval_loss_against_signed_cdf():
+    # Directly enumerate both endpoints on the signed grid, including point mass at zero.
+    grid = torch.cat(
+        (
+            torch.linspace(0, LOW, E, dtype=torch.double),
+            torch.linspace(LOW, HIGH, K, dtype=torch.double)[1:],
+        )
+    )
+    axis = torch.cat((-grid[1:].flip(0), grid))
+    zero = grid.numel() - 1
+
+    def distribution(p, e, g):
+        a = torch.zeros(2, len(axis), dtype=torch.double)
+        a[:, zero] = p[0]
+        for side, sign in enumerate((1, -1)):
+            a[side, zero] += p[side + 1]
+            a[1 - side, zero + sign * torch.arange(E)] += p[side + 1] * e[side]
+            a[:, zero + sign * (torch.arange(K) + E - 1)] += p[side + 3] * g[side]
+        torch.testing.assert_close(a.sum(1), torch.ones(2, dtype=torch.double))
+        return a.cumsum(1)[:, :-1]
+
+    rng = torch.Generator().manual_seed(17)
+
+    def rand(n):
+        return torch.randn(n, dtype=torch.double, generator=rng).softmax(-1)
+
+    p, e, g = rand((5, 5)), rand((5, 2, E)), rand((5, 2, K))
+    t = torch.arange(5)
+    a, b = rand((5, E)), rand((5, K))
+    score = endpoint_error(p, e, g, t, a, b)
+    for i in range(5):
+        pred = distribution(p[i], e[i], g[i])
+        truth = distribution(
+            torch.eye(5, dtype=torch.double)[i], a[i].expand(2, E), b[i].expand(2, K)
+        )
+        torch.testing.assert_close(
+            score[i], ((pred - truth).square() * axis.diff()).sum(1).mean()
+        )
