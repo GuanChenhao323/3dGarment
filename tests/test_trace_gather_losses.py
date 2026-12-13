@@ -1,7 +1,8 @@
 import pytest
 from guard_cut_geometry import failures
-from test_free_boundary_lengths import sample
 from trace_gather_losses import attribution, diagnose
+
+from tests.test_free_boundary_lengths import sample
 
 
 def test_signed_contributions():
