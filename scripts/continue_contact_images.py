@@ -103,7 +103,7 @@ def augment(paths, ids):
     for r in paths:
         if not r["ok"]:
             continue
-        keys = sorted(set(k for k, w in contacts(shape(r["actions"]))))
+        keys = sorted({k for k, _ in contacts(shape(r["actions"]))})
         r["local"] = [ids.get(k, -1 - i) for i, k in enumerate(keys)]
 
 
