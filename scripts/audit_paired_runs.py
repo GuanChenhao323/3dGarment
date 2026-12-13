@@ -36,7 +36,17 @@ def semantics(graph, ref):
             if c.type == "seam_equal"
             else (c.type, int(a > b), c.args["r" if c.type == "gather" else "r_max"])
         )
-    z = mixing(reduce_runs(graph)[1], rules)
+    groups = reduce_runs(graph)[1]
+    keys = {e for block in groups for e in block}
+    occupied = {edge for key in keys for edge in key}
+    extra = set(rules) - keys
+    z = mixing(groups, {k: r for k, r in rules.items() if k in keys})
+    z.update(
+        outside=len(extra),
+        outside_equal=sum(rules[k][0] == "seam_equal" for k in extra),
+        outside_occupied=sum(bool(occupied.intersection(k)) for k in extra),
+        has_outside=int(bool(extra)),
+    )
     return {
         **z,
         "has_block": int(z["blocks"] > 0),
