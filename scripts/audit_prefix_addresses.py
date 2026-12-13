@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from anonymous_pattern import CLOSE, END, FREE, NEXT, context, supervision
+from audit_stitch_novelty import records
 from beam_prefix import archive
 from direct_gather_mode import finish
 from draw_port_stream import checked
@@ -17,6 +18,8 @@ from score_prefix_beam import compare, maxima
 from seam_fragments import signature
 from solve_shared_lengths import groups
 from stitch_topology import structure
+
+from sewable.gen.train import target_of
 
 CAUSES = ("reject", "same", "pointer", "opening", "direction", "boundary")
 
@@ -184,7 +187,16 @@ def run(paired, refs, beam, scores, out, first):
     )
     rows = []
     seals = {}
-    for item, ref in zip(paths, cohort(paired, refs)[: len(paths)], strict=True):
+    cases = cohort(paired, refs)
+    geom = list(records(paired / "geometry.val.jsonl"))
+    for item, ref, case in zip(
+        paths, cases[: len(paths)], geom[: len(paths)], strict=True
+    ):
+        obj = json.loads(target_of(case))
+        if any(
+            case[k] != ref[k] for k in ("design_id", "garment_id", "images", "split")
+        ) or structure(obj) != structure(json.loads(ref["geometry_text"])):
+            raise ValueError("Reference mismatch")
         i = item["rank"]
         old = checked(scores, files, i)
         row = {
@@ -192,7 +204,7 @@ def run(paired, refs, beam, scores, out, first):
             "rank": i,
             "unseen": old["unseen"],
             "novel": old["novel"],
-            **evaluate(item, json.loads(ref["geometry_text"]), old),
+            **evaluate(item, obj, old),
         }
         f = out / f"case_{i:03d}.json"
         record_json(f, row)
