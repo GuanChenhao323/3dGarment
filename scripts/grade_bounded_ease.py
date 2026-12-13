@@ -250,7 +250,8 @@ def run(paired, refs, solved, native, pred, draw, grade, endpoint, out, first, w
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for i, row in enumerate(pool.map(grade_one, tasks), 1):
             f = out / f"case_{i:03d}.json"
-            record_json(f, row)
+            # JSON stores edge addresses as arrays even when transfer returns tuples.
+            record_json(f, json.loads(compact(row)))
             del row["proof"]
             rows.append(row)
             sealed[f.name] = digest(f)
