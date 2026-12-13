@@ -67,3 +67,5 @@ python -B scripts/plot_matched_ratios.py
 ```
 
 The [daily record](../reports/daily/2026-12-13.md) identifies the implementation commits and reuse check. Published tables contain aggregate counts and scaled metrics only.
+
+The [address generation study](live-address.md) evaluates two reversible pointer rankings and a separate action-family loss, including geometry and independent verification for all four decoders.

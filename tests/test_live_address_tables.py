@@ -122,3 +122,55 @@ class LiveAddressTables(TestCase):
             )
             self.assertEqual(a[r["metric"]] - b[r["metric"]], r["higher"] - r["lower"])
             self.assertEqual(r["higher"] + r["lower"] + r["tied"], r["n"])
+
+    def test_combined_audit(self):
+        base = lookup("live_address_geometry")
+        family = lookup("action_family_geometry")
+        self.assertEqual(len(family), 48)
+        for k, v in family.items():
+            if k[1] == "plain":
+                self.assertEqual(v, base[k])
+            self.assertEqual(
+                v["valid"]
+                + v["generation_rejected"]
+                + v["relation_rejected"]
+                + v["solver_failed"],
+                v["n"],
+            )
+            self.assertLessEqual(v["exact_verified"], v["oriented_verified"])
+        base.update(family)
+        for r in read("action_family_geometry_pairs"):
+            self.assertEqual(r["higher"] + r["lower"] + r["tied"], r["n"])
+            if r["metric"] in ("complete", "t2", "verified", "exact_verified"):
+                a, b = (
+                    base[(r["support"], *r[k].split("_", 1))]
+                    for k in ("method", "control")
+                )
+                self.assertEqual(
+                    a[r["metric"]] - b[r["metric"]], r["higher"] - r["lower"]
+                )
+        rows = read("live_address_populations")
+        table = {(r["subset"], r["method"], r["policy"]): r for r in rows}
+        self.assertEqual(len(table), 64)
+        for (s, m, p), r in table.items():
+            self.assertEqual(
+                r["verified"] - table[s, m, "free_eq"]["verified"],
+                r["gains"] - r["losses"],
+            )
+            self.assertLessEqual(r["median_um"], r["max_um"])
+            if s == "all":
+                ref = base["total", m, p]
+                self.assertEqual(r["mean_um"], ref["cd_um"])
+                for k in (
+                    "verified",
+                    "exact_verified",
+                    "t2",
+                    "valid",
+                    "complete",
+                    "t1_fail",
+                ):
+                    self.assertEqual(
+                        sum(table[q, m, p][k] for q in ("ordinary", "modal", "other")),
+                        r[k],
+                    )
+                    self.assertEqual(ref[k], r[k])
