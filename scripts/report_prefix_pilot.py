@@ -31,7 +31,7 @@ def regrade(folder):
     result = summarize(rows, 8)
     if result != read(folder / "summary.json"):
         raise ValueError("Score totals changed")
-    return result
+    return result, rows
 
 
 def compare(study, trial):
@@ -53,7 +53,7 @@ def compare(study, trial):
         g = read(grade / "protocol.json")
         if any(g[k] != prev[k] for k in ("reference", "score", "transfer", "solver")):
             raise ValueError("Changed evaluator")
-        summary = regrade(grade)
+        summary, cases = regrade(grade)
         for j, arm in enumerate(ARMS):
             protocol, texts = collect(pred, arm, manifest)
             if (
@@ -94,6 +94,11 @@ def compare(study, trial):
                 z = summary[arm + "_" + k]
                 if z["n"] != 8 or sum(z["status"].values()) != 8:
                     raise ValueError("Missing inputs")
+                group = [v for v in cases if v["arm"] == arm and v["method"] == k]
+                if len(group) != 8 or any(
+                    (v["max_l1_mm"] or 0) > 10.00001 for v in group
+                ):
+                    raise ValueError("Changed movement budget")
                 rows.append(
                     {
                         "method": method,
@@ -112,7 +117,12 @@ def compare(study, trial):
                         },
                         **{
                             t: z["status"].get(t, 0)
-                            for t in ("ok", "generation_rejected", "relation_rejected")
+                            for t in (
+                                "ok",
+                                "no_match",
+                                "generation_rejected",
+                                "relation_rejected",
+                            )
                         },
                         **{
                             t: z[t]
@@ -128,6 +138,10 @@ def compare(study, trial):
                                 "harm",
                                 "cd_n",
                             )
+                        },
+                        **{
+                            j: sum(v[j] for v in group)
+                            for j in ("n_gt", "n_pred", "moved", "t0_fail", "t1_fail")
                         },
                         "iou_ppm": round(z["iou"] * 1e6),
                         "f1_ppm": round(z["f1"] * 1e6),

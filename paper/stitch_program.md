@@ -2,6 +2,20 @@
 
 *Working manuscript, 14 December 2026. The results below use development images. The reserved 2,000-design paired experiment is pending.*
 
+## Development findings
+
+A paired edge identifies a sewing partner. It leaves open how much fabric to distribute along that partner. We test whether making this decision explicit improves a pattern generated from a single image. Our representation attaches an executable instruction to each predicted stitch. Both operands refer to generated edges. A solver adjusts shared panel vertices, and an independent checker measures the result using the construction program of the target design.
+
+Three findings from 500 development images guide the joint generation study.
+
+1. **Execution helps at a fixed starting point.** On the [same independently closed drawings](../docs/common-start.md), projecting the predicted instructions verifies 83 designs, versus 63 with equal-length projection. All methods use the same 10 mm per-vertex budget. A training lookup also verifies 83. This comparison supports using relations, while leaving their source open.
+2. **Learned amounts improve local fit.** When the instruction also affects [initial closure](../docs/structural-closure.md), predicting the ratio instead of always using 1.1 on the same donors improves 53 designs and worsens four on the count of correct nonmodal gather passes. Mean panel IoU increases by .007449. One additional design passes full verification. These counts use a different starting geometry from the first experiment.
+3. **The remaining limitation is joint recovery.** A solver can meet the wrong request. On 24 [diagnostic cases](../docs/ratio-set-coverage.md), each of the predicted and reference programs is individually feasible, yet no drawing satisfies both within budget. Moreover, only one of 111 targets with an unseen contour graph is recovered exactly and verified. The relation solver keeps the generated graph fixed.
+
+![Paired effects on 500 development designs and recovery of unseen target graphs](structural_results.svg)
+
+Verification here requires complete correspondence and stable rematching alongside seam and cutting checks. It is more restrictive than the planned T2 endpoint. Neither endpoint establishes successful physical assembly. The 500 development images have informed model and evaluator design. The reserved comparison remains necessary.
+
 ## Research question
 
 A garment designer can change a sleeve outline while keeping a cuff fixed. For a plain join the sleeve and cuff must agree in length. For a gathered join the sleeve can deliberately be longer, and both the side to gather and the amount matter. A seam pairing identifies which edges meet. How much more information must a generator supply for the two pattern pieces to remain compatible?
@@ -9,6 +23,8 @@ A garment designer can change a sleeve outline while keeping a cuff fixed. For a
 We study whether a generator can keep the freedom to draw individual panel contours while stating relations that a solver can enforce across panels. A procedural pattern supplies both geometry and construction decisions during training. At inference, the system must draw its own panels and name its own stitch endpoints from the design image. We test the resulting design against independent reference declarations and measure how much its contour and connectivity change.
 
 ## Relation to existing sewing models
+
+[PatternGSL](https://arxiv.org/html/2606.24564v1) represents panels, parametrized curves and stitch correspondences, and evaluates simulator readiness before and after deterministic validation. [SewFusion](https://arxiv.org/html/2609.23548v1) separates generation of discrete topology from estimation of continuous panel geometry. We study a further distinction within each generated stitch. Even with its endpoints and edge lengths fixed, the observed lengths need not identify the amount of fabric the designer intended to gather. We therefore compare matching the target structure, satisfying the predicted instructions and satisfying independently specified requests separately.
 
 A seam correspondence, a prescribed amount of fullness and a generated edge length are distinct quantities. [Learning-based Seam Correspondence Reconstruction in Sewing Patterns](https://arxiv.org/html/2607.21213v1) starts from existing panels and handles complex correspondences, including branching and many-to-one joins. Our image generator must produce both panels and stitch addresses. We currently model one edge per side of each stitch. A correspondence establishes where a join occurs, but leaves open whether, for instance, the longer edge should be shortened or gathered.
 
