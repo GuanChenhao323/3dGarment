@@ -59,3 +59,27 @@ done
 "${py[@]}" scripts/audit_signed_feed.py "$F/full" "$F/draw" "$F/grade" "$F/audit"
 python -B -m pytest -q -p no:cacheprovider tests/test_signed_feed.py tests/test_signed_tables.py
 ```
+
+## Which predicted amounts can the solver rescue?
+
+We held fixed the 62 nonmodal designs with complete Prior matching and selected the 44 with correct Separate roles at every original address. Of these, 43 had at least one gather outside tolerance. These 43 form the failure analysis, with the remaining success retained in the [44-design check](../reports/signed_ratio_interventions.csv). The group was selected on a known failure. No recovery count estimates performance on the full distribution.
+
+| Reference supplied on 43 failures | Fixed errors / 164 | All pinned pass | T2 | Verified | Exact and verified | Mean IoU |
+|---|---:|---:|---:|---:|---:|---:|
+| None | 0 | 0 | 0 | 0 | 0 | .796719 |
+| Final solve only | 109 | 25 | 25 | 21 | 16 | .797068 |
+| Closure and solve | 161 | 41 | 40 | 34 | 26 | .796925 |
+| Both, nearest grid value | 161 | 41 | 40 | 34 | 26 | .796910 |
+
+At fixed starting geometry, 21 designs recovered verification from a change to the requested ratios alone. Earlier substitution recovered those same 21 and 13 others. We replayed the same free vectors, stitch addresses, roles, directions and curvature controls. The two-pass closure changed the starting coordinates. The largest per-design L1 vertex change due to closure averaged 18.085 mm and exceeded 10 mm in 25 designs. The 10 mm solver bound applies from each new starting point. Thus the additional 13 recoveries do not demonstrate a better solver within a common total displacement budget.
+
+Snapping reference fractions to the nearest of the head's 129 possible values changed no final pinned pass/fail decision and no garment verification outcome in the 44 cases. A finer grid cannot explain the gap to the supplied ratios in this group. Under early substitution 41 designs pass at all pinned addresses, 40 pass independent T2 and 34 survive the additional verification requirements. The shift in correspondence matters even when all original joins meet tolerance.
+
+After the preceding commands, run the following on the server. The original training, validation and vector archives must match their recorded digests.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/intervene_signed_ratios.py "${args[@]}" "$Rcv/full/fit" "$H/full" "$P" "$F/draw" "$F/grade" "$H/grade" "$PAIR" "$REF" "$F/ratios" $flag
+done
+python -B -m pytest -q -p no:cacheprovider tests/test_intervene_signed_ratios.py
+```
