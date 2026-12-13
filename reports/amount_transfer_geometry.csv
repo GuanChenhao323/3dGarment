@@ -1,0 +1,13 @@
+support,method,n,matched_variable,all_chord_pairs,all_line_pairs,all_fixed_pairs,all_complete,all_chord,all_lines,all_direction,all_shared,all_feasible,variable_chord_pairs,variable_line_pairs,variable_fixed_pairs,variable_complete,variable_chord,variable_lines,variable_direction,variable_shared,variable_feasible,roles,impossible,short,pred_only_fail,incompatible,compatible,any_incompatible,compatible_complete,complete_wrong_donor
+total,own,500,971,493,230,556,62,41,25,1,8,12,292,135,311,62,40,23,2,3,17,747,244,192,21,249,233,110,1,17
+total,median,500,971,493,230,556,62,41,25,1,8,12,292,135,311,62,40,23,2,3,17,747,244,192,65,286,152,126,2,17
+seen,own,389,727,350,165,387,62,41,25,1,8,12,217,105,227,62,40,23,2,3,17,568,179,140,18,190,181,85,1,17
+seen,median,389,727,350,165,387,62,41,25,1,8,12,217,105,227,62,40,23,2,3,17,568,179,140,53,217,119,91,2,17
+unseen,own,111,244,143,65,169,0,0,0,0,0,0,75,30,84,0,0,0,0,0,0,179,65,52,3,59,52,25,0,0
+unseen,median,111,244,143,65,169,0,0,0,0,0,0,75,30,84,0,0,0,0,0,0,179,65,52,12,69,33,35,0,0
+new_order,own,62,136,98,52,111,0,0,0,0,0,0,52,27,57,0,0,0,0,0,0,111,47,36,1,26,37,11,0,0
+new_order,median,62,136,98,52,111,0,0,0,0,0,0,52,27,57,0,0,0,0,0,0,111,47,36,6,35,23,18,0,0
+other,own,303,971,436,195,484,62,41,25,1,8,12,292,135,311,62,40,23,2,3,17,747,244,192,21,249,233,110,1,17
+other,median,303,971,436,195,484,62,41,25,1,8,12,292,135,311,62,40,23,2,3,17,747,244,192,65,286,152,126,2,17
+unseen_other,own,93,244,124,55,145,0,0,0,0,0,0,75,30,84,0,0,0,0,0,0,179,65,52,3,59,52,25,0,0
+unseen_other,median,93,244,124,55,145,0,0,0,0,0,0,75,30,84,0,0,0,0,0,0,179,65,52,12,69,33,35,0,0

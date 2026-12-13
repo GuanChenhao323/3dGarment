@@ -1,0 +1,3 @@
+scope,n,eligible,feasible,within_5,within_10,within_15,within_20,within_30,within_50,median_um,verified_assist
+all,500,62,62,6,12,24,26,43,52,20895,6
+variable,500,62,62,9,17,28,33,48,57,18623,6
