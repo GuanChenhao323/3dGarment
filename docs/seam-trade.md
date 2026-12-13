@@ -125,3 +125,5 @@ done
 ```
 
 In the [design table](../reports/seam_hits_500.csv), original is the previous solution and stats is the second pass including fallbacks. [Paired changes](../reports/seam_hits_paired_500.csv) use 10,000 design resamples. The [audit](../reports/seam_hits_audit_500.csv) reports predicted gains, independent changes on original matches, the common 711-seam subset, and interior witnesses. Request-specific recovery and witness fields apply only to independent and within. The simultaneous column counts designs where the blind result satisfies all focal witness seams for that design. This does not require their other retained constraints to pass.
+
+The [risk and posterior projection study](gather-risk.md) asks which conflicting amounts can be identified without reference access, then measures their effect on both edge lengths.
