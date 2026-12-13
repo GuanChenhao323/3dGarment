@@ -1,0 +1,4 @@
+support,n,limit,spec,shard,factor,shape,decoded,spec_new,spec_gone,shard_new,shard_gone,factor_new,factor_gone,shape_new,shape_gone
+total,500,3,212,212,212,211,211,2,3,2,3,2,3,0,0
+total,500,10,72,72,72,71,71,0,1,0,1,0,1,0,0
+total,500,30,35,35,35,35,35,0,0,0,0,0,0,0,0
