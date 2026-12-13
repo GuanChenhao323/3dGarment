@@ -1,0 +1,8 @@
+support,subset,n,eligible,paths,prefix,suffix,joined,serial
+total,all,500,500,32000,476,478,329,5
+seen,all,389,389,24896,382,380,316,3
+unseen,all,111,111,7104,94,98,13,2
+new_order,all,62,62,3968,52,53,4,0
+other,all,303,303,19392,285,288,165,2
+unseen_other,all,93,93,5952,79,84,9,1
+unseen_other,novel,93,54,3456,45,48,4,0
