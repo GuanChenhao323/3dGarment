@@ -108,3 +108,7 @@ for i in range(1,501):
 print(sorted(counts.items()))
 PY
 ```
+
+## Follow-up
+
+The [matched assignment study](joint-assignment.md) tests separate versus pair-dependent orientation scores on both supplied and generated position classes. It includes a comparison of full action generation with deferring assignment and a downstream verification of the original greedy source.

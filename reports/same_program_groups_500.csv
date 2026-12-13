@@ -1,0 +1,4 @@
+support,method,n,blocks,seams,hits,null_hits_milli,p_hit_ppm,error_um,null_error_um,p_error_ppm,min_hit_gain_milli,max_hit_gain_milli,min_gain_um,max_gain_um
+val,all,500,21,228,90,78364,9099,16671,25119,200,7970,13636,5724,9341
+val,other,500,15,164,30,19500,22998,22853,34584,200,6833,12500,8088,13266
+val,modal,500,9,64,60,58864,259274,830,866,69893,500,1136,8,48

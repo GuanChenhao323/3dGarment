@@ -1,0 +1,7 @@
+support,method,n,clean,blocks,designs,seams,hits,null_hits_milli,p_hit_ppm,error_um,null_error_um,p_error_ppm
+val,independent,500,0,21,65,228,90,78364,9099,16671,25119,200
+val,shared,500,0,21,65,228,90,78764,11399,16632,25105,300
+val,program,500,0,21,65,228,85,75088,61394,17210,24451,500
+val,independent,500,1,21,65,220,90,78364,9099,16345,25102,200
+val,shared,500,1,21,65,220,90,78764,11399,16363,25149,300
+val,program,500,1,21,65,220,85,75088,61394,17150,24658,500
