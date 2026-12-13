@@ -78,6 +78,14 @@ A geometrically valid realization of an ease seam may have equal edge lengths. A
 
 On free vector drafts we fix the same initial correspondence across methods. Only 1,104 of 2,592 target gathers have a matching address. Separate recognizes 892 of those, gets 874 donors right and requests the right amount within tolerance on 252. The layout lookup reaches 138. On each method's own correspondence, both recover all instructions and pass geometric verification on 54 of 500 designs. Among Separate's 111 verified designs, all 57 that fail full instruction recovery are missing ease declarations. The vector head collapses ease into equality. We distinguish this representation limit from the ability of the joint 8B decoder to express all three relation types.
 
+### What changes when ease is represented explicitly?
+
+On the same free vector drawings we [added directed ease caps](../docs/ease-completion.md) to non-gather predictions using training action sequences. Keeping Separate's geometry fixed, this increased joint success from 54 to 86 designs. Re-solving preserved exactly those 86 successes. T2 fell from 179 to 178 on an incomplete design with two unmatched stitches checked as equality. The intervention improves instruction recovery without evidence of improved geometric verification.
+
+With identical lookup machinery and geometry-derived training labels, joint success reached 60. Procedural supervision contributed 498 more correct instructions, 478 of them through fewer false changes to plain seams. We subsequently varied the minimum inferred ease from 0% to 10%. The best measured comparator on these development images reached 69 joint successes at 4%. Relative to this comparator, procedural supervision gained 20 designs and lost three. Dropping any single target contour graph and reselecting the threshold retained a difference of at least 13 designs. The narrower advantage on ease hits alone was concentrated in one graph. The lookup also reaches 86 joint successes on Backoff drawings, limiting attribution to the learned gather predictor.
+
+![Sensitivity to geometric thresholds for training labels on 500 frozen development drawings](ease_sweep.svg)
+
 ### Constraining generated references in the 8B pilot
 
 We [replayed eight validation images](../docs/stitch-prefix-pilot.md) with the original 8B adapters after 16 updates on 128 training examples. A prefix recognizer restricts the next token using the panels and unused edge addresses already generated. It has no access to the target shape or seam count. The number of parseable drawings rose from two to eight for geometry and from two to five for the joint model. Two joint responses reached the token limit inside a vertex list. Another exhausted its edges after four of ten proposed stitches.
