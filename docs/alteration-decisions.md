@@ -1,0 +1,56 @@
+# Which alterations can the generated pattern authorize?
+
+[Ease completion](ease-completion.md) changed the written instructions on an existing drawing. This study asks whether those instructions change an action. Suppose the other piece has already been cut. A maker wants to shorten a specified edge, keeping every other edge length fixed. An incorrect approval would produce a pair outside the independently declared tolerances.
+
+## Scope and protocol
+
+We used the frozen Separate solutions on 500 development images. The 111 designs with complete, stable matching and verified geometry supplied 1,926 pairs. The other 389 designs provided no eligible output for this conditional study. An edit cannot rescue an invalid generation here. The 2,000 test inputs remain untouched.
+
+We registered the [single-endpoint trial](../reports/daily/2026-12-14.md) before running it. Both sides of each stitch were queried independently from the same original drawing. Each request shortens one edge by 5% of its current length, capped at 10 mm. All policies receive the same geometry, stitch addresses, and request. No reference information enters construction or approval. We use the prior verified cohort and frozen correspondences for eligibility and evaluation. Retaining addresses across the edit avoids a second shape match. This measures neither automatic re-identification nor fit to a new body.
+
+1. [Move one vertex](../scripts/shorten_one_edge.py) to an intersection of circles centered on the fixed ends of the edited edge and its neighbor. Apply a direct similarity to the target and a rotation to the neighbor. The search examines both endpoints. Pick the smallest displacement bound that passes T1, with a 10 mm Euclidean budget relative to the solved drawing. For Béziers the maximum control displacement bounds the entire curve. For circular arcs we bound the linear displacement by the diameter times the operator norm and add any translation.
+2. In the [follow-up](../scripts/relax_alteration.py), keep every successful first edit. For failed cross-panel attempts, move the first endpoint along its neighbor's circle by a chord of half the requested reduction, 2.5, 5, 7.5 or 10 mm. Use the circle construction for the second endpoint. Try both orders. This is a finite search. Failure does not prove geometric impossibility.
+3. Accept the request when the selected predicted rule's directed seam-line residual is at most 3 mm. The original arm uses equality on non-gathers. The other point estimates keep the generated gather instructions. We independently require the reference directed residual at most 3 mm and no whole-pattern T2 failure. All other lengths are preserved. We record false approvals even if the policy also approves many good changes.
+
+Of 3,852 requests, 1,088 were within a single panel and could not keep the opposite panel fixed. The [first trial](../reports/alterations.csv) constructed 1,250 edits. Of 415 independently feasible edits, the original retained 337 and the program retained 401. All 64 gains concerned shortened receiving edges. Gains occurred on 37 designs. The cost was 30 incorrect approvals on 14 designs. The [paired intervals](../reports/alteration_pairs.csv) use 10,000 whole-design bootstrap samples with seed 1212. Divide micro-units by one million for changes in counts per eligible design. Counts on the same design are correlated.
+
+## Additional geometry freedom and cautious approval
+
+The [second trial](../reports/alteration_relaxed.csv) recovered 1,000 more drawings, including 64 feasible edits. The remaining 514 cross-panel requests stayed blocked. Of 2,250 constructed edits, 479 met the independent criteria. Results below pool both passes. In the CSV, additional counts all newly constructed requests. Initial contains the remaining requests, including those still blocked.
+
+| Approval policy | Feasible retained | Feasible declined | Incorrectly approved | Designs with any incorrect approval |
+|---|---:|---:|---:|---:|
+| Original | 362 | 117 | 0 | 0 |
+| Measured training labels | 463 | 16 | 65 | 30 |
+| Measured, 4% minimum | 455 | 24 | 13 | 6 |
+| Program training labels | 463 | 16 | 34 | 16 |
+| Program direction with fixed 5% cap | 463 | 16 | 51 | 22 |
+| Program and measured 4% agree | 455 | 24 | 9 | 5 |
+| Empirical support, measured | 436 | 43 | 7 | 3 |
+| Empirical support, program | 436 | 43 | 0 | 0 |
+| Always approve | 479 | 0 | 1,771 | 106 |
+
+The point prediction chooses a role and a conditional median cap. A different decision is to ask how many training declarations would permit the requested pair of lengths. [Replay](../scripts/replay_alterations.py) uses the exact canonical action stream and slot if observed, falling back to the local sewing context only when absent. It normalizes donor order, includes gather observations and evaluates each training rule at the proposed lengths. We preserve original approvals. Additional permission requires at least five observations and 90% support. Observations in a local context can share a training design. This vote fraction has no guarantee of calibrated risk.
+
+The [support grid](../reports/alteration_support.csv) compares the actual approved requests. Both sources retained the same 436 feasible requests. Relative to the original, the program vote added 74 requests on 38 designs across 18 canonical streams. All gains came from exact stream matches. Across the full pipeline, images with any retained feasible edit increased from 66/500 to 87/500. The seven extra errors for measured supervision all belonged to one stream on three designs. For a minimum of 20 observations and 90% support, both policies retained the same 428 edits with zero observed errors. Neither the grid nor the 4% comparator is an independent test. These data do not establish a lower population error rate or generalization to unseen structures.
+
+## Downstream checks
+
+[Export](../scripts/export_alterations.py) replayed all 135 program approvals beyond the original on 53 designs before separating outcomes. The [boundary audit](../reports/alteration_exports.csv) checks written metric DXF layer 14, independent file audit, and triangulations at 25 and 10 mm. We kept the original edge boundaries by index, then remeasured the polylines against the reference instructions. All 101 feasible edits stayed within 3 mm. Each of the 34 false approvals still had a failing seam in all three representations. There were no file or mesh audit failures. The maximum error column compares predicted discretized lengths with readback at the same sampling, not with analytic lengths. Static agreement does not assess XPBD contact, closure or drape.
+
+## Replay on the research server
+
+Continue from the [ease completion commands](ease-completion.md). Keep outputs in private home directories. Each script runs first with `--first` and then with the cached pilot. Choose fresh output directories A, B and D. The first two pilots use eight eligible designs and the export pilot uses three designs with additional approvals. Generated case files stay on the server. Temporary DXF files are removed on leaving each export.
+
+```bash
+set -euo pipefail
+sources=("${roots[@]}" "$EaseRun/blind" "$LabelRun/blind" "$Sweep/blind")
+run_both scripts/audit_alterations.py "$PAIR" "$REF" "${sources[@]}" "$A"
+run_both scripts/replay_alterations.py "$PAIR" "$REF" "${sources[@]}" "$A" "${args[1]}" "$P" "$B"
+run_both scripts/export_alterations.py "${sources[@]}" "$A" "$B" "$D"
+cmp reports/alterations.csv "$A/all/edits.csv"
+cmp reports/alteration_pairs.csv "$A/all/effects.csv"
+cmp reports/alteration_relaxed.csv "$B/all/relaxed.csv"
+cmp reports/alteration_exports.csv "$D/all/exports.csv"
+"${py[@]}" scripts/summarize_edit_support.py "$B" "$P" | cmp reports/alteration_support.csv -
+```

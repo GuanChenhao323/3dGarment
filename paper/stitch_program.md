@@ -86,6 +86,12 @@ With identical lookup machinery and geometry-derived training labels, joint succ
 
 ![Sensitivity to geometric thresholds for training labels on 500 frozen development drawings](ease_sweep.svg)
 
+### Which edits can the instructions authorize?
+
+We [shortened each side of each stitch](../docs/alteration-decisions.md) independently on the 111 verified Separate drawings, freezing the opposite panel. Moving one endpoint produced 1,250 edits. A follow-up allowing both endpoints to move recovered 1,000 more. Of 479 feasible edits, the original authorized 362 with no false approvals. Program predictions authorized 463 but also approved 34 invalid changes. A geometric label heuristic with a 4% minimum authorized 455 with 13 false approvals. All 34 program errors persisted after DXF readback and at both mesh resolutions.
+
+We then evaluated training declarations at the proposed lengths. Retaining original approvals and requiring at least five observations with 90% support for additional approvals recovered the same 436 feasible edits under procedural and geometric supervision. The procedural vote made no observed errors. All seven errors from the geometric vote shared one canonical action stream. Increasing the support minimum to 20 removed this difference and reduced both counts to 428. All 74 additional feasible approvals at the five-observation setting used action streams observed in training. This conditional development experiment provides evidence for edit utility on familiar structures. It leaves the advantage of procedural supervision on new structures unresolved.
+
 ### Constraining generated references in the 8B pilot
 
 We [replayed eight validation images](../docs/stitch-prefix-pilot.md) with the original 8B adapters after 16 updates on 128 training examples. A prefix recognizer restricts the next token using the panels and unused edge addresses already generated. It has no access to the target shape or seam count. The number of parseable drawings rose from two to eight for geometry and from two to five for the joint model. Two joint responses reached the token limit inside a vertex list. Another exhausted its edges after four of ten proposed stitches.
