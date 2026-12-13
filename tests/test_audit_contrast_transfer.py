@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from audit_contrast_transfer import ARMS, observe, summarize
 
@@ -22,11 +24,17 @@ def test_request_and_actual_on_frozen_match():
     a, b = ("a", 0), ("b", 0)
     truth = [("gather", a, b, 2.0)]
     p = Pattern(65)
-    assert observe(p, None, truth, truth) == [(0, 1, 0, 0, 0)]
+    assert observe(p, None, truth, truth) == [[0, 1, 0, 0, 0]]
     assert observe(p, Pattern(60), truth, [("gather", b, a, 2.0)]) == []
     assert observe(p, Pattern(60), truth, [("gather", a, b, 1.5)]) == [
-        (0, 0, 20000, 1, 0)
+        [0, 0, 20000, 1, 0]
     ]
+
+
+def test_record_replay():
+    truth = [("gather", ("a", 0), ("b", 0), 2.0)]
+    r = observe(Pattern(65), Pattern(60), truth, truth)
+    assert json.loads(json.dumps(r)) == r
 
 
 def test_pairing_and_net():

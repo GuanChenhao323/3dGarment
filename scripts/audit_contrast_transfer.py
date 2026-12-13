@@ -31,13 +31,13 @@ def observe(p, q, truth, ops):
             continue
         err = p.edge(tuple(t[1])).length() * abs(1 / t[3] - 1 / pred[3])
         result.append(
-            (
+            [
                 i,
                 int(err <= 3),
                 round(err * 1000),
                 int(q is not None and residual(q, t) <= 3),
                 int(residual(p, t) <= 3),
-            )
+            ]
         )
     return result
 
