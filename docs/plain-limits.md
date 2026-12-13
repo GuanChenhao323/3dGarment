@@ -146,3 +146,5 @@ for flag in --first ""; do
   "${py[@]}" scripts/cost_action_assignment.py "$PAIR" "$REF" "$W/given" "$W/cost" $flag
 done
 ```
+
+The [completed pooling comparison](design-pooling.md) found that emphasizing the worst seam reduced the maximum error at known addresses but lowered image-only whole-design verification.
