@@ -1,0 +1,13 @@
+method,n,metric,designs,feasible,released
+independent,500,conditional,21,15,42
+independent,500,marginal,21,15,42
+independent,500,window,21,15,42
+independent,500,uniform,21,15,42
+independent,500,length,21,15,42
+independent,500,residual,21,16,42
+within,500,conditional,21,15,38
+within,500,marginal,21,15,38
+within,500,window,21,15,38
+within,500,uniform,21,15,38
+within,500,length,21,13,38
+within,500,residual,21,14,38
