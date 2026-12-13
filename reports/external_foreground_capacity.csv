@@ -1,0 +1,9 @@
+support,n,reference,source_cut,known,jacket,roundtrip,gt_panels,gt_links,beam_panel_count,panel_count,beam_both_counts,both_counts,beam_exact,exact
+all,112,112,107,0,16,112,736,1536,0,0,0,0,0,0
+dress,16,16,13,0,0,16,128,288,0,0,0,0,0,0
+jacket_hood_sleeveless,16,16,16,0,0,16,80,160,0,0,0,0,0,0
+jacket_sleeveless,16,16,16,0,16,16,48,64,0,0,0,0,0,0
+jumpsuit,16,16,16,0,0,16,160,352,0,0,0,0,0,0
+skirt_waistband,16,16,16,0,0,16,64,96,0,0,0,0,0,0
+tee_hood,16,16,14,0,0,16,128,288,0,0,0,0,0,0
+wb_jumpsuit_sleeveless,16,16,16,0,0,16,128,288,0,0,0,0,0,0

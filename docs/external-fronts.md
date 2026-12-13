@@ -1,0 +1,98 @@
+# Can the image model recover external panel layouts?
+
+The continuous vector representation reproduces all 112 supplied reference patterns in this test. The image model misses even the target panel count on every design, including every candidate in both searches. A different score on the same candidates cannot recover these layouts. This is a failure of the current image generation pipeline. The check does not distinguish inadequate training support, weak visual conditioning and search pruning.
+
+![Panel counts, IoU and seam recovery for each external series](../paper/external_transfer.svg)
+
+## Which structures are external?
+
+We use front renders and paired patterns from the [NeuralTailor project](https://github.com/maria-korosteleva/Garment-Pattern-Estimation). This is our transfer test. NeuralTailor itself estimates patterns from point clouds, as described in the [paper](https://lava.kaist.ac.kr/wp-content/uploads/2022/05/NeuralTailor_Camera_ready_author_version.pdf). No NeuralTailor model is compared here.
+
+The seven series each contain 150 sample directories. Within each series we sort directory basenames by SHA-256 and take the first 16 in round-robin order across families. The first seven designs serve as a pilot. The 112 renders have distinct byte hashes. Parameter changes within a template do not create independent tests of new topologies.
+
+No reference has an exact unsigned contour graph in the 10,000 training examples. The graph records cyclic edge succession, subdivisions and stitch partners. Names, coordinates, curve types, flips and panel order do not enter the key. Novelty under this test alone can result from edge subdivision.
+
+We can establish a narrower component-library difference for 16 sleeveless jackets. Each has one back and two separate fronts, with two joins per front to the back and no center-back seam. The pinned GarmentCode [default upper choices](https://github.com/maria-korosteleva/GarmentCode/blob/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/design_params/default.yaml#L3-L8) use Shirt or FittedShirt when present. Each [half](https://github.com/maria-korosteleva/GarmentCode/blob/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/garment_programs/bodice.py#L182-L190) has a front and back, and the [shirt construction](https://github.com/maria-korosteleva/GarmentCode/blob/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/garment_programs/bodice.py#L427-L482) combines two halves. This excludes the exact three-panel decomposition from that default upper branch. A related appearance may still be achievable. We make no library-wide exclusion claim for the other series.
+
+## Frozen prediction and independent checks
+
+Only the front PNG enters the predictor. We reuse Plain image features, width-eight action search, mean log probability selection, vector weights and the Separate rule head. Before either transfer we reproduce the first eight in-domain beams, selections and Separate outputs. We seal predictions before reading the selected specifications for scoring. No external supervision enters the weights.
+
+- Raw closes panels independently. Post and Fixed start from those same coordinates and project equality or predicted rules respectively.
+- Equal and Separate apply equality or predicted rules during closure and project again. All five share the action plan. The 10 mm maximum vertex L1 displacement bound applies from each closed drawing to its final projection. It does not bound differences between closures.
+- Shift scores the next Separate prediction in the same family against the current target, wrapping after 16. This probes sensitivity to the individual design while preserving family. It is a single deterministic control.
+- For the representation check we supply the true 2D pattern, encode its boundary cycles with anonymous edge actions and continuous vectors, then reconstruct endpoints, quadratic controls and lengths within 1e-7 mm and check the unsigned graph. Placeholders for placement, flip and type carry no supervision. This checks neither 3D geometry nor the quantized 8B text model. The initial pilot used absolute quadratic controls in an offset field. We corrected the conversion and reran scoring on the sealed predictions. Only corrected results appear here.
+
+After observing the concentration at 22 panels we tested one background intervention. For each 192 × 192 image we fit a cubic polynomial in pixel coordinates per RGB channel. Six fits start from all pixels and retain the lowest 72% of maximum absolute channel residuals after each fit. We whiten pixels with final residual at most 15 and reuse the same descriptor. This changes preprocessing, including resampling, so it cannot isolate lighting alone. The first seven renders informed this choice. The other 105 still belong to exploratory development.
+
+## Fidelity
+
+Hungarian matching uses centroid-aligned boundary Chamfer distance. The original IoU averages over target panels with missing matches scored zero. Our additional measure divides the same IoU sum by the larger of target and generated panel counts, counting surplus panels as zeros too. It uses the original rounded per-design IoU with at most one part per million of rounding uncertainty. We added it after observing overproduction. All IoU and F1 values are means across designs. Stitch F1 uses unordered edge pairs after panel and edge assignment. External flips and rule declarations are unavailable. Chamfer distance averages matched panels within each scored design.
+
+| Separate, all 112 | Original | Background filtered |
+|---|---:|---:|
+| Output panels for 736 targets | 2,452 | 1,866 |
+| Exact count in any candidate | 0 | 0 |
+| Distinct selected graphs (with flip) | 8 | 9 |
+| Mean IoU over targets | .545322 | .512132 |
+| Mean IoU over larger count | .165495 | .208576 |
+| Matched contour CD (mm) | 61.337 | 62.893 |
+| Correct joins out of 1,536 reference joins | 24 | 24 |
+| Generated joins | 6,776 | 5,578 |
+| Mean stitch F1 | .005470 | .006290 |
+| Shift correct joins | 29 | 23 |
+| Shift mean stitch F1 | .006593 | .006108 |
+| Pass cut checks | 109 | 90 |
+| Complete stitch recovery | 0 | 0 |
+
+All five methods returned 112 outputs in both conditions. We retain all targets, including the five references that fail the cut checks. Separate meets its own 3 mm rule residual threshold on every generated join in both conditions. The raw self-check column is an unused zero. These checks cannot establish correct sewing intent or independent T2 performance.
+
+Filtering reduces absolute count error on 94 designs, with 18 ties. Every output still has too many panels. Larger-count IoU improves on 98 and falls on 14. Target-only IoU improves on 34 and falls on 78. F1 improves on 21, falls on 15 and ties on 76. The remaining 105 show the same divergence, with larger-count IoU moving from .165712 to .208375 and target-only IoU from .546367 to .511673. On the same raw drawing, Fixed recovers 16 versus Post's 20 joins before filtering and 30 versus 20 after filtering. These small differences do not resolve the structural failure.
+
+An additional inventory check found no three-panel designs in training and only three five-panel designs. Across 896 candidates per condition, 54 original and 467 filtered graphs match an unsigned training key, counting repeated occurrences. The selected counts are 0 and 101 out of 112. Producing unfamiliar graphs alone says little about recovering the requested design.
+
+The next discriminating test is to compare the likelihood and survival of canonical reference prefixes with matched in-domain examples. Check first whether each reference path obeys the actual search masks and length limit. If feasible prefixes are pruned early despite a competitive final score, change proposal search. If the model gives them negligible probability even with a correct prefix, address training coverage and image conditioning before changing the solver. Keep reference-guided probes separate from blind generation.
+
+## Replay
+
+Use a fresh E directory under the server home and the [frozen argument list and trained archives](fragment-votes.md#reproduction). P is the [completed prediction root](connected-panels.md#replay). The shared NeuralTailor test tree stays read-only. Keep archives and sample manifests private. For a fresh replay run both arms at the same revision. Historical original predictions were sealed at `0500ce71`, corrected grading at `5dae2931`, filtered prediction and grading at `ba12158f`, and paired analysis at `d4b2ee28`. Historical manifests bind each stage to its original code hashes.
+
+```bash
+set -euo pipefail
+export CUDA_VISIBLE_DEVICES=""
+inputs=("${args[@]}" "$A/full/fit" "$Rcv/full/fit" "$H/full" "$F/full" "$P" "$F/draw")
+for arm in original foreground; do
+  flags=()
+  if [[ "$arm" == foreground ]]; then flags+=(--foreground); fi
+  for pilot in --first ""; do
+    "${py[@]}" scripts/draw_external_fronts.py "${inputs[@]}" "$E/$arm" "${flags[@]}" $pilot
+    "${py[@]}" scripts/grade_external_fronts.py "${args[1]}" "$E/$arm" "$E/${arm}_grade" $pilot
+  done
+done
+"${py[@]}" scripts/compare_external_fronts.py "$E/original" "$E/original_grade" "$E/foreground" "$E/foreground_grade" "$E/comparison"
+PYTHONPATH="$PWD/scripts:$PWD" "${py[@]}" - "${args[1]}" "$E/original" "$E/foreground" <<'PY'
+from pathlib import Path
+from collections import Counter
+import numpy as np,sys
+from anonymous_pattern import NEXT
+from measure_external_fronts import train, key, shape
+from predict_stitch_program import read
+data,x,y=map(Path,sys.argv[1:])
+known=train(data,read(x/'protocol.json')['paired'])
+with np.load(data/'shapes.npz') as z:
+ a=z['steps'][:,0]
+ print(len(known),sorted(Counter(map(int,np.add.reduceat((a==NEXT).astype(int),z['offsets'][:-1])+1)).items()))
+for d in (x,y):
+ hist=Counter()
+ for i in range(1,113):
+  row=read(d/f'case_{i:03d}.json')
+  for j,b in enumerate(row['beam']):
+   g=shape(b['actions'])
+   hist['total']+=1
+   if key(g) in known:hist['known']+=1
+   if j==row['pick']: hist[len(g[0]),key(g) in known]+=1
+ print(hist)
+PY
+```
+
+The public tables are [original capacity](../reports/external_original_capacity.csv), [scores](../reports/external_original_scores.csv), [contrasts](../reports/external_original_contrasts.csv), [filtered capacity](../reports/external_foreground_capacity.csv), [scores](../reports/external_foreground_scores.csv), [contrasts](../reports/external_foreground_contrasts.csv), [transfer](../reports/external_transfer.csv) and [paired changes](../reports/external_transfer_moves.csv). Changes use filtered minus original. In the transfer table, links are correctly matched joins. In the score tables, CD uses micrometers. The graph counts in the transfer table retain predicted flip bits. Run `python -B scripts/plot_external_transfer.py` to rebuild the figure and `python -B -m pytest -q -p no:cacheprovider tests/test_external_front_tables.py` to check public totals.
