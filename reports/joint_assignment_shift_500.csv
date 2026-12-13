@@ -1,0 +1,17 @@
+support,method,n,oriented,exact,changed,seams,partner,flip,partner_flip,full
+new_order,aligned_joint,62,46,46,0,2955,2953,2918,2918,2918
+new_order,aligned_separate,62,42,42,0,2955,2953,2904,2903,2902
+new_order,shifted_joint,62,36,36,24,2955,2935,2890,2877,2876
+new_order,shifted_separate,62,24,24,35,2955,2908,2839,2801,2795
+seen,aligned_joint,389,375,375,0,9550,9550,9530,9530,9530
+seen,aligned_separate,389,377,377,0,9550,9550,9534,9534,9534
+seen,shifted_joint,389,359,359,36,9550,9548,9504,9502,9493
+seen,shifted_separate,389,325,325,72,9550,9539,9422,9414,9377
+total,aligned_joint,500,466,466,0,14266,14264,14200,14200,14200
+total,aligned_separate,500,466,466,0,14266,14264,14193,14192,14191
+total,shifted_joint,500,438,438,66,14266,14244,14142,14127,14117
+total,shifted_separate,500,388,388,117,14266,14198,13992,13939,13894
+unseen,aligned_joint,111,91,91,0,4716,4714,4670,4670,4670
+unseen,aligned_separate,111,89,89,0,4716,4714,4659,4658,4657
+unseen,shifted_joint,111,79,79,30,4716,4696,4638,4625,4624
+unseen,shifted_separate,111,63,63,45,4716,4659,4570,4525,4517
