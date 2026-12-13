@@ -96,3 +96,5 @@ done
 ```
 
 Run `python -B -m unittest discover -s tests -p test_gather_group_tables.py` for consistency checks on the public summaries. The [dated log](../reports/daily/2026-12-13.md) records the order of exploratory choices. The formal test and physical experiments remain untouched.
+
+The [matched-address intervention](matched-ratios.md) measures how much a correct ratio helps on a generated graph and checks whether paired subdivisions explain coverage failures.
