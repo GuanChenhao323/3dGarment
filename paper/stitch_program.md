@@ -979,3 +979,7 @@ Among 43 previously complete nonmodal development designs with correct Separate 
 ### Combining panel sequences
 
 We [joined image-retrieved panel fragments](../docs/panel-splices.md) with matching ordered flips on the pending seams. Forcing unseen serializations reduced exact first choices to three of 500. The eight highest scoring recombinations contained five exact graphs absent from both existing lists, including one on a novel oriented sewing order. Out of 50 designs with an exact graph among all 64 proposals, selecting the highest scoring exact candidate with reference access produced 28 complete correspondences and 17 verifications. No exact candidate selected this way on the 93 unseen nonmodal designs achieved complete correspondence. We keep the original generator and distinguish graph coverage from geometry-conditioned matching.
+
+### Proposal coverage and autonomous generation
+
+[Image-weighted panel fragments](../docs/fragment-votes.md) increased exact graph coverage among 64 proposals from 50 to 59 of 500 development designs. Holding the original scorer fixed, the same 111 garments passed verification before and after expanding the search. All 15 empty searches produced drawings, yet none obtained complete correspondence. A single retrieved training sequence drawn from the query image recovered all 15 outputs as well. On 54 unseen sewing orders with nonmodal gathering, no tested selection policy attained complete correspondence. We retain the original search for the relation study.
