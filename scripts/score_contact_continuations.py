@@ -19,19 +19,27 @@ from seam_fragments import signature
 
 def score(g, target, actions):
     if not actions:
-        return dict(valid=0, panels=0, pairs=0, exact=0, local=0, shared=0, f1_ppm=0)
+        return {
+            "valid": 0,
+            "panels": 0,
+            "pairs": 0,
+            "exact": 0,
+            "local": 0,
+            "shared": 0,
+            "f1_ppm": 0,
+        }
     candidate = shape(actions)
     h = {k for k, _ in contacts(candidate)}
     n = len(h & target)
-    return dict(
-        valid=1,
-        panels=int(len(g[0]) == len(candidate[0])),
-        pairs=int(len(g[1]) == len(candidate[1])),
-        exact=int(key(g) == key(candidate)),
-        local=int(bool(n)),
-        shared=n,
-        f1_ppm=round(1e6 * overlap(h, target)),
-    )
+    return {
+        "valid": 1,
+        "panels": int(len(g[0]) == len(candidate[0])),
+        "pairs": int(len(g[1]) == len(candidate[1])),
+        "exact": int(key(g) == key(candidate)),
+        "local": int(bool(n)),
+        "shared": n,
+        "f1_ppm": round(1e6 * overlap(h, target)),
+    }
 
 
 def study(g, r, vocab):
