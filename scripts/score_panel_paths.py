@@ -2,11 +2,13 @@
 
 import argparse
 import json
+from itertools import islice
 from pathlib import Path
 
 from anonymous_pattern import supervision
 from audit_prefix_addresses import capacity
 from audit_sewn_order import sewn
+from audit_stitch_novelty import records
 from compare_vertex_transfer import inputs
 from direct_gather_mode import finish
 from draw_port_stream import checked
@@ -18,6 +20,8 @@ from score_coupled_images import cohort
 from score_live_address import cohorts
 from seam_fragments import signature
 from stitch_topology import contour_key, structure
+
+from sewable.gen.train import target_of
 
 
 def measure(graph):
@@ -130,20 +134,29 @@ def run(paired, refs, guide, votes, draw, pred, grade, out, first):
                 ),
             },
             "refs": digest(refs),
+            "geometry": digest(paired / "geometry.val.jsonl"),
             "inputs": [digest(p / "all/done.json") for p in roots],
         },
     )
     stamp = digest(out / "protocol.json")
     rows = []
     files = {}
-    for i, ref in enumerate(cohort(paired, refs)[: 8 if first else 500], 1):
+    pairs = zip(
+        cohort(paired, refs), records(paired / "geometry.val.jsonl"), strict=True
+    )
+    for i, (ref, item) in enumerate(islice(pairs, 8) if first else pairs, 1):
         f = f"case_{i:03d}.json"
         g, v, d, z, b = [checked(p, h, i) for p, h in zip(roots, locks, strict=True)]
         hh = [h[f] for h in locks]
         if z["input"] != hh[:3] or b["input"][0] != hh[2]:
             raise ValueError("Different designs")
+        obj = json.loads(target_of(item))
+        if item["garment_id"] != ref["garment_id"] or structure(obj) != structure(
+            json.loads(ref["geometry_text"])
+        ):
+            raise ValueError("Changed reference geometry")
         results = evaluate(
-            json.loads(ref["geometry_text"]),
+            obj,
             sources(g, v, d),
             z,
             b["scores"]["native_merged"],
@@ -160,6 +173,8 @@ def run(paired, refs, guide, votes, draw, pred, grade, out, first):
         rows.append(row)
         if i % 50 == 0:
             print(i, flush=True)
+    if len(rows) != (8 if first else 500):
+        raise ValueError("Missing designs")
     table = []
     for tag, group in [("pilot", rows)] if first else cohorts(rows):
         for m, data in rows[0]["values"].items():
