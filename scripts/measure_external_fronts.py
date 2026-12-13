@@ -68,6 +68,7 @@ def represent(gt):
     panels = []
     indices = {}
     lengths = []
+    original = []
     for name, p in sorted(gt.panels.items()):
         pts = []
         edges = []
@@ -78,10 +79,12 @@ def represent(gt):
             if e.kind == "line":
                 edges.append(["line"])
             elif e.kind == "quadratic":
-                edges.append(["quad", e.pts[1].tolist()])
+                offset = e.pts[1] - 0.5 * (e.pts[0] + e.pts[-1])
+                edges.append(["quad", offset.tolist()])
             else:
                 raise ValueError("Unsupported source curve")
             lengths.append(e.length())
+            original.append(e)
         panels.append({"name": name, "verts": pts, "edges": edges, "place": [0] * 6})
     seams = sorted([[indices[s.a], indices[s.b], 0] for s in gt.stitches])
     obj = {
@@ -99,6 +102,11 @@ def represent(gt):
     end = [e.length() for _, v in sorted(p.panels.items()) for e in v.edges]
     if len(end) != len(lengths) or not np.allclose(lengths, end, atol=1e-7, rtol=0):
         raise ValueError("Changed lengths")
+    for e, h in zip(
+        original, (e for _, v in sorted(p.panels.items()) for e in v.edges), strict=True
+    ):
+        if e.kind != h.kind or not np.allclose(e.pts, h.pts, atol=1e-7, rtol=0):
+            raise ValueError("Changed endpoints or curve controls")
     return len(tokens)
 
 
