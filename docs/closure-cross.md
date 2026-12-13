@@ -43,6 +43,10 @@ After inspecting motion, we tried a whole-design switch. Use SS only if the two 
 
 The [same-address comparison](../reports/closure_concentration.csv) uses the original Prior matches. A nonmodal hit requires both the right donor and the correct directed geometry for a gather away from the frequent 1.1 ratio. The switch eliminates every one of these hits. It retains only 71 correct donors among matched gathers, down from 874. Its higher aggregate verification rate hides lost instructions. We keep the original methods and require local instruction checks alongside design-level verification.
 
+![Rates and counts for six policies](../paper/closure_tradeoff.svg)
+
+The [plot script](../scripts/plot_closure_tradeoff.py) reads only aggregate tables. Predicted denotes SS and Fixed ratio uses its donor predictions with the frequent ratio 1.1. Local and Backoff are training lookups. Motion switch is the post-hoc selection described above.
+
 ## Replay
 
 Continue from the [geometry controls](geometry-controls.md#reproduction), the [structural lookup](structural-closure.md) in C and the [connected proposal experiment](connected-panels.md#replay) in Z. Choose a fresh directory U in the server home. The projection command reads only generated archives. The last command uses the grade of the original connected proposal comparison.
@@ -56,4 +60,5 @@ run_both scripts/audit_closure_gains.py "$PAIR" "$REF" "$U/motion" "$G/grade" "$
 cmp reports/closure_motion.csv "$U/motion/all/moves.csv"
 cmp reports/closure_concentration.csv "$U/audit/all/moves.csv"
 cmp reports/connected_fallback.csv "$U/audit/all/composition.csv"
+python -B scripts/plot_closure_tradeoff.py
 ```

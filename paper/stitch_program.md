@@ -80,6 +80,8 @@ On free vector drafts we fix the same initial correspondence across methods. Onl
 
 The [closure motion audit](../docs/closure-cross.md) shows that the 10 mm final projection limit says little about the earlier change in geometry. For 289 of 485 generated designs, even allowing independent rigid placement of panels, the two closure policies produce shapes differing by over 10 mm in maximum corresponding vertex displacement. Only one of the 25 verification gains lies in this group, along with all six losses. After observing this split we tried reverting to equality for large changes. This raised verification from 111 to 116 while eliminating all 142 correct nonmodal gather hits on the 986 fixed matches. We retain the original policies and report local instruction recovery alongside whole-design outcomes.
 
+![Whole-design T2 and verification compared with nonmodal gather recovery](closure_tradeoff.svg)
+
 ### What changes when ease is represented explicitly?
 
 On the same free vector drawings we [added directed ease caps](../docs/ease-completion.md) to non-gather predictions using training action sequences. Keeping Separate's geometry fixed, this increased joint success from 54 to 86 designs. Re-solving preserved exactly those 86 successes. T2 fell from 179 to 178 on an incomplete design with two unmatched stitches checked as equality. The intervention improves instruction recovery without evidence of improved geometric verification.
