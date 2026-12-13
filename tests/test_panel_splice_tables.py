@@ -58,3 +58,20 @@ class Tables(unittest.TestCase):
             self.assertLessEqual(v["verified"], min(v["complete"], v["t2"]))
             self.assertLessEqual(v["complete"], v["valid"])
             self.assertLessEqual(v["valid"], v["selected"])
+
+    def test_assignment(self):
+        a = data("matches", "method")
+        t = data("geometry", "method", "budget")
+        for (tag, sub, m), r in a.items():
+            g = t[tag, sub, "separate", 64]
+            self.assertEqual(
+                r["count"], g["selected"] - (g["complete"] if m == "incomplete" else 0)
+            )
+            if m == "selected":
+                self.assertEqual(r["matched"], g["matched"])
+                self.assertEqual(r["complete"], g["complete"])
+            self.assertLessEqual(r["tied"], r["near"])
+            self.assertLessEqual(r["near"], r["count"])
+            self.assertLessEqual(r["panel_incompatible"], r["count"])
+            for k in ("matched", "alt_matched", "witness_matched"):
+                self.assertLessEqual(r[k], r["seams"])

@@ -62,3 +62,41 @@ def test_pointer_order():
         True,
     )
     assert t[1] == ((), (1, 0, 1), (1,), ())
+
+
+def test_scoring():
+    import torch
+    from predict_anonymous import trajectory
+    from predict_panel_splices import logscore
+    from train_serial_plain import Plain
+
+    torch.manual_seed(1212)
+    net = Plain(32).eval()
+    im = torch.randn(1, 32)
+    seqs = [
+        [OPEN, FREE, FREE, NEXT, CLOSE, FREE, FREE, END],
+        [FREE, OPEN, FREE, CLOSE, END],
+    ]
+    with torch.no_grad():
+        scores = logscore(net, im, seqs)
+        for s, v in zip(seqs, scores, strict=True):
+            logits = net(im, trajectory(s)[None], torch.tensor([len(s)]))[0][0]
+            expected = logits.log_softmax(-1)[torch.arange(len(s)), s].mean()
+            torch.testing.assert_close(expected, torch.tensor(v))
+
+
+def test_novelty():
+    from predict_panel_splices import combinations
+    from probe_opening_bits import canonical
+    from score_panel_splices import support
+
+    train = [
+        [OPEN, FREE, FREE, NEXT, CLOSE, FREE, FREE, END],
+        [OPEN, FREE, FREE, FREE, NEXT, CLOSE, FREE, FREE, FREE, END],
+    ]
+    keys = {tuple(canonical(s)) for s in train}
+    got = combinations([0, 1], train, keys, [0.9, 0.8])
+    assert len(got) == 2
+    for r in got:
+        assert tuple(canonical(r["actions"])) not in keys
+        assert support(r["actions"], [0, 1], train) == [1, 1, 1]
