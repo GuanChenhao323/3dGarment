@@ -1,0 +1,13 @@
+support,method,n,both,degrees,masks,exact,recovered_both,recovered_degrees,recovered_masks,recovered_exact
+total,eight,500,453,408,354,320,24,9,5,3
+total,all_hosts,500,481,425,383,349,24,10,7,4
+seen,eight,389,372,357,331,307,10,7,4,2
+seen,all_hosts,389,382,367,348,332,10,7,5,3
+unseen,eight,111,81,51,23,13,14,2,1,1
+unseen,all_hosts,111,99,58,35,17,14,3,2,1
+new_order,eight,62,37,15,10,4,11,2,1,1
+new_order,all_hosts,62,53,20,14,5,11,3,2,1
+other,eight,303,269,228,185,157,22,7,4,2
+other,all_hosts,303,292,241,207,180,22,8,5,2
+unseen_other,eight,93,70,42,18,10,14,2,1,1
+unseen_other,all_hosts,93,85,48,28,14,14,3,2,1
