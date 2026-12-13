@@ -1,0 +1,9 @@
+support,subset,method,n,eligible,seen,two,more,unreachable,beam,beam_splice,beam_train,train_beam,either
+total,all,exact,500,500,365,82,18,35,261,18,95,123,140
+total,all,oriented,500,500,416,47,8,29,325,10,85,86,111
+new_order,all,exact,62,62,0,23,10,29,1,0,1,6,7
+new_order,all,oriented,62,62,0,29,6,27,3,0,4,10,14
+unseen_other,all,exact,93,93,0,52,14,27,3,1,5,18,21
+unseen_other,all,oriented,93,93,28,36,5,24,15,0,18,21,33
+unseen_other,novel,exact,93,54,0,21,8,25,1,0,1,6,7
+unseen_other,novel,oriented,93,54,0,27,4,23,2,0,3,10,13
