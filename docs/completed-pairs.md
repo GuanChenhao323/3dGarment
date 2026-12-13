@@ -179,3 +179,35 @@ python -B scripts/plot_completed_pairs.py
 ```
 
 The [dated record](../reports/daily/2026-12-13.md) identifies the runs. Rank, design linkage, unmodified candidate beams, separate unprojected and solved drawings or replayable displacement steps, and individual checks remain in the server archives. The repository contains the aggregate tables, implementation, tests and documentation for this study.
+
+## How much directed ease can a conservative solver retain?
+
+We kept the **same full declarations** in four policies. Zero uses the earlier Pred coordinates, with ease treated as equality during optimization. Full uses the directed solution. Global and Panel interpolate the two solved displacements with one weight per design or per panel. These are exploratory development comparisons on the same drafts. The predictions and the interpolation stage have no access to transferred labels.
+
+For lengths D and R and nonnegative ease cap c, the directed residual is max(0, D/(1+c) − R, R − D). Equality or uncertain ease direction gives worst case |D − R|. We bounded that quantity on predicted ease edges and the declared residual on all edges by the greater of 2.99 mm and the respective Zero value. This bounds the worst case. It cannot guarantee every individual directed decision if the initial absolute gap already exceeded tolerance, or protect against a mistaken gather.
+
+Stitched edges retain their directions and scale uniformly. Each length is affine along its panel's interpolation, even on a curve. A linear program maximizes the sum of weights on ease panels, with a total penalty of at most 0.0001 on other panels. Convexity preserves the 10 mm panel motion budget. We reconstruct the shapes and check actual lengths, cutting defects and degenerate edges, halving the step up to three times before falling back. Neither bounded policy needed backtracking. The original rejected generations remain in all denominators.
+
+| Joint policy | Changed designs vs Zero | Native T2 | Independent T2 | Verified | Mean IoU | Stitch F1 | Fixed / harmed joins vs Zero | Usable excess |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Zero | 0 | 160 | 126 | 86 | .685399 | .694409 | 0 / 0 | 12 |
+| Full | 188 | 163 | 119 | 80 | .685658 | .693389 | 16 / 79 | 222 |
+| Global | 11 | 160 | 126 | 86 | .685409 | .694409 | 0 / 0 | 12 |
+| Panel | 50 | 160 | 126 | 86 | .685432 | .694409 | 1 / 0 | 12 |
+
+The [summary](../reports/bounded_ease_500.csv) counts fixed and harmed joins relative to **raw** coordinates. The [audit](../reports/bounded_ease_audit.csv) and table above compare against **Zero**, with the same initial correspondence. Of 784 Joint ease predictions, 556 had reference matches and 392 agreed in type and direction. Usable excess counts this last subset where the donor exceeds the receiver by more than 3 mm and the directed reference residual is at most 3 mm. It measures compatibility with allowed ease, without implying that the reference requires a particular excess. Full gained 212 and lost two such joins. Neither conservative variant gained any. Once Zero lies inside the equality band, the guard rules out moving that stitch beyond 3 mm by construction.
+
+The [paired decisions](../reports/bounded_ease_pairs.csv) show identical Joint verification sets for Zero, Global and Panel. In the stopped-gradient arm Panel gained one design over Zero (79 vs 78) and the single fixed join was outside the correctly oriented ease subset. The fixed 1.10 baseline already verified 80. These results do not justify selecting the bounded method. A useful follow-up should test whether selectively allowing excess on reliably classified joins can preserve true directed slack without the extra reference failures. The nonmodal coverage failure remains upstream.
+
+Run after the archived paired study using the variables above.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/solve_bounded_ease.py "$P" "$D" "$C/bounds" --workers 3 $flag
+done
+for flag in --first ""; do
+  "${py[@]}" scripts/grade_bounded_ease.py "$PAIR" "$REF" "$C/bounds" "$C/native" "$P" "$D" "$G" "$E" "$C/bounds_grade" --workers 3 $flag
+  "${py[@]}" scripts/audit_bounded_ease.py "$P" "$D" "$C/bounds" "$E" "$C/bounds_grade" "$C/bounds_audit" $flag
+done
+python -B -m pytest -q -p no:cacheprovider tests/test_bounded_ease.py tests/test_bounded_tables.py
+```
