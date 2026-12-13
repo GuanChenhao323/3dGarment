@@ -1,0 +1,5 @@
+support,arm,n,valid,both,incidence,sewn_order,oriented,collapsed,exact,rejected,short_panels,short_edges,panel_assignment,edge_assignment,change_count,change_occupancy,change_partner,complete
+all,geometry,8,8,0,0,0,0,0,0,0,5,3,0,0,0,0,0,0
+all,program,8,5,0,0,0,0,0,0,3,4,1,0,0,0,0,0,0
+unseen,geometry,7,7,0,0,0,0,0,0,0,4,3,0,0,0,0,0,0
+unseen,program,7,4,0,0,0,0,0,0,3,3,1,0,0,0,0,0,0

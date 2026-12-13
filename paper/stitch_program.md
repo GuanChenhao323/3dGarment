@@ -122,6 +122,12 @@ We [replayed eight validation images](../docs/stitch-prefix-pilot.md) with the o
 
 Of 242 reference stitches, constrained geometry matched two and the constrained joint output matched one. Each arm passed T2 once, with no complete correspondences. The joint model gave all 82 generated stitches in the five complete responses an equal-length instruction. Executing these predictions therefore yielded the same result as equal-length projection. This pilot shows why we track reference coverage and instruction types alongside syntax and T2. The effect of joint training at the planned scale remains open.
 
+### Holding the generated drawing fixed
+
+We [continued the program adapter](../docs/generated-continuation.md) on each geometry adapter output with the same image and the original vertices and stitches fixed. This additional two-adapter condition diagnoses instruction recovery. It receives no reference at inference and costs a second image pass. All eight short-pilot continuations completed and requested equality on all 126 stitches. Neither of the two matched addresses was a gather or ease join. Five of six checker T2 passes on the raw geometry had no matched reference stitch. Only one passed the paired endpoint.
+
+As a positive control we replayed all 500 target drawings. The embedded declarations yielded 377 verified designs against 156 with equality, including 68 versus 16 on 111 topologies absent from training. Here both conditions started from the correct panels and pairings. These figures isolate execution on target geometry. The main experiment must also generate the correct operands and decide which instruction applies.
+
 ## Development study of correspondence ambiguity
 
 ### What changes when only panel order changes?

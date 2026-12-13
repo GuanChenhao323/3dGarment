@@ -1,0 +1,17 @@
+support,method,n,checked,no_match,checker_t2,unmatched_t2,paired_t2,checker_spr,unmatched_spr,paired_spr,partial_spr,complete_spr,verified
+all,geometry_raw,8,8,6,6,5,1,5,4,1,1,0,0
+unseen,geometry_raw,7,7,6,5,5,0,4,4,0,0,0,0
+all,geometry_equal,8,8,6,6,5,1,5,4,1,1,0,0
+unseen,geometry_equal,7,7,6,5,5,0,4,4,0,0,0,0
+all,geometry_declared,8,8,6,6,5,1,5,4,1,1,0,0
+unseen,geometry_declared,7,7,6,5,5,0,4,4,0,0,0,0
+all,program_raw,8,5,4,4,3,1,1,0,1,1,0,0
+unseen,program_raw,7,4,3,3,2,1,1,0,1,1,0,0
+all,program_equal,8,5,4,4,3,1,1,0,1,1,0,0
+unseen,program_equal,7,4,3,3,2,1,1,0,1,1,0,0
+all,program_predicted,8,5,4,4,3,1,1,0,1,1,0,0
+unseen,program_predicted,7,4,3,3,2,1,1,0,1,1,0,0
+all,program_declared,8,5,4,4,3,1,1,0,1,1,0,0
+unseen,program_declared,7,4,3,3,2,1,1,0,1,1,0,0
+all,continued_predicted,8,8,6,6,5,1,5,4,1,1,0,0
+unseen,continued_predicted,7,7,6,5,5,0,4,4,0,0,0,0
