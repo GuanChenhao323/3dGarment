@@ -92,3 +92,4 @@ python -B -m unittest discover -s tests -p test_opening_tables.py
 ```
 
 Run identifiers and decisions are in the [dated log](../reports/daily/2026-12-13.md). The 2,000-design evaluation remains reserved. No physical samples were made.
+The [paired-state follow-up](completed-pairs.md) measures how much coverage can be recovered by merging competing histories and predicts the entire rule after both endpoints exist.
