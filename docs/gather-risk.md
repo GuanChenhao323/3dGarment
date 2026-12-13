@@ -121,3 +121,25 @@ for flag in --first ""; do
   "${py[@]}" scripts/compare_donor_fidelity.py "$PAIR" "$REF" "$B" "$G" "$L/pred" "$U/regret" "$U/projected" "$U/fidelity" $flag
 done
 ```
+
+## Where the missing donor length enters
+
+The [directed length audit](../reports/donor_geometry_500.csv) revisits **unsolved** geometry. At evaluation time only, replay the independent image model with reference panel and stitch actions. The network still predicts coordinates, curve parameters, roles and amounts. Verify the role and amount predictions against the [receiver probe](receiver.md), and verify every previously matched donor and receiver error per design against the fidelity archive. On a stable seam we require identical ordered panel sizes, all directed stitch addresses and flips, and identity of both independently matched edge addresses. Replaying the same actions must reproduce the entire drawing.
+
+| Nonmodal reference gathers | Designs | Seams | Mean donor error (mm) | Mean chord error (mm) | Donor MAE (mm) |
+|---|---:|---:|---:|---:|---:|
+| Given actions, all | 303 | 2,463 | −43.554 | −38.201 | 61.831 |
+| Given actions, correct roles | 282 | 1,949 | −43.035 | −36.621 | 64.072 |
+| Given actions, matched subset | 178 | 711 | −34.455 | −34.655 | 48.744 |
+| Generated actions, same subset | 178 | 711 | −35.357 | −37.304 | 51.261 |
+| Either replay, stable subset | 37 | 150 | −24.855 | −24.838 | 36.991 |
+
+The [paired comparison](../reports/donor_geometry_paired_500.csv) on the matched subset gives a free minus given difference of −0.902 mm in signed error (95% interval −4.311 to 1.918) and +2.517 mm in absolute error (0.548 to 4.766). Intervals resample contributing designs 10,000 times with seed 1212 and retain seam weighting. The stable subset still loses 24.855 mm on average (interval −37.672 to −12.080), nearly all in endpoint separation. For the common 1.10 ratio, the stable subset of 65 seams instead has mean error +4.979 mm (−4.794 to 14.761). A uniform length increase could harm this group. These conditional comparisons motivate a training intervention on vertex placement. They cannot establish why the network underestimates lengths or estimate end-to-end success from selected matches.
+
+After the commands above, run the following on the server. CSV lengths and interval endpoints are in micrometres. Short and long counts use a 3 mm threshold.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/trace_donor_geometry.py "${args[@]}" "$PAIR" "$Rcv/full/fit" "$Rcv/probe" "$B" "$G" "$U/fidelity" "$U/geometry" $flag
+done
+```
