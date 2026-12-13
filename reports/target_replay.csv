@@ -1,0 +1,5 @@
+method,n,t2,strict,complete,checked,matched,n_gt,moved,repair,harm,gather_repair,gather_harm,t0_fail,t1_fail,rejected,seam_bad,gather_bad,equal_bad,ease_bad,fixed_designs,harmed_designs,t2_gain,t2_loss,differs_declared,iou_ppm,f1_ppm
+raw,500,282,282,500,14266,14266,14266,0,0,0,0,0,0,75,0,659,211,414,34,0,0,0,0,500,1000000,1000000
+equal,500,174,174,500,14266,14266,14266,436,331,2228,3,2220,0,110,0,2556,2428,112,16,163,315,50,158,500,981445,980779
+predicted,500,448,448,500,14266,14266,14266,211,508,0,129,0,0,75,0,151,82,46,23,194,0,166,0,0,997189,994500
+declared,500,448,448,500,14266,14266,14266,211,508,0,129,0,0,75,0,151,82,46,23,194,0,166,0,0,997189,994500

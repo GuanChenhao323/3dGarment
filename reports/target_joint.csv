@@ -1,0 +1,6 @@
+method,n,t2,t1_fail,new_cut,cleared_cut,perfect_f1,t2_cut,t2_cut_f1
+raw,500,282,75,0,0,500,257,257
+equal,500,174,110,38,3,438,157,157
+predicted,500,448,75,0,0,485,384,379
+declared,500,448,75,0,0,485,384,379
+extra,500,462,75,0,0,484,394,389

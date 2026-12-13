@@ -66,6 +66,12 @@ The planned primary comparison is post-solve joint generation versus raw geometr
 
 The 4B and 8B paired development configurations each use 10,000 training and 500 validation designs. Both arms receive identical prompts and images in the same order. The program targets have 7.42% more tokens, so equal optimizer steps do not establish equal compute. The proposal specifies an 8B backbone and a 4B ablation. The independent image reservation excludes earlier development cohorts, including 1,878 designs screened for a particular sleeve construction. This restriction changes the style distribution. Neither out-of-library coverage nor body generalization follows from this sample.
 
+### Can an exact copy of a training-format target pass evaluation?
+
+We [submitted the 500 development targets](../docs/paired-validation.md) to the same evaluator as exact program responses. All 14,266 reference stitches matched. The raw drawings achieved perfect contour IoU and stitch F1, yet only 282 passed T2. Projecting every pair to equal length reduced this to 174. Of 2,228 newly failing seams, 2,220 were gathers. Executing the target instructions repaired 508 seams without breaking another under the initial map. This raised T2 to 448, of which 384 also passed the cut checks and 379 retained perfect stitch F1 after rematching. Substitution of independently transferred declarations gave identical results.
+
+The uniform 3 mm solver tolerance left 19 independently failing ease seams inside that tolerance. In an exploratory extra step, we targeted 1 mm for directed ease while keeping cumulative motion within the original budget. This raised the corresponding three counts to 462, 394 and 389. Mean IoU declined from .997189 to .997137. We keep the original solver for the paired image comparison. This target replay measures the effect of executing known relations. It cannot establish that a model learns them.
+
 ### Constraining generated references in the 8B pilot
 
 We [replayed eight validation images](../docs/stitch-prefix-pilot.md) with the original 8B adapters after 16 updates on 128 training examples. A prefix recognizer restricts the next token using the panels and unused edge addresses already generated. It has no access to the target shape or seam count. The number of parseable drawings rose from two to eight for geometry and from two to five for the joint model. Two joint responses reached the token limit inside a vertex list. Another exhausted its edges after four of ten proposed stitches.

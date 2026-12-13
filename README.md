@@ -5,6 +5,8 @@ and its research extension, **sewing patterns as constrained sketches**, targeti
 
 The [free-form generation draft](paper/stitch_program.md) tracks image-to-pattern experiments. See [joint boundary prediction](docs/joint-free-runs.md) for the candidate and selection tests, and [gather controls](docs/pair-readout.md#does-a-predicted-gather-need-its-own-ratio) for the learned and constant ratios. The [gather distribution study](docs/gather-distribution.md) separates ratio prediction from conflicts between seams. These studies use 500 development designs. See [simultaneous projection](docs/protected-projection.md) for the independent seam checks and [visual retrieval](docs/frozen-vision.md) for candidate support. The [correspondence audit and count experiment](docs/remaining-counts.md) examine when generated stitch pairs can match the target. The 2,000-design paired test remains open.
 
+The [paired validation protocol](docs/paired-validation.md) separates image generation from a check that submits the exact validation targets to the same evaluator. It also describes a separate correction for declared ease.
+
 The [8B decoding pilot](docs/stitch-prefix-pilot.md) tests whether checking edge references during generation improves agreement with target seams. It includes reproduction commands and the training protocol for the paired development runs.
 
 The [structural controls](docs/structural-closure.md) show how many verified designs a lookup of training layouts can explain. The [figure](paper/structural_results.svg) separates local seam improvements from exact recovery of new boundary graphs. The [selection study](docs/ratio-selection.md) tests whether checking the model's own seams protects independent design requirements.
