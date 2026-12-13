@@ -10,17 +10,22 @@ from direct_gather_mode import finish
 from draw_port_stream import checked
 from free_boundary_lengths import restore
 from predict_stitch_program import digest, record_json
+from score_stitch_program import checked as check_seams
 from score_stitch_program import parse_output
 from seam_fragments import signature
 from solve_local_seam_graph import residual
+from trace_generated_assembly import graph_for
 
+from sewable.eval.sewability import t2_from_report
 from sewable.gen.stitch_program import compact
 
 
 def audit(records, m):
     sc = records[-1]["scores"][m]
     result = {k: sc[k] for k in ("valid", "complete", "verified", "t2")}
-    result.update(matched_clean=0, default_fail=0, other_fail=0, unmatched=0)
+    result.update(
+        directed_clean=0, matched_clean=0, default_fail=0, other_fail=0, unmatched=0
+    )
     if not sc["valid"]:
         return result
     e, ops = extract(m, *records)
@@ -39,12 +44,15 @@ def audit(records, m):
         raise ValueError("Changed address set")
     if sum(residual(q, o) > 3 for o in ops) != sc["over"]:
         raise ValueError("Changed matched errors")
-    clean = bool(mapped) and not sc["over"]
-    fail = any(residual(q, ["seam_equal", a, b]) > 3 for a, b in missing)
-    if sc["t2"] and (not clean or fail):
-        raise ValueError("Unexpected T2 pass")
+    graph = graph_for(q, [*ops, *(["seam_equal", a, b] for a, b in sorted(missing))])
+    report, valid, seen = check_seams(q, graph)
+    if seen != preds or int(bool(mapped) and t2_from_report(report)) != sc["t2"]:
+        raise ValueError("Changed T2 verdict")
+    clean = bool(mapped) and mapped <= valid
+    fail = bool(missing - valid)
     result.update(
         matched_clean=int(clean),
+        directed_clean=int(bool(mapped) and not sc["over"]),
         unmatched=len(missing),
         default_fail=int(clean and fail),
         other_fail=int(clean and not fail and not sc["t2"]),
@@ -114,6 +122,7 @@ def run(draw, vec, base, source, grade, controls, out, first):
                 (
                     *names,
                     "check_control_exports",
+                    "trace_generated_assembly",
                     "solve_local_seam_graph",
                     "free_boundary_lengths",
                     "score_stitch_program",
