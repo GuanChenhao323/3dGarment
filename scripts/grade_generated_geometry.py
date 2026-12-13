@@ -93,6 +93,8 @@ def compare(rank, arm, text, truth, target):
     reason = capacity(p, gt, rows[0]) if p else "rejected"
     labels = expected(gt, graph)
     results = {}
+    counts = Counter(t[0] for t in labels.values())
+    other = sum(t[0] == "gather" and abs(t[2] - 1.1) > 1e-6 for t in labels.values())
     for r in rows:
         method = r["method"]
         valid = r["status"] in ("ok", "no_match")
@@ -111,6 +113,19 @@ def compare(rank, arm, text, truth, target):
         )
         z.update(iou_ppm=round(r["iou"] * 1e6), f1_ppm=round(r["f1"] * 1e6))
         z.update(dict.fromkeys(EXTRA, 0))
+        z.update(
+            cd_n=int(r["cd_mm"] is not None),
+            cd_um=round((r["cd_mm"] or 0) * 1000),
+            target_gather=counts["gather"],
+            target_ease=counts["ease"],
+            target_other=other,
+            proposed_gather=0,
+            proposed_ease=0,
+            unmatched_gather=0,
+            matched_ease=0,
+            matched_gather=0,
+            matched_other=0,
+        )
         results[method] = z
         if not valid:
             continue
@@ -125,6 +140,14 @@ def compare(rank, arm, text, truth, target):
             raise ValueError("Rematched fidelity changed")
         state["after"] = after
         oracle = trace["arms"]["declared"]["operations"]
+        matched = {pair(*op[1:3]) for op in oracle}
+        z.update(
+            matched_ease=sum(t[0] == "ease" for t in oracle),
+            matched_gather=sum(t[0] == "gather" for t in oracle),
+            matched_other=sum(
+                t[0] == "gather" and abs(t[3] - 1.1) > 1e-6 for t in oracle
+            ),
+        )
         over = sum(int(residual(q, t) > 3) for t in oracle)
         verified = int(
             r["strict"]
@@ -142,6 +165,11 @@ def compare(rank, arm, text, truth, target):
             if conf["all"]["match"] != r["matched"]:
                 raise ValueError("Changed reference count")
             z.update(
+                proposed_gather=conf["gather"]["pred"],
+                proposed_ease=conf["ease"]["pred"],
+                unmatched_gather=sum(
+                    op[0] == "gather" and pair(*op[1:3]) not in matched for op in ops
+                ),
                 correct=conf["all"]["three"],
                 ease_correct=conf["ease"]["three"],
                 gather_correct=conf["gather"]["three"],
@@ -234,6 +262,7 @@ def summarize(records):
                 z = {k: sum(r[k] for r in seq) for k in seq[0]}
                 for k in ("iou_ppm", "f1_ppm"):
                     z[k] = round(z[k] / len(rows))
+                z["cd_um"] = round(z["cd_um"] / z["cd_n"]) if z["cd_n"] else ""
                 results.append(
                     {"support": support, "method": label, "n": len(rows), **z}
                 )
