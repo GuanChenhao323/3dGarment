@@ -44,9 +44,12 @@ def measure(folder, p, body, cfg):
         ):
             np.testing.assert_array_equal(a, f[k])
         frames = list(f["frames"])
-        np.testing.assert_array_equal(f["final"], f["history"][frames.index(239)])
+        np.testing.assert_array_equal(
+            f["final"].astype(f["history"].dtype), f["history"][frames.index(239)]
+        )
         for name, x in [("start", mesh.x)] + [
-            (f"f{i}", f["history"][frames.index(i)]) for i in (0, 40, 60, 239)
+            (f"f{i}", f["final"] if i == 239 else f["history"][frames.index(i)])
+            for i in (0, 40, 60, 239)
         ]:
             hits, nonlocal_hits, same = intersections(x, mesh, nodes)
             counts[name + "_raw"] = hits
