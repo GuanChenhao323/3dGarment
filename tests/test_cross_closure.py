@@ -29,3 +29,19 @@ def test_interaction():
     assert delta(s, "ss", "se", "pass") == -1
     assert delta(s, "es", "ee", "pass") == 1
     assert delta(s, "interaction", "zero", "pass") == -2
+
+
+def test_fixed_checks_exclude_only_rematching_flags():
+    from grade_closure_rules import verify_fixed
+
+    prior = {
+        "stable_cut": 1,
+        "verified": 1,
+        "exact_verified": 1,
+        "directed": 1,
+        "over": 0,
+    }
+    before = {**prior, "stable_cut": 0, "verified": 0, "exact_verified": 0}
+    verify_fixed(prior, before)
+    with pytest.raises(ValueError, match="fixed-map"):
+        verify_fixed(prior, {**before, "over": 1})

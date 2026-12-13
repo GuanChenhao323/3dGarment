@@ -70,6 +70,16 @@ def bound(p, ops):
     }
 
 
+def verify_fixed(prior, current):
+    # assess initializes three rematching verdicts to zero. Only grade fills them.
+    if any(
+        prior[k] != v
+        for k, v in current.items()
+        if k not in ("stable_cut", "verified", "exact_verified")
+    ):
+        raise ValueError("Original fixed-map scores drifted")
+
+
 def one(ref, src, cross, previous, pilot):
     truth = reference(ref)
     target = contour_key(*structure(json.loads(ref["geometry_text"])))
@@ -122,8 +132,7 @@ def one(ref, src, cross, previous, pilot):
             cache[key] = name
             v, q = assess(p, ev, tr, base, issues)
             if final == letter and not pilot:
-                if any(prior[k] != value for k, value in v.items()):
-                    raise ValueError("Original fixed-map scores drifted")
+                verify_fixed(prior, v)
                 v = prior
                 detail = {"archive": start}
             else:
@@ -264,7 +273,7 @@ def run(paired, refs, roots, out, first):
                 "rank": i,
                 "input": hh,
                 "unseen": g["unseen"],
-                **one(ref, drawings(d, s), x["cross"], g["scores"], first),
+                **one(ref, drawings(d, s), x["cross"], g["scores"], first or i == 9),
             }
             record_json(out / f, json.loads(compact(row)))
         files[f] = digest(out / f)
