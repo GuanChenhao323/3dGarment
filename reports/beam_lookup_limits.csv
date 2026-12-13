@@ -1,0 +1,5 @@
+support,n,hard_cut,hard_within_eps,margin_tried,margin_verified,margin_over,margin_failed
+inside,3,1,3,3,1,3,0
+chord,10,0,0,0,0,0,0
+edge,0,0,0,0,0,0,0
+joint,4,0,0,0,0,0,0

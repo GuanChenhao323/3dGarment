@@ -57,3 +57,17 @@ def test_same_seams():
             )
         assert scores[s, m]["over"] == sum(r["introduced"] + r["both_bad"] for r in v)
         assert scores[s, b]["over"] == sum(r["repaired"] + r["both_bad"] for r in v)
+
+
+def test_motion_limits():
+    limits = {r["support"]: r for r in rows("beam_lookup_limits")}
+    z = next(
+        r
+        for r in rows("beam_lookup_scores")
+        if r["support"] == "all" and r["method"] == "declared"
+    )
+    assert sum(r["n"] for r in limits.values()) == z["first_residual"]
+    assert sum(limits[k]["n"] for k in ("chord", "edge", "joint")) == z["lp_outside"]
+    v = limits["inside"]
+    assert v["n"] == v["margin_tried"] == z["lp_inside"] == v["hard_within_eps"]
+    assert 0 <= v["margin_verified"] <= v["margin_tried"] - v["margin_failed"]

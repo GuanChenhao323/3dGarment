@@ -41,3 +41,14 @@ cmp "$Q/table_grade/all/moves.csv" reports/beam_lookup_moves.csv
 ```
 
 The support rows overlap. Seen and unseen partition all designs. Complete and incomplete partition valid drawings. The three gather strata partition complete drawings. Gains selects learned wins over equality. In the score file, gain and loss columns compare the indicated row to the named control. LP counts apply only to the diagnostic with complete correspondence and residual failure.
+
+## Follow-up on the 17 residual failures
+
+The [replay](../scripts/replay_beam_limits.py) separates obstacles at the same 10 mm radius. Ten of the 14 outside the budget fail even a relaxed test that allows each seam edge to move independently and rotate while retaining its length-to-chord ratio. None first fails at the tighter individual edge test. The other four require a joint test to expose the conflict. Compatible individual intervals do not establish a compatible closed drawing. These are conditional bounds for the specified geometry model.
+
+For the three inside the budget, the minimum-radius drawing satisfies the linear residual check within 0.000001 mm numerical tolerance on reconstruction. One has a cutting failure. The [last control](../reports/beam_lookup_limits.csv) retries those three from the original drawing using the existing 2.99 mm optimization target for every seam, with the usual strict 3 mm evaluation. One verifies, one has a cutting failure and one retains three seam violations. The three were selected after scoring and use correct declarations. We leave all primary scores unchanged. In the table, only the inside row receives reconstruction and margin checks.
+
+```bash
+both scripts/replay_beam_limits.py "$PAIR" "$REF" "$Q/draw" "$Q/table_grade" "$Q/limits"
+cmp "$Q/limits/all/limits.csv" reports/beam_lookup_limits.csv
+```
