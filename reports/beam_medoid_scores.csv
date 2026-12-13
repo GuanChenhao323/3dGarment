@@ -1,0 +1,5 @@
+support,method,n,valid,generation_rejected,relation_rejected,solver_failed,complete,matched,over,fixed,harmed,directed,t1_fail,cut_directed,stable_cut,verified,exact_verified,t2,strict,post_complete,lost,reassigned,iou_ppm,f1_ppm,cd_um,full_rule,full_side,joint,joint_exact,n_correct,plain_three,ease_three,gather_three,other_three,modal_three,other_hit,modal_hit,plain_to_gather,ease_to_gather,gather_to_ease,unmatched_gather,n_gather,n_ease,n_matched_ease,n_matched_other,n_matched_modal
+all,mean,500,485,15,0,0,183,9015,969,26,4,112,67,111,111,111,78,179,113,183,62,25,701204,712701,17649,54,89,54,47,7477,7209,0,268,150,118,157,118,68,86,0,1124,2174,0,642,977,119
+all,neighbor,500,485,15,0,0,173,8841,919,32,0,107,86,105,105,105,55,169,108,173,53,39,704087,701750,18029,52,83,51,31,7335,7097,0,238,120,118,126,118,78,67,0,1214,2197,0,642,906,118
+unseen,mean,111,100,11,0,0,4,2188,235,16,2,4,24,4,4,4,1,13,4,4,30,16,549958,488891,25107,2,2,2,1,1855,1808,0,47,37,10,39,10,15,16,0,504,730,0,111,244,10
+unseen,neighbor,111,100,11,0,0,4,2091,200,19,0,4,33,4,4,4,0,12,4,4,36,31,567191,461554,25371,2,2,2,0,1783,1751,0,32,22,10,23,10,18,18,0,541,737,0,127,185,10

@@ -18,3 +18,32 @@ def test_no_names_starts_or_endpoint_order():
     y = ({"b": 3, "a": 4}, [(("b", 1), ("a", 3), 1), (("b", 2), ("a", 2), 1)])
     assert bags(x) == bags(y)
     assert bags(x) != bags((x[0], [(*s[:2], 0) for s in x[1]]))
+
+
+def test_trace_credit_on_shared_and_replaced_keys():
+    from scripts.grade_beam_medoid import transitions
+
+    old = {
+        1: (True, "other"),
+        2: (False, "none"),
+        3: (True, "modal"),
+        4: (True, "other"),
+    }
+    new = {
+        1: (True, "none"),
+        2: (True, "other"),
+        3: (False, "none"),
+        5: (True, "modal"),
+    }
+    assert transitions(6, old, new) == {
+        "reference": 6,
+        "shared": 3,
+        "lost": 1,
+        "added": 1,
+        "repaired": 1,
+        "harmed": 1,
+        "lost_modal": 1,
+        "added_modal": 1,
+        "lost_other": 2,
+        "added_other": 1,
+    }
