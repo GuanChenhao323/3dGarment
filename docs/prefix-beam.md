@@ -136,3 +136,7 @@ for m in ("prefix","sum","mean"):
         print(m,label,*(groups[m,label,k] for k in ("n","equal","program_fixed","independent")))
 PY
 ```
+
+## Follow-up
+
+The [panel count experiments](panel-counts.md) bound what can be recovered by rewiring existing edges, then generate panel budgets and isolate the effect of supplying positions, opening attributes and closure pointers.
