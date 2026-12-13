@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from draw_port_stream import checked
 from draw_prefix_beam import render_choice
 from draw_signed_feed import readouts
 from mate_image_features import describe
+from PIL import Image
 from predict_pair_readout import heads
 from predict_part_aux import restore
 from predict_receiver import load as receivers
@@ -66,7 +68,33 @@ def folder(case):
     return ROOT / (case["family"] + "_150") / case["name"]
 
 
-def images(cases, state):
+def foreground_descriptor(raw):
+    """Fit smooth lighting per image without seeing any other example or label."""
+    with Image.open(io.BytesIO(raw)) as p:
+        rgb = Image.alpha_composite(
+            Image.new("RGBA", p.size, "white"), p.convert("RGBA")
+        ).convert("RGB")
+        pixels = np.asarray(
+            rgb.resize((192, 192), Image.Resampling.BOX), dtype=float
+        ).reshape(-1, 3)
+    x, y = np.mgrid[-1:1:192j, -1:1:192j]
+    basis = np.stack(
+        [(x**i * y**j).ravel() for i in range(4) for j in range(4 - i)], axis=1
+    )
+    mask = np.ones(len(pixels), bool)
+    for _ in range(6):
+        fit = basis @ np.linalg.lstsq(basis[mask], pixels[mask], rcond=None)[0]
+        delta = np.abs(pixels - fit).max(1)
+        mask = delta <= np.quantile(delta, 0.72)
+    pixels[delta <= 15] = 255
+    with io.BytesIO() as buf:
+        Image.fromarray(pixels.reshape(192, 192, 3).astype("uint8")).save(
+            buf, format="PNG"
+        )
+        return describe(buf.getvalue())
+
+
+def images(cases, state, foreground):
     data = []
     hashes = []
     for c in cases:
@@ -77,7 +105,7 @@ def images(cases, state):
             continue
         raw = f.read_bytes()
         hashes.append(hashlib.sha256(raw).hexdigest())
-        data.append(describe(raw))
+        data.append(foreground_descriptor(raw) if foreground else describe(raw))
     keep = [i for i, r in enumerate(data) if r is not None]
     x = torch.from_numpy(np.stack([data[i] for i in keep]))
     return hashes, keep, ((x - state["mean"]) / state["std"]).clamp(-5, 5)
@@ -146,6 +174,7 @@ def run(
     previous,
     out,
     first,
+    foreground=False,
 ):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -178,6 +207,7 @@ def run(
         {
             "code": digest(Path(__file__)),
             "cases": cases,
+            "foreground": foreground,
             "paired": cfg["paired"],
             "models": [
                 digest(d / "done.json")
@@ -218,7 +248,7 @@ def run(
             files[f] = pilot["files"][f]
         start = N
     for index in range(start, N if first else N * SAMPLE, N):
-        hashes, valid, img = images(cases[index : index + N], state)
+        hashes, valid, img = images(cases[index : index + N], state, foreground)
         pred = {}
         for j, beam in enumerate(search(searcher, img, 8)):
             pos = valid[j]
@@ -259,4 +289,5 @@ if __name__ == "__main__":
     ):
         ap.add_argument(k, type=Path)
     ap.add_argument("--first", action="store_true")
+    ap.add_argument("--foreground", action="store_true")
     run(**vars(ap.parse_args()))
