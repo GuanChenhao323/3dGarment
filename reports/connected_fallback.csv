@@ -1,0 +1,13 @@
+support,method,n,changed,valid,complete,verified,exact,t2,iou_ppm,f1_ppm
+drawn,native_plain,485,0,485,183,111,183,179,722890,734743
+drawn,native_serial,485,2,485,183,111,183,179,722427,736061
+drawn,native_connected,485,0,485,183,111,183,179,722890,734743
+drawn,order_plain,485,0,485,183,111,185,176,731010,743372
+drawn,order_serial,485,28,485,184,111,184,177,730444,749142
+drawn,order_connected,485,11,485,183,111,185,176,729970,744258
+rejected,native_plain,15,0,0,0,0,0,0,0,0
+rejected,native_serial,15,15,15,0,0,0,2,527567,351229
+rejected,native_connected,15,15,15,0,0,0,0,594716,342198
+rejected,order_plain,15,0,0,0,0,0,0,0,0
+rejected,order_serial,15,15,15,0,0,0,1,569342,334237
+rejected,order_connected,15,15,15,0,0,0,0,601934,364719
