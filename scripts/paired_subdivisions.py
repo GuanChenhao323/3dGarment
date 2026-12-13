@@ -223,11 +223,15 @@ def run(paired, draw, grade, out, first):
         }
         record_json(
             f,
-            {
-                **row,
-                "reference": [blocks, reduced[1], canonical],
-                "predicted": [other, segments[1] if valid else None],
-            },
+            json.loads(
+                json.dumps(
+                    {
+                        **row,
+                        "reference": [blocks, reduced[1], canonical],
+                        "predicted": [other, segments[1] if valid else None],
+                    }
+                )
+            ),
         )
         rows.append(row)
         files[f.name] = digest(f)
