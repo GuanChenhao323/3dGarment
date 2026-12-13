@@ -1,0 +1,9 @@
+support,scope,n,single,seen,upto0,upto1,upto2,upto3,upto4,one_side,multiple,beam,either
+total,exact,500,466,389,392,392,421,423,442,498,0,269,443
+unseen,exact,111,100,0,3,3,32,34,53,109,0,5,54
+unseen_output,exact,54,47,26,27,27,33,33,37,54,0,3,37
+both,exact,28,26,0,1,1,7,7,11,28,0,0,11
+total,runs,500,466,437,437,437,454,454,465,500,0,330,465
+unseen,runs,63,57,0,0,0,17,17,28,63,0,3,28
+unseen_output,runs,54,47,32,32,32,37,37,42,54,0,5,42
+both,runs,22,21,0,0,0,5,5,10,22,0,1,10

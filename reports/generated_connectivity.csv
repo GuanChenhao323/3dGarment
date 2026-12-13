@@ -1,0 +1,6 @@
+support,n,complete,rejected,too_many,too_few,selected_valid,selected_count,selected_degrees,selected_partners,selected_ordered,selected_runs,selected_exact,beam_valid,beam_count,beam_degrees,beam_partners,beam_ordered,beam_runs,beam_exact
+all,500,183,15,64,134,485,287,280,275,267,265,183,485,366,349,341,332,330,269
+unseen_target,111,4,11,22,61,100,17,12,10,7,7,2,100,38,29,27,23,23,5
+unseen_output,54,0,0,24,21,54,9,8,3,1,1,0,54,19,14,7,5,5,3
+both,28,0,0,11,13,28,4,3,1,1,1,0,28,5,3,1,1,1,0
+complete,183,183,0,0,0,183,183,183,183,180,178,131,183,183,183,183,180,178,157
