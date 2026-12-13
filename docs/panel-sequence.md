@@ -89,3 +89,5 @@ done
 ```
 
 The private files case_001.json through case_500.json follow the frozen development order. Only aggregates are distributed.
+
+The [panel supervision study](part-auxiliary.md) tests whether learning panel identities and sewn endpoint counts at panel starts improves autonomous generation and whole-design verification.
