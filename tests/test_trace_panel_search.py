@@ -19,8 +19,15 @@ def test_arbitrary_starts():
     assert survival(g, linear(other))["panel2"]
     for cut, expected in ((3, 0), (4, 1), (5, 2), (8, 3), (9, 4)):
         assert sum(survival(g, linear(other[:cut])).values()) == expected
+    # The first ring repeats every two edges, so the other pointer is
+    # equivalent under a half turn. A fifth free edge breaks this symmetry.
     other[5] = CLOSE
-    assert survival(g, linear(other))["edges2"] == 0
+    assert survival(g, linear(other))["panel2"] == 1
+    g[0]["q"] = 5
+    path = ordered(g, True)
+    assert survival(g, linear(path))["panel2"] == 1
+    path[4] = CLOSE
+    assert not survival(g, linear(path))["edges2"]
 
 
 def test_self_join_and_live_pointer():
