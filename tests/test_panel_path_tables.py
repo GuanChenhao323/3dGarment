@@ -81,3 +81,42 @@ class PanelPaths(unittest.TestCase):
                 self.assertEqual(r["oriented"], kernel[g, "hybrid_old", ""]["oriented"])
             if m == "hybrid":
                 self.assertEqual(r["exact"], kernel[g, "hybrid_old", ""]["exact"])
+
+    def test_breakdown(self):
+        d = table("kernel_order_drawings", 18)
+        for k, r in table("kernel_order_stages", 18).items():
+            self.assertEqual(r["oriented"], d[k]["oriented"])
+            self.assertEqual(r["exact"], d[k]["exact"])
+            self.assertEqual(
+                r["oriented"], r["gap_location"] + r["gap_count"] + r["exact"]
+            )
+            self.assertEqual(
+                r["oriented"],
+                sum(
+                    r[f]
+                    for f in (
+                        "partial",
+                        "directed_fail",
+                        "cut_fail",
+                        "rematch_fail",
+                        "checker_fail",
+                        "verified",
+                    )
+                ),
+            )
+            self.assertEqual(
+                d[k]["verified"], r["verified"] + r["verified_without_order"]
+            )
+            self.assertLessEqual(r["exact_partial"], min(r["exact"], r["partial"]))
+        from tests.test_completed_tables import rows
+
+        tests = rows("kernel_order_pairs")
+        self.assertEqual(len(tests), 96)
+        for r in tests:
+            a, b = [d[r["support"], r[m], ""] for m in ("method", "control")]
+            k = r["metric"]
+            self.assertEqual(r["higher"] + r["lower"] + r["tied"], r["n"])
+            if k.endswith("_ppm"):
+                self.assertLessEqual(abs(a[k] - b[k] - r["ppm"]), 1)
+            else:
+                self.assertEqual(a[k] - b[k], r["higher"] - r["lower"])
