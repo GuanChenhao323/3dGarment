@@ -1,0 +1,13 @@
+support,n,method,eligible,requested,lost,designs,raw_hits,reduced_step,rotation_bound,direction_bound,closure,pair,predicted,retained,witness,clean,strict
+total,500,independent,711,122,40,26,0,1,12,4,0,3,0,0,21,20,0
+total,500,absolute,711,127,43,29,0,1,13,5,0,1,1,0,23,23,1
+total,500,random,711,139,46,30,1,1,14,4,0,0,0,0,28,28,1
+total,500,within,711,130,39,26,0,2,10,6,0,0,1,0,22,21,1
+seen,389,independent,542,89,27,18,0,1,8,2,0,3,0,0,14,13,0
+seen,389,absolute,542,94,28,21,0,1,7,4,0,1,0,0,16,16,1
+seen,389,random,542,104,31,20,0,0,10,3,0,0,0,0,18,18,0
+seen,389,within,542,97,25,16,0,1,5,5,0,0,1,0,14,13,0
+unseen,111,independent,169,33,13,8,0,0,4,2,0,0,0,0,7,7,0
+unseen,111,absolute,169,33,15,8,0,0,6,1,0,0,1,0,7,7,0
+unseen,111,random,169,35,15,10,1,1,4,1,0,0,0,0,10,10,1
+unseen,111,within,169,33,14,10,0,1,5,1,0,0,0,0,8,8,1
