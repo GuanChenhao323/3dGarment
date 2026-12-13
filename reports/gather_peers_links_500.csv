@@ -1,0 +1,7 @@
+n,subset,method,pairs,same,auc_ppm
+500,all,learned,2093,1253,990277
+500,all,permuted,2093,1253,647995
+500,all,point_gap,2093,1253,823092
+500,three,learned,2045,1222,990437
+500,three,permuted,2045,1222,640393
+500,three,point_gap,2045,1222,824175

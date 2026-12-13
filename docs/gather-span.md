@@ -274,3 +274,5 @@ print(out)
 print(both)
 PY
 ```
+
+The [within-design exchange and tolerance study](gather-peers.md) follows up on joint prediction and choice of a solution for the two witnesses.

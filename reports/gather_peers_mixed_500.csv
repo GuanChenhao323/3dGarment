@@ -1,0 +1,10 @@
+support,n,method,pairs,designs,pooled_ppm,mixed,macro_ppm
+total,500,learned,2093,196,990277,72,998216
+total,500,permuted,2093,196,647995,72,540999
+total,500,point_gap,2093,196,823092,72,821413
+seen,389,learned,1601,158,998077,53,997642
+seen,389,permuted,1601,158,669695,53,551440
+seen,389,point_gap,1601,158,830772,53,810566
+unseen,111,learned,492,38,969057,19,999818
+unseen,111,permuted,492,38,596255,19,511873
+unseen,111,point_gap,492,38,814021,19,851672
