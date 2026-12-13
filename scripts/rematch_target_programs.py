@@ -13,7 +13,7 @@ from score_coupled_images import cohort
 from score_rule_recovery import expected, score
 from score_stitch_program import parse_output, reference
 from seam_fragments import signature
-from solve_local_seam_graph import residual
+from solve_local_seam_graph import residual, solve_local
 from stitch_topology import contour_key, structure
 
 from sewable.gen.stitch_program import compact
@@ -45,15 +45,12 @@ def measure(item, ref, text):
         if not r["complete"] or r["matched"] != len(ops) or r["status"] != "ok":
             raise ValueError("Incomplete source")
         pat = a["pattern"]
-        key = compact(pat)
+        # Exported vertices are rounded. Recover the actual solver precision.
+        q = solve_local(p, a["operations"]) if a["operations"] else p
+        if compact(q.to_json()) != compact(pat):
+            raise ValueError("Changed original projection")
+        key = tuple((name, z.vertices.tobytes()) for name, z in q.panels.items())
         if key not in cache:
-            q = p.copy()
-            for name, z in pat["panels"].items():
-                panel = q.panels[name]
-                panel.vertices[:] = z["vertices"]
-                panel.sync_edges()
-            if compact(q.to_json()) != key:
-                raise ValueError("Cannot reproduce original solved vertices")
             post, proof = audit(q, gt, truth, initial)
             over = sum(int(residual(q, t) > 3) for t in ops)
             cache[key] = post, proof, over
