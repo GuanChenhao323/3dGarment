@@ -59,3 +59,17 @@ def test_both_rejections_stay_in_denominator():
         },
     )
     assert all(r["stats"][m]["generation_rejected"] for m in mod.ALL)
+
+
+def test_false_positive_can_keep_policy_specific_amount():
+    a, b = ["a", 0], ["b", 1]
+    truth = [["seam_equal", a, b]]
+    left, right = [["gather", 0, 1.1]], [["gather", 0, 2.0]]
+    mod.same_roles([left, right])
+    assert mod.correct_amount([["gather", a, b, 1.1]], truth) != mod.correct_amount(
+        [["gather", a, b, 2.0]], truth
+    )
+    with pytest.raises(ValueError):
+        mod.same_roles([left, [["gather", 1, 1.1]]])
+    with pytest.raises(ValueError):
+        mod.same_roles([left, [0]])

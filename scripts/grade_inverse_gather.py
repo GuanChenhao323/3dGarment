@@ -91,6 +91,14 @@ def relax(p, truth, ops):
     return result, proof
 
 
+def same_roles(lists):
+    # A wrong-side or false gather keeps its policy-specific magnitude even after
+    # correcting all true donors. The resulting feasibility can therefore change.
+    identities = {tuple(tuple(c[:2]) if c else () for c in codes) for codes in lists}
+    if len(identities) != 1:
+        raise ValueError("Changed side or type")
+
+
 def case(ref, base, old, src):
     entry = base["independent"]
     d = entry["drawing"]
@@ -176,9 +184,11 @@ def case(ref, base, old, src):
                 or baseline["feasible"] != diag[m]["joint"]
             ):
                 raise ValueError("Local replay mismatch")
-    for k in ("eligible", "corrected"):
-        if len({diag[m][k] for m in ALL[1:]}) != 1:
-            raise ValueError("Changed side or type")
+    if len({diag[m]["eligible"] for m in ALL[1:]}) != 1:
+        raise ValueError("Changed eligible donors")
+    same_roles(
+        [base["rules"][m] for m in OLD[1:]] + [src["rules"][m] for m in POLICIES]
+    )
     return result
 
 
