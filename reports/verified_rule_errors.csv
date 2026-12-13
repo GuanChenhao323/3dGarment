@@ -1,0 +1,9 @@
+method,verified,seam_equal_n,seam_equal_bad,ease_n,ease_bad,gather_n,gather_bad,all_correct,ease_only,others
+equal,92,1245,0,216,216,0,0,36,56,0
+threshold,27,196,0,30,30,2,0,12,15,0
+measured,106,1476,0,236,236,42,0,51,55,0
+coupled,110,1584,0,244,244,50,0,54,56,0
+backoff,108,1570,0,240,240,50,0,54,54,0
+local,113,1614,0,254,254,46,0,52,61,0
+separate_fixed,110,1602,0,246,246,48,0,53,57,0
+separate,111,1630,0,246,246,50,0,54,57,0

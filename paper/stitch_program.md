@@ -72,6 +72,12 @@ We [submitted the 500 development targets](../docs/paired-validation.md) to the 
 
 The uniform 3 mm solver tolerance left 19 independently failing ease seams inside that tolerance. In an exploratory extra step, we targeted 1 mm for directed ease while keeping cumulative motion within the original budget. This raised the corresponding three counts to 462, 394 and 389. Mean IoU declined from .997189 to .997137. We keep the original solver for the paired image comparison. This target replay measures the effect of executing known relations. It cannot establish that a model learns them.
 
+### Do the instructions themselves survive?
+
+A geometrically valid realization of an ease seam may have equal edge lengths. A declaration also has to say which side can grow and by how much. Our [instruction audit](../docs/rule-recovery.md) compares type, donor and allowance at an independent receiver length. On exact validation geometry, a simple length heuristic recovers 12,971 of 14,266 instructions within 3 mm, yet only 172 of 500 entire programs. These measurements motivate including a geometry-based estimate of intent alongside equality.
+
+On free vector drafts we fix the same initial correspondence across methods. Only 1,104 of 2,592 target gathers have a matching address. Separate recognizes 892 of those, gets 874 donors right and requests the right amount within tolerance on 252. The layout lookup reaches 138. On each method's own correspondence, both recover all instructions and pass geometric verification on 54 of 500 designs. Among Separate's 111 verified designs, all 57 that fail full instruction recovery are missing ease declarations. The vector head collapses ease into equality. We distinguish this representation limit from the ability of the joint 8B decoder to express all three relation types.
+
 ### Constraining generated references in the 8B pilot
 
 We [replayed eight validation images](../docs/stitch-prefix-pilot.md) with the original 8B adapters after 16 updates on 128 training examples. A prefix recognizer restricts the next token using the panels and unused edge addresses already generated. It has no access to the target shape or seam count. The number of parseable drawings rose from two to eight for geometry and from two to five for the joint model. Two joint responses reached the token limit inside a vertex list. Another exhausted its edges after four of ten proposed stitches.

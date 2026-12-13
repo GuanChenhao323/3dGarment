@@ -1,0 +1,16 @@
+source,arm,method,subset,n,target,pred,match,kind,side,exact,one,three,longer,complete,full_side,full_rule,full_exact
+target,program,equal,all,500,14266,14266,14266,10585,10585,10585,10585,10585,10585,500,67,67,67
+target,program,equal,seam_equal,500,10585,14266,10585,10585,10585,10585,10585,10585,10585,,,,
+target,program,equal,ease,500,1089,0,1089,0,0,0,0,0,0,,,,
+target,program,equal,gather,500,2592,0,2592,0,0,0,0,0,0,,,,
+target,program,equal,other_gather,500,2463,0,2463,0,0,0,0,0,0,,,,
+target,program,measured,all,500,14266,14266,14266,13179,13133,10105,12641,12971,12949,500,181,172,29
+target,program,measured,seam_equal,500,10585,9858,10585,9747,9747,9747,9747,9747,9747,,,,
+target,program,measured,ease,500,1089,1832,1089,957,935,108,840,928,918,,,,
+target,program,measured,gather,500,2592,2576,2592,2475,2451,250,2054,2296,2284,,,,
+target,program,measured,other_gather,500,2463,2563,2463,2408,2384,242,1987,2229,2217,,,,
+target,program,embedded,all,500,14266,14266,14266,14266,14266,14266,14266,14266,14266,500,500,500,500
+target,program,embedded,seam_equal,500,10585,10585,10585,10585,10585,10585,10585,10585,10585,,,,
+target,program,embedded,ease,500,1089,1089,1089,1089,1089,1089,1089,1089,1089,,,,
+target,program,embedded,gather,500,2592,2592,2592,2592,2592,2592,2592,2592,2592,,,,
+target,program,embedded,other_gather,500,2463,2463,2463,2463,2463,2463,2463,2463,2463,,,,
