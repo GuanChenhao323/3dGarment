@@ -1,0 +1,12 @@
+support,n,method,subset,matched,draft,realized,actual,bad_modal,bad_started_modal,min_bad_nm,max_bad_nm,draft_new,realized_new,draft_gone,realized_gone
+total,500,base,all,879,603,604,604,1,0,3080192,192264008,2,0,1,0
+total,500,base,modal,119,1,1,1,1,0,29853271,29853271,0,0,0,0
+total,500,base,other,760,602,603,603,0,0,3080192,192264008,2,0,1,0
+total,500,individual,all,879,624,640,640,13,12,3000945,210102022,16,0,0,0
+total,500,individual,modal,119,1,13,13,13,12,3000945,20498422,12,0,0,0
+total,500,individual,other,760,623,627,627,0,0,3022382,210102022,4,0,0,0
+total,500,individual,loss,10,0,5,5,5,5,3000945,3098686,5,0,0,0
+total,500,shared,all,879,620,636,636,6,5,3000551,192243651,16,0,0,0
+total,500,shared,modal,119,1,6,6,6,5,3000945,20498422,5,0,0,0
+total,500,shared,other,760,619,630,630,0,0,3000551,192243651,11,0,0,0
+total,500,shared,loss,8,0,4,4,4,4,3000945,3098686,4,0,0,0

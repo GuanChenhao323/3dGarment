@@ -149,3 +149,21 @@ class Declarations(unittest.TestCase):
                 self.assertLessEqual(abs(x["ppm"] - change), 1)
             else:
                 self.assertEqual(round(1e6 * change / x["n"]), x["ppm"])
+
+    def test_motion(self):
+        scores = keyed("feed_interval_500", "support", "subset", "method")
+        links = keyed("feed_interval_motion", "method", "subset")
+        for (m, s), r in links.items():
+            for a, b in (("draft", "realized"), ("realized", "actual")):
+                self.assertEqual(r[a] + r[a + "_new"] - r[a + "_gone"], r[b])
+            if s == "all":
+                self.assertEqual(
+                    r["matched"] - r["actual"], scores["total", "all", m]["useful"]
+                )
+                for k in ("matched", "actual", "draft", "realized"):
+                    self.assertEqual(r[k], links[m, "modal"][k] + links[m, "other"][k])
+            if s == "other":
+                self.assertEqual(
+                    r["matched"] - r["actual"],
+                    scores["total", "all", m]["nonmodal_hit"],
+                )
