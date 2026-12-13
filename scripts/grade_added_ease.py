@@ -121,7 +121,7 @@ def grade(ref, records):
                     },
                     sg["exact"]["plain"],
                 )
-                if tr["initial"] != traces[m]:
+                if json.loads(compact(tr["initial"])) != traces[m]:
                     raise ValueError("Changed pre-solve correspondence")
                 cache[key] = (raw["program"], m)
                 proof[m] = tr
