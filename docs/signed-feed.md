@@ -83,3 +83,26 @@ for flag in --first ""; do
 done
 python -B -m pytest -q -p no:cacheprovider tests/test_intervene_signed_ratios.py
 ```
+
+## How much does the conditional amount depend on the image?
+
+We ran the same frozen Separate head for each generated Plain sequence with the actual image and eight fixed training images drawn without replacement (NumPy seed 1212). For each edge pair and each possible donor we saved the conditional distribution over 129 fractions before looking at references. Image uses its own probabilities p. Mixture averages the eight substituted distributions to give q. Sharp normalizes p to the power 1.5. Contrast normalizes p to the power 1.5 divided by the square root of q. The contrast is inspired by [visual contrastive decoding](https://openaccess.thecvf.com/content/CVPR2024/papers/Leng_Mitigating_Object_Hallucinations_in_Large_Vision-Language_Models_through_Visual_Contrastive_CVPR_2024_paper.pdf). Here the contrast is between conditional amounts on the same generated actions. The substituted images need not depict the generated topology. The path itself still encodes evidence from the original image.
+
+For each matched gather let D be the predicted donor arc length before rescaling or closure. We count a hit when D times absolute inverse-ratio error is at most 3 mm. We use the conditional median in all arms. The all and nonmodal rows in the [probe table](../reports/feed_image_probe.csv) use the reference donor even when predicted roles differ. The directed row below requires the predicted donor and reference to agree. We count only the eligible, matched subset on each design. This does not certify a whole garment.
+
+| Distribution | Directed nonmodal hits / 756 | Mean error (mm) | All eligible requests hit / 181 | All requests hit on 43 failures |
+|---|---:|---:|---:|---:|
+| Image | 143 | 18.570 | 5 | 0 |
+| Mixture | 83 | 32.336 | 3 | 0 |
+| Sharp | 146 | 19.074 | 9 | 0 |
+| Contrast | 136 | 19.456 | 7 | 0 |
+
+Weighting each contributing design equally, Image gained 6.25 percentage points over Mixture in hit rate (95% paired interval 2.37 to 10.23). Contrast changed this rate by −0.57 points relative to Image (−3.92 to 2.72). The [paired table](../reports/feed_image_pairs.csv) uses 10,000 bootstrap draws per comparison. It reports differences scaled by a million, including errors in millimetres and negative log likelihood under linear interpolation of adjacent log probabilities. These intervals condition on the same eight substitutes and the original selected paths. We found evidence of image dependence and no reason to deploy this contrast.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/probe_feed_images.py "${args[@]}" "$F/full" "$P" "$F/draw" "$F/probe" $flag
+done
+"${py[@]}" scripts/score_feed_images.py "$F/probe" "$F/draw" "$F/grade" "$H/grade" "$H/draw" "$F/probe_score"
+python -B -m unittest tests.test_feed_image_tables
+```
