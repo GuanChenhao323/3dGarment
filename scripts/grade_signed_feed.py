@@ -173,10 +173,17 @@ def worker(task):
     return f.name, digest(f), row
 
 
-def report(rows):
+def report(rows, first=False):
     totals = []
     tests = []
-    groups = [("plain", tag, g) for tag, g in cohorts(rows)]
+    # The pilot also includes the first eight Open cases, with nonconsecutive ranks.
+    if not first and len(rows) != 500:
+        raise ValueError("Incomplete validation")
+    groups = (
+        [("plain", "pilot", rows)]
+        if first
+        else [("plain", tag, g) for tag, g in cohorts(rows)]
+    )
     h = [r for r in rows if "open" in r["scores"]]
     if h:
         groups.append(("open", "unseen_other", h))
@@ -313,7 +320,13 @@ def run(paired, refs, draw, paths, base, hard, out, first, workers):
             sealed[k] = v
             if len(rows) % 25 == 0:
                 print(len(rows), flush=True)
-    finish(out, part, sealed, report(rows))
+    if first:
+        expected = sorted(
+            set(range(1, 9)) | {int(k[5:8]) for k in sorted(meta[0]["hard"])[:8]}
+        )
+        if [r["rank"] for r in rows] != expected:
+            raise ValueError("Wrong pilot")
+    finish(out, part, sealed, report(rows, first))
 
 
 if __name__ == "__main__":
