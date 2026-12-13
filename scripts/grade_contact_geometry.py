@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from direct_gather_mode import finish
@@ -121,7 +122,32 @@ def tables(rows):
     return {"scores.csv": table, "moves.csv": moves}
 
 
-def run(paired, refs, full, draw, out, first):
+def assess_case(job):
+    i, info, acts, ref, stamp, drawing_hash = job
+    truth = reference(ref)
+    target = contour_key(*structure(json.loads(ref["geometry_text"])))
+    scores = {}
+    proofs = {}
+    for m in SOURCES:
+        owner = info["owners"][m]
+        if acts[owner] != acts[m]:
+            raise ValueError("Wrong owner")
+        if owner == m:
+            exact = int(acts[m] is not None and contour_key(*shape(acts[m])) == target)
+            scores[m], proofs[m] = grade(info["entries"][m], ref, target, truth, exact)
+        else:
+            scores[m] = scores[owner]
+    return {
+        "rank": i,
+        "source": stamp,
+        "design": ref["design_id"],
+        "input": drawing_hash,
+        "scores": scores,
+        "proofs": proofs,
+    }
+
+
+def run(paired, refs, full, draw, out, first, workers):
     part = "first" if first else "all"
     meta = read(draw / "protocol.json")
     src = read(draw / part / "done.json")
@@ -166,6 +192,7 @@ def run(paired, refs, full, draw, out, first):
         pilot = read(out / "first/done.json")
         if pilot["source"] != stamp:
             raise ValueError("Pilot missing")
+    jobs = []
     saved = {}
     rows = []
     for i in range(1, 1 + (8 if first else SIZE)):
@@ -180,38 +207,19 @@ def run(paired, refs, full, draw, out, first):
         else:
             acts = candidates(read(full / old))
             ref = cases[i - 1]
-            truth = reference(ref)
-            target = contour_key(*structure(json.loads(ref["geometry_text"])))
-            scores = {}
-            proofs = {}
-            for m in SOURCES:
-                owner = info["owners"][m]
-                if acts[owner] != acts[m]:
-                    raise ValueError("Wrong owner")
-                if owner == m:
-                    exact = int(
-                        acts[m] is not None and contour_key(*shape(acts[m])) == target
-                    )
-                    scores[m], proofs[m] = grade(
-                        info["entries"][m], ref, target, truth, exact
-                    )
-                else:
-                    scores[m] = scores[owner]
-            record_json(
-                dest,
-                json.loads(
-                    compact(
-                        {
-                            "rank": i,
-                            "source": stamp,
-                            "design": ref["design_id"],
-                            "input": src["files"][name],
-                            "scores": scores,
-                            "proofs": proofs,
-                        }
-                    )
-                ),
-            )
+            jobs.append((i, info, acts, ref, stamp, src["files"][name]))
+    if not 1 <= workers <= 4:
+        raise ValueError("Use at most four local graders")
+    # Only the parent reads private cached inputs. Workers receive an individual drawing and reference.
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for count, row in enumerate(pool.map(assess_case, jobs), 1):
+            dest = out / f"case_{row['rank']:03d}.json"
+            record_json(dest, json.loads(compact(row)))
+            if count % 4 == 0:
+                print("graded", count, flush=True)
+    for i in range(1, 1 + (8 if first else SIZE)):
+        name = f"case_{i:03d}.json"
+        dest = out / name
         row = read(dest)
         if (
             row["input"] != src["files"][name]
@@ -232,4 +240,5 @@ if __name__ == "__main__":
     for k in ("paired", "refs", "full", "draw", "out"):
         ap.add_argument(k, type=Path)
     ap.add_argument("--first", action="store_true")
+    ap.add_argument("--workers", type=int, default=1)
     run(**vars(ap.parse_args()))
