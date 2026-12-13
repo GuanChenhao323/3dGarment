@@ -189,3 +189,7 @@ for m in ("plain", "both"):
                                   for key in sorted(bins) if key[:3] == (m, group, k)})
 PY
 ```
+
+## Follow-up
+
+The [declaration replay and beam audit](plain-limits.md) tests the proposed counterfactuals and checks the frozen candidate lists for unseen designs.

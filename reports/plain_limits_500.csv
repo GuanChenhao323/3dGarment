@@ -1,0 +1,9 @@
+support,n,subset,cases,reuse,rejected,unmatched,chord,direction,joint,residual,cut,rematch,t2_fail,verified,complete,reference,cut_witness,independent,amount,gather,declared,joint_independent,joint_amount,joint_gather,joint_declared,blocked_gather,blocked_mixed,blocked_ordinary
+total,500,all,500,221,15,308,42,2,4,5,1,0,0,123,177,129,126,106,116,122,123,104,118,125,129,36,2,6
+total,500,other,303,106,13,228,36,2,3,5,1,0,0,15,62,21,18,0,10,15,15,1,15,21,21,36,2,0
+total,500,complete_other,62,34,0,0,36,2,3,5,1,0,0,15,62,21,18,0,10,15,15,1,15,21,21,36,2,0
+seen,389,all,389,200,4,211,42,2,4,5,1,0,0,120,174,126,123,103,113,119,120,101,115,122,126,36,2,6
+seen,389,other,210,88,3,145,36,2,3,5,1,0,0,15,62,21,18,0,10,15,15,1,15,21,21,36,2,0
+seen,389,complete_other,62,34,0,0,36,2,3,5,1,0,0,15,62,21,18,0,10,15,15,1,15,21,21,36,2,0
+unseen,111,all,111,21,11,97,0,0,0,0,0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0
+unseen,111,other,93,18,10,83,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
