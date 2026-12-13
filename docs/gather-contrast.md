@@ -65,3 +65,5 @@ for part in small full; do
   done
 done
 ```
+
+The [follow-up projection and feasibility study](seam-trade.md) traces lost requests, tests two blind solver objectives and bounds the whole-design benefit of protecting predicted hits.
