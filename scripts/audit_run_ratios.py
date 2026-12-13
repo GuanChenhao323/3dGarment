@@ -1,6 +1,7 @@
 """Measure the limits of shared multipliers on consecutive seam runs in references."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -144,7 +145,9 @@ def run(paired, refs, archive, out, first):
             "values": z,
             **{k: prev[k] for k in ("unseen", "population", "novel")},
         }
-        record_json(out / f, {**row, "proof": details})
+        record_json(
+            out / f, json.loads(json.dumps({**row, "proof": details}, allow_nan=False))
+        )
         rows.append(row)
         hashes[f] = digest(out / f)
     if len(rows) != (8 if first else 500):
