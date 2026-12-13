@@ -117,3 +117,5 @@ The released tables correspond to `$P/grade/all`, `$S/grade/all_comparison` and 
 PYTHONPATH=scripts python -B -m unittest discover -s tests -p test_design_pool_tables.py
 python -B scripts/plot_design_pool.py
 ```
+
+The [follow-up experiment](incident-rules.md) separates instruction conflicts on the original outlines and tests the same neighborhood predictor on supplied and autonomous actions.
