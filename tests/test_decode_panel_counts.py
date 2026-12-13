@@ -1,3 +1,5 @@
+import json
+
 import pytest
 import torch
 from anonymous_model import Anonymous
@@ -24,4 +26,5 @@ def test_decode_preserves_mixed_panel_plans():
     plans = [[(0, 0, 4), (1, 1, 2)], None, [(2, 0, 1), (0, 2, 1)]]
     inputs = torch.zeros(3, 2)
     rows = decode(net, inputs, plans)
+    assert rows == json.loads(json.dumps(rows))
     assert [extract(r["actions"]) if r["actions"] else None for r in rows] == plans

@@ -70,7 +70,9 @@ def decode(net, x, plans):
     for a, p, k in zip(actions, plans, forced, strict=True):
         if a is not None and extract(a) != list(map(tuple, p)):
             raise ValueError("Changed counts")
-        outputs.append({"plan": p, "actions": a, "forced": k})
+        outputs.append(
+            {"plan": list(map(list, p)) if p else None, "actions": a, "forced": k}
+        )
     return outputs
 
 
