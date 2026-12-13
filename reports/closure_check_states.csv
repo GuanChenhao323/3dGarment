@@ -1,0 +1,13 @@
+support,method,n,rejected,no_match,pass,default,reference,both
+all,ee,500,15,5,242,3,226,9
+all,es,500,15,5,179,79,99,123
+all,se,500,15,4,150,64,137,130
+all,ss,500,15,4,179,68,101,133
+all,ed,500,15,5,293,3,173,11
+all,sd,500,15,4,219,96,66,100
+unseen,ee,111,11,1,51,1,44,3
+unseen,es,111,11,1,13,34,5,47
+unseen,se,111,11,1,13,25,9,52
+unseen,ss,111,11,1,13,28,7,51
+unseen,ed,111,11,1,56,1,38,4
+unseen,sd,111,11,1,15,38,7,39

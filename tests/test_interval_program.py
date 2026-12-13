@@ -31,7 +31,7 @@ def test_boundary_separates_ease_and_gather():
 
 
 def test_side_order_and_gradients():
-    with torch.random.fork_rng():
+    with torch.random.fork_rng(devices=[]):
         torch.manual_seed(2)
         a = Program()
         x = torch.randn(5, 2, 392)
