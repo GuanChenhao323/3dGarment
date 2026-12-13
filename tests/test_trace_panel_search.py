@@ -17,7 +17,7 @@ def test_arbitrary_starts():
     assert canonical == [OPEN, FREE, OPEN, NEXT, CLOSE + 1, FREE, CLOSE, FREE, END]
     other = [FREE, OPEN + 2, FREE, OPEN + 3, NEXT, CLOSE + 1, CLOSE, FREE, END]
     assert survival(g, linear(other))["panel2"]
-    for cut, expected in ((3, 1), (4, 2), (8, 3), (9, 4)):
+    for cut, expected in ((3, 0), (4, 1), (5, 2), (8, 3), (9, 4)):
         assert sum(survival(g, linear(other[:cut])).values()) == expected
     other[5] = CLOSE
     assert survival(g, linear(other))["edges2"] == 0
