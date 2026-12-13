@@ -140,7 +140,7 @@ def run(
         base = checked(old, files, i)
         use, plan = paths(item)
 
-        def draw(tokens):
+        def draw(tokens, i=i):
             return render_choice(
                 net,
                 x[i - 1 : i],
