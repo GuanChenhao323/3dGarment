@@ -111,3 +111,5 @@ done
 We corrected a collision between the protocol digest and the source geometry field in the original factorial archive. Recomputing with separate fields gave identical per-design diagnostics and byte-identical CSVs for the first eight and all 111 designs. The blind grade started at 3a936e5c, before the serialization repair in 4888e4f6. Its imported interval and type checks did not change. The source replay uses the corrected archive.
 
 The six published CSVs are aggregates. Run `python -B -m unittest discover -s tests -p test_incident_tables.py` from the repository root to verify their accounting. Per-design instructions, source geometry and model files stay on the server.
+
+The [matched length experiment](closed-lengths.md) trains through the vertex update and checks whether agreement in the target lengths survives in the generated curves.

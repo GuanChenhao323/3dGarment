@@ -1,0 +1,13 @@
+support,n,subset,cases,method,policy,single_20,feasible,joint,over,t1_fail,shift_um,gain,loss,tie
+unseen,111,all,111,free,trained,18,15,7,3099,39,1110000,0,0,111
+unseen,111,all,111,free,predicted,18,11,7,1936,40,1067500,1,5,105
+unseen,111,all,111,free,declared,18,16,7,1621,41,1061250,5,4,102
+unseen,111,all,111,linked,trained,18,14,8,2735,41,1110000,0,0,111
+unseen,111,all,111,linked,predicted,18,10,7,1902,44,1067500,1,5,105
+unseen,111,all,111,linked,declared,18,16,7,1649,45,1065000,6,4,101
+unseen,111,other,93,free,trained,9,5,0,2744,37,930000,0,0,93
+unseen,111,other,93,free,predicted,9,4,0,1778,38,892500,1,2,90
+unseen,111,other,93,free,declared,9,7,0,1503,39,881250,4,2,87
+unseen,111,other,93,linked,trained,8,5,0,2439,39,930000,0,0,93
+unseen,111,other,93,linked,predicted,8,2,0,1768,41,887500,1,4,88
+unseen,111,other,93,linked,declared,8,7,0,1506,42,890000,5,3,85

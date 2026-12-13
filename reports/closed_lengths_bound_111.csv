@@ -1,0 +1,7 @@
+support,n,subset,cases,method,seams,straight,pred_feasible,oracle_feasible,cases_10,cases_20,cases_30,cases_40,seams_10,seams_20,seams_30,seams_40,gather,seam_equal,ease
+unseen,111,all,111,free,4716,3454,15,10,85,46,22,16,404,139,53,29,82,48,9
+unseen,111,all,111,linked,4716,3454,14,10,91,44,23,18,426,137,56,37,83,44,10
+unseen,111,other,93,free,4046,2960,5,4,75,44,22,16,375,135,53,29,82,44,9
+unseen,111,other,93,linked,4046,2960,5,4,80,42,22,18,396,132,55,37,83,39,10
+unseen,111,source_ok,104,free,4344,3208,15,10,79,40,19,13,367,122,43,24,67,46,9
+unseen,111,source_ok,104,linked,4344,3208,14,10,84,38,20,15,376,115,44,28,66,40,9
