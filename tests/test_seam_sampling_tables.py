@@ -35,3 +35,22 @@ def test_edits():
         assert (
             trials[sub, m, "program"]["added"] == trials[sub, m, "curvature"]["added"]
         )
+
+
+def test_sampling_attribution():
+    t = table("seam_sampling", 18)
+    for r in rows("seam_sampling_roles"):
+        tag = r["support"]
+        z = t[tag, "program", ""]
+        old = t[tag, "standard", ""]
+        assert (
+            r["program_plain"] + r["program_gather"] == r["program_added"] == z["added"]
+        )
+        assert r["program_new"] == z["new"] and r["program_retained"] == z["retained"]
+        assert (
+            r["saved_equal"] + r["saved_ease"] + r["saved_gather"] - r["program_lost"]
+            == old["new"] - z["new"]
+        )
+        assert r["equal_wins"] + r["program_wins"] <= r["valid"] - r["same"]
+        if r["equal_wins"] + r["program_wins"] == 0:
+            assert r["equal_new"] == r["program_new"]

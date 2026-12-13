@@ -1049,3 +1049,13 @@ Only 62 of 303 designs requiring a nonmodal gather had complete initial matching
 ### Downstream failure analysis
 
 For the [first additional pass from each of three generated layouts](../docs/gain-assembly.md), Separate and a 5% increase in the first predicted gather retained every independent length tolerance through DXF readback. At 25 mm meshing, two of three layouts acquired errors on other joins. All twelve 240-frame cotton XPBD runs, including the three reference controls, finished without convergence. Nonadjacent intersections appeared by frame 40. The selected two-dimensional gains do not establish successful draping.
+
+### Joint feasibility of generated and reference instructions
+
+We [varied the allocation of material](../docs/preclosure-allocation.md) between the two sides before closing the outline, keeping the image-generated action sequence, vectors, donor identity and requested ratio fixed. A least squares update penalizing motion through closure reduced average final vertex RMS movement by 0.211 mm (paired 95% interval 0.155 to 0.281). All four allocations verified the same 111 of 500 designs. These arms allow additional motion before the bounded projection. In the 62 complete nonmodal drawings on fixed initial correspondences, preserving the receiving edge target allowed all 62 predicted programs to be realized within 10 mm. Independent reference constraints were feasible in 27, but only three admitted both sets of constraints on a single drawing. Thus 24 drawings admit each set individually yet fail their conjunction in this deformation family.
+
+![Feasible predicted and reference constraints](allocation_capacity.svg)
+
+### Preserving tolerances during discretization
+
+On the common-start outputs, [directing additional paired boundary samples](../docs/seam-sampling.md) to seams at risk of exceeding the predicted tolerance reduced new independent errors from 151 to 68 relative to a chord-loss control with the same number of boundary segments. Among 83 previously verified patterns, 80 retained their reference tolerances and a valid mesh versus 67 under the control. A post-hoc equality-only policy also retained 80 and matched the number of new errors on every input, indicating that the benefit here can be recovered from ordinary equal-length tests on the solved geometry. We have not verified a dynamic benefit.

@@ -1,0 +1,7 @@
+support,n,valid,verified,same,program_added,program_plain,program_gather,saved_equal,saved_ease,saved_gather,saved_by_gather,program_lost,program_new,program_retained,equal_added,equal_new,equal_retained,equal_issues,equal_bad,equal_skinny,equal_wins,program_wins
+total,500,485,83,475,4418,4394,24,88,8,0,0,0,68,80,4406,68,80,31,1766,59,0,0
+seen,389,385,83,378,3172,3154,18,74,7,0,0,0,55,80,3160,55,80,20,1244,35,0,0
+unseen,111,100,0,97,1246,1240,6,14,1,0,0,0,13,0,1246,13,0,11,522,24,0,0
+new_order,62,54,0,53,892,888,4,11,1,0,0,0,10,0,888,10,0,8,287,11,0,0
+other,303,290,0,280,3320,3296,24,47,5,0,0,0,55,0,3308,55,0,27,1550,54,0,0
+unseen_other,93,83,0,80,1152,1146,6,11,0,0,0,0,12,0,1152,12,0,10,457,24,0,0
