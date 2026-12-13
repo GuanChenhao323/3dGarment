@@ -64,7 +64,7 @@ def select(scores):
     )
 
 
-def process(ctx, i, tokens, ref, original, anchor, v, exact):
+def process(ctx, i, tokens, ref, original, anchor, v, exact, historical):
     net, x, cls, vec = ctx
     old = original["drawing"]
     rules = original["rules"]
@@ -80,7 +80,8 @@ def process(ctx, i, tokens, ref, original, anchor, v, exact):
     if prior["drawing"] != old:
         raise ValueError("Prediction changed")
     base = pattern(old)
-    bad0 = None
+    # Replay the archived deltas against Prior, then reset the comparison to Separate.
+    _, bad0 = anchored(historical, anchor, None)
     results = {}
     for arm in ARMS:
         codes = {"predicted": rules, "grid": grid}.get(arm, oracle)
@@ -107,6 +108,8 @@ def process(ctx, i, tokens, ref, original, anchor, v, exact):
             entry != original or any(v[k] != j for k, j in {**s, **z}.items())
         ):
             raise ValueError("Failed baseline replay")
+        if arm == "predicted":
+            z.update(pinned_fix=0, pinned_harm=0)
         p = pattern(d)
         q = restore(p, **ev["step"])
         start = movement(base, p)
@@ -295,7 +298,15 @@ def run(
         original = block["entries"][block["owners"]["separate"]]
         anchor = b["proof"]["late"]["initial"]
         results = process(
-            ctx, i, selected(p["plain"]), ref[i - 1], original, anchor, v, exact
+            ctx,
+            i,
+            selected(p["plain"]),
+            ref[i - 1],
+            original,
+            anchor,
+            v,
+            exact,
+            block["entries"]["prior"],
         )
         record_json(
             path,
