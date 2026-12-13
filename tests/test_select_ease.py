@@ -14,3 +14,10 @@ def test_independent_factors():
         transform(codes, score[:-1], True, 1)
     with pytest.raises(ValueError):
         transform(codes, [0.6, 0.3, 0.1, float("nan")], True, 1)
+
+
+def test_non_target_regression():
+    from protect_selected_ease import crossed
+
+    ops = [["seam_equal"], ["gather"], ["ease"], ["seam_equal"], ["gather"]]
+    assert crossed(ops, [3.0, 2.0, 1.0, 3.1, 1.0], [3.01, 4.0, 4.0, 5.0, 3.0]) == [0, 1]
