@@ -1,0 +1,13 @@
+support,n,designs,eligible,method,requested,mae_um,raw,solved,both,fixed,lost
+total,500,178,711,independent,122,19728,67,96,82,70,41
+total,500,178,711,absolute,127,19650,67,100,84,76,43
+total,500,178,711,random,139,19533,67,105,93,79,41
+total,500,178,711,within,130,19589,67,107,91,84,44
+seen,389,135,542,independent,89,19266,50,73,62,54,31
+seen,389,135,542,absolute,94,19302,50,79,66,61,32
+seen,389,135,542,random,104,19049,50,82,73,62,30
+seen,389,135,542,within,97,19090,50,85,72,67,32
+unseen,111,43,169,independent,33,21211,17,23,20,16,10
+unseen,111,43,169,absolute,33,20766,17,21,18,15,11
+unseen,111,43,169,random,35,21086,17,23,20,17,11
+unseen,111,43,169,within,33,21187,17,22,19,17,12

@@ -88,3 +88,5 @@ done
 "${py[@]}" scripts/permute_same_program.py "$PAIR" "$Rcv/probe" "$L/bounds/full" "$L/exchange"
 "${py[@]}" scripts/audit_same_program_groups.py "$PAIR" "$Rcv/probe" "$L/exchange" "$L/groups"
 ```
+
+The [paired training experiment](gather-contrast.md) tests whether supervising these differences improves generated patterns.

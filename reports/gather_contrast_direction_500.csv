@@ -1,0 +1,5 @@
+method,comparisons,correct,truth_ppm,pred_ppm,mae_ppm
+independent,125,99,189054,108041,119923
+absolute,125,96,189054,117073,113850
+random,125,96,189054,114593,115003
+within,125,95,189054,117054,114162
