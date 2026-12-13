@@ -94,3 +94,7 @@ done
 ```
 
 The two scoring commands can use up to four low-priority CPU workers on records provided by the parent. No worker scans the shared dataset. In paired tables estimates scale by one million, including per-design counts of failures and repairs. In the local table distances use micrometres and rates use parts per million.
+
+## Follow-up on missing stitches
+
+The [prefix search experiment](prefix-beam.md) varies generated stitch counts, order and free boundaries before drawing. It measures how often a correct structure is available, how often a blind decision selects it and whether that decision survives independent verification.
