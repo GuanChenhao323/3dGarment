@@ -54,3 +54,19 @@ cmp reports/alteration_relaxed.csv "$B/all/relaxed.csv"
 cmp reports/alteration_exports.csv "$D/all/exports.csv"
 "${py[@]}" scripts/summarize_edit_support.py "$B" "$P" | cmp reports/alteration_support.csv -
 ```
+
+## Paired dynamics
+
+[Simulate](../scripts/drape_alterations.py) the original solved pattern once per design and each newly approved edit separately. The mesh is rebuilt on each drawing. We hold the predicted rigid placement parameters, procedural mannequin, 25 mm spacing and default cotton settings fixed. Each Warp CPU simulation runs for 240 frames without early stopping at a static detection. Closed-seam welding is disabled. The static field indicates any detection during the run. The initial state is recorded before integration. Frame indices 39 and 239 are the end of the zero-gravity phase and the last frame.
+
+The [independent readback](../scripts/score_drape_alterations.py) recomputes per-stitch maximum separation, P95 absolute stretch over both sides of the seam, vertex inclusion in the body, nonlocal triangle intersections excluding sewn neighbors, and the highest vertex. A highest vertex below y = 0 indicates complete fall below the body. These are diagnostic signals. Even their joint absence does not certify fit or drape. The primary comparison counts edits whose target seam has a maximum gap of at most 3 mm in the final frame, separated by independent 2D feasibility. We also record the 1 mm threshold. Paired codes give the original indicator first and the edited indicator second. Aggregate rows count requests, reusing the original simulation for each edited address on a drawing. Failed runs are counted separately. The 53 drawings include 135 requests. Keep the 53 original runs and 135 edited runs on the server.
+
+With S and R set to fresh directories under the private home, start with the first design and verify its states before proceeding. The parent directories A, B and D come from the commands above.
+
+```bash
+export CUDA_VISIBLE_DEVICES="" WARP_CACHE_PATH="$HOME/.cache/warp"
+for flag in --first ""; do
+  "${py[@]}" scripts/drape_alterations.py "${sources[@]}" "$A" "$B" "$D" "$S" $flag
+  "${py[@]}" scripts/score_drape_alterations.py "$S" "$B" "$D" "$R" $flag
+done
+```
