@@ -1,0 +1,4 @@
+subset,n,designs,drawn,exact_hit,local_hit,seams,unseen_ref,graph_distinct,graph_max,stream_distinct,stream_max
+all,500,500,485,393,12702,13078,111,325,23,245,15
+conflict,500,64,64,57,1973,2027,7,27,17,24,15
+gain,500,21,21,21,442,442,0,3,11,3,11

@@ -66,3 +66,5 @@ Run the [local material tests](paired-runs.md#reproduction) from these archives.
 ```bash
 run_both scripts/partition_run_effects.py "$D/bounds" "$D/transfer" "$D/grade" "$J/grade" "$D/whole" "$D/partition"
 ```
+
+The [generated-action lookup study](action-lookup.md) tests how much of this gain a structural prior can explain. It recovers all 21 additional verified designs using training declarations and the model's own generated actions.
