@@ -140,3 +140,5 @@ done
 ```
 
 The repository includes only aggregate CSVs from grade, check and roles. To check the totals locally use `python -B -m unittest discover -s tests -p test_panel_vector_tables.py`. The paired tables report method minus control in millionths. A change in counts is divided by the number of designs. The worst-error contrast is in millionths of a millimetre.
+
+The [spatial ratio experiment](spatial-ratio.md) tests the directed query, a shared query, an image shift and constant 1.10 on the same initial Free vectors.

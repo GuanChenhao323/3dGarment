@@ -1,0 +1,4 @@
+scope,n,requests,roles,recipients,covered_roles,any_hits,best_one,per_edge,per_design,all_original,all_modal,all_common,all_local,all_shift
+auto,500,986,752,210,136,271,251,15,15,2,0,7,11,9
+actions,111,961,741,93,43,278,248,1,1,0,1,0,0,1
+given,111,961,961,93,93,353,308,3,3,0,1,2,0,1

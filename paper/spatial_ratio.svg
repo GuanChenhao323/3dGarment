@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="496" viewBox="0 0 1080 496" role="img"><title>Request accuracy and verified designs on development images</title><rect width="1080" height="496" fill="white"/><g font-family="Arial,sans-serif">
+<text x="22" y="36" font-size="24" fill="#153546" font-weight="700">Hitting a gather request and verifying an entire design</text>
+<text x="226" y="78" font-size="17" fill="#00736b" font-weight="700">Requests within 3 mm</text>
+<text x="553" y="78" font-size="17" fill="#153546" font-weight="700">Verified designs</text>
+<text x="855" y="78" font-size="17" fill="#a04418" font-weight="700">Nonmodal verified</text>
+<text x="226" y="103" font-size="14" fill="#153546" font-weight="400">Of 752 eligible nonmodal gathers</text>
+<text x="553" y="103" font-size="14" fill="#153546" font-weight="400">Of all 500 input images</text>
+<text x="855" y="103" font-size="14" fill="#153546" font-weight="400">Of 303 designs</text>
+<text x="22" y="144" font-size="16" fill="#153546" font-weight="700">Prior ratio</text>
+<rect x="226" y="131" width="220.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="226" y="131" width="35.399" height="13" rx="2" fill="#00736b"/>
+<text x="458" y="144" font-size="16" fill="#00736b" font-weight="700">121</text>
+<rect x="553" y="131" width="192.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="553" y="131" width="42.240" height="13" rx="2" fill="#153546"/>
+<text x="758" y="144" font-size="16" fill="#153546" font-weight="700">110</text>
+<text x="858" y="144" font-size="17" fill="#a04418" font-weight="700">0</text>
+<text x="22" y="188" font-size="16" fill="#153546" font-weight="700">Fixed 1.10</text>
+<rect x="226" y="175" width="220.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="226" y="175" width="4.388" height="13" rx="2" fill="#00736b"/>
+<text x="458" y="188" font-size="16" fill="#00736b" font-weight="700">15</text>
+<rect x="553" y="175" width="192.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="553" y="175" width="42.240" height="13" rx="2" fill="#153546"/>
+<text x="758" y="188" font-size="16" fill="#153546" font-weight="700">110</text>
+<text x="858" y="188" font-size="17" fill="#a04418" font-weight="700">0</text>
+<text x="22" y="232" font-size="16" fill="#153546" font-weight="700">Shared query</text>
+<rect x="226" y="219" width="220.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="226" y="219" width="42.713" height="13" rx="2" fill="#00736b"/>
+<text x="458" y="232" font-size="16" fill="#00736b" font-weight="700">146</text>
+<rect x="553" y="219" width="192.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="553" y="219" width="42.240" height="13" rx="2" fill="#153546"/>
+<text x="758" y="232" font-size="16" fill="#153546" font-weight="700">110</text>
+<text x="858" y="232" font-size="17" fill="#a04418" font-weight="700">2</text>
+<text x="22" y="276" font-size="16" fill="#153546" font-weight="700">Seam query</text>
+<rect x="226" y="263" width="220.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="226" y="263" width="39.202" height="13" rx="2" fill="#00736b"/>
+<text x="458" y="276" font-size="16" fill="#00736b" font-weight="700">134</text>
+<rect x="553" y="263" width="192.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="553" y="263" width="40.704" height="13" rx="2" fill="#153546"/>
+<text x="758" y="276" font-size="16" fill="#153546" font-weight="700">106</text>
+<text x="858" y="276" font-size="17" fill="#a04418" font-weight="700">1</text>
+<text x="22" y="320" font-size="16" fill="#153546" font-weight="700">Seam, shifted image</text>
+<rect x="226" y="307" width="220.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="226" y="307" width="30.718" height="13" rx="2" fill="#00736b"/>
+<text x="458" y="320" font-size="16" fill="#00736b" font-weight="700">105</text>
+<rect x="553" y="307" width="192.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="553" y="307" width="40.704" height="13" rx="2" fill="#153546"/>
+<text x="758" y="320" font-size="16" fill="#153546" font-weight="700">106</text>
+<text x="858" y="320" font-size="17" fill="#a04418" font-weight="700">1</text>
+<text x="22" y="364" font-size="16" fill="#153546" font-weight="700">Shared + fallback</text>
+<text x="226" y="364" font-size="15" fill="#00736b" font-weight="400">Whole-design choice only</text>
+<rect x="553" y="351" width="192.000" height="13" rx="2" fill="#e5edef"/>
+<rect x="553" y="351" width="43.008" height="13" rx="2" fill="#153546"/>
+<text x="758" y="364" font-size="16" fill="#153546" font-weight="700">112</text>
+<text x="858" y="364" font-size="17" fill="#a04418" font-weight="700">2</text>
+<text x="22" y="417" font-size="15" fill="#153546" font-weight="400">Request counts use the same initial matches and donor lengths. Verification rematches each resulting drawing.</text>
+<text x="22" y="443" font-size="15" fill="#153546" font-weight="400">The fallback was designed on this cohort. Its two gains over Prior ratio lack exact topology.</text>
+<text x="22" y="469" font-size="15" fill="#153546" font-weight="400">The shifted-image control changes only the direct spatial input. The endpoints keep the original image context.</text>
+</g></svg>
