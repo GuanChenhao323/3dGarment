@@ -125,3 +125,5 @@ python -B -m unittest discover -s tests -p test_live_address_tables.py
 ```
 
 Pilot and full archives share the first eight case files. The [dated log](../reports/daily/2026-12-13.md) lists commits and private directory identifiers. All reported numbers use one training seed on development inputs. The reserved 2,000-design test and physical experiments were not used.
+
+The [opening-bit experiment](opening-bits.md) separates endpoint storage order from physical flip errors and tests whether predicting gathers before selecting the other endpoint improves verification.
