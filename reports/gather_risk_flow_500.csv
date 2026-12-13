@@ -1,0 +1,5 @@
+method,n,subset,proposals,matched,same,kept,eligible,conflicts
+independent,500,all,2408,1041,828,592,495,231
+independent,500,other,2408,1041,711,482,385,231
+within,500,all,2408,1041,828,607,513,240
+within,500,other,2408,1041,711,498,404,240

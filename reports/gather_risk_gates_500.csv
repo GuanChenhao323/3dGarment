@@ -1,0 +1,13 @@
+method,n,metric,designs,released,conflicts,found,feasible
+independent,500,none,21,0,31,0,3
+independent,500,conditional,21,42,31,30,15
+independent,500,marginal,21,42,31,30,15
+independent,500,window,21,42,31,30,15
+independent,500,uniform,21,50,31,31,17
+independent,500,all,21,53,31,31,17
+within,500,none,21,0,32,0,3
+within,500,conditional,21,38,32,31,15
+within,500,marginal,21,39,32,31,15
+within,500,window,21,39,32,31,15
+within,500,uniform,21,49,32,32,17
+within,500,all,21,52,32,32,17
