@@ -1,0 +1,9 @@
+n,subset,method,metric,designs,paired,missing,base_bias_um,bias_um,base_mae_um,mae_um,delta_um,lo,hi
+500,other,span,donor,178,711,0,-35357,-19614,51261,44792,-6469,-8841,-4078
+500,other,span,receiver,178,711,0,-1320,2020,19284,19669,385,-543,1539
+500,other,contrast,donor,178,711,0,-35357,-25796,51261,46732,-4529,-6086,-3045
+500,other,contrast,receiver,178,711,0,-1320,-4399,19284,19639,356,-264,966
+500,modal,span,donor,61,117,0,3465,3515,23260,23210,-50,-924,880
+500,modal,span,receiver,61,117,0,5483,3632,22213,21472,-741,-1657,162
+500,modal,contrast,donor,61,117,0,3465,3279,23260,24288,1028,239,1929
+500,modal,contrast,receiver,61,117,0,5483,4555,22213,21876,-337,-1129,525

@@ -1,0 +1,15 @@
+n,rule,scope,seams,prior,over,fixed,harmed
+500,raw,all,8947,4010,3995,71,56
+500,raw,other,711,644,637,39,32
+500,raw,modal,117,56,49,28,21
+500,raw,wrong_role,213,202,201,4,3
+500,raw,neighbor,2615,1044,1044,0,0
+500,raw,remote,3117,1292,1292,0,0
+500,raw,absent,2174,772,772,0,0
+500,solved,all,8947,1317,1297,69,49
+500,solved,other,711,615,606,23,14
+500,solved,modal,117,13,12,2,1
+500,solved,wrong_role,213,209,213,0,4
+500,solved,neighbor,2615,196,176,38,18
+500,solved,remote,3117,238,244,6,12
+500,solved,absent,2174,46,46,0,0

@@ -1,0 +1,11 @@
+n,method,subset,designs,median_um,max_um,raw_iou_delta_ppm,raw_f1_delta_ppm,iou_delta_ppm,f1_delta_ppm,t2_net,verified_net,over_net
+500,span,valid,498,24285,721471,63,7837,79,9781,-5,0,148
+500,span,within,37,7377,9578,-1588,0,-711,0,0,0,0
+500,span,beyond,461,26224,721471,195,8466,143,10566,-5,0,148
+500,contrast,valid,498,20185,495842,201,4624,496,3250,-8,-3,168
+500,contrast,within,62,8057,9902,-616,5050,-591,-1792,0,-1,2
+500,contrast,beyond,436,22895,495842,317,4564,651,3967,-8,-2,166
+500,transfer,valid,498,8701,228353,236,469,253,1321,1,0,-17
+500,transfer,same,165,0,0,0,0,0,0,0,0,0
+500,transfer,within,104,6280,9956,-113,5001,280,9901,0,0,4
+500,transfer,beyond,229,16926,228353,565,-1252,424,-1623,1,0,-21

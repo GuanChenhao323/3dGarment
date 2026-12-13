@@ -1,0 +1,5 @@
+n,subset,method,metric,designs,paired,missing,base_bias_um,bias_um,base_mae_um,mae_um,delta_um,lo,hi
+500,other,transfer,donor,178,711,0,-35357,-28929,51261,47998,-3263,-4519,-2031
+500,other,transfer,receiver,178,711,0,-1320,-2637,19284,19077,-207,-642,209
+500,modal,transfer,donor,61,117,0,3465,3191,23260,23888,628,-10,1338
+500,modal,transfer,receiver,61,117,0,5483,4970,22213,22000,-213,-951,610

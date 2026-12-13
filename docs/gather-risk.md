@@ -143,3 +143,5 @@ for flag in --first ""; do
   "${py[@]}" scripts/trace_donor_geometry.py "${args[@]}" "$PAIR" "$Rcv/full/fit" "$Rcv/probe" "$B" "$G" "$U/fidelity" "$U/geometry" $flag
 done
 ```
+
+The [endpoint training and closure study](gather-span.md) tests this intervention, including the cost imposed on adjacent seams.
