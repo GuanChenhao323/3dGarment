@@ -70,3 +70,36 @@ for flag in --first ""; do
   "${py[@]}" scripts/score_drape_alterations.py "$S" "$B" "$D" "$R" $flag
 done
 ```
+
+### What the simulation actually closes
+
+The [readback](../reports/alteration_drape_closure.csv) checked all 188 trajectories, including the 53 unedited drawings and the 135 additional approvals. Every simulation ran for 240 frames. The endpoint metric is the maximum Euclidean distance between paired mesh nodes on the requested seam. The 2D criterion concerns the lengths and the declared relation between them. Both thresholds are 3 mm, but the quantities have different physical meanings.
+
+| Edited requests | Count | Target closed at frame 39 | Target closed at 239 | All seams closed at 239 | Entirely below body at 239 |
+|---|---:|---:|---:|---:|---:|
+| Within the independent 2D constraints | 101 | 19 | 96 | 84 | 93 |
+| Outside the constraints | 34 | 18 | 34 | 26 | 27 |
+| Total | 135 | 37 | 130 | 110 | 120 |
+
+[Within the same request](../reports/alteration_drape_paired.csv), the final closure indicator changed from open to closed twice and never from closed to open. Both gains were on feasible edits. All 34 false approvals already had a closed target seam on the original and retained a closed target seam after the edit. Of the 130 edited requests with a closed target seam, all 130 showed at least one issue among body penetration, nonlocal intersections and complete fall. The supported subset of 74 in the table denotes statistical support for the instruction by training data. It has no physical attachment.
+
+The [unique parent analysis](../reports/alteration_drape_parents.csv) counts each unedited drawing once. By the end of the zero-gravity phase, all 53 drawings had a vertex within 3 mm of the capsule mannequin, none had a vertex inside it and 35 had nonlocal intersections. The median highest vertex was 1,037 mm above the origin. At frame 239, 46 unedited drawings lay completely below y = 0. The same failure accounts for 122 of the 135 request-weighted baselines. Across 44 designs all of their edits fell. This failure also affects the unedited drawings and prevents a conclusion on wearable drape.
+
+### Temporary support diagnostic
+
+The [GarmentCode simulator](https://github.com/maria-korosteleva/GarmentCode/blob/main/pygarment/meshgen/garment.py) can apply a vertical attachment to the labeled lower interface using a body waist height. Our anonymous predictions lack this label. We used a [separate mechanical probe](../scripts/probe_drape_support.py). Among designs whose unedited frame-39 top was below 1,200 mm, select the first two feasible and first two infeasible requests in fixed order, taking at most one per drawing. Selection does not use final positions.
+
+Replay the edited pattern, checking the original mesh, initialization and seam indexing and matching the archived frame-39 state within 0.0001 mm. Select the vertices on unsewn edges within 20 mm vertically of the highest such vertex. From frames 40 to 139 maintain each selected vertex's own height after each substep, with horizontal movement free. Release all constraints from this intervention for frames 140 to 239. These vertices need not be waist vertices. We neither supply the ground-truth placement nor claim that the probe implements a waistband.
+
+All four original unassisted runs fell. [With temporary support](../reports/alteration_support_probe.csv), none lay below the body at frame 139, but all four still had nonlocal intersections. One target seam was closed then. By frame 239 after release, all four had fallen and three target seams were closed. Median maximum target gap was 17.052 mm at frame 139 and 0.322 mm at frame 239 after release. These are different instants under different loads. Four cases cannot identify an effect of support alone on seam gap. The probe supplies no reason to replace the registered unassisted results with supported runs.
+
+Use the original variables above and fresh directories Parents and Hold under the server home. The first support simulation is a one-design pilot. The full run reuses it.
+
+```bash
+run_both scripts/audit_drape_parents.py "$S" "$R" "$Parents"
+run_both scripts/probe_drape_support.py "${sources[@]}" "$A" "$B" "$D" "$S" "$R" "$Hold"
+cmp reports/alteration_drape_closure.csv "$R/all/closure.csv"
+cmp reports/alteration_drape_paired.csv "$R/all/paired.csv"
+cmp reports/alteration_drape_parents.csv "$Parents/all/composition.csv"
+cmp reports/alteration_support_probe.csv "$Hold/all/closure.csv"
+```

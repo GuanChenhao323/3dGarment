@@ -1,0 +1,10 @@
+support,state,n,below,inside,crossing,closed,median_gap_um,median_strain_ppm
+all,original,4,4,0,4,4,388,32335
+all,held,4,0,0,4,1,17052,334622
+all,released,4,4,0,4,3,322,48487
+within,original,2,2,0,2,2,282,31817
+within,held,2,0,0,2,1,13426,296916
+within,released,2,2,0,2,1,1512,168584
+outside,original,2,2,0,2,2,444,53340
+outside,held,2,0,0,2,0,17052,467488
+outside,released,2,2,0,2,2,322,46422

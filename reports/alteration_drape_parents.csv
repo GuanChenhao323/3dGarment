@@ -1,0 +1,10 @@
+support,state,n,requests,below,inside,crossing,near_body,weighted_below,all_below,any_below,edits_below,median_top_um,median_min_sdf_um
+all,start,53,135,0,1,4,2,0,0,0,0,1092257,25951
+all,closed,53,135,0,0,35,53,0,0,0,0,1037306,1408
+all,final,53,135,46,2,37,7,122,44,46,120,-11380987,11416185
+low,start,48,124,0,0,3,0,0,0,0,0,1088055,26285
+low,closed,48,124,0,0,30,48,0,0,0,0,1033197,1459
+low,final,48,124,42,1,32,6,112,40,42,110,-11419681,11454927
+high,start,5,11,0,1,1,2,0,0,0,0,1378176,8954
+high,closed,5,11,0,0,5,5,0,0,0,0,1233710,1211
+high,final,5,11,4,1,5,1,10,4,4,10,-11087024,11122454
