@@ -30,7 +30,7 @@ def test_new_exact_graph_only_counts_own_verification():
 def test_stale_alias_rejected():
     from grade_prefix_beam import RULES
 
-    old = {"checks": {"independent": dict.fromkeys(("raw", *RULES), {})}}
+    old = {"checks": {"independent": {key: {} for key in ("raw", *RULES)}}}
     with pytest.raises(ValueError, match="Reused"):
         score(
             None,
