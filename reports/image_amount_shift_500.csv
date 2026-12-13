@@ -1,0 +1,13 @@
+n,subset,method,control,seams,hits,mae_um
+500,other,endpoint,aligned,711,132,18666
+500,other,endpoint,shifted,711,132,18666
+500,other,cells,aligned,711,118,16001
+500,other,cells,shifted,711,64,30219
+500,other,projected,aligned,711,132,18155
+500,other,projected,shifted,711,74,30601
+500,modal,endpoint,aligned,117,116,297
+500,modal,endpoint,shifted,117,116,297
+500,modal,cells,aligned,117,116,227
+500,modal,cells,shifted,117,116,347
+500,modal,projected,aligned,117,116,403
+500,modal,projected,shifted,117,116,385

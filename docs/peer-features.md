@@ -96,3 +96,5 @@ for flag in --first ""; do
 done
 "${py[@]}" scripts/permute_peer_features.py "${args[@]}" "$Q/full/decode/blind" "$Rcv/full/fit" "$J/full/fit" "$F/full/fit" "$B" "$G" "$F/full/pred" "$F/full/grade" "$PAIR" "$REF" "$F/permutations"
 ```
+
+The [direct image test](image-amount.md) changes only the additional visual input while retaining each recipient's original generated endpoint states.
