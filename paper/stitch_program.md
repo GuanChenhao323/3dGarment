@@ -1069,3 +1069,7 @@ On the same generated outlines, we rank up to four further programs using either
 ### Selection using the model's own seam checks
 
 We [switch to the first linked alternative](../docs/ratio-selection.md) only when it introduces no new violation of its own instructions at any stitch address. This rule switches 263 designs, preserving the two additional verified designs. It repairs 51 independent seam errors and introduces 55. Average panel IoU decreases by .001207 (paired 95% interval −.001788 to −.000666). The rule therefore fails our joint development criterion. Both gains occur on previously seen contour graphs.
+
+### What a training table recovers before closure
+
+We also give [structural lookups](../docs/structural-closure.md) the same opportunity to set target lengths before panel closure. Backoff recovers 24 of the 25 additional verified designs that Separate gains over equality. Separate verifies 111 of 500, versus 108 for Backoff and 113 for a local lookup. Separate reduces errors on 8,983 fixed reference matches from Backoff's 1,149 to 978. It raises mean panel IoU by .005904 (paired 95% interval .004137 to .007789). Holding Separate's donor predictions fixed, its continuous ratios yield 142 correct directed passes on 986 matched nonmodal gathers, versus 17 with a constant ratio of 1.1. That intervention adds one verified garment. The local and full-design comparisons support different conclusions.
