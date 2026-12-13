@@ -51,3 +51,24 @@ PYTHONPATH="scripts:." python -B -m pytest -q -p no:cacheprovider tests/test_str
 ```
 
 The outputs are [scores](../reports/structural_closure.csv), [paired contrasts](../reports/structural_closure_pairs.csv) and [overlap counts](../reports/structural_overlap.csv). Intervals use 10,000 paired resamples by design with seed 1212 and one trained model per method. The tests and intervals are exploratory. No reserved input is used.
+
+## Did the generator recover new structures?
+
+After the main comparison we [crossed target and output novelty](../scripts/audit_closure_support.py). The inventory consists of the 10,000 training graphs. The exact key preserves cyclic succession within each panel, stitch partners and orientation. Panel names, panel ordering, cyclic starting point and geometry do not affect it. A second key merges runs of consecutive unsewn edges into one, which discounts novelty arising solely from extra subdivisions. This differs from the existing new_order group that removes all unsewn edges. All programs in the present comparison share the generated graph.
+
+| Reference key absent from training | Targets | Rejected | Output seen | Output unseen | Recovered target key | Recovered and verified by Separate |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact | 111 | 11 | 61 | 39 | 2 | 1 |
+| Merged runs | 63 | 8 | 33 | 22 | 1 | 0 |
+
+Only one of the four verifications on the 111 unseen targets also recovers the exact target graph. Two use graphs present in training and one uses a different unseen graph. After merging free runs, none of the 63 unseen targets is recovered and verified simultaneously. A matched stitch set can coexist with a different boundary discretization or ordering.
+
+Among the 39 cases with both graphs unseen, Separate produces 65 violations on 801 pinned matches and 14 correct directed passes on 71 nonmodal gathers. Backoff produces 89 violations and one such pass. There are 14 designs with fewer violations under Separate and two with more. Among the 22 cases where both graphs are unseen even after merging free runs, violations are 39 versus 53 on 398 matches. Nonmodal hits are eight versus one on 41 matches. These conditional improvements on partial matches give no evidence that a new target was fully reconstructed. Training novelty also does not imply absence from the underlying drafting library.
+
+To reproduce this [cross-tabulation](../reports/structural_support.csv), set N to a fresh output directory under the server home, keeping C and the other variables as above. The support table records sums for the two columns in parts per million. Divide by the number of designs in the cell before converting to mean scores.
+
+```bash
+run_both scripts/audit_closure_support.py "$PAIR" "$REF" "$H/draw" "$C/draw" "$C/grade" "$N"
+cmp "$N/all/support.csv" reports/structural_support.csv
+python -B -m pytest -q -p no:cacheprovider tests/test_closure_support.py
+```
