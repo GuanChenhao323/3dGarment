@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from anonymous_pattern import CLOSE, END, FREE, NEXT, OPEN, context, supervision
+from audit_stitch_novelty import records
 from compare_vertex_transfer import inputs
 from direct_gather_mode import finish
 from draw_port_stream import checked
@@ -14,8 +15,10 @@ from predict_stitch_program import digest, read, record_json
 from probe_opening_bits import canonical
 from score_coupled_images import cohort
 from seam_fragments import signature
+from stitch_topology import structure as graph
 
 from sewable.gen.stitch_program import compact
+from sewable.gen.train import target_of
 
 
 def parse(tokens, free):
@@ -204,6 +207,8 @@ def run(data, paired, refs, guide, structure, out, first):
                         "anonymous_pattern",
                         "probe_opening_bits",
                         "score_coupled_images",
+                        "audit_stitch_novelty",
+                        "stitch_topology",
                     )
                 ),
             },
@@ -216,6 +221,7 @@ def run(data, paired, refs, guide, structure, out, first):
     )
     stamp = digest(out / "protocol.json")
     refs_ = cohort(paired, refs)
+    examples = list(records(paired / "geometry.val.jsonl"))
     rows = []
     targets = []
     beams = []
@@ -225,7 +231,11 @@ def run(data, paired, refs, guide, structure, out, first):
         b = checked(structure, sf, i)
         if b["input"] != gf[name]:
             raise ValueError("Input drift")
-        obj = json.loads(ref["geometry_text"])
+        obj = json.loads(target_of(examples[i - 1]))
+        if examples[i - 1]["garment_id"] != ref["garment_id"] or graph(obj) != graph(
+            json.loads(ref["geometry_text"])
+        ):
+            raise ValueError("Reference graph mismatch")
         targets.append(supervision({**obj, "relations": [0] * len(obj["stitches"])})[1])
         beams.append([p["actions"] for m in ("plain", "open") for p in g[m]["beam"]])
         rows.append(
