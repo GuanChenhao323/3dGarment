@@ -76,6 +76,10 @@ def decode(net, x, plans):
     return outputs
 
 
+def shifted_batch(x, start, n):
+    return x[(torch.arange(start, start + n) - 1) % len(x)]
+
+
 def helpers():
     return signature(
         (
@@ -139,7 +143,7 @@ def run(features, data, serial, plain, counts, blind, fit, out, first):
         ):
             raise ValueError("Prefix mismatch")
         pred = propose(model, z)
-        shifted = propose(model, x[(torch.arange(i, i + 8) - 1) % len(x)])
+        shifted = propose(model, shifted_batch(x, i, len(z)))
         outputs = [decode(net, z, p) for p in (pred, shifted)]
         for j, values in enumerate(zip(*outputs, strict=True), i + 1):
             f = out / f"case_{j:03d}.json"

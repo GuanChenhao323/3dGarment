@@ -5,9 +5,16 @@ import torch
 from anonymous_model import Anonymous
 from anonymous_pattern import CLOSE, END, FREE, NEXT, OPEN
 from beam_prefix import Prefix
-from decode_panel_counts import decode, restrict
+from decode_panel_counts import decode, restrict, shifted_batch
 from train_panel_counts import extract
 from train_remaining_counts import Residual
+
+
+def test_shift_includes_short_last_batch():
+    x = torch.arange(500)
+    batches = [shifted_batch(x, i, len(x[i : i + 8])) for i in range(0, len(x), 8)]
+    assert len(batches[-1]) == 4
+    assert torch.equal(torch.cat(batches), x.roll(1))
 
 
 def test_closed_budget():
