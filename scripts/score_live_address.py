@@ -5,16 +5,17 @@ import json
 from pathlib import Path
 
 import numpy as np
-from anonymous_pattern import supervision
-from audit_prefix_addresses import analyze
+from audit_prefix_addresses import capacity
 from beam_prefix import choices
 from compare_vertex_transfer import inputs
 from direct_gather_mode import finish
 from draw_port_stream import checked
 from predict_stitch_program import digest, record_json
+from score_anonymous_beam import shape
 from score_coupled_images import cohort
 from score_joint_assignment import METRICS
 from score_joint_runs import effect
+from score_prefix_beam import compare
 from seam_fragments import signature
 from solve_shared_lengths import groups
 from stitch_topology import structure
@@ -25,7 +26,7 @@ ALL = ("plain", *VARIANTS)
 FIELDS = (*METRICS, "panels", "stitches", "both")
 
 
-def score(block, target, tokens, cache):
+def score(block, target, expected, cache):
     beam = block["beam"]
     if len(beam) > 8 or choices(beam) != block["picks"]:
         raise ValueError("Bad ranking")
@@ -33,7 +34,12 @@ def score(block, target, tokens, cache):
     for p in beam:
         a = p["actions"]
         if tuple(a) not in cache:
-            v = analyze(a, tokens, target)
+            graph = shape(a)
+            v = compare(graph, target)
+            degrees, rings = capacity(graph)
+            v.update(
+                degrees=int(degrees == expected[0]), rings=int(rings == expected[1])
+            )
             cache[tuple(a)] = {k: v[k] for k in FIELDS}
         rows.append(cache[tuple(a)])
     j = block["picks"]["mean"]
@@ -125,6 +131,8 @@ def run(paired, refs, pred, prior, base, out, first):
                         "score_part_aux",
                         "grade_panel_vectors",
                         "anonymous_pattern",
+                        "score_anonymous_beam",
+                        "score_prefix_beam",
                     )
                 ),
             },
@@ -151,7 +159,7 @@ def run(paired, refs, pred, prior, base, out, first):
             raise ValueError("Changed baseline")
         obj = json.loads(ref["geometry_text"])
         target = structure(obj)
-        tokens = supervision({**obj, "relations": [0] * len(obj["stitches"])})[1]
+        expected = capacity(target)
         cache = {}
         row = {
             "rank": i,
@@ -163,7 +171,7 @@ def run(paired, refs, pred, prior, base, out, first):
             "novel": old["novel"],
             "population": b["population"],
             "same": {m: int(choice(x[m]) == choice(x["plain"])) for m in ALL},
-            **{m: score(x[m], target, tokens, cache) for m in ALL},
+            **{m: score(x[m], target, expected, cache) for m in ALL},
         }
         for policy in ("mean", "any"):
             if any(
