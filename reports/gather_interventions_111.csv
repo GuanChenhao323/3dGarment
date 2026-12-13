@@ -1,0 +1,7 @@
+n,method,edits,linked,relations,hint,hint_no_response,missed,response,material,both,only_label,only_material
+111,collar_fc_depth,1,1,9,9,0,0,9,0,0,9,0
+111,level_ruffle,16,13,190,61,0,0,61,61,61,0,0
+111,pants_cuff_skirt_ruffle,3,3,70,16,0,0,16,16,16,0,0
+111,sleeve_connect_ruffle,50,50,616,200,0,0,200,200,200,0,0
+111,sleeve_skirt_ruffle,39,39,420,126,0,0,126,126,126,0,0
+111,sleeve_top_ruffle,56,55,614,178,2,0,176,144,144,32,0
