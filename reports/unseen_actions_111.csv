@@ -1,0 +1,9 @@
+support,n,subset,cases,method,valid,complete,reference,t2,verified,declared,iou_ppm,f1_ppm
+unseen,111,all,111,selected,100,3,3,9,3,3,555249,475128
+unseen,111,all,111,given,111,27,12,10,7,10,705533,747698
+unseen,111,other,93,selected,83,0,0,1,0,0,542551,439476
+unseen,111,other,93,given,93,17,3,0,0,2,698473,716585
+new_order,62,all,62,selected,54,1,1,4,1,1,511886,426583
+new_order,62,all,62,given,62,12,5,4,3,5,693043,732147
+new_order,62,other,54,selected,47,0,0,1,0,0,505411,407871
+new_order,62,other,54,given,54,7,1,0,0,1,686005,698507

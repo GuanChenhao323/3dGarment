@@ -1,0 +1,11 @@
+support,n,subset,cases,metric,gain,loss,tie,address,joint,clean
+unseen,111,all,111,complete,25,1,85,18,11,16
+unseen,111,all,111,reference,10,1,100,18,11,16
+unseen,111,all,111,t2,3,2,106,18,11,16
+unseen,111,all,111,verified,5,1,105,18,11,16
+unseen,111,all,111,declared,8,1,102,18,11,16
+unseen,111,other,93,complete,17,0,76,6,0,4
+unseen,111,other,93,reference,3,0,90,6,0,4
+unseen,111,other,93,t2,0,1,92,6,0,4
+unseen,111,other,93,verified,0,0,93,6,0,4
+unseen,111,other,93,declared,2,0,91,6,0,4

@@ -96,3 +96,53 @@ done
 ```
 
 The beam smoke check uses the first eight **unseen** designs at their original indices. The full run checks the entire frozen order. Each archive keeps the protocol, input hashes, private case files, aggregate CSVs and completion seals. The prior study uses `A` for the parent folder and `V` for verification.
+
+## What if every anonymous structural action were correct?
+
+For all 111 unseen graphs we replace the selected action stream with the exact panel delimiters, free and sewn edge positions, opening attributes and partner pointers. We reconstruct the stream after deleting all relation labels and require an exact token match. The frozen image model still predicts the coordinates, curves, roles and amounts. We give it no reference coordinates, names or metric values. Supplying the action order still conveys information about the source program. This is a privileged comparison. It extends the [unsolved donor analysis](gather-risk.md#where-the-missing-donor-length-enters) to whole garments.
+
+The [image and supplied-action comparison](../reports/unseen_actions_111.csv) retains all rejections. Independent geometric panel and edge assignment remains mandatory for the reported complete, T2 and verified counts. The [paired changes](../reports/unseen_actions_paired_111.csv) also report separate geometric feasibility with the known addresses. In this file `address` uses all declared constraints at those indices. `joint` additionally requires the predicted instructions and `clean` checks one minimum-radius witness for cutting.
+
+A [source audit](../reports/unseen_addresses_111.csv) compares the original anonymous reference geometry with the generated outline at the same addresses before solving. `source_clean` counts outlines with all directed seam residuals at most 3 mm, without any cut or rematch requirement. We distinguish new errors from those already present in the reference. We also specify the panel mapping while still matching edges by geometric cost. This intervention keeps edge correspondence uncertain. The known panel identifiers follow the supplied action order. Neither address test modifies the primary evaluator.
+
+| Inputs | Action stream | Complete | Feasible after matching | T2 | Verified | Verified with declarations | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Unseen 111 | Selected | 3 | 3 | 9 | 3 | 3 | 0.55525 | 0.47513 |
+| Unseen 111 | Given | 27 | 12 | 10 | 7 | 10 | 0.70553 | 0.74770 |
+| Unseen nonmodal 93 | Selected | 0 | 0 | 1 | 0 | 0 | 0.54255 | 0.43948 |
+| Unseen nonmodal 93 | Given | 17 | 3 | 0 | 0 | 2 | 0.69847 | 0.71659 |
+| New oriented order 62 | Selected | 1 | 1 | 4 | 1 | 1 | 0.51189 | 0.42658 |
+| New oriented order 62 | Given | 12 | 5 | 4 | 3 | 5 | 0.69304 | 0.73215 |
+
+Supplying the correct actions gained 25 complete correspondences and lost one relative to the selected paths. On verification, it gained five and lost one. This intervention changes the drawing as well as the predicted instructions, so even a correct action stream need not dominate every selected outcome. With true indices, 18 designs were geometrically feasible, 16 had a clean minimum-radius witness and 11 admitted the predictions and the reference simultaneously. The corresponding counts for the 93 nonmodal cases were six, four and zero. Three of these six had complete correspondence and passed the independently matched feasibility test. The other three were unmatched.
+
+Of the 4,716 reference stitches, 242 exceeded the 3 mm directed tolerance at the original coordinates. The generated outlines with the very same edge addresses exceeded tolerance at 2,876 stitches. There were 166 shared violations, 2,710 newly introduced and 76 removed. The original geometry could satisfy all declarations within budget on 104 designs, compared with 18 generated designs. All 86 changes were losses. Among the 35 reference designs initially within tolerance on every stitch, 30 lost feasibility. Source disagreement alone cannot explain the result.
+
+With generated geometry, 88 designs failed the relaxed single-seam chord test and five more failed jointly. At least one isolated fixed-direction obstruction in 86 designs affected a seam that had passed on the original geometry. In the nonmodal subset, 86 reference designs and six generated designs were feasible. A future solver cannot be expected to recover the lost designs within these motion bounds without changes to the initial geometry or curve model.
+
+### Cost of forcing the supplied panel map
+
+The [assignment audit](../reports/unseen_assignment_cost_111.csv) replays the pre-solve outline matching and requires exact agreement with the original stitch F1 and complete-match indicator. It compares total centroid-aligned Chamfer cost in millimetres at the independent assignment and at the supplied panel map. For each design, divide the excess total by the number of panels whose assignments differ. This expresses the average penalty per reassigned panel. We round to micrometres before summarizing. The 1 mm column is descriptive and never used to change matching, T2 or verification. A small penalty does not prove that two panels have the same function.
+
+Fixing only the panel mapping, while retaining geometric edge assignment, recovered 73 complete matches and lost none. On the 111 unsolved drawings this raised completeness from 27 to 100 and mean stitch F1 from 0.73143 to 0.99504. These are pre-projection scores. The earlier table reports F1 after projection. A different panel assignment was selected on 83 designs involving 536 of 1,710 panels. Among the 73 recovered designs, the median cost increase was 0.192 mm per changed panel, the 90th percentile was 2.294 mm and 55 designs cost at most 1 mm more per changed panel.
+
+## Decision
+
+Keep the independent matcher and the original T2 protocol. Known correspondences remain a diagnostic. The data suggest two different next steps.
+
+1. For the evaluation, measure sensitivity to near-equal panel assignments without using any target gather amount or predicted pass bit to select an assignment. Report the geometric penalty and ambiguity alongside the fixed primary assignment. A change in assignment alone cannot explain the 86 feasibility losses at known indices.
+2. For generation, the [earlier bounded loss](reachable-vertex.md) averaged seam penalties. Compare that same training signal averaged across seams, averaged within each design then across designs, and pooled by the maximum obstruction per design. Hold the image, model, training data, labels and 10 mm allowance fixed. Keep the stronger direct residual loss and the coordinate-only baseline as controls. Retain coordinate fidelity and cut checks. Measure the frequency of individually impossible seams, feasibility at known indices and end-to-end verification on autonomous paths. Stop if fewer isolated violations do not translate to feasible drawings or if the apparent gain comes from shrinking outlines.
+
+These studies do not meet the proposal's paired comparison of two generators differing only in constraint tokens. The [endpoint audit](intent-source-replay.md) distinguishes native and independently transferred T2. The 2,000 paired inputs have not been used for these diagnostics.
+
+### Reproduce the supplied-action and address checks
+
+Use the same paths defined above. The first stage selects the first eight unseen graphs and retains the original case IDs. The full run selects the original 111 unseen graphs. All three scripts use single-threaded CPU execution. The last two consume the frozen first stage.
+
+```bash
+for flag in --first ""; do
+  "${py[@]}" scripts/replay_unseen_actions.py "${args[@]}" "$Rcv/full/fit" "$PAIR" "$REF" "$D/order" "$V/draw" "$W/replay" "$W/beam" "$W/given" $flag
+  "${py[@]}" scripts/audit_action_addresses.py "$PAIR" "$W/given" "$W/addresses" $flag
+  "${py[@]}" scripts/cost_action_assignment.py "$PAIR" "$REF" "$W/given" "$W/cost" $flag
+done
+```

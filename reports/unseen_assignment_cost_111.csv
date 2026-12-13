@@ -1,0 +1,4 @@
+support,n,subset,cases,independent,fixed,panels,swapped,opt_um,fixed_um,gap_median_um,gap_p90_um,at_most_1mm
+unseen,111,valid,111,27,100,1710,536,21022,21360,59,2107,88
+unseen,111,swapped,83,0,73,1376,536,21304,21755,350,2294,60
+unseen,111,recovered,73,0,73,1180,438,19585,20023,192,2294,55
