@@ -1,0 +1,13 @@
+support,subset,n,eligible,gain_t2,loss_t2,separate_t2,equal_t2,gain_verified,loss_verified,separate_verified,equal_verified,gain_exact_verified,loss_exact_verified,separate_exact_verified,equal_exact_verified,gain_complete,loss_complete,separate_complete,equal_complete,gain_strict,loss_strict,separate_strict,equal_strict
+total,violated,500,211,10,48,55,93,4,1,26,23,4,0,14,10,2,3,35,36,4,1,26,23
+total,clean,500,289,24,49,124,149,21,5,85,69,21,3,64,46,5,4,148,147,22,7,87,72
+seen,violated,389,135,9,23,45,59,4,1,24,21,4,0,13,9,2,3,33,34,4,1,24,21
+seen,clean,389,254,24,35,121,132,21,5,83,67,21,3,64,46,5,4,146,145,22,7,85,70
+unseen,violated,111,76,1,25,10,34,0,0,2,2,0,0,1,1,0,0,2,2,0,0,2,2
+unseen,clean,111,35,0,14,3,17,0,0,2,2,0,0,0,0,0,0,2,2,0,0,2,2
+new_order,violated,62,41,1,13,4,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+new_order,clean,62,21,0,9,1,10,0,0,1,1,0,0,0,0,0,0,1,1,0,0,1,1
+other,violated,303,151,2,43,5,46,0,0,0,0,0,0,0,0,2,3,8,9,0,0,0,0
+other,clean,303,152,3,34,6,37,1,0,1,0,1,0,1,0,5,4,55,54,2,0,2,0
+unseen_other,violated,93,64,0,23,2,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen_other,clean,93,29,0,12,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

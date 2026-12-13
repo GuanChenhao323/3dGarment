@@ -1,0 +1,13 @@
+support,method,n,eligible,ambiguous,changed,complete,lower_complete,upper_complete,variable_complete,placed_complete,gain_complete,loss_complete,directed,lower_directed,upper_directed,variable_directed,placed_directed,gain_directed,loss_directed
+total,reference,500,183,61,0,183,125,183,58,183,0,0,138,105,138,33,138,0,0
+total,equal,500,183,61,16,133,102,133,31,129,0,4,58,41,58,17,55,0,3
+total,separate,500,183,61,19,131,100,131,31,128,0,3,79,61,79,18,76,0,3
+seen,reference,389,181,61,0,181,123,181,58,181,0,0,137,104,137,33,137,0,0
+seen,equal,389,181,61,16,132,101,132,31,128,0,4,57,40,57,17,54,0,3
+seen,separate,389,181,61,19,130,99,130,31,127,0,3,78,60,78,18,75,0,3
+unseen,reference,111,2,0,0,2,2,2,0,2,0,0,1,1,1,0,1,0,0
+unseen,equal,111,2,0,0,1,1,1,0,1,0,0,1,1,1,0,1,0,0
+unseen,separate,111,2,0,0,1,1,1,0,1,0,0,1,1,1,0,1,0,0
+other,reference,303,88,35,0,88,53,88,35,88,0,0,61,44,61,17,61,0,0
+other,equal,303,88,35,12,50,38,50,12,49,0,1,0,0,0,0,0,0,0
+other,separate,303,88,35,14,48,36,48,12,48,0,0,1,1,1,0,1,0,0
