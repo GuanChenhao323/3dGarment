@@ -1,0 +1,8 @@
+support,method,n,best_position,seams,matched,complete,alt_matched,alt_complete,witness_matched,witness_complete,panel_incompatible,switches,tied,near,first,eight,order,verified,gathers
+all,novel,2,11,59,27,0,31,0,51,1,2,17,0,0,0,0,0,0,13
+runs,novel,1,44,34,10,0,10,0,26,0,1,11,0,0,0,0,0,0,5
+incomplete,novel,2,11,59,27,0,31,0,51,1,2,17,0,0,0,0,0,0,13
+all,mask,8,2,210,146,1,155,3,192,5,7,28,1,4,0,2,0,1,42
+runs,mask,3,14,96,59,0,66,1,88,2,3,17,0,2,0,0,0,0,23
+incomplete,mask,7,3,190,126,0,135,2,172,4,7,28,0,3,0,1,0,0,42
+verified,mask,1,2,20,20,1,20,1,20,1,0,0,1,1,0,1,0,1,0

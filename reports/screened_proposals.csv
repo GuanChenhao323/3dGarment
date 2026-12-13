@@ -1,0 +1,10 @@
+support,method,n,first,eight,pool
+all,plain,500,183,269,269
+all,novel,500,183,268,271
+all,mask,500,183,268,275
+unseen,plain,111,2,5,5
+unseen,novel,111,2,5,7
+unseen,mask,111,2,5,11
+runs,plain,63,0,1,1
+runs,novel,63,0,1,2
+runs,mask,63,0,1,4

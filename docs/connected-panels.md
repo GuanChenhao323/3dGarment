@@ -42,9 +42,33 @@ The original beam decoder is Detached. Historical proposal log probabilities use
 
 The follow-up search keeps the same 32 sources, interface and 64 final slots. Both new arms exclude exact training graphs only from the added proposals. Novel retains the original source ordering. Mask predicts counts of cyclic panel words from the image by kernel ridge regression on the training set. Every letter is free, sewn with flip zero or sewn with flip one. For predicted counts y, retained counts h and inserted counts d, rank by squared distance from h + d to y, using the original order for ties. The implementation includes the interaction 2 hᵀd, which matters for repeated panels. It computes every compatible pair cost before serialization. Report search work separately since the output budget alone does not control it.
 
+## Which additional graphs survive selection?
+
+| Candidates including the original paths | All 500, pool | All, top eight | All, first | Unseen 111, pool | Unseen, top eight | Unseen, first |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 269 | 269 | 183 | 5 | 5 | 2 |
+| Consecutive | 283 | 260 | 183 | 8 | 5 | 2 |
+| Connected | 295 | 268 | 183 | 6 | 5 | 2 |
+| Novel | 271 | 268 | 183 | 7 | 5 | 2 |
+| Mask | 275 | 268 | 183 | 11 | 5 | 2 |
+
+These counts compare exact contour graphs under the common decoder. The [unscreened proposals](../reports/connected_proposals.csv) and [paired changes](../reports/connected_moves.csv) show 26 additional designs covered by Connected, of which only one has an unseen target. Within the first eight, Connected adds one and displaces two correct graphs. The [ranked draws](../reports/connected_closure.csv) and [paired decisions](../reports/connected_contrasts.csv) show 111 verifications for all arms including both selectors. Adding either proposal source to the corresponding selector changes zero individual verification verdicts.
+
+For Native, adding Connected raises mean IoU from .701204 to .719045. The [fallback breakdown](../reports/connected_fallback.csv) explains the entire difference. The same 485 existing drawings keep their original winners. The 15 previously rejected designs receive drawings with mean IoU .594716. None has complete correspondence. Order with Connected changes 11 existing winners and fills all 15 rejections. Among the original 485 its mean IoU changes from .731010 to .729970.
+
+The [screening pass](../reports/connected_screen.csv) considers 33,767,674 compatible ordered cut pairs. Both Novel and Mask retain 31,490 distinct within-image proposals in total. Novel visits 1,812,181 pairs before stopping. Mask computes all pair costs and visits 4,599,352 in ranked order. In the unseen group each retains 7,104 candidates. Mask alone hits eight targets versus two for Novel. With the original beam included, Mask gains five and loses two against Consecutive. It therefore qualifies for [reranking](../reports/screened_proposals.csv). At collapsed resolution, seven of 63 unseen targets are covered by the merged Mask list, compared with three in the original list.
+
+Neither Native nor Order recovers an additional selected exact graph or a verified design from the new screen. The [changed drawings](../reports/screened_closure.csv) and [paired outcomes](../reports/screened_moves.csv) include the original failures. Mask changes 15 Native selections and 30 Order selections. All 15 rejections are filled. The single additional T2 pass under each selector has incomplete correspondence.
+
+### Rendering only the correct graph proposals
+
+As a diagnostic, use the target to select the exact hits among the additional candidates. [Separate draws](../reports/screened_hits.csv) all eight Mask hits, with mean IoU .613473 and pair F1 .679955. Only one is complete and verified. That candidate ranked second under Native and did not win under Order. Its 20 predicted seams use equality. The graph occurs in training after collapsing free edges. All three matches whose collapsed target was unseen failed complete correspondence. Neither of the two Novel hits verified. The two methods together cover nine distinct designs.
+
+The [assignment audit](../reports/screened_assignment.csv) compares the independent geometric panel assignment with assignments consistent with a graph isomorphism. In the seven incomplete Mask drawings the geometric assignment is incompatible in all seven. Together they require at least 28 changed panel assignments. Placement regularization within a 2 mm total contour cost increment restores complete matching on two. Forcing a minimum-cost graph-compatible panel assignment restores four. Even then the independent edge matching finds only 172 of 190 seams. None of these diagnostic assignments changes a scored outcome. Given both the proposal and geometry bottlenecks, we do not expand the retrieval budget. A subsequent structural model needs to preserve the role of each panel and the placement of its sewn edges through geometric prediction.
+
 ## Replay
 
-Use the [neighborhood archives](neighborhood-transfer.md#replay) and the [serial proposals](panel-splices.md#reproduction). P is the completed prediction root and X is the neighborhood root. Use the paths to the two trained models from [generated context](generated-context.md#reproduction) as Prior and Completed, corresponding to A/full/fit and C/full there. Set Z to a fresh directory in the server home. Keep all per-image files there. The index pilot uses 128 training examples. The access pilot stops after three eligible targets. Other pilots use eight images.
+Use the [neighborhood archives](neighborhood-transfer.md#replay) and the [serial proposals](panel-splices.md#reproduction). P is the completed prediction root and X is the neighborhood root. Use the paths to the two trained models from [generated context](generated-context.md#reproduction) as Prior and Completed, corresponding to A/full/fit and C/full there. Set Z to a fresh directory in the server home. Keep all per-image files there. The index pilot uses 128 training examples. The access pilot stops after three eligible targets. The two reference-hit diagnostics use the first two eligible images. Other pilots use eight images. The fallback table is regenerated in the [closure analysis](closure-cross.md#replay).
 
 ```bash
 set -euo pipefail
@@ -59,6 +83,18 @@ run_both scripts/draw_connected_comparison.py "${args[@]}" "$Rcv/full/fit" "$H/f
 run_both scripts/grade_connected_comparison.py "$PAIR" "$REF" "${paths[@]}" "$Z/draw" "$Z/pools" "$Z/grade"
 run_both scripts/screen_connected_panels.py "${args[@]:0:4}" "$Z/blind" "$Z/screen"
 run_both scripts/score_screened_panels.py "$PAIR" "$REF" "$Z/library" "$Z/blind" "$Z/pools" "$Z/screen" "$Z/screen_grade"
+run_both scripts/draw_screened_panels.py "${args[@]}" "$Rcv/full/fit" "$H/full" "$F/full" "$Prior" "$Completed" "$P" "$Z/blind" "$Z/screen" "$F/draw" "$Z/screen_draw"
+run_both scripts/grade_screened_panels.py "$PAIR" "$REF" "$P" "$Z/blind" "$Z/screen" "$F/draw" "$Z/screen_draw" "$Z/screen_grade" "$Z/draw" "$Z/grade" "$Z/final"
+run_both scripts/trace_screened_hits.py "${args[@]}" "$Rcv/full/fit" "$H/full" "$F/full" "$PAIR" "$REF" "$Z/screen" "$Z/screen_grade" "$Z/draw" "$Z/hits"
+run_both scripts/audit_screened_matches.py "$PAIR" "$REF" "$Z/hits" "$Z/screen_grade" "$Z/screen_draw" "$P" "$Z/matches"
+cmp reports/connected_screen.csv "$Z/screen_grade/all/proposals.csv"
+cmp reports/screened_hits.csv "$Z/hits/all/closure.csv"
+cmp reports/screened_assignment.csv "$Z/matches/all/indices.csv"
+for table in proposals closure moves; do
+  cmp "reports/connected_$table.csv" "$Z/grade/all/$table.csv"
+  cmp "reports/screened_$table.csv" "$Z/final/all/$table.csv"
+done
+cmp reports/connected_contrasts.csv "$Z/grade/all/contrasts.csv"
 cmp reports/generated_connectivity.csv "$Z/base/all/connectivity.csv"
 cmp reports/connected_capacity.csv "$Z/bounds/all/capacity.csv"
 cmp reports/connected_access.csv "$Z/access/all/capacity.csv"
