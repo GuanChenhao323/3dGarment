@@ -37,3 +37,30 @@ def test_permutation():
     assert sorted(x) == list(range(1, n + 1))
     assert all(i != j and (i - j) % N == 0 for i, j in enumerate(x, 1))
     assert order(["c", "a", "b"]) == order(["b", "c", "a"])
+
+
+def test_extra_panels_change_the_denominator():
+    from compare_external_fronts import balanced
+
+    assert balanced(600000, 10, 5) == 300000
+    assert balanced(400000, 2, 4) == 400000
+    assert balanced(0, 0, 3) == 0
+    assert balanced(999999, 3, 3) == 999999
+
+
+def test_foreground_leaves_smooth_field_featureless():
+    import io
+
+    import numpy as np
+    from draw_external_fronts import foreground_descriptor
+    from PIL import Image
+
+    im = np.full((192, 192, 3), 183, dtype=np.uint8)
+    with io.BytesIO() as buf:
+        Image.fromarray(im).save(buf, format="PNG")
+        assert not foreground_descriptor(buf.getvalue()).any()
+    im[50:150, 70:110] = 40
+    with io.BytesIO() as buf:
+        Image.fromarray(im).save(buf, format="PNG")
+        z = foreground_descriptor(buf.getvalue()).reshape(12, 12, 10)
+    assert z[5, 5, 0] > 0.8 and not z[0].any()
