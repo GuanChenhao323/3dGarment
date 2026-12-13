@@ -1,0 +1,98 @@
+# Which gathers should change together?
+
+A gathered seam specifies a receiving length D/r for donor length D and ratio r. We test two distinct predictions. Can the generator infer better amounts by pooling distributions over linked seams? Given a single edited seam, can a shared parameter explain which other edges change and by how much? The latter experiment uses the original program and correct addresses. It measures how the representation could support editing.
+
+## Program interventions
+
+The [source audit](../reports/gather_sources_111.csv) covers 111 graphs absent from the training graph set, within the same 500 development images used in the [spatial study](spatial-ratio.md). All 975 gathers match the original harvest by directed addresses and three-decimal ratio. Only 660 have recorded design parameters. Only 72 have an additional program factor expression. Treat both as possible clues.
+
+Following the idea of evaluating edits that affect several locations in [Intent2CAD](https://arxiv.org/html/2611.03449v1), we vary one design leaf per run, keep the body and all other leaves fixed, and execute the garment program again. The candidate list includes recorded ruffle parameters and parameters named by factor expressions. We multiply by 1.02 within range, otherwise 0.98. We require original directed ratios within 1e-6, unchanged panel names, edge types, stitching addresses and flips. This checks local edits with fixed structure. It does not test edits that introduce new seams. The 37 designs without candidates remain in the population accounting. All 74 with candidates rebuilt consistently.
+
+Of [165 edits](../reports/gather_interventions_111.csv), 164 changed at least one declaration by more than 1e-6 and 161 changed at least two. Only 152 changed an actual donor/receiver arc-length ratio by more than 1e-5. We check the original gather addresses only. The 588 declaration responses include 547 length-ratio responses and 41 without either edge length changing by more than 1e-5. Of these 41, 32 concern sleeve top gathering. The [sleeve program](https://github.com/maria-korosteleva/GarmentCode/blob/main/assets/garment_programs/sleeves.py) bounds cuff circumference by wrist size. Whether this bound explains those cases remains untested. All nine others concern one collar-depth intervention. Their program factor expressions disappeared during replay. The [harvest rule](../sewable/harvest/hooks.py) allows a 0.5% numerical match to a design field. A match alone is weak evidence for a functional dependency.
+
+## Editing one seam
+
+Reveal one responding seam and its new reading. Leave every edge outside the predicted group unchanged. Repeat for every responding seed. The group can contain adjacent segments, segments from the same sewing call, equal original declared ratios rounded to six places, or segments sharing any recorded design leaf with the seed. The last three use privileged program information. The material experiment reveals the actual edited length ratio instead of the declaration. Scores within an edit overlap. These are descriptive counts, with separate checks requiring every seed in an edit to succeed.
+
+| Group | Exact declaration set / 588 | Exact material set / 547 | All seeds correct, material edits / 152 |
+|---|---:|---:|---:|
+| Seed alone | 3 | 3 | 3 |
+| Adjacent | 54 | 45 | 17 |
+| Same call | 152 | 131 | 60 |
+| Equal value | 531 | 499 | 141 |
+| Shared design leaf | 588 | 547 | 152 |
+
+See [declaration sets](../reports/gather_edit_labels.csv) and [material sets](../reports/gather_edit_material.csv). The shared-leaf condition has access to the same metadata used to select interventions. It cannot establish generalization to missing or incorrect lineage. Zero-response edits have no seed. In particular this test does not predict whether the parameter can affect a garment in the first place.
+
+We then [compare numerical transfers](../reports/gather_transfer.csv) after seeing the copy failures. For old seed a, edited seed b and sibling x, predict b, x + (b − a) or x b/a. Exact replay requires the respective tolerance on every original gather. A second test freezes the original donor D and receiver R. For prediction p and edited reference q, require both D |1/p − 1/q| and R |p − q| to be at most 3 mm everywhere. This measures the size of a request discrepancy before solving.
+
+| Group and update | Exact labels / 588 | Within 3 mm / 588 | Exact material / 547 | Within 3 mm / 547 |
+|---|---:|---:|---:|---:|
+| Seed alone | 3 | 41 | 3 | 43 |
+| Equal value, scale | 531 | 531 | 355 | 499 |
+| Shared leaf, copy | 531 | 531 | 217 | 375 |
+| Shared leaf, add | 535 | 576 | 247 | 535 |
+| Shared leaf, scale | 554 | 583 | 369 | 542 |
+
+All five over-budget seeds in each scaled shared-leaf test concern level gathering. Even with this privileged grouping, only 112 of 152 material edits replay exactly for every seed. Proportional changes are an approximate model. No drawing is regenerated by this numerical transfer check.
+
+## Supplying the structure
+
+On the 111 graphs we supply the correct actions, pairing and donor roles. We keep the [Common](spatial-ratio.md) inverse-ratio probabilities and Free vectors fixed. Average the 257-bin probabilities within each group and select the highest mass 6 mm window at the group's longest donor. This is the most restrictive donor for a shared inverse-ratio error. Use the resulting amount during panel closure and the same 10 mm solver. Equal values may join unrelated parameters. Of 1,906 pairs sharing one call, 449 have unequal ratios. Of 2,133 equal-ratio pairs, 1,989 have predicted raw donor lengths differing by more than 3 mm.
+
+For the 93 designs containing at least one nonmodal gather, count hits on 961 nonmodal requests at the original donor lengths. Reference feasibility checks whether the independent reference is feasible. Joint feasibility also enforces generation requests. Clean checks the returned reference solution.
+
+| Policy | Hits | All hit | Reference feasible | Clean | Joint |
+|---|---:|---:|---:|---:|---:|
+| Independent | 218 | 2 | 24 | 21 | 4 |
+| Adjacent | 204 | 2 | 27 | 22 | 6 |
+| Same call | 217 | 3 | 32 | 24 | 6 |
+| Call and equal value | 223 | 3 | 29 | 23 | 7 |
+| Equal value | 214 | 5 | 28 | 22 | 9 |
+| Permuted value groups | 193 | 4 | 23 | 20 | 6 |
+| Declared amounts | 961 | 93 | 79 | 52 | 78 |
+
+[Conditional results](../reports/gather_groups_given_111.csv) and [paired differences](../reports/gather_groups_given_pairs.csv) show five joint gains and zero losses with true numeric groups versus independent requests. This small exploratory comparison has a two-sided sign p of 0.0625 and four fewer individual hits. Even oracle membership leaves most amounts unresolved.
+
+## Autonomous image generation
+
+Reuse the Plain generator, its own pairings, predicted gather positions and donor directions, Free vectors, and the frozen Common probability head. An additional [affinity predictor](gather-peers.md) trained on numerical agreement scores pairs of predicted gathers. In descending score order, merge two groups only if every cross-group score is at least 0.5. Compare with connectivity through a shared panel vertex on the donor or receiver side, and with permuting the learned memberships while retaining group sizes using seed 1212 plus the case rank. The learned arm uses extra training. No validation labels are used to generate either groups or geometry.
+
+Score new geometry and projected results with independent rematching. For the separate request and grouping audits, freeze the prior Late alignment and raw donor lengths. Of 2,279 proposed gather positions, 870 have matching reference gathers and the correct donor direction. A proposed link is known only if both ends qualify. The link target is equality of the stored reference ratios, which may merge unrelated parameters.
+
+| Method | Confirmed equal / known links | Unknown links | Nonmodal hits / 752 | Complete | T2 | Verified / 500 | Exact verified | IoU | Pair F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Common | — | — | 146 | 184 | 172 | 110 | 75 | .69950 | .71338 |
+| Learned | 1,273 / 1,294 | 2,123 | 149 | 181 | 175 | 112 | 77 | .69917 | .70987 |
+| Adjacent | 648 / 688 | 570 | 141 | 180 | 174 | 111 | 76 | .69935 | .70849 |
+| Permuted | 773 / 1,121 | 2,296 | 127 | 181 | 174 | 112 | 77 | .69903 | .71223 |
+
+The [link audit](../reports/gather_groups_graph.csv) finds 1,273 of 1,317 eligible ties for Learned, yet only 1,273 of 3,417 proposed links are confirmed. In the [request audit](../reports/gather_groups_requests.csv), only three more eligible nonmodal requests meet tolerance than for Common. The [full evaluation](../reports/gather_groups_500.csv) retains 15 generation rejections in every arm. Learned fixes 30 errors and introduces seven. Common fixes 33 and introduces eleven. Match counts differ, so residual counts alone do not rank designs.
+
+[Paired verification](../reports/gather_groups_pairs.csv) has two wins and zero losses over Common, a difference of 0.4 percentage points with a paired 95% interval of 0.0 to 1.0 and sign p of 0.50. [Nonmodal designs](../reports/gather_groups_family.csv) improve from two to three verifications among 303. All four arms verify only four of 111 unseen graphs. Learned and Permuted verify exactly the same designs.
+
+The permutation leaves the graph and plan unchanged on 307 designs, including both gains. Among the 193 designs with changed memberships, no verification flips. This control cannot isolate the benefit of learning shared memberships on the gains. The additional predictor is therefore excluded from the primary baseline. The next discriminating experiment is to supply correct amounts while keeping predicted addresses fixed and count gains separately by match coverage. The supplied-action result alone does not show how much of that benefit can survive generated topology.
+
+## Reproduction
+
+Continue from [spatial ratio reproduction](spatial-ratio.md#reproduction) and [peer training](gather-peers.md#reproduction) with the same shell variables. Use a fresh directory U under the server home, the existing private harvest parent HARVEST containing harvest_b* folders, and the clean GarmentCode checkout GC at d449629979028123a5c4dc9e732a2ec19b7fce31. DATA is the read-only garmentcode-v2/data directory. The shared files accessed for interventions are individual body measurement YAMLs. Keep inputs, fitted weights, plans, case records and hashes on the server.
+
+```bash
+set -e
+export PYTHONPATH="${PYTHONPATH:-}:$GC"
+export MPLCONFIGDIR="$HOME/cache/matplotlib" XDG_CACHE_HOME="$HOME/cache"
+mkdir -p "$U"
+for flag in --first ""; do
+  "${py[@]}" scripts/probe_gather_sources.py "$PAIR" "$S/check" "$HARVEST" "$DATA" "$GC" "$U/src" $flag
+  "${py[@]}" scripts/pool_gather_laws.py "${C[@]}" "$S/check" "$CELL" "$S/full" "$HARVEST" "$U/pool" $flag
+  "${py[@]}" scripts/draw_ratio_groups.py "${args[@]}" "$CELL" "$S/full" "${P[@]}" "$S/draw" "$J/full/fit" "$U/draw" --workers 2 $flag
+done
+for flag in --first ""; do
+  "${py[@]}" scripts/grade_ratio_groups.py "$PAIR" "$REF" "$H/draw" "$H/grade" "$S/draw" "$S/grade" "$U/draw" "$U/grade" --workers 3 $flag
+  "${py[@]}" scripts/score_gather_sources.py "$U/src" "$U/pool" "$U/edit" $flag
+  "${py[@]}" scripts/transfer_gather_edits.py "$U/src" "$U/pool" "$U/transfer" $flag
+done
+"${py[@]}" scripts/audit_group_permutation.py "$U/draw" "$U/grade"
+```
+
+Run `python -B -m unittest discover -s tests -p test_gather_group_tables.py` for consistency checks on the public summaries. The [dated log](../reports/daily/2026-12-13.md) records the order of exploratory choices. The formal test and physical experiments remain untouched.

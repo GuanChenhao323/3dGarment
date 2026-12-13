@@ -133,3 +133,5 @@ done
 ```
 
 Use `python -B -m unittest discover -s tests -p test_spatial_ratio_tables.py` for the aggregate consistency checks and `python -B scripts/plot_spatial_ratio.py` to rebuild the figure. In the distribution contrast table, hit differences are in millionths and error differences in micrometres. The candidate table's original policy uses the previous ratio for correct roles and 1.10 for missing or reversed gathers when roles are supplied.
+
+The [follow-up grouping experiment](gather-groups.md) tests shared ratio estimates, program interventions and transfer from one edited seam.
