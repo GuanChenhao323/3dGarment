@@ -161,7 +161,7 @@ def run(
             raise ValueError("Labels revealed")
         truth = expand(g, [codes[j] for j in order])
         scores = evaluate(
-            g, r["entry"]["drawing"]["geometry"], truth, plans, a["source"]
+            g, r["entry"]["drawing"]["geometry"], truth, plans, a["geometry"]["source"]
         )
         rec = {
             "rank": i,

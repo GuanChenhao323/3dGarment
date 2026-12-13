@@ -279,11 +279,11 @@ def run(paired, replay, audit, out, first):
             "input": files[f.name],
             "audit": af[f.name],
             "population": row["population"],
-            **data,
+            "geometry": data,
         }
         record_json(f, record)
         dst[f.name] = digest(f)
-        rows.append(record)
+        rows.append({"population": record["population"], **record["geometry"]})
         if len(rows) % 20 == 0:
             print(len(rows), flush=True)
     if len(rows) != n or (
