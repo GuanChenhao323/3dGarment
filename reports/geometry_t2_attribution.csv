@@ -1,0 +1,13 @@
+support,method,subset,n,eligible,valid,complete,verified,t2,directed_clean,matched_clean,default_fail,other_fail,unmatched,t2_only,default_on_loss,verified_only
+total,separate,all,500,500,485,183,111,179,246,247,68,0,4063,34,48,25
+total,equal,all,500,500,485,183,92,242,245,245,3,0,4046,97,0,6
+total,separate,both,500,176,176,176,111,113,112,113,0,0,0,26,0,25
+total,equal,both,500,176,176,176,92,95,95,95,0,0,0,8,0,6
+total,separate,neither,500,295,295,0,0,66,133,133,67,0,4037,8,48,0
+total,equal,neither,500,295,295,0,0,144,147,147,3,0,4014,86,0,0
+total,separate,only_equal,500,7,7,0,0,0,1,1,1,0,26,0,0,0
+total,equal,only_equal,500,7,7,7,0,0,0,0,0,0,0,0,0,0
+total,separate,only_separate,500,7,7,7,0,0,0,0,0,0,0,0,0,0
+total,equal,only_separate,500,7,7,0,0,3,3,3,0,0,32,3,0,0
+total,separate,invalid,500,15,0,0,0,0,0,0,0,0,0,0,0,0
+total,equal,invalid,500,15,0,0,0,0,0,0,0,0,0,0,0,0
