@@ -76,3 +76,5 @@ done
 ```
 
 Only aggregate numbers leave the server. Private case indices correspond to the original development order. The panel vocabulary smoke check uses 128 training and eight development designs.
+
+The [panel sequence experiment](panel-sequence.md) tests this encoding in autonomous prediction and traces errors from edge placement through final candidate selection.
