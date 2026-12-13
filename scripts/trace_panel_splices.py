@@ -60,7 +60,9 @@ def trace(i, ref, t, ctx):
     result = {"separate": q}
     if q["stats"]["complete"]:
         codes = interventions(
-            q["drawing"]["geometry"]["stitches"], rules, q["proof"]["initial"]["ops"]
+            q["drawing"]["geometry"]["stitches"],
+            rules,
+            json.loads(compact(q["proof"]["initial"]["ops"])),
         )["both"]
         result["reference"], after = check(codes)
         if v != after:
