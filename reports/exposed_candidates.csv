@@ -1,0 +1,7 @@
+support,method,policy,n,present,paths,count,drawn,exact,complete,exact_complete,pred,full,oracle,paths_count,paths_drawn,paths_exact,paths_complete,paths_exact_complete,paths_pred,paths_full,paths_oracle
+unseen_other,plain,picked,93,83,83,10,10,0,0,0,0,0,0,10,10,0,0,0,0,0,0
+unseen_other,plain,any,93,83,664,29,29,3,5,1,0,0,0,77,77,3,7,1,0,0,0
+unseen_other,joint,picked,93,79,79,13,13,1,0,0,0,0,0,13,13,1,0,0,0,0,0
+unseen_other,joint,any,93,79,619,28,28,3,1,1,0,0,0,86,86,3,1,1,0,0,0
+unseen_other,union,picked,93,84,162,16,16,1,0,0,0,0,0,23,23,1,0,0,0,0,0
+unseen_other,union,any,93,84,1283,35,35,3,5,1,0,0,0,163,163,6,8,2,0,0,0

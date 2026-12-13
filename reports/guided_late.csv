@@ -1,0 +1,3 @@
+support,method,n,raw_valid,raw_complete,raw_matched,raw_over,raw_cut_fail,raw_clean,raw_iou_ppm,raw_f1_ppm,valid,generation_rejected,relation_rejected,solver_failed,complete,matched,over,fixed,harmed,directed,t1_fail,cut_directed,stable_cut,verified,exact_verified,t2,strict,post_complete,lost,reassigned,iou_ppm,f1_ppm,cd_um
+unseen_other,teacher,93,77,2,1519,245,25,0,529058,398139,77,16,0,0,2,1519,240,6,1,0,24,0,0,0,0,2,0,2,25,16,528731,397648,24664
+unseen_other,exposed,93,77,2,1497,238,25,0,529155,392084,77,16,0,0,2,1497,234,4,0,0,24,0,0,0,0,2,0,2,29,18,528820,392712,24891

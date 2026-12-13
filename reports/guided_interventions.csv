@@ -1,0 +1,9 @@
+support,method,policy,n,eligible,valid,matched,complete,over,t1_fail,t2,verified,exact_verified
+unseen_other,teacher,original,93,2,2,58,2,16,0,0,0,0
+unseen_other,teacher,amount,93,2,2,58,2,12,0,0,0,0
+unseen_other,teacher,role,93,2,2,58,2,14,0,0,0,0
+unseen_other,teacher,both,93,2,2,58,2,0,0,2,2,1
+unseen_other,exposed,original,93,2,2,58,2,16,0,0,0,0
+unseen_other,exposed,amount,93,2,2,58,2,12,0,0,0,0
+unseen_other,exposed,role,93,2,2,58,2,14,0,0,0,0
+unseen_other,exposed,both,93,2,2,58,2,0,0,2,2,1

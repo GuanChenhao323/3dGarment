@@ -1,0 +1,5 @@
+support,method,n,subset,designs,plain_oriented,open_oriented,complete,over,declared_pass,missed_gather,aligned_gather,ease_as_gather
+unseen_other,teacher,93,known,39,2,10,2,16,16,10,4,2
+unseen_other,exposed,93,known,39,2,10,2,16,16,10,4,2
+unseen_other,teacher,93,new,54,0,0,0,0,0,0,0,0
+unseen_other,exposed,93,new,54,0,0,0,0,0,0,0,0
