@@ -1167,3 +1167,11 @@ On [seven external template families](../docs/external-fronts.md), the continuou
 ### Conditional and blind first-panel boundaries
 
 A [reference-selected restart](../docs/panel-boundaries.md) retains the predicted edge actions and forces one panel separator. With contact training this exposes a correct two-panel prefix on 46 of 112 original external renders, versus zero when the same restarts choose the next action freely. The reference identifies eligible starts. In a separate blind test, eight high-scoring starts per image produce some compatible two-panel prefix on 19 designs, only three of which include a correct connection between the panels. No correct prefix reaches the eight highest scores. Conditioning on the first boundary exposes a search limitation, while the blind test shows a remaining shortage of correctly connected proposals.
+
+### Do explicit contact proposals improve the complete design?
+
+We [predict connected panel pairs](../docs/contact-proposals.md) with their shared edge addresses. The top eight predictions recover 532 of 1,271 distinct design–contact occurrences internally. All nonidentity cyclic shifts produce between 37 and 87. The external result is different. All 111 shifts recover exactly as many as correct pairing, 16 of 768. We find no evidence that this top-eight score transfers across the external image distribution.
+
+When eight contact proposals initialize separate continuations, the model finishes at least one plan for 111 of 112 internal designs. Global search finishes 105, but selects the correct unsigned graph on 38 designs versus 22 with contact initialization, or 30 after contact-based reranking. Neither pool contains an exact match for the 18 targets with unseen unsigned graphs.
+
+On identical global-search drawings, switching equality projection to predicted rules repairs 77 directed reference errors and introduces 26, leaving 278 of 1,810 matches above 3 mm. Independent garment verification increases from 18 to 23 of 112. Applying the two policies during closure as well increases verification from 21 to 26. Repeating both comparisons on nearest-neighbor and image-initialized plans adds no new beneficiaries beyond the original five. All five have familiar graph structures. This evidence separates a local effect of rule execution from the open question of generalization.
