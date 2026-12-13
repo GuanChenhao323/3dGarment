@@ -31,8 +31,8 @@ def measure(item, ref, text):
     if (
         error
         or compact(p.to_json()) != compact(entries["raw"]["pattern"])
-        or compact(ops) != compact(stated)
-        or compact(entries["predicted"]) != compact(entries["declared"])
+        or json.loads(compact(ops)) != stated
+        or entries["predicted"] != entries["declared"]
     ):
         raise ValueError("Not an exact reference replay")
     targets = expected(gt, truth)
