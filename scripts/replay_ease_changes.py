@@ -16,6 +16,8 @@ from score_stitch_program import reference
 from seam_fragments import signature
 from stitch_topology import contour_key, structure
 
+from sewable.gen.stitch_program import compact
+
 
 def edits(stitches, codes, truth):
     lookup = {pair(*op[1:3]): op for op in truth}
@@ -64,7 +66,7 @@ def replay(m, ref, p, d, g, h):
         {"drawing": drawing, "solutions": steps},
         g["exact"][m],
     )
-    if detail["initial"] != trace:
+    if compact(detail["initial"]) != compact(trace):
         raise ValueError("Different initial mapping")
     scores = {
         "plain_ease": a,
