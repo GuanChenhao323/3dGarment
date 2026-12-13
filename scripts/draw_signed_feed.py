@@ -1,6 +1,7 @@
 """Blind gather programs and pre-closure interventions at fixed generated seam addresses."""
 
 import argparse
+import json
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
@@ -86,7 +87,7 @@ def worker(task):
     result = {"plain": rollout(meta["rank"], p["plain"], b)}
     if guide is not None:
         result["open"] = rollout(meta["rank"], guide["open"], None)
-    record_json(f, {**meta, "paths": result})
+    record_json(f, json.loads(compact({**meta, "paths": result})))
     return f.name, digest(f)
 
 
