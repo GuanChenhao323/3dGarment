@@ -133,7 +133,7 @@ def dimensions(rows):
             weights = np.random.default_rng(1212).multinomial(n, np.ones(n) / n, 10000)
             den = weights @ np.bincount(ids)
             for j, k in enumerate(("donor", "receiver")):
-                a, b = np.array([v[:, :, j] for _, v in common]).T
+                a, b = np.array([v[:, j] for _, v in common]).T
                 diff = np.abs(b) - np.abs(a)
                 means = (weights @ np.bincount(ids, weights=diff)) / den
                 lo, hi = np.percentile(means, [2.5, 97.5])
