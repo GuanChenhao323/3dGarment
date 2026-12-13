@@ -1,0 +1,13 @@
+support,method,n,valid,both,degrees,oriented,rings,exact
+total,prefix,500,498,279,272,263,171,166
+total,mean,500,498,288,281,271,183,178
+total,any,500,498,382,361,348,285,270
+seen,prefix,389,389,262,258,253,168,165
+seen,mean,389,389,265,262,257,177,175
+seen,any,389,389,337,329,321,275,265
+unseen,prefix,111,109,17,14,10,3,1
+unseen,mean,111,109,23,19,14,6,3
+unseen,any,111,109,45,32,27,10,5
+new_order,prefix,62,60,1,1,0,0,0
+new_order,mean,62,61,4,3,1,2,1
+new_order,any,62,61,12,6,3,5,2

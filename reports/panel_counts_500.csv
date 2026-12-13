@@ -1,0 +1,17 @@
+support,method,n,valid,panels,stitches,both,degrees,ordered,plan,incidence,oriented,rings,exact
+total,prefix,500,498,353,281,279,272,270,169,272,263,171,166
+total,predicted,500,500,357,298,296,288,286,178,256,237,173,156
+total,shifted,500,500,50,13,4,1,0,0,0,0,1,0
+total,reference,500,500,500,500,500,500,500,500,288,238,323,224
+seen,prefix,389,389,307,263,262,258,256,166,258,253,168,165
+seen,predicted,389,389,315,273,273,269,267,175,244,229,170,155
+seen,shifted,389,389,39,11,3,1,0,0,0,0,1,0
+seen,reference,389,389,389,389,389,389,389,389,274,232,277,220
+unseen,prefix,111,109,46,18,17,14,14,3,14,10,3,1
+unseen,predicted,111,111,42,25,23,19,19,3,12,8,3,1
+unseen,shifted,111,111,11,2,1,0,0,0,0,0,0,0
+unseen,reference,111,111,111,111,111,111,111,111,14,6,46,4
+new_order,prefix,62,60,18,2,1,1,1,0,1,0,0,0
+new_order,predicted,62,62,16,5,3,3,3,0,1,0,0,0
+new_order,shifted,62,62,7,1,1,0,0,0,0,0,0,0
+new_order,reference,62,62,62,62,62,62,62,62,3,0,30,0
