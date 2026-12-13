@@ -1,0 +1,12 @@
+support,n,subset,eligible,failed,flagged_only,native_only,nonmodal_only,missing_only,extra_only,reversed_only,amount_only,closure_only,role_only,flagged_any,native_any
+total,500,all,500,235,6,7,170,22,33,3,117,0,62,18,21
+total,500,complete,183,71,0,0,57,9,9,2,43,0,21,0,0
+seen,389,all,389,177,4,5,127,20,27,3,87,0,52,12,14
+seen,389,complete,179,71,0,0,57,9,9,2,43,0,21,0,0
+unseen,111,all,111,58,2,2,43,2,6,0,30,0,10,6,7
+unseen,111,complete,4,0,0,0,0,0,0,0,0,0,0,0,0
+new_order,62,all,62,32,1,1,23,2,4,0,16,0,7,3,4
+new_order,62,complete,1,0,0,0,0,0,0,0,0,0,0,0,0
+other,303,all,303,219,6,7,170,22,17,3,117,0,46,18,21
+other,303,complete,63,62,0,0,57,9,0,2,43,0,12,0,0
+unseen_other,93,all,93,57,2,2,43,2,5,0,30,0,9,6,7
