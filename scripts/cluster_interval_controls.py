@@ -80,6 +80,8 @@ def run(paired, refs, roots, out, first):
                 for k in FIELDS
             },
         }
+        # Contour keys contain tuples. Match their JSON array representation on replay.
+        row = json.loads(json.dumps(row))
         record_json(out / f, row)
         files[f] = digest(out / f)
         if not first and i <= 8 and files[f] != pilot[f]:
