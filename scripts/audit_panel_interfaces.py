@@ -112,8 +112,8 @@ def evaluate(obj, raw, z, prior):
     return out
 
 
-def run(paired, refs, guide, votes, draw, pred, grade, previous, out, first):
-    roots = [guide, votes, draw, pred, grade, previous]
+def run(paired, refs, guide, votes, draw, pred, grade, previous, control, out, first):
+    roots = [guide, votes, draw, pred, grade, previous, control]
     names = (
         "guide_openings",
         "predict_fragment_votes",
@@ -121,6 +121,7 @@ def run(paired, refs, guide, votes, draw, pred, grade, previous, out, first):
         "predict_panel_interfaces",
         "grade_fragment_votes",
         "score_panel_interfaces",
+        "score_panel_paths",
     )
     meta, locks = zip(
         *(inputs(p, "all", k) for p, k in zip(roots, names, strict=True)), strict=True
@@ -130,7 +131,8 @@ def run(paired, refs, guide, votes, draw, pred, grade, previous, out, first):
         or meta[3]["paired"] != digest(paired / "paired.json")
         or meta[3]["inputs"] != [digest(p / "all/done.json") for p in roots[:3]]
         or not meta[5]["refs"] == meta[4]["refs"] == digest(refs)
-        or meta[5]["inputs"] != [digest(p / "all/done.json") for p in roots[:5]]
+        or meta[5]["inputs"]
+        != [digest(p / "all/done.json") for p in [*roots[:5], control]]
     ):
         raise ValueError("Different data")
     _, pilot = inputs(pred, "first", "predict_panel_interfaces")
@@ -171,10 +173,12 @@ def run(paired, refs, guide, votes, draw, pred, grade, previous, out, first):
     )
     for i, (ref, item) in enumerate(islice(pairs, 8) if first else pairs, 1):
         f = f"case_{i:03d}.json"
-        g, v, d, z, b, q = [checked(p, h, i) for p, h in zip(roots, locks, strict=True)]
+        g, v, d, z, b, q, _ = [
+            checked(p, h, i) for p, h in zip(roots, locks, strict=True)
+        ]
         hh = [h[f] for h in locks]
         if (
-            q["input"][:5] != hh[:5]
+            q["input"] != [*hh[:5], hh[6]]
             or q["input"][4] != hh[4]
             or z["input"] != hh[:3]
             or b["input"][0] != hh[2]
@@ -230,6 +234,7 @@ if __name__ == "__main__":
         "pred",
         "grade",
         "previous",
+        "control",
         "out",
     ):
         ap.add_argument(k, type=Path)
