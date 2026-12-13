@@ -94,3 +94,17 @@ def test_contrasts_match_all_rows():
         and r["higher"] == 500
         for r in full["contrasts"]
     )
+
+
+def test_match_requirement_separate_from_checker():
+    from count_generated_spr import indicators
+
+    ref, a, b, v = setup()
+    arm = one(1, ref, a, b, v)["continued"]
+    official = next(r for r in arm["rows"] if r["method"] == "predicted")
+    item = arm["trace"]["arms"]["predicted"]
+    assert official["t2"] == 1
+    unmatched = dict(official, status="no_match", matched=0, t2=0, complete=0)
+    out = indicators(unmatched, item, {"verified": 0})
+    assert out["checker_t2"] == out["unmatched_t2"] == out["no_match"] == 1
+    assert out["paired_t2"] == out["paired_spr"] == 0

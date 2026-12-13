@@ -22,7 +22,7 @@ test -s "$study/paired/paired.json"
 test -s "$refs"
 check_sources() {
     git diff --quiet "$rev" -- sewable/ configs/ scripts/{run_generated_continuation,wait_stitch_device}.sh \
-        scripts/{continue_generated_geometry,grade_generated_geometry,decode_paired_development,check_paired_8b,prepare_stitch_8b,train_stitch_program,predict_stitch_program,stitch_greedy,stitch_prefix,score_stitch_program,solve_local_seam_graph,trace_sparse_repairs,compare_visible_repairs,seam_fragments,audit_edge_capacity,audit_sewn_order,rematch_coupled_images,score_rule_recovery,stitch_topology,score_joint_runs,summarize_visual_mates}.py
+        scripts/{continue_generated_geometry,count_generated_spr,grade_generated_geometry,decode_paired_development,check_paired_8b,prepare_stitch_8b,train_stitch_program,predict_stitch_program,stitch_greedy,stitch_prefix,score_stitch_program,solve_local_seam_graph,trace_sparse_repairs,compare_visible_repairs,seam_fragments,audit_edge_capacity,audit_sewn_order,rematch_coupled_images,score_rule_recovery,stitch_topology,score_joint_runs,summarize_visual_mates}.py
 }
 check_sources
 exec 5>>"$out/continue.lock"
@@ -50,5 +50,6 @@ for n in 8 500; do
     check_sources
     CUDA_VISIBLE_DEVICES="" "$py" -B -u scripts/grade_generated_geometry.py \
         "$study" "$pred" "$refs" "$out/audit" --fits "$fits" --bridge "$out/answers" --n "$n"
+    CUDA_VISIBLE_DEVICES="" "$py" -B scripts/count_generated_spr.py "$out/audit" --n "$n" > "$out/spr_$n.csv"
 done
 echo "$(date -Is) conditional development diagnostic complete"
