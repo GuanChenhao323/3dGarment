@@ -2,7 +2,8 @@ import numpy as np
 import pytest
 from bounded_ease import guarded, halfspaces, lengths, weights
 from free_boundary_lengths import decode, restore
-from test_free_boundary_lengths import sample
+
+from tests.test_free_boundary_lengths import sample
 
 
 def test_panel_freedom():
