@@ -29,6 +29,10 @@ In the references, 919 runs contain 1,838 sewn pairs across 232 designs. Among t
 
 ## Is a single local ratio feasible?
 
+![Illustrative bounds and empirical local successes](../paper/local_allocation.svg)
+
+Rebuild the figure with `python -B scripts/plot_local_allocation.py`. Its first three panels are synthetic. The final panel uses the aggregate table.
+
 Suppose two panels meet across several consecutive segments. We ask whether a common ratio of the local arc lengths on panel A to panel B can satisfy every reference declaration. A single total ratio for a whole join does not prescribe how the excess is distributed. Our test is specifically about constant local ratios.
 
 Write U for the declared first length and V for the second. At tolerance e, the allowed lengths obey

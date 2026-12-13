@@ -1020,6 +1020,10 @@ At equal proposal counts, [prioritizing missing panel and seam count pairs](../d
 
 ### Local changes in fabric allocation
 
+![Two adjacent sections with the same total lengths but different local allocation](local_allocation.svg)
+
+*The first three panels use an illustrative join. The fourth shows local agreement on the selected development runs. The uniform control retains both requested material totals before solving.*
+
 A seam can transition from plain sewing to gathering along a smooth boundary. Matching mesh vertex counts, as in the [sampling stage of the implicit-field implementation](https://github.com/Cao-Cong0/Learning-Sewing-Patterns-via-Latent-Flow-Matching-of-Implicit-Fields/blob/cf5804937361de55e9ba95213d7224ac0d6550bf/Pattern_extraction/utils/patterns.py#L960-L1000), leaves the required local arc-length ratios unspecified. To test when the distinction matters, we [derive an interval of feasible ratios](../docs/paired-runs.md) for each pair of sewn edges, allowing each reference arc to shrink by up to half or lengthen freely. Even in this relaxation, 128 of 919 consecutive runs have no common ratio within 3 mm tolerance. Each combines plain sewing and gathering. Each original section passes individually.
 
 Using the [same closed drawing](../docs/common-start.md) for all interventions, we match both segments of 117 of the 128 runs before solving. We count missing runs as failures. Separate achieves both directed tolerances on 109 runs. Replacing local requests by a uniform ratio while preserving each side's target material leaves zero successes. Both runs pass on 51 of the 64 affected designs under Separate. This subset deliberately concentrates on nonuniform requirements. It measures whether a generated program can realize them. The comparison does not show that program-derived supervision is necessary. Measured, trained on geometric labels, passes 113 runs. On the seven affected designs with unseen contour graphs, Separate passes both runs on two, with no complete directed successes on the entire drawings.
