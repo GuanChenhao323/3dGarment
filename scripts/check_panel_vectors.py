@@ -104,7 +104,7 @@ def bounds(d, ops):
         return dict.fromkeys(EXTRA, 0)
     p = parse_output(compact(d["geometry"]), "geometry")[0]
     edges = straight(p, ops)
-    lo, hi = [sum(blocked(*e, r) for e in edges.values()) for r in (10, 20)]
+    lo, hi = [sum(int(blocked(*e, r)) for e in edges.values()) for r in (10, 20)]
     if hi > lo:
         raise ValueError("Nonmonotone")
     return dict(
