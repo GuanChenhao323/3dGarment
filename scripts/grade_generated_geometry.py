@@ -353,6 +353,9 @@ def run(study, pred, refs, out, fits=None, bridge=None, n=BATCH):
         raise ValueError("Wrong validation list")
     with (d / "geometry.val.jsonl").open() as src:
         source = [json.loads(s) for s in src]
+    if short:
+        # The constrained smoke trial decoded only the first eight of 32 images.
+        source = source[:BATCH]
     if len(cases) != len(source) or any(
         r["split"] != "val"
         or any(r[k] != c[k] for k in ("images", "garment_id", "design_id"))
