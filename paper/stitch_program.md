@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Working manuscript, 13 December 2026. The results below use development images. The reserved 2,000-design paired experiment is pending.*
+*Working manuscript, 14 December 2026. The results below use development images. The reserved 2,000-design paired experiment is pending.*
 
 ## Research question
 
@@ -1065,3 +1065,7 @@ On the common-start outputs, [directing additional paired boundary samples](../d
 Every one of the 24 jointly infeasible Receiver cases has a [locally incompatible pair of requests](../docs/ratio-set-coverage.md). In 21 cases the model identified the correct donor on each conflicting pair but requested an incompatible amount. In three it missed a gather. Removing only the conflicting predictions while retaining all reference requests restores joint feasibility in 23 cases.
 
 On the same generated outlines, we rank up to four further programs using either independent gather distributions or a learned model of which gathers share a ratio. With the original median retained first, five choices cover a jointly feasible solution on eight and nine of the 62 complete nonmodal designs respectively. Independent verification covers 112 and 114 of 500 designs with hindsight, compared with 111 for the median. Always applying the first linked alternative where available verifies 113 designs but increases the fixed-address reference violation count from 999 to 1,024. The opportunity for selection is small and the current rule sacrifices seam accuracy.
+
+### Selection using the model's own seam checks
+
+We [switch to the first linked alternative](../docs/ratio-selection.md) only when it introduces no new violation of its own instructions at any stitch address. This rule switches 263 designs, preserving the two additional verified designs. It repairs 51 independent seam errors and introduces 55. Average panel IoU decreases by .001207 (paired 95% interval −.001788 to −.000666). The rule therefore fails our joint development criterion. Both gains occur on previously seen contour graphs.

@@ -1,0 +1,13 @@
+support,method,n,verified,t2,t1_fail,iou_ppm,f1_ppm,post_complete,reassigned,lost
+total,median,500,111,179,72,700177,706885,181,18,46
+total,linked_subset,500,113,182,69,698969,707397,181,82,139
+seen,median,389,107,166,45,743717,774589,177,5,33
+seen,linked_subset,389,109,169,42,742464,774334,177,51,99
+unseen,median,111,4,13,27,547590,469618,4,13,13
+unseen,linked_subset,111,4,13,27,546541,472817,4,31,40
+new_order,median,62,1,5,18,504766,402084,1,7,9
+new_order,linked_subset,62,1,5,18,504073,400240,1,17,28
+other,median,303,1,11,62,646929,615636,61,18,46
+other,linked_subset,303,3,14,60,645203,616906,61,82,137
+unseen_other,median,93,0,2,25,534131,423230,0,13,13
+unseen_other,linked_subset,93,0,2,25,533072,427720,0,31,40

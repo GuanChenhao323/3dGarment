@@ -82,3 +82,5 @@ PYTHONPATH="scripts:." python -B -m pytest -q -p no:cacheprovider tests/test_loc
 ```
 
 Only the three aggregate CSVs are public. Input hashes, per-design programs, solutions, rejection states, local witnesses and rematching evidence remain in the sealed server archives.
+
+The [selection test](ratio-selection.md) measures what happens when a replacement must preserve every previously passing predicted address.
