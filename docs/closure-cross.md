@@ -10,6 +10,33 @@ The [independent grader](../scripts/grade_closure_rules.py) rematches each start
 
 The two diagnostic cells ED and SD use the corresponding independent declarations on matched addresses and equality for every unmatched output. Only the grader can construct them. With complete correspondence we also minimize the maximum displacement radius required by all directed length inequalities at a 3 mm tolerance. This linear model preserves the shape of sewn edges up to positive scale and allows free straight edges to turn. It includes motion limits on curve support. The bound is specific to these degrees of freedom. A feasible solution need not pass cutting or rematching. A cut failure of one witness does not exclude other feasible solutions.
 
+## Whole designs and the final rule set
+
+[All 500 designs](../reports/closure_cross_closure.csv) include the same 15 generation rejections. T2 tests all generated seams and defaults to equality on unmatched ones. Verification additionally requires complete matching, directional agreement, cutting and stable rematching. The last two rows use privileged information.
+
+| Start and projection | Verified | Exact and verified | T2 | IoU | Pair F1 | Unseen verified / 111 |
+|---|---:|---:|---:|---:|---:|---:|
+| EE | 92 | 56 | 242 | .688468 | .713441 | 4 |
+| ES | 110 | 77 | 179 | .693706 | .709004 | 4 |
+| SE | 87 | 54 | 150 | .699875 | .711892 | 4 |
+| SS | 111 | 78 | 179 | .701204 | .712701 | 4 |
+| ED | 120 | 84 | 293 | .691579 | .710118 | 4 |
+| SD | 137 | 99 | 219 | .700556 | .712765 | 4 |
+
+The [paired comparison](../reports/closure_cross_contrasts.csv) isolates projection at a fixed start. From E, substituting S at projection gains 24 verifications and loses six. From S it gains 25 and loses one. Changing the start with S projection adds only one verification and loses none. The T2 effect of S projection changes sign, from −63 at E to +29 at S. The verification gain does not generalize to the T2 endpoint. With declarations at projection, the two starts gain another 10 and 26 verifications respectively over predicted projection, with no losses.
+
+Each start has 183 complete correspondences, 176 in common. In the [linear feasibility check](../reports/closure_cross_capacity.csv), 124 E and 143 S starts admit a solution within 10 mm, with 117 designs feasible under both. On unseen topologies only four starts per policy even have complete matches. All four verify already. Substituting reference declarations at projection cannot recover missing pairs.
+
+## Fixed reference addresses
+
+[Freeze the Prior map](../scripts/audit_closure_anchors.py) to compare residuals on exactly 8,983 matched seams in 477 designs including partial matches. This map differs from the independently rematched whole-design scores. Before projection, 1,123 E and 997 S seams exceed tolerance. The [final counts](../reports/closure_anchor_moves.csv) are EE 1,095, ES 1,078, SE 1,154 and SS 978. S projection fixes 147 and harms 130 from E, versus 236 and 60 from S, an interaction of −159 errors.
+
+Comparing EE to SS fixes four plain seams, 117 frequent-ratio gathers and 135 other gathers. It introduces 53 plain and 86 ease errors. For the 986 nonmodal gathers the error count drops from 973 to 838, improving 55 designs and worsening none. Of the 148 passing residuals, 142 also have the correct donor. In the unseen subset, 30 of 239 nonmodal matches improve and none regress.
+
+[Instruction attribution](../reports/closure_roles.csv) places all 139 harms at the requested gather itself, already outside tolerance after S closure. Of 141 gather requests on reference plain or ease seams, 139 regress. Local and Backoff both request the same donor in 45 of the regressions. Conversely, all 135 nonmodal fixes have the correct donor, including 79 where neither lookup selects it. Requiring lookup agreement would discard these requests.
+
+[Check correspondence](../scripts/compare_closure_addresses.py) before interpreting this association. Of 8,983 anchors, [8,012 retain both ordered reference edges](../reports/closure_addresses.csv) at the two starts. They account for 101 harms (24 plain, 77 ease) and 110 nonmodal fixes. Restricting further to designs with complete correspondence at both starts leaves 26 harms (one plain, 25 ease) and 52 nonmodal fixes. All 19 stable unseen nonmodal fixes come from partial designs. These checks concern the two initial matches. They do not establish final correspondence or isolate a single intervention from coupled geometry changes.
+
 ## Measuring the change in geometry
 
 The [motion audit](../scripts/measure_closure_motion.py) compares corresponding panel vertices. Free denotes independent closure with the same underlying vectors. We report the largest per-vertex L1 change. For translation alignment, use the coordinates x + y and x − y. The L1 ball in the original coordinates becomes a square in these coordinates. Centering each panel's displacement ranges independently gives the exact minimum maximum L1 change under translations.
@@ -55,8 +82,18 @@ Continue from the [geometry controls](geometry-controls.md#reproduction), the [s
 set -euo pipefail
 run_both scripts/cross_closure_rules.py "$G/draw" "$F/draw" "$U/blind"
 run_both scripts/grade_closure_rules.py "$PAIR" "$REF" "$G/draw" "$F/draw" "$G/grade" "$U/blind" "$U/grade"
+run_both scripts/audit_closure_anchors.py "$G/draw" "$F/draw" "$G/grade" "$H/grade" "$U/blind" "$U/anchor"
+run_both scripts/attribute_closure_errors.py "$U/anchor" "$H/grade" "$F/draw" "$G/draw" "$C/draw" "$U/roles"
+roots=("$H/grade" "$F/draw" "$F/grade" "$C/draw" "$C/grade" "$G/grade" "$G/draw")
+run_both scripts/compare_closure_addresses.py "$U/roles" "${roots[@]}" "$U/addresses"
 run_both scripts/measure_closure_motion.py "$G/draw" "$F/draw" "$G/grade" "$H/draw" "$U/motion"
 run_both scripts/audit_closure_gains.py "$PAIR" "$REF" "$U/motion" "$G/grade" "$C/grade" "$Z/grade" "$Z/draw" "$U/audit"
+for k in closure contrasts capacity; do
+    cmp "reports/closure_cross_$k.csv" "$U/grade/all/$k.csv"
+done
+cmp reports/closure_anchor_moves.csv "$U/anchor/all/moves.csv"
+cmp reports/closure_roles.csv "$U/roles/all/composition.csv"
+cmp reports/closure_addresses.csv "$U/addresses/all/composition.csv"
 cmp reports/closure_motion.csv "$U/motion/all/moves.csv"
 cmp reports/closure_concentration.csv "$U/audit/all/moves.csv"
 cmp reports/connected_fallback.csv "$U/audit/all/composition.csv"

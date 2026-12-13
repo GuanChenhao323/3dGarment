@@ -1,0 +1,5 @@
+support,n,start,drawn,changed,above10,max_shift_um,complete,finite,within,cut,both_complete,both_within
+all,500,equal,485,327,289,288979,183,183,124,121,176,117
+all,500,separate,485,327,289,288979,183,183,143,139,176,117
+unseen,111,equal,100,87,86,288979,4,4,4,4,4,4
+unseen,111,separate,100,87,86,288979,4,4,4,4,4,4
