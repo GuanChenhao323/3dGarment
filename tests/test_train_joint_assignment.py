@@ -56,3 +56,17 @@ def test_matching_loss_ignores_padding_and_separates_bits():
             p.grad is not None and torch.isfinite(p.grad).all()
             for p in model.parameters()
         )
+
+
+def test_padded_nll_gradients():
+    from train_joint_assignment import nll
+
+    x = torch.randn(3, 5, 7, requires_grad=True)
+    y = torch.randint(-1, 7, (3, 5))
+    y[0, 1] = -1
+    expected = torch.nn.functional.cross_entropy(x.transpose(1, 2), y, ignore_index=-1)
+    actual = nll(x, y)
+    torch.testing.assert_close(actual, expected)
+    torch.testing.assert_close(
+        torch.autograd.grad(actual, x), torch.autograd.grad(expected, x)
+    )

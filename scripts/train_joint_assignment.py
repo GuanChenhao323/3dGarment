@@ -155,18 +155,22 @@ class Assignment(nn.Module):
         return logits.masked_fill(~valid[:, :, :, None], -1e9)
 
 
+def nll(logits, y):
+    # Preserve deterministic execution on CUDA without the 2D spatial NLL kernel.
+    keep = y >= 0
+    term = -F.log_softmax(logits, -1).gather(-1, y.clamp_min(0).unsqueeze(-1))
+    return (term.squeeze(-1) * keep).sum() / keep.sum()
+
+
 def loss_fn(scores, y):
     # Symmetric conditional partner loss, plus the label likelihood once per true pair.
     p, q, c = y.unbind(-1)
     marginal = scores.logsumexp(-1)
-    loss = 0.5 * (
-        F.cross_entropy(marginal.transpose(1, 2), p, ignore_index=-1)
-        + F.cross_entropy(marginal, q, ignore_index=-1)
-    )
+    loss = 0.5 * (nll(marginal, p) + nll(marginal.transpose(1, 2), q))
     i = torch.arange(len(scores), device=scores.device)[:, None]
     j = torch.arange(scores.size(1), device=scores.device)[None]
     matched = scores[i, j, p.clamp_min(0)]
-    return loss + F.cross_entropy(matched.transpose(1, 2), c, ignore_index=-1)
+    return loss + nll(matched, c)
 
 
 def assign(tokens, scores):
