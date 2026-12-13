@@ -144,3 +144,5 @@ done
 ```
 
 The repository includes only aggregate CSVs from grade, check, reach and step. To check the totals locally use `python -B -m unittest discover -s tests -p test_closed_length_tables.py`. The paired tables report method minus control in millionths. A change in counts is divided by the number of designs. The worst-error contrast is in millionths of a millimetre.
+
+The [next experiment](panel-vectors.md) enforces paired length relations on directed edge vectors before integrating them to a closed panel. It measures changes in the final outline and independent verification.
