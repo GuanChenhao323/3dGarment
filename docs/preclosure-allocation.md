@@ -59,6 +59,8 @@ Early allocation can make a predicted program geometrically achievable while sti
 
 The earlier and later projections have different starting points. The improvement over Free cannot be attributed to a fixed-budget correction. We retain Orthogonal as a simple comparison. Outline is useful to limit average movement of the generated drawing. We have no evidence here for a verification advantage. Further allocation variants are unlikely to resolve the disagreement in requested amounts. The [figure generator](../scripts/plot_allocation_capacity.py) uses synthetic ratios on the left and the aggregate audit on the right.
 
+The [conflict analysis](ratio-set-coverage.md) isolates incompatible seams in these 24 drawings and tests whether alternative ratios help on the same drawings.
+
 ## Reproduction
 
 Use the [common-start archives](common-start.md#reproduction), including the earlier signed-feed predictions. Assign Balloc to a fresh directory in the server home. The two grading commands are independent.

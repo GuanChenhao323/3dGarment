@@ -1059,3 +1059,9 @@ We [varied the allocation of material](../docs/preclosure-allocation.md) between
 ### Preserving tolerances during discretization
 
 On the common-start outputs, [directing additional paired boundary samples](../docs/seam-sampling.md) to seams at risk of exceeding the predicted tolerance reduced new independent errors from 151 to 68 relative to a chord-loss control with the same number of boundary segments. Among 83 previously verified patterns, 80 retained their reference tolerances and a valid mesh versus 67 under the control. A post-hoc equality-only policy also retained 80 and matched the number of new errors on every input, indicating that the benefit here can be recovered from ordinary equal-length tests on the solved geometry. We have not verified a dynamic benefit.
+
+### Can alternative ratios remove the conflict?
+
+Every one of the 24 jointly infeasible Receiver cases has a [locally incompatible pair of requests](../docs/ratio-set-coverage.md). In 21 cases the model identified the correct donor on each conflicting pair but requested an incompatible amount. In three it missed a gather. Removing only the conflicting predictions while retaining all reference requests restores joint feasibility in 23 cases.
+
+On the same generated outlines, we rank up to four further programs using either independent gather distributions or a learned model of which gathers share a ratio. With the original median retained first, five choices cover a jointly feasible solution on eight and nine of the 62 complete nonmodal designs respectively. Independent verification covers 112 and 114 of 500 designs with hindsight, compared with 111 for the median. Always applying the first linked alternative where available verifies 113 designs but increases the fixed-address reference violation count from 999 to 1,024. The opportunity for selection is small and the current rule sacrifices seam accuracy.
