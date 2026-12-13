@@ -349,3 +349,5 @@ for flag in --first ""; do
   "${py[@]}" scripts/audit_transfer_feasibility.py "$Q/full/draw" "$Q/full/grade" "$Q/radius" $flag
 done
 ```
+
+The [receiver experiment](receiver.md) subsequently tests whether supplying both corners with predicted receiver length and gather ratio improves the attainable set and verified free generation. It includes the constant control, swapped amounts and an image-shift diagnostic.

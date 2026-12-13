@@ -54,3 +54,51 @@ done
 ```
 
 Optional precomputation with `--through N` stores only private per-case grades before all predictions have finished. It produces no final table. The ordinary scoring command checks each cached row against the complete prediction archive. Up to four low-priority CPU workers can process these private cases. They receive records from one reader. They never scan the shared datasets.
+
+## Free generation on the same 500 images
+
+The [complete results](../reports/receiver_500.csv) charge both generation rejections to each arm. The two new heads are evaluated on both drawings. Each row uses the same frozen action path, classifier and projection budget. Independent raw coordinates, equality paths and original program paths reproduced the archived direct baseline on all 500 designs. The independent and shared drawings had 167 and 173 complete initial correspondences respectively.
+
+| Drawing | Amount policy | T2 | Verified | Matched errors | Mean IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|
+| Independent | Equality | 138 | 79 | 1,473 | .71733 | .70915 |
+| Independent | Original program | 155 | 99 | 1,306 | .72029 | .70316 |
+| Independent | Constant 1.10 | 158 | 102 | 1,385 | .71786 | .70886 |
+| Independent | Independent | 158 | 102 | 1,317 | .72022 | .70593 |
+| Independent | Shared | 157 | 101 | 1,314 | .72029 | .70426 |
+| Shared | Equality | 134 | 78 | 1,492 | .71815 | .71230 |
+| Shared | Original program | 153 | 98 | 1,343 | .72051 | .71038 |
+| Shared | Constant 1.10 | 156 | 101 | 1,413 | .71861 | .71339 |
+| Shared | Independent | 156 | 101 | 1,333 | .72081 | .71041 |
+| Shared | Shared | 155 | 100 | 1,328 | .72075 | .70821 |
+
+With each model's own amount, [paired verification](../reports/receiver_paired_500.csv) gained two designs and lost four under sharing. The difference was −0.4 percentage points (95% design bootstrap interval −1.4 to 0.6). IoU changed by +0.00053 (−0.00023 to 0.00129) and stitch F1 by +0.00228 (−0.00486 to 0.00942). In the paired CSV, means and confidence bounds for both rates and fractional scores use parts per million. Within the independent drawing the learned amount and constant verified the same 102 designs. The learned amount reduced matched errors by 68, with higher IoU and lower F1. On 111 unseen structures, independent and shared verified four and two designs. Neither verified an exact structure in that subset.
+
+Of the 711 matched nonmodal gathers with correctly predicted donor on the independent drawing, 122 were within 3 mm under the independent amount, 116 under shared, 121 under the original and 16 under the constant. This uses the same generated donor length across the four policies. All policies verified zero designs among the 57 complete independent drawings with a nonmodal gather. The corresponding count was zero of 60 for shared drawings.
+
+### Same matched operations on both drawings
+
+Among the 55 designs in both complete nonmodal subsets, every transferred reference operation list was identical across drawings. The 10 mm reference feasibility test passed on both drawings for 20 designs, only on shared for five, only on independent for one, and on neither for 29. Additionally requiring each drawing's own predicted relations left one independent and two shared solutions with no overlap. Feasible witnesses are privileged diagnostics. A soft projection can compromise its predicted instructions and the returned geometry can still fail other checks.
+
+```bash
+"${py[@]}" - "$Rcv/full/grade" <<'PY'
+import sys
+from collections import Counter
+from pathlib import Path
+from draw_port_stream import checked
+from grade_stitch_vertex import sealed
+p = Path(sys.argv[1])
+files = sealed(p, "all")
+c = Counter()
+a, b = "independent", "shared"
+for i in range(1, 501):
+    row = checked(p, files, i)
+    d = row["diag"]
+    if all(d[m]["family"] == "other" and row["checks"][m]["raw"]["complete"] for m in (a, b)):
+        assert row["proof"][a]["initial"]["ops"] == row["proof"][b]["initial"]["ops"]
+        c[d[a]["reference"], d[b]["reference"], d[a]["by"][a]["feasible"], d[b]["by"][b]["feasible"]] += 1
+print(c)
+PY
+```
+
+**Decision.** Retain independent coordinates and the constant control. The shared message has yet to demonstrate an end-to-end advantage. A ratio loss in log space ignores the fact that a given ratio error consumes more millimetres on longer donors. The next comparison should hold drawings and role predictions fixed, learn the conditional distribution of inverse ratio and select the interval with the most probability mass inside the 3 mm tolerance for the generated donor. Compare this decision with the posterior median from the same distribution. Test the effect on verified garments alongside local error, false repairs, IoU and connectivity. Continue to withhold the 2,000-design evaluation.
