@@ -102,3 +102,5 @@ PY
 ```
 
 **Decision.** Retain independent coordinates and the constant control. The shared message has yet to demonstrate an end-to-end advantage. A ratio loss in log space ignores the fact that a given ratio error consumes more millimetres on longer donors. The next comparison should hold drawings and role predictions fixed, learn the conditional distribution of inverse ratio and select the interval with the most probability mass inside the 3 mm tolerance for the generated donor. Compare this decision with the posterior median from the same distribution. Test the effect on verified garments alongside local error, false repairs, IoU and connectivity. Continue to withhold the 2,000-design evaluation.
+
+The [inverse-ratio study](inverse-gather.md) tests this decision and replays the same generated drawing under progressively more complete reference instructions.
