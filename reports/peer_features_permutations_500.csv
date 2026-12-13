@@ -1,0 +1,7 @@
+n,designs,method,subset,orders,valid,t2,verified,over,t1_fail
+500,1,peers,self,1,1,0,0,1,0
+500,1,peers,preserved,8,8,8,8,0,0
+500,1,peers,broken,16,16,0,0,32,0
+500,1,shuffled,self,1,1,1,1,0,0
+500,1,shuffled,preserved,8,8,8,8,0,0
+500,1,shuffled,broken,16,16,16,16,0,0

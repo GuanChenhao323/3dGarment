@@ -103,3 +103,5 @@ for flag in --first ""; do
   "${py[@]}" scripts/audit_gather_peers.py "${args[@]}" "$Q/full/decode/blind" "$Rcv/full/fit" "$B" "$G" "$J/full/fit" "$J/full/draw" "$J/full/grade" "$J/audit" $flag
 done
 ```
+
+The [feature pooling experiment](peer-features.md) tests this decision, exchanges predictions within identical generated structures, and checks whether shuffling actually changed the relevant pairs.
