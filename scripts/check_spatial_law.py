@@ -97,7 +97,9 @@ def summarize(rows):
             for j, k in enumerate(KEYS):
                 if k.endswith("_hit"):
                     delta[:, j] *= 1e6
-            for key, ci in zip(KEYS, boot(n, delta), strict=True):
+            # Conditional seam metrics resample only contributing design clusters.
+            keep = n > 0
+            for key, ci in zip(KEYS, boot(n[keep], delta[keep]), strict=True):
                 contrasts.append(
                     {
                         "n": len(rows),
