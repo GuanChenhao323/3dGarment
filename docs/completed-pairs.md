@@ -78,6 +78,63 @@ Using the same Pred rules during closure raised verification from 78 to 96 for D
 
 A [matched seam check](../reports/completed_readout_500.csv) isolates part of the gap. On the same 8,974 independent correspondences in Detached drafts, the new relation head identified the correct donor on 639 of 1,089 true gathers. The frozen head identified 852. Joint training closed much of that difference on its own generated drafts (755 versus 758 of 981), although it still made 224 false gather calls versus 162. The two decoders have different matched sets. Their rates cannot be interpreted as a within-seam training effect.
 
+## Which method wins depends on who supplies the rules
+
+![Native T2 and independent verification across both decoders and five projection policies](../paper/completed_pairs.svg)
+
+The development replay of the proposed primary contrast compares Joint Full to the unsolved geometry baseline. Native T2 changed from 0 to 163 passes out of 500, a difference of 32.6 percentage points (95% paired interval 28.6 to 36.8, two-sided exact McNemar p = 1.71 × 10⁻⁴⁹). All unsolved drafts failed T2 in both arms. This comparison combines a change in generator, a projection and a change in the declarations used to judge the output. It cannot isolate the contribution of learning rules. The same comparison reduced panel IoU from 0.7065 to 0.6857 and stitch F1 from 0.7115 to 0.6934. We retain 15 missing base paths and 22 missing Joint paths in the denominators.
+
+The comparison on **identical Joint drafts** is more informative.
+
+| Method | Native T2 | Independent T2 | Strict T2 | Verified | Verified and exact |
+|---|---:|---:|---:|---:|---:|
+| Equal | 136 | 106 | 67 | 66 | 40 |
+| Fixed | 139 | 127 | 87 | 86 | 60 |
+| Pred | 155 | 126 | 87 | 86 | 60 |
+| Full | 163 | 119 | 86 | 80 | 56 |
+
+Full gained 30 native passes and lost six relative to Fixed. Under independent transfer, it gained one and lost nine. Of the 163 native Full passes, 44 fail the independent test. Of 119 independent passes, 33 lack a complete match. Of the remaining 86 strictly passing designs, six fail at least one further verification check. Only one of the 80 verified designs uses an unseen graph and that design lacks an exact topology match. In the 303 nonmodal cases, Full has 31 native passes, three independent passes and no strict passes. Reporting the native metric alone would favor the more expressive method on examples where the common reference disagrees.
+
+[Native and transferred counts](../reports/completed_native_500.csv) and [paired tests](../reports/completed_native_pairs.csv) use the same image ranks. For native replay, predicted operations are parsed, expanded and checked on solved coordinates. No reference label enters that graph. The unsolved and equality controls use the checker without a supplied intent graph. The paired table stores exact-test probabilities to eight significant figures as p_significand × 10^p_exponent. A zero in a ppm column can be a rounding result.
+
+## The complete program and the remaining bottlenecks
+
+Across the Joint free drafts, full projection corrected 3,892 initial seam violations and introduced 104, leaving 1,666 among 8,494 matched stitches. Equality alone left 1,662. Joint Full verified 80 designs versus 66 for equality, gaining 19 and losing five. The change was +2.8 percentage points (95% paired interval +1.0 to +4.8). Per-stitch and whole-design metrics answer different questions. Fewer failures on some garments can move them below the pass threshold even when total errors elsewhere rise.
+
+Joint Full improved on Detached Full by 13 gains and two losses. The extra 11 verifications came with 11 fewer complete initial correspondences, 0.0179 lower panel IoU and 0.0173 lower stitch F1. Against the fixed 1.10 heuristic on identical Joint drafts, Full gained one and lost seven. This experiment does not establish an advantage over that heuristic or support a claim of preserved fidelity.
+
+### What if every drafting rule were available?
+
+| Decoder | Initial complete | Raw verified | Full verified | Reference verified | Reference verified on nonmodal |
+|---|---:|---:|---:|---:|---:|
+| Detached | 180 | 0 | 69 | 96 | 10 / 62 |
+| Joint | 169 | 0 | 80 | 100 | 10 / 54 |
+
+Every Full verification was also a reference verification on the same initial draft. Within the 169 complete Joint cases, replacing the predicted program rescued 20 designs. The reference solver still left 265 seam violations and 69 unverified designs. These are conditional results under the current 10 mm solver. They do not bound all possible solvers. No Free drawing on the 93 unseen nonmodal cases had a complete initial correspondence. There are no eligible reference interventions in that subset.
+
+See the [development endpoint](../reports/completed_endpoint_500.csv), [paired comparisons](../reports/completed_endpoint_pairs.csv), [privileged subset](../reports/completed_diagnostic_500.csv), [same-draft comparisons](../reports/completed_same_draft_pairs.csv), and [verification audit](../reports/completed_verification_500.csv).
+
+### Why did executing ease reduce verification?
+
+On the Joint free drafts, 437 matched calls identified a true ease seam. Of these, 392 named the correct side. There were also 119 false positives, 157 missed ease seams and 228 calls with no correspondence. The [operation audit](../reports/completed_calls_500.csv) separates unmatched calls from false positives.
+
+We replayed the 19 decoder–design pairs whose verification changed between Pred and Full. This is a selected, post-hoc diagnostic using privileged labels. It leaves all other operations untouched, including missing ease predictions. We changed one more aspect at each step on the same initial drawing.
+
+| Intervention on predicted ease calls | Recovered among 10 Detached losses | Recovered among 7 Joint losses |
+|---|---:|---:|
+| Original Full | 0 | 0 |
+| Revert false ease calls to equality | 6 | 2 |
+| Also correct the side on true ease calls | 8 | 4 |
+| Also substitute the reference upper limit on those calls | 10 | 7 |
+
+Both models also gained one verification from executing predicted ease. Each gain survived the three corrections. Five of the seven Joint losses originally passed independent T2 but failed the directed residual check. This small [replay](../reports/completed_ease_replay.csv) establishes that incorrect sides and upper limits can matter even when T2 passes. The result depends on intervention order and gives no estimate of how often a blind system would recover those designs.
+
+## Research decision
+
+Keep the previous late classifier and the 1.10 heuristic as controls. The current data support the value of distinguishing gathered seams from plain seams, while the gain attributable to a continuous amount remains unproven. An upper limit on ease defines a feasible interval. A solver can preserve equality when the side is uncertain and permit positive ease only within a conservatively predicted bound. A direct test would compare interval prediction, equality and the current point estimate with the gather requests, geometry and motion budget held fixed. It must also count lost correct passes and the resulting changes in contour fidelity. In parallel with that method question, the lack of complete correspondence on the 93 hard cases remains an obstacle even to testing the solver there.
+
+Related approaches use different inputs. [PatternGSL](https://arxiv.org/abs/2606.24564) represents panel boundaries and explicit stitch topology for image reconstruction. [Rodriguez](https://arxiv.org/abs/2610.20651) predicts sewing correspondences and construction properties from existing vector patterns. Here the image generator chooses both referenced edges before predicting a directed length relation. This is an internal comparison with a common drawing network and solver. No external method was evaluated in these tables.
+
 ## Reproduction on the server
 
 Use the [opening experiment setup](opening-bits.md#reproduction) with its original A, H, O, Rcv, PAIR, REF, py, base and args variables. Use a fresh C directory under the user's home. No shared dataset needs downloading. The reference archive is supplied to the independent graders only. The small model runs on 128 designs for two epochs. The full runs verify the first eight before processing all 500. The two workers used for the extra reference audit and three for drawing or grading read private archives.
@@ -112,6 +169,7 @@ for flag in --first ""; do
   "${py[@]}" scripts/check_completed_pairs.py "$PAIR" "$REF" "$S" "$D" "$P" "$E" --workers 2 $flag
 done
 for flag in --first ""; do
+  "${py[@]}" scripts/replay_ease_changes.py "$PAIR" "$REF" "$P" "$D" "$G" "$E" "$C/ease" $flag
   "${py[@]}" scripts/audit_completed_pairs.py "$P" "$D" "$G" "$E" "$C/audit" $flag
   "${py[@]}" scripts/replay_completed_t2.py "$P" "$D" "$G" "$E" "$C/native" --workers 3 $flag
 done
@@ -120,4 +178,4 @@ python -B -m unittest discover -s tests -p test_completed_tables.py
 python -B scripts/plot_completed_pairs.py
 ```
 
-The [dated record](../reports/daily/2026-12-13.md) identifies the runs. Rank, design linkage, unmodified candidate beams, separate unprojected and solved drawings or replayable displacement steps, and individual checks remain in the server archives. Only aggregate counts, code and documentation are public here.
+The [dated record](../reports/daily/2026-12-13.md) identifies the runs. Rank, design linkage, unmodified candidate beams, separate unprojected and solved drawings or replayable displacement steps, and individual checks remain in the server archives. The repository contains the aggregate tables, implementation, tests and documentation for this study.
