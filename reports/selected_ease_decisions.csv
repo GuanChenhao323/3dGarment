@@ -1,0 +1,3 @@
+support,method,n,gain,loss,exact_gain,gain_with_new_use,gain_repaired
+total,plain,500,3,0,0,3,2
+total,joint,500,3,0,0,3,2

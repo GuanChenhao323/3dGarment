@@ -1,0 +1,7 @@
+support,method,subset,n,harms,type,side,amount,same,gather,true_gather,shared_panel,from_pass,to_pass,already_failing
+total,plain,other,500,20,0,0,1,19,1,1,19,19,0,1
+total,plain,accepted,500,8,2,0,6,0,0,0,8,8,6,0
+total,plain,rejected,500,0,0,0,0,0,0,0,0,0,0,0
+total,joint,other,500,23,1,0,2,20,3,2,21,20,1,2
+total,joint,accepted,500,5,2,1,2,0,0,0,5,5,3,0
+total,joint,rejected,500,0,0,0,0,0,0,0,0,0,0,0
