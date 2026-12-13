@@ -1,0 +1,10 @@
+subset,method,joins,bad,own_bad,target_um,dxf_ok,dxf_bad,dxf_target_um,mesh_ok,mesh_bad,mesh_target_um,frames,vertices,intersection_start,intersection_end,penetrating,max_penetration_um,strain95_ppm,seam_mean_um,seam_max_um,converged,ran
+layout_1,post,24,2,0,17500,1,2,17500,1,2,17500,240,2779,0,1048,0,0,95155,128,4051,0,1
+layout_1,separate,24,0,0,0,1,0,13,1,0,0,240,2769,0,1837,0,0,211242,386,32444,0,1
+layout_1,edit,24,0,0,0,1,0,11,1,0,0,240,2758,0,2271,0,0,236010,509,18184,0,1
+layout_2,post,14,2,0,19653,1,2,19659,1,3,19652,240,1727,0,447,0,0,260141,1110,36168,0,1
+layout_2,separate,14,0,0,0,1,0,0,1,1,0,240,1720,0,556,2,1663,271812,452,16583,0,1
+layout_2,edit,14,0,0,0,1,0,3,1,1,0,240,1717,0,445,0,0,264540,651,29746,0,1
+layout_3,post,40,2,0,20074,1,4,20067,1,5,20073,240,2453,0,496,0,0,239233,558,6486,0,1
+layout_3,separate,40,0,0,0,1,0,7,1,3,0,240,2471,0,589,0,0,204598,494,5765,0,1
+layout_3,edit,40,0,0,0,1,0,4,1,3,0,240,2451,0,820,0,0,75357,186,1926,0,1
