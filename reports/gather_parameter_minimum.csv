@@ -1,0 +1,11 @@
+support,stage,n,active,seams,zero,one,two,three,four_plus,necessary,grid_impossible,grid_more
+all,reference,388,268,2039,120,105,88,35,40,579,6,3
+seen,reference,312,199,1327,113,89,70,23,17,380,3,2
+unseen,reference,76,69,712,7,16,18,12,23,199,3,1
+other,reference,238,238,1979,0,75,88,35,40,549,6,3
+multi,reference,163,163,1568,0,0,88,35,40,474,6,2
+all,matched,388,164,570,224,110,44,8,2,231,0,1
+seen,matched,312,129,469,183,84,35,8,2,187,0,1
+unseen,matched,76,35,101,41,26,9,0,0,44,0,0
+other,matched,238,136,514,102,82,44,8,2,203,0,1
+multi,matched,54,54,291,0,0,44,8,2,121,0,0
