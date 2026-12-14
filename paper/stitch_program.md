@@ -1231,3 +1231,11 @@ We [fit matched predictors](../docs/amount-hits.md) using the same generated sti
 ![Selected amount confidence and held-out masking diagnostics](amount_hits.svg)
 
 The image distribution predictor assigns its decisions a mean success probability of 45.73% on those 480 gathers. Only 20.42% pass. Even with supplied actions and donor sides, it succeeds on 1,047 of 2,053 training gathers and 405 of 1,930 development gathers. Masking image cells during training raises the latter count to 441, yet lowers the count on the 480 generated addresses from 98 to 95. These results identify a generalization gap and leave the benefit of jointly generating free geometry and executable relations open.
+
+### What if the reader measures a rule on the drawing?
+
+We [calibrate the test](../docs/paired-amounts.md) on 500 supplied validation patterns with all 14,266 intended pairs. Inferring type, side and value from lengths verifies 256 designs. Supplying the type and side while measuring only the values verifies 351. Supplying the original numbers verifies 377. The last contrast adds 26 verified designs without losses (+5.2 percentage points, paired 95% bootstrap interval +3.4 to +7.2), with a mean IoU change of −.001396. All gains occur on inputs that already violate at least one directed requirement. Fourteen gains come from 81 designs with uncertain intent or unexplained program discrepancies. The remaining 12 come from the 419 designs without such flags. This is a diagnostic on known drawings. The generator still has to predict the right pairs, directions and numbers.
+
+![Effect of supplying stitch instructions on fixed validation targets](paired_amounts.svg)
+
+Using the most common training cap of 5% on every ease stitch and retaining all other declarations yields 450 T2 passes, two more than the original caps. Yet only 295 designs both verify and recover the full instruction set, compared with 377 for the original caps. This second criterion directly tests whether instructions survive. Separately, on seven designs a small error in the inferred cap compounded with the projection tolerance. Tightening the ease solve under the same movement budget recovered all seven. Applying the same refinement to both readers gives 358 verified designs for measured numbers with supplied roles and 387 for the original declarations.

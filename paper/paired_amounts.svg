@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="368" viewBox="0 0 1050 368" role="img" aria-labelledby="title desc">
+<title id="title">Effect of restoring the declared amounts on 500 supplied drawings</title>
+<desc id="desc">Reads from the same drawings with independent verification. The gains from restoring amounts include designs with and without source flags.</desc>
+<g font-family="Arial,sans-serif">
+<rect x="0" y="0" width="1050" height="368" fill="white"/>
+<rect x="567" y="20" width="1" height="328" fill="#e5edef"/>
+<text x="18" y="34" fill="#133047" font-size="20" font-weight="700">A   What does the reader receive?</text>
+<text x="18" y="62" fill="#50636f" font-size="16" font-weight="400">500 supplied drawings with identical stitch pairs</text>
+<rect x="18" y="85" width="12" height="12" fill="#007769"/>
+<text x="38" y="96" fill="#133047" font-size="15" font-weight="400">Verified</text>
+<rect x="151" y="85" width="12" height="12" fill="#ac431b"/>
+<text x="171" y="96" fill="#133047" font-size="15" font-weight="400">Verified with all rules recovered</text>
+<text x="18" y="138" fill="#133047" font-size="15" font-weight="400">Lengths only</text>
+<rect x="174" y="122" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="122" width="160.77" height="10" fill="#007769"/>
+<text x="498" y="132" fill="#007769" font-size="13" font-weight="700">256</text>
+<rect x="174" y="136" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="136" width="101.11" height="10" fill="#ac431b"/>
+<text x="498" y="146" fill="#ac431b" font-size="13" font-weight="700">161</text>
+<text x="18" y="179" fill="#133047" font-size="15" font-weight="700">Types and sides</text>
+<rect x="174" y="163" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="163" width="220.43" height="10" fill="#007769"/>
+<text x="498" y="173" fill="#007769" font-size="13" font-weight="700">351</text>
+<rect x="174" y="177" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="177" width="219.8" height="10" fill="#ac431b"/>
+<text x="498" y="187" fill="#ac431b" font-size="13" font-weight="700">350</text>
+<text x="18" y="220" fill="#133047" font-size="15" font-weight="400">Also ease caps</text>
+<rect x="174" y="204" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="204" width="225.45" height="10" fill="#007769"/>
+<text x="498" y="214" fill="#007769" font-size="13" font-weight="700">359</text>
+<rect x="174" y="218" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="218" width="224.82" height="10" fill="#ac431b"/>
+<text x="498" y="228" fill="#ac431b" font-size="13" font-weight="700">358</text>
+<text x="18" y="261" fill="#133047" font-size="15" font-weight="400">Also gather ratios</text>
+<rect x="174" y="245" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="245" width="229.85" height="10" fill="#007769"/>
+<text x="498" y="255" fill="#007769" font-size="13" font-weight="700">366</text>
+<rect x="174" y="259" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="259" width="229.85" height="10" fill="#ac431b"/>
+<text x="498" y="269" fill="#ac431b" font-size="13" font-weight="700">366</text>
+<text x="18" y="302" fill="#133047" font-size="15" font-weight="700">All declarations</text>
+<rect x="174" y="286" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="286" width="236.76" height="10" fill="#007769"/>
+<text x="498" y="296" fill="#007769" font-size="13" font-weight="700">377</text>
+<rect x="174" y="300" width="314" height="10" fill="#e5edef"/>
+<rect x="174" y="300" width="236.76" height="10" fill="#ac431b"/>
+<text x="498" y="310" fill="#ac431b" font-size="13" font-weight="700">377</text>
+<text x="18" y="348" fill="#50636f" font-size="14" font-weight="400">Bars run from 0 to 500. Missing values are read from lengths.</text>
+<text x="588" y="34" fill="#133047" font-size="20" font-weight="700">B   Where do the 26 gains occur?</text>
+<text x="588" y="62" fill="#50636f" font-size="16" font-weight="400">Restore both numbers with types and sides fixed</text>
+<text x="588" y="115" fill="#133047" font-size="16" font-weight="700">No flagged stitch   (n = 419)</text>
+<rect x="588" y="129" width="326" height="18" fill="#e5edef"/>
+<rect x="588" y="129" width="46.68" height="18" fill="#007769"/>
+<text x="932" y="144" fill="#007769" font-size="16" font-weight="700">2.9%</text>
+<text x="588" y="170" fill="#133047" font-size="15" font-weight="400">341 to 353 verified, 12 gains and 0 losses</text>
+<text x="588" y="221" fill="#133047" font-size="16" font-weight="700">At least one flagged stitch   (n = 81)</text>
+<rect x="588" y="235" width="326" height="18" fill="#e5edef"/>
+<rect x="588" y="235" width="281.73" height="18" fill="#007769"/>
+<text x="932" y="250" fill="#007769" font-size="16" font-weight="700">17.3%</text>
+<text x="588" y="276" fill="#133047" font-size="15" font-weight="400">10 to 24 verified, 14 gains and 0 losses</text>
+<text x="588" y="326" fill="#50636f" font-size="14" font-weight="400">Bars show gains per group on a 0 to 20% scale.</text>
+<text x="588" y="348" fill="#50636f" font-size="14" font-weight="400">Flags indicate uncertain intent or a program mismatch.</text>
+</g></svg>

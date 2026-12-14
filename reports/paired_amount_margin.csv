@@ -1,0 +1,13 @@
+support,stage,method,n,moved,t2,verified,joint,over,t1_fail,iou_ppm,f1_ppm,verified_gain,verified_loss,verified_better,verified_worse,t2_gain,t2_loss,t2_better,t2_worse,joint_gain,joint_loss,joint_better,joint_worse
+all,before,typed,500,0,414,351,350,279,75,998585,995746,0,0,0,0,0,0,0,0,0,0,0,0
+all,before,original,500,0,448,377,377,135,75,997189,994500,0,0,26,0,0,0,34,0,0,0,27,0
+all,after,typed,500,26,414,358,357,269,75,998544,994375,7,0,0,0,0,0,0,0,7,0,0,0
+all,after,original,500,50,462,387,387,135,75,997137,994239,10,0,29,0,14,0,48,0,10,0,30,0
+unflagged,before,typed,419,0,400,341,340,23,57,999836,999547,0,0,0,0,0,0,0,0,0,0,0,0
+unflagged,before,original,419,0,406,353,353,0,57,999810,999547,0,0,12,0,0,0,6,0,0,0,13,0
+unflagged,after,typed,419,17,400,348,347,16,57,999809,999236,7,0,0,0,0,0,0,0,7,0,0,0
+unflagged,after,original,419,38,417,360,360,0,57,999768,999236,7,0,12,0,11,0,17,0,7,0,13,0
+gap,before,typed,7,0,7,0,0,7,0,997873,1000000,0,0,0,0,0,0,0,0,0,0,0,0
+gap,before,original,7,0,7,7,7,0,0,997783,1000000,0,0,7,0,0,0,0,0,0,0,7,0
+gap,after,typed,7,7,7,7,7,0,0,997698,1000000,7,0,0,0,0,0,0,0,7,0,0,0
+gap,after,original,7,7,7,7,7,0,0,997592,1000000,0,0,0,0,0,0,0,0,0,0,0,0

@@ -75,3 +75,7 @@ The script splits cases by initial completeness under the two generators. Comple
 ```
 
 The first line is a reader test using the earlier eight-input archive with its sibling score_validation8 directory. It reproduces one more T2 pass before any solving and zero strict passes under both generators. Run the other lines only after their respective paired scores are sealed. The original paired statistics remain unchanged.
+
+### Recovering a numerical instruction from the drawing
+
+The [measurement controls](paired-amounts.md) keep type and donor fixed while separately replacing gather ratios and ease caps. The analysis includes source flags, a training-mode control, and common ease refinement on both sides. The paired image comparison retains the frozen scoring procedure.

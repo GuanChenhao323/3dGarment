@@ -1,0 +1,7 @@
+arm,method,n,generation_rejected,relation_rejected,solver_failed,no_match,ok,n_gt,n_pred,matched,complete,moved,correct,gather,ease,kind,side,full_rule,t2,strict,verified,joint,over,repair,harm,t1_fail,iou_ppm,f1_ppm,lost,reassigned
+geometry,measured,8,0,0,0,6,2,242,126,2,0,0,2,0,0,2,2,0,1,0,0,0,0,0,0,1,134826,29167,0,0
+program,measured,8,3,0,0,4,1,242,82,1,0,0,1,0,0,1,1,0,1,0,0,0,0,0,0,3,71993,4310,0,0
+program,typed,8,3,0,0,4,1,242,82,1,0,1,1,0,0,1,1,0,1,0,0,0,0,0,0,3,72187,4310,0,0
+program,read_gather,8,3,0,0,4,1,242,82,1,0,1,1,0,0,1,1,0,1,0,0,0,0,0,0,3,72187,4310,0,0
+program,read_ease,8,3,0,0,4,1,242,82,1,0,1,1,0,0,1,1,0,1,0,0,0,0,0,0,3,72187,4310,0,0
+program,original,8,3,0,0,4,1,242,82,1,0,1,1,0,0,1,1,0,1,0,0,0,0,0,0,3,72187,4310,0,0
