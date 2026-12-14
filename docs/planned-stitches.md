@@ -274,3 +274,17 @@ done
 [Endpoint measurements](../reports/planned_ease_endpoint.csv) and [paired changes](../reports/planned_ease_endpoint_pairs.csv) cover all 388 drawings. All solves completed. Moving to the endpoint raised T2 passes from 78 to 84 and verifications from 59 to 65 (seven gains, one loss on each measure). The number of designs with every declaration correct stayed at 62. Execution of every emitted instruction fell from 109 to 107, and joint success fell from 53 to 52 (zero gains, one loss). The intervention failed the requirement to improve both verification and joint success.
 
 Of 462 matched reference ease seams, 294 retained more than 1 mm of signed surplus after the original projection. Only 102 did so after the endpoint intervention. Mean absolute error in signed surplus relative to the design rose from 17.40 to 19.32 mm, versus 18.29 mm for lookup. This measurement includes correspondence and geometry errors and is descriptive. We retain the original projection.
+
+### Recombining local panel counts
+
+We keep the parallel network, predicted panel count and field scores fixed. The [local decoder](../scripts/quota_transitions.py) maximizes the sum of field log probabilities subject to the original balance constraints and membership of each triple in the training vocabulary. The interface variant further requires the triple to have occurred at that incoming live count. Neither requires the whole sequence to have appeared. We test both dynamic programs against exhaustive enumeration and apply the same final length and empty-plan checks.
+
+[All 388 images](../reports/quota_transitions.csv) had valid plans under both variants. With global matching on geometry actions, local improved incidence from 206 to 208 (three gains and one loss), and interface to 212 (seven gains and one loss). Serial still recovered 216. Exact topology counts were 112 for parallel, 116 for local, 117 for interface and 127 for serial. On the 34 new graphs, no target plan appeared as a whole in training, but all 34 were locally supported and 30 satisfied the additional interface condition in their original order. Only 12 original parallel predictions on these images used exclusively observed triples. Enforcing support recovered no correct degree multisets on the 34. We stop these alternatives before drawing.
+
+```bash
+for mode in --first ""; do
+    run_plan decode_quota_transitions "${base[@]}" "$N/parallel" "$N/fit" "$J/full/net" "$N/parallel_draw" "$N/transitions" $mode
+    run_plan grade_quota_transitions "${args[1]}" "$PAIR" "$REF" "$N/transitions" "$N/reassigned_scores" "$N/reveal" "$N/parallel_grade" "$N/transition_scores" $mode
+done
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_{quota_transitions,quota_transition_tables}.py
+```
