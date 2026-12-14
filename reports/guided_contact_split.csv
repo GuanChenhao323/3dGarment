@@ -1,0 +1,13 @@
+support,method,n,drawn,count,graph,unsigned,signed,all_counts
+all,base,388,371,193,179,113,112,183
+all,terminal,388,371,205,188,115,114,194
+all,prefix,388,370,193,179,112,111,183
+all,both,388,370,205,189,116,115,195
+seen,base,312,302,184,176,112,111,178
+seen,terminal,312,302,194,184,114,113,187
+seen,prefix,312,302,183,176,111,110,178
+seen,both,312,302,194,185,115,114,188
+unseen,base,76,69,9,3,1,1,5
+unseen,terminal,76,69,11,4,1,1,7
+unseen,prefix,76,68,10,3,1,1,5
+unseen,both,76,68,11,4,1,1,7

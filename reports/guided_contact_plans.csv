@@ -1,0 +1,17 @@
+support,method,n,drawn,count,graph,unsigned,signed,beam_count,beam_graph,beam_signed,all_counts
+all,original,388,371,193,179,113,112,232,206,154,183
+all,seams,388,374,206,186,114,112,241,205,153,191
+all,shift,388,366,187,172,110,110,220,198,148,176
+all,guided,388,370,205,189,116,115,235,208,155,195
+seen,original,312,302,184,176,112,111,218,201,153,178
+seen,seams,312,304,197,184,114,112,225,200,152,187
+seen,shift,312,299,180,171,109,109,207,193,147,173
+seen,guided,312,302,194,185,115,114,221,202,154,188
+unseen,original,76,69,9,3,1,1,14,5,1,5
+unseen,seams,76,70,9,2,0,0,16,5,1,4
+unseen,shift,76,67,7,1,1,1,13,5,1,3
+unseen,guided,76,68,11,4,1,1,14,6,1,7
+changed,original,77,76,17,13,3,3,35,27,14,13
+changed,seams,77,76,27,20,4,4,39,28,15,20
+changed,shift,77,71,21,16,5,5,29,24,13,17
+changed,guided,77,75,29,23,6,6,37,29,15,25
