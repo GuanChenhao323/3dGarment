@@ -30,3 +30,14 @@ def test_reject_bad_scales():
         with pytest.raises(ValueError):
             proposals([1 / K] * K, d)
     assert proposals([1] + [0] * (K - 1), 2000)["1"] == [1.1]
+
+
+def test_signed_outcomes():
+    from audit_amount_windows import classify
+
+    assert classify(2, 1) == "hit"
+    assert classify(-4, 2) == "cancel"
+    assert classify(4, 4) == "both"
+    assert classify(-4, -1) == "amount"
+    assert classify(1, 4) == "solver"
+    assert classify(2, 2) == "sum"
