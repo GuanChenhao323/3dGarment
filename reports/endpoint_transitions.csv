@@ -1,0 +1,13 @@
+support,stage,n,excluded,compatible,conflict,unknown
+all,excluded,59,27,21,11,0
+all,compatible,56,0,56,0,0
+all,conflict,7,1,0,6,0
+all,unknown,0,0,0,0,0
+same_ops,excluded,53,23,20,10,0
+same_ops,compatible,54,0,54,0,0
+same_ops,conflict,7,1,0,6,0
+same_ops,unknown,0,0,0,0,0
+changed_ops,excluded,6,4,1,1,0
+changed_ops,compatible,2,0,2,0,0
+changed_ops,conflict,0,0,0,0,0
+changed_ops,unknown,0,0,0,0,0

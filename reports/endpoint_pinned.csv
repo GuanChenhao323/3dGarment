@@ -1,0 +1,7 @@
+support,stage,n,complete,rejected,incomplete,complete_after,same_assignment,same_ops,excluded,compatible,conflict,unknown,reference_excluded,predicted_excluded,pair_explained,type_designs,type_seams,direction_designs,direction_seams,amount_designs,amount_seams,any_pair_issue
+all,free,388,122,17,249,115,114,114,59,56,7,0,58,53,7,4,12,0,0,3,7,19
+all,closed,388,122,17,249,115,114,114,28,77,17,0,28,8,17,6,23,0,0,11,28,27
+same_ops,free,114,114,0,0,114,114,114,53,54,7,0,52,47,7,4,12,0,0,3,7,17
+same_ops,closed,114,114,0,0,114,114,114,24,74,16,0,24,7,16,6,23,0,0,10,25,24
+changed_ops,free,8,8,0,0,1,0,0,6,2,0,0,6,6,0,0,0,0,0,0,0,2
+changed_ops,closed,8,8,0,0,1,0,0,4,3,1,0,4,1,1,0,0,0,0,1,3,3

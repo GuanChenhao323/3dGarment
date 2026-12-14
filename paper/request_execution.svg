@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="452" viewBox="0 0 1100 452" role="img" aria-labelledby="title desc">
+<title id="title">Executing a predicted request and recovering the reference</title>
+<desc id="desc">On the same 388 images the early policy satisfies all predicted requests in 364 cases. Of these, 119 have complete matching, 75 verify and 41 also recover the rules. Only one unseen design verifies.</desc>
+<g font-family="Arial,sans-serif">
+<rect x="0" y="0" width="1100.00" height="452" fill="white"/>
+<text x="20" y="32" font-size="23" font-weight="700" fill="#143247">Which drawings satisfy both their own rules and the reference?</text>
+<text x="20" y="60" font-size="16" font-weight="400" fill="#486574">Each row retains only designs passing every check above it. Both policies start from the same predicted plans.</text>
+<rect x="20" y="81" width="18.00" height="12" fill="#456c92"/>
+<text x="47" y="93" font-size="16" font-weight="400" fill="#143247">Late projection</text>
+<rect x="210" y="81" width="18.00" height="12" fill="#09796e"/>
+<text x="237" y="93" font-size="16" font-weight="400" fill="#143247">Early closure</text>
+<text x="275" y="126" font-size="17" font-weight="700" fill="#143247">All 388 images</text>
+<text x="20" y="162" font-size="16" font-weight="400" fill="#143247">Development images</text>
+<rect x="275" y="143" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="143" width="454.00" height="12" fill="#456c92"/>
+<text x="739" y="155" font-size="15" font-weight="700" fill="#456c92">388</text>
+<rect x="275" y="160" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="160" width="454.00" height="12" fill="#09796e"/>
+<text x="739" y="172" font-size="15" font-weight="700" fill="#09796e">388</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#143247">Drawing returned</text>
+<rect x="275" y="189" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="189" width="434.11" height="12" fill="#456c92"/>
+<text x="739" y="201" font-size="15" font-weight="700" fill="#456c92">371</text>
+<rect x="275" y="206" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="206" width="434.11" height="12" fill="#09796e"/>
+<text x="739" y="218" font-size="15" font-weight="700" fill="#09796e">371</text>
+<text x="20" y="254" font-size="16" font-weight="700" fill="#143247">All own requests met</text>
+<rect x="275" y="235" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="235" width="145.09" height="12" fill="#456c92"/>
+<text x="739" y="247" font-size="15" font-weight="700" fill="#456c92">124</text>
+<rect x="275" y="252" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="252" width="425.92" height="12" fill="#09796e"/>
+<text x="739" y="264" font-size="15" font-weight="700" fill="#09796e">364</text>
+<text x="20" y="300" font-size="16" font-weight="400" fill="#143247">Also complete matching</text>
+<rect x="275" y="281" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="281" width="86.59" height="12" fill="#456c92"/>
+<text x="739" y="293" font-size="15" font-weight="700" fill="#456c92">74</text>
+<rect x="275" y="298" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="298" width="139.24" height="12" fill="#09796e"/>
+<text x="739" y="310" font-size="15" font-weight="700" fill="#09796e">119</text>
+<text x="20" y="346" font-size="16" font-weight="400" fill="#143247">Also independently verified</text>
+<rect x="275" y="327" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="327" width="67.87" height="12" fill="#456c92"/>
+<text x="739" y="339" font-size="15" font-weight="700" fill="#456c92">58</text>
+<rect x="275" y="344" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="344" width="87.76" height="12" fill="#09796e"/>
+<text x="739" y="356" font-size="15" font-weight="700" fill="#09796e">75</text>
+<text x="20" y="392" font-size="16" font-weight="700" fill="#143247">Also all rules recovered</text>
+<rect x="275" y="373" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="373" width="42.12" height="12" fill="#456c92"/>
+<text x="739" y="385" font-size="15" font-weight="700" fill="#456c92">36</text>
+<rect x="275" y="390" width="454.00" height="12" fill="#edf2f5"/>
+<rect x="275" y="390" width="47.97" height="12" fill="#09796e"/>
+<text x="739" y="402" font-size="15" font-weight="700" fill="#09796e">41</text>
+<text x="825" y="126" font-size="17" font-weight="700" fill="#143247">76 unseen graphs</text>
+<rect x="825" y="143" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="143" width="175.00" height="12" fill="#456c92"/>
+<text x="1010" y="155" font-size="15" font-weight="700" fill="#456c92">76</text>
+<rect x="825" y="160" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="160" width="175.00" height="12" fill="#09796e"/>
+<text x="1010" y="172" font-size="15" font-weight="700" fill="#09796e">76</text>
+<rect x="825" y="189" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="189" width="158.88" height="12" fill="#456c92"/>
+<text x="1010" y="201" font-size="15" font-weight="700" fill="#456c92">69</text>
+<rect x="825" y="206" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="206" width="158.88" height="12" fill="#09796e"/>
+<text x="1010" y="218" font-size="15" font-weight="700" fill="#09796e">69</text>
+<rect x="825" y="235" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="235" width="9.21" height="12" fill="#456c92"/>
+<text x="1010" y="247" font-size="15" font-weight="700" fill="#456c92">4</text>
+<rect x="825" y="252" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="252" width="156.58" height="12" fill="#09796e"/>
+<text x="1010" y="264" font-size="15" font-weight="700" fill="#09796e">68</text>
+<rect x="825" y="281" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="281" width="0.00" height="12" fill="#456c92"/>
+<text x="1010" y="293" font-size="15" font-weight="700" fill="#456c92">0</text>
+<rect x="825" y="298" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="298" width="2.30" height="12" fill="#09796e"/>
+<text x="1010" y="310" font-size="15" font-weight="700" fill="#09796e">1</text>
+<rect x="825" y="327" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="327" width="0.00" height="12" fill="#456c92"/>
+<text x="1010" y="339" font-size="15" font-weight="700" fill="#456c92">0</text>
+<rect x="825" y="344" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="344" width="2.30" height="12" fill="#09796e"/>
+<text x="1010" y="356" font-size="15" font-weight="700" fill="#09796e">1</text>
+<rect x="825" y="373" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="373" width="0.00" height="12" fill="#456c92"/>
+<text x="1010" y="385" font-size="15" font-weight="700" fill="#456c92">0</text>
+<rect x="825" y="390" width="175.00" height="12" fill="#edf2f5"/>
+<rect x="825" y="390" width="2.30" height="12" fill="#09796e"/>
+<text x="1010" y="402" font-size="15" font-weight="700" fill="#09796e">1</text>
+<text x="20" y="440" font-size="14" font-weight="400" fill="#486574">Unseen means the unsigned cyclic graph was absent from the 10,000 training designs. Each panel uses its own denominator.</text>
+</g>
+</svg>

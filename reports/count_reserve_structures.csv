@@ -1,0 +1,9 @@
+support,stage,n,beam_count,beam_graph,count,graph,signed,unsigned,counts,drawn
+all,original,388,232,206,193,179,112,113,902,371
+all,reserve,388,255,209,190,179,112,113,1668,374
+seen,original,312,218,201,184,176,111,112,698,302
+seen,reserve,312,237,202,183,176,111,112,1301,304
+unseen,original,76,14,5,9,3,1,1,204,69
+unseen,reserve,76,18,7,7,3,1,1,367,70
+changed,original,58,14,5,7,2,1,1,157,54
+changed,reserve,58,16,4,4,2,1,1,298,57
