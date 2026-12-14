@@ -21,7 +21,7 @@ We replayed the same 388 development images at ranks 113–500. The original mod
 
 ![Cumulative execution, reference checks and rule recovery](../paper/request_execution.svg)
 
-The [execution counts](../reports/drawn_requests.csv) show that early closure leaves 40 of 9,740 predicted requests over tolerance, compared with 1,921 using late prediction. Yet of the 364 drawings meeting every own request, 245 lack complete initial reference correspondence. Of the 119 with complete correspondence, 44 fail verification. Among the remaining 75, 34 lack full recovery of the reference rules. Two different instructions can agree on acceptable coordinates. The [semantic check](rule-recovery.md) uses the reference donor length to assess numerical agreement independently of the solved edges.
+The [execution counts](../reports/drawn_requests.csv) show that early closure leaves 40 of 9,740 predicted requests over tolerance, compared with 1,921 using late prediction. Yet of the 364 drawings meeting every own request, 245 lack complete initial reference correspondence. Of the 119 with complete correspondence, 44 fail verification. Among the remaining 75, 34 lack full recovery of the reference rules. Two different instructions can agree on acceptable coordinates. The [semantic check](rule-recovery.md) uses the reference receiver length R. For predicted ratio p and reference ratio t the gather discrepancy is R |p/t − 1|. Ease compares the upper bounds using 1+p and 1+t.
 
 Of 76 designs with an unsigned cyclic graph absent from the training sample, 68 execute all their own instructions after early closure. Only one verifies. Unseen here measures training coverage. It gives no evidence of expressiveness outside the component library.
 
