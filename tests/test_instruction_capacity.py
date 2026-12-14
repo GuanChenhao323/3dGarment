@@ -44,3 +44,14 @@ def test_wrong_upper_bounds():
         verify(adj, [0], {"7": ["split", [0]]})
     with pytest.raises(ValueError, match="witness"):
         verify(adj, [0, 1], {})
+
+
+def test_preserving_one_design_can_preclude_maximum():
+    from locate_address_losses import preserve
+
+    # Satisfying the center prevents recovering the two mutually compatible leaves.
+    adj = [{1, 2}, {0}, {0}, set()]
+    assert preserve(adj, [0])[0] == [0, 3]
+    assert preserve(adj, [1])[0] == [1, 2, 3]
+    with pytest.raises(ValueError):
+        preserve(adj, [0, 2])
