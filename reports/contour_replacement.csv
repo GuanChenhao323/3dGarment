@@ -1,0 +1,13 @@
+support,n,method,targets,blocked,within,errors,cut,directed,clean,closure_gt10,target_errors,gain_clean_learned,loss_clean_learned,gain_within_learned,loss_within_learned,gain_clean_exact,loss_clean_exact,gain_within_exact,loss_within_exact
+unique,36,learned,195,19,16,237,3,0,0,0,157,0,0,0,0,0,17,0,7
+unique,36,rounded,195,12,23,83,3,18,17,19,3,17,0,7,0,0,0,0,0
+unique,36,exact,195,12,23,83,3,18,17,19,3,17,0,7,0,0,0,0,0
+unique,36,roles,195,2,34,6,3,34,32,27,3,32,0,18,0,15,0,11,0
+only_amount,8,learned,54,8,0,43,1,0,0,0,43,0,0,0,0,0,6,0,7
+only_amount,8,rounded,54,1,7,1,1,7,6,7,1,6,0,7,0,0,0,0,0
+only_amount,8,exact,54,1,7,1,1,7,6,7,1,6,0,7,0,0,0,0,0
+only_amount,8,roles,54,1,7,1,1,7,6,7,1,6,0,7,0,0,0,0,0
+target,31,learned,195,18,13,210,3,0,0,0,157,0,0,0,0,0,17,0,7
+target,31,rounded,195,11,20,56,3,18,17,19,3,17,0,7,0,0,0,0,0
+target,31,exact,195,11,20,56,3,18,17,19,3,17,0,7,0,0,0,0,0
+target,31,roles,195,2,29,6,3,29,27,22,3,27,0,16,0,10,0,9,0
