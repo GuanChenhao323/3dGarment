@@ -1,0 +1,8 @@
+method,n,generation_rejected,relation_rejected,solver_failed,no_match,ok,sized,named,anonymous,default,n_gt,n_pred,matched,complete,t1_fail,over,repair,harm,moved,own_bad,lost,reassigned,kind,side,t2,strict,verified,full_rule,own,joint,correct,ease,gather,other,iou_ppm,f1_ppm
+geometry_equal,8,2,0,0,0,6,0,0,0,0,258,189,104,1,0,14,5,0,6,54,9,0,90,90,1,0,0,0,1,0,90,0,0,0,511259,433491
+geometry_length,8,2,0,0,0,6,170,8,3,8,258,189,104,1,0,16,3,0,5,50,7,4,88,88,0,0,0,0,1,0,85,1,0,0,513372,444829
+geometry_procedure,8,2,0,0,0,6,170,8,3,8,258,189,104,1,0,14,5,0,6,49,0,4,91,91,1,0,0,0,1,0,88,1,0,0,513596,452888
+program_equal,8,2,0,0,1,5,0,0,0,0,258,186,101,1,0,16,2,0,6,54,4,7,88,88,0,0,0,0,1,0,88,0,0,0,503515,379224
+program_length,8,2,0,0,1,5,164,16,3,3,258,186,101,1,0,18,0,0,6,55,1,8,83,83,0,0,0,0,0,0,82,1,0,0,507078,379224
+program_procedure,8,2,0,0,1,5,164,16,3,3,258,186,101,1,0,16,2,0,6,55,1,8,87,87,0,0,0,0,0,0,86,1,0,0,507332,379224
+program_emitted,8,2,0,0,1,5,0,0,0,0,258,186,101,1,0,16,2,0,6,51,5,8,95,94,0,0,0,0,0,0,84,0,0,0,506847,380114
