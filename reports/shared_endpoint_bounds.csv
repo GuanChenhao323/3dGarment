@@ -1,0 +1,8 @@
+stage,method,n,individual,joint,initial,witness,archived,unknown,inherited,incomplete,rejected,conflict_with_witnesses
+target,reference,500,30,0,0,8,462,0,0,0,0,0
+free,reference,388,57,1,0,63,0,1,0,249,17,0
+free,predicted,388,53,0,0,67,0,2,0,249,17,0
+free,both,388,0,7,0,56,0,0,59,249,17,7
+closed,reference,388,27,0,74,19,0,0,0,251,17,0
+closed,predicted,388,7,0,106,7,0,0,0,251,17,0
+closed,both,388,0,16,71,6,0,0,27,251,17,16

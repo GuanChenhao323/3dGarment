@@ -1,0 +1,5 @@
+method,n,directed,t2,stable,t1_fail,verified,radius_um,iou_ppm,f1_ppm,cd_um
+prior,8,0,1,8,2,0,5750,995534,1000000,272
+witness,8,8,8,2,5,1,10000,924069,857344,3080
+short,8,8,8,2,2,2,7832,939602,866601,2445
+retracted,8,8,8,4,2,4,7832,969523,927476,1218
