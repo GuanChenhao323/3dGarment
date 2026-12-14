@@ -1,5 +1,7 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+The [first paired 8B results](docs/gather-bands.md) trace incomplete stitch lists and a design on which the generated program can be satisfied while every reference gather fails. This analysis covers the first eight development images.
+
 Research code for FYP-2026-038 ("Automated 3D Garment Simulation Pipeline from 2D Pattern Pieces using XPBD")
 and its research extension, **sewing patterns as constrained sketches**, targeting SIGGRAPH Asia 2027.
 
