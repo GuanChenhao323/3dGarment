@@ -121,7 +121,7 @@ def run(study, pred, grades, bands, refs, out, first):
         and prior["refs"] == digest(refs)
         and done["n"] == n
         and done["protocol"] == digest(root / "grade/protocol.json")
-        and read(root / "grade/protocol.json")["reference"] == meta["refs"]
+        and read(root / "grade/protocol.json")["reference"] == prior["refs"]
     ):
         raise ValueError("Changed grades")
     out.mkdir(parents=True, exist_ok=True)
