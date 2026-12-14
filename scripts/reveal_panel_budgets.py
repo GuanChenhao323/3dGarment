@@ -159,7 +159,7 @@ def run(
                 checked(root, f, i)
                 for root, f in ((decoded, df), (struct, sf), (support, pf))
             )
-            if p["input"] != sf[name] or d["input"] != s["input"]:
+            if p["input"] != sf[name] or df[name] != s["input"]:
                 raise ValueError("Different plans")
             results = {}
             seq = {}
