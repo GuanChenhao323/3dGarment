@@ -64,3 +64,62 @@ for mode in --first ""; do
 done
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{planned_stitches,decode_planned_stitches,planned_stitch_tables}.py
 ```
+
+## Can the model generate an unfamiliar panel graph?
+
+The [training inventory](../scripts/partition_planned_support.py) groups structures without stitch flip. It contains 1,814 distinct panel multigraphs with multiplicity, self-seams and isolated panels. Preserving cyclic order at sewn edges gives 1,926 structures. Marking gaps between adjacent sewn edges gives 1,986. Including each subdivision of each gap gives 3,267. We assign each target to the first level absent from training. This is an exploratory breakdown of the original split.
+
+| First unseen level | Designs | Both counts correct | Geometry incidence | Program incidence | Geometry full topology |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Panel graph | 34 | 0 | 0 | 0 | 0 |
+| Sewing order | 4 | 2 | 2 | 2 | 0 |
+| Free-edge positions | 1 | 0 | 0 | 0 | 0 |
+| Free-edge subdivision | 37 | 15 | 10 | 9 | 1 |
+
+In the [blind results](../reports/planned_stitch_support.csv), both counts means the panel and stitch totals agree on the same design. For the 34 novel panel graphs, the greedy plan got eight panel counts and one stitch count right, with no overlap. Even selecting any width-eight candidate using a reference gave only three simultaneous count matches. A single design offered a correct degree multiset and both trained decoders could match its incidence, but neither recovered its sewing order. Better matching on the unmodified greedy plan cannot change the zero for this group.
+
+### What if the plan were supplied?
+
+We [substituted the reference counts](../scripts/reveal_panel_budgets.py) in target panel order after freezing predictions. The input gives each panel's numbers of openings, closures and free edges. It supplies no partner indices or instructions, but is highly informative. For a negative control we used the preceding image in ranks 113–500, wrapping at the first rank. The plan and weights remain identical. The blinded and privileged arms must regenerate identical actions whenever their plans coincide.
+
+| Reference quota intervention | Graph on all 388 | Full topology on all 388 | Graph on 34 new graphs | Full topology on 34 |
+| --- | ---: | ---: | ---: | ---: |
+| Geometry, correct image | 325 | 296 | 11 | 8 |
+| Geometry, shifted image | 129 | 64 | 2 | 1 |
+| Program, correct image | 304 | 274 | 9 | 6 |
+| Program, shifted image | 118 | 40 | 2 | 1 |
+
+For new graphs, geometry with the correct image gained ten incidence matches and lost one against shifted images at the same supplied quotas. Program gained seven and lost none. [Counts](../reports/planned_budget_reveal.csv) and [paired changes](../reports/planned_budget_reveal_pairs.csv) show that images contribute information even with identical quotas. The supplied plans also expose a residual assignment problem. The results measure sensitivity to privileged structure and cannot be used as image-only scores.
+
+### Replacing the pointers
+
+We [erased the original pointers and opening attributes](../scripts/reassign_planned_edges.py) and retained opening, closing and free-edge positions. The [frozen global assignment](joint-assignment.md) encodes the entire position sequence in both directions and solves for partners jointly. We completed the blind archive before scoring reference-quota histories. The [comparison](../reports/planned_edge_reassignment.csv) reports both assignment heads and their paired changes from the respective causal streams.
+
+| Position source | Geometry incidence | Program incidence | Geometry incidence on new graphs | Program incidence on new graphs |
+| --- | ---: | ---: | ---: | ---: |
+| Predicted plan, causal | 212 | 210 | 0 | 0 |
+| Predicted plan, global joint | 216 | 216 | 0 | 0 |
+| Reference plan, causal | 325 | 304 | 11 | 9 |
+| Reference plan, global joint | 363 | 352 | 22 | 21 |
+
+With supplied quotas, global matching gained eleven and twelve new panel graphs for the two decoders, respectively, without losing any. Under predicted quotas it still could not reach a single novel panel graph. This distinction matters for the next test. We need to change the predicted plan upstream and retain a comparison with both assignment methods. No reference-guided stream contributes to the blind projection results.
+
+### Reproduce the support and assignment checks
+
+Use the preceding reproduction variables, plus `J/full/net` from the [assignment run](joint-assignment.md).
+
+```bash
+for mode in --first ""; do
+    run_plan partition_planned_support "${args[1]}" "$PAIR" "$REF" "$N/full/structure" "$N/support" $mode
+done
+for mode in --first ""; do
+    run_plan reveal_panel_budgets "${base[@]}" "$N/fit" "$PAIR" "$REF" "$N/full" "$N/full/structure" "$N/support" "$N/reveal" $mode
+done
+for mode in --first ""; do
+    run_plan reassign_planned_edges blind "${base[@]}" "$J/full/net" "$N/full" "$N/reassign" $mode
+done
+for mode in --first ""; do
+    run_plan reassign_planned_edges grade "${base[@]}" "$J/full/net" "$PAIR" "$REF" "$N/reassign" "$N/reveal" "$N/reassigned_scores" $mode
+done
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_{partition_planned_support,planned_support_tables}.py
+```
