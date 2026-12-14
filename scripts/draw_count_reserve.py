@@ -124,6 +124,7 @@ def choose(b):
     return None if j is None else b[j]["actions"]
 
 
+@torch.no_grad()
 def run(
     features,
     data,
