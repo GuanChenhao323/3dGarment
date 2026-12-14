@@ -2,6 +2,8 @@
 
 The [contour reassignment study](docs/contour-domains.md) tests whether the generated panels could carry every target seam if the model could replace its entire stitch list. The [shared amount study](docs/shared-amounts.md) tests numerical decisions separately on the original generated addresses.
 
+The [panel plan experiment](docs/planned-stitches.md) trains both stitch decoders on the same per-panel counts, then tests how well they connect panels when those counts come from an image. It reports changes in sewing order and free-edge subdivision separately.
+
 On 388 development images, the [timing experiment](docs/design-scalar.md) compares a single design-level gather ratio with local amounts. The [parameter sharing study](docs/gather-bindings.md) tests which gather instructions can use one variable and traces errors when their values are combined. Both studies distinguish blind predictions from reference-assisted diagnostics.
 
 The [first paired 8B results](docs/gather-bands.md) trace incomplete stitch lists and a design on which the generated program can be satisfied while every reference gather fails. This analysis covers the first eight development images.
