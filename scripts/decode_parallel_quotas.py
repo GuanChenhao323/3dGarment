@@ -23,7 +23,7 @@ STAGES = ("serial", "raw", "balanced", "previous_n")
 
 def propose(model, z, n):
     scores = model.fields(z[None], n)[0].log_softmax(-1).numpy()
-    raw = scores.argmax(1).tolist()
+    raw = scores.argmax(-1).tolist()
     chosen, value = balance(scores)
     if status(chosen) not in ("ok", "length", "empty"):
         raise ValueError("Invalid DP")

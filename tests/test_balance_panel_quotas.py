@@ -45,3 +45,16 @@ def test_failures():
     assert status([[48, 0, 0]] * 3) == "prefix"
     with pytest.raises(ValueError):
         balance(np.full((2, 3, 4), np.nan))
+
+
+def test_proposals_decode_over_bins():
+    import torch
+    from decode_parallel_quotas import propose
+
+    class Model:
+        def fields(self, x, n):
+            plan = torch.tensor([[[2, 0, 1], [0, 2, 1]]])
+            return torch.nn.functional.one_hot(plan, 49).float()
+
+    a, b = propose(Model(), torch.zeros(64), 2)
+    assert a == b == [[2, 0, 1], [0, 2, 1]]
