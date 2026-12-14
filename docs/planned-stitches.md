@@ -1,6 +1,6 @@
 # Predicting stitches with a visible panel plan
 
-On 388 development images, learned instructions improved [whole-garment verification](#independent-outcomes-on-predicted-plans) over equalizing all seams, but a [training lookup](#stronger-blind-controls) verified more garments. Neither decoder recovered any of the [34 unfamiliar panel graphs](#can-the-model-generate-an-unfamiliar-panel-graph) from its predicted plan. These comparisons use the development split throughout.
+On 388 development images, learned instructions improved [whole-garment verification](#independent-outcomes-on-predicted-plans) over equalizing all seams, but a [training lookup](#stronger-blind-controls) verified more garments. Neither decoder recovered any of the [34 unfamiliar panel graphs](#can-the-model-generate-an-unfamiliar-panel-graph) with the original serial planner. An exploratory [aligned slot model](#can-optional-slots-prevent-shifts-in-panel-order) recovered two with program actions and global assignment, neither with exact topology. These comparisons use the development split throughout.
 
 We ask whether an image decoder can use a predicted plan for the remaining panels when it decides which edges to pair. The [prior count experiment](panel-counts.md) applied a hard decoding mask to an existing generator. We train two new decoders with the plan in their input and compare them under the same mask. Only the two new arms match in architecture, optimizer, initialization and batch order. A historical comparison therefore measures the combined change in model and training.
 
@@ -306,4 +306,31 @@ for mode in --first ""; do
     run_plan grade_aligned_quotas "$PAIR" "$REF" "$N/slots" "$N/slot_draw" "$N/reassigned_scores" "$N/reveal" "$N/transition_scores" "$N/slot_scores" $mode
 done
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{aligned_quotas,aligned_quota_tables}.py
+```
+
+[Plan and assignment outcomes](../reports/aligned_quotas.csv) count all 388 development inputs. The incidence and exact columns use the geometry arm with global assignment. Validity refers to count feasibility before decoding. The raw models selected plans with the right number of panels on 295 and 308 inputs respectively, including invalid plans.
+
+| Model | Valid | Both counts | Degrees | Incidence | Exact | New graph degrees / 34 | New graph incidence / 34 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Serial | 388 | 224 | 216 | 216 | 127 | 0 | 0 |
+| Ordinal raw | 227 | 189 | 185 | 183 | 105 | 0 | 0 |
+| Ordinal balanced | 388 | 223 | 212 | 207 | 118 | 0 | 0 |
+| Aligned raw | 278 | 212 | 208 | 205 | 116 | 0 | 0 |
+| Aligned balanced | 388 | 238 | 231 | 226 | 126 | 2 | 0 |
+
+Ordered quota support covered 385 targets for ordinal slots and all 388 for aligned slots. Exact plan predictions numbered 121 and 132 after balancing. On the 34 new graphs, support was 31 and 34 and actual recovery was zero and one. Aligned improved incidence over ordinal by 37 gains and 18 losses. Compared with serial it gained 36 and lost 26, but gained 30 and lost 31 on exact topology. Our advance decision required both at least 216 incidence hits overall and at least one on the 34 new graphs for geometry with global assignment. This condition failed. We keep other combinations exploratory and do not advance this comparison to drawing or make a claim about sewability.
+
+### Independent check of the two exploratory graph matches
+
+With aligned slots, causal pointers on geometry actions recovered one unfamiliar graph. Program actions recovered none with causal pointers and two with global assignment, out of 228 incidence matches overall. The same global assignment sees only the image and the locations of openings, closures and free edges. It receives no rule values. A difference between arms here does not show that executing rules improved assignment.
+
+A [second parser](../scripts/check_slot_incidence.py) reconstructs partner addresses directly from live ranks. It counts parallel edges as integer weights, retains loops and isolated vertices and tests training membership against all 10,000 examples after filtering by degrees. It then represents each sewn edge by a node with a directed successor on the panel, and connects both endpoints through a seam node. Orientation colors the seam node. The following free run colors the edge node by presence or exact count. Directed graph isomorphism tests cyclic order without the original canonical string comparison.
+
+The [independent check](../reports/slot_incidence.csv) agreed on the novelty partition and all four combinations on the 34 unfamiliar graphs. One program-plus-global match kept cyclic order, orientation and the locations of free runs but had too few free edges. The other had the correct total number of edges yet failed cyclic sewing order. Neither recovered exact topology. Novelty here measures absence from training under graph isomorphism. It does not measure absence from the component library.
+
+```bash
+for mode in --first ""; do
+    run_plan check_slot_incidence "${args[1]}" "$PAIR" "$REF" "$N/slot_draw" "$N/slot_scores" "$N/slot_check" $mode
+done
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_{slot_incidence,aligned_quota_tables}.py
 ```

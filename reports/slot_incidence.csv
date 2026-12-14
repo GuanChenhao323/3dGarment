@@ -1,0 +1,5 @@
+support,arm,method,n,incidence,sewn_order,oriented,collapsed,exact,degrees,fewer_free,same_size
+new_graph,geometry,original,34,1,0,0,0,0,2,0,0
+new_graph,geometry,joint,34,0,0,0,0,0,2,0,0
+new_graph,program,original,34,0,0,0,0,0,2,0,0
+new_graph,program,joint,34,2,1,1,1,0,2,1,1
