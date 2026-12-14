@@ -42,18 +42,21 @@ def generate(d, model):
     return {"freq": freq, "rules": rules, "alias": alias, "steps": steps}
 
 
-def run(data, draw, out, stage):
+def run(data, baseline, draw, out, stage):
     cfg, files = inputs(draw, "all", "draw_contact_counts")
-    if not out.resolve().is_relative_to(Path.home().resolve()) or cfg[
-        "training"
-    ] != digest(data / "protocol.json"):
+    prior, _ = inputs(baseline, "all", "draw_role_amount")
+    if (
+        not out.resolve().is_relative_to(Path.home().resolve())
+        or cfg["baseline"] != digest(baseline / "all/done.json")
+        or prior["training"] != digest(data / "protocol.json")
+    ):
         raise ValueError("Different training data")
     out.mkdir(parents=True, exist_ok=True)
     record_json(
         out / "protocol.json",
         {
             "code": digest(Path(__file__)),
-            "training": cfg["training"],
+            "training": prior["training"],
             "draw": digest(draw / "all/done.json"),
             "helpers": signature(
                 (
@@ -106,7 +109,7 @@ def run(data, draw, out, stage):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    for k in ("data", "draw", "out"):
+    for k in ("data", "baseline", "draw", "out"):
         ap.add_argument(k, type=Path)
     ap.add_argument("stage", choices=("small", "first", "all"))
     run(**vars(ap.parse_args()))
