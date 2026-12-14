@@ -74,6 +74,9 @@ def test_mass_readout_at_unequal_lengths():
     z[:, 12:14] = 0.2
     d = decisions(z, torch.tensor([100.0, 2000.0]), "cells_law")
     assert d["mode"][0][0] == d["window"][1][0] == 1
-    assert d["window"][0][0] in (12, 13)
+    # At 100 mm a 3 mm radius spans six bins on either side. Center 7
+    # covers all three peaks, including bin 1, though its own mass is tiny.
+    assert d["window"][0][0] == 7
+    assert d["window"][0][1] == pytest.approx(1.0)
     assert d["window"][0][1] > d["mode"][0][1]
     assert set(decisions(z, torch.tensor([100.0, 2000.0]), "cells_hit")) == {"hit"}
