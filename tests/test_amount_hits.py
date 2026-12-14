@@ -50,3 +50,17 @@ def test_shift_changes_only_direct_input():
         amount_inputs("edge_law", x, 1, w, norm),
         amount_inputs("edge_hit", x, 0, w.flip(0), norm),
     )
+
+
+def test_request_error_uses_only_correct_donors():
+    from grade_amount_hits import measurements, numbers
+
+    op = ["gather", ["a", 1], ["b", 3], 2.0]
+    cases = [(j, 0, op, 120.0) for j in range(4)]
+    codes = [["gather", 0, 2.0], ["gather", 1, 2.0], 0, ["gather", 0, 1.5]]
+    z = measurements(cases, codes, None, None)
+    assert z["errors"] == pytest.approx([0, 20])
+    assert z["request"] == [1, 0, 0, 0]
+    z["projected"] = [1, 0, 1, 0]
+    t = numbers({"scores": {"m": {}}, "stages": {"m": z}}, "m")
+    assert t == {"request": 1, "closed": 0, "projected": 2, "correct_post": 1}
