@@ -67,3 +67,31 @@ def test_revealed():
         assert diff == p["higher"] - p["lower"]
         assert p["higher"] + p["lower"] + p["tied"] == p["n"] == exp[t, "blind", a]["n"]
         assert p["ppm"] == round(diff * 1e6 / p["n"])
+
+
+def test_reassigned():
+    table = index("planned_edge_reassignment", "support", "stage", "arm", "method")
+    base = index("planned_budget_reveal", "support", "stage", "method")
+    assert len(table) == 84
+    for (tag, stage, arm, m), r in table.items():
+        original = base[tag, stage, arm]
+        for k in ("n", "valid", "both"):
+            assert r[k] == original[k]
+        assert (
+            r["exact"]
+            <= r["collapsed"]
+            <= r["oriented"]
+            <= r["sewn_order"]
+            <= r["incidence"]
+            <= r["both"]
+        )
+        for k in ("incidence", "oriented", "exact"):
+            gain, loss = r[k + "_gain"], r[k + "_loss"]
+            assert gain - loss == r[k] - original[k]
+            assert gain <= r["n"] - original[k] and loss <= original[k]
+            if m == "original":
+                assert gain == loss == 0
+        if tag == "unseen":
+            for k, v in r.items():
+                if isinstance(v, int):
+                    assert v == sum(table[z, stage, arm, m][k] for z in NOVEL)
