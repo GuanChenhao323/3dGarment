@@ -232,3 +232,20 @@ for mode in --first ""; do
 done
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{planned_precision,planned_outcome_tables,control_planned_rules}.py
 ```
+
+## Stronger blind controls
+
+The [training lookup](action-lookup.md) votes using the canonical action sequence when available and falls back to the local seam neighborhood otherwise. It has access to the training declarations, emits equality or a directed gather, and treats ease as equality. The fixed-ratio control keeps the program model's type, donor and ease bound, replacing only gather ratios by 1.1. The [control generator](../scripts/control_planned_rules.py) has no access to the validation references. We match all controls by drawing hash, independently verify the projected coordinates and check equality of the original correspondence before joining the tables.
+
+| Actions | Rule | T2 | Verified | Full rule | Joint | IoU | F1 | Nonmodal gathers recovered |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Geometry | Lookup | 82 | 66 | 40 | 37 | .7173 | .6941 | 27 |
+| Geometry | Fixed 1.1 | 78 | 58 | 62 | 51 | .7167 | .6988 | 27 |
+| Geometry | Predicted | 76 | 58 | 62 | 51 | .7177 | .7005 | 117 |
+| Program | Lookup | 86 | 67 | 40 | 37 | .7154 | .6916 | 27 |
+| Program | Fixed 1.1 | 80 | 59 | 62 | 53 | .7152 | .6948 | 27 |
+| Program | Predicted | 78 | 59 | 62 | 53 | .7164 | .6960 | 111 |
+
+[Totals](../reports/planned_rule_controls.csv) use 388 designs. The last column counts correctly addressed, directed requests within tolerance among all 1,930 reference gathers other than 1.1. On program drawings only 690 of these had a match, and only 593 had the right role and donor under the learned and fixed policies. The learned values recovered 84 additional requests in aggregate. The count improved on 34 images and fell on nine, averaging +0.216 requests per image (paired 95% interval +0.108 to +0.335). A fixed 1.1 can be within the 3 mm tolerance on short seams.
+
+[Paired differences](../reports/planned_rule_controls_pairs.csv) show no change in **which** program designs verified or achieved joint success between fixed and predicted amounts. The two T2 differences both favored fixed amounts. Against lookup on the geometry arm, program prediction gained three verified designs and lost ten, yet gained 18 joint passes and lost two. The same distinction holds on the program drawings alone. Lookup verified 67 to prediction's 59 but attained 37 joint passes to prediction's 53. Interpreting joint requires care because the lookup cannot name ease. A pattern can satisfy an ease interval by applying equality without representing the interval.

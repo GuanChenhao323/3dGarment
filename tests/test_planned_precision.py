@@ -38,3 +38,12 @@ def test_partition_and_grid():
     assert rounded(1.1, "0.05") == 1.1
     with pytest.raises(ValueError, match="Address mismatch"):
         exchange([["seam_equal", a, b]], [["seam_equal", a, ("c", 0)]])
+
+
+def test_zero_target_keeps_operation_and_original_cap():
+    from target_ease_endpoint import target
+
+    a, b = ("A", 0), ("B", 0)
+    ops = [["seam_equal", a, b], ["ease", b, a, 0.08], ["gather", a, b, 1.18]]
+    assert target(ops) == [ops[0], ["ease", b, a, 0.0], ops[2]]
+    assert ops[1][-1] == 0.08
