@@ -24,6 +24,8 @@ def test_train_slots(mode):
     vocab, labels = encode(ROWS, mode)
     model = Slots(4, vocab)
     x = torch.eye(4)[:3]
+    # Replay the same dropout mask in both training-mode forward calls.
+    state = torch.get_rng_state()
     z = model.net(x)
     true = 0
     start = 0
@@ -32,10 +34,15 @@ def test_train_slots(mode):
             z[:, start : start + len(v)], labels[:, j] - start
         )
         start += len(v)
+    torch.set_rng_state(state)
     out = model.loss(x, labels)
     torch.testing.assert_close(out, true)
+    params = tuple(model.parameters())
+    expected = torch.autograd.grad(true, params)
     out.backward()
     assert all(torch.isfinite(p.grad).all() for p in model.parameters())
+    for p, grad in zip(params, expected, strict=True):
+        torch.testing.assert_close(p.grad, grad, atol=1e-6, rtol=1e-5)
     assert fits(vocab, [C]) and not fits(vocab, [C] * 4)
     if mode == "aligned":
         assert vocab == [[(0, 0, 0), q] for q in [A, C, B]]
