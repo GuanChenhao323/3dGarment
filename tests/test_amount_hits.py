@@ -1,0 +1,38 @@
+import pytest
+import torch
+from train_amount_hits import GRID, MODES, K, collect, decode, objective, support
+
+
+def test_threshold_and_direction():
+    y = -torch.log1p(-GRID[52])
+    t = support(torch.tensor([100.0, 400.0]), y.expand(2))
+    assert t[:, 52].sum() == 2 and t[0, 54] and not t[1, 54]
+    with pytest.raises(ValueError):
+        support(torch.tensor([0.0]), y[None])
+    a = torch.arange(4 * 98).float().view(4, 98)
+    x, _ids, h, m = collect(
+        [
+            (
+                a,
+                None,
+                torch.tensor([[0, 1], [2, 3]]),
+                None,
+                None,
+                torch.tensor([[4.0, y]]),
+                torch.tensor([[100.0, 400.0]]),
+            )
+        ]
+    )
+    assert torch.equal(x[0, :98], a[2]) and torch.equal(m[0], t[1]) and h.argmax() == 52
+
+
+def test_distinct_decisions():
+    z = torch.full((1, K), -30.0)
+    z[0, [1, 4, 11]] = torch.tensor([2.0, 1.9, 1.9])
+    z.requires_grad_()
+    for m in MODES:
+        assert (
+            abs(decode(z, m)[0] - 1 / (1 - GRID[1 if m.endswith("_hit") else 4])) < 1e-9
+        )
+        v = objective(z, torch.zeros_like(z).scatter_(1, torch.tensor([[5]]), 1.0), m)
+        assert torch.isfinite(torch.autograd.grad(v, z)[0]).all()
