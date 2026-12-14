@@ -1,0 +1,8 @@
+method,n,bad,directed,clean,hits
+learned,36,237,0,0,39
+edge_law,36,244,0,0,32
+cells_law,36,232,1,1,43
+edge_hit,36,252,0,0,23
+cells_hit,36,248,0,0,26
+shift_law,36,264,0,0,12
+shift_hit,36,268,0,0,8

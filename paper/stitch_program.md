@@ -1223,3 +1223,11 @@ On the 648 nonmodal gathers matched by the original drawing, the median predicto
 ![Signed errors and coupling diagnostic](amount_quantiles.svg)
 
 We [vary the dependence between five amount choices](../docs/amount-quantiles.md) while keeping donors and each seam's set of quantiles fixed. Choosing one common quantile across stitches can cover 256 projected nonmodal lengths with hindsight. Shuffling the nonmedian quantiles independently at each stitch gives 185. Both offer 279 when a different solved drawing can be chosen at each seam. Their best possible verification counts are 77 and 76 out of 388. A selector based on the initial free drawing verifies 74 in either case, one below the original median. Thus more consistent candidate amounts alone offer limited room for improvement of complete drawings on these inputs.
+
+### Does tolerance supervision improve the selected gather amount?
+
+We [fit matched predictors](../docs/amount-hits.md) using the same generated stitch plans. On 480 correctly directed nonmodal gathers, adding local image features to the distribution predictor yields 98 requests within 3 mm. Repeating endpoint features gives 86 and shifting the local image to another design gives 38. Training to classify which amounts would pass reduces the image predictor's count to 75. The paired difference is −4.79 percentage points (95% bootstrap interval by design −11.65 to 2.16). Both image predictors verify 76 of 388 drawings, exchanging one success for one failure. The historical predictor verifies 75. Each policy verifies only one of 76 designs with unseen graphs.
+
+![Selected amount confidence and held-out masking diagnostics](amount_hits.svg)
+
+The image distribution predictor assigns its decisions a mean success probability of 45.73% on those 480 gathers. Only 20.42% pass. Even with supplied actions and donor sides, it succeeds on 1,047 of 2,053 training gathers and 405 of 1,930 development gathers. Masking image cells during training raises the latter count to 441, yet lowers the count on the 480 generated addresses from 98 to 95. These results identify a generalization gap and leave the benefit of jointly generating free geometry and executable relations open.

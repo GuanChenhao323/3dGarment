@@ -1,0 +1,9 @@
+method,metric,designs,seams,higher,lower,delta,lo,hi
+edge_law,hits,130,480,32,32,0,-35321,35782
+edge_law,mae,130,480,171,161,1553,393,2794
+cells_law,hits,130,480,8,20,-25000,-50219,-2203
+cells_law,mae,130,480,131,90,1920,519,3668
+edge_hit,hits,130,480,26,20,12500,-24123,51166
+edge_hit,mae,130,480,115,118,-150,-2130,1861
+cells_hit,hits,130,480,4,8,-8333,-29346,8830
+cells_hit,mae,130,480,68,53,1159,-628,3135

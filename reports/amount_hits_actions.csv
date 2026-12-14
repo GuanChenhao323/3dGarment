@@ -1,0 +1,17 @@
+support,method,n,designs,seams,hits,rate_ppm,mae_um,all_pass
+train,edge_law,388,251,2053,516,251340,20181,10
+train,cells_law,388,251,2053,1047,509985,10932,39
+train,edge_hit,388,251,2053,559,272284,27676,14
+train,cells_hit,388,251,2053,924,450073,21010,39
+val,edge_law,388,238,1930,404,209326,23830,8
+val,cells_law,388,238,1930,405,209845,23353,13
+val,edge_hit,388,238,1930,415,215026,29543,14
+val,cells_hit,388,238,1930,403,208808,28940,17
+matched_teacher,edge_law,388,130,480,86,179167,20038,8
+matched_teacher,cells_law,388,130,480,86,179167,18398,10
+matched_teacher,edge_hit,388,130,480,99,206250,23490,17
+matched_teacher,cells_hit,388,130,480,71,147917,23506,14
+matched_blind,edge_law,388,130,480,86,179167,18486,5
+matched_blind,cells_law,388,130,480,98,204167,16478,13
+matched_blind,edge_hit,388,130,480,93,193750,23640,10
+matched_blind,cells_hit,388,130,480,75,156250,22347,14

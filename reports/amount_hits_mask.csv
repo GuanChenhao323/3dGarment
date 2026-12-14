@@ -1,0 +1,10 @@
+support,n,designs,seams,method,hits,mae_um,all_pass
+train,388,251,2053,cells_law,1047,10932,39
+train,388,251,2053,tile,744,16283,14
+train,388,251,2053,scalar,752,15628,21
+val,388,238,1930,cells_law,405,23353,13
+val,388,238,1930,tile,441,20927,5
+val,388,238,1930,scalar,421,23025,11
+blind,388,130,480,cells_law,98,16478,13
+blind,388,130,480,tile,95,15823,11
+blind,388,130,480,scalar,94,16354,11

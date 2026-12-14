@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="394" viewBox="0 0 1020 394" role="img" aria-labelledby="title desc">
+<title id="title">Predicted and observed gather accuracy in development</title>
+<desc id="desc">The direct image branch overestimates its success rate. Masking improves coverage with supplied actions but leaves fewer blind hits.</desc>
+<g font-family="Arial,sans-serif">
+<rect x="0" y="0" width="1020" height="394" fill="white"/>
+<rect x="507" y="16" width="1" height="356" fill="#e0eaee"/>
+<text x="18" y="33" font-size="20" font-weight="700" fill="#133047">A   How reliable is the selected amount?</text>
+<text x="18" y="61" font-size="16" font-weight="400" fill="#455e6d">480 nonmodal gathers with the right donor</text>
+<text x="528" y="33" font-size="20" font-weight="700" fill="#133047">B   Does masking help on new garments?</text>
+<text x="528" y="61" font-size="16" font-weight="400" fill="#455e6d">Median of the law with a direct image branch</text>
+<rect x="18" y="81" width="13" height="13" fill="#b0411b"/>
+<text x="38" y="93" font-size="14" font-weight="400" fill="#133047">Mean predicted chance</text>
+<rect x="239" y="81" width="13" height="13" fill="#007769"/>
+<text x="259" y="93" font-size="14" font-weight="400" fill="#133047">Observed hit rate</text>
+<rect x="528" y="81" width="13" height="13" fill="#b0411b"/>
+<text x="548" y="93" font-size="14" font-weight="400" fill="#133047">Original</text>
+<rect x="749" y="81" width="13" height="13" fill="#007769"/>
+<text x="769" y="93" font-size="14" font-weight="400" fill="#133047">Tile masking</text>
+<text x="18" y="128" font-size="15" font-weight="700" fill="#133047">Edge features, median</text>
+<rect x="18" y="138" width="344" height="13" fill="#e0eaee"/>
+<rect x="18" y="138" width="117.59" height="13" fill="#b0411b"/>
+<text x="372" y="150" font-size="14" font-weight="700" fill="#133047">20.5%</text>
+<rect x="18" y="158" width="344" height="13" fill="#e0eaee"/>
+<rect x="18" y="158" width="102.72" height="13" fill="#007769"/>
+<text x="372" y="170" font-size="14" font-weight="700" fill="#133047">17.9%</text>
+<text x="18" y="200" font-size="15" font-weight="700" fill="#133047">Image features, median</text>
+<rect x="18" y="210" width="344" height="13" fill="#e0eaee"/>
+<rect x="18" y="210" width="262.18" height="13" fill="#b0411b"/>
+<text x="372" y="222" font-size="14" font-weight="700" fill="#133047">45.7%</text>
+<rect x="18" y="230" width="344" height="13" fill="#e0eaee"/>
+<rect x="18" y="230" width="117.06" height="13" fill="#007769"/>
+<text x="372" y="242" font-size="14" font-weight="700" fill="#133047">20.4%</text>
+<text x="18" y="272" font-size="15" font-weight="700" fill="#133047">Image features, direct hit prediction</text>
+<rect x="18" y="282" width="344" height="13" fill="#e0eaee"/>
+<rect x="18" y="282" width="210.8" height="13" fill="#b0411b"/>
+<text x="372" y="294" font-size="14" font-weight="700" fill="#133047">36.8%</text>
+<rect x="18" y="302" width="344" height="13" fill="#e0eaee"/>
+<rect x="18" y="302" width="89.58" height="13" fill="#007769"/>
+<text x="372" y="314" font-size="14" font-weight="700" fill="#133047">15.6%</text>
+<text x="528" y="128" font-size="15" font-weight="700" fill="#133047">Training, supplied actions  (n = 2,053)</text>
+<rect x="528" y="138" width="344" height="13" fill="#e0eaee"/>
+<rect x="528" y="138" width="292.39" height="13" fill="#b0411b"/>
+<text x="882" y="150" font-size="14" font-weight="700" fill="#133047">51.0%</text>
+<rect x="528" y="158" width="344" height="13" fill="#e0eaee"/>
+<rect x="528" y="158" width="207.77" height="13" fill="#007769"/>
+<text x="882" y="170" font-size="14" font-weight="700" fill="#133047">36.2%</text>
+<text x="528" y="200" font-size="15" font-weight="700" fill="#133047">Development, supplied actions  (n = 1,930)</text>
+<rect x="528" y="210" width="344" height="13" fill="#e0eaee"/>
+<rect x="528" y="210" width="120.31" height="13" fill="#b0411b"/>
+<text x="882" y="222" font-size="14" font-weight="700" fill="#133047">21.0%</text>
+<rect x="528" y="230" width="344" height="13" fill="#e0eaee"/>
+<rect x="528" y="230" width="131.01" height="13" fill="#007769"/>
+<text x="882" y="242" font-size="14" font-weight="700" fill="#133047">22.8%</text>
+<text x="528" y="272" font-size="15" font-weight="700" fill="#133047">Development, generated actions  (n = 480)</text>
+<rect x="528" y="282" width="344" height="13" fill="#e0eaee"/>
+<rect x="528" y="282" width="117.06" height="13" fill="#b0411b"/>
+<text x="882" y="294" font-size="14" font-weight="700" fill="#133047">20.4%</text>
+<rect x="528" y="302" width="344" height="13" fill="#e0eaee"/>
+<rect x="528" y="302" width="113.47" height="13" fill="#007769"/>
+<text x="882" y="314" font-size="14" font-weight="700" fill="#133047">19.8%</text>
+<text x="18" y="351" font-size="14" font-weight="400" fill="#455e6d">Hit threshold is 3 mm. All bars run from 0 to 60%.</text>
+<text x="528" y="351" font-size="14" font-weight="400" fill="#455e6d">Compare treatments within a row. The sets differ.</text>
+</g></svg>
