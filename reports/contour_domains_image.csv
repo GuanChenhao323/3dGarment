@@ -1,0 +1,4 @@
+support,arm,n,valid,complete,insufficient_panels,insufficient_edges,capacity,mapped,matched,links,target,available,addressable,address_pass,matched_blocked,available_blocked,any_excluded,any_assigned,any_unknown,cycle_excluded,cycle_assigned,cycle_unknown,fixed_excluded,fixed_assigned,fixed_unknown,changed_panel_only,order_blocked
+all,learned,388,371,120,106,24,241,205,6207,9740,11013,8473,172,101,256,1410,27,84,130,62,175,4,102,139,0,37,0
+seen,learned,312,302,119,70,16,216,196,4956,7086,7816,6398,166,100,195,869,22,83,111,47,166,3,79,137,0,30,0
+unseen,learned,76,69,1,36,8,25,9,1251,2654,3197,2075,6,1,61,541,5,1,19,15,9,1,23,2,0,7,0

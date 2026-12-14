@@ -1,0 +1,5 @@
+support,arm,n,valid,complete,insufficient_panels,insufficient_edges,capacity,mapped,matched,links,target,available,addressable,address_pass,matched_blocked,available_blocked,any_excluded,any_assigned,any_unknown,cycle_excluded,cycle_assigned,cycle_unknown,fixed_excluded,fixed_assigned,fixed_unknown,changed_panel_only,order_blocked
+all,geometry,8,6,1,1,0,5,4,104,189,258,172,4,0,7,45,2,0,3,3,2,0,3,2,0,0,0
+all,geometry_capacity,8,8,1,2,1,5,4,136,247,258,216,4,0,9,49,2,0,3,3,2,0,3,2,0,0,0
+all,program,8,6,1,1,0,5,4,101,186,258,172,4,1,5,46,0,1,4,2,3,0,2,3,0,0,0
+all,program_capacity,8,8,1,2,1,5,4,135,244,258,216,4,1,8,56,0,1,4,2,3,0,2,3,0,0,0
