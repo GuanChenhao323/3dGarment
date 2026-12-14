@@ -1,0 +1,13 @@
+support,n,method,metric,seams,whole,local,whole_complete,local_complete
+all,36,independent,role,988,941,965,21,29
+all,36,independent,length,988,768,797,0,1
+all,36,independent,joint,988,768,797,0,1
+other_gather,36,independent,role,257,237,240,30,32
+other_gather,36,independent,length,257,64,72,0,1
+other_gather,36,independent,joint,257,64,72,0,1
+all,36,shared,role,988,957,967,24,27
+all,36,shared,length,988,795,809,0,0
+all,36,shared,joint,988,795,809,0,0
+other_gather,36,shared,role,257,237,239,26,28
+other_gather,36,shared,length,257,74,81,0,0
+other_gather,36,shared,joint,257,74,81,0,0

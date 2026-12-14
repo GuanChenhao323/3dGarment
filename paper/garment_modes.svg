@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 344" width="990" height="344" role="img" aria-labelledby="title">
+<title id="title">Opportunity to verify nonmodal gathers with a shared garment mixture</title>
+<rect width="990" height="344" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="18" y="30" font-size="20" font-weight="700" fill="#153045">A   Where did T2 improve?</text>
+<text x="18" y="58" font-size="15" font-weight="400" fill="#153045">Paired T2 passes on the same input designs</text>
+<text x="520" y="30" font-size="20" font-weight="700" fill="#153045">B   What do four proposals cover?</text>
+<text x="520" y="58" font-size="15" font-weight="400" fill="#153045">257 nonmodal gathers on 36 exact, unambiguous plans</text>
+<rect x="493" y="15" width="1" height="305" fill="#DEEAEC"/>
+<rect x="18" y="78" width="13" height="12" fill="#153045"/>
+<text x="37" y="90" font-size="14" font-weight="400" fill="#153045">Original</text>
+<rect x="193" y="78" width="13" height="12" fill="#AE411D"/>
+<text x="212" y="90" font-size="14" font-weight="400" fill="#153045">Shared</text>
+<rect x="520" y="78" width="13" height="12" fill="#007B72"/>
+<text x="539" y="90" font-size="14" font-weight="400" fill="#153045">One per garment</text>
+<rect x="695" y="78" width="13" height="12" fill="#AE411D"/>
+<text x="714" y="90" font-size="14" font-weight="400" fill="#153045">One per seam</text>
+<text x="18" y="130" font-size="15" font-weight="700" fill="#153045">Both complete</text>
+<text x="18" y="151" font-size="14" font-weight="400" fill="#153045">n = 117</text>
+<rect x="160" y="117" width="231" height="17" fill="#153045"/>
+<text x="399" y="131" font-size="15" font-weight="700" fill="#153045">77</text>
+<rect x="160" y="141" width="231" height="17" fill="#AE411D"/>
+<text x="399" y="155" font-size="15" font-weight="700" fill="#153045">77</text>
+<text x="18" y="208" font-size="15" font-weight="700" fill="#153045">Both incomplete</text>
+<text x="18" y="229" font-size="14" font-weight="400" fill="#153045">n = 249</text>
+<rect x="160" y="195" width="147" height="17" fill="#153045"/>
+<text x="315" y="209" font-size="15" font-weight="700" fill="#153045">49</text>
+<rect x="160" y="219" width="183" height="17" fill="#AE411D"/>
+<text x="351" y="233" font-size="15" font-weight="700" fill="#153045">61</text>
+<text x="520" y="130" font-size="15" font-weight="700" fill="#153045">Donor correct</text>
+<rect x="645" y="117" width="264" height="17" fill="#DEEAEC"/>
+<rect x="645" y="117" width="243" height="17" fill="#007B72"/>
+<text x="917" y="131" font-size="15" font-weight="700" fill="#153045">237</text>
+<rect x="645" y="141" width="264" height="17" fill="#DEEAEC"/>
+<rect x="645" y="141" width="246" height="17" fill="#AE411D"/>
+<text x="917" y="155" font-size="15" font-weight="700" fill="#153045">239</text>
+<text x="520" y="208" font-size="15" font-weight="700" fill="#153045">Within 3 mm</text>
+<rect x="645" y="195" width="264" height="17" fill="#DEEAEC"/>
+<rect x="645" y="195" width="76" height="17" fill="#007B72"/>
+<text x="917" y="209" font-size="15" font-weight="700" fill="#153045">74</text>
+<rect x="645" y="219" width="264" height="17" fill="#DEEAEC"/>
+<rect x="645" y="219" width="83" height="17" fill="#AE411D"/>
+<text x="917" y="233" font-size="15" font-weight="700" fill="#153045">81</text>
+<text x="18" y="283" font-size="15" font-weight="700" fill="#153045">All 12 net gains occur without full correspondence.</text>
+<text x="18" y="308" font-size="14" font-weight="400" fill="#153045">17 rejected plans and 5 one-sided matches contribute no passes.</text>
+<text x="520" y="283" font-size="15" font-weight="700" fill="#153045">Reference-guided selection gives an upper bound.</text>
+<text x="520" y="308" font-size="14" font-weight="400" fill="#153045">No design covers every nonmodal gather within 3 mm.</text>
+</g></svg>

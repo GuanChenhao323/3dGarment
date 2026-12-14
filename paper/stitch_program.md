@@ -1205,3 +1205,13 @@ For the 112 exact signed graphs we [bound directed errors over every graph isomo
 None of the three policies passes that check on the 51 exact graphs with a nonmodal gather. Given all reference declarations, the linear model finds a solution within 10 mm of the initial closure in 4, 17 and 7 cases respectively. The difference between a feasible drawing and a successful blind prediction motivates isolating the requested amount before closure. Each model starts from its own closure. The displacement cap applies to the final projection.
 
 We then restrict the diagnostic to 36 nonmodal designs with invariant declarations. For the 195 correctly directed nonmodal gathers, substituting the reference amounts before closure and projection gives 17 clean passes, up from zero. Rounding the same references to 129 bins in removal fraction changes all 195 ratios and preserves the same 17 passes. Supplying all gather locations, directions and amounts gives 32. Nineteen drawings move by more than 10 mm before the final projection in the amount-only intervention. The diagnostic supports investigating amount and role estimation. It does not demonstrate that the model can infer either from a single image.
+
+### Can one latent choice coordinate gather instructions?
+
+We [fit two four-component models](../docs/garment-modes.md) on the same 10,000 training designs. One marginalizes the component separately for each stitch. The other shares a latent choice across the design. With frozen plans on 388 development inputs, they verify 74 and 75 designs respectively. The original predictor verifies 75. Relative to the original, all 12 net additional T2 passes for the shared model occur on designs with incomplete correspondence under both methods.
+
+![Which designs improve and which gathers can the four solved proposals cover?](garment_modes.svg)
+
+The 36 exact plans with invariant declarations contain 257 nonmodal gathers. With hindsight, selecting one shared component per design can recover 237 donor sides or 74 projected lengths within 3 mm, optimizing the counts separately. Even selecting a different solved outcome per stitch covers only 81 lengths and leaves at least one miss on every design. This diagnostic allows incompatible local choices. A new joint solve could change the lengths.
+
+An extra learned scorer ranking four solves verifies 78 designs. Its four gains over the original occur on designs without gathers and its one loss occurs on a design with a nonmodal gather. The paired 95% interval for the difference spans −0.26 to 2.06 percentage points. We keep the original predictor for the next development comparison.

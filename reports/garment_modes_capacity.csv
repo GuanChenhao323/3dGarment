@@ -1,0 +1,11 @@
+support,n,designs,matched,method,whole,per_seam,whole_all,per_seam_all
+all,388,367,6207,independent,5619,5667,201,207
+all,388,367,6207,shared,5730,5763,214,221
+other_gather,388,154,648,independent,166,183,8,11
+other_gather,388,154,648,shared,209,226,13,16
+modal,388,45,90,independent,90,90,45,45
+modal,388,45,90,shared,90,90,45,45
+seam_equal,388,366,5026,independent,5003,5004,353,353
+seam_equal,388,366,5026,shared,5013,5016,358,360
+ease,388,123,443,independent,389,390,107,108
+ease,388,123,443,shared,430,431,117,118
