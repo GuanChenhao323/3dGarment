@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from anonymous_pattern import supervision
+from audit_stitch_novelty import records
 from compare_vertex_transfer import inputs
 from decode_planned_stitches import predict
 from direct_gather_mode import finish
@@ -23,6 +24,8 @@ from summarize_visual_mates import interval
 from train_pair_readout import backbone
 from train_panel_counts import extract
 from train_planned_stitches import ARMS, load
+
+from sewable.gen.train import target_of
 
 STAGES = ("blind", "quota", "shift")
 FIELDS = ("valid", "both", "incidence", "sewn_order", "oriented", "collapsed", "exact")
@@ -51,9 +54,13 @@ def tables(rows):
     return {"scores.csv": scores, "pairs.csv": pairs}
 
 
-def get_budget(ref):
-    obj = json.loads(ref["geometry_text"])
+def get_budget(ref, case):
+    obj = json.loads(target_of(case))
     target = structure(obj)
+    if any(
+        ref[k] != case[k] for k in ("images", "garment_id", "design_id", "split")
+    ) or target != structure(json.loads(ref["geometry_text"])):
+        raise ValueError("Paired reference changed")
     t = supervision({**obj, "relations": [0] * len(obj["stitches"])})[1]
     if contour_key(*target) != contour_key(*shape(t)):
         raise ValueError("Reference serialization changed structure")
@@ -97,6 +104,7 @@ def run(
     ):
         raise ValueError("Changed study")
     cases = cohort(paired, refs)
+    geom = list(records(paired / "geometry.val.jsonl"))
     out.mkdir(exist_ok=True, parents=True)
     record_json(
         out / "protocol.json",
@@ -107,6 +115,7 @@ def run(
                     "train_planned_stitches",
                     "train_panel_counts",
                     "anonymous_pattern",
+                    "audit_stitch_novelty",
                     "train_pair_readout",
                     "decode_planned_stitches",
                     "score_prefix_beam",
@@ -139,7 +148,9 @@ def run(
                 files[name] = digest(out / name)
             continue
         shift = [500 if i == 113 else i - 1 for i in ids]
-        targets, plans = zip(*(get_budget(cases[i - 1]) for i in ids), strict=True)
+        targets, plans = zip(
+            *(get_budget(cases[i - 1], geom[i - 1]) for i in ids), strict=True
+        )
         image = x[[i - 1 for i in ids + shift]]
         draws = {a: predict(nets[a], image, plans + plans, False) for a in ARMS}
         for j, i in enumerate(ids):
