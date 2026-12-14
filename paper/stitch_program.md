@@ -1187,3 +1187,9 @@ On [388 additional contact-order development ranks](../docs/role-amount.md), the
 Among 664 nonmodal gathers matched in a common free-closure drawing, the learned reader identifies the donor on 471 and lookup on 254. Both are correct on 217. Applying their amounts to the reference donor gives an error above 3 mm on 183 and 197 respectively. Only two of 238 designs containing a nonmodal gather verify under the learned early policy. Neither is an exact graph recovery.
 
 ![Role and amount exchange with paired uncertainty](role_amount.svg)
+
+### Timing of gather instructions and an optional description
+
+We fix the initial learned correspondence on 388 development images. On 480 nonmodal gathers with correct predicted donors, [replacing amounts with reference values](../docs/contact-amount.md) at final projection raises verification from 75 to 87 garments. Conditioning polygon closure on those same values increases it to 92. The latter changes the projection starting point by more than 10 mm for 68 garments. Reference supervision at inference and the additional freedom of closure limit the interpretation of this diagnostic.
+
+With predicted amounts, [an aligned description](../docs/amount-text.md) gives 70 of 480 requested receiver lengths within 3 mm of the reference, compared with 89 for an equally trained image-only reader. The respective verification totals are 75 and 74, with two gains and one loss. Training on displaced text also gives 75. The aligned reader fails our development selection rule. We retain the original image reader and report the 17 rejected generations in all overall denominators.
