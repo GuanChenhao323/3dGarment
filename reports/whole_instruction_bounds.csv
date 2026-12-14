@@ -1,0 +1,4 @@
+method,n,seams,keys,repeated,exposed,conflicts,role_only,amount_only,both,compatible,upper,unavoidable,exact
+address,500,14266,4023,2040,343,3919,1533,1803,583,257,260,240,0
+topology,500,14266,12145,1047,101,163,97,44,22,441,441,59,1
+roles,500,14266,12838,722,43,44,0,44,0,476,476,24,1
