@@ -52,3 +52,50 @@ We [store solved drawings](../scripts/project_stitch_addresses.py) before [indep
 ### First frozen 8B outputs
 
 On the [first eight paired images](../reports/address_generated_first.csv), each model had two generation rejections and one complete initial correspondence. The program model also produced one drawing with no match. On program drawings, emitted instructions recovered 84 reference requests within tolerance, Procedure 86 and Length 82, among 258 reference requests with 101 initial matches. On geometry drawings, Procedure recovered 88 and Length 85, with 104 matches. No method verified a design. The [paired table](../reports/address_generated_first_pairs.csv) checks the reader and does not estimate a generalization advantage. These eight belong to the 500 development inputs. The primary comparison for the full replay is emitted instructions against Procedure on the same program drawing.
+
+### Calibration with every reference panel and stitch provided
+
+The [supplied-target calibration](../reports/address_targets.csv) uses 500 complete drawings and 14,266 seams. Here the row called Emitted is the original label supplied with the drawing. It gives the exact declaration and cannot serve as a prediction. Both trained lookups had 14,245 size-specific matches, 17 matches after dropping size, one anonymous fallback and three defaults.
+
+| Rule source | Correct requests | Full | T2 | Verified | Own | Joint | IoU | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Equality | 10,585 | 67 | 174 | 156 | 171 | 59 | .981445 | .980779 |
+| Length | 10,291 | 73 | 141 | 127 | 193 | 65 | .984215 | .979328 |
+| Procedure | 11,036 | 129 | 172 | 155 | 186 | 108 | .984345 | .979319 |
+| Supplied label | 14,266 | 500 | 448 | 377 | 462 | 377 | .997189 | .994500 |
+
+Procedure versus Length gained 58 designs and lost two on Full, gained 28 and lost none on Verified, and gained 45 and lost two on Joint. The [paired bootstrap](../reports/address_target_pairs.csv) over 10,000 design resamples gave +5.6 percentage points for verification (95% interval +3.8 to +7.6) and +8.6 for Joint (+6.2 to +11.2). Own fell by seven. The higher T2 of equality compared with Procedure shows why the simpler control remains important. Accuracy of the declaration, compliance with one's own instructions and independent verification are distinct outcomes.
+
+We also [fixed every successful design](../scripts/locate_address_losses.py) of each table and removed its incompatible neighbors before repeating the maximum independent set search. This preserves complete instruction recovery on those designs, without fixing the exact numerical predictions. Procedure had 129 complete hits. At most 128 additional designs could be satisfied without losing one of them, reaching the unrestricted local maximum of 257. This is an existence result using all answers. It does not provide an image-only way to identify or learn those corrections. [Preservation counts](../reports/address_preserve.csv).
+
+### Equality replay and numerical sensitivity
+
+An initial equality-only diagnostic followed the written endpoint order. The frozen primary evaluator sorts the two endpoints within each equality request. We [reconciled](../scripts/reconcile_stitch_addresses.py) all 500 projections under the primary convention, checking that every other policy retained exactly its original instructions and resulting coordinates. The two equality conventions describe the same constraint algebraically. Yet 19 designs had some coordinate difference and two exceeded 1e-8 mm. On one design, changing coordinates by about 1.4e-14 mm changed stitch F1 from 1 to 0.8846. On another the largest absolute coordinate change was 1.19 mm. The canonical equality results above supersede the written-order diagnostic. The two learned tables and the supplied program retain the emitted-program convention. The first eight generated score and contrast files were byte-identical under both replays.
+
+## Reproduction
+
+Use the [paired validation setup](paired-validation.md) for `PY`, `Large`, `Validation` and `REF`. Use a fresh server home subdirectory for the study. The first generated pass reads only the sealed first eight. The second requires the two complete 500-image archives. The [queue script](../scripts/run_stitch_addresses.sh) can serialize this second pass after the existing instruction checks. The projection manifests include one additional source hash file alongside the eight or 500 design files.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
+export PYTHONPATH="$PWD:$PWD/scripts:${PYTHONPATH:-}"
+D="$Large/paired"
+W="$HOME/sim_outputs/address_study"
+run_address() { nice -n19 "$PY" -B -u "scripts/$1.py" "${@:2}"; }
+for mode in --first ""; do
+    run_address fit_stitch_address_table "$D" "$W/fit" $mode
+    run_address bound_whole_instructions "$D" "$REF" "$W/bounds" $mode
+    run_address certify_instruction_capacity "$D" "$REF" "$W/bounds" "$W/exact" $mode
+done
+for mode in --first ""; do
+    run_address project_stitch_addresses "$D" "$W/fit" "$W/target" $mode
+    run_address grade_stitch_addresses "$D" "$REF" "$W/target" "$W/calibration" $mode
+    run_address locate_address_losses "$D" "$REF" "$W/calibration" "$W/exact" "$W/preserve" $mode
+done
+for mode in --first ""; do
+    run_address project_stitch_addresses "$D" "$W/fit" "$W/generated" --validation "$Validation" $mode
+    run_address grade_stitch_addresses "$D" "$REF" "$W/generated" "$W/paired" --validation "$Validation" $mode
+done
+"$PY" -B scripts/plot_instruction_capacity.py
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_{bound_whole_instructions,whole_instruction_tables,instruction_capacity,stitch_address_table,stitch_address_scores}.py
+```

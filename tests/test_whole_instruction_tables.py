@@ -38,3 +38,18 @@ def test_capacity():
         table["roles",]["conflicts"]
         <= table["give_ease",]["conflicts"] + table["give_gather",]["conflicts"]
     )
+
+
+def test_preserve_hits():
+    results = index("address_preserve", "method")
+    original = index("address_targets", "method")
+    limits = index("whole_instruction_capacity", "method")["address",]
+    assert len(results) == 3
+    for key, r in results.items():
+        assert r["isolated"] == r["n"] - limits["exposed"]
+        assert r["full"] == original[key]["full_rule"]
+        assert r["full"] + r["blocked_by_hit"] + r["remaining"] == r["n"] == limits["n"]
+        assert r["full"] + r["add"] == r["compatible"]
+        assert r["isolated"] - r["isolated_hits"] <= r["add"] <= r["remaining"]
+        assert 0 <= r["tradeoff"] == limits["maximum"] - r["compatible"]
+        assert r["ceiling"] == limits["maximum"]

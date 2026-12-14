@@ -1,0 +1,4 @@
+method,n,full,isolated,isolated_hits,blocked_by_hit,remaining,compatible,add,ceiling,tradeoff
+program_equal,500,67,157,53,65,368,257,190,257,0
+program_length,500,73,157,69,11,416,257,184,257,0
+program_procedure,500,129,157,107,31,340,257,128,257,0
