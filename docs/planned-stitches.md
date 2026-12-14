@@ -288,3 +288,22 @@ for mode in --first ""; do
 done
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{quota_transitions,quota_transition_tables}.py
 ```
+
+### Can optional slots prevent shifts in panel order?
+
+Inserting one panel changes the index of every panel after it. Inspired by [GarmentWeaver's selection of active branches](https://arxiv.org/html/2608.30550v1#S3), we test a narrower question about alignment. Here [training](../scripts/train_aligned_quotas.py) builds a vocabulary of optional panel counts. It does not export a GarmentCode program. The ordinal model assigns each training panel to its index in that design. The aligned model uses its training identity in a sorted vocabulary. Each slot can be absent or output an opening, closing and free count triple previously observed for it. No template, name, reference counts or pairings are given at inference. Slot order and vocabulary are learned from training. This bounds the number and type of panels even though their contours and partners are decoded separately.
+
+Both networks use the same projected image, hidden widths 384 and 192, LayerNorm, SiLU, dropout 0.12 after the first hidden layer and an output layer partitioned by slot. The loss sums slot cross entropies for each design, including absent slots. We use the parallel planner's seed, training rows, batch order, AdamW and 18-epoch schedule. The aligned vocabulary has 75 slots and 866 options including skips (795,554 total parameters). The ordinal vocabulary has 37 slots and 2,423 options (1,096,055 parameters). Alignment changes both the support and parameter count.
+
+We [decode](../scripts/decode_aligned_quotas.py) independent maxima and the most likely path with live count kept between zero and 128 and zero at both ends. Slot log normalizers cancel since all paths visit every slot. We drop skips, retain the original length and nonempty filters, then use the frozen anonymous decoders and both pairing procedures. During [grading](../scripts/grade_aligned_quotas.py), a greedy subsequence test checks whether each reference triple could be emitted from successively later slots. Taking the earliest available slot always leaves the longest possible suffix. This diagnostic ignores the actual slot identity at evaluation and does not supply a path to either decoder.
+
+```bash
+for mode in --first ""; do
+    run_plan train_aligned_quotas "${base[@]}" "$PAIR" "$N/slots" $mode
+done
+for mode in --first ""; do
+    run_plan decode_aligned_quotas "${base[@]}" "$N/slots" "$N/fit" "$J/full/net" "$N/transitions" "$N/slot_draw" $mode
+    run_plan grade_aligned_quotas "$PAIR" "$REF" "$N/slots" "$N/slot_draw" "$N/reassigned_scores" "$N/reveal" "$N/transition_scores" "$N/slot_scores" $mode
+done
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_{aligned_quotas,aligned_quota_tables}.py
+```
