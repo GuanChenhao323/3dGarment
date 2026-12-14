@@ -33,14 +33,14 @@ def draw(text, arm, tables):
     g = json.loads(text)
     g.pop("relations", None)
     decisions, coverage = predict(g, tables)
-    decisions["equal"] = [0] * len(g["stitches"])
-    ops = {
-        k: sorted(expand(g, decisions[k]), key=lambda r: pair(*r[1:3]))
-        for k in POLICIES
-    }
+    # Equality-only must replay the primary solver's canonical endpoint order.
+    # Learned policies follow the emitted program convention for every operation.
+    keys = sorted(pair(s.a, s.b) for s in p.stitches)
+    ops = {"equal": [["seam_equal", *key] for key in keys]}
+    for k, codes in decisions.items():
+        ops[k] = sorted(expand(g, codes), key=lambda r: pair(*r[1:3]))
     if arm == "program":
         ops["emitted"] = emitted
-    keys = sorted(pair(s.a, s.b) for s in p.stitches)
     memo = {}
     variants = {}
     for k, actions in ops.items():
