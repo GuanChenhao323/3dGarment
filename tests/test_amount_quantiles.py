@@ -1,5 +1,6 @@
 import torch
 from draw_amount_quantiles import LISTS, menus, permutation, select
+from grade_amount_quantiles import best, summarize, transitions
 from train_signed_feed import K, decode
 
 
@@ -32,3 +33,26 @@ def test_geometry_selection():
     picks, costs = select(rules, [[100, 180], [10, 2]])
     assert picks == {"aligned": "aligned3", "shuffled": "learned"}
     assert costs["aligned3"] == 0 and costs["learned"] == 10
+
+
+def test_seam_winners_are_not_a_garment():
+    assert best([[1, 0], [0, 1]]) == (1, 2, 0, 1)
+    assert best([[], []]) == (0, 0, 0, 0)
+    assert summarize([[[1, 0], [0, 1]], [[1], [1]], [[], []]]) == {
+        "whole": 2,
+        "local": 3,
+        "whole_complete": 1,
+        "local_complete": 2,
+    }
+
+
+def test_distinct_loss_and_gain():
+    row = {
+        "role": [1, 1, 0],
+        "request": [1, 0, 0],
+        "closed": [0, 1, 0],
+        "projected": [0, 1, 1],
+    }
+    t = transitions([{"stages": {"learned": row}}], "learned")
+    assert t["closed_gain"] == t["closed_loss"] == 1
+    assert t["projected_gain"] == 1 and t["projected_loss"] == 0
