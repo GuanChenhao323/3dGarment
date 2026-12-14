@@ -1,5 +1,7 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+On 388 development images, the [timing experiment](docs/design-scalar.md) compares a single design-level gather ratio with local amounts. The [parameter sharing study](docs/gather-bindings.md) tests which gather instructions can use one variable and traces errors when their values are combined. Both studies distinguish blind predictions from reference-assisted diagnostics.
+
 The [first paired 8B results](docs/gather-bands.md) trace incomplete stitch lists and a design on which the generated program can be satisfied while every reference gather fails. This analysis covers the first eight development images.
 
 Research code for FYP-2026-038 ("Automated 3D Garment Simulation Pipeline from 2D Pattern Pieces using XPBD")
