@@ -151,3 +151,49 @@ for mode in --first ""; do
 done
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{parallel_quotas,balance_panel_quotas,planned_support_tables}.py
 ```
+
+## Independent outcomes on predicted plans
+
+![Paired changes in T2, complete T2, verification and instruction execution](../paper/planned_stitches.svg)
+
+All 388 inputs yielded drawings and graded projections on both arms. We recorded zero generation, relation or solver rejections on these plans. This does not imply a valid cut or a complete match. The raw geometry and program drawings already had 81 and 84 cut failures. The [per-policy table](../reports/planned_stitch_outcomes.csv) counts any diagram with such a failure once.
+
+| Actions | Projection | T2 | T2 with complete match | Verified | Full rule | Joint | IoU | Stitch F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Geometry | Raw | 0 | 0 | 0 | — | — | .7205 | .6995 |
+| Geometry | Measured | 0 | 0 | 0 | 0 | 0 | .7205 | .6995 |
+| Geometry | Equality | 68 | 51 | 50 | 27 | 24 | .7160 | .6977 |
+| Geometry | Predicted | 76 | 62 | 58 | 62 | 51 | .7177 | .7005 |
+| Geometry | Reference | 99 | 79 | 78 | 142 | 78 | .7180 | .7002 |
+| Program | Raw | 0 | 0 | 0 | — | — | .7190 | .6935 |
+| Program | Measured | 0 | 0 | 0 | 0 | 0 | .7190 | .6935 |
+| Program | Equality | 72 | 53 | 51 | 27 | 24 | .7145 | .6937 |
+| Program | Predicted | 78 | 64 | 59 | 62 | 53 | .7164 | .6960 |
+| Program | Reference | 102 | 80 | 78 | 140 | 78 | .7167 | .6956 |
+
+Reference uses transferred declarations where available. Full rule requires complete matching and the right type, donor and amount within 3 mm measured on the target receiver. Joint requires verification, full rule and satisfaction of every emitted request on the final geometry. A raw drawing makes no such requests. The measured control satisfied its own requests on every design while leaving coordinates unchanged. T2 requires at least one independent match, full stitch evaluation and no T2 failure. It permits warnings. Verification also requires a complete initial match, valid cuts, directed residuals within 3 mm and a stable, passing rematch. The complete-match columns use the same all-input denominator.
+
+### Cross-model comparison and uncertainty
+
+Program with predicted rules versus geometry with equality gained 17 T2 passes and lost seven. The estimated change was +2.58 percentage points, with a 95% paired percentile interval of +0.26 to +5.15 and two-sided exact discordance p = .064. These procedures need not agree near a threshold. Verification improved by nine designs (+2.32 points, interval 0.00 to +4.90, p = .093). Joint improved by 29 (+7.47 points, interval +4.90 to +10.31). Equality cannot encode a gather, so joint is a representation-sensitive diagnostic. The [paired contrasts](../reports/planned_stitch_outcomes_pairs.csv) use 10,000 design resamples with seed 1212. No multiplicity adjustment or independent test claim is implied. The mean IoU change was +.000313 (−.003418 to +.003892) and the stitch F1 change was −.001739 (−.013409 to +.009644). These estimates do not establish equivalence.
+
+Both methods had complete initial correspondence on 135 inputs. Within that subset the T2 comparison gained 17 and lost four. Neither method had complete correspondence on 241 inputs, where it gained zero and lost three. The other 12 cases contributed no T2 passes. This split depends on generated output. It helps explain the all-image comparison but cannot replace it.
+
+### Holding the action stream fixed
+
+The [four-way contingency table](../reports/planned_stitch_attribution.csv) uses bits in this order from left to right in each column name, geometry with equality, geometry with predicted rules, program with equality, program with predicted rules. For example, n0101 counts designs passing with either predicted policy and failing with either equality policy. Every row sums to its stated number of designs. The last two interventions on an action stream share the same solver and the same starting drawing.
+
+On the 233 identical action streams program with prediction gained 14 verified designs and lost five against geometry with equality. On the 155 different streams it gained two and lost two. Running the program head on the geometry arm's history already verified 58 designs. Switching to the program arm's history gained two and lost one. The observed advantage is concentrated in rule execution on shared drawings. There is little evidence that auxiliary supervision improves generated topology here.
+
+Program with prediction fixed 3,024 previously failing matched seams and harmed 62 previously passing seams, leaving 1,373 directed failures out of 6,554 initial matches. Equality on that same drawing fixed 3,013 and harmed 63. Reference intervention fixed 3,261 and harmed none. On the 76 unseen designs neither main policy verified any garment. Even transferring reference declarations on the program drawing verified none. On the 238 designs with at least one reference gather other than 1.1, neither main policy passed T2. The program arm matched all stitches on 50 of these inputs. Reference intervention verified nine.
+
+```bash
+for mode in --first ""; do
+    run_plan attribute_planned_outcomes "$N/full/verified" "$N/attribution" $mode
+    run_plan control_planned_rules "${args[1]}" "$N/full" "$N/full/drawn" "$N/control_draw" $mode
+    run_plan check_planned_controls "$PAIR" "$REF" "$N/full/structure" "$N/full/drawn" "$N/control_draw" "$N/control_scores" $mode
+    run_plan join_planned_rules "$N/full/verified" "$N/control_scores" "$N/support" "$N/comparisons" $mode
+    run_plan exchange_planned_errors "$PAIR" "$REF" "$N/full/drawn" "$N/full/verified" "$N/exchanges" $mode
+done
+"$PY" -B scripts/plot_planned_stitches.py
+```

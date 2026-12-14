@@ -113,3 +113,48 @@ def test_attribution():
             )
             assert p["higher"] == sum(v for h, v in bits.items() if h[0] < h[3])
             assert p["lower"] == sum(v for h, v in bits.items() if h[0] > h[3])
+
+
+def test_exchanges():
+    base = index("planned_stitch_outcomes", "support", "method")
+    t = index("planned_rule_exchange", "support", "method")
+    assert len(t) == 24
+    for (tag, m), r in t.items():
+        pred = t[tag, "predicted"]
+        oracle = t[tag, "declared"]
+        assert r["complete"] == r["valid"] <= r["n"]
+        assert r["joint"] <= min(r["full_rule"], r["verified"], r["own"])
+        assert r["verified"] <= r["directed"] <= r["valid"]
+        assert r["correct"] <= r["side"] <= r["matched"]
+        assert r["matched"] == pred["matched"] == oracle["matched"]
+        if m == "mismatched":
+            assert r["side"] == r["matched"]
+            assert r["correct"] == r["matched"] - pred["side"] + pred["correct"]
+        if m == "values":
+            assert r["correct"] == r["side"] == pred["side"]
+        if m == "declared":
+            assert r["full_rule"] == r["complete"]
+        if m in ("predicted", "declared") and (tag, "program_" + m) in base:
+            old = base[tag, "program_" + m]
+            for k in ("n", "complete", "verified", "joint", "full_rule"):
+                assert r[k] == old[k]
+            assert r["t2"] == old["strict"]
+        for k in ("t2", "joint", "verified"):
+            assert r[k] - pred[k] == r[k + "_gain"] - r[k + "_loss"]
+        if tag == "all":
+            for subset in (("seen", "unseen"), ("none", "modal", "other")):
+                for k, x in r.items():
+                    if not isinstance(x, int):
+                        continue
+                    if k in MEANS:
+                        assert (
+                            abs(
+                                sum(
+                                    t[s, m]["complete"] * (t[s, m][k] - x)
+                                    for s in subset
+                                )
+                            )
+                            <= r["complete"]
+                        )
+                    else:
+                        assert x == sum(t[s, m][k] for s in subset)
