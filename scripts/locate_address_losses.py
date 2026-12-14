@@ -57,7 +57,7 @@ def run(data, refs, grades, capacity, out, first):
     adj, _, _ = conflicts(groups, n)
     w = proof["witnesses"]["address"]
     verify(adj, w["selected"], w["proof"])
-    if feasible(groups, w["selected"]) != w["assignment"]:
+    if json.dumps(feasible(groups, w["selected"])) != json.dumps(w["assignment"]):
         raise ValueError("Wrong witness")
     maximum = len(w["selected"])
     results = []
