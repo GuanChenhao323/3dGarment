@@ -80,3 +80,12 @@ def test_mass_readout_at_unequal_lengths():
     assert d["window"][0][1] == pytest.approx(1.0)
     assert d["window"][0][1] > d["mode"][0][1]
     assert set(decisions(z, torch.tensor([100.0, 2000.0]), "cells_hit")) == {"hit"}
+
+
+def test_calibration_and_group_bootstrap():
+    from score_amount_hits import METHODS, cluster, observe
+
+    obs = observe(dict.fromkeys(METHODS, (2.0, 0.8)), 120.0, 2.0)
+    assert obs["cells_hit"] == pytest.approx([1, 0, 0.8, 0.04, 0])
+    x = cluster([[1, 1], [3, 0]])
+    assert x.shape == (1, 3) and x[0].tolist() == [0.25, 0.0, 1.0]
