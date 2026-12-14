@@ -30,3 +30,20 @@ def test_cyclic_rotation_and_isolated_panels():
     assert all(verify(t, u).values())
     short = trace([OPEN, FREE, CLOSE, END])
     assert verify(t, short)["incidence"] == 0
+
+
+def test_reference_topology_ignores_numeric_tail():
+    import json
+
+    from check_slot_incidence import reference
+
+    obj = {
+        "panels": [{"name": "a", "edges": [1, 2, 3]}],
+        "stitches": [[["a", 0], ["a", 2], 1]],
+    }
+    expected = reference(json.dumps(obj))
+    obj["stitches"][0].extend([1.25, 0])
+    assert reference(json.dumps(obj)) == expected
+    obj["stitches"][0].pop()
+    with pytest.raises(ValueError):
+        reference(json.dumps(obj))

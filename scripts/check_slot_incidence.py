@@ -53,7 +53,13 @@ def trace(seq):
 def reference(s):
     r = json.loads(s)
     p = {v["name"]: len(v["edges"]) for v in r["panels"]}
-    stitches = [(tuple(u), tuple(v), int(f)) for u, v, f in r["stitches"]]
+    # Paired references append two numeric fields to the topology triple.
+    # Neither value is input to this independent graph comparison.
+    stitches = []
+    for u, v, f, *extra in r["stitches"]:
+        if f not in (0, 1) or len(extra) not in (0, 2):
+            raise ValueError("Unexpected reference stitch")
+        stitches.append((tuple(u), tuple(v), f))
     return p, stitches
 
 
