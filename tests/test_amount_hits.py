@@ -89,3 +89,15 @@ def test_calibration_and_group_bootstrap():
     assert obs["cells_hit"] == pytest.approx([1, 0, 0.8, 0.04, 0])
     x = cluster([[1, 1], [3, 0]])
     assert x.shape == (1, 3) and x[0].tolist() == [0.25, 0.0, 1.0]
+
+
+def test_action_pair_uses_real_donor():
+    from probe_amount_actions import MODES, match
+
+    obs = {k: [1, 0.0, 0.9, 0.01, 0] for k in MODES}
+    records = [{"stitch": 7, "kind": "other_gather", "metrics": obs}]
+    source = [{"stitch": 7, "gt": [["b", 2], ["a", 1]]}]
+    correct = {("a", 1): {"pred": obs, "recv": ("b", 2)}}
+    assert match(records, source, correct)[0]["teacher"] == obs
+    with pytest.raises(ValueError):
+        match(records, source, {})
