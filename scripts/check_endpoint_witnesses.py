@@ -8,6 +8,7 @@ import numpy as np
 from direct_gather_mode import finish
 from draw_port_stream import checked
 from predict_stitch_program import digest, read, record_json
+from prune_endpoint_motion import retract
 from rematch_coupled_images import audit
 from score_coupled_images import cohort, displacement, records
 from score_stitch_program import checked as check
@@ -69,11 +70,13 @@ def grade(ref, doc, old, margin, proof):
     for name, v in src["vertices"].items():
         prev.panels[name].vertices[:] = v
         prev.panels[name].sync_edges()
+    short = interpolate(origin, end, ops)
     states = {}
     for k, q in (
         ("prior", prev),
         ("witness", end),
-        ("short", interpolate(origin, end, ops)),
+        ("short", short),
+        ("retracted", retract(origin, short, ops)),
     ):
         report, _, seen = check(q, intent)
         post, trace = audit(q, gt, graph, info["per_stitch"])
@@ -136,6 +139,7 @@ def run(paired, refs, target, margin, archive, out):
                     "score_stitch_program",
                     "score_coupled_images",
                     "shared_endpoint_bound",
+                    "prune_endpoint_motion",
                 )
             ),
         },
@@ -171,7 +175,7 @@ def run(paired, refs, target, margin, archive, out):
     if len(rows) != 8:
         raise ValueError("Missing witness")
     table = []
-    for m in ("prior", "witness", "short"):
+    for m in ("prior", "witness", "short", "retracted"):
         seq = [r[m]["scores"] for r in rows]
         z = {k: sum(row[k] for row in seq) for k in seq[0]}
         for k in ("radius_um", "iou_ppm", "f1_ppm", "cd_um"):
