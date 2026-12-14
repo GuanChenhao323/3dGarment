@@ -95,3 +95,56 @@ def test_reassigned():
             for k, v in r.items():
                 if isinstance(v, int):
                     assert v == sum(table[z, stage, arm, m][k] for z in NOVEL)
+
+
+def test_parallel_coverage():
+    q = index("parallel_quota_coverage", "support", "stage", "arm", "method")
+    ref = index("planned_edge_reassignment", "support", "stage", "arm", "method")
+    assert len(q) == 112
+    for (tag, s, a, m), r in q.items():
+        b = q[tag, "serial", a, m]
+        assert (
+            r["valid"]
+            + sum(r[k] for k in ("empty", "short", "length", "prefix", "unclosed"))
+            == r["n"]
+        )
+        assert (
+            r["exact"]
+            <= r["collapsed"]
+            <= r["oriented"]
+            <= r["sewn_order"]
+            <= r["incidence"]
+            <= min(r["degrees"], r["both"])
+            <= r["valid"]
+        )
+        assert r["both"] <= min(r["panels"], r["stitches"])
+        assert r["panels"] <= r["proposed"] <= r["n"]
+        for k in ("both", "degrees", "incidence", "exact"):
+            assert r[k] - b[k] == r[k + "_gain"] - r[k + "_loss"]
+            assert r[k + "_gain"] <= r["n"] - b[k] and r[k + "_loss"] <= b[k]
+        if s == "serial":
+            prev = ref[tag, "blind", a, m]
+            for k in (
+                "n",
+                "valid",
+                "both",
+                "incidence",
+                "sewn_order",
+                "oriented",
+                "collapsed",
+                "exact",
+            ):
+                assert r[k] == prev[k]
+        if s in ("balanced", "previous_n"):
+            assert r["prefix"] == r["unclosed"] == r["short"] == 0
+            assert (
+                r["proposed"]
+                == q[tag, "raw" if s == "balanced" else "serial", a, m]["proposed"]
+            )
+        for k, v in r.items():
+            if not isinstance(v, int):
+                continue
+            if tag == "unseen":
+                assert v == sum(q[z, s, a, m][k] for z in NOVEL)
+            if tag == "all":
+                assert v == q["seen", s, a, m][k] + q["unseen", s, a, m][k]

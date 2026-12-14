@@ -1,0 +1,115 @@
+"""Check all-design denominators, projection accounting and paired contrasts."""
+
+from tests.test_completed_tables import rows
+from tests.test_contact_guidance_tables import index
+from tests.test_planned_stitch_tables import contrasts
+
+MEANS = ("motion_um", "iou_ppm", "f1_ppm", "cd_um")
+
+
+def partition(tab, origin, tags):
+    for (label, m), r in tab.items():
+        if label != origin:
+            continue
+        group = [tab[t, m] for t in tags if (t, m) in tab]
+        assert group and sum(g["n"] for g in group) == r["n"]
+        for k, v in r.items():
+            if not isinstance(v, int):
+                continue
+            if k in MEANS:
+                assert abs(sum(g["n"] * (g[k] - v) for g in group)) <= r["n"]
+            else:
+                assert sum(g[k] for g in group) == v
+
+
+def verify(tab):
+    partition(tab, "all", ["seen", "unseen"])
+    partition(tab, "all", ["same", "different", "absent"])
+    for (tag, name), r in tab.items():
+        n = r["n"]
+        assert (
+            r["valid"]
+            + r["solver_failed"]
+            + r["relation_rejected"]
+            + r["generation_rejected"]
+            == n
+        )
+        assert r["joint"] <= min(r["own"], r["verified"], r["full_rule"])
+        assert (
+            r["exact_verified"]
+            <= r["verified"]
+            <= r["stable_cut"]
+            <= r["cut_directed"]
+            <= r["directed"]
+            <= r["complete"]
+            <= r["valid"]
+        )
+        assert r["verified"] <= r["strict"] <= min(r["complete"], r["t2"])
+        assert r["t2"] <= r["valid"]
+        assert 0 <= r["motion_um"] <= 10000
+        assert max(r["iou_ppm"], r["f1_ppm"]) <= 1000000
+        assert r["gather_correct"] <= r["gather_side"] <= r["gather"]
+        assert r["correct"] <= r["side"]
+        if tag == "same":
+            other = tab[tag, "geometry_" + name.split("_", 1)[1]]
+            assert all(v == other[k] for k, v in r.items() if k != "method")
+
+
+def test_scores():
+    name = "planned_stitch_outcomes"
+    t = index(name, "support", "method")
+    verify(t)
+    contrasts(t, name)
+    assert (
+        t["all", "program_raw"]["n"] == 388 and t["unseen", "geometry_equal"]["n"] == 76
+    )
+    for (tag, m), r in t.items():
+        a, k = m.split("_", 1)
+        base = t[tag, a + "_raw"]
+        if not r["solver_failed"] and not r["relation_rejected"]:
+            for field in ("complete", "matched", "valid"):
+                assert r[field] == base[field]
+            assert r["over"] == base["over"] - r["fixed"] + r["harmed"]
+        if k == "raw":
+            assert not (r["motion_um"] or r["fixed"] or r["harmed"])
+        if k == "declared":
+            assert r["correct"] == base["matched"]
+            assert r["full_rule"] == base["complete"]
+        if k == "equal":
+            assert r["gather_correct"] == r["gather_side"] == 0
+
+
+def test_attribution():
+    t = index("planned_stitch_outcomes", "support", "method")
+    z = index("planned_stitch_attribution", "support", "stage", "metric")
+    pairs = rows("planned_stitch_outcomes_pairs")
+    methods = (
+        "geometry_equal",
+        "geometry_predicted",
+        "program_equal",
+        "program_predicted",
+    )
+    for (tag, stage, k), r in z.items():
+        bits = {h[1:]: x for h, x in r.items() if len(h) == 5 and h.startswith("n")}
+        assert len(bits) == 16 and sum(bits.values()) == r["n"]
+        if tag == "same":
+            assert all(h[:2] == h[2:] or not v for h, v in bits.items())
+        if stage == "total":
+            partitions = [
+                v
+                for (g, s, key), v in z.items()
+                if g == tag and s != "total" and k == key
+            ]
+            assert all(
+                sum(v["n" + h] for v in partitions) == x for h, x in bits.items()
+            )
+            for j, m in enumerate(methods):
+                assert sum(v for h, v in bits.items() if h[j] == "1") == t[tag, m][k]
+            p = next(
+                v
+                for v in pairs
+                if (v["support"], v["method"], v["control"], v["metric"])
+                == (tag, methods[-1], methods[0], k)
+            )
+            assert p["higher"] == sum(v for h, v in bits.items() if h[0] < h[3])
+            assert p["lower"] == sum(v for h, v in bits.items() if h[0] > h[3])

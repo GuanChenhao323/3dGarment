@@ -123,3 +123,31 @@ for mode in --first ""; do
 done
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{partition_planned_support,planned_support_tables}.py
 ```
+
+## Predicting all panel quotas in parallel
+
+The serial model chooses triples in sequence. We tested whether predicting all triples together would avoid propagation of early errors. A [new predictor](../scripts/train_parallel_quotas.py) predicts the number of panels from the same frozen image descriptor. A bidirectional LSTM uses the projected image and indices measured from both ends of the panel sequence. It sees the true panel count at training and the predicted count at inference. It never sees previous quota predictions. We minimize count cross entropy plus three times mean field cross entropy, following the original 18 epochs and batch order. This compares two trained planners with different architectures and objectives.
+
+For each panel and each difference between opening and closing counts, we [retain the highest scoring triple](../scripts/balance_panel_quotas.py) with at least three edges. A dynamic program maximizes summed log probabilities over the number of live seams. Each transition adds the retained difference, states range from zero to 128, and the path starts and ends at zero. We reject empty sewing or more than 320 actions after this optimization. The algorithm is exact before those final filters. Exhaustive enumeration on small two-panel cases verifies this claim. All solutions are decoded with the original frozen action models. The global reassignment is unchanged.
+
+| Plan | Valid | Correct panel count on valid plans | Both counts | Degree multiset | Geometry then joint incidence | Geometry then joint full topology |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Serial | 388 | 279 | 224 | 216 | 216 | 127 |
+| Independent field maxima | 245 | 220 | 196 | 191 | 187 | 104 |
+| Parallel, balanced | 388 | 303 | 227 | 218 | 206 | 112 |
+| Balanced with serial panel count | 388 | 279 | 222 | 213 | 206 | 113 |
+
+[All 388 images and their paired changes](../reports/parallel_quota_coverage.csv) include 143 invalid independent plans. Balancing fixed validity and improved panel counts over serial, but the resulting geometry-plus-joint model lost 24 incidence matches and gained only 14. On the 34 new panel graphs, balanced plans got 13 panel counts, three stitch counts, one simultaneous count match and zero degree multisets correct. We stopped before drawing these alternatives. Any assignment preserving per-panel degrees must fail the graph test on every one of these 34 selected plans.
+
+```bash
+for mode in --first ""; do
+    run_plan train_parallel_quotas "${base[@]}" "$N/parallel" $mode
+done
+params=("${base[@]}" "$N/parallel" "$N/fit" "$J/full/net" "$N/full")
+run_plan decode_parallel_quotas "${params[@]}" "$N/parallel_pilot" --small --first
+for mode in --first ""; do
+    run_plan decode_parallel_quotas "${params[@]}" "$N/parallel_draw" $mode
+    run_plan grade_parallel_quotas "$PAIR" "$REF" "$N/parallel_draw" "$N/reassigned_scores" "$N/parallel_grade" $mode
+done
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_{parallel_quotas,balance_panel_quotas,planned_support_tables}.py
+```
