@@ -1239,3 +1239,11 @@ We [calibrate the test](../docs/paired-amounts.md) on 500 supplied validation pa
 ![Effect of supplying stitch instructions on fixed validation targets](paired_amounts.svg)
 
 Using the most common training cap of 5% on every ease stitch and retaining all other declarations yields 450 T2 passes, two more than the original caps. Yet only 295 designs both verify and recover the full instruction set, compared with 377 for the original caps. This second criterion directly tests whether instructions survive. Separately, on seven designs a small error in the inferred cap compounded with the projection tolerance. Tightening the ease solve under the same movement budget recovered all seven. Applying the same refinement to both readers gives 358 verified designs for measured numbers with supplied roles and 387 for the original declarations.
+
+### How much does a fixed gather ratio explain?
+
+We [replay the same free drawing](../docs/closed-readout.md) on 388 development inputs including 17 rejected generations. Equality verifies 42 designs. Keeping the predicted types and donor sides while reading the ratios from that drawing verifies 45. Using the model's predicted ratios verifies 59. Thirteen of these 14 gains come from the 30 designs with only 1.1 gathers. Assigning 1.1 to every predicted gather verifies 58, all of which also pass with predicted amounts. The latter comparison leaves one additional verified design (paired p = 1). Predicted amounts recover 87 nonmodal gather requests versus 12 with a fixed ratio, out of 1,930 reference requests. They also reduce directed violations from 1,233 to 1,153 across 6,320 matched stitches. A local improvement has little effect on the number of entire drawings that pass.
+
+![Recovery of the predicted request before and after closure, and verification on the original free outlines](closed_readout.svg)
+
+Measuring a draft after it has been closed with the model's instructions creates an important dependency. Direct measurements recover 142 of the model's 1,706 gather requests before this operation and 1,598 afterwards. The same measurements recover only 52 and 85 nonmodal reference requests under the original correspondence. We therefore distinguish recovering the model's choices from recovering the intended garment.

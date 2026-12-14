@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="366" viewBox="0 0 1080 366" role="img" aria-labelledby="title desc">
+<title id="title">Reading generated gathers from geometry</title>
+<desc id="desc">The left side compares measurements before and after rule-conditioned closure. The right side compares four instruction policies on the same free outlines by reference gather type.</desc>
+<g font-family="Arial,sans-serif">
+<rect x="0" y="0" width="1080" height="366" fill="white"/>
+<rect x="518" y="17" width="1" height="333" fill="#e0eaee"/>
+<text x="18" y="34" font-size="19" font-weight="700" fill="#133047">A   Can lengths recover the model’s request?</text>
+<text x="18" y="63" font-size="15" font-weight="400" fill="#455e6d">Match the predicted donor and ratio within 3 mm</text>
+<text x="18" y="110" font-size="16" font-weight="700" fill="#133047">Before using the predicted rules</text>
+<rect x="18" y="123" width="360" height="19" fill="#e0eaee"/>
+<rect x="18" y="123" width="29.96" height="19" fill="#ac431b"/>
+<text x="391" y="139" font-size="16" font-weight="700" fill="#ac431b">8.3%</text>
+<text x="18" y="164" font-size="15" font-weight="400" fill="#455e6d">142 of 1,706 predicted gathers</text>
+<text x="18" y="208" font-size="16" font-weight="700" fill="#133047">After using the predicted rules</text>
+<rect x="18" y="221" width="360" height="19" fill="#e0eaee"/>
+<rect x="18" y="221" width="337.21" height="19" fill="#007769"/>
+<text x="391" y="237" font-size="16" font-weight="700" fill="#007769">93.7%</text>
+<text x="18" y="262" font-size="15" font-weight="400" fill="#455e6d">1,598 of 1,706 predicted gathers</text>
+<text x="18" y="319" font-size="14" font-weight="400" fill="#455e6d">A full bar represents 100%. The model’s own request</text>
+<text x="18" y="339" font-size="14" font-weight="400" fill="#455e6d">can differ from the reference instruction.</text>
+<text x="539" y="34" font-size="19" font-weight="700" fill="#133047">B   Which designs pass verification?</text>
+<text x="539" y="63" font-size="15" font-weight="400" fill="#455e6d">Shared free outlines, before rule-conditioned closure</text>
+<text x="539" y="109" font-size="14" font-weight="700" fill="#455e6d">Reference group</text>
+<text x="736" y="109" font-size="14" font-weight="700" fill="#455e6d">Equal</text>
+<text x="799" y="109" font-size="14" font-weight="700" fill="#455e6d">Remeasure</text>
+<text x="909" y="109" font-size="14" font-weight="700" fill="#455e6d">1.1×</text>
+<text x="985" y="109" font-size="14" font-weight="700" fill="#455e6d">Predicted</text>
+<text x="539" y="148" font-size="15" font-weight="400" fill="#133047">No gathers  (n = 120)</text>
+<text x="747" y="148" font-size="16" font-weight="700" fill="#133047">42</text>
+<text x="830" y="148" font-size="16" font-weight="700" fill="#133047">41</text>
+<text x="916" y="148" font-size="16" font-weight="700" fill="#133047">41</text>
+<text x="1010" y="148" font-size="16" font-weight="700" fill="#007769">41</text>
+<text x="539" y="190" font-size="15" font-weight="400" fill="#133047">Only 1.1×  (n = 30)</text>
+<text x="747" y="190" font-size="16" font-weight="700" fill="#133047">0</text>
+<text x="830" y="190" font-size="16" font-weight="700" fill="#133047">4</text>
+<text x="916" y="190" font-size="16" font-weight="700" fill="#133047">17</text>
+<text x="1010" y="190" font-size="16" font-weight="700" fill="#007769">17</text>
+<text x="539" y="232" font-size="15" font-weight="400" fill="#133047">Other ratios  (n = 238)</text>
+<text x="747" y="232" font-size="16" font-weight="700" fill="#133047">0</text>
+<text x="830" y="232" font-size="16" font-weight="700" fill="#133047">0</text>
+<text x="916" y="232" font-size="16" font-weight="700" fill="#133047">0</text>
+<text x="1010" y="232" font-size="16" font-weight="700" fill="#007769">1</text>
+<rect x="536" y="248" width="522" height="38" fill="#e8f4f3"/>
+<text x="539" y="274" font-size="15" font-weight="700" fill="#133047">All designs  (n = 388)</text>
+<text x="747" y="274" font-size="16" font-weight="700" fill="#133047">42</text>
+<text x="830" y="274" font-size="16" font-weight="700" fill="#133047">45</text>
+<text x="916" y="274" font-size="16" font-weight="700" fill="#133047">58</text>
+<text x="1010" y="274" font-size="16" font-weight="700" fill="#007769">59</text>
+<text x="539" y="319" font-size="14" font-weight="400" fill="#455e6d">Remeasure and 1.1× retain predicted types and donor sides.</text>
+<text x="539" y="339" font-size="14" font-weight="400" fill="#455e6d">Counts include generation failures in the denominator.</text>
+</g></svg>

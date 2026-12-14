@@ -37,3 +37,15 @@ def test_readback_distinguishes_prediction_from_reference():
     assert result["read_hit"] == result["same_donor"] == 0 and result["typed_hit"] == 1
     with pytest.raises(ValueError):
         readback(p, ops[::-1], matched)
+
+
+def test_constant_keeps_predictions_and_direction():
+    from probe_free_constant import constant
+
+    codes = [0, ["gather", 1, 1.52], ["gather", 0, 1.1]]
+    fixed = constant(codes)
+    assert fixed == [0, ["gather", 1, 1.1], ["gather", 0, 1.1]]
+    assert codes[1][2] == 1.52
+    assert constant(fixed) == fixed
+    with pytest.raises(ValueError):
+        constant([["ease", 1, 0.02]])
