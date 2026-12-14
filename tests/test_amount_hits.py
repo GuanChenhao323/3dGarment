@@ -36,3 +36,17 @@ def test_distinct_decisions():
         )
         v = objective(z, torch.zeros_like(z).scatter_(1, torch.tensor([[5]]), 1.0), m)
         assert torch.isfinite(torch.autograd.grad(v, z)[0]).all()
+
+
+def test_shift_changes_only_direct_input():
+    from draw_amount_hits import amount_inputs
+
+    x = torch.randn(2, 392)
+    norm = {"edge": (torch.zeros(392), torch.ones(392))}
+    w = torch.arange(3.0)[:, None].expand(-1, 1440)
+    assert amount_inputs("shift_hit", x, 0, w, norm).eq(2).all()
+    assert amount_inputs("cells_hit", x, 0, w, norm).eq(0).all()
+    assert torch.equal(
+        amount_inputs("edge_law", x, 1, w, norm),
+        amount_inputs("edge_hit", x, 0, w.flip(0), norm),
+    )
