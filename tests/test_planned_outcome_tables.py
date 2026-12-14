@@ -178,3 +178,46 @@ def test_precision():
         if ("other", m) in ref:
             for k in ("valid", "over", "verified", "t2", "joint", "own", "full_rule"):
                 assert r[k] == ref["other", m][k]
+
+
+def test_control_scores():
+    base = index("planned_stitch_outcomes", "support", "method")
+    name = "planned_rule_controls"
+    t = index(name, "support", "method")
+    verify(t)
+    partition(t, "all", ["none", "modal", "other"])
+    partition(t, "unseen", ["new_graph", "new_order", "new_gaps", "new_splits"])
+    contrasts(t, name)
+    for (tag, m), r in t.items():
+        a, k = m.split("_", 1)
+        pred = t[tag, a + "_predicted"]
+        assert r["full_exact"] <= r["full_rule"] <= r["full_side"]
+        for s in ("all", "gather", "other_gather", "ease"):
+            assert r[s + "_target"] == t[tag, "geometry_predicted"][s + "_target"]
+            assert (
+                r[s + "_exact"]
+                <= r[s + "_three"]
+                <= r[s + "_side"]
+                <= r[s + "_match"]
+                <= r[s + "_target"]
+            )
+        if k == "predicted" and (tag, m) in base:
+            assert all(v == r[field] for field, v in base[tag, m].items())
+        if k == "modal":
+            for field in (
+                "all_side",
+                "gather_side",
+                "other_gather_side",
+                "full_side",
+                "gather_pred",
+            ):
+                assert r[field] == pred[field]
+            assert r["other_gather_exact"] == 0
+            assert (
+                r["gather_three"] - r["other_gather_three"]
+                == r["gather_side"] - r["other_gather_side"]
+            )
+        if tag in ("none", "modal"):
+            assert r["other_gather_target"] == 0
+        if tag == "new_graph":
+            assert not r["exact_verified"]

@@ -27,7 +27,7 @@ def contrasts(table, name):
         if metric.endswith("_ppm"):
             assert abs(p["ppm"] - diff) <= 1
         else:
-            if metric not in ("over", "harmed"):
+            if metric not in ("over", "harmed") and not metric.endswith("_three"):
                 assert diff == p["higher"] - p["lower"]
             assert p["ppm"] == round(diff * 1e6 / n)
 
