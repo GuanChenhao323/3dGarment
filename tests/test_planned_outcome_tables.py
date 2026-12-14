@@ -158,3 +158,23 @@ def test_exchanges():
                         )
                     else:
                         assert x == sum(t[s, m][k] for s in subset)
+
+
+def test_precision():
+    t = index("planned_rule_precision", "method")
+    ref = index("planned_rule_exchange", "support", "method")
+    assert len(t) == 9
+    base = t["continuous",]
+    for (m,), r in t.items():
+        assert r["n"] == 388 and r["other"] == 238 and r["complete"] == 50
+        assert r["exposed"] <= r["eligible"] == base["eligible"]
+        assert r["exposed"] == base["exposed"] <= 50
+        assert r["joint"] <= min(r["verified"], r["own"], r["full_rule"])
+        assert r["verified"] <= r["t2"] <= r["valid"] == 50
+        assert r["within_declared"] <= min(t["declared",]["verified"], r["verified"])
+        for k in ("verified", "joint"):
+            assert r["kept_" + k] <= base[k]
+            assert r["kept_" + k] + r["added_" + k] == r[k]
+        if ("other", m) in ref:
+            for k in ("valid", "over", "verified", "t2", "joint", "own", "full_rule"):
+                assert r[k] == ref["other", m][k]

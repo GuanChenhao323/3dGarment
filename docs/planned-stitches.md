@@ -181,7 +181,7 @@ Both methods had complete initial correspondence on 135 inputs. Within that subs
 
 ### Holding the action stream fixed
 
-The [four-way contingency table](../reports/planned_stitch_attribution.csv) uses bits in this order from left to right in each column name, geometry with equality, geometry with predicted rules, program with equality, program with predicted rules. For example, n0101 counts designs passing with either predicted policy and failing with either equality policy. Every row sums to its stated number of designs. The last two interventions on an action stream share the same solver and the same starting drawing.
+The [four-way contingency table](../reports/planned_stitch_attribution.csv) encodes each outcome using four bits. From left to right they indicate geometry with equality, geometry with predicted rules, program with equality and program with predicted rules. For example, n0101 counts designs passing with both predicted policies and failing with both equality policies. Every row sums to its stated number of designs. Within each action stream the two rule policies share the same solver and the same starting drawing.
 
 On the 233 identical action streams program with prediction gained 14 verified designs and lost five against geometry with equality. On the 155 different streams it gained two and lost two. Running the program head on the geometry arm's history already verified 58 designs. Switching to the program arm's history gained two and lost one. The observed advantage is concentrated in rule execution on shared drawings. There is little evidence that auxiliary supervision improves generated topology here.
 
@@ -196,4 +196,39 @@ for mode in --first ""; do
     run_plan exchange_planned_errors "$PAIR" "$REF" "$N/full/drawn" "$N/full/verified" "$N/exchanges" $mode
 done
 "$PY" -B scripts/plot_planned_stitches.py
+```
+
+## Which incorrect requests prevent verification?
+
+The [exchange experiment](../scripts/exchange_planned_errors.py) restricts reference interventions to the program arm's 140 drawings with complete initial correspondence. We partition the instructions before solving. On a wrong type or donor we replace the entire operation with the declaration, including its value. Separately, on a correct type and donor, we replace only the gather ratio or ease limit. In both cases every other command remains predicted. Neither correction can be performed using only the image.
+
+| Intervention | Full rule on 140 | Verified on 140 | Joint on 140 | Verified on 50 with a nonmodal gather |
+| --- | ---: | ---: | ---: | ---: |
+| Prediction | 62 | 59 | 53 | 0 |
+| Replace operations at wrong roles | 80 | 67 | 60 | 1 |
+| Supply values at correct roles | 106 | 67 | 65 | 6 |
+| Supply every declaration | 140 | 78 | 78 | 9 |
+
+For the 140 drawings, the program got the type and side right at 2,151 of 2,289 matched stitches and recovered 1,973 numerical requests within tolerance including equality. Fixing the 138 wrong roles still left 178 errors at otherwise correctly identified addresses. Of the 50 drawings requiring a nonmodal gather, supplying values made 33 complete rule lists correct but verified only six designs. Even supplying every declaration left 41 without verification on this geometry and solver. [The subgroup table](../reports/planned_rule_exchange.csv) reports both the original input count and the complete subset. Its outcome counts and fidelity means refer only to the complete subset.
+
+### Sensitivity to numerical precision
+
+We [quantized only correctly addressed nonmodal gathers](../scripts/probe_planned_precision.py) on the same 50 complete drawings. An eligible request has the correct gather donor and a target multiplier differing from 1.1 by more than 0.000001. There were 185 such requests across 42 drawings. Eight drawings had none and remain in the denominator. The diagnostic inserts the reference multiplier or rounds it to the nearest point on a grid starting at 1.1, with ties rounded upward. All other requests remain predicted, including incorrect roles and ease limits.
+
+| Information supplied | All rules correct | Verified | Joint | Same verified cases retained from continuous |
+| --- | ---: | ---: | ---: | ---: |
+| None | 0 | 0 | 0 | 0 |
+| Continuous eligible values | 26 | 6 | 6 | 6 |
+| Step 0.01 | 26 | 6 | 6 | 6 |
+| Step 0.05 | 14 | 3 | 3 | 3 |
+| Step 0.10 | 7 | 1 | 1 | 1 |
+| Step 0.20 | 4 | 1 | 1 | 1 |
+
+The [precision table](../reports/planned_rule_precision.csv) confirms that the six recovered designs also pass with all declarations. On all six, replacing only eligible nonmodal values reproduces the operation list of the broader value intervention exactly. The 0.05 grid retained three of six on each criterion, below the four-case development screen. We retain continuous amounts for this branch. These small privileged comparisons measure sensitivity of fixed solutions, with no evidence that the image model can identify a correct 0.01 interval.
+
+```bash
+for mode in --first ""; do
+    run_plan probe_planned_precision "$PAIR" "$REF" "$N/full/drawn" "$N/full/verified" "$N/exchanges" "$N/precision" $mode
+done
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_{planned_precision,planned_outcome_tables,control_planned_rules}.py
 ```

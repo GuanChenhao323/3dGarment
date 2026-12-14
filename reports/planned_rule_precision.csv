@@ -1,0 +1,10 @@
+method,n,other,complete,eligible,exposed,valid,over,t2,verified,joint,full_rule,own,kept_verified,added_verified,kept_joint,added_joint,within_declared,only_nonmodal
+predicted,388,238,50,185,42,50,292,0,0,0,0,7,0,0,0,0,0,0
+values,388,238,50,185,42,50,243,6,6,6,33,9,6,0,6,0,6,6
+mismatched,388,238,50,185,42,50,266,1,1,1,6,7,0,1,0,1,1,0
+declared,388,238,50,185,42,50,216,9,9,9,50,9,6,3,6,3,9,8
+continuous,388,238,50,185,42,50,250,6,6,6,26,9,6,0,6,0,6,6
+hundredth,388,238,50,185,42,50,250,6,6,6,26,9,6,0,6,0,6,6
+twentieth,388,238,50,185,42,50,261,3,3,3,14,8,3,0,3,0,3,3
+tenth,388,238,50,185,42,50,279,1,1,1,7,10,1,0,1,0,1,1
+fifth,388,238,50,185,42,50,288,1,1,1,4,8,1,0,1,0,1,1
