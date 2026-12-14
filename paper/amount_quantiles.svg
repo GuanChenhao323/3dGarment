@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 383" width="1040" height="383" role="img" aria-labelledby="title desc">
+<title id="title">Instruction errors and the cost of selecting consistent gather amounts</title>
+<desc id="desc">The original solver usually meets its own requests. The amount predicted for the right donor often fails the reference requirement. Optimizing each seam separately leaves fewer hits when all must use the same list position.</desc>
+<g font-family="Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="383" fill="white"/>
+<rect x="510" y="16" width="1" height="345" fill="#e7eff2"/>
+<text x="18" y="32" fill="#132f41" font-size="20" font-weight="700">A   Which request does the solver meet?</text>
+<text x="530" y="32" fill="#132f41" font-size="20" font-weight="700">B   Can the five choices work together?</text>
+<text x="18" y="62" fill="#435f70" font-size="16" font-weight="400">Original median on correct donor predictions</text>
+<text x="530" y="62" fill="#435f70" font-size="16" font-weight="400">648 nonmodal gathers across 154 designs</text>
+<rect x="18" y="84" width="13" height="13" fill="#02766b"/>
+<text x="36" y="96" fill="#132f41" font-size="14" font-weight="400">Predicted requirement</text>
+<rect x="234" y="84" width="13" height="13" fill="#ae411d"/>
+<text x="252" y="96" fill="#132f41" font-size="14" font-weight="400">Reference requirement</text>
+<rect x="530" y="84" width="13" height="13" fill="#02766b"/>
+<text x="548" y="96" fill="#132f41" font-size="14" font-weight="400">Best per seam</text>
+<rect x="746" y="84" width="13" height="13" fill="#ae411d"/>
+<text x="764" y="96" fill="#132f41" font-size="14" font-weight="400">Best per garment</text>
+<text x="18" y="132" fill="#132f41" font-size="15" font-weight="700">Original correspondence</text>
+<rect x="18" y="144" width="335" height="15" fill="#e7eff2"/>
+<rect x="18" y="144" width="334" height="15" fill="#02766b"/>
+<text x="362" y="157" fill="#132f41" font-size="14" font-weight="700">479 / 480</text>
+<rect x="18" y="167" width="335" height="15" fill="#e7eff2"/>
+<rect x="18" y="167" width="60" height="15" fill="#ae411d"/>
+<text x="362" y="180" fill="#132f41" font-size="14" font-weight="700">86 / 480</text>
+<text x="18" y="229" fill="#132f41" font-size="15" font-weight="700">Unambiguous structural correspondence</text>
+<rect x="18" y="241" width="335" height="15" fill="#e7eff2"/>
+<rect x="18" y="241" width="333" height="15" fill="#02766b"/>
+<text x="362" y="254" fill="#132f41" font-size="14" font-weight="700">194 / 195</text>
+<rect x="18" y="264" width="335" height="15" fill="#e7eff2"/>
+<rect x="18" y="264" width="65" height="15" fill="#ae411d"/>
+<text x="362" y="277" fill="#132f41" font-size="14" font-weight="700">38 / 195</text>
+<text x="530" y="132" fill="#132f41" font-size="15" font-weight="700">Common probability ranks</text>
+<rect x="530" y="144" width="335" height="15" fill="#e7eff2"/>
+<rect x="530" y="144" width="135" height="15" fill="#02766b"/>
+<text x="874" y="157" fill="#132f41" font-size="14" font-weight="700">261 / 648</text>
+<rect x="530" y="167" width="335" height="15" fill="#e7eff2"/>
+<rect x="530" y="167" width="121" height="15" fill="#ae411d"/>
+<text x="874" y="180" fill="#132f41" font-size="14" font-weight="700">235 / 648</text>
+<text x="530" y="229" fill="#132f41" font-size="15" font-weight="700">Ordered maximum-mass windows</text>
+<rect x="530" y="241" width="335" height="15" fill="#e7eff2"/>
+<rect x="530" y="241" width="146" height="15" fill="#02766b"/>
+<text x="874" y="254" fill="#132f41" font-size="14" font-weight="700">282 / 648</text>
+<rect x="530" y="264" width="335" height="15" fill="#e7eff2"/>
+<rect x="530" y="264" width="114" height="15" fill="#ae411d"/>
+<text x="874" y="277" fill="#132f41" font-size="14" font-weight="700">221 / 648</text>
+<text x="18" y="323" fill="#132f41" font-size="15" font-weight="700">Both checks use the same solved lengths.</text>
+<text x="18" y="349" fill="#435f70" font-size="14" font-weight="400">The two address sets overlap. Counts cannot be added.</text>
+<text x="530" y="323" fill="#132f41" font-size="15" font-weight="700">One choice per garment reverses the ranking.</text>
+<text x="530" y="349" fill="#435f70" font-size="14" font-weight="400">These maxima use the reference before closure.</text>
+</g></svg>

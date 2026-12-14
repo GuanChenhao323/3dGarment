@@ -1,0 +1,11 @@
+support,designs,seams,correct,method,control,hits,complete,gain,loss
+pinned,154,648,480,median,median,86,5,0,0
+pinned,154,648,480,window1,median,73,7,39,52
+pinned,154,648,480,quantiles,median,261,20,175,0
+pinned,154,648,480,window5,quantiles,282,34,78,57
+pinned,154,648,480,grid,quantiles,480,101,219,0
+invariant,36,257,195,median,median,40,0,0,0
+invariant,36,257,195,window1,median,21,0,12,31
+invariant,36,257,195,quantiles,median,105,1,65,0
+invariant,36,257,195,window5,quantiles,106,2,25,24
+invariant,36,257,195,grid,quantiles,195,22,90,0

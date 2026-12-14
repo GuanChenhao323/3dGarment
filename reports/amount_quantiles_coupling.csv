@@ -1,0 +1,13 @@
+support,designs,method,seams,whole,local,full,possible,gain,loss,slot_0,slot_1,slot_2,slot_3,slot_4
+pinned,154,quantiles_aligned,648,235,261,19,20,0,0,2,4,5,4,5
+pinned,154,quantiles_shuffled,648,173,261,17,20,0,2,1,7,5,1,3
+pinned,154,windows_aligned,648,221,282,17,34,8,10,2,3,6,3,3
+pinned,154,windows_shuffled,648,171,282,16,34,8,11,0,7,6,2,1
+complete,39,quantiles_aligned,175,68,77,3,3,0,0,0,2,2,0,0
+complete,39,quantiles_shuffled,175,54,77,3,3,0,0,0,1,2,0,0
+complete,39,windows_aligned,175,57,82,0,6,0,3,0,0,0,0,0
+complete,39,windows_shuffled,175,42,82,0,6,0,3,0,0,0,0,0
+invariant,36,quantiles_aligned,257,93,105,1,1,0,0,0,1,0,0,0
+invariant,36,quantiles_shuffled,257,69,105,0,1,0,1,0,0,0,0,0
+invariant,36,windows_aligned,257,79,106,0,2,0,1,0,0,0,0,0
+invariant,36,windows_shuffled,257,61,106,0,2,0,1,0,0,0,0,0

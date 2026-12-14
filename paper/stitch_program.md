@@ -1215,3 +1215,11 @@ We [fit two four-component models](../docs/garment-modes.md) on the same 10,000 
 The 36 exact plans with invariant declarations contain 257 nonmodal gathers. With hindsight, selecting one shared component per design can recover 237 donor sides or 74 projected lengths within 3 mm, optimizing the counts separately. Even selecting a different solved outcome per stitch covers only 81 lengths and leaves at least one miss on every design. This diagnostic allows incompatible local choices. A new joint solve could change the lengths.
 
 An extra learned scorer ranking four solves verifies 78 designs. Its four gains over the original occur on designs without gathers and its one loss occurs on a design with a nonmodal gather. The paired 95% interval for the difference spans −0.26 to 2.06 percentage points. We keep the original predictor for the next development comparison.
+
+### Where do directed gather errors arise?
+
+On the 648 nonmodal gathers matched by the original drawing, the median predictor assigns 480 donors correctly. For each such seam, write the projected lengths as D and R, the predicted ratio as p and the reference ratio as t. The final signed error equals D(1/t − 1/p) + (D/p − R). The first term compares the two instructions. The second measures execution of the predicted one. Of 480 correctly directed gathers, 479 meet the prediction and only 86 meet the reference. The corresponding counts on the 195 correctly directed gathers with structurally invariant instructions are 194 and 38. The two subsets overlap.
+
+![Signed errors and coupling diagnostic](amount_quantiles.svg)
+
+We [vary the dependence between five amount choices](../docs/amount-quantiles.md) while keeping donors and each seam's set of quantiles fixed. Choosing one common quantile across stitches can cover 256 projected nonmodal lengths with hindsight. Shuffling the nonmedian quantiles independently at each stitch gives 185. Both offer 279 when a different solved drawing can be chosen at each seam. Their best possible verification counts are 77 and 76 out of 388. A selector based on the initial free drawing verifies 74 in either case, one below the original median. Thus more consistent candidate amounts alone offer limited room for improvement of complete drawings on these inputs.

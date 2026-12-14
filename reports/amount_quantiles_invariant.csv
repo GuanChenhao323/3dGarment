@@ -1,0 +1,14 @@
+method,n,clean,directed,bad
+learned,36,0,0,237
+aligned1,36,0,0,262
+aligned3,36,1,1,240
+aligned7,36,1,1,247
+aligned9,36,0,0,248
+shuffled1,36,0,0,257
+shuffled3,36,0,0,248
+shuffled7,36,0,0,246
+shuffled9,36,0,0,247
+aligned,36,1,1,250
+shuffled,36,0,0,246
+aligned_list,36,2,2,171
+shuffled_list,36,0,0,200

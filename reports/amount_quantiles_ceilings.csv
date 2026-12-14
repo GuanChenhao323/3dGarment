@@ -1,0 +1,17 @@
+support,n,method,verified,t2,strict,exact_verified,distinct
+all,388,aligned,77,130,80,52,1310
+all,388,shuffled,76,127,78,51,1311
+seen,312,aligned,76,126,79,51,981
+seen,312,shuffled,75,123,77,50,982
+unseen,76,aligned,1,4,1,1,329
+unseen,76,shuffled,1,4,1,1,329
+none,120,aligned,55,93,56,32,204
+none,120,shuffled,55,93,56,32,204
+modal,30,aligned,18,22,18,18,58
+modal,30,shuffled,18,22,18,18,58
+other,238,aligned,4,15,6,2,1048
+other,238,shuffled,3,12,4,1,1049
+exact,112,aligned,52,57,52,52,308
+exact,112,shuffled,51,56,51,51,308
+invariant,36,aligned,1,1,1,1,164
+invariant,36,shuffled,0,0,0,0,164

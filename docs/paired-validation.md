@@ -61,3 +61,17 @@ ease=("$PY" -B scripts/grade_target_ease.py "$Large" "$REF" "$Replay" "$Ease")
 "$PY" -B scripts/decode_paired_development.py "$Large" "$Fits" "$Trial" "$Validation" prepare
 bash scripts/run_paired_validation.sh "$PY" "$Large" "$Fits" "$Trial" "$Validation" "$GPU" "$REF" "$rev" >"$Validation/run.log" 2>&1
 ```
+
+## Attributing paired changes
+
+The [paired partition](../scripts/partition_paired_t2.py) reconciles the difference between the program generator with predicted instructions and the raw geometry generator along two paths. The first changes generators before applying equality. The second applies equality before changing generators. Both finish by comparing predicted instructions with equality on the program generator's own drawing. We report gains and losses for each step with the same input ranks, including rejected generations. Only net differences telescope. A design can win and then lose along the same path.
+
+The script splits cases by initial completeness under the two generators. Completeness depends on the generated geometry. This is a descriptive breakdown. A T2 gain confined to partial correspondence or present before solving cannot establish an effect of predicted instructions on complete designs.
+
+```bash
+"$PY" -B scripts/partition_paired_t2.py "$Large/validation8" --smoke
+"$PY" -B scripts/partition_paired_t2.py "$Validation/first"
+"$PY" -B scripts/partition_paired_t2.py "$Validation"
+```
+
+The first line is a reader test using the earlier eight-input archive with its sibling score_validation8 directory. It reproduces one more T2 pass before any solving and zero strict passes under both generators. Run the other lines only after their respective paired scores are sealed. The original paired statistics remain unchanged.
