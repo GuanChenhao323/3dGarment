@@ -1,5 +1,7 @@
 # Predicting stitches with a visible panel plan
 
+On 388 development images, learned instructions improved [whole-garment verification](#independent-outcomes-on-predicted-plans) over equalizing all seams, but a [training lookup](#stronger-blind-controls) verified more garments. Neither decoder recovered any of the [34 unfamiliar panel graphs](#can-the-model-generate-an-unfamiliar-panel-graph) from its predicted plan. These comparisons use the development split throughout.
+
 We ask whether an image decoder can use a predicted plan for the remaining panels when it decides which edges to pair. The [prior count experiment](panel-counts.md) applied a hard decoding mask to an existing generator. We train two new decoders with the plan in their input and compare them under the same mask. Only the two new arms match in architecture, optimizer, initialization and batch order. A historical comparison therefore measures the combined change in model and training.
 
 ## Information available to each model
@@ -249,3 +251,26 @@ The [training lookup](action-lookup.md) votes using the canonical action sequenc
 [Totals](../reports/planned_rule_controls.csv) use 388 designs. The last column counts correctly addressed, directed requests within tolerance among all 1,930 reference gathers other than 1.1. On program drawings only 690 of these had a match, and only 593 had the right role and donor under the learned and fixed policies. The learned values recovered 84 additional requests in aggregate. The count improved on 34 images and fell on nine, averaging +0.216 requests per image (paired 95% interval +0.108 to +0.335). A fixed 1.1 can be within the 3 mm tolerance on short seams.
 
 [Paired differences](../reports/planned_rule_controls_pairs.csv) show no change in **which** program designs verified or achieved joint success between fixed and predicted amounts. The two T2 differences both favored fixed amounts. Against lookup on the geometry arm, program prediction gained three verified designs and lost ten, yet gained 18 joint passes and lost two. The same distinction holds on the program drawings alone. Lookup verified 67 to prediction's 59 but attained 37 joint passes to prediction's 53. Interpreting joint requires care because the lookup cannot name ease. A pattern can satisfy an ease interval by applying equality without representing the interval.
+
+### A fixed-drawing disagreement audit
+
+We restored both solutions on every program drawing where exactly one of prediction or lookup verified. [All ten cases](../reports/planned_rule_discordance.csv) had complete initial correspondence. Lookup alone passed nine. Five of these differed solely in the choice between ease and equality. Of 22 directed violations in the nine learned solutions, 20 occurred on predicted ease operations. Fourteen violations occurred on reference ease, seven on reference equality and one on a gather. Fifteen had a predicted type or side error. A failure at an ease address need not have been caused by that operation, since neighboring edges share vertices. The remaining case passed only with learned rules.
+
+### Choosing a target inside the allowed ease interval
+
+As in the [earlier ease study](selective-ease.md), an instruction and its numerical execution are separate. For a donor length D, receiver length R and ease cap c, the interval is R ≤ D ≤ (1 + c)R. The [endpoint intervention](../scripts/target_ease_endpoint.py) uses a cap of zero for the internal optimization only. This retains the ease operator and its solver target precision. It leaves gathers, equality requests, starting coordinates, solver budget and every recorded model declaration unchanged. The native execution check still tests the original predicted interval. No reference enters optimization.
+
+The [independent check](../scripts/check_ease_endpoint.py) reuses the 388 frozen drawings. On the initially matched reference ease addresses it records how often D − R exceeds 1 mm in the declared direction. It also measures the absolute error between the signed excess in the drawing and the signed excess measured on the target. These sums use the initial correspondence even if a post-solve match changes. A reference upper limit does not prescribe a particular positive excess. The signed measurement tests whether the target shape's ease was preserved.
+
+```bash
+for mode in --first ""; do
+    run_plan audit_planned_discordance "$N/full/drawn" "$N/control_draw" "$N/full/verified" "$N/control_scores" "$N/comparisons" "$N/discordant" $mode
+    run_plan target_ease_endpoint "$N/full/drawn" "$N/endpoint" $mode
+    run_plan check_ease_endpoint "$PAIR" "$REF" "$N/full/drawn" "$N/control_draw" "$N/full/verified" "$N/comparisons" "$N/endpoint" "$N/endpoint_scores" $mode
+done
+"$PY" -B -m pytest -q -p no:cacheprovider tests/test_ease_endpoint_tables.py
+```
+
+[Endpoint measurements](../reports/planned_ease_endpoint.csv) and [paired changes](../reports/planned_ease_endpoint_pairs.csv) cover all 388 drawings. All solves completed. Moving to the endpoint raised T2 passes from 78 to 84 and verifications from 59 to 65 (seven gains, one loss on each measure). The number of designs with every declaration correct stayed at 62. Execution of every emitted instruction fell from 109 to 107, and joint success fell from 53 to 52 (zero gains, one loss). The intervention failed the requirement to improve both verification and joint success.
+
+Of 462 matched reference ease seams, 294 retained more than 1 mm of signed surplus after the original projection. Only 102 did so after the endpoint intervention. Mean absolute error in signed surplus relative to the design rose from 17.40 to 19.32 mm, versus 18.29 mm for lookup. This measurement includes correspondence and geometry errors and is descriptive. We retain the original projection.
