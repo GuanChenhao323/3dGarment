@@ -49,3 +49,25 @@ def test_constant_keeps_predictions_and_direction():
     assert constant(fixed) == fixed
     with pytest.raises(ValueError):
         constant([["ease", 1, 0.02]])
+
+
+def test_counterfactual_preserves_ease_and_geometry():
+    import json
+
+    from check_paired_constant import probe, substitute
+
+    ref = record()
+    text = targets(ref)["program"]
+    updated, n = substitute(text)
+    assert n == 1
+    obj = json.loads(text)
+    obj["relations"][2][2] = 1.1
+    assert json.loads(updated) == obj
+    rows, proof = grade(text, "program", reference(ref))
+    old = {"rows": {"program": rows}, "proof": {"program": proof}}
+    result = probe(text, ref, old)
+    assert result["original"]["gather"] == 1
+    assert result["constant"]["gather"] == 0
+    assert result["original"]["ease"] == result["constant"]["ease"] == 1
+    empty = {"rows": {"program": {"original": {"generation_rejected": 1}}}}
+    assert probe("", ref, empty)["constant"]["generation_rejected"] == 1

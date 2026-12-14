@@ -84,3 +84,13 @@ cmp "$M/groups/all/strata.csv" reports/paired_amount_groups.csv
 cmp "$M/groups/all/contrasts.csv" reports/paired_amount_group_effects.csv
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{read_generated_amounts,paired_vector_tables}.py
 ```
+
+## Extension to the paired image decoder
+
+This secondary comparison holds the program adapter's generated drawings, pairings, predicted roles, sides and ease caps fixed. [The intervention](../scripts/check_paired_constant.py) substitutes 1.1 on each predicted gather. It checks that the original measurements and two controls that remeasure gathers are unchanged. Rejections are retained. Designs with no change use their saved grade. The [CPU queue](../scripts/run_paired_constant.sh) waits for the [paired readout](paired-amounts.md#replay) to release its lock. The original image generation queues stay unchanged. The smoke run is an interface test only.
+
+```bash
+"$PY" -B scripts/check_paired_constant.py "$Trial/pred" "$REF" "$Read/pilot" "$Read/constant_pilot" --first --smoke
+mkdir -p "$Constant"
+bash scripts/run_paired_constant.sh "$PY" "$Validation" "$REF" "$Live" "$Constant" "$(git rev-parse HEAD)" >"$Constant/run.log" 2>&1
+```
