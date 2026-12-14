@@ -1247,3 +1247,9 @@ We [replay the same free drawing](../docs/closed-readout.md) on 388 development 
 ![Recovery of the predicted request before and after closure, and verification on the original free outlines](closed_readout.svg)
 
 Measuring a draft after it has been closed with the model's instructions creates an important dependency. Direct measurements recover 142 of the model's 1,706 gather requests before this operation and 1,598 afterwards. The same measurements recover only 52 and 85 nonmodal reference requests under the original correspondence. We therefore distinguish recovering the model's choices from recovering the intended garment.
+
+### Can a verified drawing still omit an allowance?
+
+On the 388 development images used for [contact-guided search](../docs/contact-guidance.md), 77 garments from the early learned closure passed independent verification. Of these, 36 failed full instruction recovery, all on ease seams. We kept the generated panels, pairing and gather predictions fixed. A [local reader](../docs/local-ease.md) voted on directed ease using up to four rounds of boundary and stitch adjacency. Votes from procedural declarations recovered 18 of the 36 missing programs and spoiled one previous success. This raised the number that verified, recovered every request within tolerance and satisfied their own instructions from 41 to 58. A full-stream lookup with fallback also reached 58, and a local reader trained on labels inferred from lengths reached 39. Excluding training votes from the same collapsed signed graph as the prediction retained 53.
+
+The same counts were attainable without moving the solved vertices. Reprojection left the set of 77 verified designs unchanged. Of the 76 designs with unseen target topology, only one attained complete initial correspondence. These results identify an information loss in the drawing and a separate limitation in generating the right stitch addresses.

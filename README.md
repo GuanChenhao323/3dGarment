@@ -3,6 +3,8 @@
 Research code for FYP-2026-038 ("Automated 3D Garment Simulation Pipeline from 2D Pattern Pieces using XPBD")
 and its research extension, **sewing patterns as constrained sketches**, targeting SIGGRAPH Asia 2027.
 
+This research branch tracks [daily experiments](reports/daily/). The [14 December log](reports/daily/2026-12-14.md) links the [contact-guided search](docs/contact-guidance.md) to the [local ease experiment](docs/local-ease.md). Both studies use the same 388 development images. The scripts and aggregate results are in this branch. Training data, per-design predictions and model weights stay on the research server.
+
 The [free-form generation draft](paper/stitch_program.md) tracks image-to-pattern experiments. See [joint boundary prediction](docs/joint-free-runs.md) for the candidate and selection tests, and [gather controls](docs/pair-readout.md#does-a-predicted-gather-need-its-own-ratio) for the learned and constant ratios. The [gather distribution study](docs/gather-distribution.md) separates ratio prediction from conflicts between seams. These studies use 500 development designs. See [simultaneous projection](docs/protected-projection.md) for the independent seam checks and [visual retrieval](docs/frozen-vision.md) for candidate support. The [correspondence audit and count experiment](docs/remaining-counts.md) examine when generated stitch pairs can match the target. The 2,000-design paired test remains open.
 
 The [ease study](docs/ease-completion.md) compares program supervision against eleven geometric thresholds on the same free drawings. It separates the effect of recording an allowance from executing it in the solver.
