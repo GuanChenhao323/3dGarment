@@ -108,15 +108,17 @@ def replay(data, arm, text, truth):
     return {"counts": dict(counts), "witness": sol, "after": after}
 
 
-def run(study, pred, bands, refs, out, first):
+def run(study, pred, grades, bands, refs, out, first):
     part = "first" if first else "all"
     root = pred / "first" if first else pred
     meta, files = inputs(bands, part, "audit_gather_bands")
+    prior, graded = inputs(grades, part, "grade_exhausted_prefix")
     done = read(root / "graded.json")
     n = 8 if first else 500
     if not (
         out.resolve().is_relative_to(Path.home().resolve())
-        and meta["refs"] == digest(refs)
+        and meta["grades"] == digest(grades / "protocol.json")
+        and prior["refs"] == digest(refs)
         and done["n"] == n
         and done["protocol"] == digest(root / "grade/protocol.json")
         and read(root / "grade/protocol.json")["reference"] == meta["refs"]
@@ -144,7 +146,11 @@ def run(study, pred, bands, refs, out, first):
         ):
             raise ValueError("Wrong source")
         row = read(bands / name)
-        if row["source"] != digest(bands / "protocol.json") or row["rank"] != i:
+        if (
+            row["source"] != digest(bands / "protocol.json")
+            or row["rank"] != i
+            or row["input"] != graded[name]
+        ):
             raise ValueError("Wrong record")
         if pilot and i <= 8:
             if digest(out / name) != pilot[name]:
@@ -177,7 +183,7 @@ def run(study, pred, bands, refs, out, first):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    for k in ("study", "pred", "bands", "refs", "out"):
+    for k in ("study", "pred", "grades", "bands", "refs", "out"):
         ap.add_argument(k, type=Path)
     ap.add_argument("--first", action="store_true")
     run(**vars(ap.parse_args()))
