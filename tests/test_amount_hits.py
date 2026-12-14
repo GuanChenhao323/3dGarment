@@ -64,3 +64,16 @@ def test_request_error_uses_only_correct_donors():
     z["projected"] = [1, 0, 1, 0]
     t = numbers({"scores": {"m": {}}, "stages": {"m": z}}, "m")
     assert t == {"request": 1, "closed": 0, "projected": 2, "correct_post": 1}
+
+
+def test_mass_readout_at_unequal_lengths():
+    from read_amount_hits import decisions
+
+    z = torch.full((2, K), -100.0)
+    z[:, 1] = 0.6
+    z[:, 12:14] = 0.2
+    d = decisions(z, torch.tensor([100.0, 2000.0]), "cells_law")
+    assert d["mode"][0][0] == d["window"][1][0] == 1
+    assert d["window"][0][0] in (12, 13)
+    assert d["window"][0][1] > d["mode"][0][1]
+    assert set(decisions(z, torch.tensor([100.0, 2000.0]), "cells_hit")) == {"hit"}
