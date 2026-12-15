@@ -8,6 +8,7 @@ from pathlib import Path
 
 import decode_paired_development as dev
 import paired_controls as controls
+from audit_harvest_eligibility import sensitivity
 from check_paired_8b import summary
 from partition_paired_t2 import assemble, partitions
 from predict_stitch_program import batches, collect, digest, prepare, read, record_json
@@ -232,7 +233,12 @@ def main(study, fits, validation, mode):
     if not (grade / "summary.json").exists():
         run(out, refs, grade)
     reconcile(out, N, proof, seals, False)
-    controls.evaluate(out, inputs, refs, blind, out / "controls_grade", texts, stamp)
+    rows, primary = controls.evaluate(
+        out, inputs, refs, blind, out / "controls_grade", texts, stamp
+    )
+    sensitivity(
+        Path.home() / "sim_outputs/shards_full", out, inputs, reserve, rows, primary
+    )
 
 
 if __name__ == "__main__":

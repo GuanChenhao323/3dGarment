@@ -27,6 +27,7 @@ def freeze(study):
     helpers = signature(
         (
             "paired_controls",
+            "audit_harvest_eligibility",
             "fit_stitch_address_table",
             "project_stitch_addresses",
             "grade_stitch_addresses",
@@ -157,4 +158,8 @@ def evaluate(pred, inputs, refs, blind, out, texts, stamp):
         if path.read_bytes() != buf.getvalue().encode():
             raise ValueError("Aggregate drift")
         saved["all/" + name] = digest(path)
-    finish(out, "all", saved)
+    record_json(
+        out / "all/done.json", {"source": digest(out / "protocol.json"), "files": saved}
+    )
+    print("graded controls", len(rows), flush=True)
+    return rows, by

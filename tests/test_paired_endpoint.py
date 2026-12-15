@@ -167,7 +167,43 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
     assert not (out / "decoded.json").exists()
     tail.write_bytes(payload)
     ref.write_text(text)
+    import audit_harvest_eligibility as audit
+
+    shard = home / "shards_full/shards"
+    shard.mkdir(parents=True)
+    splits = shard.parent / "splits.json"
+    splits.write_text("{}")
+    reserve["split_sha256"] = digest(splits)
+    for j in range(3):
+        with (shard / f"test-{j:05d}.jsonl").open("w") as f:
+            for r in records[j::3]:
+                f.write(
+                    compact(
+                        dict(r, id=r["garment_id"], pattern=r["rank"], constraints={})
+                    )
+                    + "\n"
+                )
+    fake = SimpleNamespace(from_json=lambda value: value)
+    monkeypatch.setattr(audit, "Pattern", fake)
+    monkeypatch.setattr(audit, "ConstraintGraph", fake)
+
+    def check(index, graph, tol_mm):
+        assert (out / "primary.json").exists() and (
+            out / "controls_grade/all/done.json"
+        ).exists()
+        return {
+            "structurally_valid": True,
+            "tol_mm": tol_mm,
+            "all_pass": index % 2 == 0,
+            "n_stitches": 1,
+            "by_type": {"seam_equal": {"fail": index % 2}},
+        }
+
+    monkeypatch.setattr(audit, "check_consistency", check)
     ep.main(study, None, None, "grade")
+    sensitivity = read(out / "harvest_sensitivity.json")
+    assert [r["n"] for r in sensitivity["table"]] == [N, N // 2, N // 2]
+    assert [r["eligible"] for r in sensitivity["by_rank"]] == [0, 1] * (N // 2)
     result = read(out / "primary.json")
     assert result["exact"]["n"] == N and result["exact"]["p_exact"] == 1
     assert result["pass"] == {"program_predicted": 0, "geometry_raw": 0}

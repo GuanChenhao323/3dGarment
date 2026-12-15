@@ -1,4 +1,4 @@
-"""Measure the old harvest exclusion on the sealed 500-image development comparison."""
+"""Reconstruct the harvest screen independently of inference, after paired scoring."""
 
 import argparse
 import csv
@@ -10,8 +10,7 @@ from pathlib import Path
 from compare_vertex_transfer import inputs
 from draw_port_stream import checked
 from grade_stitch_addresses import replay
-from paired_endpoint import DEVELOPMENT, PLAN, cohort, locked
-from predict_stitch_program import digest
+from predict_stitch_program import digest, record_json
 
 from sewable.core.constraints import ConstraintGraph
 from sewable.core.pattern import Pattern
@@ -45,18 +44,21 @@ def flags(report):
     }
 
 
-def harvest(root, cases):
+def harvest(root, cases, split):
+    if split not in ("val", "test") or len(cases) != {"val": 500, "test": 2000}[split]:
+        raise ValueError("Expected full fixed cohort")
     wanted = {v["design_id"]: v for v in cases}
     found = {}
-    for j, sha in enumerate(VAL):
-        p = root / "shards" / f"val-{j:05d}.jsonl"
+    hashes = {}
+    for j in range(3):
+        p = root / "shards" / f"{split}-{j:05d}.jsonl"
         h = hashlib.sha256()
         with p.open("rb") as f:
             for line in f:
                 h.update(line)
                 r = json.loads(line)
-                if r["split"] != "val":
-                    raise ValueError("Development only")
+                if r["split"] != split:
+                    raise ValueError("Unexpected shard split")
                 v = wanted.get(r["design_id"])
                 if v is None:
                     continue
@@ -65,14 +67,17 @@ def harvest(root, cases):
                 ptn = Pattern.from_json(r["pattern"])
                 graph = ConstraintGraph.from_json(r["constraints"])
                 found[v["rank"]] = flags(check_consistency(ptn, graph, tol_mm=0.5))
-        if h.hexdigest() != sha:
+        hashes[p.name] = h.hexdigest()
+        if split == "val" and h.hexdigest() != VAL[j]:
             raise ValueError("Changed source")
     if set(found) != set(range(1, len(cases) + 1)):
-        raise ValueError("Missing development design")
-    return found
+        raise ValueError("Missing paired design")
+    return found, hashes
 
 
 def joined(shards, validation, lookup):
+    from paired_endpoint import DEVELOPMENT, PLAN, cohort, locked
+
     stamp = locked(validation / "graded.json", DEVELOPMENT)
     plan = locked(validation / "plan.json", PLAN)
     manifest = locked(validation / "inputs.json", plan["inputs"])
@@ -87,13 +92,17 @@ def joined(shards, validation, lookup):
         != digest(Path("reports/paired8_lookup_scores.csv"))
     ):
         raise ValueError("Unmatched scores")
-    by_id = harvest(shards, manifest["cases"])
+    by_id, _ = harvest(shards, manifest["cases"], "val")
     with (root / "scores.csv").open(newline="") as f:
         primary = {
             (int(r["rank"]), r["arm"], r["method"]): r for r in csv.DictReader(f)
         }
+    yield from compare(by_id, primary, lambda i: checked(lookup, files, i)["results"])
+
+
+def compare(by_id, primary, get):
     for i, group in sorted(by_id.items()):
-        methods = checked(lookup, files, i)["results"]
+        methods = get(i)
         for arm, m, policy in (
             ("geometry", "equal", "geometry_equal"),
             ("program", "predicted", "program_emitted"),
@@ -118,6 +127,31 @@ def joined(shards, validation, lookup):
                 "program_reject": methods["program_emitted"]["generation_rejected"],
             },
         )
+
+
+def sensitivity(root, out, inputs, reserve, controls, primary):
+    # Called only after sealing both the primary endpoint and control scores.
+    if inputs["split"] != "test" or len(controls) != 2000 or len(primary) != 14000:
+        raise ValueError("Incomplete graded streams")
+    proof = {
+        "primary": digest(out / "primary.json"),
+        "controls": digest(out / "controls_grade/all/done.json"),
+        "splits": digest(root / "splits.json"),
+        "code": digest(Path(__file__)),
+    }
+    if proof["splits"] != reserve["split_sha256"]:
+        raise ValueError("Different official split")
+    by_id, hashes = harvest(root, inputs["cases"], "test")
+    measures = list(compare(by_id, primary, lambda i: controls[i - 1]))
+    record_json(
+        out / "harvest_sensitivity.json",
+        {
+            **proof,
+            "shards": hashes,
+            "by_rank": [by_id[i] for i in range(1, 2001)],
+            "table": table(measures),
+        },
+    )
 
 
 def table(items):
