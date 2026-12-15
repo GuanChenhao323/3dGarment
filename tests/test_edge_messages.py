@@ -59,3 +59,21 @@ def test_no_cross_design_messages_and_no_target_input():
     torch.testing.assert_close(a[:4], b[:4], rtol=0, atol=0)
     a[:4].sum().backward()
     assert net.rule[-1].weight.grad is None or not net.rule[-1].weight.grad.any()
+
+
+def test_rejection_is_in_all_six_denominators():
+    from grade_edge_messages import ARMS, METHODS, assess_drawing, tables
+
+    item = {"drawings": {a: {"status": "generation_rejected"} for a in ARMS}}
+    results = {}
+    for a in ARMS:
+        scores, _ = assess_drawing(item, a, None, None, None, None, 0)
+        assert set(scores) == set(METHODS)
+        for m, s in scores.items():
+            assert s["generation_rejected"] == 1
+            assert not (s["valid"] or s["verified"] or s["t2"] or s["joint"])
+            results[a + "_" + m] = s
+    t = tables([{"tags": ["all"], "results": results}])
+    assert len(t["scores.csv"]) == 18
+    assert all(r["n"] == r["generation_rejected"] == 1 for r in t["scores.csv"])
+    assert all(r["tied"] == 1 and r["ppm"] == 0 for r in t["pairs.csv"])

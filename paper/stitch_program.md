@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Working manuscript, 14 December 2026. The results below use development images. The reserved 2,000-design paired experiment is pending.*
+*Working manuscript, 15 December 2026. The results below use development images. The reserved 2,000-design paired experiment is pending.*
 
 ## Development findings
 
@@ -1347,3 +1347,9 @@ A panel with too few edges can rule out the correct stitching before a partner p
 In a [separate development experiment](../docs/boundary-bundles.md) on 388 images, enforcing joint decisions recovered the exact cyclic topology on 134 designs, compared with 106 when fixing the mask first. Against a different trained planner, Joint gained 26 and lost 14 exact matches. Two of 34 panel multigraphs absent from training were recovered with exact oriented boundaries. Neither of these two had a complete geometric correspondence under the primary evaluator. Matching a structural description alone cannot establish fidelity or sewability.
 
 The same Joint drawings support a controlled test of instruction reading. The image-conditioned reader recovered every type and donor on 104 designs, versus 89 for a five-role training lookup. Requiring all numerical requests to lie within the 3 mm tolerance reduced these counts to 61 and 62. A lookup that merged ease with equality would have scored only 41. This comparison motivates retaining the full role vocabulary in the control and reporting the difference between correct roles and correctly parameterized instructions.
+
+### Sharing an instruction while drawing both edges
+
+We next ask whether a seam instruction can help produce the contours it will constrain. We freeze the image-based planner and [train three drawing networks](../docs/edge-messages.md). At each edge a network aggregates its two boundary neighbors and its predicted sewing partner. At each stitch the two edge features determine a hard role and a scalar. Both ports receive the same scalar. The role at each port indicates whether that side supplies or receives fabric. A second aggregation predicts the panel coordinates and curve parameters. We store each instruction with its operands for subsequent execution.
+
+The three models use a constant equality message, a message supervised by observed training lengths, or one supervised by drafting declarations. Each model draws its own contours for the same predicted graph. This permits us to exchange instructions between models without changing the pair indices. The comparison isolates the source of supervision given a frozen graph predictor. Its results cannot establish that learning the instructions improves topology.
