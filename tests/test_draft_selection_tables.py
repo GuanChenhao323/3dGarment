@@ -14,3 +14,27 @@ def test_support_and_unchanged_fallback():
             if m != "joint":
                 assert r[k] <= prior[tag, m.split("_")[0] + "_top4"][k]
     paired("draft_selection_pairs", s, 96)
+
+
+def test_selected_drawings():
+    a = index("draft_selection_draw_scores", "support", "method")
+    plans = index("draft_selection_scores", "support", "method")
+    base = index("bundles_graph_check_scores", "support", "method", "policy")
+    assert set(a) == set(plans)
+    for (tag, m), v in a.items():
+        assert all(v[k] == x for k, x in plans[tag, m].items())
+        assert v["joint"] <= v["verified"] <= v["complete"] <= v["n"]
+        assert v["joint"] <= v["full_rule"] <= v["complete"]
+        assert v["exact_verified"] <= v["exact_complete"] <= v["exact"]
+        for k in (
+            "complete",
+            "exact_complete",
+            "verified",
+            "exact_verified",
+            "full_rule",
+            "joint",
+        ):
+            assert abs(v[k] - base[tag, "joint", "program"][k]) <= v["changed"]
+            if m != "joint":
+                assert v[k] <= base[tag, m.split("_")[0] + "_any", "program"][k]
+    paired("draft_selection_draw_pairs", a, 144)

@@ -58,3 +58,19 @@ The diverse pool gained 24 and lost zero panel-graph matches relative to ordinar
 When choosing one plan, the unadjusted Program likelihood in the diverse pool gained eight connections and lost seven versus the first proposal. For exact matches it gained five and lost two. Both intervals include zero. Program contrast lost 25 connections and gained eight. Keep the first proposal as the default. The next question is whether drawing evidence can discriminate correct alternatives, including different subdivisions of a single connection graph. Avoid enforcing maximum panel diversity unconditionally.
 
 These are paired development comparisons. Intervals use 10,000 resamples of images. Exact test probabilities in the files are rounded to millionths and comparisons are exploratory. [Counts](../reports/bundles_graph_search_scores.csv) · [Changes in both directions](../reports/bundles_graph_search_pairs.csv) · [Pool sizes](../reports/bundles_graph_search_diversity.csv)
+
+## Drawing and execution results
+
+| Choice | Complete correspondence | Exact and complete | Full instruction recovery | Verified | Joint success |
+|---|---:|---:|---:|---:|---:|
+| First proposal | 146 | 92 | 59 | 49 | 44 |
+| Ordinary, best per endpoint with references | 170 | 121 | 71 | 59 | 51 |
+| Diverse, best per endpoint with references | 161 | 101 | 63 | 52 | 47 |
+| Ordinary, best initial Program fit | 140 | 75 | 57 | 41 | 38 |
+| Diverse, best initial Program fit | 116 | 68 | 50 | 41 | 37 |
+| Ordinary, Geometry contrast | 151 | 91 | 61 | 49 | 46 |
+| Diverse, Geometry contrast | 149 | 92 | 60 | 51 | 46 |
+
+All rows execute Program predictions on 388 images. More panel graphs did not yield more usable drawings. In the 34 unfamiliar panel graphs, even allowing the reference to pick among all four candidates in either pool produced zero complete correspondences. Among 76 unfamiliar structures, both pools covered only one verified design, already recovered by the first proposal. A selector cannot solve this coverage failure.
+
+Favoring designs whose own instructions are easiest to satisfy initially lost 12 previously verified designs and gained four in the ordinary pool. In the diverse pool it lost ten and gained two. Independent verification includes correspondence to the design intent, which this selection score ignores. We therefore retain the first proposal. See the [full three-policy counts](../reports/bundles_graph_check_scores.csv), [Program differences](../reports/bundles_graph_check_pairs.csv) and [draft-based alternatives](draft-agreement.md).

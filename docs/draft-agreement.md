@@ -41,3 +41,11 @@ python scripts/score_draft_selection.py "$search"
 ```
 
 The scorer uses the complete sealed selection file even for the eight-image check. Finish selection on both sizes before starting scoring.
+
+## Do these choices survive drawing?
+
+The diverse dual selector gained three complete correspondences and lost two. The same 49 designs verified and the same 44 met the joint endpoint as under the original planner. On ordinary plans the secondary selector gained four complete correspondences and lost one, gained three verified designs and lost none (49 to 52, exact paired p = .25), and gained two joint successes without a loss (44 to 46). The interval for the verification difference includes zero. Geometry alone reached the same aggregate counts. Both selectors retained zero complete drawings on unseen panel graphs. The small and uncertain gains do not justify two new generation calls.
+
+[Whole-design outcomes](../reports/draft_selection_draw_scores.csv) · [Paired changes](../reports/draft_selection_draw_pairs.csv)
+
+After the baseline drawing archive and the selection scores are sealed, repeat `score_draft_selection.py` with `--first --down` and finally with `--down` to replay the selected outcomes.

@@ -53,3 +53,42 @@ def test_search_bounds():
                 assert v <= data[tag, mode + "_top4"][key]
                 assert data[tag, "joint"][key] <= data[tag, mode + "_top2"][key]
     paired("bundles_graph_search_pairs", data, 345)
+
+
+def test_frozen_drawings():
+    data = index("bundles_graph_check_scores", "support", "method", "policy")
+    old = index("bundles_messages_scores", "support", "method")
+    plans = index("bundles_graph_search_scores", "support", "method")
+    assert len(data) == 171
+    for (tag, k, policy), r in data.items():
+        assert r["n"] == plans[tag, "joint"]["n"]
+        assert (
+            r["joint"]
+            <= r["verified"]
+            <= r["complete"]
+            <= r["counts"]
+            <= r["valid"]
+            <= r["n"]
+        )
+        assert r["joint"] <= r["full_rule"] <= r["complete"]
+        assert r["exact_verified"] <= min(r["exact_complete"], r["verified"])
+        assert r["exact_complete"] <= r["complete"]
+        for key in ("valid", "counts", "complete", "exact_complete"):
+            assert r[key] == data[tag, k, "program"][key]
+        if k == "joint":
+            prev = old[tag, "program_" + policy]
+            for key in ("complete", "full_rule", "verified", "exact_verified", "joint"):
+                assert r[key] == prev[key]
+        for mode in ("graphs", "ordinary"):
+            if k == "joint" or k.startswith(mode + "_"):
+                for key, v in r.items():
+                    if type(v) == int:
+                        assert v <= data[tag, mode + "_any", policy][key]
+                v = plans[tag, mode + "_top4"]
+                assert r["counts"] <= v["stitches"]
+                assert r["exact_complete"] <= v["exact"]
+        if (tag, k) in plans:
+            assert r["counts"] <= plans[tag, k]["stitches"]
+            assert r["exact_complete"] <= plans[tag, k]["exact"]
+    prog = {(tag, m): r for (tag, m, p), r in data.items() if p == "program"}
+    paired("bundles_graph_check_pairs", prog, 216)

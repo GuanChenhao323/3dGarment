@@ -1384,6 +1384,10 @@ We [enumerated four feasible plans per image](../docs/bundle-graph-search.md) wi
 
 The image model must still select a plan. The first proposal alone recovered 242 panel graphs and 134 exact topologies. Adding the Program sequence log likelihood to rank the diverse proposals recovered 243 and 137. Both paired intervals include zero. Among the 34 unfamiliar panel graphs the diverse pool contained 11 correct connections, of which this selector recovered three. Broader proposal coverage alone supplies little evidence of improved generation.
 
+The [drawing check](../docs/bundle-graph-search.md#drawing-and-execution-results) reveals a further limit. Even with a reference to choose the best drawing separately for each image, neither pool contains a complete geometric correspondence on any of the 34 new panel graphs. Across the full cohort, selecting by the fraction of initially satisfied predicted instructions reduces verified designs from 49 to 41 in both pools.
+
+Two [independently decoded 8B drafts](../docs/draft-agreement.md) helped select subdivisions in the ordinary pool. Requiring both to support a change gained 13 exact boundaries and lost one, all on familiar cyclic structures. Only three additional designs verified (paired exact p = .25). In the diverse pool, our primary test, dual agreement gained four connections and lost five, with no change in verified designs.
+
 ### Sharing an instruction while drawing both edges
 
 We next ask whether a seam instruction can help produce the contours it will constrain. We freeze the image-based planner and [train three drawing networks](../docs/edge-messages.md). At each edge a network aggregates its two boundary neighbors and its predicted sewing partner. At each stitch the two edge features determine a hard role and a scalar. Both ports receive the same scalar. The role at each port indicates whether that side supplies or receives fabric. A second aggregation predicts the panel coordinates and curve parameters. We store each instruction with its operands for subsequent execution.
