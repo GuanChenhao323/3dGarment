@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 import decode_paired_development as dev
+import paired_controls as controls
 from check_paired_8b import summary
 from partition_paired_t2 import assemble, partitions
 from predict_stitch_program import batches, collect, digest, prepare, read, record_json
@@ -197,6 +198,7 @@ def main(study, fits, validation, mode):
     ):
         raise ValueError("Private experiment directory required")
     d = study / "paired"
+    config, lookup = controls.freeze(study)
     prepare(d, study / "holdout", out, "test", None)
     inputs = read(out / "inputs.json")
     cohort(inputs, "test", N)
@@ -208,6 +210,7 @@ def main(study, fits, validation, mode):
         "reservation": RESERVATION,
         "development": DEVELOPMENT,
         "driver": digest(Path(__file__)),
+        "controls": config,
     }
     record_json(out / "plan.json", plan)
     if mode in ARMS:
@@ -221,12 +224,15 @@ def main(study, fits, validation, mode):
     refs = Path.home() / "sim_outputs" / name
     proof["reference"] = reserve["sources"][name]
     record_json(out / "decoded.json", {"batches": seals, "protocol": proof})
+    blind = out / "controls_blind"
+    texts, stamp = controls.project(out, inputs, proof, config, lookup, blind)
     if digest(refs) != proof["reference"]:
         raise ValueError("Wrong independent reference file")
     grade = out / "grade"
     if not (grade / "summary.json").exists():
         run(out, refs, grade)
     reconcile(out, N, proof, seals, False)
+    controls.evaluate(out, inputs, refs, blind, out / "controls_grade", texts, stamp)
 
 
 if __name__ == "__main__":

@@ -125,6 +125,8 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
         **{a: {"arm": a, "weights": a} for a in ep.ARMS},
     }
     monkeypatch.setattr(ep, "preflight", lambda *_: (reserve, base, frozen))
+    monkeypatch.setattr(ep.controls, "freeze", lambda _: ({"fit": "fake"}, []))
+    monkeypatch.setattr("grade_stitch_addresses.expected", lambda *_: {"fake": 1})
     monkeypatch.setattr(
         score, "reference", lambda _: (SimpleNamespace(stitches=[1]), None)
     )
@@ -170,6 +172,14 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
     assert result["exact"]["n"] == N and result["exact"]["p_exact"] == 1
     assert result["pass"] == {"program_predicted": 0, "geometry_raw": 0}
     assert len(read(out / "graded.json")["batches"]["geometry"]) == 250
+    assert len(read(out / "controls_blind/all/done.json")["files"]) == N
+    assert len(read(out / "controls_grade/all/done.json")["files"]) == N + 2
+    assert (
+        read(out / "controls_grade/case_2000.json")["results"]["geometry_procedure"][
+            "generation_rejected"
+        ]
+        == 1
+    )
     assert read(out / "grade/summary.json")["program_predicted"]["status"] == {
         "generation_rejected": N
     }
