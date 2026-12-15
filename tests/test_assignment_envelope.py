@@ -16,7 +16,9 @@ def test_against_every_injection():
             }
             want = {k for k, x in scores.items() if x <= min(scores.values()) + TOL}
             assert set(assignments(c)) == want
-            assert {tuple((j, i) for i, j in p) for p in assignments(c.T)} == want
+            assert {
+                tuple(sorted((j, i) for i, j in p)) for p in assignments(c.T)
+            } == want
 
 
 def test_excess_ties_stop():
