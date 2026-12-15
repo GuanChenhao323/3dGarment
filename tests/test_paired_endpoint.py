@@ -79,3 +79,97 @@ def test_incomplete_or_impossible_outcomes():
         next(r for r in rows if r["t2"])[field] = value
         with pytest.raises(ValueError):
             paired(rows, 5)
+
+
+def test_full_stream_blocks_missing_tail_then_retains_all_failures(
+    tmp_path, monkeypatch
+):
+    """Synthetic input only. Exercise the real manifest, batch checks, grading and seals."""
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import paired_endpoint as ep
+    import score_stitch_program as score
+    from predict_stitch_program import batches, identity, read, record_json
+
+    from sewable.gen.stitch_program import compact
+
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    home = tmp_path / "sim_outputs"
+    study = home / "fake"
+    hold = study / "holdout"
+    hold.mkdir(parents=True)
+    (study / "paired").mkdir()
+    name = "sft/freeze_v2_len/sft.test.jsonl"
+    ref = home / name
+    ref.parent.mkdir(parents=True)
+    records = [dict(x, split="test") for x in cases(N)]
+    text = "".join(compact(x) + "\n" for x in records)
+    (hold / "inputs.jsonl").write_text(text)
+    reserve = {
+        "sources": {name: digest(hold / "inputs.jsonl")},
+        "inputs_sha256": digest(hold / "inputs.jsonl"),
+        "split_sha256": "test",
+    }
+    record_json(hold / "reservation.json", reserve)
+    record_json(
+        study / "paired/paired.json",
+        {"splits": "test", "smoke": False, "max_new_tokens": 8192},
+    )
+    base = {"batch": ep.dev.BATCH}
+    frozen = {
+        "solver": digest(Path(score.__file__).with_name("solve_local_seam_graph.py")),
+        "score": digest(Path(score.__file__)),
+        "transfer": digest(Path("sewable/eval/sewability.py")),
+        "reference": "development",
+        **{a: {"arm": a, "weights": a} for a in ep.ARMS},
+    }
+    monkeypatch.setattr(ep, "preflight", lambda *_: (reserve, base, frozen))
+    monkeypatch.setattr(
+        score, "reference", lambda _: (SimpleNamespace(stitches=[1]), None)
+    )
+
+    def emit(study, fits, out, arm, inputs, n):
+        assert n == N
+        path = out / arm
+        path.mkdir()
+        record_json(path / "protocol.json", {**read(out / "plan.json"), **frozen[arm]})
+        stat = {
+            "tokens": 0,
+            "phase": ep.dev.Prefix(arm).phase,
+            "dead_end": True,
+            "complete": False,
+        }
+        for group in batches(inputs["cases"], ep.dev.BATCH):
+            ranks = [x["rank"] for x in group]
+            record_json(
+                path / f"batch_{ranks[0]:04d}.json",
+                {
+                    "ranks": ranks,
+                    "prompts": identity(group),
+                    "raw": [""] * len(group),
+                    "texts": [""] * len(group),
+                    "diagnostics": [stat] * len(group),
+                },
+            )
+
+    monkeypatch.setattr(ep.dev, "predict", emit)
+    for arm in ep.ARMS:
+        ep.main(study, None, None, arm)
+    out = study / "reserved_e1"
+    tail = out / "program/batch_1993.json"
+    payload = tail.read_bytes()
+    tail.unlink()
+    with pytest.raises(FileNotFoundError, match="batch_1993"):
+        ep.main(study, None, None, "grade")
+    assert not (out / "decoded.json").exists()
+    tail.write_bytes(payload)
+    ref.write_text(text)
+    ep.main(study, None, None, "grade")
+    result = read(out / "primary.json")
+    assert result["exact"]["n"] == N and result["exact"]["p_exact"] == 1
+    assert result["pass"] == {"program_predicted": 0, "geometry_raw": 0}
+    assert len(read(out / "graded.json")["batches"]["geometry"]) == 250
+    assert read(out / "grade/summary.json")["program_predicted"]["status"] == {
+        "generation_rejected": N
+    }
