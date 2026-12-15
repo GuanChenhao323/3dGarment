@@ -1404,6 +1404,12 @@ The procedural address table still recovered 51 complete instruction sets. Befor
 
 We therefore [changed only numerical amounts](../docs/draft-edge-transfer.md#which-substitution-changed-the-outcome) on supported Geometry drawings. When the reader and table agree on type and donor side, we take the table's ease cap and any gather ratio at the 1.1 lower bound. We use the table for unsupported names in both the reader control and this variant. Complete instruction recovery reached 54 of 388, up seven against the reader and three against the table (paired p = .25 against the table). Replacing ease caps alone also reached 54. The mixed policy preserved 74 correct nonminimum gathers, compared with 62 after replacing all agreeing amounts. These development results concern numerical instructions before execution.
 
+### Editing an allowance that the current drawing need not use
+
+An ease cap can be wrong even when the current two curves pass. We [asked each policy to use the full allowance](../docs/activate-ease.md) on a common projected parent. Of 388 free Geometry outputs, 191 offered an ease target under at least one policy. Only 56 selected addresses matched an independently declared ease. Forty of these already met the reference upper boundary. Of the 16 requiring a change, the reader reached three, the mixed policy four and the training lookup five. Each edit had a fresh 10 mm vertex budget. The test uses the same initial correspondence and cannot establish performance under rematching.
+
+On the nine designs that gained full instruction recovery against either control, 39 applicable outputs passed DXF and mesh checks. Reading back the exported curves and sampling 25 mm rest meshes preserved the initial classification of matched seams at 3 mm, including existing violations. Gains in instruction recovery did not guarantee a usable edit.
+
 ### An editable ratio and its downstream limits
 
 We [intervened on the first predicted gather](../docs/message-edits.md) on 276 of 388 development designs. The other 112 had no predicted gather. Increasing the scalar message by log(1.05) at both ports, without changing its role, produced a median 0.23% increase in the drawn donor-to-receiver length ratio. Only 19 designs reached half the requested log change. The neural drawing alone showed weak quantitative control.

@@ -1,0 +1,16 @@
+support,method,axis,n,present,readable,clean,warnings,eligible,cap,all_other,complete,violations,harmed,repaired
+all,parent,curves,9,9,9,9,0,6,5,7,4,5,0,0
+all,parent,dxf,9,9,9,9,0,6,5,7,4,5,0,0
+all,parent,mesh,9,9,9,9,0,6,5,7,4,5,0,0
+all,repeat,curves,9,9,9,9,0,6,5,8,5,4,0,0
+all,repeat,dxf,9,9,9,9,0,6,5,8,5,4,0,0
+all,repeat,mesh,9,9,9,9,0,6,5,8,5,4,0,0
+all,reader,curves,9,6,6,6,0,6,4,5,4,4,0,0
+all,reader,dxf,9,6,6,6,0,6,4,5,4,4,0,0
+all,reader,mesh,9,6,6,6,0,6,4,5,4,4,0,0
+all,mixed,curves,9,6,6,6,0,6,5,5,5,4,0,0
+all,mixed,dxf,9,6,6,6,0,6,5,5,5,4,0,0
+all,mixed,mesh,9,6,6,6,0,6,5,5,5,4,0,0
+all,procedure,curves,9,9,9,9,0,6,5,8,5,7,0,0
+all,procedure,dxf,9,9,9,9,0,6,5,8,5,7,0,0
+all,procedure,mesh,9,9,9,9,0,6,5,8,5,7,0,0
