@@ -53,6 +53,7 @@ def test_external_coverage_and_bounds():
         assert n == r["tied_loss"] + r["strict_loss"] + r["edge_loss"] + r["complete"]
         for arm in ("codec", "separate"):
             v = results[family, arm, ""]
+            assert 0 <= v["low_ppm"] <= v["high_ppm"] <= 1000000
             baseline = r if arm == "codec" else blind[family, arm, ""]
             assert v["n"] == n and v["matched"] == baseline["matched"]
             assert v["complete"] == baseline["complete"]

@@ -10,7 +10,7 @@ jacket_sleeveless,separate,16,1,0,0,0,0,0,0,0,0,0,0,0
 jumpsuit,codec,16,4,16,16,256,352,288,0,16,0,16,727273,1000000
 jumpsuit,separate,16,4,16,0,13,13,13,0,0,0,0,20062,20062
 skirt_waistband,codec,16,4,16,16,64,96,64,0,16,0,16,666667,1000000
-skirt_waistband,separate,16,4,16,0,0,0,0,0,0,0,0,0
+skirt_waistband,separate,16,4,16,0,0,0,0,0,0,0,0,0,0
 tee_hood,codec,16,4,16,16,192,288,288,0,16,16,16,666667,1000000
 tee_hood,separate,16,4,16,0,2,2,2,0,0,0,0,3247,3247
 wb_jumpsuit_sleeveless,codec,16,2,16,16,192,288,288,0,16,16,16,666667,1000000
