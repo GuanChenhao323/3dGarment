@@ -66,3 +66,52 @@ def test_measured_change_distinguishes_repeated_geometry(monkeypatch):
     assert hold["response"] == hold["gain"] == hold["up"] == 0
     assert moved["response"] == pytest.approx(1)
     assert moved["fresh"] == moved["recovered"] == moved["gain"] == 1
+
+
+def test_pre_edit_selection_ignores_solver_success():
+    from trace_message_edit import select
+
+    rows = [
+        {
+            "rank": i,
+            "status": "stable",
+            "fresh": 1,
+            "correct": 1,
+            "complete": int(i > 113),
+            "methods": {"edit": {"hit": int(i == 115)}},
+        }
+        for i in range(113, 116)
+    ]
+    assert select(rows)["rank"] == 114
+    rows[1]["complete"] = 0
+    assert select(rows)["rank"] == 115
+    rows[2]["fresh"] = 0
+    assert select(rows)["rank"] == 113
+    with pytest.raises(ValueError):
+        select([{"status": "unmatched"}])
+
+
+def test_independent_donor_maps_through_reversed_edge_order():
+    from types import SimpleNamespace
+
+    from audit_message_edit import classify
+    from compare_visible_repairs import pair
+
+    ga, gb = ("front", 0), ("back", 1)
+    stitch = SimpleNamespace(a=("p001", 4), b=("p004", 2))
+    label = {pair(ga, gb): ("gather", gb, 1.2, 100.0)}
+    link = {"source": "gt_match", "gt": [ga, gb]}
+    op = ["gather", stitch.b, stitch.a, 1.21]
+    assert classify(link, op, label, stitch) == (
+        "stable",
+        {"correct": 1, "amount": 1.2},
+    )
+    assert (
+        classify(link, ["gather", stitch.a, stitch.b, 1.2], label, stitch)[0]
+        == "wrong_side"
+    )
+    assert classify({"source": "unmatched"}, op, label, stitch)[0] == "unmatched"
+    assert (
+        classify(link, op, {pair(ga, gb): ("ease", gb, 0.2, 100.0)}, stitch)[0]
+        == "wrong_type"
+    )
