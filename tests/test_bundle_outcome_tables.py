@@ -167,3 +167,43 @@ def test_contour_control_and_replayed_baseline():
         assert r["higher"] + r["lower"] + r["tied"] == SIZES[tag]
         expected = diff if k.endswith("_ppm") else diff * 1e6 / SIZES[tag]
         assert abs(r["ppm"] - expected) <= 1
+
+
+def test_sealed_five_role_controls():
+    s = index("bundles_verification_scores", "support", "method")
+    original = index("bundles_outcomes_scores", "support", "method")
+    claims = index("bundles_claims_scores", "support", "method")
+    assert len(s) == 15
+    for (tag, m), r in s.items():
+        assert (
+            r["n"]
+            == SIZES[tag]
+            == sum(
+                r[k]
+                for k in (
+                    "valid",
+                    "generation_rejected",
+                    "relation_rejected",
+                    "solver_failed",
+                )
+            )
+        )
+        assert r["joint"] <= r["verified"] <= r["strict"] <= r["t2"] <= r["valid"]
+        assert r["joint"] <= min(r["full_rule"], r["own"])
+        assert r["full_rule"] == claims[tag, m]["full_rule"]
+        assert r["correct"] == claims[tag, m]["all_three"]
+        if m in ("equal", "lookup", "predicted"):
+            baseline = original[tag, "joint_" + m]
+            assert all(x == baseline[k] for k, x in r.items() if k != "method")
+    pairs = index(
+        "bundles_verification_pairs", "support", "method", "control", "metric"
+    )
+    assert len(pairs) == 3 * 4 * 8
+    for (tag, a, b, k), r in pairs.items():
+        assert r["higher"] + r["lower"] + r["tied"] == r["n"] == SIZES[tag]
+        diff = s[tag, a][k] - s[tag, b][k]
+        if k.endswith("_ppm"):
+            assert abs(r["ppm"] - diff) <= 1
+        else:
+            assert r["higher"] - r["lower"] == diff
+            assert r["ppm"] == round(1e6 * diff / r["n"])

@@ -170,6 +170,22 @@ python -B -m pytest -q -p no:cacheprovider tests/test_bundle_{trace,outcome_tabl
 
 **Coverage.** On the 76 unseen structures, Joint achieved one complete match and zero verified outcomes. No design among the 34 unseen panel multigraphs had complete correspondence. Reference substitution yielded one T2 pass on those 34 and no verifications. These two strata overlap. These counts do not support a claim of successful transfer to new structures.
 
+### Can the image reader beat a full five-role table?
+
+We replayed the two five-role tables on the same 388 Joint drawings. A reused request must have the same operations and claims as its source. We recomputed the final correspondence after each distinct solution. The [full scores](../reports/bundles_verification_scores.csv) retain the same number of complete initial matches for all readers (136).
+
+| Reader | T2 | Verified | All instructions correct | Joint success | Fixed seams | Newly failing seams |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Equal | 74 | 47 | 28 | 23 | 3,589 | 81 |
+| Gather-only lookup | 89 | 63 | 41 | 36 | 3,602 | 84 |
+| Anonymous | 80 | 58 | 62 | 54 | 3,547 | 104 |
+| Bundle | 77 | 60 | 61 | 52 | 3,589 | 84 |
+| Predicted | 77 | 57 | 61 | 50 | 3,662 | 71 |
+
+The first four columns count designs. The last two count changes on the initially matched seams using fixed reference declarations. Against Anonymous the image reader fixed 115 more seams and damaged 33 fewer. This local advantage did not translate into additional whole-design successes. It gained one verified design and lost two. On joint success it gained none and lost four. With only four discordant pairs the exact two-sided p-value is .125. The [paired percentile interval](../reports/bundles_verification_pairs.csv) excludes zero here because resampling the observed designs cannot generate a gain when none was observed. We do not claim a reliable difference on this endpoint.
+
+Preserving ease in Anonymous compared with the older lookup gained 19 joint successes and lost one, yet lost nine T2 passes and gained none. A checker pass alone does not certify that a drawing carries the intended instruction. None of these readers verified a design among the 76 unseen structures. We keep Anonymous in the subsequent [matched training comparison](edge-messages.md).
+
 ### Can the predicted panel identity improve the contours themselves?
 
 We kept Joint's generated graph, its original predicted requests and the primary geometric matcher. For each panel identity and binary boundary mask, we trained a [local linear predictor](../scripts/draw_slot_contours.py) on all training panels with that key. It fits vertex offsets, center, curve parameters and placement using the standardized 1,440-dimensional image feature and an unpenalized intercept. The ridge penalty is 1,440. Each edge uses the most common curve type for that key. Controls use the training mean or shift the image by one position cyclically among the 388 inputs at drawing time only. The slot and mask always come from the original input. At evaluation the panel names are anonymous.
