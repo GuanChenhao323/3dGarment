@@ -1,6 +1,7 @@
 """Separate panel and boundary assignment errors on exact named topologies."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -146,7 +147,8 @@ def run(paired, refs, root, out, first):
             "values": values,
             "proof": proof,
         }
-        if pilot and k in pilot and compact(checked(out, pilot, i)) != compact(row):
+        row = json.loads(compact(row))
+        if pilot and k in pilot and checked(out, pilot, i) != row:
             raise ValueError("Pilot drift")
         record_json(out / k, row)
         files[k] = digest(out / k)
