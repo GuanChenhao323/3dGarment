@@ -130,6 +130,20 @@ As a positive control we replayed all 500 target drawings. The embedded declarat
 
 ## Development study of correspondence ambiguity
 
+### Does the instruction list lose synchronization with the stitch list?
+
+We [held the Program drawings fixed](../docs/paired-policy-disagreement.md) and tested whether an instruction had been written at the wrong position. Each instruction retained its type, relative donor bit and scalar. We constructed a bipartite graph between emitted codes and generated stitch positions, with unit weight where a reassigned code would satisfy the independently matched declaration. A maximum weight assignment gives the exact number of requests recoverable by permutation under this fixed correspondence. The assignment uses reference answers and serves only as a diagnostic.
+
+![Instruction recovery by initial pairing on 500 Program outputs](paired8_request_order.svg)
+
+Among 126 drawings with complete pairing, the assignment recovered 1,585 instructions out of 1,854, up from 1,582. The same 67 designs recovered every instruction. The other 59 require changing the emitted content or the drawing and its correspondence. On incomplete drawings the assignment gained 161 requests, yet those changes leave missing joins untouched. Allowing a separate choice between the emitted and training-table instructions at each original stitch raises the full-design ceiling to 71.
+
+### Can a second request guard the projection?
+
+We gave each stitch one nonnegative slack shared by the emitted and lookup operations. The local projection minimizes the sum of worst excesses and the original motion penalty, with a 10 mm L1 limit per vertex. We reject steps that break an initially satisfied operation from either reader. The emitted program remains the design's stated intent.
+
+Across 7,632 matched joins this [shared projection](../docs/paired-policy-disagreement.md#projection-outcomes) introduced 65 new failures against 140 for the original projection. It also repaired 246 failures against 332. The reduction in harm came entirely from incomplete drawings. Verification gained one design and lost one, staying at 76 of 500. Satisfaction of the complete emitted program fell from 156 to 134 designs. We retained the original projection.
+
 ### Can equally good panel assignments change the ranking?
 
 On the 500 paired 8B development images, executing Program yielded 108 T2 passes and a training-only procedure lookup on Geometry yielded 109. Reversing only the reference panel order in the assignment matrix gave 104 and 102. Both evaluations used the same drawings, stitch operands, solved coordinates and within-panel edge matcher. The contour assignment cost differed from the minimum by at most $10^{-8}$ mm.
