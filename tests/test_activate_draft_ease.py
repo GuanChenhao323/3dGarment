@@ -30,3 +30,24 @@ def test_union_is_ordered_and_checks_all_sides():
         target(ops)
     with pytest.raises(ValueError):
         equation([y], 0)
+
+
+def test_export_cannot_repair_a_direction_error_by_matching_length():
+    from compare_visible_repairs import pair
+    from trace_draft_ease import counts
+
+    a, b = ["a", 0], ["b", 1]
+    y, z = ["y", 1], ["z", 2]
+    op = ["ease", a, b, 0.1]
+    key = pair(a, b)
+    truth = {key: op, pair(y, z): ["seam_equal", y, z]}
+    lines = {tuple(a): 220, tuple(b): 200, tuple(y): 190, tuple(z): 194}
+    v = counts(lines, [op], 0, "mixed", truth, key, set())
+    assert v["cap"] == 1 and v["all_other"] == 0 and v["harmed"] == 1
+    lines[tuple(z)] = 190
+    assert counts(lines, [op], 0, "mixed", truth, key, set())["complete"] == 1
+    assert (
+        counts(lines, [["ease", b, a, 0.1]], 0, "procedure", truth, key, set())["cap"]
+        == 0
+    )
+    assert counts(lines, [op], 0, "repeat", truth, key, set())["cap"] == 1
