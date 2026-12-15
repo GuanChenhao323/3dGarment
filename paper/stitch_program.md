@@ -1392,6 +1392,12 @@ The three models use a constant equality message, a message supervised by observ
 
 On [388 development images](../docs/edge-messages.md#results-on-the-388-development-images), the declaration-supervised model verified 49 designs after execution, compared with 38 for the constant model with equality and 47 for the constant model with a five-role lookup. Keeping the declaration-supervised drawing fixed, the lookup also verified 49 designs. Two designs gained verification and two lost it. Suppressing the drawing messages at inference reduced verification to 40. A model trained from the start with the same declaration supervision and constant drawing messages verified 47. The inference intervention shows dependence on the messages, while the matched training comparison leaves their advantage over auxiliary supervision uncertain. None of the 34 new graphs achieved complete correspondence with the declaration-supervised model.
 
+### Transferring the reader to a free generator
+
+We [applied both learned instruction heads](../docs/draft-edge-transfer.md) to the same 388 Geometry adapter outputs. The heads read the image and generated stitch addresses. They abstained on ten designs with unknown panel names. Those ten and 19 rejected generations remain in the denominator. With declaration supervision, 47 designs recovered every reference instruction versus 27 for length supervision (22 gains, two losses). Pairing the head with a different image reduced this to 38.
+
+The procedural address table still recovered 51 complete instruction sets. Before checking amounts, the learned reader correctly identified all roles and donor sides on 81 designs versus 71 for the table. Its advantage disappeared under the 3 mm amount test. This comparison isolates training supervision at fixed predicted addresses, with no execution or geometric adjustment.
+
 ### An editable ratio and its downstream limits
 
 We [intervened on the first predicted gather](../docs/message-edits.md) on 276 of 388 development designs. The other 112 had no predicted gather. Increasing the scalar message by log(1.05) at both ports, without changing its role, produced a median 0.23% increase in the drawn donor-to-receiver length ratio. Only 19 designs reached half the requested log change. The neural drawing alone showed weak quantitative control.
