@@ -1,0 +1,16 @@
+support,method,n,panels,stitches,valid,both,incidence,sewn_order,oriented,collapsed,exact,masks_supported,bundles_supported,supported
+all,independent,388,105,95,119,95,95,95,94,93,70,387,384,384
+all,fixed,388,263,177,388,171,169,168,167,162,101,387,384,384
+all,joint,388,270,226,388,224,218,218,215,214,129,387,384,384
+all,aligned_geometry,388,308,241,388,238,226,223,215,212,126,387,384,384
+all,aligned_program,388,308,241,388,238,228,224,213,211,122,387,384,384
+unseen,independent,76,3,1,6,1,1,1,1,1,1,75,74,74
+unseen,fixed,76,28,9,76,8,8,7,7,5,1,75,74,74
+unseen,joint,76,23,13,76,12,11,11,11,11,1,75,74,74
+unseen,aligned_geometry,76,42,25,76,22,14,14,13,11,1,75,74,74
+unseen,aligned_program,76,42,25,76,22,18,17,16,15,1,75,74,74
+new_graph,independent,34,2,0,2,0,0,0,0,0,0,33,32,32
+new_graph,fixed,34,9,1,34,1,1,0,0,0,0,33,32,32
+new_graph,joint,34,7,2,34,1,1,1,1,1,0,33,32,32
+new_graph,aligned_geometry,34,16,7,34,4,0,0,0,0,0,33,32,32
+new_graph,aligned_program,34,16,7,34,4,2,1,1,1,0,33,32,32

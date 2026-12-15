@@ -1,0 +1,7 @@
+support,method,n,roster,lengths,occupancy,named_graph,named_exact,wrong_roster,wrong_length,wrong_mask,wrong_links,incidence,exact,checked_novel,exact_wrong_roster
+all,fixed,388,291,122,84,178,80,97,169,38,4,181,106,34,2
+all,joint,388,304,141,105,235,99,84,163,36,6,242,134,34,4
+unseen,fixed,76,38,4,2,11,2,38,34,2,0,11,2,34,0
+unseen,joint,76,44,7,5,25,4,32,37,2,1,26,4,34,0
+new_graph,fixed,34,13,2,1,1,1,21,11,1,0,1,1,34,0
+new_graph,joint,34,16,5,3,3,2,18,11,2,1,3,2,34,0

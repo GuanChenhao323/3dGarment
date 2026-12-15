@@ -334,3 +334,7 @@ for mode in --first ""; do
 done
 "$PY" -B -m pytest -q -p no:cacheprovider tests/test_{slot_incidence,aligned_quota_tables}.py
 ```
+
+### Joint boundary and partner decisions
+
+The [paired follow-up](boundary-bundles.md) lets the choice of seam partners affect which boundaries are selected. Its comparison uses the same projected features as the aligned model.
