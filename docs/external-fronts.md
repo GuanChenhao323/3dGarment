@@ -132,3 +132,21 @@ done
 cmp "$Bounds/all/bounds.csv" reports/external_assignment_bounds.csv
 python -B -m pytest -q -p no:cacheprovider tests/test_assignment_envelope.py
 ```
+
+## Frozen 8B front-view transfer protocol
+
+Use the [paired adapters](paired8-results.md) without training or selecting a checkpoint on the external images. Reuse the original 112 front views in manifest order, 16 per family. Hash each image against the blind archive. Both models use the same RGB loader, processor and image-only instruction as in development. The rendered text for every image must equal the rendered text with a neutral filename. Neither panel counts nor reference pairings enter inference. The roster is fixed and labels have been examined in earlier experiments, so this is exploratory transfer.
+
+Keep each raw drawing. Execute equality, the length lookup and the procedure lookup on each drawing and the emitted instructions on Program. All projections use the original 10 mm vertex budget. Both streams and all blind projections must be sealed before this run reads target patterns. Keep failed inputs in all 112 denominators with zero success, IoU and F1. Report Chamfer only on scored drawings.
+
+Measure exact agreement of the cyclic boundary and sewing graph ignoring flip, complete recovery of joins under geometric matching, stitch F1, cutting validity and panel IoU. Also penalize extra panels by multiplying IoU by the ratio of target panel count to the larger count. Bound F1 over tied minimum-cost panel assignments. If 100,000 alternatives are exceeded, mark overflow and permit any hit count from zero to the smaller stitch count. The external references do not identify construction intent. There is no T2 claim here.
+
+Compare Program with its own operations to raw Geometry, equality, and the trained lookup on Geometry, then compare policies on the same Program drawing. Use paired image resampling for exploratory intervals. Rotate predictions by one design within each family as a descriptive image-specificity check without independent-sample intervals. Inspect the 16 three-panel sleeveless jackets separately. If neither raw model recovers these graphs, investigate structure prediction before interpreting solver effects. A graph hit with low geometric correspondence instead calls for separating boundary shape error from assignment ambiguity.
+
+To run on the study server, set the same paths as in the diagnostics and the [reserved comparison](reserved-e1.md). Use a fresh private External directory. The serialized launcher waits for E1 and rechecks the development device. The audit alone is CPU-only.
+
+```bash
+python -B scripts/decode_external_8b.py "$Study" "$Fits" "$Validation" "$Original" "$External" audit
+python -B -m pytest -q -p no:cacheprovider tests/test_external_pair.py tests/test_assignment_envelope.py tests/test_paired_endpoint.py
+bash scripts/run_external_8b.sh "$(command -v python)" "$Study" "$Fits" "$Validation" "$Original" "$Grade" "$External" "$(git rev-parse HEAD)"
+```
