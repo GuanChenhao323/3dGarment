@@ -130,6 +130,12 @@ As a positive control we replayed all 500 target drawings. The embedded declarat
 
 ## Development study of correspondence ambiguity
 
+### Can equally good panel assignments change the ranking?
+
+On the 500 paired 8B development images, executing Program yielded 108 T2 passes and a training-only procedure lookup on Geometry yielded 109. Reversing only the reference panel order in the assignment matrix gave 104 and 102. Both evaluations used the same drawings, stitch operands, solved coordinates and within-panel edge matcher. The contour assignment cost differed from the minimum by at most $10^{-8}$ mm.
+
+Across [20 common orderings](../reports/paired8_assignment_orders.csv), Program gained 27–31 passes over raw Geometry and 5–10 over equality. Against the lookup, the difference ranged from −2 to +3. The ordering of those two methods is sensitive to correspondence. These repeated scores on the same designs measure evaluator sensitivity. We retain the original evaluation order for the reserved comparison.
+
 ### What changes when only panel order changes?
 
 We replayed 453 archived image-only outputs from the geometry model. One prediction could not be decoded and one lacked a frozen reference. Both receive zero stitch F1 and fail T2. The remaining 451 designs contain 11,418 generated stitches and 11,662 reference stitches.
@@ -1363,6 +1369,8 @@ The [five-role comparison](../docs/boundary-bundles.md#can-the-image-reader-beat
 We next ask whether a seam instruction can help produce the contours it will constrain. We freeze the image-based planner and [train three drawing networks](../docs/edge-messages.md). At each edge a network aggregates its two boundary neighbors and its predicted sewing partner. At each stitch the two edge features determine a hard role and a scalar. Both ports receive the same scalar. The role at each port indicates whether that side supplies or receives fabric. A second aggregation predicts the panel coordinates and curve parameters. We store each instruction with its operands for subsequent execution.
 
 The three models use a constant equality message, a message supervised by observed training lengths, or one supervised by drafting declarations. Each model draws its own contours for the same predicted graph. This permits us to exchange instructions between models without changing the pair indices. The comparison isolates the source of supervision given a frozen graph predictor. Its results cannot establish that learning the instructions improves topology.
+
+On [388 development images](../docs/edge-messages.md#results-on-the-388-development-images), the declaration-supervised model verified 49 designs after execution, compared with 38 for the constant model with equality and 47 for the constant model with a five-role lookup. Keeping the declaration-supervised drawing fixed, the lookup also verified 49 designs. Two designs gained verification and two lost it. Suppressing the drawing messages at inference reduced verification to 40. A model trained from the start with the same declaration supervision and constant drawing messages verified 47. The inference intervention shows dependence on the messages, while the matched training comparison leaves their advantage over auxiliary supervision uncertain. None of the 34 new graphs achieved complete correspondence with the declaration-supervised model.
 
 ### An editable ratio and its downstream limits
 

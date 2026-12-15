@@ -1,0 +1,5 @@
+method,n,rejected,overflow,tied,max_choices,vary_matches,low,observed,high
+raw,500,26,71,178,64,110,74,80,148
+equal,500,26,71,178,64,110,95,102,170
+procedure,500,26,71,178,64,110,102,109,177
+program,500,32,70,173,48,112,102,108,173

@@ -1,0 +1,5 @@
+method,n,enumerated,fixed,variable,unresolved,low,observed,high
+raw,500,429,66,0,5,74,80,82
+equal,500,429,66,0,5,95,102,104
+procedure,500,429,66,0,5,102,109,111
+program,500,430,66,0,4,104,108,109

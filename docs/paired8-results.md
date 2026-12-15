@@ -136,3 +136,28 @@ for flag in --first ""; do
 done
 python -B -m pytest -q -p no:cacheprovider tests/test_assignment_{envelope,conflicts}.py
 ```
+
+### Common order changes on the same 500 drawings
+
+The [first pass](../reports/paired8_assignment_enumeration.csv) exceeded 64 alternatives on 71 Geometry drawings and 70 Program drawings. The [second pass](../reports/paired8_assignment_resolved.csv) certified a fixed outcome on 66 of these for each method. It left five or four unresolved, respectively, at the search budget. The resulting conservative T2 ranges are 74–82 for raw Geometry, 95–104 for equality, 102–111 for the procedure lookup and 104–109 for Program. The ranges allow each method its own extremes. They do not describe the difference under a shared rule.
+
+We therefore [replayed panel order](../scripts/reorder_paired_assignments.py) under a common schedule. We changed the row order, the column order or both in the initial assignment matrix, then applied 16 seeded permutations of both axes. Each seed depends on the input rank, schedule and axis, with no method or score information. Cases whose bounds coincide retain their certified scores. We recompute transfer and checker outcomes for the other cases, sharing each initial assignment across the three Geometry policies. We check optimal cost within 1e-8 mm and keep the within-panel edge matcher fixed throughout.
+
+| Assignment order | Raw | Equal | Procedure | Program |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 80 | 102 | 109 | 108 |
+| Reverse predicted panels | 75 | 96 | 103 | 104 |
+| Reverse reference panels | 74 | 95 | 102 | 104 |
+| Reverse both | 80 | 102 | 109 | 108 |
+
+Across [all 20 schedules](../reports/paired8_assignment_orders.csv), Program exceeded Procedure in 11, tied in five and trailed in four. These are repeated evaluations of the same inputs. The changes do not provide 20 independent replications or a reason to choose a new evaluation order. The comparison with raw Geometry stayed positive even at the conservative extremes (104 versus 82). There is no stable lead over the lookup. We keep the registered T2 rule and prioritize complete recovery of the intended joins.
+
+```bash
+for flag in --first ""; do
+    python -B scripts/reorder_paired_assignments.py "$Validation" "$Refs" "$Draw" "$Prior" "$Resolved" "$Orders" ${flag}
+done
+cmp "$Prior/all/bounds.csv" reports/paired8_assignment_enumeration.csv
+cmp "$Resolved/all/bounds.csv" reports/paired8_assignment_resolved.csv
+cmp "$Orders/all/orders.csv" reports/paired8_assignment_orders.csv
+python -B -m pytest -q -p no:cacheprovider tests/test_reorder_paired_assignments.py tests/test_paired8_assignment_tables.py
+```
