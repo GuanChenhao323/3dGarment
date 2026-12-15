@@ -1,0 +1,7 @@
+support,method,n,selected,parent_ok,hold_ok,gain,loss,ppm,lo_ppm,hi_ppm,repeat_failed,repeat_new_pass,repeat_all_requests,repeat_harmed,repeat_cut_fail,repeat_half,repeat_median_um,edit_failed,edit_new_pass,edit_all_requests,edit_harmed,edit_cut_fail,edit_half,edit_median_um
+all,eligible,388,276,214,37,198,0,717391,663043,768116,0,42,20,0,64,41,10000,0,240,131,0,64,249,10000
+all,fresh,388,178,178,0,174,0,977528,955056,994382,0,1,0,0,35,1,10000,0,175,100,0,35,174,10000
+unseen,eligible,76,71,55,11,53,0,746479,647887,845070,0,12,3,0,26,8,10000,0,65,22,0,26,60,10000
+unseen,fresh,76,45,45,0,45,0,1000000,1000000,1000000,0,0,0,0,16,0,10000,0,45,18,0,16,44,10000
+new_graph,eligible,34,34,24,5,26,0,764706,617647,882353,0,5,1,0,14,5,10000,0,31,8,0,14,27,10000
+new_graph,fresh,34,20,20,0,20,0,1000000,1000000,1000000,0,0,0,0,9,0,10000,0,20,6,0,9,19,10000

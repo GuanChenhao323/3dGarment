@@ -1,0 +1,4 @@
+support,n,ok,absent,invalid,rejected,up,down,half,valid_before,hold_pass,new_pass,gain,loss,fresh,recovered,harmed,curve_change,response_median_ppm,motion_um_median
+all,388,276,112,0,0,207,66,19,42,36,33,2,5,29,1,18,0,47167,1927
+unseen,76,71,5,0,0,52,18,4,14,10,9,1,2,10,0,5,0,59439,1948
+new_graph,34,34,0,0,0,26,8,1,9,7,7,0,0,6,0,4,0,59209,2045

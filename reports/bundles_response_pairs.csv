@@ -1,0 +1,5 @@
+support,n,method,control,metric,higher,lower,tied,ppm,lo_ppm,hi_ppm,p_ppm
+all,388,program,muted,pass_count,177,90,121,659794,456186,863402,
+seam_equal,388,program,muted,pass_count,129,111,148,113402,-36147,262887,
+ease,388,program,muted,pass_count,64,24,300,182990,110825,257796,
+gather,388,program,muted,pass_count,111,44,233,363402,250000,479381,
