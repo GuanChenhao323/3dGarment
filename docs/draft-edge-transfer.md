@@ -1,0 +1,9 @@
+# Does a learned relation head transfer to free 8B drawings?
+
+## Frozen decision test
+
+Keep both [8B generators](paired8-results.md) frozen. Evaluate ranks 113–500 of the same development split. Parse the generated panel names, cyclic edge addresses and stitch pairs. The auxiliary model reads a projected feature of the corresponding image and the proposed structure. It receives neither reference slots nor target pairings. It does not use the generated coordinates to infer lengths. Preserve every generated operand and direction, including self-seams. A name outside the 75 learned slots or a structure outside the stream limits causes abstention, scored as zero recovered instructions. Count generation rejections separately. This dependence on predicted names limits transfer to arbitrary design systems.
+
+Read the instructions from the [frozen message heads](edge-messages.md) trained under matched conditions on 10,000 patterns. Measured uses length-derived labels, Program uses procedural declarations. Discard both heads' geometry outputs. Replace the Program image with that of the next development case, wrapping at 500, as a control for the value of image features at fixed addresses. Compare with the frozen procedural address lookup and with the original emitted instructions on Program drawings.
+
+The primary comparison is full instruction recovery by Program versus Measured on the same Geometry adapter outputs. A success requires complete correspondence and all independently matched instructions correct under the existing 3 mm test. All 388 images count. Report correct matched seams and changes on Program drawings as secondary outcomes. If the procedural reader beats both Measured and the strong lookup in full recoveries on Geometry, run the independent execution and fidelity comparison. Otherwise localize failures before spending more compute on projection. This is a two-model development experiment. No extra generator is allowed into E1.
