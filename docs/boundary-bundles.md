@@ -1,5 +1,7 @@
 # Choosing panel boundaries and stitches together
 
+![Structural recovery and instruction recovery on 388 images](../paper/boundary_bundles.svg)
+
 The [earlier aligned model](planned-stitches.md#can-optional-slots-prevent-shifts-in-panel-order) predicts edge counts first. An incorrect number of slots limits what a later partner predictor can fix. We ask whether evidence about likely partners should also change the choice of panel and boundary. The current experiment tests this structural decision on 388 development images, ranks 113–500. Whole-design verification requires a separate geometry and instruction check.
 
 ## Representation
@@ -111,3 +113,18 @@ We [replayed correspondence](../scripts/diagnose_bundle_correspondence.py) on th
 | Identity and stored edge index | 2,091 | 99 | 104 |
 
 The [correspondence audit](../reports/bundles_correspondence_scores.csv) identifies a divergence between semantic identity and geometric resemblance. It cannot establish which is more faithful to the requested design. The two new-graph hits remain failures under the original complete-pairing metric. To distinguish repeated shapes from actual geometry errors, measure the cost of retaining identity across all predictions, including incorrect rosters, before interpreting alternative correspondences.
+
+### How much geometric similarity does identity matching give up?
+
+The [identity diagnostic](../scripts/cost_bundle_identity.py) uses every Joint drawing. For each generated slot also present in the reference, we fix that panel correspondence, then minimize total centroid-aligned Chamfer distance among the remaining panels. Both assignments match the same number of panels. Both use the original unrestricted edge matcher. The calculation compares two ways of assigning the same outlines. No geometry is changed.
+
+For each design we subtract the minimum total panel cost from the constrained total and divide the difference by the number of new panel pairs. This is a net cost per changed pairing. A small net cost can conceal a large change for an individual panel. The 1 and 3 mm bins are descriptive distances, separate from the seam tolerance. The [aggregate table](../reports/bundles_identity_scores.csv) stores sums in micrometres. The `gained` row conditions on designs that recover complete correspondence.
+
+```bash
+twice cost_bundle_identity "$Pair" "$Ref" "$B" "$B/identity"
+python -B scripts/plot_boundary_bundles.py
+```
+
+Across all 388 inputs, identity constraints change 1,178 of 3,828 assignments on 211 designs. Matched stitches rise from 7,843 to 9,982 of 11,013. Complete correspondence rises from 136 to 207, with 71 gains and no losses. On 49 gains the net extra cost per changed pairing is at most 1 mm. A further 16 lie above 1 and at most 3 mm, and six exceed 3 mm. Among the 84 designs with an incorrect roster, complete matches rise only from one to three. Of 34 novel panel graphs only one is complete under the identity assignment.
+
+The 71 gains quantify sensitivity to an evaluator that ignores identity. They are not additional generated successes. The comparison uses reference names for scoring, and a predictor without slot names cannot access the same correspondence. We keep the matched count of 136 for the primary Joint comparison. A fair follow-up should give all generators the same assignment rule and report both contour cost and stitch consistency.
