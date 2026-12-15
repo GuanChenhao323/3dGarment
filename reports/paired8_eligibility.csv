@@ -1,0 +1,4 @@
+support,n,eligible,seam_fail,other_fail,seam_equal,ease,gather,seam_equal_fail,ease_fail,gather_fail,stitches,raw,equal,lookup,program,lookup_verified,program_verified,raw_reject,program_reject,raw_gain,raw_loss,equal_gain,equal_loss,lookup_gain,lookup_loss,lookup_verified_gain,lookup_verified_loss
+all,500,161,339,2,500,239,338,313,45,124,14266,80,102,109,108,76,76,26,32,37,9,31,25,19,20,15,15
+pass,161,161,0,0,161,89,92,0,0,0,2496,54,48,60,60,48,46,5,8,12,6,23,11,10,10,9,11
+fail,339,0,339,2,339,150,246,313,45,124,11770,26,54,49,48,28,30,21,24,25,3,8,14,9,10,6,4

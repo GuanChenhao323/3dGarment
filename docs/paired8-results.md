@@ -94,3 +94,25 @@ The [synthetic rehearsal](../tests/test_paired_endpoint.py) replaces model gener
 - The driver has separate geometry, program and grade modes. There is no option for a smaller test subset. Both complete streams must pass validation before the reference file is opened. Invalid generations and rejected programs contribute zero to their respective primary outcomes. Missing batches block aggregation. Reference-assisted projection is diagnostic only.
 - The [statistics template](../sewable/eval/stats.py) describes a pre-generation harvest consistency exclusion above 0.5 mm. The reservation code has no such explicit step. Verify upstream eligibility or document the deviation before interpreting a run as a replication. Do not remove cases after observing outcomes. The local solver makes a bounded projection and can return the input unchanged. It has no numerical convergence certificate. Report unchanged outputs, explicit solver failures and residual failures separately.
 - The primary comparison alone cannot establish an advantage over projection or the training lookup. Retain both controls, full correspondence checks, shape fidelity, stitch F1 and the independent recheck after solving. The driver does not supply a commercial CAD check, 3D evaluation or coverage beyond the library.
+
+## Sensitivity to harvest consistency
+
+The [shard writer](../sewable/harvest/dataset.py) makes the harvest screen optional. The private full-build summary records 63,700 all-pass garments among 231,153 retained. The [freeze](data_card_freeze.md) retained declared rules with provenance flags. The original 0.5 mm harvest check measures constraints on the source pattern before serialization. It is distinct from T2 on generated patterns.
+
+We [reconstructed](../scripts/audit_harvest_eligibility.py) the screen on unrounded development shards, joined by both design and garment and verified each stitch count. The [aggregate rows](../reports/paired8_eligibility.csv) partition the same predictions after the fact. They do not estimate the eligible fraction on the reserved inputs.
+
+| Harvest check | Designs | Stitches per design | Geometry raw | Geometry equal | Geometry lookup | Program emitted | Verified lookup / emitted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All | 500 | 28.5 | 80 | 102 | 109 | 108 | 76 / 76 |
+| All constraints pass | 161 | 15.5 | 54 | 48 | 60 | 60 | 48 / 46 |
+| At least one failure | 339 | 34.7 | 26 | 54 | 49 | 48 | 28 / 30 |
+
+All 339 failures included a seam constraint. Two also failed another constraint. A garment can fail several types. Equal-length declarations failed on 313 designs, gathers on 124 and ease on 45. These failures describe disagreement with stored geometry. They do not establish that a declaration is wrong.
+
+On screened-in designs Program gains 23 T2 passes and loses 11 against equality. Among the excluded designs it gains 8 and loses 14. Against the trained lookup the corresponding counts are 10 and 10, then 9 and 10. A favorable comparison with equality on consistent garments would overstate the evidence for generating the instructions. The lookup stays in the comparison.
+
+The frozen 2,000-image reservation predates this analysis. Keep all 2,000 in the proposal comparison and report the older harvest screen separately as a sensitivity analysis. This explicitly deviates from the exclusion in the statistics template. Applying that exclusion to the primary sample and still claiming 2,000 pairs would require a different reservation. Do not replace designs or use the screen as a model input.
+
+```bash
+python -B scripts/audit_harvest_eligibility.py "$Shards" "$Validation" "$Lookup" | cmp - reports/paired8_eligibility.csv
+```
