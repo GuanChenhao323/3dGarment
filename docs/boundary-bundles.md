@@ -128,3 +128,7 @@ python -B scripts/plot_boundary_bundles.py
 Across all 388 inputs, identity constraints change 1,178 of 3,828 assignments on 211 designs. Matched stitches rise from 7,843 to 9,982 of 11,013. Complete correspondence rises from 136 to 207, with 71 gains and no losses. On 49 gains the net extra cost per changed pairing is at most 1 mm. A further 16 lie above 1 and at most 3 mm, and six exceed 3 mm. Among the 84 designs with an incorrect roster, complete matches rise only from one to three. Of 34 novel panel graphs only one is complete under the identity assignment.
 
 The 71 gains quantify sensitivity to an evaluator that ignores identity. They are not additional generated successes. The comparison uses reference names for scoring, and a predictor without slot names cannot access the same correspondence. We keep the matched count of 136 for the primary Joint comparison. A fair follow-up should give all generators the same assignment rule and report both contour cost and stitch consistency.
+
+### Numerical prediction
+
+A [fixed-role follow-up](bundle-amounts.md) finds that local training amounts and the original proposal contain an acceptable combination on 99 of the 104 role-correct drawings, using an oracle. Blind image-ranked voting recovers all amounts on 67, but loses 49 correct nonmodal gathers across the full cohort. We do not adopt that policy.

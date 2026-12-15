@@ -1,0 +1,6 @@
+support,n,available,vector,vector_site,stream,local,model,hybrid,failed_requests,unsupported_requests,unsupported_other
+roles,104,96,70,78,81,95,61,99,140,12,12
+passed,61,55,55,55,57,59,61,61,0,0,0
+failed,43,41,15,23,24,36,0,38,140,12,12
+other,30,28,5,12,12,23,0,25,115,12,12
+remaining,13,13,10,11,12,13,0,13,25,0,0
