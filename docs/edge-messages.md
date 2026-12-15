@@ -58,3 +58,22 @@ score=(nice -n 19 python -B scripts/grade_edge_messages.py "$Pair" "$Ref" "$B")
 "${score[@]}" "$B/messages_draw" "$B/messages_scores"
 python -B -m pytest -q -p no:cacheprovider tests/test_edge_messages.py
 ```
+
+## Results on the 388 development images
+
+All models used the same predicted plan. Complete correspondence depends on the drawing because the checker matches panels geometrically. Verified includes correspondence, orientation, cutting and rematching checks. Joint also requires matching the independent declarations and satisfying the requested instructions. All counts retain the full denominator.
+
+| Drawing and solver input | Complete | T2 | Verified | Joint | IoU | Stitch F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plain, unmodified | 142 | 0 | 0 | — | .7495 | .7805 |
+| Plain, equality | 142 | 59 | 38 | 20 | .7449 | .7797 |
+| Plain, five-role lookup | 142 | 67 | 47 | 43 | .7460 | .7788 |
+| Measured, own instructions | 147 | 40 | 22 | 17 | .7429 | .7762 |
+| Program, equality | 146 | 60 | 40 | 25 | .7452 | .7752 |
+| Program, five-role lookup | 146 | 69 | 49 | 45 | .7444 | .7759 |
+| Program, own instructions | 146 | 71 | 49 | 44 | .7464 | .7710 |
+| Program, reference diagnostic | 146 | 87 | 63 | 63 | .7478 | .7773 |
+
+The [scores](../reports/bundles_messages_scores.csv) and [paired differences](../reports/bundles_messages_pairs.csv) give 30 gains and 18 losses in T2 against Plain with equality, a difference of 3.09 percentage points with a paired interval of −0.26 to 6.70. Verification gained 24 and lost 13, with an interval of −0.26 to 5.93 points. On identical Program drawings, switching from lookup to the model's instructions gained two verified designs and lost two. On the 76 unseen structures Program verified one design. It had no complete correspondence on the 34 new graphs, so changing solver instructions alone cannot recover these cases under this protocol.
+
+For the [drawing intervention](message-edits.md), removing the messages at inference while keeping Program instructions for solving reduced verification from 49 to 40. All nine discordant designs favored the active model. Training with the same supervision but constant drawing messages (Auxiliary) yielded 47 verified, both with its own instructions and with Program instructions. Against Auxiliary with its own instructions Program gained 13 and lost 11. This leaves the benefit of sending messages during training unresolved. See the [intervention scores](../reports/bundles_message_controls_scores.csv) and [paired controls](../reports/bundles_message_controls_pairs.csv). These development comparisons are separate from the [reserved 8B endpoint](reserved-e1.md).
