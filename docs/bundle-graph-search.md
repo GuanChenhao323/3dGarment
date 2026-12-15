@@ -35,3 +35,26 @@ python scripts/grade_bundle_graphs.py "$paired" "$refs" "$root" "$search"
 python scripts/draw_graph_candidates.py "${roots[@]}" "$paired" "$root" "$search"
 python scripts/check_graph_candidates.py "$paired" "$refs" "$root" "$search"
 ```
+
+## Where the four proposals help
+
+![Connection and boundary recovery at equal proposal budgets](../paper/bundle_graph_search.svg)
+
+Both searches produced four feasible plans for every image without reaching the node limit. Summing the number of distinct anonymous multigraphs within each image gives 599 ordinary and 1,240 diverse graphs out of 1,552 proposals per arm. The latter still contains anonymous duplicates because the exclusion operates on named slots.
+
+| Selection | Connections / 388 | Exact / 388 | New connections / 34 | New exact / 34 |
+| --- | ---: | ---: | ---: | ---: |
+| First proposal | 242 | 134 | 3 | 2 |
+| Ordinary pool, reference query | 267 | 179 | 5 | 2 |
+| Diverse pool, reference query | 291 | 160 | 11 | 3 |
+| Diverse, local mass | 233 | 133 | 2 | 2 |
+| Diverse, Geometry contrast | 240 | 132 | 4 | 2 |
+| Diverse, Program contrast | 225 | 123 | 3 | 1 |
+| Diverse, Geometry likelihood | 240 | 135 | 3 | 1 |
+| Diverse, Program likelihood | 243 | 137 | 3 | 1 |
+
+The diverse pool gained 24 and lost zero panel-graph matches relative to ordinary enumeration. Its paired difference was +6.19 percentage points (95% design bootstrap interval +3.87 to +8.76). Requiring the exact oriented cyclic boundaries reversed this outcome. The pool gained nine and lost 28 (−4.90 points, interval −7.99 to −2.06). Distinct panel graphs cost opportunities to vary the boundary of a promising graph. Among 34 new graphs, the reference query gained six connections and one exact boundary. This subset tests unseen combinations of known parts.
+
+When choosing one plan, the unadjusted Program likelihood in the diverse pool gained eight connections and lost seven versus the first proposal. For exact matches it gained five and lost two. Both intervals include zero. Program contrast lost 25 connections and gained eight. Keep the first proposal as the default. The next question is whether drawing evidence can discriminate correct alternatives, including different subdivisions of a single connection graph. Avoid enforcing maximum panel diversity unconditionally.
+
+These are paired development comparisons. Intervals use 10,000 resamples of images. Exact test probabilities in the files are rounded to millionths and comparisons are exploratory. [Counts](../reports/bundles_graph_search_scores.csv) · [Changes in both directions](../reports/bundles_graph_search_pairs.csv) · [Pool sizes](../reports/bundles_graph_search_diversity.csv)

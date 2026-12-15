@@ -1378,6 +1378,12 @@ On the same Joint drawings, replacing equality with predicted instructions raise
 
 The [five-role comparison](../docs/boundary-bundles.md#can-the-image-reader-beat-a-full-five-role-table) separates correcting a seam from completing a design. Across 7,843 initially matched seams, the image reader repaired 3,662 and broke 71. The anonymous table repaired 3,547 and broke 104. The reader gained one verified design and lost two against the table (57 versus 58). Requiring correct instructions and satisfaction of each method's own requests left 50 successes for the reader and 54 for the table. These results give no whole-design advantage to the neural reader.
 
+### Competing for four proposals
+
+We [enumerated four feasible plans per image](../docs/bundle-graph-search.md) with the same Joint scores. One search excludes each previous plan. A second excludes its entire combination of named panels and pairwise stitch counts. With reference access, the latter covers the correct anonymous panel graph on 291 of 388 images versus 267 for the first search. For exact cyclic boundary topology it gains nine matches and loses 28, reducing coverage from 179 to 160. Forcing a new panel graph leaves fewer chances to vary a boundary within the correct graph.
+
+The image model must still select a plan. The first proposal alone recovered 242 panel graphs and 134 exact topologies. Adding the Program sequence log likelihood to rank the diverse proposals recovered 243 and 137. Both paired intervals include zero. Among the 34 unfamiliar panel graphs the diverse pool contained 11 correct connections, of which this selector recovered three. Broader proposal coverage alone supplies little evidence of improved generation.
+
 ### Sharing an instruction while drawing both edges
 
 We next ask whether a seam instruction can help produce the contours it will constrain. We freeze the image-based planner and [train three drawing networks](../docs/edge-messages.md). At each edge a network aggregates its two boundary neighbors and its predicted sewing partner. At each stitch the two edge features determine a hard role and a scalar. Both ports receive the same scalar. The role at each port indicates whether that side supplies or receives fabric. A second aggregation predicts the panel coordinates and curve parameters. We store each instruction with its operands for subsequent execution.
