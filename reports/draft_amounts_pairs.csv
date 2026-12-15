@@ -1,0 +1,17 @@
+support,n,method,control,metric,higher,lower,tied,ppm,lo_ppm,hi_ppm,p_ppm
+all,388,geometry_ease,geometry_reader,full_rule,7,0,381,18041,5155,33505,15625
+all,388,geometry_ease,geometry_procedure,full_rule,3,0,385,7732,0,18041,250000
+all,388,geometry_floor,geometry_reader,full_rule,0,0,388,0,0,0,1000000
+all,388,geometry_floor,geometry_procedure,full_rule,2,6,380,-10309,-25773,2577,289062
+all,388,geometry_median,geometry_reader,full_rule,7,0,381,18041,5155,33505,15625
+all,388,geometry_median,geometry_procedure,full_rule,3,0,385,7732,0,18041,250000
+all,388,geometry_mixed,geometry_reader,full_rule,7,0,381,18041,5155,33505,15625
+all,388,geometry_mixed,geometry_procedure,full_rule,3,0,385,7732,0,18041,250000
+all,388,program_ease,program_reader,full_rule,5,0,383,12887,2577,25773,62500
+all,388,program_ease,program_procedure,full_rule,5,0,383,12887,2577,25773,62500
+all,388,program_floor,program_reader,full_rule,0,0,388,0,0,0,1000000
+all,388,program_floor,program_procedure,full_rule,4,4,380,0,-12887,12951,1000000
+all,388,program_median,program_reader,full_rule,5,0,383,12887,2577,25773,62500
+all,388,program_median,program_procedure,full_rule,5,0,383,12887,2577,25773,62500
+all,388,program_mixed,program_reader,full_rule,5,0,383,12887,2577,25773,62500
+all,388,program_mixed,program_procedure,full_rule,5,0,383,12887,2577,25773,62500

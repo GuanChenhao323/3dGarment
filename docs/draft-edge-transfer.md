@@ -46,3 +46,33 @@ done
 The learned head recovers more complete roles and fewer complete amounts on Geometry than the lookup. We test whether predictable constants explain the shortfall. Fix the Program head's role and direction. Only if the table agrees on both, substitute its ease cap or a gather ratio equal to the representation's lower bound of 1.1 (within 0.000001). Retain network estimates for other gathers. Compare this mixed policy with either replacement alone and all agreeing table medians. When a panel name prevents inference, every variant uses the address table for that drawing. This fallback is included in the reader control. A rejected drawing remains a failure.
 
 On Geometry drawings require more complete instruction sets than the reader and the table, while preserving the reader's correct count on nonminimum gathers, before projecting the mixed policy. Report the Program generator separately. This exploratory gate is based on the preceding development results. It cannot establish held-out improvement.
+
+### Which substitution changed the outcome?
+
+| Geometry adapter policy | All instructions | Correct seams | Correct ease | Correct gathers | Correct nonminimum gathers |
+|---|---:|---:|---:|---:|---:|
+| Reader plus fallback | 47 | 5,199 | 199 | 156 | 74 |
+| Replace ease caps | 54 | 5,211 | 211 | 156 | 74 |
+| Replace minimum gathers | 47 | 5,210 | 199 | 167 | 74 |
+| Both replacements | 54 | 5,222 | 211 | 167 | 74 |
+| Replace all agreeing amounts | 54 | 5,210 | 211 | 155 | 62 |
+| Procedure lookup | 51 | 5,115 | 216 | 122 | 29 |
+
+The table uses all 388 development images. The reader now fills 10 unknown-name cases using the table, accounting for 165 extra correct seams relative to abstention. Complete role recovery stays at 81 for every neural variant. Substituting ease caps alone gained seven complete sets and lost none. The mixed policy changed 452 amounts. It gained seven sets without a loss against the reader, and three without a loss against lookup (paired p = .25 against lookup). The minimum-ratio substitution improved individual seams without increasing aggregate full recoveries. Replacing every agreeing amount lost 12 correct nonminimum gathers compared with the mixed policy. On the Program adapter's 388 outputs, the mixed policy recovered 53 complete sets versus 48 for both the reader and the table.
+
+[Substitutions](../reports/draft_amounts_scores.csv) · [Paired changes](../reports/draft_amounts_pairs.csv)
+
+### Execution protocol
+
+The mixed policy cleared the exploratory gate on Geometry. Execute it and the fallback reader on both generators' unmodified drawings under the original 10 mm motion limit. Replay the original Procedure coordinates on the pilot, then reuse exact operation matches. The checker uses the original fixed evaluator. Its two general request slots accept Reader and Mixed. The archived slot map records this translation and we exclude the evaluator's table-coverage fields. Recheck all original policies for the first eight images and replay equality and native emissions throughout. Preserve rejected designs in T2, verification, joint success, mean panel IoU and stitch F1. Compare Mixed primarily with Procedure on Geometry, with Reader to isolate substitution, and against native emissions on Program where available. Assess repairs and new failures on each drawing's initial assignment and check assignment stability again after projection.
+
+```bash
+twice() {
+    python "$@" --first
+    python "$@"
+}
+twice scripts/compose_draft_amounts.py "$validation" "$generated" "$head"
+twice scripts/grade_draft_amounts.py "$validation" "$refs" "$lookup" "$head"
+twice scripts/solve_draft_amounts.py "$validation" "$generated" "$head"
+twice scripts/check_draft_execution.py "$validation" "$refs" "$generated" "$lookup" "$head"
+```

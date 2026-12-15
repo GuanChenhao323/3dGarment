@@ -1402,6 +1402,8 @@ We [applied both learned instruction heads](../docs/draft-edge-transfer.md) to t
 
 The procedural address table still recovered 51 complete instruction sets. Before checking amounts, the learned reader correctly identified all roles and donor sides on 81 designs versus 71 for the table. Its advantage disappeared under the 3 mm amount test. This comparison isolates training supervision at fixed predicted addresses, with no execution or geometric adjustment.
 
+We therefore [changed only numerical amounts](../docs/draft-edge-transfer.md#which-substitution-changed-the-outcome) on supported Geometry drawings. When the reader and table agree on type and donor side, we take the table's ease cap and any gather ratio at the 1.1 lower bound. We use the table for unsupported names in both the reader control and this variant. Complete instruction recovery reached 54 of 388, up seven against the reader and three against the table (paired p = .25 against the table). Replacing ease caps alone also reached 54. The mixed policy preserved 74 correct nonminimum gathers, compared with 62 after replacing all agreeing amounts. These development results concern numerical instructions before execution.
+
 ### An editable ratio and its downstream limits
 
 We [intervened on the first predicted gather](../docs/message-edits.md) on 276 of 388 development designs. The other 112 had no predicted gather. Increasing the scalar message by log(1.05) at both ports, without changing its role, produced a median 0.23% increase in the drawn donor-to-receiver length ratio. Only 19 designs reached half the requested log change. The neural drawing alone showed weak quantitative control.

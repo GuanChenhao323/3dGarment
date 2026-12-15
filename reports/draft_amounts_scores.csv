@@ -1,0 +1,13 @@
+support,method,n,complete,match,full_side,full_rule,correct,ease,gather,other,changed
+all,geometry_reader,388,103,6046,81,47,5199,199,156,74,0
+all,geometry_ease,388,103,6046,81,54,5211,211,156,74,416
+all,geometry_floor,388,103,6046,81,47,5210,199,167,74,36
+all,geometry_mixed,388,103,6046,81,54,5222,211,167,74,452
+all,geometry_median,388,103,6046,81,54,5210,211,155,62,1411
+all,geometry_procedure,388,103,6046,71,51,5115,216,122,29,2502
+all,program_reader,388,94,5803,73,48,5080,196,143,63,0
+all,program_ease,388,94,5803,73,53,5088,204,143,63,391
+all,program_floor,388,94,5803,73,48,5090,196,153,63,33
+all,program_mixed,388,94,5803,73,53,5098,204,153,63,424
+all,program_median,388,94,5803,73,53,5098,204,153,63,1450
+all,program_procedure,388,94,5803,63,48,5009,208,116,25,2552
