@@ -1,0 +1,9 @@
+support,n,stitches,source_cut,geometry,program,address,self_complete,complete,matched,fixed_complete,fixed_matched,reverse_complete,order_sensitive,tied_loss,strict_loss,edge_loss,cut,geometry_max,program_max
+all,112,1536,107,112,112,112,112,80,1440,112,1536,48,64,32,0,0,108,1390,1436
+dress,16,288,13,16,16,16,16,16,288,16,288,0,16,0,0,0,13,1119,1157
+jacket_hood_sleeveless,16,160,16,16,16,16,16,16,160,16,160,16,0,0,0,0,16,686,708
+jacket_sleeveless,16,64,16,16,16,16,16,16,64,16,64,16,0,0,0,0,16,416,426
+jumpsuit,16,352,16,16,16,16,16,0,288,16,352,16,16,16,0,0,16,1390,1436
+skirt_waistband,16,96,16,16,16,16,16,0,64,16,96,0,0,16,0,0,16,393,407
+tee_hood,16,288,14,16,16,16,16,16,288,16,288,0,16,0,0,0,15,1079,1117
+wb_jumpsuit_sleeveless,16,288,16,16,16,16,16,16,288,16,288,0,16,0,0,0,16,1102,1140
