@@ -72,3 +72,25 @@ python -B scripts/plot_paired8_development.py
 ```
 
 The public tables use the prefix `paired8_`. Generation and lookup come from the corresponding sealed all-design tables. Additional audits cover [amounts and execution](paired-amounts.md), [prefix closure and domains](contour-domains.md) and [gather feasibility](gather-bands.md). Input records, images, model outputs, references, coordinates and individual scores remain private.
+
+## Rehearsal of the paired endpoint on 15 December
+
+The submitted proposal (R5, page 10 and section 5, page 23) specifies 2,000 paired inputs. The primary contrast uses Program with its predicted instructions and Geometry without projection. Geometry with equal-length projection is a separate control. The [paired driver](../scripts/paired_endpoint.py) keeps the two 8B adapters, image prompt, grammar, batch size of eight, 8,192-token cap and checker of this development comparison. The three smaller drawing models share a predicted graph and address a different question.
+
+The audit reads the saved reservation metadata and the development records. It verifies both trained adapters against the development protocol, replays each raw response through the appropriate grammar, and checks all 126 batch hashes and 3,500 score rows against the saved summaries. It does not rerun model inference or geometric scoring. It reproduces 108 versus 80 passes in 500 pairs, with 37 gains and 9 losses. Resampling paired differences 2,000 times with seed 0 gives +5.6 percentage points [3.0, 8.2]. The two-sided exact McNemar value of 0.00004056 is descriptive on this repeatedly examined development set.
+
+Use the research checkout at its root and the environment above. Study is the private 8B study root, Fits contains the two training receipts and Validation is the 500-image prediction directory.
+
+```bash
+python -B scripts/paired_endpoint.py "$Study" "$Fits" "$Validation" audit
+python -B -m pytest -q -p no:cacheprovider tests/test_{paired_endpoint,partition_paired_t2,decode_paired_development,paired8_development}.py
+```
+
+The [synthetic rehearsal](../tests/test_paired_endpoint.py) replaces model generation and reference construction. Missing the last batch in one arm blocks scoring before the reference is opened. Restoring it gives 250 batches per arm and keeps all 2,000 pairs even when every response fails. No reserved prediction or score was used.
+
+### Interpretation before a real run
+
+- The [reservation](../scripts/reserve_stitch_program_test.py) removed 732 previously exposed designs and 1,878 screened by a sleeve condition, with 228 in common. It selected 2,000 of the remaining 3,350 by salted hash. Report this selection bias and keep the screened group separate. Unseen structure within the generator's data does not measure coverage outside the component library.
+- The driver has separate geometry, program and grade modes. There is no option for a smaller test subset. Both complete streams must pass validation before the reference file is opened. Invalid generations and rejected programs contribute zero to their respective primary outcomes. Missing batches block aggregation. Reference-assisted projection is diagnostic only.
+- The [statistics template](../sewable/eval/stats.py) describes a pre-generation harvest consistency exclusion above 0.5 mm. The reservation code has no such explicit step. Verify upstream eligibility or document the deviation before interpreting a run as a replication. Do not remove cases after observing outcomes. The local solver makes a bounded projection and can return the input unchanged. It has no numerical convergence certificate. Report unchanged outputs, explicit solver failures and residual failures separately.
+- The primary comparison alone cannot establish an advantage over projection or the training lookup. Retain both controls, full correspondence checks, shape fidelity, stitch F1 and the independent recheck after solving. The driver does not supply a commercial CAD check, 3D evaluation or coverage beyond the library.
