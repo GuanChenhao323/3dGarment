@@ -51,6 +51,8 @@ We [store solved drawings](../scripts/project_stitch_addresses.py) before [indep
 
 ### First frozen 8B outputs
 
+The [full development replay](paired8-results.md) includes these eight images. On identical Program drawings, emitted instructions verify 76 designs and Procedure verifies 73, with five gains and two losses.
+
 On the [first eight paired images](../reports/address_generated_first.csv), each model had two generation rejections and one complete initial correspondence. The program model also produced one drawing with no match. On program drawings, emitted instructions recovered 84 reference requests within tolerance, Procedure 86 and Length 82, among 258 reference requests with 101 initial matches. On geometry drawings, Procedure recovered 88 and Length 85, with 104 matches. No method verified a design. The [paired table](../reports/address_generated_first_pairs.csv) checks the reader and does not estimate a generalization advantage. These eight belong to the 500 development inputs. The primary comparison for the full replay is emitted instructions against Procedure on the same program drawing.
 
 ### Calibration with every reference panel and stitch provided

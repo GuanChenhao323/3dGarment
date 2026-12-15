@@ -1,0 +1,8 @@
+method,n,generation_rejected,relation_rejected,solver_failed,no_match,ok,t2,complete,verified,joint,evaluated,requests,over_before,over_after,fixed,harmed,self,self_complete,self_verified,self_joint
+geometry_measured,500,26,0,0,10,464,80,141,59,48,474,12452,0,0,0,0,474,141,59,48
+program_measured,500,32,0,0,11,457,83,126,58,43,468,12452,0,0,0,0,468,126,58,43
+program_typed,500,32,0,0,11,457,105,126,71,62,468,12452,2978,2125,853,0,214,116,71,62
+program_read_gather,500,32,0,0,11,457,108,126,75,63,468,12452,3045,2132,913,0,208,111,75,63
+program_read_ease,500,32,0,0,11,457,105,126,72,63,468,12452,4191,3245,946,0,161,102,72,63
+program_original,500,32,0,0,11,457,108,126,76,64,468,12452,4258,3240,1018,0,156,98,76,64
+program_constant,500,32,0,0,11,457,107,126,75,63,468,12452,4296,3170,1126,0,141,94,75,63

@@ -1,0 +1,3 @@
+arm,n,cut,eligible,excluded_bins,f1_ppm,free,iou_ppm,motion_um,oracle_worst_um,over,own,own_worst_um,post_directed,predicted_excluded,reference,semantic,stable,t2,witness_bins,witness_fails_reference
+geometry,500,0,30,1007,0,3,0,0,0,0,0,0,0,0,5,5,0,0,138,116
+program,500,0,27,913,23000000,3,20016948,69860,114933,20,23,38924,19,4,6,3,23,19,128,108

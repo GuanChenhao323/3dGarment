@@ -1,0 +1,7 @@
+arm,support,complete,solver,residual,t2_fail,cut,rematch,pass,role_only,value_only,either,requires_both
+program,all,126,0,33,4,0,1,88,6,9,0,0
+program,ordinary,89,0,8,4,0,0,77,2,3,0,0
+program,other,37,0,25,0,0,1,11,4,6,0,0
+continued,all,141,0,39,5,0,0,97,10,11,0,0
+continued,ordinary,94,0,7,5,0,0,82,4,4,0,0
+continued,other,47,0,32,0,0,0,15,6,7,0,0

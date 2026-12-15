@@ -1,5 +1,7 @@
 # Calibrating the paired 8B evaluation
 
+The [completed 500-image comparison](paired8-results.md) reports independent generation, trained controls and diagnostic replays. The calibration below uses supplied target drawings.
+
 The image experiment asks whether a model benefits from producing executable relations. Before comparing adapters, we measured how the evaluator scores an exact copy of the validation target. This separates failures already present in the target from failures during generation.
 
 ## Inputs and separation

@@ -1,0 +1,74 @@
+# Generated stitch instructions on 500 development images
+
+**The program model improves paired T2 over raw geometry. A training-only lookup on geometry drawings reaches the same number of verified designs.** This is a development result. It includes the first eight decoded images and leaves the proposal's 2,000 paired test inputs untouched.
+
+![Pass counts and paired differences for the image experiment](../paper/paired8_development.svg)
+
+## Independent generation and evaluation
+
+Each [8B adapter](paired-validation.md#paired-image-inference) receives the same image and prompt and generates its own panel boundaries and stitch pairs. We compare raw geometry, equal-length projection, and execution of predicted instructions. Procedure looks up drafting declarations by the generated stitch address in a [table fitted to 10,000 training designs](instruction-capacity.md). Neither predictor sees validation declarations. The independent evaluator transfers reference declarations to matched stitches and uses equality on unmatched stitches. The declared controls give the solver access to this transfer and serve only to diagnose errors.
+
+Paired T2 requires a match, evaluation of every generated stitch and a passing structural and seam check. **Strict** additionally requires a complete initial pairing. **Verified** also requires no cutting failure, directed residuals within 3 mm and unchanged, directionally valid correspondence after rematching. **Joint** below requires verification, recovery of every reference instruction within tolerance and satisfaction of the method's own requests. The older [generation table](../reports/paired8_generation_scores.csv) uses a two-condition joint field without the last check. We use the [lookup](../reports/paired8_lookup_scores.csv) and [exchange](../reports/paired8_exchange_scores.csv) tables for three-condition joint counts.
+
+| Drawing | Policy | T2 | Strict | Verified | Joint | Mean IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Geometry | Raw | 80 | 64 | 59 | — | .6822 | .6343 |
+| Geometry | Equal | 102 | 68 | 65 | 34 | .6785 | .6264 |
+| Geometry | Procedure | 109 | 81 | 76 | 63 | .6802 | .6267 |
+| Program | Raw | 83 | 61 | 58 | — | .6739 | .6173 |
+| Program | Equal | 96 | 61 | 59 | 32 | .6703 | .6129 |
+| Program | Procedure | 104 | 76 | 73 | 58 | .6719 | .6097 |
+| Program | Emitted | 108 | 78 | 76 | 64 | .6712 | .6105 |
+| Geometry | Continued, two adapters | 114 | 81 | 78 | 69 | .6796 | .6278 |
+| Geometry | Declared, diagnostic | 128 | 99 | 97 | 97 | .6809 | .6242 |
+| Program | Declared, diagnostic | 122 | 90 | 88 | 88 | .6729 | .6069 |
+
+All rows retain 500 inputs. Geometry and Program had 26 and 32 generation rejections, 10 and 11 additional outputs without any match, and 141 and 126 complete initial correspondences. They matched 7,823 and 7,632 of 14,266 reference requests. Emitted instructions repaired 332 seam failures and introduced 140 on the fixed map. That map differs across generators.
+
+## What drives the difference?
+
+[Paired differences](../reports/paired8_generation_contrasts.csv) use 10,000 bootstrap samples of designs with seed 1212 and percentile 95% intervals. The exact two-sided sign test on discordant binary outcomes is unadjusted. These development comparisons include diagnostics chosen after inspecting outcomes.
+
+- Against raw Geometry, Program with emitted instructions gains 37 and loses 9 T2 passes, +5.6 percentage points [3.0, 8.2]. Mean stitch F1 falls by .0238 [−.0462, −.0020] and IoU by .0110 [−.0290, .0063]. The [paired paths](../reports/paired8_partition.csv) give +3 from switching raw drawings, +13 from equality on Program, then +12 from using emitted instructions. Only 14 of the net 28 extra passes remain as a net advantage under Strict.
+- Against Geometry with equality, Program gains 31 and loses 25 T2 passes, +1.2 points [−1.8, 4.2]. Against Geometry with Procedure it gains 19 and loses 20, −0.2 points [−2.6, 2.2]. Both verify 76 designs, with 61 in common and 15 unique to each. The [verification difference](../reports/paired8_lookup_pairs.csv) is 0.0 points [−2.2, 2.2]. These intervals allow a small effect in either direction.
+- On **identical Program drawings**, emitted instructions verify 17 more than equality (20 gains, 3 losses) and three more than Procedure (5 gains, 2 losses). The latter difference is +0.6 points [−0.4, 1.6]. Joint improves by six over Procedure, with no losses. The emitted sequence recovers fewer individual instructions (6,557 versus 6,604).
+- On **identical Geometry drawings**, [Continued](generated-continuation.md) makes an additional image pass with the program adapter. Versus Procedure it gains five verified designs and loses three, [a difference](../reports/paired8_readers.csv) of +0.4 points [−0.6, 1.6]. It uses both trained adapters and a larger inference budget.
+
+[Coverage](../reports/paired8_generation_capacity.csv) remains the main limitation. Of 111 designs whose oriented contour graph was absent from training, neither arm achieves any complete initial pairing. The subgroup measures graph novelty within the source corpus. It cannot establish coverage outside the component library. Even with the correct transferred declarations, strict success is zero in this group.
+
+## Exchanging instructions on complete drawings
+
+We replayed the original solutions on every complete drawing with a 10 mm L1 displacement cap. One intervention substitutes the entire declaration wherever the type or donor is wrong. A second changes only values where both roles already agree. Both use reference information. The first also changes numbers on the affected requests, so it cannot isolate a pure type effect. Counts below cover complete inputs only.
+
+| Drawing | Complete | Predicted verified | Replace mismatched roles | Replace values | Replace all |
+|---|---:|---:|---:|---:|---:|
+| Program | 126 | 76 | 82 (+6/−0) | 82 (+9/−3) | 88 (+15/−3) |
+| Geometry with continuation | 141 | 78 | 88 (+10/−0) | 87 (+11/−2) | 97 (+21/−2) |
+
+The sets rescued by the two single interventions are disjoint in each arm. After replacing everything, [the first failed check](../reports/paired8_failures.csv) is directed residual above 3 mm on 33 Program and 39 Geometry drawings, then T2 on four and five, then rematching on one and zero. No solve raised an error. A residual after this solver does not prove geometric infeasibility.
+
+Of 303 images with at least one declared gather ratio different from 1.1, only 37 Program drawings are complete. One verifies with its predictions and 11 with all declarations. Twenty-five of those 37 still exceed the residual tolerance with declarations. Across **all** 500 inputs, the model recovers 45 of 675 matched nonmodal gathers out of 2,463 requested. [Replacing 2,114 predicted amounts](../reports/paired8_constant_scores.csv) on 267 designs by 1.1 changes verification from 76 to 75. The aggregate success rate alone offers weak evidence of learning numerical design intent.
+
+**Next decision.** Separate missing panel and edge capacity from wrong pairings before expanding the evaluation. Program loses 104 designs to missing panels and 45 to insufficient edges after 32 rejections. Test a generation intervention that allocates enough boundary slots before committing stitches, with identical image access and decoding budget. Require more complete correspondences, report fidelity and unseen coverage, and rerun the trained lookup on the resulting drawings. For fully paired drawings, first distinguish demonstrably unreachable residuals from recoverable solver errors using the existing [bounds](gather-bands.md). Keep these oracle diagnostics outside the predictor.
+
+## Reproduction
+
+Follow [paired generation](paired-validation.md), [continuation](generated-continuation.md) and [address projection](instruction-capacity.md) to create the sealed inputs. Validation denotes the full prediction directory, Continuation its completed continuation audit, Lookup the canonical generated address grade, Data the paired split, Refs the private validation references and Exchange a fresh home directory. Use the research environment at the repository root.
+
+```bash
+set -euo pipefail
+export PYTHONPATH="$PWD:$PWD/scripts:${PYTHONPATH:-}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B scripts/partition_paired_t2.py "$Validation" | cmp - reports/paired8_partition.csv
+args=("$Data" "$Validation" "$Refs" "$Continuation" "$Exchange")
+python -B scripts/exchange_generated_instructions.py "${args[@]}" --first
+python -B scripts/exchange_generated_instructions.py "${args[@]}"
+cmp "$Exchange/all/scores.csv" reports/paired8_exchange_scores.csv
+readers=("$Validation" "$Continuation" "$Lookup" "$Exchange")
+python -B scripts/compare_paired_readers.py "${readers[@]}" | cmp - reports/paired8_readers.csv
+python -B scripts/compare_paired_readers.py "${readers[@]}" --failures | cmp - reports/paired8_failures.csv
+python -B -m pytest -q -p no:cacheprovider tests/test_paired8_development.py
+python -B scripts/plot_paired8_development.py
+```
+
+The public tables use the prefix `paired8_`. Generation and lookup come from the corresponding sealed all-design tables. Additional audits cover [amounts and execution](paired-amounts.md), [prefix closure and domains](contour-domains.md) and [gather feasibility](gather-bands.md). Input records, images, model outputs, references, coordinates and individual scores remain private.

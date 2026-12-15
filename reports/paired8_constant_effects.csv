@@ -1,0 +1,12 @@
+support,n,method,control,metric,higher,lower,tied,ppm,lo_ppm,hi_ppm,p_ppm
+all,500,original,constant,t2,2,1,497,2000,-4000,10000,1000000
+all,500,original,constant,strict,1,0,499,2000,0,6000,1000000
+all,500,original,constant,verified,1,0,499,2000,0,6000,1000000
+all,500,original,constant,joint,1,0,499,2000,0,6000,1000000
+all,500,original,constant,over,27,21,452,62000,-24000,152000,470879
+all,500,original,constant,correct,14,3,483,62000,14000,116000,12726
+all,500,original,constant,gather,14,3,483,62000,14000,116000,12726
+all,500,original,constant,repair,17,19,464,8000,-40000,58000,867939
+all,500,original,constant,harm,13,8,479,112000,24000,218000,383310
+all,500,original,constant,iou_ppm,112,105,283,465,-44,987,683879
+all,500,original,constant,f1_ppm,32,34,434,-2510,-6606,1438,902159

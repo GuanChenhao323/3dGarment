@@ -1,0 +1,3 @@
+method,n,changed,replaced,generation_rejected,relation_rejected,solver_failed,no_match,ok,n_gt,n_pred,matched,complete,moved,correct,gather,ease,kind,side,full_rule,t2,strict,verified,joint,over,repair,harm,t1_fail,iou_ppm,f1_ppm,lost,reassigned
+original,500,267,2114,32,0,0,11,457,14266,12452,7632,126,366,6557,154,194,7079,7006,67,108,78,76,64,1107,332,140,38,671157,610480,336,295
+constant,500,267,2114,32,0,0,11,457,14266,12452,7632,126,376,6526,123,194,7079,7006,66,107,77,75,63,1076,328,84,41,670691,612990,344,306

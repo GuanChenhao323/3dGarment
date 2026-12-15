@@ -1,0 +1,8 @@
+support,n,method,control,metric,higher,lower,tied,ppm,lo_ppm,hi_ppm,p_ppm
+all,500,continued_predicted,geometry_procedure,t2,9,4,487,10000,-4000,24000,266846
+all,500,continued_predicted,geometry_procedure,strict,4,4,492,0,-12000,12000,1000000
+all,500,continued_predicted,geometry_procedure,verified,5,3,492,4000,-6000,16000,726562
+all,500,continued_predicted,geometry_procedure,joint,7,1,492,12000,2000,24000,70312
+all,500,continued_predicted,geometry_procedure,correct,61,55,384,-86000,-262000,88000,642667
+all,500,continued_predicted,geometry_procedure,iou_ppm,140,173,187,-540,-1061,-10,70320
+all,500,continued_predicted,geometry_procedure,f1_ppm,44,47,409,1144,-3236,5887,834081

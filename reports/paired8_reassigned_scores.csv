@@ -1,0 +1,13 @@
+support,arm,method,n,eligible,joint_excluded,unknown,witness,cut,rematched,directed,clean,added_clean,same_links,same_requests
+all,geometry,geometry_map,500,113,0,0,113,113,111,111,111,7,104,111
+all,geometry,fixed,500,163,14,7,142,137,17,17,17,0,18,17
+all,geometry,cycle,500,196,34,7,155,146,18,17,17,0,19,17
+all,geometry_capacity,geometry_map,500,113,0,0,113,113,111,111,111,7,104,111
+all,geometry_capacity,fixed,500,163,14,7,142,137,17,17,17,0,18,17
+all,geometry_capacity,cycle,500,196,34,7,155,146,18,17,17,0,19,17
+all,program,geometry_map,500,105,1,0,104,104,102,102,102,10,94,102
+all,program,fixed,500,158,17,7,134,128,15,15,15,0,15,15
+all,program,cycle,500,174,32,6,136,129,15,15,15,0,15,15
+all,program_capacity,geometry_map,500,105,1,0,104,104,102,102,102,10,94,102
+all,program_capacity,fixed,500,158,17,7,134,128,15,15,15,0,15,15
+all,program_capacity,cycle,500,175,32,6,137,130,15,15,15,0,15,15
