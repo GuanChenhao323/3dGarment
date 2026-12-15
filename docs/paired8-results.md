@@ -116,3 +116,23 @@ The frozen 2,000-image reservation predates this analysis. Keep all 2,000 in the
 ```bash
 python -B scripts/audit_harvest_eligibility.py "$Shards" "$Validation" "$Lookup" | cmp - reports/paired8_eligibility.csv
 ```
+
+## Panel assignment sensitivity on development images
+
+The [external calibration](external-fronts.md#when-correspondence-changes-a-score) raises a separate question for T2. If visually indistinguishable panels admit multiple minimum-cost assignments, a predicted join may inherit different independent declarations. We keep the initial drawings, emitted requests, equal and procedure controls and all projected coordinates fixed across assignments. Only the independent transfer changes. This exploratory analysis does not change the reserved endpoint.
+
+The [enumeration](../scripts/bound_paired_assignments.py) uses the frozen 500 development inputs. Rejects retain zero. For a unique optimum it reuses the original score. With two to 64 minimum-cost assignments it checks the original outcome and every alternative, keeping edge matching within each pair fixed. Beyond 64, it provisionally allows both outcomes. The [second pass](../scripts/resolve_paired_assignments.py) tries to certify a constant outcome or supply a counterexample. Original score columns remain unchanged.
+
+Each candidate assignment maps a predicted panel to one target or to an unmatched slot. With a fixed drawing, the transferred rule and checker grade for a seam depend only on the mapped panels at its ends. A failing seam prevents a pass. Any assignment that rescues the garment must change at least one of those two choices. We branch on which choice to forbid and solve the remaining minimum-cost assignment to prune infeasible branches. If all seams pass but none match, a rescue must change a panel involved in a seam.
+
+To disprove a pass, we first test every feasible assignment of the two endpoints of each seam, checking one optimal completion per combination. A failure at that seam persists under all completions with those same endpoint choices. If no seam can fail, the remaining way to fail is to lose every reference match. We branch on the endpoints of a currently matched seam until we find an assignment with no matches or rule it out. We check the local grade against the complete T2 checker and stop on an unexplained discrepancy. The [search](../scripts/assignment_conflicts.py) allows up to 128 distinct assignment evaluations and 4,096 visited exclusion sets per drawing and policy. An exhausted budget remains unresolved, with bounds [0, 1]. A different feasible tie resolution for each arm defines a sensitivity bound. No outcome is selected to replace the original grade.
+
+Run the enumeration before the second pass using the unfiltered 8B validation records, reference file and the original sealed address projections and scores. The first eight inputs run before all 500. Use fresh private output paths.
+
+```bash
+for flag in --first ""; do
+    python -B scripts/bound_paired_assignments.py "$Validation" "$Refs" "$Draw" "$Lookup" "$Prior" ${flag}
+    python -B scripts/resolve_paired_assignments.py "$Validation" "$Refs" "$Draw" "$Prior" "$Resolved" ${flag}
+done
+python -B -m pytest -q -p no:cacheprovider tests/test_assignment_{envelope,conflicts}.py
+```
