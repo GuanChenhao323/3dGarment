@@ -16,3 +16,28 @@ Report gained and lost incidence and exact topology against the first proposal, 
 ## Relation to prior work
 
 [SewFusion](https://arxiv.org/abs/2609.23548) separates discrete topology generation from panel geometry and studies training with imperfect topology context. [Learning-based Seam Correspondence Reconstruction](https://arxiv.org/abs/2607.21213) infers panel connectivity and fine seam matches from supplied panel geometry. Here both the candidate plans and the comparison drafts come from the image. Our test separates agreement on connectivity from agreement on boundary subdivisions. Even exact agreement on those structures leaves the required amount of ease or gathering untested.
+
+## Connection and boundary results
+
+| Candidate pool and selector | Changed | Correct connections | Exact boundaries | Exact gains / losses |
+| --- | ---: | ---: | ---: | ---: |
+| First plan | 0 | 242 | 134 | — |
+| Diverse, both drafts | 10 | 241 | 136 | 4 / 2 |
+| Diverse, counts only | 17 | 243 | 134 | — |
+| Ordinary, both drafts | 19 | 245 | 146 | 13 / 1 |
+| Ordinary, counts only | 7 | 245 | 136 | — |
+
+Among 388 designs, the primary method gained four panel graphs and lost five. The ordinary pool yielded a secondary improvement in exact boundary matches of 3.09 percentage points (95% paired bootstrap interval +1.29 to +4.90). It gained eleven exact matches and lost one against its count control. Geometry alone, Program alone and the deeper of the two also each reached 146 exact boundaries in this pool. The same totals need not imply the same successful designs. The wrong-image control never changed a selection.
+
+All 13 gains and the one loss under ordinary dual agreement came from the 312 designs with familiar cyclic structures. Neither pool under dual agreement improved exact recovery on the 76 unseen structures or the 34 unfamiliar panel graphs. We retain the original planner. [Scores](../reports/draft_selection_scores.csv) · [Paired changes](../reports/draft_selection_pairs.csv)
+
+The selector verifies both prediction batches against the frozen 8B development receipts and compares the validation source digest across training recipes. It consumes no target text. The scorer joins the saved indices to the independently graded graph records.
+
+```bash
+python scripts/select_by_draft.py "$validation" "$paired" "$search" --first
+python scripts/select_by_draft.py "$validation" "$paired" "$search"
+python scripts/score_draft_selection.py "$search" --first
+python scripts/score_draft_selection.py "$search"
+```
+
+The scorer uses the complete sealed selection file even for the eight-image check. Finish selection on both sizes before starting scoring.
