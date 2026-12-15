@@ -96,3 +96,39 @@ PY
 ```
 
 The public tables are [original capacity](../reports/external_original_capacity.csv), [scores](../reports/external_original_scores.csv), [contrasts](../reports/external_original_contrasts.csv), [filtered capacity](../reports/external_foreground_capacity.csv), [scores](../reports/external_foreground_scores.csv), [contrasts](../reports/external_foreground_contrasts.csv), [transfer](../reports/external_transfer.csv) and [paired changes](../reports/external_transfer_moves.csv). Changes use filtered minus original. In the transfer table, links are correctly matched joins. In the score tables, CD uses micrometers. The graph counts in the transfer table retain predicted flip bits. Run `python -B scripts/plot_external_transfer.py` to rebuild the figure and `python -B -m pytest -q -p no:cacheprovider tests/test_external_front_tables.py` to check public totals.
+
+## Can the paired 8B output format express these patterns?
+
+The [token replay](../scripts/external_8b_capacity.py) supplies the source patterns. It tests two necessary conditions for generation, access to the string under the actual Qwen3-VL-8B tokenizer and grammar, and preservation of the seam addresses after decoding. We serialize with the paired integer-millimetre convention and replay each token through the grammar. The Program string uses an equality placeholder on each stitch because the external sources lack independent declarations. Neither model is asked to infer this string from an image.
+
+All 112 patterns pass both parsers. The longest Geometry and Program outputs have 1,390 and 1,436 tokens within a budget of 8,192. The [reconstruction](../reports/external_8b_capacity.csv) retains all 1,536 undirected stitch addresses and every unsigned cyclic graph. This includes the 16 three-panel sleeveless jackets. The number of garments passing the cut checks changes from 107 to 108. Coordinates are quantized and no exact geometric or semantic equivalence follows.
+
+### When correspondence changes a score
+
+Against itself, every source gets full stitch F1. After serialization the geometric matcher recovers every stitch on only 80 garments. Holding panel identity fixed by source name and still estimating the edge assignment recovers all 112. The source identities are available in this diagnostic only. Reversing the enumeration of the decoded panels changes the recovered stitch count on 64 garments, with 48 complete matches after reversal.
+
+We [enumerate panel assignments](../scripts/assignment_envelope.py) whose total centroid-aligned Chamfer cost is within 1e−8 mm of the minimum. At each step we fix one panel pair and solve the remaining rectangular assignment to bound the cost of every completion. We keep the published within-panel edge assignment. An exhaustive small-matrix test covers square and rectangular inputs in each direction. The largest observed set contains four assignments. The extrema use reference stitch information to diagnose sensitivity. Selecting the best one as the prediction score would favor the model.
+
+| Source of drawings | Designs with ties | Scores affected | Matched stitches, low / original / high | Complete designs, low / original / high |
+|---|---:|---:|---:|---:|
+| Encoded reference | 80 | 80 | 1,120 / 1,440 / 1,536 | 32 / 80 / 112 |
+| Separate, frozen small image model | 80 | 3 | 24 / 24 / 27 | 0 / 0 / 0 |
+
+The [family breakdown](../reports/external_assignment_bounds.csv) gives a direct counterexample to an evaluation-only explanation. For all 16 sleeveless jackets the geometric assignment is unique. Encoding the supplied pattern recovers all 64 joins. The blind small model recovers zero. Across the seven families, the small model never predicts the correct number of joins. No tie resolution can make its recovery complete. The paired 8B model's external image performance remains unmeasured. The official paired evaluation retains its frozen correspondence rule.
+
+### Reproduce the diagnostics
+
+Study is the private 8B training root. Original and Grade are the sealed unfiltered prediction and score directories above. Codec and Bounds are fresh directories under the user's experiment root. Keep all private artifacts on the server.
+
+```bash
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+for flag in --first ""; do
+    python -B scripts/external_8b_capacity.py "$Study" "$Original" "$Grade" "$Codec" ${flag}
+done
+cmp "$Codec/all/capacity.csv" reports/external_8b_capacity.csv
+for flag in --first ""; do
+    python -B scripts/bound_external_assignments.py "$Original" "$Grade" "$Codec" "$Bounds" ${flag}
+done
+cmp "$Bounds/all/bounds.csv" reports/external_assignment_bounds.csv
+python -B -m pytest -q -p no:cacheprovider tests/test_assignment_envelope.py
+```
