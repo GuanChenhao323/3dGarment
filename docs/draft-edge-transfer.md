@@ -40,3 +40,9 @@ for part in --first ""; do
     python scripts/grade_draft_edges.py "$validation" "$generated" "$lookup" "$refs" "$head" ${part:+"$part"}
 done
 ```
+
+## A fixed amount substitution before scoring
+
+The learned head recovers more complete roles and fewer complete amounts on Geometry than the lookup. We test whether predictable constants explain the shortfall. Fix the Program head's role and direction. Only if the table agrees on both, substitute its ease cap or a gather ratio equal to the representation's lower bound of 1.1 (within 0.000001). Retain network estimates for other gathers. Compare this mixed policy with either replacement alone and all agreeing table medians. When a panel name prevents inference, every variant uses the address table for that drawing. This fallback is included in the reader control. A rejected drawing remains a failure.
+
+On Geometry drawings require more complete instruction sets than the reader and the table, while preserving the reader's correct count on nonminimum gathers, before projecting the mixed policy. Report the Program generator separately. This exploratory gate is based on the preceding development results. It cannot establish held-out improvement.
