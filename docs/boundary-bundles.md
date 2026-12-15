@@ -65,3 +65,49 @@ python -B -m pytest -q -p no:cacheprovider tests/test_{boundary_bundles,bundle_t
 ```
 
 The geometry replay compares Fixed, Joint and Aligned program with the same frozen free contour head. Within each drawing it checks raw, equality, an anonymous gather-only lookup, a five-role program reader and transferred declarations. Only the last condition uses reference instructions to solve. The gather-only lookup cannot express ease and must be distinguished from the five-role Procedure table used in the [8B experiment](paired8-results.md).
+
+## Can the selected pair predict an executable instruction?
+
+The geometry model selected one option for every panel pair. We ask whether its retained identity can predict the drafting request at each selected edge. The [readers](../scripts/read_bundle_roles.py) see the same Joint drawing. Neither sees the validation pattern or instructions. Training uses 301,662 declared seams on 10,000 designs.
+
+1. The earlier lookup chooses the stored whole anonymous action stream if known, falling back to the two incident boundary masks, flip, self-attachment and neighboring stitch arrangement. It maps ease to equality. We reconstruct every original request before scoring the new alternatives.
+2. **Anonymous** preserves these addresses and distinguishes five roles. Its label is the most frequent of equality, ease on either side and gather on either side. Amounts are medians in logarithmic coordinates among examples with the winning role. We normalize donor identity to opening order before pooling and undo that transformation at prediction time.
+3. **Bundle** votes on the same five roles, using the predicted panel pair, its selected group of links and the specific edge indices. It can always look up these options because they come from a training vocabulary. This reader receives generated slot identity, an extra input relative to Anonymous.
+4. **Predicted** uses the frozen image-conditioned program reader on the selected anonymous action stream. It predicts instructions on the same geometry. This experiment cannot determine whether training the structure predictor with declarations improves topology.
+
+The [blind replay](../reports/bundles_roles_counts.csv) covers 10,835 generated requests. There are 296 recognized streams. The anonymous fallback defaults to equality at 80 unresolved addresses. The [pre-solve checks](../reports/bundles_claims_scores.csv) use the original geometric assignment. Of 11,013 reference seams, 7,843 match, and 136 of 388 designs have a complete initial pairing. Every input remains in the whole-design denominator. We test amounts on the reference receiver using the [3 mm recovery criterion](rule-recovery.md).
+
+| Reader | Correct instructions | Nonmodal gathers correct | All roles and sides | All instructions |
+|---|---:|---:|---:|---:|
+| Equality | 6,233 | 0 | 28 | 28 |
+| Gather-only lookup | 6,205 | 37 | 58 | 41 |
+| Anonymous | 6,406 | 40 | 89 | 62 |
+| Bundle | 6,469 | 58 | 83 | 61 |
+| Predicted | 6,623 | 155 | 104 | 61 |
+
+Predicted gains 20 designs and loses five against Anonymous on all roles and sides. With numerical tolerance added, it gains four and loses five, a [paired change](../reports/bundles_claims_pairs.csv) of −0.26 percentage points (95% interval −1.80 to 1.29). Of 1,930 requested gathers with a ratio other than 1.1, only 938 initially match. The image reader recovers 155 of those. Anonymous gains 22 complete instruction sets and loses one against the original gather-only table. Omitting ease from the control materially affects the comparison. Having access to generated slot identities alone does not improve whole-design recovery here. These results measure instruction recovery before solving. Independent verification also requires the solved geometry to satisfy the target.
+
+### Additional runs
+
+Use the same directories as above. When evaluating, allow the original geometry replay to finish first. The projection stage reuses identical requests. The independent evaluation checks the original correspondence and rematches changed solutions.
+
+```bash
+twice read_bundle_roles "${Roots[1]}" "$Pair" "$B/fit" "$B/blind" "$B/draw" "$B/roles"
+twice project_bundle_roles "$B/draw" "$B/roles" "$B/solved"
+twice score_bundle_claims "$Pair" "$Ref" "$B/draw" "$B/roles" "$B/grade" "$B/claims"
+twice evaluate_bundle_roles "$Pair" "$Ref" "$B" "$B/verification"
+twice diagnose_bundle_correspondence "$Pair" "$Ref" "$B" "$B/correspondence_json"
+```
+
+### Why can an exact graph still miss a match?
+
+We [replayed correspondence](../scripts/diagnose_bundle_correspondence.py) on the 99 Joint drawings known to have the correct named masks and links. This is a retrospective diagnostic. The primary metric still uses independent centroid-aligned panel and edge assignments. In the second row we substitute predicted slot identities for the geometric panel assignment. The third row additionally restricts edge assignment on each panel to a cyclic shift, minimizing the same sum of sampled edge Chamfer costs. No positions or stitches change. The fourth row is a consistency check using the known boundary indexing.
+
+| Assignment on 99 named-exact drawings | Matched of 2,091 seams | Complete drawings | Matched of 104 seams on two new graphs |
+|---|---:|---:|---:|
+| Geometric panel and edge matching | 1,791 | 68 | 60 |
+| Predicted identity and geometric edge matching | 2,086 | 96 | 101 |
+| Predicted identity and cyclic edge matching | 2,091 | 99 | 104 |
+| Identity and stored edge index | 2,091 | 99 | 104 |
+
+The [correspondence audit](../reports/bundles_correspondence_scores.csv) identifies a divergence between semantic identity and geometric resemblance. It cannot establish which is more faithful to the requested design. The two new-graph hits remain failures under the original complete-pairing metric. To distinguish repeated shapes from actual geometry errors, measure the cost of retaining identity across all predictions, including incorrect rosters, before interpreting alternative correspondences.
