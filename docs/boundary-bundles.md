@@ -132,3 +132,59 @@ The 71 gains quantify sensitivity to an evaluator that ignores identity. They ar
 ### Numerical prediction
 
 A [fixed-role follow-up](bundle-amounts.md) finds that local training amounts and the original proposal contain an acceptable combination on 99 of the 104 role-correct drawings, using an oracle. Blind image-ranked voting recovers all amounts on 67, but loses 49 correct nonmodal gathers across the full cohort. We do not adopt that policy.
+
+### From a recovered graph to a verified garment
+
+Each planner supplies a stitch sequence. A shared frozen model draws the contours and a shared reader predicts instructions for that sequence. The structural planner can change which requests the reader sees. On each drawing we score the unmodified contours, equality, the older gather-only lookup, image-conditioned instructions and transferred reference declarations. We evaluate the full five-role lookup separately. See the [outcomes](../reports/bundles_outcomes_scores.csv) and [paired comparisons](../reports/bundles_outcomes_pairs.csv).
+
+All 388 images count in each row. T2 can pass without full correspondence. Strict adds complete initial correspondence. Verified also requires the directed residual check, a cut that passes the geometry checks and a stable match after projection. Joint success requires verification, all instructions correct under the independent reference and satisfaction of the method's own requests. Exact and verified additionally requires exact cyclic topology for a verified design. We use a dash for joint success without an instruction.
+
+The [transition table](../reports/bundles_trace_paths.csv) partitions designs by whether the two planners recover the reference structure. Each design contributes to one of four groups for each structural criterion. A gain in a structural criterion need not coincide with a gain in complete correspondence. The groups describe observed changes and do not identify a causal effect. The [failure counts](../reports/bundles_trace_gates.csv) assign one first failure per design. An earlier failure can mask later ones.
+
+```bash
+twice trace_bundle_outcomes "$B" "$B/trace"
+for item in scores pairs; do
+    cmp "$B/evaluation/all/$item.csv" "reports/bundles_outcomes_$item.csv"
+done
+for item in gates paths oracle; do
+    cmp "$B/trace/all/$item.csv" "reports/bundles_trace_$item.csv"
+done
+python -B -m pytest -q -p no:cacheprovider tests/test_bundle_{trace,outcome_tables}.py
+```
+
+| Planner | Requests | Complete | T2 | Strict | Verified | Joint success | Exact and verified | IoU | Stitch F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed | Predicted | 112 | 69 | 54 | 51 | 45 | 35 | .7084 | .6878 |
+| Aligned program | Predicted | 133 | 76 | 62 | 58 | 52 | 36 | .7265 | .7188 |
+| Joint | Raw | 136 | 0 | 0 | 0 | — | 0 | .7430 | .7673 |
+| Joint | Equal | 136 | 74 | 48 | 47 | 23 | 25 | .7386 | .7654 |
+| Joint | Gather-only lookup | 136 | 89 | 64 | 63 | 36 | 41 | .7387 | .7614 |
+| Joint | Predicted | 136 | 77 | 60 | 57 | 50 | 36 | .7412 | .7606 |
+| Joint | Declared diagnostic | 136 | 105 | 73 | 73 | 73 | 46 | .7408 | .7663 |
+
+**Structure and fidelity.** Relative to Fixed, Joint gained the correct panel graph on 68 designs and lost it on seven. Of the 68 gains, 25 gained complete pairing and five gained verification. Across all 388 images, six designs gained verification and none lost it. Against Aligned program, Joint increased IoU by .0147 (95% paired interval .0085 to .0210) and F1 by .0418 (.0251 to .0590). Only one of 32 graph gains also gained verification. Overall three gained verification and four lost it. None of the 26 designs gaining exact topology gained verification. Both models exactly recovered and verified 36 designs, with one gain and one loss.
+
+**Instruction execution.** Replacing equality with predicted requests on the same Joint drawings gained 15 verified outcomes and lost five. The paired difference was 2.58 percentage points (95% interval 0.26 to 4.90). T2 gained 16 and lost 13 (0.77 points, −2.06 to 3.61). The gather-only table verified six more designs than the neural reader, while the neural reader achieved joint success on 14 more. The stronger control keeps ease alongside gathering. All intervals are exploratory and unadjusted for multiple comparisons.
+
+**Where verification stops.** All 388 Joint drawings parsed. Initial correspondence was incomplete on 252. Of the other 136, predicted requests left 79 with excessive directed residual, leaving 57 verified. [Reference substitution](../reports/bundles_trace_oracle.csv) recovered eight designs with incorrect roles or sides and eight with only amount errors, with no verification losses. Of 61 designs whose predicted requests were all correct within tolerance, 11 still failed even with reference substitution. In total 63 complete drawings exceeded the residual tolerance with the reference requests. This does not prove geometric infeasibility. The same solver and motion limits apply in this diagnostic.
+
+**Coverage.** On the 76 unseen structures, Joint achieved one complete match and zero verified outcomes. No design among the 34 unseen panel multigraphs had complete correspondence. Reference substitution yielded one T2 pass on those 34 and no verifications. These two strata overlap. These counts do not support a claim of successful transfer to new structures.
+
+### Can the predicted panel identity improve the contours themselves?
+
+We kept Joint's generated graph, its original predicted requests and the primary geometric matcher. For each panel identity and binary boundary mask, we trained a [local linear predictor](../scripts/draw_slot_contours.py) on all training panels with that key. It fits vertex offsets, center, curve parameters and placement using the standardized 1,440-dimensional image feature and an unpenalized intercept. The ridge penalty is 1,440. Each edge uses the most common curve type for that key. Controls use the training mean or shift the image by one position cyclically among the 388 inputs at drawing time only. The slot and mask always come from the original input. At evaluation the panel names are anonymous.
+
+| Contours | Complete | Complete and cut-safe | Matched | Within 3 mm | IoU | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 136 | 131 | 7,843 | 2,519 | .7430 | .7673 |
+| Training mean | 117 | 117 | 7,005 | 3,935 | .6030 | .6883 |
+| Shifted image | 105 | 105 | 6,170 | 2,962 | .5473 | .6282 |
+| Local ridge | 127 | 126 | 7,708 | 3,969 | .7283 | .7503 |
+
+The first two columns count designs. The next two count seams against 11,013 reference requests. All [scores](../reports/bundles_contours_scores.csv) precede projection. The number of matches changes, so the difference in passing seams cannot be interpreted as repaired pairs. Ridge gains 20 complete designs and loses 29 against the original head. It improves IoU against the shifted-image control by .1810, but reduces it by .0148 versus the original head (95% [paired interval](../reports/bundles_contours_pairs.csv) −.0208 to −.0088). None of the four variants recovers complete pairing on any of the 34 new multigraphs. The development rule recorded before scoring required improvements over the original in complete correspondence, IoU and F1 without reducing complete cut-safe designs. The ridge model therefore stops before full projection.
+
+```bash
+twice draw_slot_contours "${Roots[@]}" "$Pair" "$B" "$B/contours"
+twice grade_slot_contours "$Pair" "$Ref" "$B" "$B/contour_scores"
+python -B -m pytest -q -p no:cacheprovider tests/test_slot_contours.py
+```

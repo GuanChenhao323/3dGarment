@@ -1348,6 +1348,12 @@ In a [separate development experiment](../docs/boundary-bundles.md) on 388 image
 
 The same Joint drawings support a controlled test of instruction reading. The image-conditioned reader recovered every type and donor on 104 designs, versus 89 for a five-role training lookup. Requiring all numerical requests to lie within the 3 mm tolerance reduced these counts to 61 and 62. A lookup that merged ease with equality would have scored only 41. This comparison motivates retaining the full role vocabulary in the control and reporting the difference between correct roles and correctly parameterized instructions.
 
+### How often does better structure translate to verification?
+
+We [replayed the same contour model and instruction reader](../docs/boundary-bundles.md#from-a-recovered-graph-to-a-verified-garment) on each planner's output. Joint improved mean panel IoU by .0147 and stitch F1 by .0418 over Aligned program. Of the 32 designs on which Joint alone recovered the panel graph, seven also gained complete correspondence and one gained verification. Across all 388 images, three designs gained verification and four lost it. Both planners recovered the exact topology and passed verification on 36 designs. None of the 34 designs with new panel multigraphs had complete correspondence.
+
+On the same Joint drawings, replacing equality with predicted instructions raised verified outcomes from 47 to 57 (15 gains and five losses). The T2 difference was smaller at 74 versus 77 (16 gains and 13 losses). Of 136 complete initial correspondences, even reference substitution left 63 above the directed residual tolerance. Eleven of these 63 already had correct predicted instructions within the recovery tolerance. The remaining failures motivate testing whether the declared relationship should also guide the first drawing.
+
 ### Sharing an instruction while drawing both edges
 
 We next ask whether a seam instruction can help produce the contours it will constrain. We freeze the image-based planner and [train three drawing networks](../docs/edge-messages.md). At each edge a network aggregates its two boundary neighbors and its predicted sewing partner. At each stitch the two edge features determine a hard role and a scalar. Both ports receive the same scalar. The role at each port indicates whether that side supplies or receives fabric. A second aggregation predicts the panel coordinates and curve parameters. We store each instruction with its operands for subsequent execution.
