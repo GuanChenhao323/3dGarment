@@ -1,0 +1,33 @@
+# Paired 8B test protocol, 15 December 2026
+
+This repository entry fixes the comparison before prediction on the reserved sample. It records a prospective analysis plan in Git. It is not a third-party registration. The submitted proposal defines R5 on page 10 and the main comparison on page 23. The [development analysis](paired8-results.md) informed implementation choices. The separate experiments on shared predicted graphs cannot replace this comparison.
+
+## Population and information
+
+Use the complete [12 December reservation](../scripts/reserve_stitch_program_test.py) in its frozen order. The reservation metadata SHA-256 is `10670f8e6c6a658ce31c814dd2d14881eb5bb88993e7962b218d92ba5f1f4c2d`. Starting from the 5,732 frozen test designs, prior exposure and a sleeve screen removed 2,382 distinct designs. The first 2,000 salted hashes among the remaining 3,350 are the evaluation population. No redraw or replacement. This sampling frame underrepresents particular sleeve types and cannot answer a claim about designs outside the component library.
+
+The two final Qwen3-VL-8B adapters used in the sealed 500-image comparison each saw the matched 10,000 training designs. Retain their recorded schedules and final checkpoints. Token counts can differ because one output includes instructions. Each adapter receives one image and the same prompt and produces its own free panel boundaries and stitch addresses. Use independent grammar-constrained greedy decoding, batches of eight, at most 8,192 new tokens per image. Keep raw strings, termination diagnostics, accepted strings, initial drawings, projected coordinates, independent assignments and repairs. No best-of selection or checkpoint choice after inspection.
+
+## Decision and controls
+
+- The sole primary contrast is Program executing its own emitted instructions minus Geometry raw, on T2. A pass requires at least one initial matched seam, evaluation of all generated seams and a T2 pass under the frozen checker, including allowable warnings. Reference declarations are assigned at initial matching. Unmatched generated stitches receive the equality fallback. T2 alone permits missing stitches.
+- Use the two-sided exact McNemar test at 0.05. Report both discordant counts and the signed paired difference, 95% Wilson intervals per arm and a percentile interval on paired design differences with 2,000 resamples and seed 0. A significant negative effect contradicts the directional prediction. A positive effect on T2 addresses only this endpoint. A nonsignificant test does not establish equivalence.
+- Secondary comparisons use equality, a training lookup fitted to measured lengths, and a training lookup fitted to declared instructions on **each** independent drawing. The latter is the principal competing predictor. On the Program drawing, compare emitted instructions with each lookup and equality. Apply the same local endpoint projection, fixed pairing and maximum 10 mm L1 motion per vertex. The training table receipt SHA-256 is `9a35103acba205be91ea3994878b545a7554b2cfe0065a85e52d4599c1043e41`. Freeze and seal the projections before opening scoring references. Transferred declarations provided directly to the solver are privileged diagnostics only.
+- Report generation and relation rejection, no match, solver exceptions, no movement, repair and harm, full correspondence, stricter verification and joint success where instructions exist. Verification requires complete matching, passing T2, no cut failure, directed residuals within 3 mm and stable directed rematching. Joint success adds retrieval of the entire reference instruction set within tolerance and satisfaction of the predicted requests. Compare panel IoU and stitch F1 on the full denominator with zero for rejected outputs. Report observed contour distance with its available count. Secondary paired intervals use the established 10,000 design resamples with seed 1212 where provided, without multiplicity adjustment. Report any loss of fidelity explicitly. No noninferiority margin has been established.
+- Even if the primary test succeeds, comparable performance under the training lookup limits the evidence for the learned decoder. Claim an advantage over the lookup only with positive paired evidence on independently verified garments. A T2 gain accompanied by worse shape or pairing is a trade-off. DXF, simulation, library coverage and physical manufacture require separate evidence.
+
+## Failures and sensitivity
+
+Every scheduled design stays in both denominators. Parse failure, generation truncation, missing required instructions for the program, solver exceptions and absent matches fail the corresponding outcome. A fixed bounded projection may leave a pattern unchanged and is scored on the actual result. It offers no convergence certificate. Missing batch files block grading. Recover interrupted jobs only with the same plan and saved batches. If recovery fails, report an incomplete study. Do not silently discard a pair.
+
+Compared with the old [statistical template](../sewable/eval/stats.py), the full frozen sample takes precedence over pre-generation exclusions for harvest consistency or recurring infrastructure failures. Report the 0.5 mm screen separately on original unrounded source patterns. Use the same checker and all evaluated constraint types as in the [development audit](paired8-results.md#sensitivity-to-harvest-consistency). Partition paired outcomes only after the primary and control scores are sealed. Report included and excluded counts, complexity, per-arm passes and both discordant counts in each stratum. No screen result enters inference. Do not describe the screened subset as a 2,000-pair replication.
+
+## Execution
+
+From the research checkout use the private study, fit and development prediction directories. Keep the revision of this plan. The [driver](../scripts/run_reserved_endpoint.sh) rechecks the development audit, waits for the original GPU, runs one arm at a time and grades on CPU. Inspect completion and infrastructure only during execution. No partial score analysis or retuning.
+
+```bash
+bash scripts/run_reserved_endpoint.sh "$Python" "$Study" "$Fits" "$Validation" "$Revision"
+```
+
+The study's private `reserved_e1` directory contains plan and batch records, `decoded.json`, `controls_blind/all/done.json`, `grade/summary.json`, `graded.json`, `primary.json`, `controls_grade/all/done.json` and `harvest_sensitivity.json`. Verify all receipts together before releasing aggregate tables. The independent [eight-image replay](../scripts/rehearse_paired_controls.py) reuses development outputs only.
