@@ -1,0 +1,5 @@
+arm,method,n,vertices,frames,static,rest_um,min_angle_mdeg,start_gap_um,start_intersection,start_inside,closed_gap_um,closed_intersection,closed_inside,final_gap_um,final_intersection,final_inside
+parent,parent,1,1250,240,1,6114,28054,164500,0,0,3122,123,0,541,8,0
+parent,edit,1,1250,240,1,2717,27944,164255,0,0,2831,103,0,431,23,0
+edit,edit,1,1244,240,1,2717,28054,164255,0,0,3303,59,0,532,0,0
+edit,parent,1,1244,240,1,6114,28054,164500,0,0,3115,76,0,570,20,0

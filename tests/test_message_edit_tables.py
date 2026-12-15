@@ -85,3 +85,34 @@ def test_independent_selection_and_reference_effects():
                 <= r[m + "_same"]
                 <= r["selected"] - r[m + "_failed"]
             )
+
+
+def test_edit_export_and_crossed_native_meshes():
+    native = index("bundles_trace_edit_scores", "method")
+    crossed = index("bundles_transport_edit_scores", "arm", "method")
+    assert len(native) == 3 and len(crossed) == 4
+    for (arm,), r in native.items():
+        assert r["simulation"] == r["dxf_ok"] == r["rest_ok"] == 1
+        assert r["frames"] == 240 and r["correct"] == r["complete"] == 1
+        assert (
+            (r["curve_um"] <= 3000)
+            == (r["dxf_um"] <= 3000)
+            == (r["rest_um"] <= 3000)
+            == (arm == "edit")
+        )
+    for (source, shape), r in crossed.items():
+        assert r["vertices"] == native[source,]["vertices"]
+        assert r["frames"] == 240 and r["min_angle_mdeg"] > 0
+        assert (r["rest_um"] <= 3000) == (shape == "edit")
+        if source == shape:
+            assert all(
+                r[k] == native[source,][k]
+                for k in r
+                if k not in ("arm", "min_angle_mdeg")
+            )
+    changes = [
+        crossed[k, "edit"]["final_intersection"]
+        - crossed[k, "parent"]["final_intersection"]
+        for k in ("parent", "edit")
+    ]
+    assert changes[0] > 0 > changes[1]

@@ -1,0 +1,4 @@
+method,n,complete,correct,curve_um,dxf_um,dxf_issues,dxf_warnings,dxf_ok,rest_um,rest_issues,rest_warnings,rest_ok,simulation,static,frames,vertices,start_intersection,start_gap_um,start_inside,closed_intersection,closed_gap_um,closed_inside,final_intersection,final_gap_um,final_inside,drop_um
+parent,1,1,1,6092,6095,0,0,1,6114,0,0,1,1,1,240,1250,0,164500,0,123,3122,0,8,541,0,197110
+repeat,1,1,1,6092,6095,0,0,1,6114,0,0,1,1,1,240,1250,0,164500,0,123,3122,0,8,541,0,197110
+edit,1,1,1,2695,2696,0,0,1,2717,0,0,1,1,1,240,1244,0,164255,0,59,3303,0,0,532,0,188964
