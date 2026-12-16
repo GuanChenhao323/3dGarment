@@ -1,0 +1,5 @@
+arm,n,valid,generation_rejected,relation_rejected,solver_failed,complete,over,matched,verified,exact_verified,t1_fail,strict,t2,iou_ppm,f1_ppm,fixed,harmed,requests,draft_bad,final_bad,draft_pass,self_pass,full_kind,full_side,full_rule,joint,hits,gather_hits
+aa,49,49,0,0,0,14,117,981,9,3,13,10,15,712329,718204,7,0,1446,27,7,43,47,5,5,5,4,819,22
+ab,49,49,0,0,0,14,125,992,9,3,13,10,16,712586,725406,5,0,1446,25,7,43,47,5,5,5,4,822,23
+ba,49,49,0,0,0,13,130,982,7,0,14,8,15,709544,714554,7,0,1446,28,7,43,47,6,6,5,4,809,23
+bb,49,49,0,0,0,13,127,977,7,0,14,8,16,710334,723532,5,0,1446,26,7,43,47,6,6,5,4,804,23
