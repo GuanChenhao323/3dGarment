@@ -1471,3 +1471,13 @@ We [minimized expected shortening](../docs/shortening-results.md) under the pred
 ### Supplying the missing instructions
 
 On the 181 complete Prior assignments we [intervened on the generated program](../docs/supplied-results.md). Supplying the correct ratios on correctly directed gathers increases verification from 109 to 144. Giving only gather presence and side, with 1.10 on a missed gather, yields 118. Providing both gives 163. All 3,091 fixed joins then pass, but eight designs lose coverage on rematching and ten fail the cut check. The diagnostic uses reference declarations. Only four unseen targets enter the 181, which limits what this experiment can say about style coverage.
+
+### Do the improvements survive rematching?
+
+In the [matched comparison](../docs/simultaneous-results.md#whole-garment-outcomes-after-rematching), both Separate decoders verify 111 of 500 designs. Joint closure gains two and loses two (95% paired bootstrap interval for the difference −0.8 to +0.8 percentage points). Complete assignments fall from 183 to 178. On the 111 unseen targets both decoders verify the same four designs and only one has the exact target graph.
+
+Within joint closure, Separate improves verification over Equal from 95 to 111 while reducing T2 successes from 245 to 180. Incomplete assignments account for 147 T2 successes for Equal and 67 for Separate. The matched comparison of declaration and measurement supervision yields 110 versus 108 verifications, with a paired interval of −0.4 to +1.2 percentage points. These reused development images provide no clear evidence for a supervision advantage. We retain the two-pass baseline.
+
+![Supplied instructions on complete assignments](supplied.svg)
+
+An [additional rigid motion](../docs/rigid-link-results.md) rotates three adjacent boundary curves as a closed linkage. It removes 27 of 63 cut failures on autonomous joint Separate drawings, preserving every pinned seam decision. Verification rises by only one to 112. On the selected 181 drawings with privileged instructions it removes six of ten cut failures and raises verification to 169. Correspondence and intent still limit the autonomous pipeline.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="title">
+<title id="title">Independent outcomes after supplying gather roles and ratios on 181 selected designs</title>
+<rect width="920" height="390" fill="#fbfaf7"/>
+<g font-family="Arial, sans-serif" fill="#142f40">
+<text x="30" y="38" font-size="23" font-weight="bold">How many garments pass after rematching?</text>
+<text x="30" y="65" font-size="16">181 development images with complete initial matching · Privileged diagnostic</text>
+<text x="30" y="116" font-size="16">Prediction</text>
+<rect x="172.0" y="95" width="425.1" height="30" fill="#17695e"/>
+<text x="384.5" y="116" font-size="16" fill="white" text-anchor="middle">109</text>
+<rect x="597.1" y="95" width="27.3" height="30" fill="#817693"/>
+<text x="610.7" y="116" font-size="16" fill="white" text-anchor="middle">7</text>
+<rect x="624.4" y="95" width="249.6" height="30" fill="#d99430"/>
+<text x="749.2" y="116" font-size="16" fill="#1a2733" text-anchor="middle">64</text>
+<rect x="874.0" y="95" width="3.9" height="30" fill="#a64438"/>
+<text x="30" y="161" font-size="16">Supply role</text>
+<rect x="172.0" y="140" width="460.2" height="30" fill="#17695e"/>
+<text x="402.1" y="161" font-size="16" fill="white" text-anchor="middle">118</text>
+<rect x="632.2" y="140" width="27.3" height="30" fill="#817693"/>
+<text x="645.9" y="161" font-size="16" fill="white" text-anchor="middle">7</text>
+<rect x="659.5" y="140" width="206.7" height="30" fill="#d99430"/>
+<text x="762.9" y="161" font-size="16" fill="#1a2733" text-anchor="middle">53</text>
+<rect x="866.2" y="140" width="11.7" height="30" fill="#a64438"/>
+<text x="30" y="206" font-size="16">Supply amount</text>
+<rect x="172.0" y="185" width="561.6" height="30" fill="#17695e"/>
+<text x="452.8" y="206" font-size="16" fill="white" text-anchor="middle">144</text>
+<rect x="733.6" y="185" width="31.2" height="30" fill="#817693"/>
+<text x="749.2" y="206" font-size="16" fill="white" text-anchor="middle">8</text>
+<rect x="764.8" y="185" width="85.8" height="30" fill="#d99430"/>
+<text x="807.7" y="206" font-size="16" fill="#1a2733" text-anchor="middle">22</text>
+<rect x="850.6" y="185" width="27.3" height="30" fill="#a64438"/>
+<text x="864.2" y="206" font-size="16" fill="white" text-anchor="middle">7</text>
+<text x="30" y="251" font-size="16">Supply both</text>
+<rect x="172.0" y="230" width="635.7" height="30" fill="#17695e"/>
+<text x="489.8" y="251" font-size="16" fill="white" text-anchor="middle">163</text>
+<rect x="807.7" y="230" width="31.2" height="30" fill="#817693"/>
+<text x="823.3" y="251" font-size="16" fill="white" text-anchor="middle">8</text>
+<rect x="838.9" y="230" width="39.0" height="30" fill="#a64438"/>
+<text x="858.4" y="251" font-size="16" fill="white" text-anchor="middle">10</text>
+<rect x="30" y="291" width="14" height="14" fill="#17695e"/>
+<text x="51" y="304" font-size="16">Verified</text>
+<rect x="246" y="291" width="14" height="14" fill="#817693"/>
+<text x="267" y="304" font-size="16">Incomplete</text>
+<rect x="462" y="291" width="14" height="14" fill="#d99430"/>
+<text x="483" y="304" font-size="16">Seam error</text>
+<rect x="678" y="291" width="14" height="14" fill="#a64438"/>
+<text x="699" y="304" font-size="16">Cut failure</text>
+<text x="30" y="345" font-size="15">Role supplies gather presence and donor. Amount supplies the ratio only on correct donors.</text>
+<text x="30" y="369" font-size="15">Each failure is counted once. The two narrow red bars represent 1 and 3 cut failures.</text>
+</g></svg>

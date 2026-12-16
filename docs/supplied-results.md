@@ -15,6 +15,10 @@ All figures use 181 designs. T2 alone can pass incomplete or uncuttable drawings
 
 Both satisfies all 3,091 original matches, but fresh matching leaves eight designs incomplete. Ten more fail the cut check. Mean per-design maximum vertex motion relative to Free increases from 18.61 to 23.97 mm. This includes initial construction, which precedes the final 10 mm projection. Reference instructions alone cannot restore every garment even on these selected complete designs. A reference assignment can itself be wrong.
 
+![First failed check on the selected designs](../paper/supplied.svg)
+
+An additional [local rigid motion](rigid-link-results.md) corrects six of the ten cut failures on the privileged drawings. Its independent effect on autonomous verification is just one gain across 500 inputs.
+
 ## Reproduction
 
 Use the same private inputs as [simultaneous closure](simultaneous-results.md). The [script](../scripts/supply_simultaneous.py) stores per-design decisions, traces and checksums. [Scores](../reports/supplied_scores.csv) include all first failure reasons. The fixed and harmed columns in this table refer to the final solver relative to its own initial drawing. Use the paired table above for comparisons across arms.

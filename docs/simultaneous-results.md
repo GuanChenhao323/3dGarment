@@ -85,4 +85,27 @@ python -B scripts/plot_simultaneous.py
 python -B -m pytest -q -p no:cacheprovider tests/test_simultaneous*.py tests/test_seam_scale_conflicts.py
 ```
 
-The independent grading code matches each drawing again, checks T2, cutting and re-matching stability. The summary checks its own per-design counts against the fixed-address audit and bootstraps 10,000 samples of complete designs with seed 1212. The fixed-address findings above leave this primary comparison open.
+The independent grading code matches each drawing again, checks T2, cutting and rematching stability. The summary checks its own per-design counts against the fixed-address audit and bootstraps 10,000 samples of whole designs with seed 1212, including every rejection and incomplete match.
+
+## Whole-garment outcomes after rematching
+
+In the prespecified comparison, simultaneous closure with Separate verifies **111 of 500**, the same count as two-pass Separate. It gains two designs and loses two. The paired difference is 0.0 percentage points (95% bootstrap interval −0.8 to +0.8). The matching changes are larger. Three new designs have a complete assignment and eight lose it. The number passing their own final instructions rises from 469 to 485 without a net gain in verification. We retain the two-pass baseline for the primary development comparison.
+
+| Closure | Readout | Complete | T2 | T2 and complete | Cut failures | Verified | Exact and verified | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Two-pass | Equal | 183 | 242 | 95 | 74 | 92 | 56 | .6885 | .7134 |
+| Joint | Equal | 177 | 245 | 98 | 71 | 95 | 58 | .6892 | .7031 |
+| Two-pass | Separate | 183 | 179 | 113 | 67 | 111 | 78 | .7012 | .7127 |
+| Joint | Separate | 178 | 180 | 113 | 63 | 111 | 77 | .7005 | .7154 |
+| Two-pass | Coupled | 181 | 177 | 111 | 66 | 110 | 77 | .7009 | .7128 |
+| Joint | Coupled | 178 | 178 | 111 | 60 | 110 | 76 | .7003 | .7123 |
+| Two-pass | Measured | 180 | 171 | 107 | 64 | 106 | 73 | .7023 | .7123 |
+| Joint | Measured | 176 | 172 | 109 | 61 | 108 | 74 | .7020 | .7107 |
+
+All methods have 485 valid drawings, 15 generation rejections and zero subsequent solver or relation rejections. IoU and F1 include zero for rejected images. The exact column also requires the target contour graph. Under Separate, joint closure decreases IoU by .000754 (interval −.001550 to −.000003) and increases stitch F1 by .002744 (−.003743 to +.009231). The small IoU change, larger movement and lack of verification gains limit the case for changing decoders.
+
+Two other comparisons ask different questions. Keeping joint closure fixed, Separate verifies 16 more designs than Equal (23 gains, seven losses, +3.2 percentage points, interval +1.0 to +5.4). Yet T2 falls by 65 (34 gains, 99 losses). Of 245 Equal T2 successes, 147 lack complete matching. For Separate 67 of 180 lack it. T2 alone can reward agreement on a subset. The matched Coupled versus Measured readouts differ by just two verifications (three gains, one loss, +0.4 points, interval −0.4 to +1.2). This does not establish a benefit from declaration supervision.
+
+On 111 unseen targets both Separate decoders verify exactly the same four designs, only one with the correct graph. Joint Equal verifies five. Strong self-compliance has not restored coverage. See [all scores](../reports/simultaneous_scores.csv) and [paired changes](../reports/simultaneous_pairs.csv). These are unadjusted development intervals. No reserved evaluation or claim of superiority to lookup follows.
+
+We also tested [posterior amount decisions](shortening-results.md), [supplied gather roles and ratios](supplied-results.md) and [rigid repairs for cutting](rigid-link-results.md). The [independent archive check](../scripts/verify_closure_arms.py) replays the shared indices and checks that none of these follow-ups changes the original scores.
