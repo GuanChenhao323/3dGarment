@@ -1565,3 +1565,7 @@ Among the 115 verified Joint drawings, all 55 that fell short of joint success h
 ![Joint success by training signal and paired changes by seam type](joint_ease.svg)
 
 Each bar in A counts complete designs out of 500. The pale background ends at the 115 verified designs. Panel B groups the changes by the reference types of the recovered or missed instructions. The comparison holds all gather predictions fixed. See the [data and decision rule](../docs/joint-ease-results.md).
+
+### Checking a proposed size change before repair
+
+We [resized one panel at a time](../docs/panel-edit-screen-results.md) on the 115 verified parents. The edit kept each stitch address fixed and changed one dimension by up to 5% within 10 mm per vertex. Of 2,432 changes, 555 preserved the independent reference constraints. The original program approved 513 of those and no invalid changes. Predicting allowances raised the number of correct approvals to 544 but introduced 19 false approvals. Seven chose the wrong side, seven permitted too much ease, and five relaxed an equality. The difference in mean error per parent was −0.42 percentage points (95% interval over 55 signed graphs −1.52 to +0.43). Instruction recovery alone does not establish an advantage for deciding which edits to accept.
