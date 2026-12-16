@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Working manuscript, 15 December 2026. The results below use development images. The reserved 2,000-design paired experiment is pending.*
+*Working manuscript, 16 December 2026. The results below use development images and exploratory external views. The reserved 2,000-design paired experiment is pending.*
 
 ## Development findings
 
@@ -1445,3 +1445,11 @@ On 388 development images, relinearizing the emitted requests up to six times wi
 In a [privileged count intervention](../docs/jacket-counts.md), we supplied the correct panel and stitch counts to both frozen generators on 16 external sleeveless jackets. Mean panel IoU rose from .404 to .622 for Geometry and from .359 to .609 for Program. Neither recovered all four reference joins on any jacket. Geometry recovered the panel adjacency with multiplicities on all 16. Program did so on five.
 
 The back requires four distinct sewn edges separated by four unsewn spans. A representation that attaches a seam to an entire edge must allocate at least eight edges to this panel. None of the 32 generated drawings had enough edges on one panel, even after allowing arbitrary reassignment. Combining consecutive unsewn edges into one span leaves this obstruction intact. A planar merge and opening operation on 101 training designs produced 191 drawings with the required cyclic arrangement. Learning pair scores on these drawings improved over the same classifier trained on their sources, but did not consistently outperform the generators' own predictions. The experiment concerns one layout and supplies no independent evidence about ease or gathering.
+
+### Where the missing boundary segments belong
+
+We [tested two additional vertices](../docs/curve-span-results.md) on the widest generated panel, preserving the curve exactly. With the cyclic layout supplied from training edits, all 32 drawings can express the requested gap structure. Under the original edge metric, learned placement recovers nine of 64 reference joins for Geometry and five for Program. Uniform placement recovers nine and seven. None of the 64 learned cuts adds a previously uncovered reference endpoint within 10 mm.
+
+![Boundary subdivision, structural recovery and geometric seam agreement](curve_spans.svg)
+
+We next relaxed the number and positions of cuts. Each of a reference join's four endpoints could use any location on its assigned generated contour. With centroid alignment, even the best panel permutation and independent square symmetries allow zero joins at a 20 mm endpoint radius for both models. An independent nearest-neighbor calculation reproduced this result. Giving the diagnostic the reference width and height of every panel raises the counts to four and five joins. These findings concern a single retrospectively selected family with correct counts supplied. They reveal a geometric limitation of these generated drawings and cannot test construction intent, for which this dataset has no independent labels.

@@ -1,0 +1,13 @@
+support,method,radius,n,joins,drawings,identity,best,any_hit,complete,candidates
+all,native,10,16,64,191,64,0,0,0,0
+all,native,20,16,64,191,64,0,0,0,0
+all,native,50,16,64,191,64,12,6,0,23
+all,symmetric,10,16,64,191,64,0,0,0,0
+all,symmetric,20,16,64,191,64,0,0,0,0
+all,symmetric,50,16,64,191,64,13,6,0,53
+all,area,10,16,64,191,64,0,0,0,0
+all,area,20,16,64,191,64,0,0,0,0
+all,area,50,16,64,191,64,27,12,1,125
+all,box,10,16,64,191,64,2,1,0,1
+all,box,20,16,64,191,64,4,2,0,17
+all,box,50,16,64,191,64,36,14,4,215

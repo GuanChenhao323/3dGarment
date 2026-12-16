@@ -1,0 +1,15 @@
+support,method,n,joins,matched,available,tight,complete,cut,gaps,drift_nm,added,near_5,near_10,near_20
+all,geometry_raw,16,64,3,43,0,0,16,0,0,0,0,0,0
+all,geometry_edited,16,64,8,43,0,0,16,0,0,0,0,0,0
+all,geometry_uniform,16,64,9,64,0,0,16,16,1,32,0,0,0
+all,geometry_longest,16,64,8,64,0,0,16,16,0,32,0,0,0
+all,geometry_midpoint,16,64,1,64,0,0,16,16,1,32,1,1,1
+all,geometry_adaptive,16,64,9,64,0,0,16,16,1,32,0,0,0
+all,geometry_length,16,64,3,64,0,0,16,16,1,32,0,0,0
+all,program_raw,16,64,9,43,0,0,16,0,0,0,0,0,0
+all,program_edited,16,64,8,43,0,0,16,0,0,0,0,0,0
+all,program_uniform,16,64,7,62,0,0,15,16,1,32,0,0,0
+all,program_longest,16,64,4,62,0,0,16,16,1,32,0,0,0
+all,program_midpoint,16,64,1,62,0,0,16,16,1,32,0,0,0
+all,program_adaptive,16,64,5,62,0,0,16,16,1,32,0,0,0
+all,program_length,16,64,6,62,0,0,16,16,1,32,0,0,0
