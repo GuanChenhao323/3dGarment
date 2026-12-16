@@ -1467,3 +1467,7 @@ Across 8,983 fixed reference matches, final violations decrease from 978 to 977.
 We [minimized expected shortening](../docs/shortening-results.md) under the predicted distribution over 129 gather amounts. Keeping every predicted donor and pair fixed, this decision reduces conflicts over 10% from 862 to 845 but increases final errors from 977 to 1,097. Of 163 new violations, 117 concern the 1.10 ratio at the boundary. All 117 already have implied receiver length errors between 3 and 6 mm before closure. Two 3 mm tolerance bands can overlap while the center selected by the decoder lies outside the reference band. We retain the median.
 
 ![Tolerance overlap versus actual placement](shortening.svg)
+
+### Supplying the missing instructions
+
+On the 181 complete Prior assignments we [intervened on the generated program](../docs/supplied-results.md). Supplying the correct ratios on correctly directed gathers increases verification from 109 to 144. Giving only gather presence and side, with 1.10 on a missed gather, yields 118. Providing both gives 163. All 3,091 fixed joins then pass, but eight designs lose coverage on rematching and ten fail the cut check. The diagnostic uses reference declarations. Only four unseen targets enter the 181, which limits what this experiment can say about style coverage.
