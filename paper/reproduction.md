@@ -1882,3 +1882,25 @@ For the complete reduction comparison use `python scripts/summarize_published_ga
 ## Generated plans and paired controls
 
 [Check the archived plan comparisons](../docs/check-plan-evidence.md) to reconstruct the paired tables on the server. The [gather control](../docs/gather-attribution-results.md) and [panel exchange diagnostic](../docs/panel-swap-results.md) use different planners. Run `python -B -m pytest -q -p no:cacheprovider tests/test_plan_evidence_tables.py tests/test_panel_swap_tables.py tests/test_outline_tables.py` to check the public aggregates without any private data.
+
+## Incidence-compatible curve training
+
+See the [loss derivation](incidence_loss.md), [frozen comparison](../docs/curve-assignment-training.md) and [centroid diagnostic](../docs/centroid-control.md). Start from the private root of the [plan study](../docs/check-plan-evidence.md) with the previous outlines, verification and panel swap archives in place. Set `receiver` and `vectors` to the parent directories containing both the original small and full fits. The new trainers read the cached train split only. The command below assumes fresh study outputs for these new stages.
+
+```bash
+set -euo pipefail
+umask 077
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH="scripts:."
+inputs=("$features" "$data" "$serial" "$plain" "$relations" "$receiver" "$vectors" "$root")
+nice -n18 "$py" -B -m pytest -q -p no:cacheprovider tests/test_curve_assignment_loss.py tests/test_incidence_assignment.py tests/test_centroid_probe.py
+nice -n18 "$py" -B scripts/rehearse_curve_assignment.py "$paired" "$refs" "$root"
+nice -n18 "$py" -B scripts/train_curve_assignment.py "${inputs[@]}" --first
+nice -n18 "$py" -B scripts/train_curve_assignment.py "${inputs[@]}"
+nice -n18 bash scripts/run_curve_assignment.sh "$py" "${inputs[@]}" "$paired" "$refs"
+nice -n18 "$py" -B scripts/centroid_probe.py "${inputs[@]}" --first
+nice -n18 "$py" -B scripts/centroid_probe.py "${inputs[@]}"
+```
+
+The post-fit driver does not launch training. It accepts a running training PID as an optional last argument to wait for the final fit. It runs drawing and grading in pilot and full stages, in that order. The separate `curves` option of `check_plan_evidence.py` reconstructs the new tables. The older `all` option covers the original three stages. The rehearsal uses the original Individual and Relative outputs in memory to check scoring and table consistency only. Never treat those numbers as Shape or Graph results.
+
+The first single-precision run under `curve_assignment` stopped at a numerical check. The current fit uses `curve_assignment_v2`. Keep the old private protocol if reproducing the failure with `scripts/replay_curve_precision.py "${inputs[@]}"`. Only the corrected full fit enters development generation. Training checkpoints, solver steps, correspondence traces and batch records remain on the research server.
