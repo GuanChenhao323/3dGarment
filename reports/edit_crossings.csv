@@ -1,0 +1,6 @@
+method,tested,crossed,roots,raw,simplified,mesh_failed,both_spacings,hit_crossed,full_crossed
+repeat,112,1,2,2,0,1,1,0,0
+stored,111,1,2,2,0,1,1,0,0
+read,111,1,2,2,0,1,1,0,0
+visible,110,0,0,0,0,0,0,0,0
+default,107,1,2,2,0,1,1,0,0
