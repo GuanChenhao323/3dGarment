@@ -1928,3 +1928,14 @@ nice -n18 "$py" -B scripts/curve_decision.py "$root" --bounded
 ```
 
 Each command reconstructs the corresponding aggregates and checks the original evidence before applying the [original criteria](../docs/curve-assignment-training.md). The second applies the [center comparison](../docs/bounded-centers.md) separately. Each contrast gives method minus control. Divide summed per-design IoU and pairing F1 differences by 500 million for mean differences on the unit scale. The checks use integer sums before rounding the means. An eligible center and evidence for the assignment term are distinct decisions. These are development selection criteria and do not establish statistical significance or performance on reserved designs.
+
+### Editing from measured arc lengths
+
+Use the private `B`, `Pair` and `Ref` from the [message edit study](../docs/message-edits.md), including its original completed audit. Keep the same CPU environment. The [measurement protocol](../docs/edit-readback.md) uses ranks 113–500. The first command replays the original interventions and computes new controls on eight inputs. The driver then executes the full blind stage, verifies the pilot and only then reads the references for grading. A final check rebuilds the commands and the reported aggregates.
+
+```bash
+nice -n19 "$py" -B scripts/draw_edit_readback.py "$B" --first
+nice -n19 bash scripts/run_edit_readback.sh "$py" "$Pair" "$Ref" "$B"
+```
+
+The driver can wait for the bounded-center drawing job by taking its driver PID and drawing directory as two final arguments. After publication rerun `scripts/check_edit_readback.py "$B" --published` with the same interpreter to compare the three public tables against the private results. The coverage rows use all inputs for target success and only stable targets for collateral harm. Use counts for cutting and failure totals across all eligible edits.
