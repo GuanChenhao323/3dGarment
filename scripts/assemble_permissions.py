@@ -28,7 +28,7 @@ def task(p, body, cfg, out, source, first, published):
     if not dest.exists():
         if published:
             raise ValueError("Missing run")
-        out.mkdir(exist_ok=True)
+        out.mkdir(exist_ok=True, parents=True)
         r = {"source": source, "dxf_pass": 1, "edit_pass": 1}
         try:
             r["xpbd"] = assemble(p, body, cfg, 25.0, archive)
@@ -77,7 +77,7 @@ def run(root, first, published):
         time_cap_s=300.0,
     )
     body = procedural_body()
-    out = root / "assembly_permissions"
+    out = root / "assembly_permissions_240"
     out.mkdir(exist_ok=True)
     protocol = out / "protocol.json"
     meta = {
