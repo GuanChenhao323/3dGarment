@@ -9,10 +9,13 @@ def corner(key, requests, tol=3.0):
     """Greatest feasible length pair or None for common rays of unbounded size."""
     if not requests or tol < 0:
         raise ValueError("Expected nonempty programs and nonnegative tolerance")
+    if len(key) != 2 or key[0] == key[1]:
+        raise ValueError("Expected distinct seam operands")
+    canonical = tuple(sorted(key))
     lower = []
     upper = []
     for op in requests:
-        for a, b in rows(op, key):
+        for a, b in rows(op, canonical):
             if not a * b < 0:
                 raise ValueError("Both edges must contribute with opposite signs")
             # a*x + b*y <= tol
@@ -29,7 +32,7 @@ def corner(key, requests, tol=3.0):
         or any(m * xmax + b > ymax + 1e-6 * max(1, ymax) for m, b in lower)
     ):
         raise ValueError("Inconsistent seam halfspaces")
-    return xmax, ymax
+    return (xmax, ymax) if tuple(key) == canonical else (ymax, xmax)
 
 
 def loss(key, requests, lengths, tol=3.0):
