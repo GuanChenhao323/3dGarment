@@ -1,0 +1,13 @@
+# Screening panel size changes before repair
+
+## Fixed development protocol
+
+Use the same 500 Joint/Free/Separate drawings and already sealed predictions as the [instruction study](joint-ease-results.md). This checks whether a stored program helps decide which proposed changes need correction. It is a conditional editing test on generated patterns. Use the 115 independently verified parents to establish a passing starting state. Count the remaining 385 as unavailable in the 500-input yield. No model gets the verification result or reference operations as a feature.
+
+For each panel incident to a stitch, edit one panel at a time. Scale local x and y vertex coordinates separately about the midpoint of their extrema by +5% and −5%, shrinking the step if needed to stay within 10 mm of each vertex. Keep edge parameters and sync geometry. Test all four changes with no projection, reranking or target selection. Retain cutting failures and count them as blocked by every policy. Keep the inherited seam addresses throughout. This tests local editing at a known correspondence on the same generated pattern. It does not test reidentification, resized fit or the ability to fix a blocked request.
+
+For each candidate independently check all seam residuals at 3 mm using the reference declarations transferred at the original verified addresses. A useful approval passes this check and the cutter. A false approval fails either. A missed opportunity is a rejected passing edit. The eight stored program policies use their own operations and the same cutoff. Proportional preserves the measured ratio at each parent stitch with the longer side as donor. Also include always reject and accept if cuttable. Compute all policy decisions without reference operations before grading them.
+
+For each design report the fractions of proposals with false approvals, missed opportunities and either error. Weight each parent equally. Count raw edit totals separately. Contrast Interval with Separate, Proportional, Ease count, Categorical and Lookup. Use 10,000 paired bootstrap draws over designs and over exact signed reference graphs. Require fewer errors with both upper 95% endpoints below zero and no increase in mean false approvals against Separate, Proportional and Ease count to advance Interval as the edit screen. Report any tradeoff even when the gate fails. A pass cannot establish better garment generation, editing on unmatched drawings or a safety guarantee.
+
+Run ranks 1–8 and 113–120 as a pilot before scoring all 500. Retain design rows only on the server. Export aggregate statistics only.
