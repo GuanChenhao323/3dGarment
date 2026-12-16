@@ -1,0 +1,11 @@
+control,direction,n,plain,ease,both,self
+measured,gain,36,32,4,0,0
+measured,loss,0,0,0,0,0
+histogram,gain,29,21,6,2,0
+histogram,loss,3,2,1,0,0
+ease_count,gain,30,22,6,2,0
+ease_count,loss,3,2,1,0,0
+lookup,gain,6,1,5,0,0
+lookup,loss,0,0,0,0,0
+separate,gain,33,0,33,0,0
+separate,loss,2,2,0,0,0

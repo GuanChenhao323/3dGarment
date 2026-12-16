@@ -1,0 +1,4 @@
+scope,best,n,groups,largest,program,measured,gap,positive,negative,top_gain,worst_leave_one_gap,low_ppm,high_ppm
+design,histogram,500,500,1,91,65,26,29,3,1,25,30000,74000
+exact,histogram,500,325,23,91,65,26,20,2,4,22,25490,81762
+runs,histogram,500,267,37,91,65,26,16,2,6,20,21413,91295

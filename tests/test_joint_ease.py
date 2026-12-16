@@ -51,3 +51,35 @@ def test_protected_gathers_and_fixed_outcomes():
         a, b = [scores[r["support"], r[k]][r["metric"]] for k in ("method", "control")]
         assert r["n"] == r["higher"] + r["lower"] + r["tied"] == n
         assert d == a - b and r["ppm"] == round(1e6 * d / n)
+
+
+def test_transition_types_and_worst_graph_removal():
+    results = {
+        r["method"]: r["joint"]
+        for r in read("joint_ease_scores")
+        if r["support"] == "all"
+    }
+    pairs = {
+        r["control"]: r
+        for r in read("joint_ease_pairs")
+        if r["support"] == "all"
+        and r["method"] == "interval"
+        and r["metric"] == "joint"
+    }
+    for r in read("joint_ease_drivers"):
+        field = "higher" if r["direction"] == "gain" else "lower"
+        assert (
+            r["n"]
+            == sum(r[k] for k in ("plain", "ease", "both", "self"))
+            == pairs[r["control"]][field]
+        )
+    for r in read("joint_ease_cluster"):
+        gap = results["interval"] - results[r["control"]]
+        assert r["leave_min"] == gap - r["max_gain"]
+        assert r["leave_max"] == gap - r["min_gain"]
+        assert r["delta_ppm"] == gap * 2000
+    controls = ("histogram", "measured", "ease_count")
+    for r in read("joint_ease_strongest"):
+        assert r["best"] == max(controls, key=results.get)
+        assert r["gap"] == results["interval"] - max(results[k] for k in controls)
+        assert r["worst_leave_one_gap"] <= r["gap"] - r["top_gain"]
