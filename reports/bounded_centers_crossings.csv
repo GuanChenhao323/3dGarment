@@ -1,0 +1,6 @@
+method,n,screened,verified,joint,crossed,intersections,flattened,simplified,present_before,verified_crossed,joint_crossed
+free,500,420,115,60,6,7,7,0,6,0,0
+shape,500,418,117,60,5,6,6,0,5,0,0
+graph,500,415,117,61,4,6,6,0,4,0,0
+bounded_shape,500,425,118,59,1,1,1,0,1,0,0
+bounded_graph,500,419,118,60,3,3,2,0,3,0,0
