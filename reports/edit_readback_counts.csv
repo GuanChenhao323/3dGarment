@@ -1,0 +1,16 @@
+support,method,n,eligible,floor,absent,invalid,rejected,unmatched,wrong_type,wrong_side,changed_parent,stable,failed,cut_fail
+all,repeat,388,276,8,112,0,0,92,23,10,17,134,0,64
+all,stored,388,276,8,112,0,0,92,23,10,17,134,0,64
+all,read,388,276,8,112,0,0,92,23,10,17,134,0,64
+all,visible,388,276,8,112,0,0,92,23,10,17,134,0,67
+all,default,388,276,8,112,0,0,92,23,10,17,134,0,65
+unseen,repeat,76,71,4,5,0,0,32,5,2,8,24,0,26
+unseen,stored,76,71,4,5,0,0,32,5,2,8,24,0,26
+unseen,read,76,71,4,5,0,0,32,5,2,8,24,0,26
+unseen,visible,76,71,4,5,0,0,32,5,2,8,24,0,27
+unseen,default,76,71,4,5,0,0,32,5,2,8,24,0,26
+new_graph,repeat,34,34,2,0,0,0,16,2,0,5,11,0,14
+new_graph,stored,34,34,2,0,0,0,16,2,0,5,11,0,14
+new_graph,read,34,34,2,0,0,0,16,2,0,5,11,0,14
+new_graph,visible,34,34,2,0,0,0,16,2,0,5,11,0,14
+new_graph,default,34,34,2,0,0,0,16,2,0,5,11,0,14
