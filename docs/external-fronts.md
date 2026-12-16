@@ -150,3 +150,7 @@ python -B scripts/decode_external_8b.py "$Study" "$Fits" "$Validation" "$Origina
 python -B -m pytest -q -p no:cacheprovider tests/test_external_pair.py tests/test_assignment_envelope.py tests/test_paired_endpoint.py
 bash scripts/run_external_8b.sh "$(command -v python)" "$Study" "$Fits" "$Validation" "$Original" "$Grade" "$External" "$(git rev-parse HEAD)"
 ```
+
+### December 16 execution order
+
+The shared GarmentCode volume became unavailable during the separate reserved study. Its original device was also absent. The external images remained readable. We therefore ran the external launcher independently using [the outage script](../scripts/run_external_during_outage.sh) at 57dacd65 with the same positional arguments as above and revision 04a93b95. This launch requires the interrupted state and the approved A800 on slot 1. Both external arms use that device. The script retains the original locks, six idle observations per arm, prompt audit, image hashes, adapters, projection and scoring code. For a fresh run use the standard launcher above. The [reserved recovery process](../scripts/resume_reserved_input.sh) checks for the original inputs and original GPU every five minutes before waiting for the external lock. No reserved outcomes inform the external comparison.
