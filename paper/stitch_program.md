@@ -1435,3 +1435,7 @@ Reference geometry sometimes contradicts its own declaration. Among fully matche
 Both adapters fail to recover complete stitch graphs on [112 external front views](../docs/external-fronts.md#external-8b-results). Of 112 outputs, Geometry rejects 24 and generates too few panels on 80. Program rejects 15 and generates too few on 95. Across 16 sleeveless jackets outside the pinned default upper-body decomposition, all accepted outputs have two panels and two joins. Each target requires three panels and four joins. A solver that preserves connectivity cannot restore the missing panel. This experiment challenges external coverage and provides no test of construction intent because the external patterns lack independent declarations.
 
 ![Panel allocation and external topology failure](external_8b.svg)
+
+### Independent checks after iterative projection
+
+On 388 development images, relinearizing the emitted requests up to six times with a fixed total path allowance increased satisfaction of the model's own instructions from 118 to 131. [Independent whole-design verification](../docs/free-seam-bounds.md#does-iteration-help-on-generated-requests) remained at the same 58 designs. Cutting failures rose from 31 to 50. The geometry-only adapter with a trained lookup gained two verified designs under iteration, with cutting failures rising from 25 to 50. The single-step solver remains our baseline.

@@ -133,3 +133,50 @@ def test_same_candidate_controls():
         == initial["native"]["generation_rejected"]
         - initial["fallback"]["generation_rejected"]
     )
+
+
+def test_free_refinement_controls_and_pairs():
+    old = table("draft_execution_scores")
+    new = table("free_refined_scores")
+    assert set(new) == {k for k in old if not k.endswith("_reader")}
+    for method, r in new.items():
+        assert (
+            sum(
+                r[f]
+                for f in (
+                    "ok",
+                    "generation_rejected",
+                    "relation_rejected",
+                    "solver_failed",
+                    "no_match",
+                )
+            )
+            == r["n"]
+            == 388
+        )
+        for field in (
+            "n_pred",
+            "n_gt",
+            "generation_rejected",
+            "complete",
+            "matched",
+            "full_rule",
+            "kind",
+            "side",
+            "correct",
+        ):
+            assert old[method][field] == r[field]
+    with (REPORTS / "free_refined_pairs.csv").open() as f:
+        pairs = list(csv.DictReader(f))
+    assert len(pairs) == len(new) * 8
+    for r in pairs:
+        key = r["method"]
+        assert r["control"] == "base_" + key
+        gain, loss = int(r["higher"]), int(r["lower"])
+        assert gain + loss + int(r["tied"]) == 388
+        field = r["metric"]
+        diff = new[key][field] - old[key][field]
+        if field.endswith("_ppm"):
+            assert abs(diff - int(r["ppm"])) <= 1
+        else:
+            assert diff == gain - loss

@@ -70,3 +70,27 @@ twice scripts/score_free_choice.py "$lookup" "$head"
 twice scripts/review_max_choice.py "$validation" "$draw" "$head"
 twice scripts/review_max_choice.py "$validation" "$draw" "$head" --lookup "$lookup"
 ```
+
+## Does iteration help on generated requests?
+
+The separate 388-image ablation reuses ranks 113–500 of the same development stream. We replay each model's own generated connectivity, the original independent initial mapping, and the exact same requests for both solvers. New positions were sealed before grading. Iteration permits up to six steps with a shared path limit, freezing arc endpoints and keeping the original local acceptance checks. We retain all generation and matching failures. The three panels of evidence below are T2, whole-design verification and a failed T1 cutting check. Each entry runs from single step to iteration. Lower is better for cutting failures.
+
+| Drawing and policy | T2 | Verified | Cutting failures |
+|---|---:|---:|---:|
+| Geometry, Equal | 72 → 79 | 47 → 50 | 43 → 66 |
+| Geometry, Procedure | 78 → 80 | 54 → 56 | 25 → 50 |
+| Geometry, Mixed | 77 → 80 | 55 → 57 | 26 → 44 |
+| Program, Equal | 72 → 77 | 45 → 46 | 39 → 64 |
+| Program, Procedure | 79 → 80 | 56 → 56 | 23 → 46 |
+| Program, Mixed | 79 → 80 | 56 → 56 | 24 → 43 |
+| Program, Emitted | 82 → 83 | 58 → 58 | 31 → 50 |
+
+For Program with Emitted, 13 additional drawings satisfy their own instructions. The independently verified set does not change. Mean panel IoU drops by .000466 (paired bootstrap interval −.000796 to −.000174). The bound on movement and protection of satisfied instructions do not guarantee cut validity. Keep the single-step baseline. [Original counts](../reports/draft_execution_scores.csv), [iterative counts](../reports/free_refined_scores.csv) and [paired changes](../reports/free_refined_pairs.csv) use the same units and outcomes.
+
+```bash
+twice scripts/reproject_free_drawings.py "$validation" "$draw" "$head"
+twice scripts/grade_free_refinement.py "$validation" "$refs" "$draw" "$lookup" "$head"
+for key in scores pairs; do
+  cmp "$head/refined_scores/all/$key.csv" "reports/free_refined_$key.csv"
+done
+```
