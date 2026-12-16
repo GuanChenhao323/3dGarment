@@ -1,0 +1,17 @@
+support,method,n,header,two,two_two,correct_panels,correct_both,under,over,scored,dead,truncated,invalid_complete,rejected_two,rejected_correct,scored_correct
+all,geometry,112,112,70,50,8,8,104,0,88,24,0,0,13,0,8
+all,program,112,112,104,73,2,2,110,0,97,15,0,0,14,0,2
+dress,geometry,16,16,9,6,0,0,16,0,12,4,0,0,2,0,0
+dress,program,16,16,15,12,0,0,16,0,14,2,0,0,2,0,0
+jacket_hood_sleeveless,geometry,16,16,15,15,0,0,16,0,16,0,0,0,0,0,0
+jacket_hood_sleeveless,program,16,16,16,9,0,0,16,0,11,5,0,0,5,0,0
+jacket_sleeveless,geometry,16,16,16,15,0,0,16,0,15,1,0,0,1,0,0
+jacket_sleeveless,program,16,16,16,14,0,0,16,0,14,2,0,0,2,0,0
+jumpsuit,geometry,16,16,10,1,0,0,16,0,6,10,0,0,7,0,0
+jumpsuit,program,16,16,15,7,0,0,16,0,15,1,0,0,1,0,0
+skirt_waistband,geometry,16,16,8,8,8,8,8,0,16,0,0,0,0,0,8
+skirt_waistband,program,16,16,14,14,2,2,14,0,16,0,0,0,0,0,2
+tee_hood,geometry,16,16,8,5,0,0,16,0,13,3,0,0,3,0,0
+tee_hood,program,16,16,15,11,0,0,16,0,13,3,0,0,3,0,0
+wb_jumpsuit_sleeveless,geometry,16,16,4,0,0,0,16,0,10,6,0,0,0,0,0
+wb_jumpsuit_sleeveless,program,16,16,13,6,0,0,16,0,14,2,0,0,1,0,0

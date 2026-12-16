@@ -172,7 +172,7 @@ The [paired analysis](../reports/external_8b_transfer_pairs.csv) puts the Progra
 
 The [panel audit](../reports/external_8b_panel_scores.csv) finds two panels on 28/474 and 28/468 accepted development drawings. This rises to 57/88 and 90/97 on external images. For the 16 three-panel sleeveless jackets, 15 Geometry and 14 Program outputs parse. Every one has two panels and two joins, against three and four in the source. Neither model matches any of the 64 source joins, even under favorable tie resolution. The source patterns pass the earlier representation round trip.
 
-The next experiment should intervene before the model closes the panel list. A supplied panel count would be a privileged diagnostic. A deployable alternative has to predict the count from the same image. Require both count recovery and actual pairing improvements. Keep the 112 examples exploratory after this diagnosis.
+The [prefix recognizer](../scripts/stitch_prefix.py) reads the panel and stitch counts before any panel coordinates. The next experiment should intervene at this header. A supplied panel count would be a privileged diagnostic. A deployable alternative has to predict the count from the same image. Require both count recovery and actual pairing improvements. Keep the 112 examples exploratory after this diagnosis.
 
 ```bash
 for flag in --first ""; do
@@ -181,4 +181,15 @@ done
 cmp "$External/counts/all/scores.csv" reports/external_8b_panel_scores.csv
 python -B -m pytest -q -p no:cacheprovider tests/test_external_8b_transfer.py
 python -B scripts/plot_external_8b.py
+```
+
+### Raw header audit
+
+The [raw count audit](../reports/external_8b_header_scores.csv) includes all 112 attempted generations in each arm, including failures. All produced the count header. Geometry requested only two panels 70 times and Program 104 times. Geometry undershot the required panel count on 104 inputs and Program on 110. Neither exceeded it. All 24 and 15 rejections respectively were decoder dead ends, with no token-cap truncations. No rejected output had both counts correct. On the 16 sleeveless jackets **both arms requested two panels in all 16 headers**. This rules out an explanation based solely on filtering incomplete drawings or reaching the token cap. The data do not establish why the count predictions differ across image sources.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/check_external_headers.py "$External" ${flag}
+done
+cmp "$External/headers/all/scores.csv" reports/external_8b_header_scores.csv
 ```

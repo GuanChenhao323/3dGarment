@@ -92,3 +92,27 @@ def test_panel_counts_account_for_failures():
             assert r["same_count"] == "0"
         if r["support"] == "jacket_sleeveless":
             assert r["two_two"] == r["valid"]
+
+
+def test_header_precedes_failures():
+    root = Path(__file__).resolve().parents[1] / "reports"
+    with (root / "external_8b_panel_scores.csv").open() as f:
+        valid = {(r["support"], r["method"]): r for r in csv.DictReader(f)}
+    with (root / "external_8b_header_scores.csv").open() as f:
+        data = list(csv.DictReader(f))
+    assert len(data) == 2 * (1 + len(FAMILIES))
+    for row in data:
+        v = valid[row["support"], row["method"]]
+        assert row["n"] == row["header"] == v["n"]
+        assert int(row["header"]) == sum(
+            int(row[k]) for k in ("correct_panels", "under", "over")
+        )
+        assert row["scored"] == v["valid"]
+        assert int(row["two"]) == int(v["two"]) + int(row["rejected_two"])
+        assert int(row["correct_both"]) == int(v["same_counts"]) + int(
+            row["rejected_correct"]
+        )
+        assert row["dead"] == v["rejected"]
+        assert row["truncated"] == row["invalid_complete"] == "0"
+        if row["support"] == "jacket_sleeveless":
+            assert row["two"] == row["n"]
