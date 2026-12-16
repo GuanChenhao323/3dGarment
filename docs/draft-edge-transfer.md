@@ -76,3 +76,28 @@ twice scripts/grade_draft_amounts.py "$validation" "$refs" "$lookup" "$head"
 twice scripts/solve_draft_amounts.py "$validation" "$generated" "$head"
 twice scripts/check_draft_execution.py "$validation" "$refs" "$generated" "$lookup" "$head"
 ```
+
+## After execution
+
+[Counts and mean fidelity](../reports/draft_execution_scores.csv) and [paired differences](../reports/draft_execution_pairs.csv) include all 388 development images. Verified requires complete correspondence, T2, valid cutting geometry, directed tolerances and stable rematching. Joint also requires correct instructions and satisfaction of the issued requests. Reader uses the same unknown-name fallback as Mixed.
+
+| Drawing and policy | T2 | Verified | Joint | Repaired / harmed seams | Panel IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Geometry, equality | 72 | 47 | 24 | 318 / 130 | .6778 | .6181 |
+| Geometry, Reader | 76 | 55 | 45 | 288 / 43 | .6794 | .6179 |
+| Geometry, Procedure | 78 | 54 | 45 | 194 / 52 | .6797 | .6168 |
+| Geometry, Mixed | 77 | 55 | 48 | 275 / 40 | .6794 | .6180 |
+| Program, original emission | 82 | 58 | 48 | 237 / 113 | .6682 | .5996 |
+| Program, Reader | 79 | 55 | 44 | 233 / 53 | .6689 | .5995 |
+| Program, Procedure | 79 | 56 | 43 | 212 / 50 | .6691 | .5979 |
+| Program, Mixed | 79 | 56 | 47 | 229 / 51 | .6689 | .5996 |
+
+On Geometry, Mixed gained two verified designs and lost one versus Procedure (+0.26 percentage points, 95% paired interval −0.52 to +1.29, exact p = 1). Its mean panel IoU decreased by .000279 and stitch F1 increased by .001159. Both paired intervals include zero. On Program, Mixed gained one verified design and lost three versus the original emission. We have no evidence of a whole-design advantage over the existing predictors.
+
+### Which improvements change the paper pattern?
+
+The [paired partition](../reports/draft_recovery_scores.csv) compares Mixed against the method named in each row. Gained and lost refer to full instruction recovery before execution. Every Geometry design with a fully recovered instruction set under either Mixed or Procedure had identical projected vertices across those two policies (51 shared successes and three Mixed gains). All three gains were already independently verified under Procedure. The two verification gains and one loss occurred among designs where **neither** recovered all instructions.
+
+Against Reader, Mixed gained seven full instruction sets on Geometry. Four of those had identical coordinates. Three changed coordinates, with no change in verification. Three of the seven became joint successes. These distinctions matter for edits because an inactive allowance can survive in a pattern without moving a vertex. They do not demonstrate edit success, which we [checked separately](activate-ease.md).
+
+Reproduce the partition after scoring with `twice scripts/audit_draft_recovery.py "$head"`.

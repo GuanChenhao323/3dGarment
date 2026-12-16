@@ -48,3 +48,24 @@ twice scripts/score_activated_ease.py "$validation" "$refs" "$lookup" "$head"
 twice scripts/trace_draft_ease.py "$validation" "$refs" "$lookup" "$head"
 twice scripts/trace_draft_ease.py "$validation" "$refs" "$lookup" "$head" --xpbd
 ```
+
+## Why did only four of sixteen edits reach the requested boundary?
+
+A [privileged diagnosis](../reports/draft_ease_limit_scores.csv) reuses the 16 parents outside tolerance. Each intervention is solved from the same parent. The first two cases by rank were replayed before the full diagnostic. These estimates use scoring information and cannot be offered as model results.
+
+| Information supplied to the solver | Target reached / 16 | Whole design / 16 |
+|---|---:|---:|
+| Original Mixed predictions | 4 | 1 |
+| Reference cap when type and side are correct | 8 | 2 |
+| Reference type, donor and cap at the edited seam | 11 | 4 |
+| Reference instructions at every matched seam | 11 | 7 |
+
+Correct amounts recovered four additional targets. Correcting the target role and side recovered three more. Even the correct target equation left five misses. Replacing all matched requests fixed one of these and lost one previously reached target. The last comparison also repaired 20 nontarget violations without adding any. The evidence implicates both prediction errors and the interaction of the edit with nearby constraints under this solver and motion budget. It does not prove geometric infeasibility.
+
+Run `twice scripts/diagnose_ease_limits.py "$validation" "$refs" "$lookup" "$head"` after edit scoring.
+
+## Assembly on three selected examples
+
+We ran the CPU Warp backend with the default cotton settings, 25 mm mesh spacing, generated or reference placement, a procedural body and a 240-frame cap. The mesh replay checked rest coordinates, faces, placement, panel membership and the last trajectory frame. Two of three selected addresses had no Mixed ease request. Only one edited trial could run. There were three parents, one edit and three references. None converged. All four generated trials and two references dropped more than one metre on average across vertices. Two parents, the edited trial and two references had nonadjacent triangle intersections at the final frame. The seven runs therefore provide no evidence of improved three-dimensional fit. The failed reference controls require an assembly investigation before interpreting differences between policies.
+
+[Assembly counts](../reports/draft_ease_xpbd_scores.csv) keep the three selected cases in each row. The displacement, strain and mean seam gap columns sum per-run statistics over simulated cases. The absent edits contribute no measurements.

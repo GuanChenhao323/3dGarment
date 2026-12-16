@@ -1,0 +1,4 @@
+support,method,n,present,simulated,converged,inside,end_collision,start_collision,large_drop,drop_um,strain95_ppm,seam_mean_um
+all,parent,3,3,3,0,0,2,1,3,34877102,92542,159
+all,mixed,3,1,1,0,0,1,1,1,9814104,87123,159
+all,reference,3,3,3,0,1,2,1,2,24936183,253585,571

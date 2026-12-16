@@ -1404,11 +1404,17 @@ The procedural address table still recovered 51 complete instruction sets. Befor
 
 We therefore [changed only numerical amounts](../docs/draft-edge-transfer.md#which-substitution-changed-the-outcome) on supported Geometry drawings. When the reader and table agree on type and donor side, we take the table's ease cap and any gather ratio at the 1.1 lower bound. We use the table for unsupported names in both the reader control and this variant. Complete instruction recovery reached 54 of 388, up seven against the reader and three against the table (paired p = .25 against the table). Replacing ease caps alone also reached 54. The mixed policy preserved 74 correct nonminimum gathers, compared with 62 after replacing all agreeing amounts. These development results concern numerical instructions before execution.
 
+After projection, [Mixed verified 55 of 388 Geometry outputs](../docs/draft-edge-transfer.md#after-execution), compared with 54 for the table. It gained two designs and lost one (95% paired difference interval −0.52 to +1.29 percentage points). Panel IoU decreased by .000279 and stitch F1 increased by .001159. On the three designs that gained full instruction recovery against the table, the final vertices were identical between policies. All three already verified with the table. The changes in verification came from other designs where both methods had incomplete instructions. On Program drawings the native emission verified 58 designs and Mixed verified 56.
+
 ### Editing an allowance that the current drawing need not use
 
 An ease cap can be wrong even when the current two curves pass. We [asked each policy to use the full allowance](../docs/activate-ease.md) on a common projected parent. Of 388 free Geometry outputs, 191 offered an ease target under at least one policy. Only 56 selected addresses matched an independently declared ease. Forty of these already met the reference upper boundary. Of the 16 requiring a change, the reader reached three, the mixed policy four and the training lookup five. Each edit had a fresh 10 mm vertex budget. The test uses the same initial correspondence and cannot establish performance under rematching.
 
 On the nine designs that gained full instruction recovery against either control, 39 applicable outputs passed DXF and mesh checks. Reading back the exported curves and sampling 25 mm rest meshes preserved the initial classification of matched seams at 3 mm, including existing violations. Gains in instruction recovery did not guarantee a usable edit.
+
+On the 16 targets outside tolerance, supplying the reference amount when the model already had the right role and side raised the reached count from four to eight. Supplying the entire target instruction raised it to eleven. This diagnostic separates missing numerical information from limits of execution under the current motion budget.
+
+We traced three selected designs through [CPU assembly](../docs/activate-ease.md#assembly-on-three-selected-examples). Only one supported the Mixed edit. None of the three parents, one edit and three reference controls converged in 240 frames. Two reference garments dropped more than one metre. We cannot infer a drape benefit from the two-dimensional results.
 
 ### An editable ratio and its downstream limits
 

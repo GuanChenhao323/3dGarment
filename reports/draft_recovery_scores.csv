@@ -1,0 +1,17 @@
+support,method,bucket,n,complete,rejected,same_vertices,changed_vertices,t2_gain,t2_loss,t2_both,t2_neither,verified_gain,verified_loss,verified_both,verified_neither,joint_gain,joint_loss,joint_both,joint_neither,own_fail,verified_same
+all,geometry_reader,gained,7,7,0,4,3,0,0,3,4,0,0,3,4,3,0,0,4,2,2
+all,geometry_reader,lost,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,geometry_reader,both,47,47,0,46,1,0,0,45,2,0,0,45,2,0,0,45,2,2,45
+all,geometry_reader,neither,334,49,19,274,41,1,0,28,305,0,0,7,327,0,0,0,334,0,5
+all,geometry_procedure,gained,3,3,0,3,0,0,0,3,0,0,0,3,0,3,0,0,0,0,3
+all,geometry_procedure,lost,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,geometry_procedure,both,51,51,0,51,0,0,0,45,6,0,0,45,6,0,0,45,6,4,45
+all,geometry_procedure,neither,334,49,19,86,229,4,5,25,300,2,1,5,326,0,0,0,334,0,5
+all,program_reader,gained,5,5,0,3,2,0,0,2,3,0,0,2,3,2,0,0,3,1,2
+all,program_reader,lost,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,program_reader,both,48,48,0,46,2,0,0,45,3,1,0,44,3,1,0,44,3,3,44
+all,program_reader,neither,335,41,26,280,29,0,0,32,303,0,0,9,326,0,0,0,335,0,9
+all,program_procedure,gained,5,5,0,4,1,0,0,4,1,0,0,4,1,4,0,0,1,1,4
+all,program_procedure,lost,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,program_procedure,both,48,48,0,48,0,0,0,43,5,0,0,43,5,0,0,43,5,3,43
+all,program_procedure,neither,335,41,26,89,220,3,3,29,300,1,1,8,325,0,0,0,335,0,8
