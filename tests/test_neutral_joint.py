@@ -45,3 +45,14 @@ def test_rejection_stays_in_every_arm():
     for r in result["scores.csv"]:
         assert r["n"] == r["generation_rejected"] == 1
         assert not r["verified"] and not r["joint"]
+
+
+def test_development_gate_uses_unrounded_changes():
+    from neutral_decisions import decide
+
+    delta = {"joint": 0, "t1_fail": 0, "iou_ppm": -2000, "f1_ppm": -2000}
+    assert decide("equal", 1, 1, [delta])["passes"]
+    assert not decide("equal", 0, 1, [delta])["passes"]
+    assert not decide("equal", 1, 0, [delta])["passes"]
+    for k, v in (("joint", -1), ("t1_fail", 1), ("iou_ppm", -2001), ("f1_ppm", -2001)):
+        assert not decide("equal", 1, 1, [delta, delta, delta | {k: v}])["passes"]
