@@ -1904,3 +1904,16 @@ nice -n18 "$py" -B scripts/centroid_probe.py "${inputs[@]}"
 The post-fit driver does not launch training. It accepts a running training PID as an optional last argument to wait for the final fit. It runs drawing and grading in pilot and full stages, in that order. The separate `curves` option of `check_plan_evidence.py` reconstructs the new tables. The older `all` option covers the original three stages. The rehearsal uses the original Individual and Relative outputs in memory to check scoring and table consistency only. Never treat those numbers as Shape or Graph results.
 
 The first single-precision run under `curve_assignment` stopped at a numerical check. The current fit uses `curve_assignment_v2`. Keep the old private protocol if reproducing the failure with `scripts/replay_curve_precision.py "${inputs[@]}"`. Only the corrected full fit enters development generation. Training checkpoints, solver steps, correspondence traces and batch records remain on the research server.
+
+## Bounded-center comparison
+
+After sealing both [probe stages](../docs/centroid-results.md), keep the same inputs and CPU environment. Confirm the eligibility check before fitting. The trainer verifies both pilot fits with the intervention disabled before allowing a full fit with the intervention. For the guarded predictions the center affects training only.
+
+```bash
+nice -n18 "$py" -B scripts/train_bounded_centers.py "${inputs[@]}" --first
+nice -n18 "$py" -B scripts/train_bounded_centers.py "${inputs[@]}"
+nice -n18 bash scripts/run_bounded_centers.sh "$py" "${inputs[@]}" "$paired" "$refs"
+nice -n18 "$py" -B scripts/check_bounded_evidence.py "$root"
+```
+
+The driver may also accept the fit PID followed by the original post-fit driver PID when those processes are still active. The blind stage requires sealed unguarded predictions. It replays both original heads on the pilot. Only the grading stage reads validation references. It requires the full unguarded scoring archive, uses the same evaluator and checks all original Free outcomes again. The final reconstruction checks the five-arm score and raw tables, all original scores and the paired and graph-level summaries.
