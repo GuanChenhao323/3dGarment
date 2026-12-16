@@ -39,4 +39,4 @@ def test_curve_training_evidence():
                 assert sum(int(r["replacements"]) for r in group) == replaced
     data = (root / "paper/curve_training.svg").read_bytes()
     assert render(rows).encode("ascii") == data
-    assert len(ElementTree.fromstring(data).findall("{*}polyline")) == 4
+    assert len(ElementTree.fromstring(data).findall(".//{*}polyline")) == 4
