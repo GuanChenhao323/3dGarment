@@ -32,29 +32,29 @@ def counts(top, scores):
         and full <= passed <= complete
     ):
         raise ValueError("Observed hierarchy changed")
-    return dict(
-        n=1,
-        wrong_stitch_count=1 - top["stitches"],
-        other_count=top["stitches"] - both,
-        wrong_graph=both - incidence,
-        unmatched=incidence - complete,
-        no_kind=complete - kind,
-        no_value_or_side=kind - rule,
-        no_verification=rule - full,
-        no_self=full - joint,
-        any_complete=complete,
-        any_verified=passed,
-        any_rule=rule,
-        any_joint=joint,
-        any_exact_joint=any_head("exact_joint"),
-        all_verified=int(all(x["verified"] for x in heads)),
-        all_joint=int(all(x["joint"] for x in heads)),
-        free_complete=scores["free"]["complete"],
-        free_verified=scores["free"]["verified"],
-        free_joint=scores["free"]["joint"],
-        verified_without_rule=passed - full,
-        split_only=passed * rule - full,
-    )
+    return {
+        "n": 1,
+        "wrong_stitch_count": 1 - top["stitches"],
+        "other_count": top["stitches"] - both,
+        "wrong_graph": both - incidence,
+        "unmatched": incidence - complete,
+        "no_kind": complete - kind,
+        "no_value_or_side": kind - rule,
+        "no_verification": rule - full,
+        "no_self": full - joint,
+        "any_complete": complete,
+        "any_verified": passed,
+        "any_rule": rule,
+        "any_joint": joint,
+        "any_exact_joint": any_head("exact_joint"),
+        "all_verified": int(all(x["verified"] for x in heads)),
+        "all_joint": int(all(x["joint"] for x in heads)),
+        "free_complete": scores["free"]["complete"],
+        "free_verified": scores["free"]["verified"],
+        "free_joint": scores["free"]["joint"],
+        "verified_without_rule": passed - full,
+        "split_only": passed * rule - full,
+    }
 
 
 def run(root, first):

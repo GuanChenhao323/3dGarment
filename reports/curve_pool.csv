@@ -1,0 +1,6 @@
+support,n,wrong_stitch_count,other_count,wrong_graph,unmatched,no_kind,no_value_or_side,no_verification,no_self,any_complete,any_verified,any_rule,any_joint,any_exact_joint,all_verified,all_joint,free_complete,free_verified,free_joint,verified_without_rule,split_only
+all,500,173,2,9,109,106,36,2,0,207,123,65,63,48,111,57,184,115,60,60,0
+unseen,111,68,2,4,25,8,0,0,0,12,8,4,4,1,6,3,10,7,4,4,0
+new_order,62,47,2,2,8,2,0,0,0,3,3,1,1,0,2,1,2,2,1,2,0
+prior,388,135,2,9,85,83,25,2,0,157,92,49,47,36,83,43,139,86,45,45,0
+new_graph,34,27,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

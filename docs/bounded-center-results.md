@@ -30,3 +30,23 @@ nice -n19 "$py" -B scripts/curve_decision.py "$root" --bounded
 nice -n19 "$py" -B scripts/audit_curve_intersections.py "$root" --bounded --first
 nice -n19 "$py" -B scripts/audit_curve_intersections.py "$root" --bounded --published
 ```
+
+## What can selecting a drawing recover?
+
+For each design we asked whether any of the five drawings on its fixed Joint plan met each endpoint. Reference information enters only this retrospective lookup. Success requires one drawing that meets every condition of the endpoint. The [five-output pool](../reports/curve_pool.csv) bounds selection among these outputs only. It says nothing about a new drawing model or a different plan.
+
+| First unmet requirement | All 500 | 111 unseen contours | 34 new multigraphs |
+|---|---:|---:|---:|
+| Stitch count | 173 | 68 | 27 |
+| Panel count given correct stitch count | 2 | 2 | 2 |
+| Panel multigraph given both counts | 9 | 4 | 2 |
+| Complete correspondence | 109 | 25 | 3 |
+| Instruction kind on every matched seam | 106 | 8 | 0 |
+| Side and amount | 36 | 0 | 0 |
+| Verification on a drawing with correct instructions | 2 | 0 | 0 |
+| Self-consistency after those checks | 0 | 0 | 0 |
+| Joint success | 63 | 4 | 0 |
+
+Columns describe overlapping sets. Within a column the rows partition designs. The order allocates a failure when several properties disagree. It does not identify which intervention would rescue a case. Of 123 designs with a verified drawing, 60 lacked a verified drawing with fully correct instructions. No case combined verification and full instruction recovery exclusively across different drawings. On 111 unseen contours, selection recovers one more verified drawing than Free and no more joint successes. The 34 new multigraphs come from the prior 388 images.
+
+To reproduce, use the same private root and run `scripts/audit_curve_pool.py "$root" --first`, then replace `--first` with `--published`. The program validates both sets of case hashes, the common plan scores and the denominators.
