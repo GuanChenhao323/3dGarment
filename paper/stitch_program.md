@@ -1481,3 +1481,7 @@ Within joint closure, Separate improves verification over Equal from 95 to 111 w
 ![Supplied instructions on complete assignments](supplied.svg)
 
 An [additional rigid motion](../docs/rigid-link-results.md) rotates three adjacent boundary curves as a closed linkage. It removes 27 of 63 cut failures on autonomous joint Separate drawings, preserving every pinned seam decision. Verification rises by only one to 112. On the selected 181 drawings with privileged instructions it removes six of ten cut failures and raises verification to 169. Correspondence and intent still limit the autonomous pipeline.
+
+### Limits of partner selection
+
+With a fixed set of occupied edges, any perfect pairing preserves the stitch count and the multiset of panel degrees. For the [conditional image planner](../docs/conditional-link-results.md), 172 of 500 designs had an incorrect panel or stitch count. Ten more had an incompatible degree multiset. Together these exhaust the 182 multigraph failures, including all 75 failures among 111 previously unseen signed contours. Holding predicted boundaries fixed and shifting only the image scores of link choices preserved multigraph agreement on every design, although oriented order fell from 305 to 254. With privileged reference boundaries the vocabulary alone forced pair counts on 482 designs but edge partners on only 188. These development observations motivate learning the occupied boundary jointly with its connections and evaluating both levels separately.
