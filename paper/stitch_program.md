@@ -1453,3 +1453,11 @@ We [tested two additional vertices](../docs/curve-span-results.md) on the widest
 ![Boundary subdivision, structural recovery and geometric seam agreement](curve_spans.svg)
 
 We next relaxed the number and positions of cuts. Each of a reference join's four endpoints could use any location on its assigned generated contour. With centroid alignment, even the best panel permutation and independent square symmetries allow zero joins at a 20 mm endpoint radius for both models. An independent nearest-neighbor calculation reproduced this result. Giving the diagnostic the reference width and height of every panel raises the counts to four and five joins. These findings concern a single retrospectively selected family with correct counts supplied. They reveal a geometric limitation of these generated drawings and cannot test construction intent, for which this dataset has no independent labels.
+
+### How much can better closure fix?
+
+The [simultaneous decoder](../docs/simultaneous-results.md) uses the same generated unclosed chords, curves, stitch addresses and requests as the two-pass decoder. It linearizes arc-length relations and restricts corrections to preserve closed panel loops. With the Separate readout, it satisfies all 13,078 generated requests on 485 accepted designs within 3 mm before the final projection. The other 15 generations fail before closure. The mean maximum vertex shift from the independent Free closure increases from 30.8 to 37.8 mm. The 10 mm limit applies only to the final projection after closure.
+
+![Predicted instruction compliance and errors on fixed references](simultaneous.svg)
+
+Across 8,983 fixed reference matches, final violations decrease from 978 to 977. Of the remaining 977, 615 have the correct gather side but a different ratio. An isolated two-length bound shows that satisfying the predicted and reference instructions together requires shortening at least one side by more than 10% on 862 pairs, even if lengthening is unrestricted. This bound concerns assigned operations, so an incorrect match can also produce a conflict. The fixed-address diagnostic does not establish whole-design verification after rematching.
