@@ -1461,3 +1461,9 @@ The [simultaneous decoder](../docs/simultaneous-results.md) uses the same genera
 ![Predicted instruction compliance and errors on fixed references](simultaneous.svg)
 
 Across 8,983 fixed reference matches, final violations decrease from 978 to 977. Of the remaining 977, 615 have the correct gather side but a different ratio. An isolated two-length bound shows that satisfying the predicted and reference instructions together requires shortening at least one side by more than 10% on 862 pairs, even if lengthening is unrestricted. This bound concerns assigned operations, so an incorrect match can also produce a conflict. The fixed-address diagnostic does not establish whole-design verification after rematching.
+
+### Can an incompatibility bound choose the amount?
+
+We [minimized expected shortening](../docs/shortening-results.md) under the predicted distribution over 129 gather amounts. Keeping every predicted donor and pair fixed, this decision reduces conflicts over 10% from 862 to 845 but increases final errors from 977 to 1,097. Of 163 new violations, 117 concern the 1.10 ratio at the boundary. All 117 already have implied receiver length errors between 3 and 6 mm before closure. Two 3 mm tolerance bands can overlap while the center selected by the decoder lies outside the reference band. We retain the median.
+
+![Tolerance overlap versus actual placement](shortening.svg)

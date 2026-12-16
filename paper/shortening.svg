@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="338" viewBox="0 0 900 338" role="img" aria-labelledby="title desc">
+<title id="title">Two tolerance intervals can overlap while the predicted center fails</title>
+<desc id="desc">For an illustrative 220 mm donor, the reference interval is 197 to 203 mm. The predicted interval is 192 to 198 mm. At 195 mm the actual residual is 5 mm despite a shared feasible interval from 197 to 198.</desc>
+<rect width="900" height="338" fill="#fbfaf7"/>
+<g font-family="Arial, sans-serif" fill="#152f40">
+<text x="34" y="38" font-size="23" font-weight="700">When compatible instructions produce a failed seam</text>
+<text x="34" y="68" font-size="16">Illustration with a 220 mm donor and 3 mm tolerance on each instruction</text>
+<path d="M500 100H548V228H500Z" fill="#f9dd90"/>
+<g font-size="16" font-weight="bold">
+<text x="34" y="132">Reference · 200 mm</text>
+<text x="34" y="201">Prediction · 195 mm</text>
+<text x="524" y="95" text-anchor="middle" fill="#825b00">Shared 1 mm</text>
+</g>
+<g stroke-width="15" stroke-linecap="butt">
+<path d="M500 126H788" stroke="#14695f"/>
+<path d="M260 195H548" stroke="#365c96"/>
+</g>
+<path d="M644 107V236M404 107V236" stroke="#102d41" stroke-dasharray="4 4"/>
+<g fill="#fbfaf7" stroke-width="3">
+<circle cx="644" cy="126" r="7" stroke="#14695f"/>
+<circle cx="404" cy="195" r="7" stroke="#365c96"/>
+</g>
+<path d="M404 154V166M404 160H644M644 154V166" stroke="#a73d29" stroke-width="2"/>
+<rect x="464" y="148" width="120" height="23" fill="#fbfaf7"/>
+<text x="524" y="166" fill="#a73d29" font-size="16" font-weight="bold" text-anchor="middle">5 mm error</text>
+<path d="M236 236H812M260 236v7M404 236v7M500 236v7M548 236v7M644 236v7M788 236v7" stroke="#436273"/>
+<g text-anchor="middle" font-size="15">
+<text x="260" y="260">192</text><text x="404" y="260">195</text><text x="500" y="260">197</text><text x="548" y="260">198</text><text x="644" y="260">200</text><text x="788" y="260">203</text>
+</g>
+<text x="34" y="251" font-size="15">Receiver length (mm)</text>
+<text x="34" y="306" font-size="17">The decoder picks 195 mm. Both rules would pass at 197–198 mm, but the reference is hidden.</text>
+</g></svg>

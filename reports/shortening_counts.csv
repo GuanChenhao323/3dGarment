@@ -1,0 +1,3 @@
+support,metric,n,harm,median_boundary,boundary_mode,interior,zero_cost,risk_reduced,raw_over,raw_gap,draft_over,final_over,final_gap,compatible,severe
+all,all,118,117,117,117,118,117,118,118,117,118,118,115,115,1
+all,harmed,117,117,117,117,117,117,117,117,117,117,117,115,115,0
