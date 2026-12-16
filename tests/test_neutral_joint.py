@@ -1,3 +1,6 @@
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+
 from attach_joint_ease import complete
 from grade_neutral_joint import METHODS, evaluate, tables
 from predict_receiver import solve
@@ -23,9 +26,12 @@ def test_paired_shapes_and_reference_only_in_grade():
     d = {"status": "ok", "geometry": panels()}
     rules = {k: [0, 0, 0] for k in ARMS}
     rules["interval"] = [0, ["ease", 0, 0.05], ["gather", 1, 1.25]]
-    solutions = solve(d, rules)
-    p = {"rules": rules, "solutions": solutions}
-    scores, proof = evaluate(d, p, ref, 1)
+    # Keep the HiGHS scheduler created by continuous projection separate from
+    # the one-thread MILP planner, as in the actual command-line runs.
+    with ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn")) as worker:
+        solutions = worker.submit(solve, d, rules).result()
+        p = {"rules": rules, "solutions": solutions}
+        scores, proof = worker.submit(evaluate, d, p, ref, 1).result()
     assert "declared" not in p["solutions"]
     assert scores["raw"]["hits"] == 1
     assert scores["equal"]["full_rule"] == 0
