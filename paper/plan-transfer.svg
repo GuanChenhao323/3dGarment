@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 478" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#182f44">
+<title id="t">Which generated garments pass each test?</title>
+<desc id="d">The two instruction policies use the same 500 conditional plans. Equality passes T2 on 225, but 128 have incomplete matching. Separate passes T2 on 179, of which 64 are incomplete. Joint success favors Separate by 19 designs.</desc>
+<rect width="948" height="478" fill="#fff"/>
+<text x="26" y="32" font-size="22" font-weight="bold">A   T2 can pass with missing connections</text>
+<rect x="28" y="53" width="16" height="16" fill="#186d69"/><text x="52" y="67">Complete matching</text>
+<rect x="245" y="53" width="16" height="16" fill="#b64a2b"/><text x="269" y="67">Incomplete matching</text>
+<text x="910" y="67" font-size="15" text-anchor="end" fill="#43566a">500 designs per policy</text>
+<text x="28" y="114" font-weight="bold">Equal</text>
+<rect x="151" y="90" height="36" width="291" fill="#186d69"/>
+<rect x="442" y="90" height="36" width="384" fill="#b64a2b"/>
+<text x="296.5" y="114" fill="#fff" text-anchor="middle" font-weight="bold">97</text>
+<text x="634" y="114" fill="#fff" text-anchor="middle" font-weight="bold">128</text>
+<text x="838" y="114" font-weight="bold">225</text>
+<text x="28" y="164" font-weight="bold">Separate</text>
+<rect x="151" y="140" height="36" width="345" fill="#186d69"/>
+<rect x="496" y="140" height="36" width="192" fill="#b64a2b"/>
+<text x="323.5" y="164" fill="#fff" text-anchor="middle" font-weight="bold">115</text>
+<text x="592" y="164" fill="#fff" text-anchor="middle" font-weight="bold">64</text>
+<text x="700" y="164" font-weight="bold">179</text>
+<path d="M26 201H920" stroke="#b5bcc2"/>
+<text x="26" y="238" font-size="22" font-weight="bold">B   What survives the independent checks?</text>
+<circle cx="31" cy="269" r="6" fill="#186d69"/><text x="46" y="275">Separate</text>
+<rect x="160" y="263" width="12" height="12" fill="#b64a2b"/><text x="181" y="275">Equal</text>
+<text x="910" y="275" font-size="15" text-anchor="end" fill="#43566a">Count of successful designs</text>
+<path d="M267 295v137" stroke="#d3dce3"/><text x="267" y="456" text-anchor="middle" fill="#43566a" font-size="14">0</text>
+<path d="M392 295v137" stroke="#d3dce3"/><text x="392" y="456" text-anchor="middle" fill="#43566a" font-size="14">25</text>
+<path d="M517 295v137" stroke="#d3dce3"/><text x="517" y="456" text-anchor="middle" fill="#43566a" font-size="14">50</text>
+<path d="M642 295v137" stroke="#d3dce3"/><text x="642" y="456" text-anchor="middle" fill="#43566a" font-size="14">75</text>
+<path d="M767 295v137" stroke="#d3dce3"/><text x="767" y="456" text-anchor="middle" fill="#43566a" font-size="14">100</text>
+<path d="M892 295v137" stroke="#d3dce3"/><text x="892" y="456" text-anchor="middle" fill="#43566a" font-size="14">125</text>
+<text x="28" y="319">Verified</text>
+<path d="M737 314H832" stroke="#9faeb5" stroke-width="3"/>
+<rect x="731" y="308" width="12" height="12" fill="#b64a2b"/><circle cx="832" cy="314" r="7" fill="#186d69"/>
+<text x="724" y="319" text-anchor="end" font-weight="bold">94</text><text x="846" y="319" font-weight="bold">113</text>
+<text x="28" y="365">Also passes rule checks</text>
+<path d="M467 360H562" stroke="#9faeb5" stroke-width="3"/>
+<rect x="461" y="354" width="12" height="12" fill="#b64a2b"/><circle cx="562" cy="360" r="7" fill="#186d69"/>
+<text x="454" y="365" text-anchor="end" font-weight="bold">40</text><text x="576" y="365" font-weight="bold">59</text>
+<text x="28" y="411">Also exact contour</text>
+<path d="M407 406H497" stroke="#9faeb5" stroke-width="3"/>
+<rect x="401" y="400" width="12" height="12" fill="#b64a2b"/><circle cx="497" cy="406" r="7" fill="#186d69"/>
+<text x="394" y="411" text-anchor="end" font-weight="bold">28</text><text x="511" y="411" font-weight="bold">46</text>
+</svg>

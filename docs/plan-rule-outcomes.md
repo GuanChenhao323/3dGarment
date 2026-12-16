@@ -37,3 +37,24 @@ Of the 12 designs where Joint alone recovered the multigraph against Degree, fou
 ## Reproduction
 
 Follow the [mask training protocol](mask-degrees.md) with the original image scores and drawing heads. Run the first 16 replay cases and then all 500 in each stage. Use `trace_plan_rules.py PAIRED REFS ROOT links` and `trace_plan_rules.py PAIRED REFS ROOT degrees` with `--first` and then without it after both sets of grading archives have sealed. The evaluator verifies the index, action and drawing dependencies, then recomputes type, donor and amount from the archived drawing and independent matching proof. Individual cases stay on the research server.
+
+## Holding the generated plan fixed
+
+![Conditional plans under two request policies](../paper/plan-transfer.svg)
+
+Equal, Separate, Coupled and Measured use the same Conditional actions, unclosed vectors, curve controls and placement. Their emitted requests can change how the panel closes. Each final projection is bounded by 10 mm L1 per vertex. Both the initial reference match and final rematch are computed independently of the predicted labels. The diagram's rule checks require full recovery and self-compliance in addition to verification.
+
+| Instructions | Complete | T2 | T2 and complete | Verified | Success | Exact and successful | Panel IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Equal | 186 | 225 | 97 | 94 | 40 | 28 | .7291 | .7673 |
+| Separate | 182 | 179 | 115 | 113 | 59 | 46 | .7422 | .7704 |
+| Coupled | 179 | 178 | 115 | 113 | 59 | 46 | .7420 | .7691 |
+| Measured | 182 | 174 | 113 | 111 | 57 | 44 | .7437 | .7682 |
+
+Separate versus Equal gained 26 verifications and lost seven (+3.8 percentage points, 95% paired interval +1.6 to +6.0). For joint success the counts are 20 gains and one loss (+3.8 points, +2.2 to +5.6). Panel IoU increased .0131, while the interval for the .0031 increase in F1 spans zero. T2 fell by 46 designs. That net change combines 64 fewer incomplete T2 successes with 18 additional complete T2 successes. The unqualified T2 metric and the composite endpoint answer different questions. These observations leave the original reserved primary endpoint unchanged.
+
+For the [matched training objective](signed-feed.md), Coupled uses program labels and Measured uses length-derived labels. Coupled gained three verifications and lost one (+0.4 points, −0.4 to +1.2). It gained two joint successes with no losses. On nonmodal gathers, Coupled versus Measured recovered 155 versus 147 instructions under each method's own initial matches. Pinning both to Separate's matches gave 150 versus 152, with the same 2,463 target gathers in the denominator. Thus the sign of the small difference depends on assignment. On 111 unseen contours all four approaches verified six designs and achieved three joint successes, one also exact. We cannot attribute the advantage over all-equality to program supervision alone.
+
+[Independent scores](../reports/conditional_controls_scores.csv) · [paired differences](../reports/conditional_controls_pairs.csv) · [rule recovery](../reports/intent_rules_scores.csv) · [paired rule differences](../reports/intent_rules_pairs.csv) · [why full correspondence fails](edge-assignment-results.md)
+
+For replay, use the controls archive from `verify_conditional_links.py --extra` then run `trace_plan_rules.py PAIRED REFS ROOT rules` in pilot and full mode. Fixed counts compare instruction content on Separate's initial address mapping only. They never supply instructions to a solver.

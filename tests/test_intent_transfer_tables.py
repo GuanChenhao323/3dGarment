@@ -90,3 +90,60 @@ def test_transfer():
                     )
                     for v in part.values():
                         assert sum(v[f + "_" + col] for col in part) == v["n"]
+
+
+def test_preserved_reference_totals():
+    scores = check_totals("intent_rules", "conditional_controls")
+    assert len(scores) == 20 and len(read("intent_rules_pairs")) == 120
+    for s in SIZES:
+        r = scores[s, "separate"]
+        assert (
+            r["hits"] == r["fixed_hits"]
+            and r["full_rule"] == r["fixed_full"]
+            and r["other_hits"] == r["fixed_other"]
+        )
+        for arm in ("equal", "measured", "coupled"):
+            x = scores[s, arm]
+            for k in (
+                "n",
+                "seams",
+                "gathers",
+                "other",
+                "incidence",
+                "exact",
+                "oriented",
+            ):
+                assert r[k] == x[k]
+
+
+def test_assignment_accounting():
+    rows = read("gap_first_scores")
+    assert len(rows) == 25
+    ref = {(r["support"], r["method"]): r for r in read("intent_degrees_scores")}
+    gain = {
+        (r["support"], r["control"]): r
+        for r in read("intent_degrees_transitions")
+        if r["method"] == "degree" and r["metric"] == "gain"
+    }
+    for r in rows:
+        s, k = r["support"], r["method"]
+        lost = r["n"] - r["wrong"] - r["complete"]
+        assert lost == r["panel"] + r["edge"] + r["tied"] + r["limited"]
+        assert r["limited"] == 0
+        assert 0 <= r["tied"] <= r["close"] <= lost
+        assert max(r["above_panel"], r["above_edge"]) <= lost - r["close"]
+        assert r["exact_tied"] <= r["exact_miss"] <= lost
+        if r["control"] == "none":
+            b = ref[s, k]
+            assert (
+                r["n"] == b["n"]
+                and r["wrong"] == r["n"] - b["incidence"]
+                and r["complete"] == b["complete"]
+            )
+        else:
+            b = gain[s, r["control"]]
+            assert (
+                r["n"] == b["n"]
+                and r["wrong"] == 0
+                and r["complete"] == b["complete_gain"] + b["complete_both"]
+            )

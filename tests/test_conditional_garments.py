@@ -76,3 +76,19 @@ def test_degree_garment_replay():
     for row in read("conditional_garments_scores"):
         if row["method"] == "joint":
             assert scores[row["support"], "joint"] == row
+
+
+def test_preserved_instruction_baseline():
+    scores = check_table("conditional_controls", 26)
+    prior = read("conditional_garments_scores")
+    for r in prior:
+        if r["method"] == "conditional":
+            x = scores[r["support"], "separate"]
+            assert all(x[k] == v for k, v in r.items() if k != "method")
+            assert x["pinned_over"] == x["over"]
+            for k in ("equal", "coupled", "measured"):
+                other = scores[r["support"], k]
+                assert (
+                    other["pinned"] == x["matched"]
+                    and other["nonmodal"] == x["nonmodal"]
+                )
