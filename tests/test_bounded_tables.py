@@ -1,52 +1,71 @@
-from tests.test_plan_evidence_tables import SIZES, crosscheck, read
+"""Reconcile fixed-program interpolation against the earlier geometry endpoints."""
+
+import unittest
+
+from tests.test_completed_tables import rows, table
 
 
-def test_unchanged_archived_scores_and_transitions():
-    g = crosscheck("bounded_centers")
-    assert len(g) == 25
-    for ref in read("curve_assignment_scores"):
-        assert ref == g[ref["support"], ref["method"]]
-    transitions = read("bounded_centers_transitions")
-    for r in read("bounded_centers_initial"):
-        key = r["support"], r["method"]
-        score = g[key]
-        assert r["over"] - score["fixed"] + score["harmed"] == score["over"]
-        t = [v for v in transitions if (v["support"], v["method"]) == key]
-        assert len(t) == 6 and sum(v["initial"] for v in t) == r["complete"]
-        for k in ("complete", "verified", "joint", "n"):
-            assert sum(v[k] for v in t) == score[k]
-    for tag, n in SIZES.items():
-        for arm, control in (
-            ("bounded_graph", "graph"),
-            ("bounded_graph", "bounded_shape"),
-            ("bounded_shape", "shape"),
-        ):
-            group = [
-                v
-                for v in read("bounded_centers_overlap")
-                if (v["support"], v["method"], v["control"]) == (tag, arm, control)
-            ]
-            assert len(group) == 4 and sum(r["n"] for r in group) == n
-            for m, t in ((arm, "gain"), (control, "loss")):
-                for k in ("verified", "joint"):
-                    assert (
-                        sum(v[k + "_" + t] + v[k + "_both"] for v in group)
-                        == g[tag, m][k]
+class Bounded(unittest.TestCase):
+    def test_endpoints(self):
+        original = table("completed_geometry_500", 60)
+        original.update(table("completed_endpoint_500", 24))
+        native = table("completed_native_500", 60)
+        for (tag, name, _), r in table("bounded_ease_500", 48).items():
+            arm, policy = name.split("_")
+            z = original[tag, arm + "_pred", ""]
+            self.assertEqual(
+                r["n"],
+                sum(
+                    r[k]
+                    for k in (
+                        "valid",
+                        "generation_rejected",
+                        "relation_rejected",
+                        "solver_failed",
                     )
+                ),
+            )
+            for key in ("n", "valid", "matched", "complete"):
+                self.assertEqual(r[key], z[key])
+            self.assertEqual(r["over"], z["raw_over"] - r["fixed"] + r["harmed"])
+            self.assertLessEqual(r["verified"], r["strict"])
+            self.assertLessEqual(r["strict"], r["t2"])
+            self.assertLessEqual(r["added"], r["positive"])
+            self.assertLessEqual(r["positive"], r["ease"])
+            if policy != "full":
+                self.assertEqual(r["violating"], 0)
+            if policy == "full":
+                self.assertEqual(r["native"], native[tag, name, ""]["native"])
+            if policy == "zero":
+                self.assertEqual(r["moved"] + r["added"], 0)
+            if policy in ("full", "zero"):
+                baseline = original[tag, name, ""] if policy == "full" else z
+                for k in baseline.keys() & r.keys() - {"method"}:
+                    self.assertEqual(r[k], baseline[k], (name, tag, k))
 
+    def test_pairs(self):
+        t = table("bounded_ease_500", 48)
+        seen = set()
+        for r in rows("bounded_ease_pairs"):
+            a, b = [t[r["support"], r[k], ""] for k in ("method", "control")]
+            key = r["metric"]
+            self.assertEqual(r["gain"] - r["loss"], a[key] - b[key])
+            self.assertLessEqual(r["gain"] + r["loss"], r["n"])
+            self.assertLessEqual(r["gain"] + r["loss"], a["moved"] + b["moved"])
+            seen.add((r["support"], r["method"], r["control"], key))
+        self.assertEqual(len(seen), 6 * 2 * 5 * 4)
 
-def test_supplement_preserves_the_registered_successes():
-    results = read("bounded_centers_crossings")
-    assert results[:3] == read("curve_assignment_crossings")
-    scores = {
-        r["method"]: r for r in read("bounded_centers_scores") if r["support"] == "all"
-    }
-    assert len(results) == len(scores) == 5
-    for r in results:
-        s = scores[r["method"]]
-        assert r["screened"] == s["valid"] - s["t1_fail"]
-        assert r["verified"] == s["verified"] and r["joint"] == s["joint"]
-        assert r["crossed"] == r["present_before"] <= r["intersections"]
-        assert r["simplified"] == r["verified_crossed"] == r["joint_crossed"] == 0
-    assert sum(r["screened"] for r in results) == 2097
-    assert sum(r["crossed"] for r in results) == 19
+    def test_directed_excess(self):
+        t = table("bounded_ease_500", 48)
+        audit = table("bounded_ease_audit", 8)
+        for (tag, name, _), v in audit.items():
+            arm = name.split("_")[0]
+            zero = (tag, arm + "_zero", "")
+            r = t[tag, name, ""]
+            self.assertEqual(r["over"] - t[zero]["over"], v["harm"] - v["fix"])
+            self.assertEqual(v["use"] - audit[zero]["use"], v["new_use"] - v["lost_use"])
+            self.assertLessEqual(v["direct_fix"], v["fix"])
+            self.assertLessEqual(v["direct_harm"], v["harm"])
+            self.assertLessEqual(v["use"], v["aligned"])
+            self.assertLessEqual(v["aligned"], v["matched_ease_calls"])
+            self.assertLessEqual(v["matched_ease_calls"], r["ease"])
