@@ -34,6 +34,8 @@ def patch(e):
         "bound_um": 0,
         "vertex_um": 0,
         "drift_nm": 0,
+        "declined": 0,
+        "declined_nm": 0,
         "spike": 0,
         "crossing": 0,
         "tiny": 0,
@@ -82,14 +84,21 @@ def patch(e):
         np.abs(q.panels[k].vertices - b.panels[k].vertices).sum(1).max()
         for k in q.panels
     )
+    raw_drift = max(
+        abs(x.length() - y.length())
+        for k in p.panels
+        for x, y in zip(p.panels[k].edges, a.panels[k].edges, strict=True)
+    )
+    if raw_drift > 1e-6 or failures(a):
+        raise ValueError("Invalid rigid motion")
     if (
         drift > 1e-6
-        or shift > bound + 1e-6
-        or failures(a)
+        or shift > min(10.0, bound + 1e-6)
         or failures(b)
         or any(residual(b, o) > 3 for o in ops)
     ):
-        raise ValueError("Broken length, movement, cutting or seam invariant")
+        z.update(declined=1, declined_nm=round(drift * 1e6))
+        return {"stats": z}
     z.update(
         changed=1,
         bound_um=round(bound * 1000),
@@ -100,7 +109,7 @@ def patch(e):
 
 
 def run(root, privileged, first):
-    tag = "supplied_links" if privileged else "links"
+    tag = "supplied_guard" if privileged else "guard"
     inp = root / ("supply" if privileged else "draw")
     src = "supply_simultaneous" if privileged else "draw_simultaneous"
     key = "both" if privileged else "separate"
