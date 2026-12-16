@@ -6,7 +6,7 @@ from stitch_prefix import MATCH
 
 class Alphabet:
     eos_token_id = 127
-    all_special_ids = [127]
+    all_special_ids = (127,)
 
     def __len__(self):
         return 129
@@ -21,7 +21,9 @@ class Alphabet:
         return [128] if s == ',"' else [ord(c) for c in s]
 
 
-@pytest.mark.parametrize("mode,expected", zip(MODES, [(2, 2), (3, 2), (3, 4)]))
+@pytest.mark.parametrize(
+    "mode,expected", list(zip(MODES, [(2, 2), (3, 2), (3, 4)], strict=True))
+)
 def test_only_requested_fields_change(mode, expected):
     tok = Alphabet()
     g = Counts(tok, "geometry", 1, mode)
@@ -44,3 +46,24 @@ def test_jacket_roster_excludes_outputs():
     src["cases"].pop(2)
     with pytest.raises(ValueError):
         panel_cases(src)
+
+
+def test_order_and_panel_adjacency_are_distinct():
+    from grade_jacket_headers import adjacency, sewn
+    from measure_external_fronts import key
+
+    def example(order, scale=1):
+        sizes = {"back": 4 * scale, "a": 2, "b": 2}
+        return sizes, [
+            (("back", scale * j), (name, n), 0) for j, (name, n) in enumerate(order)
+        ]
+
+    same = [("a", 0), ("a", 1), ("b", 0), ("b", 1)]
+    adjacent = example(same)
+    split = example(same, 2)
+    alternate = example([same[0], same[2], same[1], same[3]])
+    assert adjacency(adjacent) and adjacency(alternate)
+    assert key(adjacent) != key(split)
+    assert sewn(split) == sewn(adjacent) != sewn(alternate)
+    assert not adjacency((adjacent[0], adjacent[1][1:]))
+    assert not adjacency((adjacent[0], [(("a", 0), ("a", 1), 0)] * 2 + adjacent[1][2:]))
