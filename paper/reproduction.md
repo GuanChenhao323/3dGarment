@@ -1941,3 +1941,25 @@ nice -n19 bash scripts/run_edit_readback.sh "$py" "$Pair" "$Ref" "$B"
 The driver can wait for the bounded-center drawing job by taking its driver PID and drawing directory as two final arguments. After publication rerun `scripts/check_edit_readback.py "$B" --published` with the same interpreter to compare the three public tables against the private results. The coverage rows use all inputs for target success and only stable targets for collateral harm. Use counts for cutting and failure totals across all eligible edits.
 
 For the exploratory parent breakdown run `nice -n19 "$py" -B scripts/summarize_edit_parents.py "$B"` after the full independent checks. The column `before` indicates that the parent satisfies the original reference. The separate column `correct` checks the predicted amount on the reference receiver. Each policy is compared with Stored on the same four disjoint strata. The primary contrast still uses all stable targets.
+
+### Additional edit controls and downstream checks
+
+Use the same CPU environment and private paths as [editing from measured arc lengths](#editing-from-measured-arc-lengths). Keep the original transfer witness and completed readback results. The extra controls and the transfer test each begin from those archives. The latter uses the same DXF and triangulation dependencies as the original trace. Every DXF is deleted when its individual round trip finishes.
+
+```bash
+twice() {
+    local script="$1"
+    shift
+    nice -n19 "$py" -B "scripts/$script.py" "$@" --first
+    nice -n19 "$py" -B "scripts/$script.py" "$@"
+}
+twice edit_neighbors "$B"
+twice edit_neighbors "$B" --paired "$Pair" --refs "$Ref"
+nice -n19 "$py" -B scripts/check_edit_neighbors.py "$B" --published
+twice transfer_edit_readback "$B"
+nice -n19 "$py" -B scripts/transfer_edit_readback.py "$B" --published
+nice -n19 "$py" -B scripts/check_edit_crossings.py "$B" --first
+nice -n19 "$py" -B scripts/check_edit_crossings.py "$B" --published
+```
+
+The last check solves the signed line-distance polynomial for quadratic and cubic curves and requires an interior sign change. It also repeats meshing on failed outputs at both spacings. The original check and the supplementary check remain separate.
