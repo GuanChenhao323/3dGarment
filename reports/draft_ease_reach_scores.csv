@@ -1,0 +1,13 @@
+support,method,n,selected,matched,eligible,complete,abstained,failed,executed,moved,own,right_side,reached,own_miss,new,repaired,cut_failure,whole,excluded,gain,loss,whole_gain,whole_loss,multi
+all,mixed_single,16,16,16,16,11,1,0,15,11,12,11,4,8,1,0,0,1,2,0,0,0,0,0
+all,mixed_repeat,16,16,16,16,11,1,0,15,11,12,11,4,8,1,4,0,1,2,0,0,0,0,3
+all,mixed_ring,16,16,16,16,11,1,0,15,11,12,11,4,8,1,1,0,1,2,0,0,0,0,2
+all,mixed_isolated,16,16,16,16,11,1,0,15,10,13,11,5,8,6,0,0,0,2,1,0,0,1,0
+all,target_single,16,16,16,16,11,0,0,16,16,11,16,11,0,1,0,0,4,2,0,0,0,0,0
+all,target_repeat,16,16,16,16,11,0,0,16,16,12,16,12,0,1,4,0,4,2,1,0,0,0,3
+all,target_ring,16,16,16,16,11,0,0,16,16,11,16,11,0,1,1,0,4,2,0,0,0,0,2
+all,target_isolated,16,16,16,16,11,0,0,16,16,14,16,14,0,8,0,0,3,2,3,0,0,1,0
+all,matched_single,16,16,16,16,11,0,0,16,16,11,16,11,0,0,20,0,7,2,0,0,0,0,0
+all,matched_repeat,16,16,16,16,11,0,0,16,16,13,16,13,0,0,36,0,8,2,2,0,1,0,4
+all,matched_ring,16,16,16,16,11,0,0,16,16,12,16,12,0,0,26,0,8,2,1,0,1,0,4
+all,matched_isolated,16,16,16,16,11,0,0,16,16,14,16,14,0,8,0,0,3,2,3,0,0,4,0
