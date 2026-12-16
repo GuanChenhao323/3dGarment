@@ -58,3 +58,22 @@ For the [matched training objective](signed-feed.md), Coupled uses program label
 [Independent scores](../reports/conditional_controls_scores.csv) · [paired differences](../reports/conditional_controls_pairs.csv) · [rule recovery](../reports/intent_rules_scores.csv) · [paired rule differences](../reports/intent_rules_pairs.csv) · [why full correspondence fails](edge-assignment-results.md)
 
 For replay, use the controls archive from `verify_conditional_links.py --extra` then run `trace_plan_rules.py PAIRED REFS ROOT rules` in pilot and full mode. Fixed counts compare instruction content on Separate's initial address mapping only. They never supply instructions to a solver.
+
+## Do the gains depend on assignment or repeated designs?
+
+This post hoc check uses the [same 500 evaluation records](../scripts/cluster_plan_rules.py). We compare the ordered pair of reference edge addresses for every predicted stitch. In 174 cases both Separate and Equal had complete and identical initial correspondence. In two more both were complete with different addresses. Only Separate was complete in six, only Equal in ten, and neither in 308. **Every one of the 26 verification gains and seven losses occurred on the 174 with identical initial matches.** This rules out a change in the initial addresses as the explanation for those discordances. The post-generation groups are descriptive. The full 500 remain the denominator.
+
+The comparison of supervision sources behaves differently. Of the three Coupled verification gains against Measured, two occurred with identical complete initial addresses and one with a complete assignment only under Coupled. The single loss had identical complete addresses. See [paired strata](../reports/plan_strata.csv).
+
+We then grouped targets by the canonical signed contour graph, which ignores dimensions and panel names. We sampled 325 graphs with replacement 10,000 times (seed 1212), keeping all images of a sampled graph together and dividing by the number of images drawn. This targets the design-weighted contrast. The last column gives a different estimand, weighting each distinct graph equally.
+
+| Separate minus Equal | Net designs | Positive / negative graphs | Largest gain from one graph | Cluster interval, percentage points | Equal graph weights, points |
+|---|---:|---:|---:|---:|---:|
+| T2 | −46 | 10 / 68 | 11 | −15.95 to −1.64 | −16.83 |
+| Verified | +19 | 6 / 5 | 11 | −0.84 to +9.74 | +0.55 |
+| Joint success | +19 | 7 / 1 | 11 | +0.42 to +8.88 | +1.07 |
+| Exact and successful | +18 | 5 / 0 | 11 | +0.40 to +8.61 | +1.04 |
+
+Removing any one graph leaves at least eight net gains in verified designs, yet the magnitude depends strongly on the frequency of a few graphs. Merging free-edge runs gives 267 groups and a verification interval of −0.83 to +10.11 points. Under exact-graph clustering Coupled versus Measured has a verification interval of −0.38 to +1.23 points. These [sensitivity intervals](../reports/plan_clusters.csv) do not account for previous model or experiment selection. The present evidence is strongest for recovering instructions in a few recurring structures. It cannot support an across-topology verification claim.
+
+Run `cluster_plan_rules.py PAIRED REFS ROOT` first with `--first`, then without it. This analysis uses only previously sealed drawings, initial matches, outcomes and the development reference graph. No new predictions or selection by reference enter the comparison.

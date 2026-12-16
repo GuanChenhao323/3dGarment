@@ -147,3 +147,32 @@ def test_assignment_accounting():
                 and r["wrong"] == 0
                 and r["complete"] == b["complete_gain"] + b["complete_both"]
             )
+
+
+def test_conditions_and_clusters():
+    conditions = read("plan_strata")
+    clusters = read("plan_clusters")
+    assert len(conditions) == 50 and len(clusters) == 20
+    for z in clusters:
+        a, b, k = [z[f] for f in ("method", "control", "metric")]
+        rows = [
+            r
+            for r in conditions
+            if (r["method"], r["control"], r["metric"]) == (a, b, k)
+        ]
+        assert len(rows) == 5 and sum(r["n"] for r in rows) == z["n"] == 500
+        assert len({r["split"] for r in rows}) == 5
+        for r in rows:
+            assert r["first"] - r["second"] == r["higher"] - r["lower"]
+            assert 0 <= r["higher"] + r["lower"] <= r["n"]
+        d = sum(r["first"] - r["second"] for r in rows)
+        assert z["leave_min"] == d - z["max_gain"]
+        assert z["leave_max"] == d - z["min_gain"]
+        assert z["groups"] == {"exact": 325, "runs": 267}[z["split"]]
+        src = (
+            "intent_rules" if k in ("joint", "exact_joint") else "conditional_controls"
+        )
+        totals = {
+            r["method"]: r[k] for r in read(src + "_scores") if r["support"] == "all"
+        }
+        assert z["delta_ppm"] == d * 2000 == (totals[a] - totals[b]) * 2000
