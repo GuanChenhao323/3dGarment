@@ -50,3 +50,5 @@ do
   "${cpu[@]}" "${task[@]}" --published
 done
 ```
+
+Recreate the [figure](../paper/joint_ease.svg) from the aggregate CSV files with `python -B scripts/plot_joint_ease.py`. The script checks the geometry totals, the balance of paired changes and agreement with the execution totals before plotting.

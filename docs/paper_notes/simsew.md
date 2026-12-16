@@ -1,0 +1,5 @@
+# SimSew literature lead, 16 December 2026
+
+The [public index for SimSew](https://acceptodds.com/papers/iclr2027-12252) describes a submission involving stitch partner checks, reference length ratios and simulation readiness. Access to the [OpenReview record](https://openreview.net/forum?id=qxClNunZmR) could not be verified during this review. Treat the scope as provisional. Verify the paper version, editing inputs, construction checks and code before making method or numerical comparisons.
+
+Avoid claims of priority for checking a length ratio or for using simulation feedback. In our [fixed-drawing comparison](../joint-ease-results.md), a drawing with equal lengths may be consistent with either equality or a directed allowance. Holding the drawing and gathers fixed lets us test which permission the output conveys. The [projection comparison](../execute-ease-results.md) separately measures changes in geometry. We still need a test of whether the transmitted permission improves a subsequent edit.
