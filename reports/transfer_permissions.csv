@@ -1,0 +1,7 @@
+kind,stage,n,seams,failed,invalid,warnings,over,in_parent,new,peak_um,own_over,pass,both
+parent,curve,4,120,0,0,0,0,0,0,2990,0,4,4
+parent,dxf,4,120,0,0,0,0,0,0,2990,0,4,4
+parent,rest,4,120,0,0,0,0,0,0,2938,0,4,4
+edits,curve,16,448,0,0,0,0,0,0,2990,0,16,16
+edits,dxf,16,448,0,0,0,0,0,0,2990,0,16,16
+edits,rest,16,448,0,0,0,0,0,0,2938,0,16,16
