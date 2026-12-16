@@ -92,3 +92,44 @@ def test_warning_compares_both_drawings_and_retains_failure():
         "post": 0,
     }
     assert choose(dict(ok, bound=1), dict(ok, bound=1))["bound"] == 0
+
+
+def test_same_candidate_controls():
+    initial = table("free_choice_scores")
+    follow = table("free_max_scores")
+    for k in ("fallback", "maximum", "post"):
+        assert initial[k] == follow[k]
+    for name, data, arm in (
+        ("free_choice", initial, "bound"),
+        ("free_max", follow, "maximum"),
+    ):
+        for r in data.values():
+            assert (
+                sum(
+                    r[k]
+                    for k in (
+                        "ok",
+                        "generation_rejected",
+                        "relation_rejected",
+                        "solver_failed",
+                        "no_match",
+                    )
+                )
+                == r["n"]
+                == 500
+            )
+        with (REPORTS / (name + "_pairs.csv")).open() as f:
+            rows = list(csv.DictReader(f))
+        assert len(rows) == (len(data) - 1) * 8
+        for r in rows:
+            assert r["method"] == arm
+            k = r["metric"]
+            gain, loss = int(r["higher"]), int(r["lower"])
+            assert gain + loss + int(r["tied"]) == 500
+            if not k.endswith("_ppm"):
+                assert data[arm][k] - data[r["control"]][k] == gain - loss
+    assert (
+        initial["fallback"]["picked_table"]
+        == initial["native"]["generation_rejected"]
+        - initial["fallback"]["generation_rejected"]
+    )

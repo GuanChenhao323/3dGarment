@@ -45,3 +45,28 @@ Only 16 of the 72 excluded Program pairs had an emitted instruction that passed 
 twice scripts/check_bound_signals.py "$validation" "$refs" "$draw" "$lookup" "$head"
 cmp "$head/bound_alerts/all/scores.csv" reports/free_alert_scores.csv
 ```
+
+## Selecting between two drawings
+
+A warning could be useful even when it cannot supply the repair. We replayed the same two candidates for all 500 images. Native is Program executing its own instructions. Table is Geometry executing Procedure. Both use the original one-step solver. This requires both adapters and their decoding costs. Native wins ties. The fallback chooses Table when Native fails and Table is available. All other policies use this fallback first. They retain a failed Native output if both fail. With both available, the bound switches only if Native is flagged and Table is clear. The equal-bound control temporarily treats every stitch as plain for selection. Maximum compares the largest pre-solve seam residual under each candidate's own requests. Post compares the number of unsatisfied own requests after solving. We saved each choice before reading the outcome files. These are exploratory replays of known development images.
+
+| Selector | Table chosen | T2 | Verified | Joint | IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Native only | 0 | 108 | 76 | 64 | .6712 | .6105 |
+| Table only | 500 | 109 | 76 | 63 | .6802 | .6267 |
+| Fallback | 22 | 109 | 76 | 64 | .7014 | .6331 |
+| Equal bound | 44 | 118 | 79 | 67 | .7012 | .6388 |
+| Own bound | 59 | 122 | 82 | 69 | .7011 | .6388 |
+| Post | 167 | 122 | 82 | 69 | .6999 | .6445 |
+| Maximum | 225 | 124 | 84 | 69 | .7015 | .6547 |
+
+[Counts](../reports/free_choice_scores.csv) and [paired comparisons](../reports/free_choice_pairs.csv) include ten double rejections. Against Fallback the bound gains six verified designs and loses zero. Post verifies exactly the same designs as the bound. Against Maximum the bound gains three and loses five.
+
+A [follow-up control](../reports/free_max_scores.csv) fixes the two final outputs and varies only the requests used to compute the maximum. Under plain equality on both candidates, 83 verify. Using Procedure on both candidates gives 85. Native and Table using their own requests give 84, gaining three and losing two against equality and gaining two and losing three against Procedure. The [paired intervals](../reports/free_max_pairs.csv) for both differences include zero. Choice can improve on failure handling alone, but these data do not isolate an advantage for the emitted semantics. We keep the single-model comparison for the main experiment.
+
+```bash
+twice scripts/choose_free_drawing.py "$validation" "$draw" "$head"
+twice scripts/score_free_choice.py "$lookup" "$head"
+twice scripts/review_max_choice.py "$validation" "$draw" "$head"
+twice scripts/review_max_choice.py "$validation" "$draw" "$head" --lookup "$lookup"
+```
