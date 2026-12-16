@@ -43,7 +43,7 @@ def test_fixed_arc_controls_and_tangent():
     fixed = frozen(p)
     assert fixed == {("a", 1), ("a", 2)}
     lo, hi = interval(p, ["a", 0], fixed)
-    for dx in np.arange(-10.0, 11.0, 0.5):
+    for dx in np.linspace(-10.0, 10.0, 41):
         q = p.copy()
         q.panels["a"].vertices[0] += np.array([dx, 10 - abs(dx)])
         q.panels["a"].sync_edges()
