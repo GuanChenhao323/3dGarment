@@ -31,3 +31,17 @@ def test_proportional_keeps_the_longer_side_and_exact_tolerance():
     assert ops == [["gather", b, a, 1.5]]
     assert accepts(ops, {a: 103, b: 150})
     assert not accepts(ops, {a: 103.001, b: 150})
+
+
+def test_separate_false_permission_from_amount_and_side():
+    from explain_panel_screen import explain
+
+    a, b = ("a", 1), ("b", 3)
+    lens = {a: 106, b: 100}
+    pred = [["ease", a, b, 0.05]]
+    for op, label in [
+        (["seam_equal", a, b], "seam_equal_as_ease"),
+        (["ease", b, a, 0.05], "ease_side"),
+        (["ease", a, b, 0.01], "ease_amount"),
+    ]:
+        assert explain([op], pred, lens, False, True) == label

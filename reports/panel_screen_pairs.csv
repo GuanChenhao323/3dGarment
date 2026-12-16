@@ -1,0 +1,16 @@
+method,control,metric,parents,better,worse,groups,delta_ppm,lo_ppm,hi_ppm,graph_lo_ppm,graph_hi_ppm,gate
+interval,separate,false,115,0,13,55,7428,3442,12138,2338,13822,0
+interval,separate,miss,115,13,0,55,-11667,-19746,-4964,-21482,-4924,0
+interval,separate,error,115,13,13,55,-4239,-13588,4094,-15209,4280,0
+interval,proportional,false,115,4,10,55,3442,-272,7518,-347,8152,0
+interval,proportional,miss,115,14,0,55,-11123,-19022,-4890,-20586,-4630,0
+interval,proportional,error,115,17,10,55,-7681,-16721,145,-17468,-1111,0
+interval,ease_count,false,115,0,7,55,4348,1268,8152,1225,8588,0
+interval,ease_count,miss,115,11,2,55,-5688,-10689,-1341,-11654,-911,0
+interval,ease_count,error,115,11,9,55,-1341,-7482,4457,-7090,3733,0
+interval,categorical,false,115,1,2,55,-181,-2899,1993,-3151,2000,0
+interval,categorical,miss,115,1,0,55,-362,-1087,0,-1263,0,0
+interval,categorical,error,115,2,2,55,-543,-3261,1812,-3609,1718,0
+interval,lookup,false,115,4,0,55,-2264,-5072,-272,-5385,-292,0
+interval,lookup,miss,115,2,3,55,1087,-1630,4348,-2004,4845,0
+interval,lookup,error,115,6,3,55,-1178,-5072,2717,-5643,3125,0
