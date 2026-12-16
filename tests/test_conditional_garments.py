@@ -14,9 +14,9 @@ def read(name):
 SIZES = {"all": 500, "prior": 388, "unseen": 111, "new_order": 62, "new_graph": 34}
 
 
-def check_table(tag, columns):
+def check_table(tag, columns, arms=4):
     scores = {(r["support"], r["method"]): r for r in read(tag + "_scores")}
-    assert len(scores) == 20
+    assert len(scores) == len(SIZES) * arms
     for (s, _), r in scores.items():
         n = r["n"]
         assert (
@@ -69,3 +69,10 @@ def test_unchanged_plain_control():
             actual = scores[row["support"], "plain"]
             for k in actual.keys() - {"method"}:
                 assert row[k] == actual[k]
+
+
+def test_degree_garment_replay():
+    scores = check_table("degree_garments", 33, 3)
+    for row in read("conditional_garments_scores"):
+        if row["method"] == "joint":
+            assert scores[row["support"], "joint"] == row
