@@ -1,0 +1,75 @@
+import csv
+from pathlib import Path
+
+REPORTS = Path(__file__).resolve().parents[1] / "reports"
+
+
+def table(name, key="method", support="all"):
+    with (REPORTS / (name + ".csv")).open(encoding="utf8", newline="") as f:
+        rows = [v for v in csv.DictReader(f) if v["support"] == support]
+    assert len(rows) == len({v[key] for v in rows})
+    return {v[key]: {k: int(s) for k, s in v.items() if s.isdecimal()} for v in rows}
+
+
+def test_endpoint_bound_partitions_match_previous_oracle():
+    old = table("paired8_failures", "arm")
+    current = table("free_bound_scores")
+    assert set(current) == {"geometry", "program"}
+    for k, v in current.items():
+        baseline = old["continued" if k == "geometry" else k]
+        assert v["n"] == 500
+        assert v["complete"] == baseline["complete"]
+        assert (
+            v["single_miss"]
+            == baseline["residual"]
+            == v["recovered"] + v["unresolved"] + v["excluded"]
+        )
+        assert v["repeat_miss"] == v["excluded"] + v["unresolved"] + v["lost"]
+        assert (
+            v["excluded"] <= v["blocked_edges"] <= min(v["single_bad"], v["repeat_bad"])
+        )
+        assert v["blocked_edges"] == v["gather"] + v["ease"] + v["plain"]
+
+
+def test_all_active_edits_retained():
+    old = table("draft_ease_limit_scores")
+    current = table("draft_ease_reach_scores")
+    assert len(current) == 12
+    for k, v in current.items():
+        policy, solver = k.split("_")
+        orig = old[policy]
+        assert v["n"] == v["eligible"] == 16
+        assert v["reached"] + v["excluded"] <= 16
+        assert v["whole"] <= min(v["reached"], v["complete"])
+        assert v["reached"] - orig["reached"] == v["gain"] - v["loss"]
+        assert v["whole"] - orig["whole"] == v["whole_gain"] - v["whole_loss"]
+        if solver == "single":
+            for f in (
+                "new",
+                "repaired",
+                "moved",
+                "reached",
+                "whole",
+                "own_miss",
+                "executed",
+            ):
+                assert v[f] == orig[f]
+
+
+def test_reference_and_warning_audit():
+    truth = table("free_bound_scores")
+    alerts = table("free_alert_scores", support="complete")
+    assert set(alerts) == {"program_emitted", "program_procedure", "geometry_procedure"}
+    for k, v in alerts.items():
+        base = truth[k.split("_")[0]]
+        assert v["n"] == base["complete"] == v["complete"]
+        assert v["excluded"] == base["excluded"]
+        assert v["excluded_clean"] <= v["excluded_clean_edge"] <= v["excluded"]
+        assert v["same_seam"] <= v["both"] <= min(v["alerted"], v["excluded"])
+        assert v["blocked"] == base["blocked_edges"]
+        assert v["blocked_exact"] <= v["blocked_correct"] <= v["blocked"]
+        assert (
+            v["same_seam"]
+            <= v["blocked_alert"]
+            <= min(v["blocked"], v["warning_edges"])
+        )
