@@ -19,6 +19,8 @@ from seam_fragments import signature
 from select_by_draft import ARMS, predictions
 from summarize_visual_mates import interval
 
+from sewable.gen.stitch_program import compact
+
 
 def totals(rows):
     scores = []
@@ -94,7 +96,7 @@ def compare(text, arm, before, after, old, truth, pilot):
 
 
 def run(validation, refs, draw, lookup, head, first):
-    out = head / "refined_grade"
+    out = head / "refined_check"
     if not out.resolve().is_relative_to((Path.home() / "sim_outputs").resolve()):
         raise ValueError("Home only")
     if (
@@ -190,7 +192,8 @@ def run(validation, refs, draw, lookup, head, first):
                 first,
             )
             row["results"].update(values)
-        if pilot and i <= 120 and checked(out, pilot, i) != row:
+        # JSON serializes the audit's tuple-valued edge references as lists.
+        if pilot and i <= 120 and compact(checked(out, pilot, i)) != compact(row):
             raise ValueError("Pilot drift")
         record_json(out / name, row)
         files[name] = digest(out / name)
