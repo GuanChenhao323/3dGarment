@@ -2,6 +2,8 @@
 
 The [16 December log](reports/daily/2026-12-16.md) covers 500 image-conditioned drawings. [Instruction recovery](docs/joint-ease-results.md) and [solver execution](docs/execute-ease-results.md) use the same gather decisions. A [separate experiment](docs/neutral-joint.md) asks each policy to predict every operation before projection.
 
+In the [size edit test](docs/panel-edit-screen-results.md) a point prediction allowed 19 invalid edits. [Checking the required amount](docs/edit-permission-results.md) admitted 16 additional valid edits over the original screen, all from just four parents. The [DXF and rest mesh checks](docs/permission-transfer.md) follow those same proposals.
+
 The [contour reassignment study](docs/contour-domains.md) tests whether the generated panels could carry every target seam if the model could replace its entire stitch list. The [shared amount study](docs/shared-amounts.md) tests numerical decisions separately on the original generated addresses.
 
 The [panel plan experiment](docs/planned-stitches.md) trains both stitch decoders on the same per-panel counts, then tests how well they connect panels when those counts come from an image. It reports changes in sewing order and free-edge subdivision separately.
