@@ -1,0 +1,12 @@
+# Do the other stitch instructions protect a local edit?
+
+[Reading the existing gather amount](edit-readback-results.md) while retaining the model program damaged 18 previously passing other stitches among 134 stable targets. A simple reconstruction damaged 189. Reconstructing a rounded instruction at every stitch may cause avoidable harm. The two controls below test that explanation.
+
+Use all 388 archived inputs and the same measured target, parent, selected address and donor as Read. The commanded ratio is 1.05 times the greater of one and the measured donor-to-receiver ratio. Keep the solver, cutting checks and 10 mm L1 limit unchanged. No reference geometry or declaration enters projection.
+
+* Single supplies only the edited pair. Preserve the parent's list of stitches, including the edges constrained to move along their original directions. Remove the other numerical requests.
+* Proportional preserves every other current length ratio without rounding. Order each pair longer side first and impose the measured ratio as a numerical equality in the shared-length solver. This uses the solver's ratio equation even for a ratio of one. It makes no prediction about whether a seam was a gather, ease or equality. Existing pair lengths satisfy every such equation up to floating point precision.
+
+Replay Read and Visible in the pilot. Freeze all new steps before grading on the original reference order. The two new policies never see the remaining stored operations when constructing requests. Treat each failure as a miss. Reproduce the existing controls on the same starting point. First check ranks 113–120, then the entire population.
+
+The primary outcome among the 134 stable targets is full edited geometry with the same complete correspondence, all directed residuals passing and no cutting defect. Require more full successes for Read than each new control and a positive lower endpoint for both paired 95% intervals before claiming the remaining instructions help full designs. Otherwise keep the strongest geometry control. Report target hits, complete success, target hits with no harm or cutting failure, losses at other initially passing addresses, number of affected designs and changed target addresses. No harm is assessed on originally matched addresses and does not imply a full match. Use 10,000 paired design resamples, seed 1212, with separate reports on all 388 inputs, the 46 newly failing targets and the 26 complete, correct, newly failing parents. These are exploratory results. No change to the scalar or generation tests.
