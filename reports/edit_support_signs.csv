@@ -1,0 +1,8 @@
+control,gained,lost,better_parents,worse_parents,groups,positive,negative,max_gains,sign_p_ppm
+separate,16,0,4,0,55,4,0,6,125000
+ease_count_main,7,0,4,0,55,4,0,2,125000
+measured_main,4,0,3,0,55,3,0,2,250000
+categorical_main,0,0,0,0,55,0,0,0,1000000
+interval_side,7,1,3,0,55,3,0,2,250000
+interval,19,15,13,9,55,6,4,4,753906
+interval_loose,0,0,0,0,55,0,0,0,1000000
