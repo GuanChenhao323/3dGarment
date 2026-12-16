@@ -20,7 +20,7 @@ case "$root" in
 esac
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export PYTHONPATH="scripts:."
-fit="$root/curve_assignment"
+fit="$root/curve_assignment_v2"
 test -s "$fit/small/done.json"
 exec 9<"$fit"
 flock -n 9

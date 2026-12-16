@@ -182,15 +182,19 @@ def chamfer(x, y):
 
 
 def auxiliary(x, y, plans):
-    diag = chamfer(x, y).mean()
+    # SciPy selects assignments in double precision. Subtracting two large
+    # single-precision distances can erase a small but real assignment gap.
+    diag = chamfer(x.double(), y.double()).mean().to(x.dtype)
     if plans is None:
         return diag, x.new_zeros(()), 0
     good, bad, active, total = select(x.detach().numpy(), y.detach().numpy(), plans)
     if not good:
         return diag, diag * 0, 0
     i, j = torch.as_tensor(np.array(good + bad)).T
-    c, d = chamfer(x[i], y[j]).double().chunk(2)
+    c, d = chamfer(x[i].double(), y[j].double()).chunk(2)
     excess = (c - d).sum()
-    if abs(excess.detach().item() - total) > 1e-4 * len(good):
-        raise ValueError("Differentiable cost mismatch")
+    if not torch.isfinite(excess) or abs(excess.detach().item() - total) > 1e-4 * len(
+        good
+    ):
+        raise ValueError(f"Differentiable cost mismatch {excess.item()} vs {total}")
     return diag, (excess / len(x)).to(x.dtype), active

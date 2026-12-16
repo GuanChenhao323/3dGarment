@@ -56,7 +56,7 @@ def run(features, data, serial, plain, relations, receiver, base, root, first):
     recv, short = receivers(receiver, cfg, plain, relations, False)
     cls = heads(relations, plain, cfg)
     original, small = load(base, cfg, plain, relations, receiver)
-    fit = root / "curve_assignment/full"
+    fit = root / "curve_assignment_v2/full"
     models, pilot = restore(cfg, base, fit)
     p, pf = inputs(root / "plans", "all", "plan_conditional_links")
     b, bf = inputs(root / "draw", "all", "draw_conditional_links")

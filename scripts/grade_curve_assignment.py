@@ -175,7 +175,7 @@ def run(paired, refs, root, first):
     if not (
         info["plan"] == digest(Path("docs/curve-assignment-training.md"))
         and info["paired"] == h
-        and info["fit"] == digest(root / "curve_assignment/full/done.json")
+        and info["fit"] == digest(root / "curve_assignment_v2/full/done.json")
         and info["baseline"] == digest(root / "draw/all/done.json")
     ):
         raise ValueError("Stale drawings")

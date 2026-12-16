@@ -114,3 +114,17 @@ def test_legal_exchange_and_active_gradient():
     gap = auxiliary(pred, y, [plan])[1]
     gap.backward()
     assert torch.isfinite(pred.grad).all() and pred.grad.norm() > 0
+
+
+def test_assignment_gap_when_large_distances_almost_cancel():
+    rng = np.random.default_rng(1212)
+    y = torch.from_numpy(rng.normal(size=(3, 64, 2)).astype("float32")) * 100
+    x = y[[1, 0, 2]].clone()
+    x[0, :, 1] += 1e5
+    x.requires_grad_(True)
+    plan = choices((3, ((0, 1), (1, 2))))
+    _, z, active = auxiliary(x, y, [plan])
+    assert active == 1
+    assert 3 * z.item() == pytest.approx(39.50248556353818, abs=1e-5)
+    z.backward()
+    assert torch.isfinite(x.grad).all()

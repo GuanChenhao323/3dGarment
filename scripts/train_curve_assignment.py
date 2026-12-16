@@ -103,6 +103,7 @@ def protocol(cfg, base):
         "intervals": INTERVALS,
         "tie": TIE,
         "gap_weight": 1,
+        "distance_dtype": "float64",
         "weight": 0.25,
     }
 
@@ -136,7 +137,7 @@ def run(features, data, serial, plain, relations, receiver, vectors, root, first
     base = vectors / level
     fit = receiver / level
     old, short = load(base, cfg, plain, relations, fit)
-    out = root / "curve_assignment" / level
+    out = root / "curve_assignment_v2" / level
     if short != first or len(cfg["orders"]) != 18:
         raise ValueError("Archive mismatch")
     if not first and not restore(cfg, vectors / "small", out.parent / "small")[1]:
@@ -165,10 +166,12 @@ def run(features, data, serial, plain, relations, receiver, vectors, root, first
             raise ValueError("Order mismatch")
         total = {m: torch.zeros(6) for m in models}
         n = active = panels = 0
+        peaks = dict.fromkeys((*MODES, "target"), 0.0)
         for ids in chunks:
             a, y, idx, k, c, r, target = pack([rows[i] for i in ids])
             top = topology([n for i in ids for n in counts[i]], idx, len(a))
             ref = torch.cat([targets[i] for i in ids])
+            peaks["target"] = max(peaks["target"], ref.abs().max().item())
             kind = torch.cat([controls[i][0] for i in ids])
             params = torch.cat([controls[i][1] for i in ids])
             programs = [plans[i] for i in ids]
@@ -182,6 +185,7 @@ def run(features, data, serial, plain, relations, receiver, vectors, root, first
                 diag = excess = torch.zeros(())
                 if m != "free":
                     samples = sample(output[0], top, kind, params)
+                    peaks[m] = max(peaks[m], samples.detach().abs().max().item())
                     diag, excess, num = auxiliary(
                         samples, ref, programs if m == "graph" else None
                     )
@@ -211,14 +215,27 @@ def run(features, data, serial, plain, relations, receiver, vectors, root, first
                 "seams": n,
                 "panels": panels,
                 "active": active,
+                "peak_abs_mm": peaks,
                 "steps": len(chunks),
                 "loss": summary,
             }
+        )
+        torch.save(
+            {
+                "history": history,
+                "protocol": digest(out / "protocol.json"),
+                "models": {
+                    m: [z.state_dict() for z in triple] for m, triple in models.items()
+                },
+                "rng": torch.get_rng_state(),
+            },
+            out / f"epoch_{e + 1:02d}.pt",
         )
         print(
             e + 1,
             n,
             active,
+            {m: round(t, 2) for m, t in peaks.items()},
             {m: [round(t, 6) for t in v[-2:]] for m, v in summary.items()},
             flush=True,
         )
