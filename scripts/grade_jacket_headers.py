@@ -200,9 +200,9 @@ def tables(rows):
     data = [r["results"] for r in rows]
     for k in data[0]:
         summ = {f: sum(r[k][f] for r in data) for f in data[0][k]}
-        for f in summ:
+        for f, value in summ.items():
             if f.endswith("_ppm") or f == "motion_um":
-                summ[f] = round(summ[f] / len(data))
+                summ[f] = round(value / len(data))
         summ["cd_um"] = round(summ["cd_um"] / summ["scored"]) if summ["scored"] else ""
         scores.append(dict(support="all", method=k, n=len(data), **summ))
     for arm in ARMS:
