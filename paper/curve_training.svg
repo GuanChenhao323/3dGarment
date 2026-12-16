@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="326" viewBox="0 0 940 326" role="img" aria-labelledby="title desc">
+<title id="title">Contour loss spikes during training</title>
+<desc id="desc">Mean training contour distances peak at 43.5 mm for Shape and 79.1 mm for Graph. With a fallback for out-of-box centers both stay below 19 mm.</desc>
+<rect width="940" height="326" fill="white"/>
+<g font-family="Arial, sans-serif" font-size="14" fill="#27384c">
+<text x="20" y="25" font-size="18" text-anchor="start" font-weight="600">Training contour distance (mm)</text>
+<path d="M492 20L520 20" stroke="#a44214" stroke-width="3"/>
+<text x="530" y="25" font-size="14" text-anchor="start" font-weight="400">Area centroid</text>
+<path d="M676 20L704 20" stroke="#007573" stroke-width="3"/>
+<text x="714" y="25" font-size="14" text-anchor="start" font-weight="400">With center fallback</text>
+<text x="58" y="61" font-size="16" text-anchor="start" font-weight="600">Shape</text>
+<path d="M58 221.5L449 221.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="48" y="226.5" font-size="14" text-anchor="end" font-weight="400">20</text>
+<path d="M58 176.5L449 176.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="48" y="181.5" font-size="14" text-anchor="end" font-weight="400">40</text>
+<path d="M58 131.5L449 131.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="48" y="136.5" font-size="14" text-anchor="end" font-weight="400">60</text>
+<path d="M58 86.5L449 86.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="48" y="91.5" font-size="14" text-anchor="end" font-weight="400">80</text>
+<path d="M58 244L449 244" stroke="#8b9caa" stroke-width="1"/>
+<path d="M58 244L58 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="58" y="266" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<path d="M150 244L150 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="150" y="266" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<path d="M242 244L242 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="242" y="266" font-size="14" text-anchor="middle" font-weight="400">9</text>
+<path d="M357 244L357 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="357" y="266" font-size="14" text-anchor="middle" font-weight="400">14</text>
+<path d="M449 244L449 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="449" y="266" font-size="14" text-anchor="middle" font-weight="400">18</text>
+<text x="253.5" y="288" font-size="14" text-anchor="middle" font-weight="400">Training epoch</text>
+<polyline points="58,214.48 81,221.64 104,222.04 127,220.83 150,223.67 173,221.47 196,224.47 219,219.68 242,224.19 265,223.39 288,220.46 311,208.20 334,222.20 357,168.71 380,220.98 403,221.77 426,224.83 449,224.78" fill="none" stroke="#a44214" stroke-width="2.7" stroke-linejoin="round"/>
+<circle cx="357" cy="168.71" r="4" fill="#a44214"/>
+<text x="366" y="166" font-size="14" text-anchor="start" font-weight="600">43.5</text>
+<polyline points="58,225.27 81,225.52 104,225.63 127,225.82 150,226.05 173,226.22 196,226.36 219,226.47 242,226.61 265,226.63 288,226.73 311,226.82 334,227.00 357,227.06 380,227.06 403,227.11 426,227.18 449,227.22" fill="none" stroke="#007573" stroke-width="2.7" stroke-linejoin="round"/>
+<text x="518" y="61" font-size="16" text-anchor="start" font-weight="600">Graph</text>
+<path d="M518 221.5L909 221.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="508" y="226.5" font-size="14" text-anchor="end" font-weight="400">20</text>
+<path d="M518 176.5L909 176.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="508" y="181.5" font-size="14" text-anchor="end" font-weight="400">40</text>
+<path d="M518 131.5L909 131.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="508" y="136.5" font-size="14" text-anchor="end" font-weight="400">60</text>
+<path d="M518 86.5L909 86.5" stroke="#dfe6ea" stroke-width="1"/>
+<text x="508" y="91.5" font-size="14" text-anchor="end" font-weight="400">80</text>
+<path d="M518 244L909 244" stroke="#8b9caa" stroke-width="1"/>
+<path d="M518 244L518 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="518" y="266" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<path d="M610 244L610 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="610" y="266" font-size="14" text-anchor="middle" font-weight="400">5</text>
+<path d="M702 244L702 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="702" y="266" font-size="14" text-anchor="middle" font-weight="400">9</text>
+<path d="M817 244L817 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="817" y="266" font-size="14" text-anchor="middle" font-weight="400">14</text>
+<path d="M909 244L909 249" stroke="#8b9caa" stroke-width="1"/>
+<text x="909" y="266" font-size="14" text-anchor="middle" font-weight="400">18</text>
+<text x="713.5" y="288" font-size="14" text-anchor="middle" font-weight="400">Training epoch</text>
+<polyline points="518,214.28 541,220.71 564,220.00 587,222.67 610,222.12 633,222.30 656,215.56 679,221.72 702,88.42 725,222.60 748,213.40 771,217.82 794,221.19 817,218.81 840,223.69 863,222.37 886,220.56 909,224.05" fill="none" stroke="#a44214" stroke-width="2.7" stroke-linejoin="round"/>
+<circle cx="702" cy="88.42" r="4" fill="#a44214"/>
+<text x="711" y="85" font-size="14" text-anchor="start" font-weight="600">79.1</text>
+<polyline points="518,225.26 541,225.55 564,225.66 587,225.84 610,226.04 633,226.22 656,226.37 679,226.50 702,226.56 725,226.65 748,226.76 771,226.87 794,227.02 817,227.07 840,227.05 863,227.12 886,227.18 909,227.23" fill="none" stroke="#007573" stroke-width="2.7" stroke-linejoin="round"/>
+<text x="20" y="316" font-size="13" text-anchor="start" font-weight="400">Means over 313 batches per epoch. Each curve uses its own centering rule. These are training diagnostics.</text>
+</g></svg>
