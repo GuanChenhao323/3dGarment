@@ -1,0 +1,21 @@
+# Predicting every operation from a common drawing
+
+## Why a separate test?
+
+The [permission study](joint-ease-results.md) fixed a gather prediction trained with program labels. Its result cannot show whether those labels improve a complete prediction of equality, directed ease and gathering. The earlier [common drawing experiment](common-start.md) used Plain instead of Joint and omitted explicit ease from the model alternatives. This study combines an image-only Joint plan with a common Free drawing and the matched five-role readers. It is a development comparison, not the reserved test.
+
+## Inputs and prediction
+
+Keep the archived 500 image-only Joint action sequences and the corresponding Free panel coordinates before any linked seam-length closure. In the Free branch of `Vectors.forward`, the requested ratio is unused. The paired representation in `train_stitch_vertex.combine` zeroes the role channels. No reference pattern, mask, stitch, count, garment identity or declaration is used for image inference. The planner does have a training-derived vocabulary of optional panel slots. Do not equate a previously unseen graph with a design outside the drafting library.
+
+* Raw keeps the input geometry, with implicit equality only for the instruction diagnostic. Equal projects it under equality. Threshold uses pre-closure lengths as in the archived study. Separate predicts gathers with the original program reader.
+* Categorical and Interval each predict all operation types, directions and magnitudes from the image and predicted actions. Measured, Histogram and Ease count share Interval's architecture and training schedule. The latter two use aggregate class frequencies from program supervision to relabel measured training lengths. None receives the frozen Separate gather decisions. Verify that collapsing these predictions to the earlier protected-gather setting reproduces the archived treatment exactly.
+* Declared is computed only in the grader by transferring procedural operations at independently matched addresses and using equality on unmatched outputs. No model receives that correspondence. Treat it as a privileged diagnostic. A wrong initial drawing can prevent recovery even with these operations.
+
+All projected methods call the same routine once from the same drawing. Limit L1 displacement per vertex to 10 mm. The established objective targets 2.99 mm on equalities and zero residual on directed operations. Evaluate every request at 3 mm. Cache only identical requests within an image. Seal the prediction archive before grading. Start with ranks 1–8 and 113–120. Replay them unchanged over 1–500 and count all failures. Keep reference-assisted projections separate.
+
+## Decision before the pilot
+
+Compare Interval against Ease count for the label-source contrast and Equal for the value of a learned operation policy. Report raw, simple, measured, calibrated and categorical controls, plus the diagnostic. Retain whole-design verification and the original T2 separately. Report complete reference program recovery with satisfaction of the emitted instructions and verification, changed errors, cutter status, maximum motion, mean IoU and stitch F1, including the existing rare and unseen groups. Use paired 95% bootstrap intervals on designs and repeated reference graphs. Independent initial correspondence is common to all policies. Independently rematch valid projected drawings and require correspondence stability for verification. Geometric verification must stand on its own even if program recovery improves.
+
+Evidence for better sewing requires a positive verification difference with both lower design and exact-graph interval endpoints above zero, no increase in cutting failures, no drop in joint success, and changes in IoU and F1 of at least −.002 each. Apply separately to both contrasts. Require an improvement against Categorical before attributing any gain to the extra interval loss. If only instruction recovery improves, investigate editing value on the shared parent. If even Declared rarely converts complete starts, examine the displacement and cutting constraints before revising a predictor. No outcome substitutes for the prespecified 2,000-input test.
