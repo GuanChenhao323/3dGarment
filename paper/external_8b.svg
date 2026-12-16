@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="352.8pt" viewBox="0 0 792 352.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 352.8
+L 792 352.8
+L 792 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 27.72 129.8304
+L 36.432 129.8304
+L 36.432 121.3632
+L 27.72 121.3632
+z
+" style="fill: #516777"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 121.176 129.8304
+L 129.888 129.8304
+L 129.888 121.3632
+L 121.176 121.3632
+z
+" style="fill: #ae411d"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 248.688 129.8304
+L 257.4 129.8304
+L 257.4 121.3632
+L 248.688 121.3632
+z
+" style="fill: #007b72"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 27.72 201.096
+L 104.94 201.096
+L 104.94 172.1664
+L 27.72 172.1664
+z
+" style="fill: #516777"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 104.94 201.096
+L 362.34 201.096
+L 362.34 172.1664
+L 104.94 172.1664
+z
+" style="fill: #ae411d"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 362.34 201.096
+L 388.08 201.096
+L 388.08 172.1664
+L 362.34 172.1664
+z
+" style="fill: #007b72"/>
+  </g>
+  <g id="patch_8">
+   <path d="M 538.56 185.5728
+L 665.28 185.5728
+L 665.28 173.5776
+L 538.56 173.5776
+z
+" style="fill: #dee8ec"/>
+  </g>
+  <g id="patch_9">
+   <path d="M 538.56 185.5728
+L 546.04557 185.5728
+L 546.04557 173.5776
+L 538.56 173.5776
+z
+" style="fill: #153045"/>
+  </g>
+  <g id="patch_10">
+   <path d="M 538.56 214.8552
+L 665.28 214.8552
+L 665.28 202.86
+L 538.56 202.86
+z
+" style="fill: #dee8ec"/>
+  </g>
+  <g id="patch_11">
+   <path d="M 538.56 214.8552
+L 620.64 214.8552
+L 620.64 202.86
+L 538.56 202.86
+z
+" style="fill: #ae411d"/>
+  </g>
+  <g id="patch_12">
+   <path d="M 27.72 279.7704
+L 75.9825 279.7704
+L 75.9825 250.8408
+L 27.72 250.8408
+z
+" style="fill: #516777"/>
+  </g>
+  <g id="patch_13">
+   <path d="M 75.9825 279.7704
+L 381.645 279.7704
+L 381.645 250.8408
+L 75.9825 250.8408
+z
+" style="fill: #ae411d"/>
+  </g>
+  <g id="patch_14">
+   <path d="M 381.645 279.7704
+L 388.08 279.7704
+L 388.08 250.8408
+L 381.645 250.8408
+z
+" style="fill: #007b72"/>
+  </g>
+  <g id="patch_15">
+   <path d="M 538.56 264.2472
+L 665.28 264.2472
+L 665.28 252.252
+L 538.56 252.252
+z
+" style="fill: #dee8ec"/>
+  </g>
+  <g id="patch_16">
+   <path d="M 538.56 264.2472
+L 546.141538 264.2472
+L 546.141538 252.252
+L 538.56 252.252
+z
+" style="fill: #153045"/>
+  </g>
+  <g id="patch_17">
+   <path d="M 538.56 293.5296
+L 665.28 293.5296
+L 665.28 281.5344
+L 538.56 281.5344
+z
+" style="fill: #dee8ec"/>
+  </g>
+  <g id="patch_18">
+   <path d="M 538.56 293.5296
+L 656.135258 293.5296
+L 656.135258 281.5344
+L 538.56 281.5344
+z
+" style="fill: #ae411d"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="27.72" y="35.9856" transform="rotate(-0 27.72 35.9856)">Where do the external drawings fail?</text>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #516777" x="27.72" y="61.74" transform="rotate(-0 27.72 61.74)">112 front views across seven garment families   /   16 images per family   /   Both models use the same inputs</text>
+  </g>
+  <g id="text_3">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="27.72" y="103.0176" transform="rotate(-0 27.72 103.0176)">A    Outcomes on all 112 images</text>
+  </g>
+  <g id="text_4">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="449.064" y="103.0176" transform="rotate(-0 449.064 103.0176)">B    Two-panel drawings</text>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #516777" x="449.064" y="124.1856" transform="rotate(-0 449.064 124.1856)">Share of accepted outputs within each set</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="41.184" y="129.4776" transform="rotate(-0 41.184 129.4776)">Rejected</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="134.64" y="129.4776" transform="rotate(-0 134.64 129.4776)">Too few panels</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="262.152" y="129.4776" transform="rotate(-0 262.152 129.4776)">Correct count</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="27.72" y="163.6992" transform="rotate(-0 27.72 163.6992)">Geometry</text>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="66.33" y="189.390575" transform="rotate(-0 66.33 189.390575)">24</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="233.64" y="189.390575" transform="rotate(-0 233.64 189.390575)">80</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="375.21" y="189.390575" transform="rotate(-0 375.21 189.390575)">8</text>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="449.064" y="159.8184" transform="rotate(-0 449.064 159.8184)">Geometry</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #516777" x="449.064" y="183.456" transform="rotate(-0 449.064 183.456)">Development</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #153045" x="761.904" y="183.456" transform="rotate(-0 761.904 183.456)">28/474  (5.9%)</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #516777" x="449.064" y="212.7384" transform="rotate(-0 449.064 212.7384)">External</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #153045" x="761.904" y="212.7384" transform="rotate(-0 761.904 212.7384)">57/88  (64.8%)</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="27.72" y="242.3736" transform="rotate(-0 27.72 242.3736)">Program</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="51.85125" y="268.064975" transform="rotate(-0 51.85125 268.064975)">15</text>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="228.81375" y="268.064975" transform="rotate(-0 228.81375 268.064975)">95</text>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007b72" x="393.624" y="268.064975" transform="rotate(-0 393.624 268.064975)">2</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="449.064" y="238.4928" transform="rotate(-0 449.064 238.4928)">Program</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #516777" x="449.064" y="262.1304" transform="rotate(-0 449.064 262.1304)">Development</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #153045" x="761.904" y="262.1304" transform="rotate(-0 761.904 262.1304)">28/468  (6.0%)</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #516777" x="449.064" y="291.4128" transform="rotate(-0 449.064 291.4128)">External</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #153045" x="761.904" y="291.4128" transform="rotate(-0 761.904 291.4128)">90/97  (92.8%)</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153045" x="27.72" y="324.9288" transform="rotate(-0 27.72 324.9288)">Neither model recovered a complete stitch pairing. Every output with the correct panel count was a waistband skirt.</text>
+  </g>
+ </g>
+</svg>

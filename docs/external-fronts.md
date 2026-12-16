@@ -1,6 +1,6 @@
 # Can the image model recover external panel layouts?
 
-The continuous vector representation reproduces all 112 supplied reference patterns in this test. The image model misses even the target panel count on every design, including every candidate in both searches. A different score on the same candidates cannot recover these layouts. This is a failure of the current image generation pipeline. The check does not distinguish inadequate training support, weak visual conditioning and search pruning.
+The continuous vector representation reproduces all 112 supplied reference patterns in this test. The earlier compact image model misses the target panel count on every design, including every candidate in both searches. The [8B transfer experiment](#external-8b-results) recovers the count for a few skirts. Neither 8B model reproduces a complete sewing graph. These observations leave inadequate training support, weak visual conditioning and search behavior as possible explanations.
 
 ![Panel counts, IoU and seam recovery for each external series](../paper/external_transfer.svg)
 
@@ -154,3 +154,31 @@ bash scripts/run_external_8b.sh "$(command -v python)" "$Study" "$Fits" "$Valida
 ### December 16 execution order
 
 The shared GarmentCode volume became unavailable during the separate reserved study. Its original device was also absent. The external images remained readable. We therefore ran the external launcher independently using [the outage script](../scripts/run_external_during_outage.sh) at 57dacd65 with the same positional arguments as above and revision 04a93b95. This launch requires the interrupted state and the approved A800 on slot 1. Both external arms use that device. The script retains the original locks, six idle observations per arm, prompt audit, image hashes, adapters, projection and scoring code. For a fresh run use the standard launcher above. The [reserved recovery process](../scripts/resume_reserved_input.sh) checks for the original inputs and original GPU every five minutes before waiting for the external lock. No reserved outcomes inform the external comparison.
+
+## External 8B results
+
+![Allocation failures on the external set and two-panel frequency against development](../paper/external_8b.svg)
+
+| Drawing | Scored / 112 | Correct panel count | Exact graph | All joins | Cut passes | Mean IoU | Stitch F1 | Chamfer on scored (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Geometry raw | 88 | 8 | 0 | 0 | 88 | .2289 | .0119 | 58.33 |
+| Geometry with Procedure | 88 | 8 | 0 | 0 | 88 | .2288 | .0119 | 58.33 |
+| Program raw | 97 | 2 | 0 | 0 | 96 | .1818 | .0040 | 68.15 |
+| Program with Emitted | 97 | 2 | 0 | 0 | 96 | .1818 | .0040 | 68.16 |
+
+[All outcomes](../reports/external_8b_transfer_scores.csv) retain failed generations. The 8B models generated too few panels in 80 and 95 cases respectively. Every correct count was a skirt with a waistband. Every such output also had the correct number of stitches. None recovered the graph. Even taking the largest hit count across tied minimum-cost panel assignments leaves no fully matched example. The total recovered stitches under the original geometric assignment are 10 of 1,536 for Geometry raw and 4 of 1,536 for Program with Emitted. Both the cut checks and mean IoU can give partial credit to an incomplete garment.
+
+The [paired analysis](../reports/external_8b_transfer_pairs.csv) puts the Program with Emitted minus Geometry raw IoU difference at −.0470 (exploratory image bootstrap interval −.0714 to −.0230). Rotating drawings within family lowers mean IoU from .2289 to .2003 for raw Geometry and .1818 to .1571 for Program with Emitted. This is a descriptive check on image specificity. There are only seven families and the images within each share a design template.
+
+The [panel audit](../reports/external_8b_panel_scores.csv) finds two panels on 28/474 and 28/468 accepted development drawings. This rises to 57/88 and 90/97 on external images. For the 16 three-panel sleeveless jackets, 15 Geometry and 14 Program outputs parse. Every one has two panels and two joins, against three and four in the source. Neither model matches any of the 64 source joins, even under favorable tie resolution. The source patterns pass the earlier representation round trip.
+
+The next experiment should intervene before the model closes the panel list. A supplied panel count would be a privileged diagnostic. A deployable alternative has to predict the count from the same image. Require both count recovery and actual pairing improvements. Keep the 112 examples exploratory after this diagnosis.
+
+```bash
+for flag in --first ""; do
+  python -B scripts/audit_external_panel_counts.py "$External" "$Validation" ${flag}
+done
+cmp "$External/counts/all/scores.csv" reports/external_8b_panel_scores.csv
+python -B -m pytest -q -p no:cacheprovider tests/test_external_8b_transfer.py
+python -B scripts/plot_external_8b.py
+```

@@ -1429,3 +1429,9 @@ On a design chosen by pre-edit conditions, the change from failure to success su
 We [bounded attainable seam lengths](../docs/free-seam-bounds.md) on fully matched development outputs using the original geometry, a 10 mm L1 endpoint budget and fixed interior controls. Under independent declarations, 37 of 39 Geometry drawings and 32 of 33 Program drawings that missed a directed constraint after one step contained a provably out-of-range seam under these restrictions. Up to six steps with the same total path allowance recovered two Geometry drawings and no Program drawings on the directed check. The remaining Program miss is unresolved. These counts condition on complete correspondence and do not include other reasons for failing whole-design verification.
 
 Reference geometry sometimes contradicts its own declaration. Among fully matched outputs for which every reference seam passed its declared tolerance, the bound still excluded 27 of 114 Geometry and 26 of 101 Program drawings. Improving the first drawing or the available degrees of freedom matters even with correct instructions. The bound alone cannot identify which instruction should be issued.
+
+### Transfer to unseen external patterns
+
+Both adapters fail to recover complete stitch graphs on [112 external front views](../docs/external-fronts.md#external-8b-results). Of 112 outputs, Geometry rejects 24 and generates too few panels on 80. Program rejects 15 and generates too few on 95. Across 16 sleeveless jackets outside the pinned default upper-body decomposition, all accepted outputs have two panels and two joins. Each target requires three panels and four joins. A solver that preserves connectivity cannot restore the missing panel. This experiment challenges external coverage and provides no test of construction intent because the external patterns lack independent declarations.
+
+![Panel allocation and external topology failure](external_8b.svg)

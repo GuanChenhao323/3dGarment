@@ -62,3 +62,33 @@ def test_external_scores():
             assert diff == int(r["higher"]) - int(r["lower"])
         if b.startswith("shift_"):
             assert not any(r[x] for x in ("p_ppm", "lo_ppm", "hi_ppm"))
+
+
+def test_panel_counts_account_for_failures():
+    data = rows("scores")
+    tab = {(r["support"], r["method"]): r for r in data}
+    with (
+        Path(__file__).resolve().parents[1] / "reports/external_8b_panel_scores.csv"
+    ).open() as f:
+        counts = list(csv.DictReader(f))
+    for r in counts:
+        assert int(r["n"]) == int(r["rejected"]) + int(r["valid"])
+        assert int(r["two_two"]) <= int(r["two"]) <= int(r["valid"])
+        assert 1 <= int(r["distinct"]) <= int(r["valid"])
+        if r["support"] == "development":
+            assert int(r["n"]) == 500
+            continue
+        source = tab[r["support"], r["method"] + "_raw"]
+        assert int(r["valid"]) == sum(
+            int(r[k]) for k in ("same_count", "too_few", "too_many")
+        )
+        assert int(r["too_many"]) == 0
+        assert r["same_count"] == source["panel_count"]
+        assert r["valid"] == source["scored"]
+        assert r["exact"] == source["exact"] == "0"
+        assert r["complete"] == source["complete"] == "0"
+        assert r["same_counts"] == r["same_count"]
+        if r["support"] not in ("all", "skirt_waistband"):
+            assert r["same_count"] == "0"
+        if r["support"] == "jacket_sleeveless":
+            assert r["two_two"] == r["valid"]
