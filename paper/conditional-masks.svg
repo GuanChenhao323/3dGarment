@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#162d40" role="img" aria-labelledby="t d">
+  <title id="t">Which mistakes survive every change of seam partners?</title>
+  <desc id="d">Of 500 independent image predictions, 318 match the target panel graph. The remaining 172 have incompatible counts and 10 have incompatible panel degrees. With the predicted masks unchanged, shifting the scores of link options preserves incidence but loses 51 oriented and 27 exact contours on balance.</desc>
+
+  <rect width="920" height="380" fill="white"/>
+  <text font-weight="bold" font-size="19" x="30" y="32">A   Panel graph agreement across 500 designs</text>
+  <text font-size="14" fill="#43566a" x="30" y="56">Panel and stitch counts agree on 328 designs. Ten of those have incompatible panel degrees.</text>
+  <g transform="translate(30 71)">
+    <rect width="546.96" height="38" fill="#126d6c"/>
+    <rect x="546.96" width="295.84" height="38" fill="#af4926"/>
+    <rect x="842.8" width="17.2" height="38" fill="#643d7b"/>
+    <text font-weight="bold" fill="white" x="14" y="24">318 correct graphs</text>
+    <text font-weight="bold" fill="white" x="561" y="24">172 incompatible counts</text>
+    <path d="M851 38v13h-14" fill="none" stroke="#643d7b" stroke-width="1.5"/>
+    <text font-weight="bold" text-anchor="end" x="830" y="56">10 incompatible degrees</text>
+  </g>
+  <path stroke="#d3dce3" stroke-width="1" d="M30 148H890"/>
+  <text x="30" y="179" font-weight="bold" font-size="19">B   Change only the image scores for seam partners</text>
+  <circle cx="610" cy="174" r="6" fill="#126d6c"/>
+  <text x="623" y="179">Aligned</text>
+  <path d="M716 168h12v12h-12z" fill="#af4926"/>
+  <text x="737" y="179">Shifted by 250</text>
+  <text font-size="14" fill="#43566a" x="30" y="201">All 500 masks retain information from their original image. Points show counts of correct predictions.</text>
+  <g transform="translate(210 223)">
+    <path stroke="#d3dce3" stroke-width="1" d="M0 0v116M134 0v116M268 0v116M402 0v116M536 0v116M670 0v116"/>
+    <g text-anchor="middle">
+      <text font-size="14" fill="#43566a" x="0" y="137">0</text><text font-size="14" fill="#43566a" x="134" y="137">100</text>
+      <text font-size="14" fill="#43566a" x="268" y="137">200</text><text font-size="14" fill="#43566a" x="402" y="137">300</text>
+      <text font-size="14" fill="#43566a" x="536" y="137">400</text><text font-size="14" fill="#43566a" x="670" y="137">500</text>
+    </g>
+    <text x="-180" y="23">Panel multigraph</text>
+    <text x="-180" y="63">Oriented order</text>
+    <text x="-180" y="103">Exact contour graph</text>
+    <path d="M340.36 58H408.7M203.68 98H239.86" stroke="#9caab5" stroke-width="3"/>
+    <g fill="#af4926">
+      <rect x="418.12" y="10" width="16" height="16"/>
+      <rect x="334.36" y="52" width="12" height="12"/>
+      <rect x="197.68" y="92" width="12" height="12"/>
+    </g>
+    <g fill="#126d6c" stroke="white" stroke-width="1.5">
+      <circle cx="426.12" cy="18" r="6"/><circle cx="408.7" cy="58" r="7"/><circle cx="239.86" cy="98" r="7"/>
+    </g>
+    <text x="442" y="23" font-weight="bold">318 both</text>
+    <text x="329" y="63" text-anchor="end">254</text><text x="421" y="63" font-weight="bold">305</text>
+    <text x="192" y="103" text-anchor="end">152</text><text x="252" y="103" font-weight="bold">179</text>
+  </g>
+</svg>

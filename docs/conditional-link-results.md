@@ -45,3 +45,38 @@ Every forced value agreed with the reference at its resolution. Among 310 cases 
 ## Reproduction order
 
 Use the sealed boundary fit and the same paired image features. Run each stage with `--first` then without it. The scripts check the development order and require replay of ranks 1–8 and 113–120. Call `plan_conditional_links.py`, `grade_conditional_links.py`, `audit_conditional_masks.py`, `certify_mask_freedom.py` and `audit_predicted_masks.py` in that order. Each accepts `--help` for the source directories. The two supplied-mask diagnostics never feed the generated plans. Only aggregate tables are published.
+
+![Incompatible degrees and scores under shifted links](../paper/conditional-masks.svg)
+
+## Independent garment verification
+
+We used the [frozen drawing comparison](conditional-drawings.md). Every plan was passed to the same two-pass drawing pipeline under Separate, followed by independent matching. Rejected generations stay in the denominator and receive zero IoU and F1. The original Plain generator rejected 15 designs. All bundle plans produced valid drawings. No further solver or instruction failures occurred.
+
+| Planner | Complete | T2 | T2 and complete | Cut failures | Verified | Exact and verified | Panel IoU | Pair F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plain | 183 | 179 | 113 | 67 | 111 | 78 | .7012 | .7127 |
+| Joint | 184 | 181 | 118 | 80 | 115 | 76 | .7410 | .7694 |
+| Half | 182 | 180 | 116 | 80 | 113 | 76 | .7421 | .7697 |
+| Conditional | 182 | 179 | 115 | 77 | 113 | 77 | .7422 | .7704 |
+
+The primary comparison lost three verifications and gained one for Conditional versus Joint (−0.4 points, paired 95% interval −1.2 to +0.4). Against Plain it gained ten and lost eight (+0.4 points, −1.2 to +2.2). IoU and pairing F1 increased relative to Plain by .0410 and .0577 respectively. These planners have different priors and rejection rates. On 111 unseen contours, Plain, Joint, Half and Conditional verified four, seven, six and six. Each verified one design with exact structure. Conditional satisfied its own requests on 475 of 500 designs, far above its 113 independent successes. Retain the original Joint score for the comparison of training changes.
+
+[Garment scores](../reports/conditional_garments_scores.csv) · [paired changes](../reports/conditional_garments_pairs.csv)
+
+## Training the occupied boundary
+
+The [degree experiment](mask-degrees.md) reproduced the original training history and all parameters of the final Joint model. All three fits returned valid plans on every image. Weight doubles the existing mask loss and Degree adds the negative log probability of the correct degree.
+
+| Fit | Stitch count | Degree multiset | Multigraph | Oriented order | Signed contour |
+|---|---:|---:|---:|---:|---:|
+| Joint | 327 | 316 | 316 | 301 | 177 |
+| Weight | 335 | 323 | 321 | 307 | 184 |
+| Degree | 338 | 329 | 328 | 319 | 186 |
+
+Degree versus Weight recovered 19 panel graphs and lost 12 (+1.4 points, paired 95% interval −0.8 to +3.6). Relative to Joint the corresponding counts were 24 and 12 (+2.4 points, 0 to +4.8). Degree still produced too few stitches on 111 images and too many on 51. Across all designs it omitted 542 stitches and added 195 by count, compared with 520 and 246 under Joint. More exact counts can coexist with larger deficits. One Degree case had the correct degree multiset and an incorrect multigraph.
+
+Among the 111 unseen contours, Joint, Weight and Degree recovered 37, 34 and 37 multigraphs, 29, 28 and 31 oriented orders and six, seven and six exact graphs. Degree passes the prespecified gate for drawing, with inconclusive evidence for the primary contrast. We will compare Degree against Weight and Joint on independent verification, with paired 10,000-resample intervals and the same diagnostic endpoints as above. Keep all cases. Reuse a sealed drawing only for identical actions on the same image. A gain in panel incidence alone cannot establish better garments.
+
+[Degree totals](../reports/degree_scores.csv) · [paired changes](../reports/degree_pairs.csv)
+
+The location of the intervention matters. [SewFusion, section on Panel-Forcing](https://arxiv.org/html/2609.23548v1) trains geometry generation under predicted topology while keeping the topology training teacher-forced. [Wang et al.](https://arxiv.org/abs/2607.21213) infer coarse and fine correspondence given panel shapes. Our degree experiment changes which boundaries are emitted from an image before geometry and matching. Neither paper supplies a directly comparable score. [Our prior training-context experiment](training-contexts.md) changed the inputs to the instruction head and found no gain in verification. The present test does not establish that a single image uniquely identifies the hidden pattern.
