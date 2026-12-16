@@ -10,9 +10,13 @@ rev=$5
 exec 4>>"$study/input_recovery.lock"
 flock -n 4
 test "$rev" = 3858d262543f3f816e6892aed35ccfd75ac78fc5
-echo "$(date -Is) checking reserved inputs before recovery"
-"$py" -B -u - "$study/reserved_e1" <<'PY'
-import hashlib,json,sys,time
+gpu=$(awk '/waiting for paired validation 500 geometry on GPU-/ {print $NF}' "$validation/run.log" | sort -u)
+[[ "$gpu" =~ ^GPU-[0-9a-f-]{36}$ ]]
+grep -Fq "waiting for paired validation 500 program on $gpu" "$validation/run.log"
+grep -Fq "waiting for 8B train geometry on $gpu" "$study/smoke_queue.log"
+echo "$(date -Is) checking reserved inputs and original device $gpu before recovery"
+"$py" -B -u - "$study/reserved_e1" "$gpu" <<'PY'
+import hashlib,json,subprocess,sys,time
 from pathlib import Path
 dest=Path(sys.argv[1])
 def load(name,expected):
@@ -30,16 +34,28 @@ def ready(p):
             return bool(f.read(1))
     except OSError:
         return False
+def visible():
+    try:
+        ids=subprocess.check_output(
+            ["nvidia-smi","--query-gpu=uuid","--format=csv,noheader"],
+            text=True,stderr=subprocess.DEVNULL,timeout=15)
+    except (OSError,subprocess.SubprocessError):
+        return False
+    return sys.argv[2] in ids.splitlines()
 wait_for=paths[1704]
-print("Waiting for mounted inputs")
+last=None
 while True:
-    if ready(wait_for) and ready(paths[0]) and ready(paths[-1]):
+    state=(ready(wait_for) and ready(paths[0]) and ready(paths[-1]),visible())
+    if state!=last:
+        print("Input probes readable:",state[0],"original device visible:",state[1])
+        last=state
+    if all(state):
         missing=next((p for p in paths if not p.is_file()),None)
         if missing is None:
             break
         wait_for=missing
     time.sleep(300)
-print("Original paths restored")
+print("Original paths and device restored")
 PY
 # The external job holds the external lock throughout its GPU and CPU phases.
 exec 5>>"$study/external_fronts.lock"
