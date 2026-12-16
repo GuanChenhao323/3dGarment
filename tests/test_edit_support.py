@@ -31,3 +31,19 @@ def test_credible_side_with_inadequate_amount_and_multiple_seams():
 def test_use_joint_probability_with_five_roles():
     vals = mass((torch.zeros(1, 5), torch.zeros(1, 2, len(CAPS)), None))
     assert abs(sum(vals[0][0]) - 0.2) < 1e-8
+
+
+def test_identical_graph_edits_do_not_create_multiple_votes():
+    from audit_edit_support import compare
+
+    a = {
+        "graph": "a",
+        "edits": [{"approvals": {"interval_main": 1, "base": 0}, "allowed": 1}],
+    }
+    b = {**a, "graph": "b"}
+    c = {**a, "graph": "c"}
+    result = compare([a, a, b, c], "base")
+    assert result["positive"] == 3
+    assert result["better_parents"] == 4
+    assert result["max_gains"] == 2
+    assert result["sign_p_ppm"] == 250000
