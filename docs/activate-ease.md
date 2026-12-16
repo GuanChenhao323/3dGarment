@@ -69,3 +69,27 @@ Run `twice scripts/diagnose_ease_limits.py "$validation" "$refs" "$lookup" "$hea
 We ran the CPU Warp backend with the default cotton settings, 25 mm mesh spacing, generated or reference placement, a procedural body and a 240-frame cap. The mesh replay checked rest coordinates, faces, placement, panel membership and the last trajectory frame. Two of three selected addresses had no Mixed ease request. Only one edited trial could run. There were three parents, one edit and three references. None converged. All four generated trials and two references dropped more than one metre on average across vertices. Two parents, the edited trial and two references had nonadjacent triangle intersections at the final frame. The seven runs therefore provide no evidence of improved three-dimensional fit. The failed reference controls require an assembly investigation before interpreting differences between policies.
 
 [Assembly counts](../reports/draft_ease_xpbd_scores.csv) keep the three selected cases in each row. The displacement, strain and mean seam gap columns sum per-run statistics over simulated cases. The absent edits contribute no measurements.
+
+## Can the same edit fit the displacement budget?
+
+We replayed all 16 out-of-tolerance targets. The same edit parent, frozen correspondence and 3 mm check apply in every column. Single uses the original solver. The CSV field suffix `repeat` in this diagnostic denotes iterative solving with the edit active. The earlier no-edit control is separate. Iterative relinearizes the violated seams after each accepted step, up to six steps. Each vertex has a total of 10 mm of L1 travel across all steps. We subtract the path already traveled, including motion that was later reversed. Each step protects previously satisfied requests. Ring also exposes the other endpoints of requests touching an active vertex. Isolated removes all requests except the target during the solve. The evaluator still checks every matched seam.
+
+| Supplied instructions | Single | Iterative | Ring | Isolated |
+|---|---:|---:|---:|---:|
+| Mixed | 4 / 1 | 4 / 1 | 4 / 1 | 5 / 0 |
+| Correct target | 11 / 4 | 12 / 4 | 11 / 4 | 14 / 3 |
+| All matched corrected | 11 / 7 | 13 / 8 | 12 / 8 | 14 / 3 |
+
+Each cell reports target hits / whole designs out of 16. Only the first row uses model information throughout. The [paired results](../reports/draft_ease_reach_scores.csv) include one Mixed abstention. A whole pass requires all addresses matched, the target attained on the correct side, no other directed error and valid cuts.
+
+Two of the five single-step misses with a correct target are beyond reach under this endpoint budget. They are excluded even if other seams are dropped. Isolating the target reaches the other three but introduces eight errors on other seams over the 16 designs. The extra ring has no target advantage over repeating the original active set. We carry Iterative forward to both free generators as a development ablation.
+
+### Bound and scope
+
+For each straight or Bézier edge we bound the evaluator's length with control points fixed. Its quadrature is a positive weighted sum of norms of affine derivatives, hence convex in the endpoints. The tangent at the original endpoints gives a lower bound. For each movable endpoint subtract 10 times the infinity norm of its gradient from the original length. Clip the result at zero. An upper bound follows by evaluating every pair of extreme points of the endpoint displacement diamonds. Endpoints incident to circular arcs stay fixed. Treating shared endpoints independently relaxes the problem.
+
+Let the resulting intervals be [a, A] and [b, B]. For a gather ratio r, the residual is at least max(0, a/r − B, b − A/r). For ordinary equality set r to one. For a directed ease allowance e, use max(0, a/(1+e) − B, b − A). Activating its upper limit instead uses the ratio equation with r = 1+e. We exclude a request only when the bound exceeds 3.00001 mm. A smaller bound leaves feasibility open. These bounds concern the implementation's curve lengths, frozen controls, pairing and arc restrictions.
+
+[Bartol et al., Section 3.2](https://arxiv.org/html/2606.29419v1) optimize anisotropic body-relative material allowance and couple corresponding seam segments with length and shape terms. In this experiment the edited variable is a directed allowance between two generated edges. The isolated control tests the cost of ignoring their neighboring requests.
+
+Run `twice scripts/probe_ease_reach.py "$validation" "$refs" "$lookup" "$head"` after the earlier diagnosis.

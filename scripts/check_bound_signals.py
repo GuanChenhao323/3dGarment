@@ -74,8 +74,8 @@ def measure(p, ops, archive, links, ref):
                 "blocked": int(key in blocked),
                 "alert": int(key in alerts),
                 "source_bad": int(residual(gt, request) > 3),
-                "correct": hit["three"],
-                "exact": hit["exact"],
+                "correct": hit.get("three", 0),
+                "exact": hit.get("exact", 0),
             }
         )
     bad = [x for x in proof if x["blocked"]]
@@ -116,7 +116,7 @@ def tables(rows):
 
 
 def run(validation, refs, draw, lookup, head, first):
-    out = head / "bound_signals"
+    out = head / "bound_alerts"
     root = head / "seam_bounds"
     if (
         not out.resolve().is_relative_to((Path.home() / "sim_outputs").resolve())
@@ -205,6 +205,9 @@ def run(validation, refs, draw, lookup, head, first):
                     old["proof"][a]["initial"],
                     reference(truth[c["garment_id"]]),
                 )
+                hits = sum(x["correct"] for x in row["proof"][key])
+                if hits != old["results"][key]["correct"]:
+                    raise ValueError("Original agreement count changed")
         if pilot and i <= 8 and checked(out, pilot, i) != row:
             raise ValueError("Changed pilot")
         record_json(out / name, row)
