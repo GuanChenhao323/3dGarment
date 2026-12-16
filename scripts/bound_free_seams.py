@@ -1,6 +1,7 @@
 """Bound directed reference residuals on fully matched 8B development drawings only."""
 
 import argparse
+import json
 from pathlib import Path
 
 from bound_paired_assignments import LOOK
@@ -122,7 +123,7 @@ def tables(rows):
 
 
 def run(validation, refs, lookup, head, first):
-    out = head / "free_bounds"
+    out = head / "seam_bounds"
     if (
         not out.resolve().is_relative_to((Path.home() / "sim_outputs").resolve())
         or digest(lookup / "all/done.json") != LOOK
@@ -186,7 +187,7 @@ def run(validation, refs, lookup, head, first):
             )
         if pilot and i <= 8 and compact(checked(out, pilot, i)) != compact(row):
             raise ValueError("Pilot drift")
-        record_json(out / name, row)
+        record_json(out / name, json.loads(compact(row)))
         saved[name] = digest(out / name)
         rows.append(row)
         if i % 50 == 0:

@@ -1,6 +1,7 @@
 """Grade sealed path-limited projections against the original per-design one-step outcomes."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -96,7 +97,7 @@ def compare(text, arm, before, after, old, truth, pilot):
 
 
 def run(validation, refs, draw, lookup, head, first):
-    out = head / "refined_check"
+    out = head / "refined_scores"
     if not out.resolve().is_relative_to((Path.home() / "sim_outputs").resolve()):
         raise ValueError("Home only")
     if (
@@ -195,7 +196,7 @@ def run(validation, refs, draw, lookup, head, first):
         # JSON serializes the audit's tuple-valued edge references as lists.
         if pilot and i <= 120 and compact(checked(out, pilot, i)) != compact(row):
             raise ValueError("Pilot drift")
-        record_json(out / name, row)
+        record_json(out / name, json.loads(compact(row)))
         files[name] = digest(out / name)
         results.append(row["results"])
         if i % 25 == 0:
