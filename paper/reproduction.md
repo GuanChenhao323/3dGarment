@@ -1917,3 +1917,14 @@ nice -n18 "$py" -B scripts/check_bounded_evidence.py "$root"
 ```
 
 The driver may also accept the fit PID followed by the original post-fit driver PID when those processes are still active. The blind stage requires sealed unguarded predictions. It replays both original heads on the pilot. Only the grading stage reads validation references. It requires the full unguarded scoring archive, uses the same evaluator and checks all original Free outcomes again. The final reconstruction checks the five-arm score and raw tables, all original scores and the paired and graph-level summaries.
+
+### Applying the predeclared decisions
+
+After the full independent grades are sealed, run the first command for the original three heads and the second when all five are ready.
+
+```bash
+"$py" -B scripts/curve_decision.py "$star"
+"$py" -B scripts/curve_decision.py "$star" --bounded
+```
+
+Each command reconstructs the corresponding aggregates and checks the original evidence before applying the [original criteria](../docs/curve-assignment-training.md). The second applies the [center comparison](../docs/bounded-centers.md) separately. Each contrast gives method minus control. Divide summed per-design IoU and pairing F1 differences by 500 million for mean differences on the unit scale. The checks use integer sums before rounding the means. An eligible center and evidence for the assignment term are distinct decisions. These are development selection criteria and do not establish statistical significance or performance on reserved designs.
