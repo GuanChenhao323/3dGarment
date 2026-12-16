@@ -1439,3 +1439,9 @@ Both adapters fail to recover complete stitch graphs on [112 external front view
 ### Independent checks after iterative projection
 
 On 388 development images, relinearizing the emitted requests up to six times with a fixed total path allowance increased satisfaction of the model's own instructions from 118 to 131. [Independent whole-design verification](../docs/free-seam-bounds.md#does-iteration-help-on-generated-requests) remained at the same 58 designs. Cutting failures rose from 31 to 50. The geometry-only adapter with a trained lookup gained two verified designs under iteration, with cutting failures rising from 25 to 50. The single-step solver remains our baseline.
+
+### Limits of whole-edge seam addresses
+
+In a [privileged count intervention](../docs/jacket-counts.md), we supplied the correct panel and stitch counts to both frozen generators on 16 external sleeveless jackets. Mean panel IoU rose from .404 to .622 for Geometry and from .359 to .609 for Program. Neither recovered all four reference joins on any jacket. Geometry recovered the panel adjacency with multiplicities on all 16. Program did so on five.
+
+The back requires four distinct sewn edges separated by four unsewn spans. A representation that attaches a seam to an entire edge must allocate at least eight edges to this panel. None of the 32 generated drawings had enough edges on one panel, even after allowing arbitrary reassignment. Combining consecutive unsewn edges into one span leaves this obstruction intact. A planar merge and opening operation on 101 training designs produced 191 drawings with the required cyclic arrangement. Learning pair scores on these drawings improved over the same classifier trained on their sources, but did not consistently outperform the generators' own predictions. The experiment concerns one layout and supplies no independent evidence about ease or gathering.

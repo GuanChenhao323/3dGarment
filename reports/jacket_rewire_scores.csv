@@ -1,0 +1,9 @@
+support,method,n,joins,matched,complete,adjacent,order,gaps
+all,geometry_raw,16,64,3,0,16,15,0
+all,geometry_length,16,64,0,0,0,0,0
+all,geometry_original,16,64,0,0,0,0,0
+all,geometry_edited,16,64,8,0,0,0,0
+all,program_raw,16,64,9,0,5,5,0
+all,program_length,16,64,1,0,0,0,0
+all,program_original,16,64,1,0,0,0,0
+all,program_edited,16,64,8,0,1,1,0

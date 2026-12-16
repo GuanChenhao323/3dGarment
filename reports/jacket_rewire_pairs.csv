@@ -1,0 +1,7 @@
+support,method,control,n,higher,lower,tied,delta
+all,geometry_edited,geometry_raw,16,8,3,5,5
+all,geometry_edited,geometry_length,16,8,0,8,8
+all,geometry_edited,geometry_original,16,8,0,8,8
+all,program_edited,program_raw,16,1,2,13,-1
+all,program_edited,program_length,16,8,1,7,7
+all,program_edited,program_original,16,7,0,9,7
