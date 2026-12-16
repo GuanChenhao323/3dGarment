@@ -77,7 +77,8 @@ def run(
     p, pf = inputs(root / "plans", "all", "plan_conditional_links")
     d, df = inputs(root / "draw", "all", "draw_conditional_links")
     if not (
-        p["paired"] == d["paired"] == cfg["paired"]
+        p["paired"] == cfg["paired"]
+        and d["weights"][:2] == [digest(z / "done.json") for z in (plain, relations)]
         and d["plans"] == digest(root / "plans/all/done.json")
         and len(x) == 500
     ):
