@@ -122,3 +122,46 @@ def test_gather_controls():
             assert all_[cell]["n"] + all_["both"]["n"] == g["all", m][f]
         for m in ("fixed", "local"):
             assert sum(r[m] for r in all_.values()) == g["all", m][f]
+
+
+def test_outline_projection():
+    g = crosscheck("verified_outlines")
+    assert len(g) == 15
+    for file in ("conditional_garments_scores", "intent_links_scores"):
+        for r in read(file):
+            if r["method"] == "joint":
+                z = g[r["support"], "free"]
+                assert all(z[k] == v for k, v in r.items() if k != "method")
+    for r in read("outlines_scores"):
+        z = g[r["support"], r["method"]]
+        assert r["over"] - z["fixed"] + z["harmed"] == z["over"]
+        assert all(r[k] == z[k] for k in ("valid", "complete", "matched", "n"))
+    overlap = read("verified_outlines_overlap")
+    assert len(overlap) == 60
+    for tag, size in SIZES.items():
+        for a, b in (
+            ("relative", "individual"),
+            ("relative", "free"),
+            ("individual", "free"),
+        ):
+            d = {
+                r["metric"]: r
+                for r in overlap
+                if (r["support"], r["method"], r["control"]) == (tag, a, b)
+            }
+            assert sum(z["n"] for z in d.values()) == size
+            for f in ("verified", "joint"):
+                for cell, r in d.items():
+                    assert r["n"] == sum(
+                        r[f + "_" + k] for k in ("both", "gain", "loss", "neither")
+                    )
+                    if cell in ("neither", "loss"):
+                        assert r[f + "_gain"] == r[f + "_both"] == 0
+                    if cell in ("neither", "gain"):
+                        assert r[f + "_loss"] == r[f + "_both"] == 0
+                for m, t in ((a, "gain"), (b, "loss")):
+                    assert (
+                        sum(r[f + "_" + t] + r[f + "_both"] for r in d.values())
+                        == g[tag, m][f]
+                    )
+                    assert d[t]["n"] + d["both"]["n"] == g[tag, m]["complete"]
