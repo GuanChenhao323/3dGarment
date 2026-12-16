@@ -3,12 +3,12 @@
 import argparse
 from pathlib import Path
 
-import networkx as nx
 import numpy as np
 from compare_vertex_transfer import inputs
 from direct_gather_mode import finish
 from draw_port_stream import checked
 from edge_assignment_gap import graph
+from factor_panel_matches import factor, minimum
 from grade_conditional_links import STRATA
 from match_witness import EPS, assign, total
 from plan_conditional_links import PILOT, private
@@ -92,22 +92,18 @@ def evaluate(base, gt, old):
     d = base["drawings"][base["owners"]["joint"]]["entries"]["separate"]["drawing"]
     left, names, a = encode(parse_output(compact(d["geometry"]), "geometry")[0])
     right, targets, b = encode(gt)
-    idx = {k: i for i, k in enumerate(targets)}
-    options = []
-    for m in nx.algorithms.isomorphism.MultiGraphMatcher(
-        left, right
-    ).isomorphisms_iter():
-        if len(options) >= 20000:
-            raise ValueError("Permutation limit")
-        options.append([idx[m[k]] for k in names])
-    options = np.asarray(options, dtype=int)
+    plan = factor(left, names, right, targets)
     proof = old["proof"]
-    if proof and len(options) != proof["permutations"]:
+    if proof and plan[-1] != proof["permutations"]:
         raise ValueError("Missing permutations")
     res = {}
     for k in METHODS:
         cost = np.array([[price(x[k], y[k], k) for y in b] for x in a])
-        res[k] = gap(cost, options)
+        if not np.isfinite(cost).all():
+            raise ValueError("Invalid costs")
+        res[k] = minimum(cost, plan) - total(cost, assign(cost))
+        if res[k] < -EPS:
+            raise ValueError("Invalid assignment")
     if (res["dense"] > EPS) != (old["reason"] == "panel") or (
         proof and abs(res["dense"] - proof["panel_gap"]) > EPS
     ):
@@ -163,7 +159,7 @@ def run(paired, refs, root, first):
         or any(hashes[k] != cfg["sources"][k] for k in ("draw", "edge_gap_v2"))
     ):
         raise ValueError("Inputs changed")
-    out = root / "contour_proxy"
+    out = root / "contour_proxy_v2"
     out.mkdir(exist_ok=True)
     record_json(
         out / "protocol.json",
@@ -174,7 +170,9 @@ def run(paired, refs, root, first):
             "refs": cfg["refs"],
             "helpers": {
                 **cfg["helpers"],
-                **signature((*SOURCES.values(), "edge_assignment_gap")),
+                **signature(
+                    (*SOURCES.values(), "edge_assignment_gap", "factor_panel_matches")
+                ),
             },
             "modules": cfg["modules"],
             "sources": hashes,
