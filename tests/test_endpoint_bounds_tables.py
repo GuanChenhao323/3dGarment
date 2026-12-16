@@ -73,3 +73,22 @@ def test_reference_and_warning_audit():
             <= v["blocked_alert"]
             <= min(v["blocked"], v["warning_edges"])
         )
+
+
+def test_warning_compares_both_drawings_and_retains_failure():
+    from choose_free_drawing import choose
+
+    reject = {"status": "generation_rejected"}
+    ok = {"status": "ok", "bound": 0, "equal": 0, "maximum": 1.0, "post": 0}
+    assert set(choose(reject, reject).values()) == {0}
+    assert set(choose(ok, reject).values()) == {0}
+    assert set(choose(reject, ok).values()) == {1}
+    assert set(choose(ok, ok).values()) == {0}
+    assert choose(dict(ok, bound=1), ok) == {
+        "fallback": 0,
+        "bound": 1,
+        "equal": 0,
+        "maximum": 0,
+        "post": 0,
+    }
+    assert choose(dict(ok, bound=1), dict(ok, bound=1))["bound"] == 0
