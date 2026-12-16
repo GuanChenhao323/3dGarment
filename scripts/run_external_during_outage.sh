@@ -34,10 +34,11 @@ check_sources() {
 }
 check_sources
 source scripts/wait_stitch_device.sh
-gpu=$(awk '/waiting for paired validation 500 geometry on GPU-/ {print $NF}' "$validation/run.log" | sort -u)
-[[ "$gpu" =~ ^GPU-[0-9a-f-]{36}$ ]]
-grep -Fq "waiting for paired validation 500 program on $gpu" "$validation/run.log"
+# This device was cleared for both external arms only. Never select a fallback.
+gpu=$(nvidia-smi -i 1 --query-gpu=uuid --format=csv,noheader)
+[[ "$gpu" = "GPU-d10fad7d-382d-9e59-54ec-b64081ae78ab" ]]
 nvidia-smi -i "$gpu" --query-gpu=uuid --format=csv,noheader | grep -Fxq "$gpu"
+echo "$(date -Is) external device $gpu on index 1"
 cmd=("$py" -B -u scripts/decode_external_8b.py "$study" "$fits" "$validation" "$pred" "$out")
 nice -n19 "${cmd[@]}" audit
 for arm in geometry program; do
