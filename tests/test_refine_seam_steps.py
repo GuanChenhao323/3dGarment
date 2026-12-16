@@ -66,3 +66,15 @@ def test_unchanged_first_lp_and_protected_neighbor():
     q, trace = refine(p, ops, ring=True)
     assert residual(q, OP) <= 3 and residual(q, ops[1]) <= 3
     assert all(t["max_path"] <= 10.00001 for t in trace)
+
+
+def test_ease_reverse_bound_is_unscaled_and_does_not_force_cap():
+    from bound_free_seams import floor_gap
+
+    ease = ["ease", ["a", 0], ["b", 0], 0.1]
+    gather = ["gather", ["a", 0], ["b", 0], 1.1]
+    assert floor_gap(ease, (95, 96), (100, 103)) == 4
+    assert floor_gap(ease, (100, 101), (100, 100)) == 0
+    assert floor_gap(gather, (100, 101), (100, 100)) > 8
+    assert floor_gap(ease, (120, 135), (95, 100)) == pytest.approx(120 / 1.1 - 100)
+    assert floor_gap(["seam_equal"], (105, 110), (92, 101)) == 4
