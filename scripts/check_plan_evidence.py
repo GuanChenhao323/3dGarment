@@ -5,6 +5,7 @@ import csv
 import io
 from pathlib import Path
 
+import grade_curve_assignment as curves
 import grade_gather_attribution as gather
 import grade_relative_outlines as initial
 import verify_relative_outlines as projected
@@ -59,7 +60,11 @@ def check_design(scores):
 
 def run(root, stage, first, published):
     private(root)
-    folder, prefix, grader = STAGES[stage]
+    folder, prefix, grader = (
+        ("curve_grade", "curve_assignment", curves)
+        if stage == "curves"
+        else STAGES[stage]
+    )
     out = root / folder
     part = "first" if first else "all"
     meta, files = inputs(out, part, grader.__name__)
@@ -70,7 +75,7 @@ def run(root, stage, first, published):
         sources = ("draw_outlines", "draw", "garments")
         versions = {"draw_outlines": meta["draw"], "garments": meta["base"]}
     else:
-        sources = gather.ARCHIVES if grader is gather else projected.SOURCES
+        sources = gather.ARCHIVES if grader is gather else grader.SOURCES
         versions = meta["sources"]
         if set(sources) != set(versions):
             raise ValueError("Missing upstream manifest")
@@ -92,6 +97,22 @@ def run(root, stage, first, published):
             raise ValueError(f"Pilot mismatch {i}")
         if grader is not initial:
             check_design(r["scores"])
+        if grader is curves:
+            for arm in curves.ARMS:
+                a, z = r["raw"][arm], r["scores"][arm]
+                if z["valid"] and (
+                    a["complete"] != z["complete"]
+                    or a["matched"] != z["matched"]
+                    or a["over"] - z["fixed"] + z["harmed"] != z["over"]
+                ):
+                    raise ValueError("Seam transition mismatch")
+            if (
+                r["scores"]["free"]
+                != checked(root / "verify_outlines", upstream["verify_outlines"], i)[
+                    "scores"
+                ]["free"]
+            ):
+                raise ValueError("Changed baseline")
         rows.append(r)
     if not first:
         if any(sum(k in r["tags"] for r in rows) != n for k, n in STRATA.items()):
@@ -115,7 +136,7 @@ def run(root, stage, first, published):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("stage", choices=(*STAGES, "all"))
+    p.add_argument("stage", choices=(*STAGES, "all", "curves"))
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--first", action="store_true")
     mode.add_argument("--published", action="store_true")
