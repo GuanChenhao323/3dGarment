@@ -42,11 +42,11 @@ def block_assignment(c, gen, ref, mapping):
     for (u, v), src in a.items():
         dst = b[u, v]
 
-        def price(s, t):
+        def price(s, t, u=u, v=v):
             return float(c[u][s[0], t[0]] + c[v][s[1], t[1]])
 
-        def reverse(s, t):
-            return u == v and price(s, t[::-1]) < price(s, t)
+        def reverse(s, t, loop=u == v, price=price):
+            return loop and price(s, t[::-1]) < price(s, t)
 
         cost = np.array(
             [[price(s, t[::-1] if reverse(s, t) else t) for t in dst] for s in src]
@@ -108,11 +108,13 @@ def measure(pn, gn, panel, edgemat, gen, ref, limit=20000):
     panel_gap = lowest - best
     winner = None
     ties = 0
-    for v, m in options:
+    # A tied witness must be independent of the hash order used by the matcher.
+    for v, m in sorted(options, key=lambda item: tuple(ix[item[1][k]] for k in pn)):
         if v > lowest + EPS:
             continue
         ties += 1
-        c = {y: edgemat(x, y) for x, y in m.items()}
+        m = {x: m[x] for x in pn}
+        c = {m[x]: edgemat(x, m[x]) for x in pn}
         chosen = block_assignment(c, gen, ref, m)
         if hits(chosen, gen, ref, m) != len(gen):
             raise ValueError("Incomplete witness")

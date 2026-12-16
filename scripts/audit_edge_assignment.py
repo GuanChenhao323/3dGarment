@@ -117,7 +117,7 @@ def run(paired, refs, root, first):
         )
     ):
         raise ValueError("Wrong archive")
-    out = root / "edge_gap"
+    out = root / "edge_gap_v2"
     out.mkdir(exist_ok=True)
     record_json(
         out / "protocol.json",

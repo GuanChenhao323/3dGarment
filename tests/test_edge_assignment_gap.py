@@ -20,7 +20,7 @@ def test_exhaustive_parallel_loop_and_rectangular():
     for _ in range(6):
         c = {1: rng.uniform(size=(4, 5)), 0: rng.uniform(size=(3, 2))}
 
-        def cost(p):
+        def cost(p, c=c):
             return sum(total(d, p[k]) for k, d in c.items())
 
         best = block_assignment(c, gen, ref, mapping)
