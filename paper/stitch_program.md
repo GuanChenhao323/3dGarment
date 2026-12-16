@@ -1424,6 +1424,22 @@ For a separate execution test we start from each projected parent and give both 
 
 On a design chosen by pre-edit conditions, the change from failure to success survived DXF sew-line measurement and rest-mesh discretization. At a fixed triangulation the edited geometry reduced the final mean target gap in both tests. The effect on nonadjacent triangle intersections reversed. On the parent's triangulation the count changed from 8 to 23. On the edited triangulation it changed from 20 to zero. Comparing only the native meshes would have hidden this sensitivity.
 
+### What can a proportional edit tell us about the saved amount?
+
+Consider a gather whose address and donor remain fixed. Let $t$ be its independently declared ratio, $r$ the ratio supplied by an editing policy, and $s$ the requested factor of change. The output has donor and receiver lengths $D'$ and $R'$. Before taking absolute values, the independent error decomposes as
+
+$$
+\frac{D'}{st}-R'
+=\frac{r}{t}\left(\frac{D'}{sr}-R'\right)
++\left(\frac{r}{t}-1\right)R'.
+$$
+
+The first term measures how closely the output executes the policy. The second is the error from the policy's choice of ratio. Even perfect execution leaves the original relative error in that choice. A small final error can also result from cancellation.
+
+Suppose we measure the parent lengths $D,R$ and choose $r=D/R$ with $D\geq R$. The second term becomes $(R'/R)(D/t-R)$. Under exact execution and unchanged receiver length, the output has precisely the parent's signed reference error, regardless of the requested proportional increase. For example, a parent with $D=120$ mm, $R=100$ mm and $t=1.2$ fails a 5% increase if held fixed. Measuring it and increasing $D$ to 126 mm satisfies the new target exactly. This uses only the chosen address, direction and the two lengths.
+
+This explains why a successful edit on a parent that already passes is weak evidence for retaining the numerical instruction. The [measurement comparison](../docs/edit-readback.md) includes stable targets that already miss their original reference, and tests the measured alternative on the same solver. We still require independent rematching. The identity alone says nothing about a change of address, a clipping of $D/R$ to one, or damage to other seams.
+
 ### Which failures can additional solver steps repair?
 
 We [bounded attainable seam lengths](../docs/free-seam-bounds.md) on fully matched development outputs using the original geometry, a 10 mm L1 endpoint budget and fixed interior controls. Under independent declarations, 37 of 39 Geometry drawings and 32 of 33 Program drawings that missed a directed constraint after one step contained a provably out-of-range seam under these restrictions. Up to six steps with the same total path allowance recovered two Geometry drawings and no Program drawings on the directed check. The remaining Program miss is unresolved. These counts condition on complete correspondence and do not include other reasons for failing whole-design verification.

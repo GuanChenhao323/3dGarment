@@ -1939,3 +1939,5 @@ nice -n19 bash scripts/run_edit_readback.sh "$py" "$Pair" "$Ref" "$B"
 ```
 
 The driver can wait for the bounded-center drawing job by taking its driver PID and drawing directory as two final arguments. After publication rerun `scripts/check_edit_readback.py "$B" --published` with the same interpreter to compare the three public tables against the private results. The coverage rows use all inputs for target success and only stable targets for collateral harm. Use counts for cutting and failure totals across all eligible edits.
+
+For the exploratory parent breakdown run `nice -n19 "$py" -B scripts/summarize_edit_parents.py "$B"` after the full independent checks. The column `before` indicates that the parent satisfies the original reference. The separate column `correct` checks the predicted amount on the reference receiver. Each policy is compared with Stored on the same four disjoint strata. The primary contrast still uses all stable targets.
