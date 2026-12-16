@@ -1,0 +1,11 @@
+support,subset,n,panels,degrees,sizes,positions,exact,incidence,oriented
+all,corrected,173,144,102,65,64,51,100,84
+all,unchanged,327,325,316,185,185,177,316,301
+unseen,corrected,68,47,25,11,10,3,24,14
+unseen,unchanged,43,41,37,10,10,6,37,29
+new_order,corrected,47,33,15,7,7,0,14,6
+new_order,unchanged,15,13,11,6,6,4,11,6
+prior,corrected,135,112,85,53,53,42,83,71
+prior,unchanged,253,251,242,139,139,134,242,232
+new_graph,corrected,27,19,9,3,3,0,9,5
+new_graph,unchanged,7,5,3,3,3,2,3,2
