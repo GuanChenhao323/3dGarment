@@ -1,0 +1,8 @@
+category,n,losses,failed,erase_rule_any,erase_joint_any,erase_own,erase_clean,interval_rule_any,interval_joint_any,interval_own,interval_clean,necessary,only
+equality,500,20,0,0,0,20,20,0,0,20,20,5,5
+gather,500,20,0,0,0,20,20,0,0,20,20,0,0
+reverse,500,20,0,0,0,20,20,0,0,20,20,8,7
+matched,500,20,0,0,0,20,20,0,0,20,20,0,0
+bound,500,20,0,0,0,20,20,0,0,20,20,8,7
+unchanged_ease,500,20,0,0,0,20,20,0,0,20,20,0,0
+unchanged_other,500,20,0,0,0,20,20,0,0,20,20,0,0
