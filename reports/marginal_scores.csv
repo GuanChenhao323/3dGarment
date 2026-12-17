@@ -1,0 +1,17 @@
+support,method,n,l1,hit,odd,invalid_size,invalid,diff_panels,diff_endpoints
+all,joint,500,1320,316,0,0,0,0,0
+all,marginal,500,1343,248,94,0,94,123,196
+all,rotated,500,6953,6,94,0,94,466,488
+all,training,500,4845,0,500,0,500,500,500
+unseen,joint,111,561,37,0,0,0,0,0
+unseen,marginal,111,591,17,34,0,34,51,67
+unseen,rotated,111,1782,0,21,0,21,107,108
+unseen,training,111,1399,0,111,0,111,111,111
+novel,joint,42,305,6,0,0,0,0,0
+novel,marginal,42,313,0,14,0,14,22,30
+novel,rotated,42,813,0,7,0,7,38,41
+novel,training,42,674,0,42,0,42,42,42
+miss,joint,36,305,0,0,0,0,0,0
+miss,marginal,36,299,0,12,0,12,17,24
+miss,rotated,36,710,0,5,0,5,32,35
+miss,training,36,580,0,36,0,36,36,36
