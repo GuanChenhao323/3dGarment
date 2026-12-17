@@ -155,3 +155,5 @@ The [image-only results](docs/profile-head-results.md), [weight bound](docs/prof
 In the [whole-design edit audit](docs/design-edit-results.md), just four of 30 newly recovered programs improved agreement on the complete set of proposed edits.
 
 The [numerical request study](docs/amount-selection-results.md) traces candidate rankings through independent instruction checks and geometric execution on the same 500 generated drawings.
+
+The [regional image comparison](docs/quadrant-results.md) measures how many target graphs can be built from the model outputs and how often blind recombination selects them.

@@ -1,0 +1,15 @@
+method,control,metric,gain,loss,delta_ppm,lo_ppm,hi_ppm,groups,graph_lo,graph_hi
+product,product_whole,valid,0,0,0,0,0,325,0,0
+product,product_whole,panels,7,3,8000,-4000,20000,325,-4032,21277
+product,product_whole,stitches,8,6,4000,-10000,18000,325,-10929,18833
+product,product_whole,both,8,5,6000,-8000,20000,325,-8403,20455
+product,product_whole,incidence,8,5,6000,-8000,20000,325,-8403,20455
+product,product_whole,oriented,12,3,18000,4000,34000,325,3738,33932
+product,product_whole,exact,11,6,10000,-6000,26000,325,-6048,26531
+mixture,mixture_whole,valid,0,0,0,0,0,325,0,0
+mixture,mixture_whole,panels,3,2,2000,-6000,10000,325,-6667,11038
+mixture,mixture_whole,stitches,4,7,-6000,-20000,6000,325,-19418,6608
+mixture,mixture_whole,both,4,6,-4000,-16000,8000,325,-16634,8299
+mixture,mixture_whole,incidence,4,5,-2000,-14000,10000,325,-13972,9960
+mixture,mixture_whole,oriented,7,4,6000,-6000,20000,325,-6424,19028
+mixture,mixture_whole,exact,5,7,-4000,-18000,10000,325,-17965,9785
