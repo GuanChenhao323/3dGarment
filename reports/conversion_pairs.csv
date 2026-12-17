@@ -1,0 +1,15 @@
+arm,vs,metric,n,both,gain,loss,neither
+program_emitted,geometry_raw,verified,500,48,28,11,413
+program_emitted,geometry_raw,retained,500,48,28,11,413
+program_emitted,geometry_equal,verified,500,48,28,17,407
+program_emitted,geometry_equal,retained,500,47,29,17,407
+program_emitted,geometry_equal,retained_joint,500,32,32,2,434
+program_emitted,geometry_procedure,verified,500,61,15,15,409
+program_emitted,geometry_procedure,retained,500,61,15,15,409
+program_emitted,geometry_procedure,retained_joint,500,53,11,9,427
+program_emitted,program_equal,verified,500,56,20,3,421
+program_emitted,program_equal,retained,500,56,20,3,421
+program_emitted,program_equal,retained_joint,500,32,32,0,436
+program_emitted,program_procedure,verified,500,71,5,2,422
+program_emitted,program_procedure,retained,500,71,5,2,422
+program_emitted,program_procedure,retained_joint,500,58,6,0,436

@@ -1,0 +1,8 @@
+arm,n,verified,dxf,mesh,retained,joint,retained_joint
+geometry_raw,500,59,59,59,59,-1,-1
+geometry_equal,500,65,64,65,64,34,34
+geometry_procedure,500,76,76,76,76,63,62
+program_raw,500,58,58,58,58,-1,-1
+program_equal,500,59,59,59,59,32,32
+program_procedure,500,73,73,73,73,58,58
+program_emitted,500,76,76,76,76,64,64
