@@ -14,6 +14,7 @@ from edge_assignment_gap import inspect
 from free_boundary_lengths import restore
 from grade_conditional_links import STRATA
 from guard_cut_geometry import failures
+from minimum_seam_radius import individual
 from ordered_maps import alternatives, bounds, degrees, local_scores
 from plan_conditional_links import PILOT, private
 from predict_stitch_program import digest, record_json
@@ -22,6 +23,7 @@ from score_rule_recovery import expected
 from score_stitch_program import parse_output, reference
 from screen_panel_edits import accepts, lengths
 from seam_fragments import signature
+from seam_reach import floor_error
 from stitch_topology import structure
 
 from sewable.gen.stitch_program import compact, expand
@@ -61,8 +63,8 @@ def partition(g, t, top, raw, p, gt):
     return classify({**top, **raw}, witness), witness
 
 
-def evaluate(b, u, n, z, ref):
-    obj = b["drawings"][b["owners"]["joint"]]["free"]["drawing"]["geometry"]
+def evaluate(draw, u, n, z, ref):
+    obj = draw["drawings"][draw["owners"]["joint"]]["free"]["drawing"]["geometry"]
     p = parse_output(compact(obj), "geometry")[0]
     gt, graph = reference(ref)
     g = structure(obj)
@@ -100,6 +102,22 @@ def evaluate(b, u, n, z, ref):
         raw["complete"]
         and bounds(blocks, lambda m: [all(mapping[k] == v for k, v in m.items())])[0][0]
     )
+    ranges = {v: individual(p.edge(v), 10.0) for v in addresses}
+
+    def available(m):
+        moving = fixed = True
+        for a, b, _ in g[1]:
+            if a not in m:
+                continue
+            kind, donor, val, _ = truth[tuple(sorted((m[a], m[b])))]
+            if m[b] == donor:
+                a, b = b, a
+            op = [kind, a, b, val]
+            moving &= floor_error(op, ranges[a][0], ranges[b][0]) <= 3.000001
+            fixed &= floor_error(op, ranges[a][1], ranges[b][1]) <= 3.000001
+        return [moving, fixed]
+
+    (endpoint, _), (direction, _) = bounds(blocks, available)
     result = {}
     for k in ARMS:
         old = n["scores"][k]
@@ -119,7 +137,11 @@ def evaluate(b, u, n, z, ref):
             if geom != bool(old["directed"]) or full != bool(old["full_rule"]):
                 raise ValueError("Different reference semantics")
         (a, b), (c, d), (e, f) = bounds(blocks, score)
+        if not a <= direction <= endpoint:
+            raise ValueError("Bound excludes a real projected drawing")
         result[k] = {
+            "endpoint_any": endpoint,
+            "direction_any": direction,
             "possible": a,
             "robust": b,
             "rule_any": c,
@@ -191,7 +213,7 @@ def tables(rows):
 
 def run(root, paired, refs, first, published):
     private(root)
-    out = root / "ordered_audit"
+    out = root / "ordered_radius"
     src = {k: inputs(root / k, "all", s) for k, s in SOURCES.items()}
     m = src["neutral_grade"][0]
     hashes = {k: digest(root / k / "all/done.json") for k in src}
@@ -211,6 +233,8 @@ def run(root, paired, refs, first, published):
                 (
                     *SOURCES.values(),
                     "ordered_maps",
+                    "minimum_seam_radius",
+                    "seam_reach",
                     "audit_edge_assignment",
                     "edge_assignment_gap",
                     "audit_sewn_order",
