@@ -1,0 +1,11 @@
+structural,change,reason,n
+bound,loss,bound,6
+bound,same,none,1
+bound_reverse,same,none,1
+equality,loss,equality,5
+none,gain,assignment,1
+none,loss,bound,1
+none,same,none,478
+reverse,loss,bound_reverse,1
+reverse,loss,reverse,5
+reverse,same,none,1
