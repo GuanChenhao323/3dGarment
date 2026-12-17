@@ -1,0 +1,7 @@
+support,method,n,single,multi,fields,distinct,different,changed_fields,changed_designs,added,lost,hits,full_rule,gain,loss
+all,frequency,500,541,511,2948,333,234,0,0,0,0,8634,97,0,0
+all,marginal,500,541,511,2948,333,234,1235,244,27,36,8625,97,0,0
+all,coincident,500,541,511,2948,333,234,1427,279,32,41,8625,97,0,0
+blocked,frequency,18,8,17,86,6,6,0,0,0,0,201,5,0,0
+blocked,marginal,18,8,17,86,6,6,20,10,2,1,202,5,0,0
+blocked,coincident,18,8,17,86,6,6,24,13,2,1,202,5,0,0
