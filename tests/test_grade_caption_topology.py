@@ -29,3 +29,14 @@ def test_decisions():
     x["all", "shift"]["incidence"] = 0
     x["all", "joint"]["exact"] = 1
     assert not gate(x)["draw"]
+
+
+def test_candidate_labels_do_not_change_description_support():
+    from grade_caption_topology import description_tags
+
+    assert description_tags(["missing", "all", "novel"], "available") == [
+        "all",
+        "novel",
+        "available",
+    ]
+    assert description_tags(["missing", "all"], "missing") == ["all", "missing"]

@@ -41,6 +41,11 @@ def source_tag(i, present):
     return "available" if present else "missing" if i > 112 else "unqueried"
 
 
+def description_tags(tags, tag):
+    # Earlier pool experiments use "missing" for a candidate class.
+    return [k for k in tags if k in SUPPORT] + [tag]
+
+
 def assess(items, sig, ref):
     pred, original, prev, top = items
     target = structure(json.loads(ref["geometry_text"]))
@@ -64,7 +69,11 @@ def assess(items, sig, ref):
         scores[k] = {m: a[m] for m in METRICS}
     if scores["joint"] != prev["scores"]["mixed"]:
         raise ValueError("Baseline drift")
-    return {"tags": [*prev["tags"], tag], "group": group, "scores": scores}
+    return {
+        "tags": description_tags(prev["tags"], tag),
+        "group": group,
+        "scores": scores,
+    }
 
 
 def gate(scores):
@@ -164,7 +173,7 @@ def run(root, paired, refs, first, published):
         and p["fit"] == digest(root / "caption_topology_fit/all/done.json")
     ):
         raise ValueError("Changed comparison")
-    out = root / "caption_topology_grade"
+    out = root / "caption_topology_grade_v2"
     meta = {
         "code": digest(Path(__file__)),
         "code_name": Path(__file__).name,
