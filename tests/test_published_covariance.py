@@ -100,3 +100,29 @@ def test_registered_gate():
     for k in ("iou_ppm", "f1_ppm"):
         flags[k] = a[k + "_sum"] + 1000000 >= b[k + "_sum"]
     assert table("gate")[()] == {**flags, "advance": all(flags.values())}
+
+
+def test_stable_violations_by_construction_target():
+    t = table("lengths", "reference", "typed", "construction")
+    a = table("addresses", "support", "vs")["all", "no_ease"]
+    for k in ("stable", "corrected", "introduced"):
+        assert sum(v[k] for v in t.values()) == a[k]
+    for (ref, _, fit), v in t.items():
+        assert all(isinstance(n, int) for n in v.values())
+        assert v["to4"] + v["to6"] + v["above6"] == v["introduced"]
+        assert v["in_loss"] <= v["introduced"]
+        if ref == "seam_equal" and fit == "same":
+            assert v["fit_failed"] == v["approx_over"] == v["introduced"]
+            assert v["discrepancy_over_100um"] == 0
+            assert v["normalized_over"] <= v["introduced"]
+
+
+def test_selected_replay_counts():
+    data = table("replay", "arm")
+    n = table("addresses", "support", "vs")["all", "no_ease"]["loss_length"]
+    assert len(data) == 4 and n == 14
+    for (arm,), z in data.items():
+        assert z["n"] == n and z["cut"] == z["invalid"] == 0
+        assert z["over"] == data["w1_n4",]["over"] - z["gained"] + z["lost"]
+        assert z["clean"] == (n if arm.startswith("w16_") else 0)
+        assert z["steps"] <= n * int(arm.split("_n")[1])
