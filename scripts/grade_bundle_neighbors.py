@@ -158,9 +158,9 @@ def tables(rows):
         r["program"] for r in raw if r["support"] == "type_fail" and r["arm"] == "joint"
     )
     return {
-        "neighbor_geometric.csv": raw[:4],
-        "neighbor_signed.csv": raw[4:],
-        "neighbor_decision.csv": [decision(official, focus)],
+        "bundle_neighbor_geometric.csv": raw[:4],
+        "bundle_neighbor_signed.csv": raw[4:],
+        "bundle_neighbor_decision.csv": [decision(official, focus)],
     }
 
 
@@ -200,7 +200,7 @@ def run(root, paired, refs, first, published):
             ),
         },
     }
-    out = root / "neighbor_grade"
+    out = root / "bundle_neighbor_grade"
     if published:
         old, f = inputs(out, "all", Path(__file__).stem)
         t = tables([checked(out, f, i) for i in range(1, 501)])
@@ -235,7 +235,7 @@ def run(root, paired, refs, first, published):
     summary = {} if first else tables(rows)
     seal(out, stamp, rows, first, summary)
     if not first:
-        print(render(summary["neighbor_decision.csv"]).decode())
+        print(render(summary["bundle_neighbor_decision.csv"]).decode())
 
 
 if __name__ == "__main__":
