@@ -153,3 +153,39 @@ def test_joint_execution_and_replayed_controls():
         assert int(r["lo_ppm"]) <= 0 <= int(r["hi_ppm"])
         assert int(r["group_lo"]) <= 0 <= int(r["group_hi"])
     assert [r["adopt"] for r in read("context_execution_gate")] == ["0", "0"]
+
+
+def test_loss_attribution_against_position():
+    bins = read("context_intersections")
+    scores = {
+        r["method"]: r
+        for r in read("context_execution_scores")
+        if r["support"] == "all"
+    }
+    for name in ("frequency", "plan"):
+        pairs = [r for r in bins if r["method"] == name]
+        assert sum(int(r["n"]) for r in pairs) == 500
+        keys = ("verified", "full_rule", "self_pass")
+        for arm, side in (("position", "old_"), (name, "new_")):
+            for k in (*keys, "joint"):
+                fields = keys if k == "joint" else [k]
+                assert sum(
+                    int(r["n"])
+                    for r in pairs
+                    if all(r[side + t] == "1" for t in fields)
+                ) == int(scores[arm][k])
+        losses = [
+            r
+            for r in pairs
+            if all(r["old_" + k] == "1" for k in keys)
+            and any(r["new_" + k] == "0" for k in keys)
+        ]
+        assert all(r["new_self_pass"] == "1" for r in losses)
+        if name == "frequency":
+            assert sum(int(r["n"]) for r in losses) == 4
+            assert all(
+                r["new_verified"] == "1" and r["new_full_rule"] == "0" for r in losses
+            )
+        else:
+            assert sum(int(r["n"]) for r in losses) == 3
+            assert all(r["new_verified"] == "0" for r in losses)
