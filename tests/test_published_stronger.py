@@ -108,3 +108,25 @@ def test_gate():
     if s["unseen", "strong"]["safe"] > s["unseen", "no_ease"]["safe"]:
         assert t["unseen_gain"] == 1
     assert t["advance"] == int(all(flags.values()) and t["unseen_gain"])
+
+
+def test_attribution_reproduces_observed_f1_and_telescopes():
+    rows = table("strong_attribution", "support", "panels", "metric")
+    assert len(rows) == 18
+    scores = table("strong_scores", "support", "arm")
+    for (tag, group, m), v in rows.items():
+        assert v["delta"] == v["p1e1"] - v["p0e0"]
+        assert v["twice_panel"] + v["twice_edge"] == 2 * v["delta"]
+        if group == "same":
+            assert v["p0e0"] == v["p1e0"] and v["p0e1"] == v["p1e1"]
+            assert v["twice_panel"] == 0
+        if group == "all":
+            for k, n in v.items():
+                assert n == rows[tag, "same", m][k] + rows[tag, "changed", m][k]
+            assert v["n"] == scores[tag, "strong"]["n"]
+            if m == "ppm":
+                assert v["p0e0"] == scores[tag, "no_ease"]["f1_ppm_sum"]
+                assert v["p1e1"] == scores[tag, "strong"]["f1_ppm_sum"]
+            else:
+                assert v["p0e0"] >= scores[tag, "no_ease"]["matched"]
+                assert v["p1e1"] >= scores[tag, "strong"]["matched"]
