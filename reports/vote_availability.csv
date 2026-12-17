@@ -1,0 +1,11 @@
+support,n,arm,invalid,shifted,unpaired
+all,500,geometry,26,469,5
+all,500,program,32,465,3
+remaining,486,geometry,26,455,5
+remaining,486,program,32,451,3
+selected,14,geometry,0,14,0
+selected,14,program,0,14,0
+unseen,111,geometry,10,97,4
+unseen,111,program,7,103,1
+novel,42,geometry,6,33,3
+novel,42,program,3,38,1
