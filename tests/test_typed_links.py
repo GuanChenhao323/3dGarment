@@ -159,3 +159,28 @@ def test_identical_requests_reuse_only_identical_projection():
         "shuffled": {"same": 1},
         "mode": {"new": 1},
     }
+
+
+def test_transfer_needs_both_intervals_and_fidelity():
+    from verify_typed_transfer import decision
+
+    scores = [
+        {
+            "support": "all",
+            "method": m,
+            "verified": 100,
+            "t1_fail": 25,
+            "iou_sum": 10,
+            "f1_sum": 10,
+        }
+        for m in ("typed", "mode")
+    ]
+    pairs = [
+        {"support": "all", "control": m, "metric": "joint", "lo_ppm": 1, "graph_lo": 1}
+        for m in ("mode", "shuffled")
+    ]
+    assert decision(scores, pairs)["replace"] == 1
+    scores[0]["f1_sum"] -= 1
+    assert not decision(scores, pairs)["replace"]
+    pairs[0]["graph_lo"] = 0
+    assert not decision(scores, pairs)["joint"]
