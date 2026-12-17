@@ -1,0 +1,13 @@
+support,method,n,whole,mixed,available,top1,top2,top3,top5,top10,top15
+all,frequency,500,101,101,114,97,99,101,103,109,114
+all,image,500,101,101,114,91,96,97,100,110,114
+all,shuffle,500,101,101,114,89,94,96,102,108,114
+available,frequency,114,101,101,114,97,99,101,103,109,114
+available,image,114,101,101,114,91,96,97,100,110,114
+available,shuffle,114,101,101,114,89,94,96,102,108,114
+missed,frequency,20,7,7,20,7,7,8,9,15,20
+missed,image,20,7,7,20,2,6,7,10,16,20
+missed,shuffle,20,7,7,20,1,3,4,10,14,20
+blocked,frequency,18,5,5,9,5,5,5,5,8,9
+blocked,image,18,5,5,9,1,4,4,5,8,9
+blocked,shuffle,18,5,5,9,1,2,3,5,7,9
