@@ -4,11 +4,13 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import numpy as np
 from check_plan_evidence import render
 from compare_contour_covariance import addresses, reason
 from compare_vertex_transfer import inputs
 from compare_visible_repairs import pair
-from contour_covariance import compact, parse_output
+from contour_covariance import compact, parse_output, system
+from contour_covariance import residual as surrogate
 from draw_port_stream import checked
 from grade_contour_covariance import LOCK
 from plan_conditional_links import PILOT, private
@@ -40,7 +42,7 @@ def analyze(row, blind):
     )
     result = defaultdict(Counter)
     summary = Counter()
-    for x, y, op in zip(left, right, ops, strict=True):
+    for j, (x, y, op) in enumerate(zip(left, right, ops, strict=True)):
         if x is None or y is None or x[0] != y[0]:
             continue
         key = pair(*op[1:3])
@@ -61,12 +63,22 @@ def analyze(row, blind):
             continue
         if p is None:
             p = parse_output(compact(obj), "geometry")[0]
+            sys = system(obj, blind["rules"])
+            v = np.concatenate([np.asarray(s["verts"], float) for s in obj["panels"]])
+            approx = abs(surrogate(v.ravel(), sys))
         mm = residual(p, ref)
         if mm <= 3:
             raise ValueError("Violation not reproduced")
         stats["introduced"] += 1
         stats["to4" if mm <= 4 else "to6" if mm <= 6 else "above6"] += 1
         stats["fit_failed"] += int(residual(p, fit) > 3)
+        if label[2] == "same" and ref[0] == "seam_equal":
+            delta = approx[j] * np.sqrt(2)
+            stats["approx_over"] += int(delta > 3)
+            stats["normalized_over"] += int(approx[j] > 3)
+            stats["straight"] += int(not sys[2][2 * j : 2 * j + 2].any())
+            stats["discrepancy_over_100um"] += int(abs(delta - mm) > 0.1)
+            stats["four_steps"] += int(len(blind["costs"]["full"]) == 5)
         if length_loss:
             stats["in_loss"] += 1
             stats["affected_losses"] = 1
@@ -111,6 +123,11 @@ def run(root, first, published):
         "fit_failed",
         "in_loss",
         "affected_losses",
+        "approx_over",
+        "normalized_over",
+        "straight",
+        "discrepancy_over_100um",
+        "four_steps",
     )
     data = [
         {"reference": a, "typed": b, "construction": c, **{k: t[k] for k in fields}}
