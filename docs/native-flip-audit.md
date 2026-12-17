@@ -1,0 +1,13 @@
+# Where did the archived reversal labels come from?
+
+The parity audit found conflicts on 154 of the 500 archived development targets. This violates a necessary precondition of the proposed hard cycle check. Keep all original labels and scores intact. Investigate label provenance before interpreting a disagreement as a model error.
+
+The [current GarmentCode import](../sewable/core/pattern.py) retains only stitch records of length two and derives reversal from placement by default. The [harvest](../sewable/harvest/reinstantiate.py) transfers program intent onto stored geometry while keeping the stored direction. The server's GarmentCode revision d449629 uses a different convention in pygarment/meshgen/boxmeshgen.py. It reverses the first sample list unless a third field is right_wrong. Reversing one input panel loop toggles this relative orientation in our normalized representation. The old [native landmark check](../scripts/check_curved_seam_registration.py) uses that convention.
+
+## Independent post hoc audit
+
+The raw shared specification directory is unavailable. Use only personal cached harvest files for the frozen 500 inputs. Retrieve each file by validated ID, record its digest on the server, verify whether its canonical stitch list reproduces the frozen reference and count declared direction sources. Evaluate the placement heuristic on the unrounded stored pattern. Report disagreement with the stored flags. Verify the reference on the three vote designs with a reversal disagreement separately.
+
+Reassemble the cached body and design with the local garment program and no target coordinates. A one-case feasibility check confirmed that the backend runs before this plan. Reproduce the 16-case pilot within the full run. Compare the output with the cached geometry using the original harvest checks, distinguishing topology matches, vertex agreement within 0.5 mm, other matches and failures. Reconstruct native directions from the program specification before the importer filters stitches. Map addresses through winding normalization. For every topology match with identical archived stitch addresses count two-field direction disagreements, omitted third-field stitches and any different seam records. Compare cycle consistency on common addresses and with all native stitches. Keep failures and missing caches visible. No original data are overwritten.
+
+A regenerated program output is evidence about the importer and potential label noise. Only comparison with the original source specification could establish the exact stored record. Treat missing fields or disagreements as an audit outcome. Do not change the reserved protocol or declare a corrected benchmark from a re-instantiation.

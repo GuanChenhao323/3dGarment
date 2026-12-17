@@ -1,0 +1,7 @@
+support,method,n,seams,original_bad,wrong,flagged,false,gauge,flipped_panels,missing,after_wrong,bad,corrected,introduced
+complete,placement,183,3423,12,6,5,4,1,2,0,9,19,2,9
+complete,reverse,183,3423,12,6,5,4,1,2,0,181,1138,6,1132
+clean,placement,119,2192,8,3,2,2,1,2,0,6,15,1,8
+clean,reverse,119,2192,8,3,2,2,1,2,0,117,697,5,694
+together,placement,94,1682,8,3,2,2,1,2,0,6,15,1,8
+together,reverse,94,1682,8,3,2,2,1,2,0,92,539,5,536
