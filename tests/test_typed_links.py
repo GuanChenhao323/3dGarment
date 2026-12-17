@@ -1,0 +1,58 @@
+import numpy as np
+import pytest
+import torch
+from boundary_bundles import compile_actions
+from train_aligned_quotas import Slots
+from train_typed_links import marginal_loss, pool, refine, split_label
+
+
+def test_loop_parallel_and_shuffle():
+    keys = [("a",), ("b",), ("a", "a"), ("a", "b")]
+    sel = [(1, 1, 1, 1), (1, 1, 0), ((0, 1, 2),), ((2, 0, 3), (3, 1, 0))]
+    t = compile_actions(dict(zip(keys, sel, strict=True)))
+    n = 10
+    x = np.zeros((n, len(t), 2))
+    x[:, 2] = [3, np.log(1.1)]
+    x[5:, 2] = [4, np.log(2.0)]
+    x[:, 0] = [2, np.log(1.05)]
+    y = torch.tensor([[1, 3, 5, 7]] * n)
+    bank, w, p, targets, s = refine(
+        keys,
+        [[(), z] for z in sel],
+        y,
+        np.arange(n + 1) * len(t),
+        np.tile(t, n),
+        x.reshape(-1, 2),
+    )
+    assert bank[5][0][0] == [2]
+    assert [e[0] for e in bank[7]] == [[3, 0], [6, 0]]
+    assert w == [2, 2, 2, 3] and s["changed"] > 0 and s["stitches"] == 30
+    assert torch.equal(p[targets["shuffled"]], y)
+    assert torch.equal(p[targets["typed"]], y)
+
+
+def test_numerical_pooling():
+    z = torch.tensor([[1000.0, 1000.0, -1000.0]], requires_grad=True)
+    v = pool(z, torch.tensor([0, 0, 1]), 2)
+    assert torch.allclose(
+        v, torch.tensor([[1000.0 + np.log(2), -1000.0]], dtype=z.dtype)
+    )
+    v.sum().backward()
+    assert torch.allclose(z.grad, torch.tensor([[0.5, 0.5, 1.0]]))
+
+
+def test_marginal_is_sum_of_refined_probabilities():
+    m = Slots(2, [[0, 1, 2], [3, 4]]).eval()
+    x = torch.ones(1, 2)
+    z = m.net(x)
+    expected = -torch.log(z[:, :3].softmax(1)[:, 1:].sum()) - torch.log(
+        z[:, 3:].softmax(1)[0, 0]
+    )
+    loss = marginal_loss(m, x, torch.tensor([[1, 2]]), torch.tensor([0, 1, 1, 2, 3]), 4)
+    assert torch.allclose(loss, expected)
+    loss.backward()
+
+
+def test_invalid_amount():
+    with pytest.raises(ValueError):
+        split_label(3, 0.0)
