@@ -243,3 +243,36 @@ def test_overlap_in_joint_reversals_counted_once():
     b[3]["joint"] = 1
     with pytest.raises(ValueError):
         summarize(a, b)
+
+
+def test_seed_average_uses_one_row_per_image():
+    from repeat_typed_grade import ALL, PAIRED, means
+
+    def design(bits):
+        return {
+            "runs": {
+                s: {
+                    "scores": {
+                        "typed": dict.fromkeys(PAIRED, int(b)),
+                        "marginal": dict.fromkeys(PAIRED, 0),
+                    }
+                }
+                for s, b in zip(ALL, bits, strict=True)
+            }
+        }
+
+    x = means([design("101"), design("010")], "marginal")
+    assert x.shape == (2, len(PAIRED))
+    assert np.allclose(x[:, 1], [2 / 3, 1 / 3])
+
+
+def test_first_obstruction_is_not_counted_twice():
+    from repeat_typed_grade import transitions
+
+    good = {"valid": 1, "panels": 1, "stitches": 1, "incidence": 1}
+    a = {**good, "incidence": 0}
+    assert transitions(a, good) == "loss_partners"
+    assert transitions(good, {**a, "panels": 0, "stitches": 0}) == "gain_panels"
+    assert transitions(good, {**a, "stitches": 0}) == "gain_stitches"
+    assert transitions({**a, "valid": 0}, good) == "loss_invalid"
+    assert transitions(a, a) is None
