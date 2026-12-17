@@ -1,0 +1,23 @@
+# Can an independently generated program guide construction on another drawing?
+
+The [site test](site-choice-results.md) retained the first reader's amounts at all jointly detected gathers. [Program interventions](gather-factors-results.md) implicate both presence and magnitude. Compare complete sets of instructions on generated pairs of panels before the shared vertices are constructed. This development study uses cached models only. It changes neither the reserved study nor the image planner.
+
+## Transfer
+
+Keep all 500 Joint plans, rough edge vectors, curve predictions and placements. At each generated panel pair (including self pairs), collect every stitch between the pair. A secondary drawing is eligible only for an identical local key of predicted panel names, boundary edge counts and the entire unordered set of paired edge addresses. Local order can differ. Resolve the donor against the actual edge address, separately from the traversal flag. The method requires compatible generated names. It cannot transfer to arbitrary naming conventions. [Work on sewing correspondence](https://arxiv.org/abs/2607.21213) considers partner reconstruction from panels. Here all partners are already predicted, and the question is how much cloth those partners require.
+
+Use each predicted gather's donor and ratio. Set equality for other instructions during construction. For each rule project the two starting lengths to the nearest point on its positive length ray. Concatenate these projected lengths in mm across the panel pair. Among three complete candidate vectors choose the one minimizing the sum of Euclidean distances to the others. Break ties in favor of Separate, then Typed. This medoid retains an entire predicted set of decisions for the pair.
+
+## Arms fixed before generation
+
+- Separate and NoEase reproduce the earlier direct and Typed gather constructions. They keep their original archived final requests.
+- Program uses Separate, Typed and emitted instructions from the independently generated 8B Program drawing. If any third-source operand is unsupported use Separate for the whole pair. To match the rotation control, require another Program prediction at the same local key.
+- Single uses the same evidence but takes a medoid at each stitch independently.
+- Measured keeps the same Program drawing and transfer support, inferring its requests from its raw lengths alone. Infer a gather on the longer side when the ratio reaches 1.10, capped at 3. Reject a degenerate source bundle. This tests the contribution of generated instructions with geometry held fixed.
+- Rotated substitutes the emitted bundle from another image by rotating valid Program sources at each local key by half the list, rounding down. This preserves address support. The additional Geometry arm substitutes measured lengths of the independent Geometry adapter, with its own support and Separate fallback. It is descriptive.
+
+Do not count absent auxiliary predictions as rejections of Joint. Count abstentions and transfer support. Save decisions, operands, goals and initial drawings before opening labels. Compare using only the original Free matching in the first check. Reproduce both archived controls, every failure, counts of matched reference gathers, donor and 3 mm amount recovery, and the [prior motion screen](site-choice.md). Report exclusions of individual matched seams under the same relaxed 10 mm endpoint budget, actual violations, new and removed exclusions, cut failures and complete designs with no exclusions. These are bounds before independent rematching.
+
+Advance Program to final projection and independent rematching if it strictly reduces exclusions against both original controls, retains at least as many complete designs without exclusions as Separate, has no more cut failures than NoEase and no extra generation failures. Require fewer exclusions than Measured and Rotated as well before attributing a benefit to aligned emitted rules. Compare against Single before attributing a benefit to whole-bundle selection. If advanced, restore Typed ease on non-gathers where Typed requests it, keep selected gathers, project with the same 10 mm budget, and compare before and after including the two controls with that same ease policy. If the screen fails, inspect changed calls and avoid further fitting on these scores. No favorable statement about full verification follows from the screen.
+
+Use one low priority CPU thread, private caches only, the usual 16-rank pilot and full replay. The frozen classifiers share training examples. Using extra predictions increases inference cost. This is a mechanism study and cannot substitute for a matched single-generator experiment.
