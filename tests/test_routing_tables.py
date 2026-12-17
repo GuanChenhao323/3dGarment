@@ -64,3 +64,61 @@ def test_registered_counts():
         assert sum(int(r.get("rejected", 0)) for r in rows) == (
             3 if attempts == 9 else 0
         )
+
+
+def test_clearance_and_support():
+    import math
+
+    bounds = table("waist_bounds")
+    assert len(bounds) == 2
+    for r in bounds:
+        cap = 250 * math.pi + 240
+        assert round(1000 * cap) == int(r["capsule_um"])
+        assert math.floor(
+            1e6 * ((cap - 3 * int(r["bridges"])) * 1000 / int(r["rest_um"]) - 1)
+        ) == int(r["extension_lower_ppm"])
+    trials = {
+        (r["subset"], r["body"], r["fixture"], r["frame"]): r
+        for r in table("waist_support")
+    }
+    assert len(trials) == 24
+    assert [k for k, v in trials.items() if v["clean"] == "1"] == [
+        ("layout_2", "mean", "1", "239")
+    ]
+    residue = table("waist_residuals")
+    assert len(residue) == 12
+    for r in residue:
+        c = trials[r["subset"], r["body"], "1", r["frame"]]
+        assert c["remote"] == r["remote"] and c["gap_um"] == r["gap_um"]
+    for r in table("hem_transfer"):
+        if r["method"] == "reference":
+            old = trials["layout_2", "mean", "1", r["frame"]]
+            assert all(r[k] == old[k] for k in r.keys() & old.keys())
+
+
+def test_all_variants_replayed():
+    transfer = table("hem_transfer")
+    old = {r["method"]: r for r in transfer if r["frame"] == "239"}
+    assert len(transfer) == 12 and len(old) == 4
+    assert [int(r["contact"]) for r in transfer if r["method"] == "reference"] == [
+        28,
+        12,
+        0,
+    ]
+    variants = table("shared_waist")
+    assert len(variants) == len({(r["method"], r["arm"]) for r in variants}) == 8
+    for r in variants:
+        original = old[r["method"]]
+        assert r["closed"] == "2" and r["inside"] == "0"
+        if r["arm"] == "individual" or r["method"] == "reference":
+            assert all(r[k] == original[k] for k in r.keys() & original.keys())
+        if r["method"] == "reference":
+            assert r["strong"] == "1" and r["shift_um"] == "0"
+        else:
+            assert r["strong"] == "0" and int(r["contact"]) > 0 and int(r["remote"]) > 0
+            assert (
+                r["bad_on_waist"]
+                == r["bad_pairs"]
+                == ("5" if r["arm"] == "individual" else "0")
+            )
+            assert (int(r["gap_um"]) <= 3000) == (r["arm"] == "shared")

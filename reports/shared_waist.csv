@@ -1,0 +1,9 @@
+method,arm,shift_um,closed,remote,inside,gap_um,min_y_mm,max_y_mm,strain95_ppm,static,clean,contact,strong,bad_pairs,bad_on_waist,below_band
+reference,individual,0,2,0,0,585,1092,1092,137244,1,1,0,1,0,0,0
+reference,shared,0,2,0,0,585,1092,1092,137244,1,1,0,1,0,0,0
+post,individual,0,2,13,0,18714,1101,1138,150851,1,0,15,0,5,5,13
+post,shared,20020,2,20,0,2910,1102,1138,148026,1,0,11,0,0,0,20
+separate,individual,0,2,13,0,11821,1101,1137,153505,1,0,43,0,5,5,13
+separate,shared,9999,2,24,0,2045,1102,1136,154410,1,0,24,0,0,0,24
+edit,individual,0,2,16,0,11795,1101,1137,160467,0,0,33,0,5,5,16
+edit,shared,9999,2,16,0,2038,1102,1136,159585,0,0,35,0,0,0,16
