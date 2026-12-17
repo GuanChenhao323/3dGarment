@@ -1,0 +1,13 @@
+support,method,n,sum_correct,win,loss,tie,limit
+all,joint,23,7,6,11,6,0
+all,marginal,23,7,7,11,5,0
+all,factorized,23,7,2,15,6,0
+prior,joint,11,7,4,1,6,0
+prior,marginal,11,7,6,0,5,0
+prior,factorized,11,7,2,3,6,0
+added,joint,12,0,2,10,0,0
+added,marginal,12,0,1,11,0,0
+added,factorized,12,0,0,12,0,0
+wrong,joint,16,0,5,11,0,0
+wrong,marginal,16,0,5,11,0,0
+wrong,factorized,16,0,1,15,0,0
