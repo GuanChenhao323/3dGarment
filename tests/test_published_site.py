@@ -59,3 +59,25 @@ def test_screen_and_conflicts():
         calls[r["arm"]] = v["called"]
     assert calls["no_ease"] + calls["separate"] == calls["union"]
     assert calls["intersection"] == 0
+
+
+def test_crossed_pairs_and_gate():
+    s = {
+        r.pop("arm"): {k: int(v) for k, v in r.items()} for r in read("dispute_scores")
+    }
+    for p in read("dispute_pairs"):
+        a, b = s[p["arm"]], s[p["vs"]]
+        for metric in ("excluded", "over", "cut"):
+            field = "exclusions" if metric == "excluded" else metric
+            assert b[metric] - a[metric] == int(p[field + "_repaired"]) - int(
+                p[field + "_new"]
+            )
+    (g,) = read("dispute_gate")
+    assert sum(int(v) for k, v in g.items() if k != "advance") == 500
+    a, b = s["crossed"], s["separate"]
+    assert int(g["advance"]) == int(
+        a["excluded"] < b["excluded"]
+        and a["clear"] >= b["clear"]
+        and a["cut"] <= b["cut"]
+        and a["rejected"] <= b["rejected"]
+    )
