@@ -1,0 +1,9 @@
+arm,baseline,gain,loss,delta_ppm,low_ppm,high_ppm
+joint,typed,6,5,2000,-10000,16000
+joint,frequency,5,5,0,-12000,12000
+joint,plan,3,4,-2000,-12000,8000
+joint,image,4,0,8000,2000,16000
+joint,shift,4,4,0,-12000,12000
+frequency,typed,9,8,2000,-14000,18000
+plan,typed,7,5,4000,-10000,18000
+image,typed,3,6,-6000,-18000,6000
