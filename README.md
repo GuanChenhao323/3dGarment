@@ -129,3 +129,7 @@ relation or the pattern is rejected. Every derived or configured field carries i
 design id and body id. SPR never depends on commercial software or on a simulator.
 
 For an incoming 1.20 sleeve and five candidate fullness settings, the [flat-pattern receiver](scripts/receive_flat_sleeve_sites.py) selects one or two tape positions, accepts their readings, and writes the repair if a single candidate matches. The [replay instructions](paper/reproduction.md#five-candidate-flat-sleeve-receiver) describe the required measurements.
+
+## 17 December 2026
+
+The [policy comparison](docs/neutral-joint-results.md) and [movement diagnostic](docs/neutral-radius-results.md) separate missing seam correspondences from geometric infeasibility. The [new allocation study](docs/cone-allocation.md) moves the operation predictions into contour construction. The [assembly replay](docs/permission-transfer.md) traces the four parents and their 16 additional edits through closure and loading. See the [research log](reports/daily/2026-12-17.md).
