@@ -148,7 +148,7 @@ def choices(i, before, groups, initial, aux, permutation):
         ):
             if not (available if method == "geometry" else alt is not None):
                 continue
-            third = [orient(src[e][col], swap) for e, _, swap in items]
+            third = [orient(src[k][e][col], swap) for e, _, swap in items]
             options = [[codes[m][j] for j in jlist] for m in ARMS[:2]] + [third]
             goals = [targets(before[jlist], option).tolist() for option in options]
             winner = medoid([[v for x in seq for v in x] for seq in goals])
