@@ -1,0 +1,7 @@
+region,n,available,support,adj_choices,adj_classes,adj_multiple,adj_distinct,adj_aliases,adj_base,adj_mode,adj_gain,adj_loss,adj_named_both,adj_named_target_only,adj_named_pred_only,adj_named_neither,adj_anon_both,adj_anon_target_only,adj_anon_pred_only,adj_anon_neither,graph_choices,graph_classes,graph_multiple,graph_distinct,graph_aliases,graph_base,graph_mode,graph_gain,graph_loss,graph_named_both,graph_named_target_only,graph_named_pred_only,graph_named_neither,graph_anon_both,graph_anon_target_only,graph_anon_pred_only,graph_anon_neither
+all,500,485,116431,882,857,207,207,25,340,316,20,44,369,6,99,26,387,7,81,25,2991,2881,464,464,93,316,188,8,136,347,11,101,41,363,10,87,40
+names,387,382,107886,672,653,149,149,19,328,306,17,39,369,6,4,8,370,6,3,8,2377,2280,374,374,81,307,185,6,128,347,11,11,18,349,9,11,18
+neighbors,69,65,3525,204,198,63,63,6,0,20,20,0,47,6,11,5,53,7,5,4,566,564,63,63,2,0,8,8,0,36,10,14,9,42,9,10,8
+focus,59,57,3228,183,178,57,57,5,0,17,17,0,47,6,4,2,48,6,3,2,516,514,57,57,2,0,6,6,0,36,10,7,6,38,8,7,6
+unseen,111,99,5187,219,214,69,69,5,46,36,5,15,50,3,36,22,55,4,31,21,747,734,94,94,10,37,7,1,31,34,3,39,35,36,4,37,34
+novel,42,35,663,77,75,23,23,2,12,6,0,6,10,1,17,14,11,1,16,14,175,175,31,31,0,6,1,0,5,0,0,20,22,0,0,20,22

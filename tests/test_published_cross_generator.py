@@ -133,3 +133,32 @@ def test_redraw_success_requires_whole_witness():
     assert d["consider_selection"] == int(
         d["verified_graphs"] >= 5 and d["added_verified"] >= 10
     )
+
+
+def test_partner_inventory():
+    data = rows("partner_inventory")
+    assert [r["n"] for r in data] == [500, 387, 69, 59, 111, 42]
+    for r in data:
+        for k in ("adj_", "graph_"):
+            assert r[k + "base"] + r[k + "gain"] == r[k + "mode"] + r[k + "loss"]
+            assert r[k + "distinct"] <= r[k + "multiple"] <= r["available"] <= r["n"]
+            assert (
+                r["available"] <= r[k + "classes"] <= r[k + "choices"] <= r["support"]
+            )
+            for label in ("named_", "anon_"):
+                assert (
+                    sum(
+                        r[k + label + t]
+                        for t in ("both", "target_only", "pred_only", "neither")
+                    )
+                    == r["n"]
+                )
+    x = data[3]
+    assert x["adj_base"] == 0 and x["adj_named_both"] == 47
+    assert rows("partner_decision") == [
+        {
+            "both": x["adj_named_both"],
+            "target_only": x["adj_named_target_only"],
+            "next": "instructions",
+        }
+    ]
