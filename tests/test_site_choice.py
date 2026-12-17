@@ -30,9 +30,9 @@ def test_no_conflict_and_zero_tie():
 
 
 def test_must_beat_both_and_respect_protections():
-    base = dict(excluded=90, cut=10, rejected=0, clear=30)
+    base = {"excluded": 90, "cut": 10, "rejected": 0, "clear": 30}
     other = dict(base, excluded=80)
     good = dict(base, excluded=79)
     assert advance(good, base, other)
-    for change in (dict(excluded=80), dict(cut=11), dict(clear=29), dict(rejected=1)):
+    for change in ({"excluded": 80}, {"cut": 11}, {"clear": 29}, {"rejected": 1}):
         assert not advance(dict(good, **change), base, other)
