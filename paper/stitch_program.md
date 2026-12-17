@@ -1647,3 +1647,7 @@ On [one common Free drawing per image](../docs/typed-transfer-results.md), the s
 ### Sensitivity to initialization
 
 [Two additional fits](../docs/typed-repeat-results.md) changed the initial interpretation. The difference between operation supervision and marginal training in panel graph recovery was −17, −5 and +1 of 500. Averaging within each design before resampling yielded −1.40 percentage points (95% design interval −3.07 to +0.27). The direction of the structural difference depended on the fit. Correct operation counts on the same generated addresses improved over the modal vector by 215, 225 and 196. This recurring local effect leaves garment-level generalization open. The projection comparison above uses only the first fit.
+
+### Can the image scores select a feasible graph?
+
+On 42 development designs whose panel multigraphs were absent from training, an oracle choosing among nine predictions could recover 11 graphs. [Recombining local alternatives](../docs/local-recombination-results.md) through the second rank raised feasibility to 23. [Blind selection](../docs/second-choice-results.md) recovered seven and missed all 12 added opportunities. Even allowing different nonnegative classifier weights on each image, a [lower-bound test](../docs/choice-separation-results.md) excluded all 12 from optimality. With independent panel and link weights it excluded 10. This isolates a scoring limitation within a fixed menu before drawing. The 42 graphs represent novelty relative to the training sample.
