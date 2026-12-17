@@ -1,0 +1,8 @@
+control,n,design_lo_ppm,graph_lo_ppm,positive_design,positive_graph,cut_safe,joint_safe,iou_safe,f1_safe,passes
+full,500,0,0,0,0,1,1,1,1,0
+uniform,500,14000,-10121,1,0,1,1,1,1,0
+count,500,0,0,0,0,0,1,1,0,0
+plain,500,-8000,-9070,0,0,0,1,1,0,0
+erase,500,0,0,0,0,0,1,1,1,0
+separate,500,-8000,-9070,0,0,0,1,1,0,0
+interval,500,18000,11547,1,1,0,0,1,1,0
