@@ -80,12 +80,12 @@ def generate(net, image, t, b, old):
     if d["status"] != "ok":
         raise ValueError("Missing original")
     # Rebuild the original pre-closure vectors exactly as in draw_cone.generate.
-    _, k, v = encode(net, image, trajectory(t)[None], torch.tensor([len(t)]))
+    _, k, field = encode(net, image, trajectory(t)[None], torch.tensor([len(t)]))
     idx, nxt, _, _, _, mask = links(t)
     a = idx[:, :2].flatten()
     edges = (mask.long().cumsum(0) - 1)[torch.stack((a, nxt[a]), 1)]
     kind = k[0].argmax(1)
-    controls = 60 * v[0, a, 2:6].sinh()
+    controls = 60 * field[0, a, 2:6].sinh()
     base = torch.tensor(draft["start"])
     vec = torch.tensor(draft["vectors"])
     before = torch.tensor(draft["before"])
@@ -93,7 +93,9 @@ def generate(net, image, t, b, old):
 
     def draw(goal):
         xy = construct(vec, base, edges, kind[a], controls, goal, top)
-        return redraw(d["geometry"], t, kind.tolist(), v[0], mask, (xy / 120).asinh())
+        return redraw(
+            d["geometry"], t, kind.tolist(), field[0], mask, (xy / 120).asinh()
+        )
 
     if draw(before) != d:
         raise ValueError("Changed Free")
