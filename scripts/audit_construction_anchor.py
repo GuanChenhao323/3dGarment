@@ -43,7 +43,7 @@ def reason(op, truth, donor):
     if kind == "gather":
         return "gather"
     test = agreement(kind, value, length, op, donor)
-    if not test["side"]:
+    if not test.get("side", 0):
         return "opposite"
     return "correct" if test["three"] else "amount"
 
