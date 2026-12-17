@@ -155,10 +155,13 @@ def run(root, paired, refs, first, published):
     out = root / "ease_loss"
     meta, f = inputs(root / "order_allocation", "all", "audit_order_allocation")
     _, g = inputs(root / "cone_draw", "all", "draw_cone")
+    radius, _ = inputs(root / "ordered_radius", "all", "audit_neutral_order")
     neutral = read(root / "neutral_grade/protocol.json")
     if (
         meta["sources"]["cone_draw"] != digest(root / "cone_draw/all/done.json")
-        or meta["sources"]["neutral_grade"]
+        or meta["sources"]["ordered_radius"]
+        != digest(root / "ordered_radius/all/done.json")
+        or radius["sources"]["neutral_grade"]
         != digest(root / "neutral_grade/all/done.json")
         or neutral["refs"] != digest(refs)
         or neutral["paired"] != digest(paired / "paired.json")
