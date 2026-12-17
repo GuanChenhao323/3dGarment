@@ -1,0 +1,11 @@
+# Which missing matches can be explained by the geometry matcher?
+
+Freeze a diagnostic on the 500 neutral drawings. Use the original 181 complete and 319 incomplete matches. Do not change the original assignments, solver or reported scores. The previous [panel cost audit](edge-assignment-results.md) used a different starting geometry.
+
+Partition incomplete designs in order by wrong panel count, wrong stitch count with the right panel count, wrong degree multiset, incompatible panel multiplicities and residual geometric assignment. In this last group replay the panel and edge cost test from the earlier study. A graph-compatible alternative does not by itself describe the intended pairing.
+
+For the stronger test preserve cyclic order of sewn edges on each panel, all stitch partners and flip flags. Suppress unstitched edges and retain isolated panels. Also report exact topology including all free edges. Evaluate all compatible maps by component, including rotations and permutations of repeated components. Never pick a map from the predicted lengths before scoring. For each fixed output report both existence of a successful map and success for every map. Score direction and 3 mm seam residuals against reference operations reindexed by that map. Separately require full predicted program recovery under that same map, compliance with the predicted operations and a clean cut. A unique mapping means identical stitched addresses across all maps, even if isolated panels can be permuted.
+
+Use Interval, Separate and Ease count, already projected from the same Free draft. Replay the original self-checks. This assisted diagnostic has access to the reference topology and omits T2 and rematching. It cannot replace independent verification or prove visual correspondence. Compare the geometric and structural maps on the 181 complete cases too. If the majority of order-compatible misses fail even under the most favorable map, changing correspondences alone is unlikely to address their residuals. If most pass under every map, prioritize understanding the geometric ambiguity. In both cases keep structural failures distinct.
+
+Run the frozen 16-case pilot, then all 500 and check the pilot is unchanged. No test-set examples.
