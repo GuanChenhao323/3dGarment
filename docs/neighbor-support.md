@@ -1,0 +1,9 @@
+# Is the right instruction among the retrieved examples?
+
+The [blind neighbor readout](bundle-neighbors-results.md) found no complete request set among the 21 family errors. The dictionary comparison permits an oracle to choose a median for *any* type vector. The blind candidates only include the model's own median and the observed vectors of retrieved designs. Separate loss of alternatives in retrieval from mistakes in ranking before investing in another selector. This audit cannot change a blind result or the adoption rule.
+
+Use the same frozen features, 10,000 training designs, 500 development ranks and initial drawing. Reconstruct the original nearest 25 and next-image pools for every generated bundle on the 177 exact structures. Confirm both readouts and the fixed-label choices against the sealed records. At each scope require one valid signed map, a single vector per bundle and coverage within 3 mm on all instructions. Report the 49 misses, 128 other exact contours, 45 panel conflicts, 21 family errors and all 177.
+
+Compare the existing full dictionary with all observed occurrences plus **only** the Typed fallback. Then restrict occurrences to the top 25 by image similarity and separately to the shifted pool. Measure the same coverage when keeping the Typed type vector. Distinguish inaccessible because of support, lost due to excluding alternative medians, lost at truncation, and lost in ranking. Include a paired count of the two shortlists' coverage. No witnesses enter inference.
+
+If at least eight of the 15 expressible family misses survive in the actual shortlist and the shortlist covers more designs than the shift on the full 177, the next selector should address whole-program ranking. Otherwise prioritize representation or additional input for the amount, according to whether alternative medians or limited retrieval caused more exclusions. Preserve the current solver comparison regardless of this result.
