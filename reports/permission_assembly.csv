@@ -1,0 +1,3 @@
+group,n,failed,full,converged,start_hits,end_hits,paired,new_end_hits,start_median_um,end_median_um,median_max_um,median_p95_strain_ppm,median_start_count,median_end_count,initial_inside,body_inside
+parent,4,0,4,0,2,4,4,0,200974,2258,52874,252694,10,44,2,2
+edits,16,0,16,0,4,16,16,0,189995,264,6414,17301,0,44,4,4

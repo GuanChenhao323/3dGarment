@@ -1,0 +1,4 @@
+control,n,design_lo_ppm,graph_lo_ppm,positive_design,positive_graph,cut_safe,joint_safe,iou_safe,f1_safe,passes
+ease_count,500,-2000,-7937,0,0,1,1,1,1,0
+equal,500,10000,-7968,1,0,1,1,1,1,0
+categorical,500,-6000,-5515,0,0,1,0,1,1,0

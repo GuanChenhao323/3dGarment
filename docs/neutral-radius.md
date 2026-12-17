@@ -1,0 +1,7 @@
+# Can the current drawing move far enough?
+
+After the [neutral experiment](neutral-joint-results.md), replay all 500 rows including the 319 incomplete assignments. On the 181 complete cases use the transferred declarations only as a diagnostic. For each complete design solve the existing hard minimum-radius linear program, enforcing the actual 3 mm tolerance, retaining the same curve and chord restrictions and letting free straight edges turn. Check the recovered lengths and motion against the nonlinear geometry. Count any infeasibility, cutting failures and successful witnesses separately. Do not call a radius above 10 mm a lower bound for arbitrary free contours.
+
+Independently check which cases cannot pass even when considering a single pair of edge lengths at a time. Compare the relaxed endpoints-only bound with the stronger bound for the fixed-direction solver. Stratify by the original verification outcome and unseen signed contours. Start with the fixed 16-case pilot, then replay the complete set.
+
+If over half of the 80 complete but directed-failing starts require more than 10 mm even under the individual endpoint relaxation, prioritize better initial lengths. If most are feasible at 10 mm in the full current family, prioritize solver objectives and cutting protection. Otherwise compare isolated and coupled constraints to locate degrees of freedom. Do not change the inference budget or use transferred declarations in generation.
