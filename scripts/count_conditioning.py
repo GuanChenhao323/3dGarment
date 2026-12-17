@@ -39,7 +39,12 @@ def solve(search, base, costs, totals):
     if counts(shape(base["actions"])) == totals:
         return base
     s = constrain(search, totals)
-    ids, reason = s.next_plan(costs[0], np.empty((0, len(s.ind))), base["fine"])
+    try:
+        ids, reason = s.next_plan(costs[0], np.empty((0, len(s.ind))), base["fine"])
+    except RuntimeError as exc:
+        if "HiGHS Status 16: Solution limit reached" not in str(exc):
+            raise
+        return {"failure": "solution_limit"}
     if reason:
         return {"failure": reason}
     result = s.unpack(ids, *costs)
@@ -72,7 +77,7 @@ def evaluate(search, z, prior, target, shifted, old):
         results[k] = {
             **s,
             "exhausted": int(item.get("failure") == "exhausted"),
-            "limited": int(item.get("failure") == "node_limit"),
+            "limited": int(item.get("failure") in ("node_limit", "solution_limit")),
         }
     return {"plans": plans, "scores": results}
 
@@ -97,7 +102,7 @@ def run(features, data, serial, plain, fit, root, paired, refs, first, published
     private(root)
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    out = root / "count_conditioning"
+    out = root / "count_conditioning_v2"
     m, f = inputs(root / "plans", "all", "plan_conditional_links")
     meta, g = inputs(root / "full_incidence", "all", "full_incidence")
     grade, _ = inputs(root / "cone_grade", "all", "grade_cone")
@@ -159,6 +164,9 @@ def run(features, data, serial, plain, fit, root, paired, refs, first, published
     search = Search(keys, vocab)
     truth = cohort(paired, refs)
     targets = [structure(json.loads(truth[i - 1]["geometry_text"])) for i in ranks]
+    out.mkdir(exist_ok=True)
+    record_json(out / "protocol.json", stamp)
+    saved = {}
     rows = []
     for j, i in enumerate(ranks[:4] if first else ranks):
         name = f"case_{i:03d}.json"
@@ -179,22 +187,16 @@ def run(features, data, serial, plain, fit, root, paired, refs, first, published
             if rec["target"] in ("panels", "counts")
             else "familiar_counts"
         )
-        rows.append({"rank": i, "input": g[name], "support": tag, **v})
-        if (j + 1) % 5 == 0:
-            print("solved", j + 1, flush=True)
-    summary = tables(rows)
-    out.mkdir(exist_ok=True)
-    record_json(out / "protocol.json", stamp)
-    saved = {}
-    for row in rows:
-        i = row["rank"]
-        name = f"case_{i:03d}.json"
+        row = {"rank": i, "input": g[name], "support": tag, **v}
         row["source"] = digest(out / "protocol.json")
         row = json.loads(compact(row))
         if old and i in ranks[:4] and checked(out, old, i) != row:
             raise ValueError("Changed pilot")
         record_json(out / name, row)
         saved[name] = digest(out / name)
+        rows.append(row)
+        print("solved", j + 1, flush=True)
+    summary = tables(rows)
     finish(out, "first" if first else "all", saved, summary)
     print(render(summary["count_conditioning.csv"]).decode())
 
