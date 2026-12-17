@@ -162,3 +162,25 @@ def test_partner_inventory():
             "next": "instructions",
         }
     ]
+
+
+def test_partner_flag_scores_and_diagnostics():
+    data = rows("flag_adjacency")
+    z = {(r["support"], r["arm"]): r for r in data}
+    assert len(z) == len(data) == 32
+    for r in data:
+        base = z[r["support"], "joint"]
+        assert (
+            r["n"] == base["n"]
+            and r["correct"] == base["correct"] + r["gains"] - r["losses"]
+        )
+        assert (
+            r["losses"] <= base["correct"] and r["gains"] <= base["n"] - base["correct"]
+        )
+    for r in rows("flag_contrasts"):
+        assert r["target"] + r["original"] + r["tie"] == r["n"] == 47
+    assert z["both", "flags"]["correct"] == z["both", "shift"]["correct"] == 17
+    assert z["all", "flags"]["correct"] < min(
+        z["all", k]["correct"] for k in ["joint", "shift", "frequency", "direct"]
+    )
+    assert rows("flag_decision") == [{"recovered": 17, "advance": 0}]
