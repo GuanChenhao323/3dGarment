@@ -1,0 +1,7 @@
+support,n,complete,declared,typed,joint,bundle_side,bundle_three,can_ease,can_gather,numeric,ease_only,gather_only,either,both,unavailable_side,attainable,unknown,increase,typed_side,typed_number,typed_wrong_type,typed_wrong_side,new_execution
+all,500,181,100,94,76,174,102,121,147,72,19,45,0,8,7,82,0,6,140,46,34,7,6
+complete,181,181,100,94,76,174,102,121,147,72,19,45,0,8,7,82,0,6,140,46,34,7,6
+declared,100,100,100,76,76,100,82,90,91,18,8,9,0,1,0,82,0,6,89,13,9,2,5
+repeated,248,144,93,76,70,141,82,100,116,59,18,34,0,7,3,76,0,6,114,38,26,4,5
+single,252,37,7,18,6,33,20,21,31,13,1,11,0,1,4,6,0,0,26,8,8,3,1
+added,6,6,6,0,0,6,6,6,6,0,0,0,0,0,0,6,0,6,0,0,6,0,5

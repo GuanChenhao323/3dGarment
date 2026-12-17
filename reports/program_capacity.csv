@@ -1,0 +1,6 @@
+support,n,complete,declared,typed,mode,joint,mode_joint,seam_kind,seam_side,seam_three,bundle_kind,bundle_side,bundle_three,ambiguous,capped,witnesses
+all,500,181,100,94,89,76,74,179,174,102,179,174,102,0,0,102
+complete,181,181,100,94,89,76,74,179,174,102,179,174,102,0,0,102
+declared,100,100,100,76,74,76,74,100,100,82,100,100,82,0,0,82
+repeated,248,144,93,76,72,70,68,143,141,82,143,141,82,0,0,82
+single,252,37,7,18,17,6,6,36,33,20,36,33,20,0,0,20
