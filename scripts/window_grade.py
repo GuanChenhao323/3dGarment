@@ -166,7 +166,7 @@ def run(root, paired, refs, first, published):
         name = f"case_{i:03d}.json"
         z, c, w = [checked(root / k, idx, i) for k, (_, idx) in src.items()]
         if z["input"]["cone_draw"] != g[name] or w["input"] != [
-            z["input"]["plans"],
+            c["input"]["plans"],
             g[name],
         ]:
             raise ValueError("Unpaired")
