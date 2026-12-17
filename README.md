@@ -1,5 +1,7 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+[Initial ease and independent verification](docs/typed-construction-results.md) · [Working manuscript](paper/stitch_program.md) · [Daily record](reports/daily/2026-12-17.md). Allocating the same total excess by predicted seam support gained six verifications over uniform scaling in 500 designs. Both recovered the same 92 joint successes. Choosing the best of eight schedules for each design could reach only 92.
+
 [Exchanging programs on fixed drawings](docs/program-exchange-results.md) found a small image-specific effect concentrated in six groups. [Execution limits](docs/program-capacity-results.md) and [training quantiles](docs/amount-resolution-results.md) identify numerical precision as a constraint. [Learning panel combinations](docs/incident-learning-results.md) missed the threshold for another blind decode.
 
 [Graph selection limits](docs/choice-separation-results.md) · [Blind comparison](docs/second-choice-results.md) · [Feasible alternatives](docs/local-recombination-results.md). Of 42 panel graphs absent from training, 23 were feasible with second choices and seven were selected without the target. [Joint image voting](docs/incident-votes-results.md) recovered seven as well.
