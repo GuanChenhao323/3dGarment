@@ -1,0 +1,8 @@
+method,inputs,verified,active,behavior,joint,intersection,false,miss,active_pass
+interval_main,500,115,90,100,91,88,0,15,75
+ease_count_main,500,115,90,96,64,64,0,19,71
+separate,500,115,90,96,60,60,0,19,71
+categorical_main,500,115,90,100,91,88,0,15,75
+measured_main,500,115,90,97,55,55,3,15,73
+histogram_main,500,115,90,96,65,64,0,19,71
+interval,500,115,90,98,91,91,13,8,73

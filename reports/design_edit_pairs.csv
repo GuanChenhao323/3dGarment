@@ -1,0 +1,13 @@
+support,control,gain,loss,delta_ppm,lo_ppm,hi_ppm,groups,graph_lo,graph_hi,positive,negative,sign_p_ppm,extra_false,pass
+all,ease_count_main,4,0,8000,2000,16000,325,1838,16913,4,0,125000,0,0
+all,separate,4,0,8000,2000,16000,325,1838,16913,4,0,125000,0,0
+all,categorical_main,0,0,0,0,0,325,0,0,0,0,1000000,0,0
+all,measured_main,3,0,6000,0,14000,325,0,13945,3,0,250000,-3,0
+all,histogram_main,4,0,8000,2000,16000,325,1838,16913,4,0,125000,0,0
+all,interval,9,7,4000,-12000,20000,325,-9804,17361,5,4,1000000,-13,0
+verified,ease_count_main,4,0,34783,8696,69565,55,7463,79545,4,0,125000,0,0
+verified,separate,4,0,34783,8696,69565,55,7463,79545,4,0,125000,0,0
+verified,categorical_main,0,0,0,0,0,55,0,0,0,0,1000000,0,0
+verified,measured_main,3,0,26087,0,60870,55,0,63636,3,0,250000,-3,0
+verified,histogram_main,4,0,34783,8696,69565,55,7463,79545,4,0,125000,0,0
+verified,interval,9,7,17391,-52174,86957,55,-39604,80020,5,4,1000000,-13,0
