@@ -138,3 +138,24 @@ def test_small_and_overall_drawing_gates():
     assert not decision(scores, pairs)["draw"]
     scores[0]["exact"] = 185
     assert decision(scores, pairs)["draw"] == 1
+
+
+def test_identical_requests_reuse_only_identical_projection():
+    from transfer_typed_links import transfer
+
+    d = {"status": "ok"}
+    eq = [0]
+    g = [["gather", 1, 1.4]]
+    old = {"rules": {"equal": eq}, "solutions": {"equal": {"same": 1}}}
+
+    def solver(d, r):
+        assert r == {"typed": g}
+        return {"typed": {"new": 1}}
+
+    t = transfer(d, old, {"typed": g, "shuffled": eq, "mode": g}, solver)
+    assert t["computed"] == 1
+    assert t["solutions"] == {
+        "typed": {"new": 1},
+        "shuffled": {"same": 1},
+        "mode": {"new": 1},
+    }
