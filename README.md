@@ -1,6 +1,6 @@
 # 3dGarment — constrained-sketch sewing patterns
 
-[Graph selection limits](docs/choice-separation-results.md) · [Blind comparison](docs/second-choice-results.md) · [Feasible alternatives](docs/local-recombination-results.md). Of 42 novel training-relative graphs, 23 were feasible with second choices and seven were selected without the target.
+[Graph selection limits](docs/choice-separation-results.md) · [Blind comparison](docs/second-choice-results.md) · [Feasible alternatives](docs/local-recombination-results.md). Of 42 panel graphs absent from training, 23 were feasible with second choices and seven were selected without the target. [Joint image voting](docs/incident-votes-results.md) recovered seven as well.
 
 [Three training seeds](docs/typed-repeat-results.md) show consistent gains in local instruction recovery on generated pairs. The [structural effect](docs/typed-links-results.md) varies across fits. The [fixed drawing comparison](docs/typed-transfer-results.md) found three joint gains and one loss against a conditional training lookup. The five-page paper below predates these experiments.
 

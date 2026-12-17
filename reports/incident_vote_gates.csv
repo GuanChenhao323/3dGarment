@@ -1,0 +1,5 @@
+method,control,novel,oriented,exact,passed
+separate,sum,-1,0,5,0
+separate,filter,-1,0,5,0
+joint,sum,0,1,7,0
+joint,filter,0,1,7,0

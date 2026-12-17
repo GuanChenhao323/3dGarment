@@ -88,3 +88,45 @@ def test_context_bounds_follow_the_same_menu():
                     data["all", level][k]
                     == data["added", level][k] + data["prior", level][k]
                 )
+
+
+def test_paired_vote_tables_include_all_failures():
+    baseline = rows("second_scores", "support", method="sum")
+    scores = rows("incident_votes", "support", "method")
+    for (s, k), r in scores.items():
+        assert r["n"] == baseline[s,]["n"] == r["valid"] + r["infeasible"] + r["limit"]
+        assert (
+            r["incidence"] - scores[s, "filter"]["incidence"] == r["gain"] - r["loss"]
+        )
+        assert r["valid"] >= r["both"] >= r["incidence"] >= r["oriented"] >= r["exact"]
+        if k == "sum":
+            for field in (
+                "valid",
+                "panels",
+                "stitches",
+                "both",
+                "incidence",
+                "oriented",
+                "exact",
+            ):
+                assert r[field] == baseline[s,][field]
+        if s == "added":
+            assert r["both"] == 0
+    gates = rows("incident_vote_gates", "method", "control")
+    assert len(gates) == 4
+    for (m, c), r in gates.items():
+        for column, s, k in [
+            ("novel", "novel", "incidence"),
+            ("oriented", "novel", "oriented"),
+            ("exact", "all", "exact"),
+        ]:
+            assert int(r[column]) == scores[s, m][k] - scores[s, c][k]
+        assert (
+            r["passed"]
+            == int(
+                int(r["novel"]) >= 3
+                and int(r["oriented"]) > 0
+                and int(r["exact"]) >= -5
+            )
+            == 0
+        )

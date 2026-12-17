@@ -1651,3 +1651,7 @@ On [one common Free drawing per image](../docs/typed-transfer-results.md), the s
 ### Can the image scores select a feasible graph?
 
 On 42 development designs whose panel multigraphs were absent from training, an oracle choosing among nine predictions could recover 11 graphs. [Recombining local alternatives](../docs/local-recombination-results.md) through the second rank raised feasibility to 23. [Blind selection](../docs/second-choice-results.md) recovered seven and missed all 12 added opportunities. Even allowing different nonnegative classifier weights on each image, a [lower-bound test](../docs/choice-separation-results.md) excluded all 12 from optimality. With independent panel and link weights it excluded 10. This isolates a scoring limitation within a fixed menu before drawing. The 42 graphs represent novelty relative to the training sample.
+
+### Reusing a panel's local connectivity
+
+A [joint class](../docs/incident-groups-results.md) containing a panel mask and the multiplicity of seams to each partner retained all 23 feasible novel graphs. Requiring exact neighboring edge indices and flags retained 20. With the first representation, [voting over 32 similar training images](../docs/incident-votes-results.md) increased exact contour topology from 191 to 198 of 500 while panel graph recovery fell from 332 to 330. On novel targets it exchanged one correct graph for another and recovered none of the 12 newly feasible targets. One infeasible case counted as failure. The prespecified threshold for further drawing experiments was missed.
