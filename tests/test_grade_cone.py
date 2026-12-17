@@ -30,3 +30,14 @@ def test_changed_addresses_and_failed_drawings_stay_in_denominator():
         if s["control"] == "equal" and s["metric"] == "verified"
     )
     assert y["higher"] == 3
+
+
+def test_cannot_hide_large_motion_behind_a_small_final_step():
+    import pytest
+    from cone_decisions import validate
+
+    s = dict.fromkeys((*FIELDS, *EXTRA, "pre_um", "end_um", *METRICS), 0)
+    s.update(valid=1, pre_um=15000, end_um=25001, peak_um=10000)
+    validate(dict.fromkeys(ARMS, s))
+    with pytest.raises(ValueError, match="motion"):
+        validate(dict.fromkeys(ARMS, s | {"end_um": 25002}))
