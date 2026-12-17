@@ -276,3 +276,55 @@ def test_first_obstruction_is_not_counted_twice():
     assert transitions(good, {**a, "stitches": 0}) == "gain_stitches"
     assert transitions({**a, "valid": 0}, good) == "loss_invalid"
     assert transitions(a, a) is None
+
+
+def test_transfer_matches_original_archived_arms():
+    import csv
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "reports"
+
+    def read_rows(file):
+        with (path / file).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    current = {
+        (r["support"], r["method"]): r for r in read_rows("typed_transfer_scores.csv")
+    }
+    assert len(current) == 12
+    for r in read_rows("neutral_joint_scores.csv"):
+        if r["method"] in ("categorical", "equal", "separate") and r["support"] in (
+            "all",
+            "unseen",
+        ):
+            v = current[r["support"], r["method"]]
+            assert all(v[k] == value for k, value in r.items())
+    reversals = {
+        (r["support"], r["control"], r["direction"]): r
+        for r in read_rows("typed_transfer_reversals.csv")
+    }
+    for r in read_rows("typed_transfer_pairs.csv"):
+        if r["metric"] != "joint":
+            continue
+        s, k = r["support"], r["control"]
+        assert int(current[s, "typed"]["joint"]) - int(current[s, k]["joint"]) == int(
+            r["higher"]
+        ) - int(r["lower"])
+        for direction, field in (("gain", "higher"), ("loss", "lower")):
+            t = reversals[s, k, direction]
+            assert (
+                sum(
+                    int(t[j])
+                    for j in (
+                        "reference",
+                        "instruction",
+                        "both",
+                        "own",
+                        "reference_own",
+                        "instruction_own",
+                        "all_three",
+                    )
+                )
+                == int(t["discordant"])
+                == int(r[field])
+            )

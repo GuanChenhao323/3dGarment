@@ -1639,3 +1639,7 @@ On the [two 8B generators](../docs/t2-8b-results.md), the advantage of executing
 ### Can drafting labels improve the selection of panel boundaries?
 
 We [split a structural choice into its observed drafting operations](../docs/typed-links-results.md). The classifier and inference rule were identical in three training conditions. A marginal likelihood on structural choices recovered 325 panel multigraphs on 500 images, compared with 308 for direct supervision of the operations and 314 for the same supervision shuffled within a structural choice. On the generated pairs in the directly supervised arm, the image-conditioned choice recovered 8,146 operations within 3 mm, versus 7,931 for the most frequent training vector. This latter check uses matching panel names and edge indices and precedes drawing. These results motivate testing conditional operation prediction on a common drawing with geometric correspondence held fixed.
+
+### Does the same predictor help on a fixed drawing?
+
+On [one common Free drawing per image](../docs/typed-transfer-results.md), the supervised model recovered 8,594 reference requests against 8,452 for the modal training vector. This gain led to three additional joint successes and one loss. Verification alone gained four designs and lost eight. The joint difference was +0.4 percentage points (95% design interval −0.4 to +1.2). The same model gained seven net joint successes over the within-option shuffle. These comparisons separate the presence of image information from evidence for replacing the conditional training lookup.
