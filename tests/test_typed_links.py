@@ -184,3 +184,40 @@ def test_transfer_needs_both_intervals_and_fidelity():
     assert not decision(scores, pairs)["replace"]
     pairs[0]["graph_lo"] = 0
     assert not decision(scores, pairs)["joint"]
+
+
+def test_published_structural_contrasts():
+    import csv
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "reports"
+
+    def table(k):
+        with (path / ("typed_" + k + ".csv")).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    a = {(r["support"], r["method"]): r for r in table("scores")}
+    assert len(a) == 12
+    for (label, _), r in a.items():
+        assert int(r["n"]) == {"all": 500, "novel": 42, "unseen": 111}[label]
+        assert (
+            int(r["exact"])
+            <= int(r["oriented"])
+            <= int(r["incidence"])
+            <= int(r["both"])
+            <= int(r["valid"])
+            <= int(r["n"])
+        )
+    for r in table("pairs"):
+        s, k = r["support"], r["metric"]
+        assert int(a[s, "typed"][k]) - int(a[s, r["control"]][k]) == int(
+            r["gain"]
+        ) - int(r["loss"])
+    b = {(r["support"], r["method"], r["reader"]): r for r in table("address")}
+    for (s, k, reader), x in b.items():
+        if reader == "operations":
+            y = b[s, k, "mode"]
+            for f in ("target", "pred", "match", "complete", "other_match"):
+                assert x[f] == y[f]
+            for f, t in (("three", "unique_seams"), ("full_rule", "unique_designs")):
+                assert int(x[f]) - int(y[f]) == int(x[t]) - int(y[t])

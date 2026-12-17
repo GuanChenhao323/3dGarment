@@ -1,0 +1,13 @@
+support,method,n,valid,panels,stitches,both,incidence,oriented,exact
+all,joint,500,500,409,327,325,316,301,177
+all,typed,500,500,403,320,319,308,296,180
+all,shuffled,500,500,403,325,324,314,303,180
+all,marginal,500,500,413,337,336,325,308,179
+unseen,joint,111,111,73,43,41,37,29,6
+unseen,typed,111,111,66,35,34,29,24,5
+unseen,shuffled,111,111,67,35,35,31,26,5
+unseen,marginal,111,111,70,38,38,35,30,7
+novel,joint,42,42,23,10,8,6,4,4
+novel,typed,42,42,21,7,6,5,4,3
+novel,shuffled,42,42,23,7,7,6,5,2
+novel,marginal,42,42,23,9,9,8,7,3
