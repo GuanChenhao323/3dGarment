@@ -1,0 +1,107 @@
+# What does a seam instruction add to a generated sewing pattern?
+
+## Abstract
+
+A pattern generator can identify two edges to sew while leaving the amount of fabric to gather unspecified. We attach an executable relation to each predicted stitch and project shared vertices to respect the resulting length requirements. We compare two image-conditioned generators trained on the same 10,000 patterns. On 500 development images, the program generator passes a seam check on 108 designs, versus 80 for raw geometry. Stitch F1 falls by 0.0238. Both the program generator and a table of training declarations applied to geometry predictions verify 76 whole designs. We use matched drawings, independent declarations and displacement bounds to distinguish instruction errors from geometric limits. The reserved evaluation remains incomplete.
+
+## 1   The ambiguity of a paired edge
+
+Consider a 200 mm edge sewn to a 180 mm cuff. Their addresses determine which pieces touch. If the cuff is fixed, a plain join calls for shortening the longer edge by 20 mm. A gather at ratio 1.2 calls for lengthening it by 16 mm. Both edits start from exactly the same geometry. The instruction determines even the sign of the change.
+
+@diagram
+
+Figure 1. A synthetic example with a fixed receiver. The shaded segment marks the whole admissible range for directed ease. Teal dots mark targets or limits before tolerance. Red marks the drawing. A movement budget may rule out a target.
+
+## From a drafting program to a free outline
+
+GarmentCode [1] lets a designer express construction decisions in a parametric program. AIpparel [2] predicts panels and stitch partners from multimodal input. SewFusion [3] separates discrete topology from continuous panel geometry. Our question concerns the next decision once a pair has been generated. Can an explicit relation preserve the design while improving the compatibility of its sewn edges?
+
+We evaluate the generator on its own panels and pairings. Replacing a prediction with the source instruction measures what would be possible with more information. We keep that intervention separate from image-only inference.
+
+# A relation at each generated stitch
+
+## 2   Supervision and representation
+
+Each panel is a cyclic list of edges with geometric parameters. The model names two edges by panel and local edge index and predicts the orientation of their join. A parallel list in stitch order stores an equality, directed ease or a gather. The donor bit identifies the edge carrying excess fabric independently of the orientation bit. All operands refer to generated edges. This implementation supports one edge on each side and keeps the predicted stitch graph fixed during the solve.
+
+Training examples come from GarmentCodeData v2. We align a harvested drafting declaration to each stitch by its unordered edge pair, restoring the declared order for the direction. We retain discrepancies between declarations and measured lengths. Of 14,266 development joins, 664 already exceed 3 mm in the imported source geometry. We treat the declared relation as evidence of intended construction. It can disagree with both the drawing and manufacturing practice.
+
+@relations
+
+Here D and R are the two arc lengths in millimetres, with the donor first. A cap c permits a range. A gather specifies a ratio r. The directed ease in this representation refers to a seam. EASE [4] controls allowance relative to a body using a surface field.
+
+## 3   Generation and bounded projection
+
+Both Qwen3-VL-8B adapters receive the same image and prompt. Each saw 10,000 training designs and 314 updates. Geometry ends after the stitch list. Program appends its instructions. We use greedy grammar-constrained decoding with an 8,192-token cap. The longer output can increase decoding cost. No source instruction or target panel enters either generation.
+
+We linearize the two signed inequalities for each relation at the current drawing. Incident seams share vertex variables. We activate endpoints of violated seams, fixing circular arcs and interior controls. A linear program penalizes total slack above 2.99 mm plus 0.02 times total L1 travel. Each movable vertex has a 10 mm L1 budget. We try the step and three halvings, remeasuring the nonlinear curves. An accepted step must reduce total excess, preserve previously compliant seams at 3 mm and avoid new degeneracy. The solver may return the unchanged drawing.
+
+## Controls on the same geometry
+
+Equal enforces equal length. Length and Procedure both fit lookup tables on 301,662 training stitches, using measured curves and source declarations respectively. The tables vote for the role and donor using stitch addresses and boundary context. They estimate the amount by a median in log space. Emitted reads the program generator's own instructions. All four use the same projection budget.
+
+# Comparing the same 500 images
+
+## 4   Independent evaluation
+
+We match generated panels and edges by shape and transfer the reference declarations before projection. T2 requires at least one match and checks all generated stitches, using equality on unmatched stitches. It allows warnings and can accept missing target seams. Strict requires complete initial correspondence as well. Verified adds cutting checks, directed residuals within 3 mm and stable correspondence after rematching. Joint additionally requires correct instructions within tolerance and satisfaction of the predicted program. Rejections count as failures and score zero for IoU and stitch F1.
+
+@counts
+
+Table 1. Development results. Each row includes all 500 images. The first two columns identify the drawing and the instructions used for projection. Raw preserves the original geometry. We omit joint scores for raw drawings.
+
+## The baseline changes the inference
+
+Emitted on Program gained 37 T2 passes and lost nine against raw Geometry. The difference was +5.6 percentage points (95% paired interval +3.0 to +8.2). Its mean IoU changed by -0.0110 (interval -0.0290 to +0.0063) and stitch F1 by -0.0238 (-0.0462 to -0.0020). Against Geometry with Equal, the T2 advantage fell to +1.2 points (-1.8 to +4.2).
+
+On the same Program drawings, Emitted gained 20 verified designs and lost three against Equal. Against Procedure it gained five and lost two. Across independent generators, Geometry with Procedure and Program with Emitted verified 61 designs in common and 15 each that the other missed. The 95% interval for this difference spans -2.2 to +2.2 points. This leaves the benefit of learning the instruction sequence over a training lookup unresolved.
+
+@contrasts
+
+Figure 2. Differences in verified designs as percentage points. Lines show paired 95% percentile intervals over 10,000 design resamples. The last two rows hold the generated drawing fixed. All comparisons reuse development images.
+
+# Why coverage changes the result
+
+## 5   A controlled construction experiment
+
+A second generator predicts one set of panel boundaries and stitch partners per image. The predicted topology stays fixed while we vary how much fabric each pair receives. After one trial closure, let L be the resulting length pair and G the starting target. We redraw from the original vectors with target G + P(L) - L, where P projects onto the predicted relation. We floor each length at 0.1 mm. All conditions get a final 10 mm projection budget from the new drawing. The redraw itself is outside that budget.
+
+Feedback uses predicted joins and Equality uses equal lengths throughout. Against the same predicted instructions without feedback, the redraw increases compliance with its own instructions from 476 to 484 of 500. Exactly the same 114 designs verify. Against Equality with feedback, the comparison depends on which seams have a reference.
+
+@coverage
+
+Figure 3. Paired T2 losses (left) and gains (right) of Feedback against Equality. The count beside each label gives the number of images. Different coordinates can change the geometric assignment even with the same stitch graph.
+
+Of 85 losses, 44 arose solely from the equality rule applied to unmatched seams. The other 41 included a failure on a matched seam. Feedback trails Equality by 54 T2 passes but leads by 17 strict passes and 18 verifications. On the same images, ignoring failures confined to unmatched seams changes the T2 difference to +9. This sensitivity check gives no evidence that the unmatched joins are correct.
+
+## Returning to independent 8B generation
+
+@sensitivity
+
+Table 2. Replay of the six 8B conditions. Sensitivity adds back only drawings that fail solely on unmatched equality checks. Strict requires complete correspondence. Both retain the 500-image denominator.
+
+The 8B comparison with raw Geometry favors Emitted under all three definitions. On the same Program drawings, Emitted leads Procedure by four T2 passes and two strict passes. Under the sensitivity check it trails by five. A small difference between instruction sources depends on how the check treats joins with no reference.
+
+# What can a solver recover?
+
+## 6   A bound on local corrections
+
+For each generated edge let its control points move independently inside 10 mm L1 balls. Pin arcs and incident vertices. Under positive quadrature weights the measured length is a positive weighted sum of speed norms. Its maximum occurs at a product of control-ball corners. For a lower bound, choose one vector of norm at most one at each node and replace each speed by the dot product of this vector with the derivative. The resulting linear function is minimized by moving each control against the largest component of its coefficient.
+
+For a gather with donor interval [a, A], receiver interval [b, B] and ratio r, the residual is at least max(0, a/r - B, b - A/r). If this exceeds 3 mm, the original drawing cannot satisfy that declaration within the budget. We can relax shared vertices in this test because independent motion enlarges the feasible set.
+
+@bounds
+
+Table 3. Complete outputs excluded even with reference declarations. Native permits motion of existing handles. Cubic elevates lines and quadratic curves exactly before allowing bending. A surviving exclusion rules out the whole output. Removing an exclusion leaves feasibility open.
+
+## 7   Coverage and downstream use
+
+Neither adapter produced a complete initial match on the 111 development designs with unseen signed contour graphs. A separate transfer test used 112 front views across seven NeuralTailor series. Neither generator matched every stitch on any view. Both requested two panels on all 16 three-panel sleeveless jackets. An endpoint solver cannot introduce a missing panel. Novelty relative to the training split also does not establish novelty relative to the component library.
+
+In a separate image generator with fixed drawings, a learned ease screen classified every tested resize correctly on 100 of 115 verified parents, versus 96 for a frequency-matched control. The other 385 inputs count as failures. Only four reference graphs improved (two-sided sign test, p = 0.125). All 16 extra edits over a conservative baseline preserved the tested DXF seam lengths within tolerance. Every one of the 20 parent and edit simulations ended with intersecting triangles. These observations limit what a planar seam check can establish.
+
+## Scope of the evidence
+
+The reserved comparison requires 2,000 paired images and remains incomplete. The development results support a benefit of executing relations over equality on one generator's drawings. They leave open whether the generator improves on training declarations while maintaining fidelity and covering new designs.
+
+@references

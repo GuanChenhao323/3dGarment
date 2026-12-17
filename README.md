@@ -1,5 +1,9 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+[Five-page development paper](paper/freeform.pdf) · [Reproduce the figures](paper/freeform-reproduction.md) · [17 December log](reports/daily/2026-12-17.md)
+
+The [closure experiment](docs/closure-feedback-results.md) improved compliance with the predicted instructions without changing independent verification. The [planner audit](docs/t2-reversal-results.md) and [paired 8B audit](docs/t2-8b-results.md) measure how unmatched seams affect the comparison.
+
 The [16 December log](reports/daily/2026-12-16.md) covers 500 image-conditioned drawings. [Instruction recovery](docs/joint-ease-results.md) and [solver execution](docs/execute-ease-results.md) use the same gather decisions. A [separate experiment](docs/neutral-joint.md) asks each policy to predict every operation before projection.
 
 In the [size edit test](docs/panel-edit-screen-results.md) a point prediction allowed 19 invalid edits. [Checking the required amount](docs/edit-permission-results.md) admitted 16 additional valid edits over the original screen, all from just four parents. The [DXF and rest mesh checks](docs/permission-transfer.md) follow those same proposals.

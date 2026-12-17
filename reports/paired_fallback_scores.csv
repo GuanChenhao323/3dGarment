@@ -1,0 +1,7 @@
+method,n,rejected,complete,t2,strict,fallback_only,sensitivity,missing,structural,matched,both
+geometry_equal,500,26,141,102,68,103,205,10,0,259,159
+geometry_procedure,500,26,141,109,81,103,212,10,0,252,167
+geometry_raw,500,26,141,80,64,80,160,10,0,304,197
+program_emitted,500,32,126,108,78,95,203,11,0,254,181
+program_equal,500,32,126,96,61,100,196,11,0,261,171
+program_procedure,500,32,126,104,76,104,208,11,0,249,175

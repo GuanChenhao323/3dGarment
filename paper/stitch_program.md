@@ -1629,3 +1629,9 @@ For fixed local scores and a fixed histogram penalty, we can rule out some recov
 ### Can local changes in curvature remove the 8B obstruction?
 
 We [relaxed the fixed-control bound](../docs/handle-reach-results.md) for both 8B generators. Letting every existing Bézier handle move by 10 mm in L1 still excluded all 69 previously excluded complete outputs from 51 distinct images. Elevating straight and quadratic edges to cubic curves before allowing handle motion left 66 excluded. This relaxation bounds movement everywhere on the curve, pins arcs and ignores coupling across seams. At most three of the 69 outputs could be rescued under this change alone.
+
+### How much do unmatched predictions influence the result?
+
+[Correcting drift during closure](../docs/closure-feedback-results.md) raised compliance with predicted instructions from 476 to 484 of 500 on a separate vector generator. The same 114 designs passed independent verification before and after this intervention. Of the 85 T2 losses against equality, [44 failed only at unmatched seams](../docs/t2-reversal-results.md).
+
+On the [two 8B generators](../docs/t2-8b-results.md), the advantage of executing emitted instructions over raw Geometry survives a sensitivity check that ignores failures confined to unmatched predictions. The difference against the training lookup on the identical Program drawings changes sign from +4 to −5 of 500. Complete correspondence remains rare (126 of 500 for Program). The development results leave the benefit over the lookup unresolved.
