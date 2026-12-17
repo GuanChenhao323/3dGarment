@@ -1,6 +1,7 @@
 """Evaluate the same gather edit on all eligible 8B Emitted parents."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -199,7 +200,7 @@ def tables(rows):
 
 def run(val, adr, refs, root, first, published):
     m, f, targets, chosen, prepare = context(val, adr, refs, root)
-    out = root / "paired8_edit"
+    out = root / "paired8_edit_json"
     out.mkdir(exist_ok=True)
     meta = {
         "code": digest(Path(__file__)),
@@ -246,7 +247,7 @@ def run(val, adr, refs, root, first, published):
         if old and j == 1 and compact(row) != compact(checked(out, old, j)):
             raise ValueError("Edit pilot drift")
         name = f"case_{j:03d}.json"
-        record_json(out / name, row)
+        record_json(out / name, json.loads(compact(row)))
         files[name] = digest(out / name)
         rows.append(row)
     finish(out, "first" if first else "all", files, {} if first else tables(rows))
