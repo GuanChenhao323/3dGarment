@@ -221,3 +221,25 @@ def test_published_structural_contrasts():
                 assert x[f] == y[f]
             for f, t in (("three", "unique_seams"), ("full_rule", "unique_designs")):
                 assert int(x[f]) - int(y[f]) == int(x[t]) - int(y[t])
+
+
+def test_overlap_in_joint_reversals_counted_once():
+    from check_typed_transfer import summarize
+
+    def row(mask):
+        return {
+            "verified": int(not mask & 1),
+            "strict": 1,
+            "complete": 1,
+            "full_rule": int(not mask & 2),
+            "self_pass": int(not mask & 4),
+            "joint": int(mask == 0),
+        }
+
+    a = [row(0)] * 8
+    b = [row(i) for i in range(8)]
+    assert list(summarize(a, b).values()) == [1] * 7
+    assert not sum(summarize(b, a).values())
+    b[3]["joint"] = 1
+    with pytest.raises(ValueError):
+        summarize(a, b)
