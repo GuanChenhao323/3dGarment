@@ -38,3 +38,26 @@ def test_correct_geometry_and_program_need_the_same_map():
         )
 
     assert bounds(alternatives(l, r), flags) == [(1, 0), (1, 0), (0, 0)]
+
+
+def test_release_and_repair_are_distinct():
+    from audit_order_allocation import KEYS, compare
+
+    blocked = dict.fromkeys(KEYS, 0)
+    released = blocked | {"endpoint_any": 1}
+    repaired = released | {"possible": 1}
+
+    def case(x, y):
+        return {"ordered": 1, "scores": {"interval": {"before": x, "after": y}}}
+
+    g = [
+        case(blocked, released),
+        case(blocked, repaired),
+        case(repaired, blocked),
+        case(released, repaired),
+        {"ordered": 0},
+    ]
+    z = compare(g, "interval")
+    assert z["n"] == 5 and z["ordered"] == 4
+    assert z["endpoint_any_gain"] == z["possible_gain"] == 2
+    assert z["gain_from_blocked"] == z["loss_to_blocked"] == 1
