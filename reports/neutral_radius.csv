@@ -1,0 +1,9 @@
+support,group,n,endpoint,direction,coupled,feasible,solver_infeasible,cut_at_ten,clean_at_ten,within_twenty,above_twenty,blocked_plain,blocked_ease,blocked_gather
+all,incomplete,319,0,0,0,0,0,0,0,0,0,0,0,0
+all,verified,100,0,0,0,100,0,0,100,0,0,0,0,0
+all,directed_only,1,0,0,0,1,0,1,0,0,0,0,0,0
+all,miss,80,54,4,21,1,0,0,1,32,47,19,13,70
+unseen,incomplete,105,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,verified,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,directed_only,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,miss,6,3,0,3,0,0,0,0,4,2,4,0,2
