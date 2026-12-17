@@ -2,6 +2,8 @@
 
 import copy
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import pytest
@@ -16,6 +18,13 @@ from trace_generated_assembly import edit, graph_for
 
 
 def test_gather_edit_preserves_order_and_parent():
+    # Continuous projection initializes a process-wide HiGHS scheduler.
+    # Keep it separate from the single-thread MILP planner as in production.
+    with ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn")) as worker:
+        worker.submit(_check_edit).result()
+
+
+def _check_edit():
     g = panels()
     p = text_to_pattern(compact(g))[0]
     ops = expand(g, [0, 0, ["gather", 1, 1.25]])
