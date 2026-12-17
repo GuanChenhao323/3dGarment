@@ -146,7 +146,7 @@ def inspect(i, root, pyg, ref, items):
     out = {"cache": digest(file), "counts": n}
     if cached != frozen:
         return {**out, "status": "archive_mismatch"}
-    if items[0]["gt"] != n["archive_conflict"]:
+    if items[0]["gt"] != 1 - n["archive_conflict"]:
         raise ValueError("Wrong frozen assignment")
     try:
         raw = generate(pyg, p.meta, i, root)
