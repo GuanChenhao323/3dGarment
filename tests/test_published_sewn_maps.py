@@ -53,3 +53,31 @@ def test_flip_harms_mesh_and_controls():
     assert m["seams"] == a["all", "vote", "together"]["flip_bad"]
     assert m["ends"] == 2 * m["seams"] <= m["changed"] <= m["nodes"] <= m["all_nodes"]
     assert m["nodes"] - m["changed"] <= m["seams"]
+
+
+def test_replay_coverage_and_common_denominators():
+    coverage = table("native_flip_coverage", "support")
+    audit = table("native_flip_audit", "support", "stage")
+    for (tag,), n in coverage.items():
+        assert n["n"] == sum(v for k, v in n.items() if k != "n")
+        a = audit[tag, "matched"]
+        assert a["n"] == n["close"] + n["moved"]
+        for k, val in a.items():
+            assert val == audit[tag, "close"][k] + audit[tag, "moved"][k]
+        assert a["seams"] == a["common"] >= a["diff"] >= a["affected"]
+        assert a["with_omitted"] <= a["omitted"]
+        assert a["old_wrong"] <= a["old_bad"] <= a["vote_seams"]
+        assert a["native_wrong"] <= a["native_bad"] <= a["vote_seams"]
+        for stage in ("cached", "matched", "close", "moved"):
+            z = audit[tag, stage]
+            assert z["placement"] + z["other"] + z["default"] == z["seams"]
+            assert z["placement_diff"] <= z["replaced"] <= z["seams"]
+            assert (
+                max(z["affected"], z["archive_conflict"], z["all_native_conflict"])
+                <= z["n"]
+            )
+    assert coverage["all",]["n"] == 500 and coverage["dispute",]["n"] == 3
+    assert (
+        audit["complete", "matched"]["vote_seams"]
+        == audit["all", "matched"]["vote_seams"]
+    )
