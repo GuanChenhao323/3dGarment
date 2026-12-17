@@ -1655,3 +1655,13 @@ On 42 development designs whose panel multigraphs were absent from training, an 
 ### Reusing a panel's local connectivity
 
 A [joint class](../docs/incident-groups-results.md) containing a panel mask and the multiplicity of seams to each partner retained all 23 feasible novel graphs. Requiring exact neighboring edge indices and flags retained 20. With the first representation, [voting over 32 similar training images](../docs/incident-votes-results.md) increased exact contour topology from 191 to 198 of 500 while panel graph recovery fell from 332 to 330. On novel targets it exchanged one correct graph for another and recovered none of the 12 newly feasible targets. One infeasible case counted as failure. The prespecified threshold for further drawing experiments was missed.
+
+### Conditioning on identical generated sewing plans
+
+We [exchanged intact predicted instructions](../docs/program-exchange-results.md) between images with identical generated panel masks, stitch addresses and ordering, holding each recipient's drawing fixed. The original assignments yielded an average of 76.67 joint successes per 500 designs across three fits, compared with 74.40 under uniform within-group exchange. The one-sided conditional reassignment tail fraction was .0271. The primary total varied under exchange in only six of the 316 groups. Dropping one informative group at a time gave exact tail fractions of .0155 to .0635. These exploratory results suggest a small amount of design-specific information, with sensitivity to the composition of the development set.
+
+### What prediction alone can change
+
+On 181 complete correspondences, the [training dictionary](../docs/program-capacity-results.md) could express the correct type and side for every seam in 174 designs, but the per-vector median amounts allowed only 102 complete request sets. Each had one compatible program. After executing all compatible programs on the original drawings, 82 could achieve joint success, just six more than the first fitted model. Among 100 designs verified with reference operations, 18 lacked compatible numbers. Eight needed different ease limits, nine needed different gather ratios and one needed both.
+
+A [nested set of training quantiles](../docs/amount-resolution-results.md) provided up to 15 amounts per numeric instruction. With type and direction predictions frozen, reference-assisted choice of numbers increased complete instruction recovery from 94 to 114. When the reference could also choose the type vector, recovery rose from 102 to 131. These figures measure numerical representation before execution. Predicting the indices from images remains an open test.
