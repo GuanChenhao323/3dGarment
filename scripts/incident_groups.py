@@ -167,7 +167,7 @@ def run(data, root, paired, refs, first, published):
         "training": digest(data / "protocol.json"),
         "images": digest(c / "all/done.json"),
     }
-    out = root / "incident_groups"
+    out = root / "incident_groups_v2"
     ranks = []
     for name in sorted(bi):
         if name.startswith("case_"):
@@ -228,6 +228,7 @@ def run(data, root, paired, refs, first, published):
             checks[k] = v
         row = {
             "rank": i,
+            "source": digest(out / "protocol.json"),
             "added": added,
             "input": [ai[name], bi[name], ci[name]],
             "checks": checks,
