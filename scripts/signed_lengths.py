@@ -1,6 +1,7 @@
 """Compare reachable lengths and prediction errors on complete signed contour maps."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -23,7 +24,7 @@ from score_stitch_program import parse_output, reference
 from screen_panel_edits import accepts, lengths
 from seam_fragments import signature
 from seam_reach import floor_error
-from stitch_topology import structure
+from stitch_topology import contour_key, structure
 
 from sewable.check.seamline import seam_line_residual
 from sewable.gen.stitch_program import compact, expand
@@ -273,13 +274,17 @@ def run(root, paired, refs, first, published):
             == p["input"]["draw"]
             and g["input"]["typed_construction"] == sig["typed_construction"]
             and g["input"]["topology"] == sig["topology"]
-            and ("exact" in d["tags"])
-            == bool(g["exact"])
-            == bool(t["results"]["joint"]["exact"])
+            and g["exact"]
+            == hashlib.sha256(
+                repr(
+                    contour_key(*structure(json.loads(truth[i - 1]["geometry_text"])))
+                ).encode()
+            ).hexdigest()
+            and ("exact" in d["tags"]) == bool(t["results"]["joint"]["exact"])
         ):
             raise ValueError("Wrong design")
         r = {"rank": i, "input": sig, "tags": d["tags"]}
-        if g["exact"]:
+        if "exact" in d["tags"]:
             r["scores"] = evaluate(b, p, g, truth[i - 1])
             if r["scores"]["free"]["endpoint"] > d["metrics"]["escape"]:
                 raise ValueError("Relaxation excluded a signed witness")
