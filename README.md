@@ -1,5 +1,7 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+[Redrawing alternate graphs](docs/redraw-results.md) · [Partner errors](docs/presence-mass-results.md) · [Daily record](reports/daily/2026-12-18.md). Of 303 unresolved designs, 184 had incorrect panel graphs. A common drawing network verified four of the 13 correct alternative graphs. The experiment missed the threshold for learning a selector.
+
 [Initial ease and independent verification](docs/typed-construction-results.md) · [Working manuscript](paper/stitch_program.md) · [Daily record](reports/daily/2026-12-17.md). Allocating the same total excess by predicted seam support gained six verifications over uniform scaling in 500 designs. Both recovered the same 92 joint successes. Choosing the best of eight schedules for each design could reach only 92.
 
 [Exchanging programs on fixed drawings](docs/program-exchange-results.md) found a small image-specific effect concentrated in six groups. [Execution limits](docs/program-capacity-results.md) and [training quantiles](docs/amount-resolution-results.md) identify numerical precision as a constraint. [Learning panel combinations](docs/incident-learning-results.md) missed the threshold for another blind decode.

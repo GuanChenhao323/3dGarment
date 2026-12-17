@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Working manuscript, 17 December 2026. The results below use development images and exploratory external views. The reserved 2,000-design paired experiment is pending.*
+*Working manuscript, 18 December 2026. The results below use development images and exploratory external views. The reserved 2,000-design paired experiment is pending.*
 
 ## Development findings
 
@@ -1688,3 +1688,9 @@ We then limited the initial excess on each seam to the fraction supported by 90%
 With [independent matching and cutting checks](../docs/typed-construction-results.md), supported and uniform allocation verified 112 and 106 designs. All six gains arose on unchanged correspondences through the directed length check. The paired difference was +1.2 percentage points (95% interval +0.4 to +2.2 by design and +0.38 to +2.25 by signed contour group). Mean panel IoU decreased by .000033. Both policies achieved joint success on precisely the same 92 designs. The training-frequency control verified 115 and achieved the same 92 joint successes. This limits what we can attribute to image-specific predictions.
 
 We also measured a reference-assisted upper bound on selecting one of eight initial drawings per image, holding the final program fixed. At least one drawing had complete initial correspondence on 197 designs, recovered every instruction on 95 and passed the joint criterion on 92. A single fixed schedule already attained the joint bound. On 111 unseen signed contours, all eight choices reached joint success on the same six. This bound applies to the saved candidate set. Improving the missing structure or predicting different instructions requires a new set of candidates.
+
+### Transferring predicted sewing graphs between generators
+
+Among the 303 designs that never attained a complete correspondence, 184 had an incorrect panel multigraph. The other 119 had the correct graph, including 49 with the exact signed contour structure. This separates errors that require a structural change to match the target graph from failures that persist with correct incidence.
+
+Two independently trained 8B generators supplied a correct alternative graph for 13 of the 184. We [redrew their predicted boundary sequences](../docs/redraw-results.md) on all 500 images, retaining the same image features, drawing model and reader for equality and gathering. Rejections counted as failures. With the original Joint planner, 115 designs passed independent verification. Substituting Geometry or Program plans yielded 90 and 88 passes. On the 13 opportunities, at least one redrawn proposal combined correct incidence with verification in four cases, of which two also recovered every instruction. This fell below our threshold of five verified graphs for learning a selector. The reader used in this comparison lacks an ease operation, limiting instruction recovery. We keep the 2,000-design primary comparison separate from this development analysis.
