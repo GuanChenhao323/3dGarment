@@ -79,3 +79,67 @@ def test_all_arms_and_registered_conditions():
         )
         >= 23
     )
+
+
+def test_signed_maps_and_shared_program():
+    raw = data("signed_lengths")
+    x = {(r["support"], r["arm"]): r for r in raw}
+    assert len(raw) == len(x) == 16
+    for (s, a), r in x.items():
+        for f in (
+            "endpoint",
+            "initial",
+            "finish",
+            "family",
+            "direction",
+            "program",
+            "common",
+            "seam_equal",
+            "ease",
+            "gather",
+        ):
+            assert r[f + "_all"] <= r[f] <= r["n"]
+            if s == "exact":
+                assert r[f] == x["miss", a][f] + x["other", a][f]
+        assert (
+            r["common_clean_self"]
+            <= r["common"]
+            <= r["program"]
+            <= r["direction"]
+            <= r["family"]
+        )
+        assert (
+            r["common"]
+            <= r["finish"]
+            <= r["endpoint"]
+            <= min(r["seam_equal"], r["ease"], r["gather"])
+        )
+        if a != "mode":
+            assert all(
+                r[k] == x[s, "early"][k] for k in ("family", "direction", "program")
+            )
+        if a == "free":
+            assert r["initial"] == r["finish"] and r["official_joint"] == "na"
+        else:
+            assert r["official_joint"] <= r["official_verified"] <= r["n"]
+    assert x["miss", "free"]["endpoint"] <= 11
+    diff = data("signed_pairs")
+    assert len(diff) == 60
+    for r in diff:
+        s, k, f = r["support"], r["against"], r["metric"]
+        b = x[s, k][f]
+        assert b + r["gain"] == x[s, "early"][f] + r["loss"]
+        assert r["loss"] <= b <= x[s, k]["n"] - r["gain"]
+    z = x["miss", "early"]
+    (d,) = data("signed_decision")
+    assert [d[k] for k in ("family", "direction", "amount", "geometry", "common")] == [
+        49 - z["family"],
+        z["family"] - z["direction"],
+        z["direction"] - z["program"],
+        z["program"] - z["common"],
+        z["common"],
+    ]
+    if z["program"] <= 24:
+        assert d["next"] == max(("family", "direction", "amount"), key=d.get)
+    else:
+        assert d["next"] == ("geometry" if d["geometry"] >= 10 else "rematch")
