@@ -1,0 +1,5 @@
+method,family,n,rejected,complete,excluded,blocked,uncertain,possible,new
+geometry,native,500,26,141,37,37,0,0,0
+geometry,cubic,500,26,141,37,35,0,2,0
+program,native,500,32,126,32,32,0,0,0
+program,cubic,500,32,126,32,31,0,1,0

@@ -1,0 +1,13 @@
+method,family,role,fixed,blocked,uncertain,shared
+geometry,native,seam_equal,14,14,0,0
+geometry,native,ease,6,6,0,0
+geometry,native,gather,62,62,0,0
+geometry,cubic,seam_equal,14,12,0,0
+geometry,cubic,ease,6,6,0,0
+geometry,cubic,gather,62,58,0,0
+program,native,seam_equal,10,10,0,0
+program,native,ease,13,13,0,0
+program,native,gather,49,45,0,0
+program,cubic,seam_equal,10,10,0,0
+program,cubic,ease,13,13,0,0
+program,cubic,gather,49,43,0,0
