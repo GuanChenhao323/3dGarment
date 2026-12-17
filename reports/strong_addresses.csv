@@ -1,0 +1,11 @@
+support,n,vs,stable,changed,lost,new,absent,corrected,introduced,still_bad,still_good,gain_rejected,gain_incomplete,gain_cut,gain_length,loss_rejected,loss_incomplete,loss_cut,loss_length
+all,500,no_ease,9139,347,729,714,3063,45,15,980,8099,0,3,3,2,0,1,0,0
+all,500,full,9776,121,292,303,3500,337,38,1105,8296,0,0,0,18,0,0,0,0
+remaining,486,no_ease,8824,347,729,714,3063,45,15,980,7784,0,3,3,2,0,1,0,0
+remaining,486,full,9461,121,292,303,3500,312,38,1105,8006,0,0,0,4,0,0,0,0
+selected,14,no_ease,315,0,0,0,0,0,0,0,315,0,0,0,0,0,0,0,0
+selected,14,full,315,0,0,0,0,25,0,0,290,0,0,0,14,0,0,0,0
+unseen,111,no_ease,2402,122,340,307,1395,29,10,285,2078,0,0,0,1,0,0,0,0
+unseen,111,full,2660,49,124,122,1611,150,13,334,2163,0,0,0,4,0,0,0,0
+novel,42,no_ease,954,69,181,155,767,17,6,124,807,0,0,0,0,0,0,0,0
+novel,42,full,1070,23,70,85,878,68,6,146,850,0,0,0,0,0,0,0,0
