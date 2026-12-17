@@ -1,0 +1,9 @@
+support,arm,scheduled,n,failed,moved,target,harm,cut,own,analytic,mesh,dxf,retained,own_all,target_um,motion_um,max_motion_um
+eligible,parent,500,14,0,0,0,0,0,14,0,0,0,0,14,131841,0,0
+eligible,repeat,500,14,0,0,0,0,0,14,0,0,0,0,14,131841,0,0
+eligible,measured,500,14,0,14,10,0,0,14,10,10,10,10,14,30525,59123,10000
+eligible,emitted,500,14,0,14,14,0,0,14,14,14,14,14,14,41869,54629,10000
+needed,parent,500,14,0,0,0,0,0,14,0,0,0,0,14,131841,0,0
+needed,repeat,500,14,0,0,0,0,0,14,0,0,0,0,14,131841,0,0
+needed,measured,500,14,0,14,10,0,0,14,10,10,10,10,14,30525,59123,10000
+needed,emitted,500,14,0,14,14,0,0,14,14,14,14,14,14,41869,54629,10000

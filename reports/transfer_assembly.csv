@@ -1,0 +1,5 @@
+arm,ran,vertices,faces,frames,start_remote,f40_remote,f239_remote,start_inside,inside,drop_um,seam_mean_um,seam_max_um,strain95_ppm,converged
+parent,1,1518,2627,240,0,3,3,0,0,36217,604,10676,270746,1
+procedure,1,1520,2631,240,0,17,21,0,0,30937,551,9766,274848,1
+edited,1,1515,2621,240,0,3,3,0,0,35823,573,10354,269367,1
+reference,1,1385,2383,240,0,3,13,0,1,37847,652,10344,356422,1
