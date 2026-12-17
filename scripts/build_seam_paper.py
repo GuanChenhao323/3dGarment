@@ -556,7 +556,9 @@ def timing(c):
         "<b>Table 5.</b> Minimum exclusions over signed maps, exclusions on the supplied addresses, and actual initial seam violations on those addresses count seams. The remaining columns count designs out of 42. Unblocked means a map escapes all individual exclusions. It does not ensure a simultaneous solution or clean cutting.",
         True,
     )
-    p.para("With correct declarations the minimum number of excluded seams fell from 215 to 21 on novel designs. Thirty-one newly cleared the bound and none lost it. Gather only achieved the same reduction within one seam. Misplacing the same declarations raised exclusions to 445. Three designs gained cutting failures and one recovered under correct declarations. These results isolate the role of early allocation under supplied plans and rules. Learning that allocation remains open.")
+    p.para(
+        "With correct declarations the minimum number of excluded seams fell from 215 to 21 on novel designs. Thirty-one newly cleared the bound and none lost it. Gather only achieved the same reduction within one seam. Misplacing the same declarations raised exclusions to 445. Three designs gained cutting failures and one recovered under correct declarations. These results isolate the role of early allocation under supplied plans and rules. Learning that allocation remains open."
+    )
     p.heading("11    Scope of the evidence")
 
     p.para(
