@@ -211,6 +211,8 @@ def run(root, paired, refs, first, published):
     if (
         m["parent"] != hashes["profile_draw"]
         or m["plans"] != hashes["plans"]
+        or c["plans"] != hashes["plans"]
+        or len(f) != 500
         or b["sources"]["profile_draw"] != hashes["profile_draw"]
         or m["plan"] != digest(Path("docs/profile-neighbors.md"))
         or any(
@@ -251,7 +253,7 @@ def run(root, paired, refs, first, published):
             ),
         },
     }
-    out = root / "neighbor_grade"
+    out = root / "neighbor_grade_checked"
     if published:
         prev, idx = inputs(out, "all", Path(__file__).stem)
         if prev != stamp:
