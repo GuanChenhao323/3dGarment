@@ -1,31 +1,28 @@
+from collections import Counter
+
 import numpy as np
-import pytest
-
-pytest.importorskip("torch")
-from anonymous_model import legal
-from panel_vote import choose, library
+from panel_vote import compare, permute, predict, score
 
 
-def test_mask_and_support():
-    state = (1, 1, 0, 2)
-    logits = np.zeros(137)
-    logits[4] = 0.01
-    logits[9] = 15
-    path = [4, 4, 4, 3, 4]
-
-    def example(action=5, live=0, prefix=4):
-        return [None, (bytes([prefix, action]), bytes([0, live]))]
-
-    yes = [example()] * 3
-    assert choose(logits, legal(state), state, path, yes) == (5, True, True)
-    for bad in (example(9), example(live=1), example(prefix=5), []):
-        assert choose(logits, legal(state), state, path, yes[:2] + [bad]) == (
-            4,
-            False,
-            False,
-        )
+def test_multiplicity_loops_and_missing_panels():
+    x = np.array([[0.0], [1.0], [2.0]])
+    a = (x, Counter({(0, 0): 2, (0, 1): 2, (1, 2): 1}))
+    b = (x[[1, 0]], Counter({(1, 1): 1, (0, 1): 3}))
+    assert score(a, b) == (3, 0)
+    assert score(a, None) == (0, 0)
+    assert score(a, a) == (5, 0)
 
 
-def test_reset():
-    steps = np.array([[t, 0, 0, j] for j, t in enumerate([4, 4, 4, 3, 5, 4, 9, 2])])
-    assert library(steps, [0, 8])[0][1] == (bytes([5, 4, 9, 2]), bytes([4, 5, 6, 7]))
+def test_shift_by_predicted_count_only():
+    a = (np.zeros((3, 1)), {})
+    b = (np.zeros((2, 1)), {})
+    assert permute([a, b, None, a, a]) == [3, None, None, 4, 0]
+
+
+def test_two_opposite_votes_and_tie():
+    g = Counter({(0, 0): 1})
+    a = (np.array([[0.0], [4.0]]), g)
+    b = (a[0][::-1], g)
+    assert compare([a, b], a) == {"votes": 1, "distance": 0.0}
+    v = predict({"a": [a], "b": [b]}, {"a": [None], "b": [None]}, 0, [a, b])
+    assert v["margins"] == {"a": 1, "b": -1, "both": 0, "wrong": 0, "distance": 0.0}
