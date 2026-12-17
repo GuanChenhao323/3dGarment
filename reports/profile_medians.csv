@@ -1,0 +1,13 @@
+support,method,n,median_hit,median_error,invalid
+all,profile,500,230,1528,94
+all,shuffled,500,0,5284,153
+all,totals,500,215,1325,0
+unseen,profile,111,12,699,35
+unseen,shuffled,111,0,1561,37
+unseen,totals,111,15,516,0
+novel,profile,42,2,355,15
+novel,shuffled,42,0,741,17
+novel,totals,42,1,281,0
+miss,profile,36,1,326,12
+miss,shuffled,36,0,644,13
+miss,totals,36,1,248,0
