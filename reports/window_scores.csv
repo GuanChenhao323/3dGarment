@@ -1,0 +1,11 @@
+support,method,n,verified,changed,hits,full_rule,self_pass,joint,longer
+all,median,500,114,0,8701,93,476,90,90
+all,mode,500,114,263,8694,94,475,91,91
+all,window,500,114,636,8705,94,476,91,87
+all,restricted,500,114,636,8705,93,475,90,86
+all,joint,500,114,637,8707,93,475,90,86
+unseen,median,111,7,0,2397,7,96,7,7
+unseen,mode,111,7,47,2396,7,96,7,7
+unseen,window,111,7,184,2396,7,96,7,7
+unseen,restricted,111,7,184,2396,7,95,7,7
+unseen,joint,111,7,184,2396,7,95,7,7

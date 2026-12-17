@@ -1,0 +1,13 @@
+method,metric,gain,loss,delta_ppm,lo_ppm,hi_ppm,groups,graph_lo,graph_hi
+mode,joint,1,0,2000,0,6000,325,0,5859
+mode,self_pass,0,1,-2000,-6000,0,325,-5859,0
+mode,longer,1,0,2000,0,6000,325,0,5859
+window,joint,1,0,2000,0,6000,325,0,6536
+window,self_pass,0,0,0,0,0,325,0,0
+window,longer,1,4,-6000,-14000,2000,325,-20037,4211
+restricted,joint,0,0,0,0,0,325,0,0
+restricted,self_pass,0,1,-2000,-6000,0,325,-6667,0
+restricted,longer,0,4,-8000,-16000,-2000,325,-21529,0
+joint,joint,0,0,0,0,0,325,0,0
+joint,self_pass,0,1,-2000,-6000,0,325,-6667,0
+joint,longer,0,4,-8000,-16000,-2000,325,-21529,0
