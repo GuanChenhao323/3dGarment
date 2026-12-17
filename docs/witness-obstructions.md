@@ -1,0 +1,15 @@
+# What would a perfect choice of correspondence leave unresolved?
+
+Freeze this diagnostic while [independent grading](exact-witness.md) is running. It consumes the sealed drawings and held-out references. Do not use it to replace the independent assignment. The two supplied plans agree in signed structure with their targets. Compare Direct and Shift in each size-matched group and Witness where available. A failure or absent witness gets no design credit. Report attempts, solved cases and exclusions separately.
+
+## Why count seams on one map?
+
+[SewFusion](https://arxiv.org/html/2609.23548v1) conditions continuous panel geometry on discrete topology that includes edge types. Our supplied plans specify boundary counts and signed sewing, leaving curve types to the drawing model. [Learning-based Seam Correspondence Reconstruction](https://arxiv.org/html/2607.21213v1) uses supplied geometry to infer coarse panel connectivity and detailed seam correspondence. Here the reference and generated graph already agree. We want to know how far even a favorable interpretation of the generated sewing plan can go.
+
+Keep panel successors, all free edges, stitch partners and flips. For any admissible bijection count seams with the wrong operation family, incorrect family or donor, and incorrect full request on the target receiver at 3 mm. Also count those whose directed lengths fail after projection, and those excluded by the [relaxed endpoint test](signed-lengths-results.md) even before projection. The latter preserves each curve's arc-to-chord ratio and allows independent endpoints within 10 mm L1, relaxing sharing and interior movement. Count the union of wrong request and excluded length on the **same map**. Count the union of wrong request and failed achieved length the same way.
+
+For each cost independently, enumerate the allowed rotations for each compatible pair of connected components. Minimize within a pair, then use a linear assignment over components of each canonical type. Sum the optimum over types. Repeated components cannot reuse one target. Check that zero costs reproduce all corresponding existential tests in the prior signed-map evaluator. Also separate initial panel-cost, edge-cost, tie and enumeration-limit failures by the earlier [assignment test](edge-assignment-results.md). Compare the initial match count and cutting and self-compliance flags with the independent grades once sealed.
+
+## Decision
+
+If at least half of incomplete valid Direct drawings in the novel stratum have no signed map escaping endpoint exclusion, a change in correspondence alone cannot resolve most of those failures within this geometry class. Prioritize changes to geometry construction. If fewer than half are excluded, test whether the map can jointly carry correct instructions and achieved lengths before considering assignment work. Report how many otherwise impossible programs involve a target ease operation outside Separate's vocabulary. Keep the paired familiar stratum and the shifted-image control visible. This is a post hoc diagnostic on development designs. A zero lower bound does not establish existence of a feasible drawing.
