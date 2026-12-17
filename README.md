@@ -1,5 +1,7 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+[Image-selected request vectors](docs/bundle-projection-results.md) · [Coverage limits](docs/neighbor-support-results.md) · [Working paper](paper/stitch_program.md) · [Daily record](reports/daily/2026-12-18.md). On 500 fixed development drawings, six new programs produced two joint successes. Five lost programs cost four joint successes. The original model remains the control.
+
 [Partner ambiguity](docs/partner-inventory-results.md) · [Operation flags](docs/partner-flags-results.md). With the correct panels, 47 of 59 adjacency errors involved two configurations seen in training. Three garment-wide flags recovered 17 of the 47, matching the shifted control, and caused 63 losses across 500 designs.
 
 [Redrawing alternate graphs](docs/redraw-results.md) · [Partner errors](docs/presence-mass-results.md) · [Daily record](reports/daily/2026-12-18.md). Of 303 unresolved designs, 184 had incorrect panel graphs. A common drawing network verified four of the 13 correct alternative graphs. The experiment missed the threshold for learning a selector.

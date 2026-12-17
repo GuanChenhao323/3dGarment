@@ -9,7 +9,7 @@ def data(stem):
         encoding="ascii"
     ) as f:
         return [
-            {k: int(v) if v.isdigit() else v for k, v in row.items()}
+            {k: int(v) if v.removeprefix("-").isdigit() else v for k, v in row.items()}
             for row in csv.DictReader(f)
         ]
 
@@ -264,3 +264,87 @@ def test_candidate_nesting_and_observed_fallback():
     assert x["observed"] - x["near"] == d["shortlist_loss"] == 11
     assert x["near"] - x["joint"] == d["ranking_loss"] == 4
     assert d["next"] == "input"
+
+
+def test_execution_and_fixed_drawing_programs():
+    scores = data("bundle_execution_scores")
+    assert len(scores) == 12
+    x = {(r["support"], r["method"]): r for r in scores}
+    assert x["all", "typed"] == data("typed_transfer_scores")[0]
+    old = {r["arm"]: r for r in data("bundle_neighbor_geometric")}
+    for s, n in (("all", 500), ("novel", 42), ("unseen", 111)):
+        for k in old:
+            z = x[s, k]
+            assert (
+                z["n"]
+                == n
+                == sum(
+                    z[j]
+                    for j in (
+                        "valid",
+                        "generation_rejected",
+                        "relation_rejected",
+                        "solver_failed",
+                    )
+                )
+            )
+            assert z["joint"] <= min(z["verified"], z["self_pass"], z["full_rule"])
+            assert z["verified"] <= z["strict"] <= z["t2"] <= n
+            assert z["peak_um"] <= 10000
+            if s == "all" and z["valid"] == 500:
+                assert (
+                    z["hits"] == old[k]["hits"] and z["full_rule"] == old[k]["program"]
+                )
+    y = data("bundle_execution_transfers")
+    assert len(y) == 8
+    for k in ("typed", "joint"):
+        rows = [r for r in y if r["method"] == k]
+        assert {r["transition"]: r["n"] for r in rows} == {
+            "gain": 6,
+            "loss": 5,
+            "both": 89,
+            "neither": 400,
+        }
+        for field in (
+            "valid",
+            "verified",
+            "directed",
+            "t1_fail",
+            "stable_cut",
+            "t2",
+            "self_pass",
+            "joint",
+        ):
+            assert sum(r[field] for r in rows) == x["all", k][field]
+
+
+def test_paired_execution_decision():
+    z = {
+        r["method"]: r for r in data("bundle_execution_scores") if r["support"] == "all"
+    }
+    (d,) = data("bundle_execution_decision")
+    pairs = data("bundle_execution_pairs")
+    assert len(pairs) == 36 and all(r["groups"] == 325 for r in pairs)
+    a = z["joint"]
+    controls = {r["control"]: r for r in pairs if r["metric"] == "joint"}
+    assert set(controls) == {"typed", "fixed", "shift"}
+    for r in pairs:
+        k = r["metric"]
+        b = z[r["control"]]
+        if k.endswith("_ppm"):
+            delta = a[k[:-3] + "sum"] - b[k[:-3] + "sum"]
+            assert abs(r["delta_ppm"] - delta / 500) <= 0.500001
+        else:
+            assert r["delta_ppm"] == 2000 * (a[k] - b[k])
+            if k not in ("over", "fixed", "harmed"):
+                assert r["higher"] - r["lower"] == a[k] - b[k]
+    base = z["typed"]
+    assert d["paired"] == int(
+        all(min(r["lo_ppm"], r["group_lo"]) > 0 for r in controls.values())
+    )
+    assert d["verified"] == int(a["verified"] >= base["verified"])
+    assert d["cut"] == int(a["t1_fail"] <= base["t1_fail"])
+    assert d["fidelity"] == int(
+        all(base[k] - a[k] <= 1000000 for k in ("iou_sum", "f1_sum"))
+    )
+    assert d["adopt"] == min(d[k] for k in ("paired", "verified", "cut", "fidelity"))
