@@ -153,3 +153,5 @@ On the 42 novel targets, the [privileged count and degree comparisons](docs/prof
 The [image-only results](docs/profile-head-results.md), [weight bound](docs/profile-obstruction-results.md), [alternative supervision](docs/profile-rival-results.md) and [visual neighbor study](docs/profile-neighbor-results.md) show how much of the privileged gain survives at inference.
 
 In the [whole-design edit audit](docs/design-edit-results.md), just four of 30 newly recovered programs improved agreement on the complete set of proposed edits.
+
+The [numerical request study](docs/amount-selection-results.md) traces candidate rankings through independent instruction checks and geometric execution on the same 500 generated drawings.
