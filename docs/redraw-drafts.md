@@ -1,0 +1,15 @@
+# Can the same drawing model use the missing connection graphs?
+
+[Cross-generator results](cross-generator-results.md) found 13 additional correct panel graphs where the small Joint planner was wrong. Only two also passed the joint test on either original 8B output. Test whether these structural proposals are usable when the drawing network and the final instruction reader are held fixed. This is an expensive two-model diagnostic and excludes the reserved test.
+
+## Blind generation
+
+Use every one of the 500 development ranks. For Geometry and Program separately, parse the sealed generated geometry. Ignore predicted coordinates, placements, curve controls and emitted instructions after parsing. Sort generated panel names into a stream, retain every free edge, stitch, ordered operand, self-link and flip, then remove the names. Reconstruct the named stitch list and require exact agreement up to stitch enumeration. When the stream grammar rejects the plan, record failure. No default replacement.
+
+Apply the original Joint pipeline including the same image feature, frozen Free vectors, Separate requests, two closure passes and independent 10 mm projection. Separate predicts gathers and equalities. Its inability to express ease limits joint recovery. Require exact replay of the archived Joint entries on the pilot. Reuse the saved drawing and solver record only on identical anonymous actions within the same image. The input stage has no access to reference records, matches or the identity of the 13 useful proposals. Run the 16 standard pilot ranks then seal all 500 before reference evaluation.
+
+## Independent assessment
+
+Replay the common Joint control against its sealed Separate grade. Independently rematch and grade the newly generated drawings with the same length, cutting, rematching, self-compliance and request recovery criteria. Treat all failures as zero successes and zero IoU and F1. Compare the two substituted streams separately against Joint, with 10,000 paired resamples over images and exact signed-contour groups (seed 1212). Report all 500, 303 unresolved, 184 incorrect graphs, the 13 opportunities, the 111 unseen contours and 42 novel graphs. Count both exact graph recovery and full verification on the same drawing. For reference-assisted unions never combine partial hits across drawings. Identify any gains on the 13 relative to the original 8B outputs, including losses. These changes replace both geometry and the predictor of instructions. Do not attribute them to a single factor.
+
+Consider another blind structure-selection experiment only if both conditions hold. At least five of the 13 opportunities attain correct incidence plus verification on a redrawn candidate. At least ten additional designs in the full 500 become verified on either redraw where Joint with Separate failed. If either condition fails, retain Joint and investigate the shared cause of missing structure. Report blind per-generator results even if the reference-assisted screen passes. This diagnostic does not select any generator for the primary experiment.
