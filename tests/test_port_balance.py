@@ -66,3 +66,26 @@ def test_absent_no_incident_edges():
     x, v = b.objective(z, torch.tensor([[0]]))
     torch.testing.assert_close(x, torch.tensor([100.0]))
     torch.testing.assert_close(v, torch.tensor([50.0]))
+
+
+def test_shared_triangle_multi_layer():
+    # Three constraints share link variables in a cycle. Each panel has degree 0, 1 or 2.
+    keys = [("A",), ("B",), ("C",), ("A", "B"), ("A", "C"), ("B", "C")]
+    b = PortBalance(keys, [[(), (1,), (1, 1)]] * 3 + [[(), (EDGE,)]] * 3)
+    z = torch.linspace(-3.0, 4.0, 30, dtype=torch.double).reshape(2, -1)
+    y = torch.tensor([[0, 3, 6, 9, 11, 13], [2, 5, 8, 10, 12, 14]])
+    b.validate(y)
+    q = torch.cat([v.softmax(1) for v in z.split([3, 3, 3, 2, 2, 2], 1)], 1)
+    prob = z.new_zeros((2, 3))
+    joint = z.new_zeros((2,))
+    for a, c, d, e, f, g in product(
+        range(3), range(3), range(3), range(2), range(2), range(2)
+    ):
+        w = q[:, [a, 3 + c, 6 + d, 9 + e, 11 + f, 13 + g]].prod(1)
+        mask = torch.tensor([a == e + f, c == e + g, d == f + g])
+        prob += w[:, None] * mask
+        if mask.all():
+            joint += w
+    torch.testing.assert_close(b.events(q.log()).exp(), prob)
+    independent, loss = b.objective(z, y)
+    assert torch.all(loss >= independent + joint.log())
