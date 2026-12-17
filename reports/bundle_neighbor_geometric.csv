@@ -1,0 +1,5 @@
+support,arm,n,changed,matched,family_hits,side_hits,hits,complete,family,direction,program,gain,loss
+all,typed,500,0,10138,9486,9363,8594,181,147,140,94,0,0
+all,fixed,500,332,10138,9486,9363,8619,181,147,140,93,3,4
+all,joint,500,344,10138,9171,9023,8647,181,130,123,95,6,5
+all,shift,500,351,10138,9102,8950,8600,181,128,116,90,3,7

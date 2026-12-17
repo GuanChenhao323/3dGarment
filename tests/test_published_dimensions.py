@@ -206,3 +206,36 @@ def test_vector_support_and_joint_training_values():
     assert data("signed_amount_decision") == [
         {"donor": x["any_donor"], "independent": x["any_independent"], "next": action}
     ]
+
+
+def test_blind_neighbor_recovery():
+    rows = data("bundle_neighbor_geometric") + data("bundle_neighbor_signed")
+    z = {(r["support"], r["arm"]): r for r in rows}
+    assert len(rows) == len(z) == 16
+    for (s, a), r in z.items():
+        old = z[s, "typed"]
+        assert r["program"] + r["loss"] == old["program"] + r["gain"]
+        assert r["gain"] + r["loss"] <= r["changed"] <= r["n"]
+        assert r["program"] <= r["direction"] <= r["family"] <= r["n"]
+        if a == "fixed":
+            assert (old["family"], old["direction"]) == (r["family"], r["direction"])
+        if s == "all":
+            assert (
+                r["hits"] <= r["side_hits"] <= r["family_hits"] <= r["matched"] == 10138
+            )
+            assert r["family"] <= r["complete"] == 181
+    assert z["all", "typed"]["program"] == 94 and z["all", "typed"]["hits"] == 8594
+    assert (
+        z["exact", "typed"]["program"] == 70 and z["type_fail", "typed"]["program"] == 0
+    )
+    t = z["type_fail", "joint"]["program"]
+    win = z["all", "joint"]["program"] > max(
+        z["all", a]["program"] for a in ("typed", "fixed", "shift")
+    )
+    assert data("bundle_neighbor_decision") == [
+        {
+            "execute": int(win),
+            "recovered": t,
+            "next": "project" if win else "construct" if t >= 3 else "stop",
+        }
+    ]

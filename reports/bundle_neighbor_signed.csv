@@ -1,0 +1,13 @@
+support,arm,n,changed,family,direction,program,gain,loss
+exact,typed,177,0,126,121,70,0,0
+exact,fixed,177,95,126,121,70,1,1
+exact,joint,177,101,98,93,70,2,2
+exact,shift,177,104,97,85,67,1,4
+miss,typed,49,0,28,27,9,0,0
+miss,fixed,49,38,28,27,9,0,0
+miss,joint,49,39,15,15,8,0,1
+miss,shift,49,40,13,12,8,0,1
+type_fail,typed,21,0,0,0,0,0,0
+type_fail,fixed,21,20,0,0,0,0,0
+type_fail,joint,21,20,1,1,0,0,0
+type_fail,shift,21,20,0,0,0,0,0
