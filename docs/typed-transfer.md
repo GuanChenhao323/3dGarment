@@ -1,0 +1,13 @@
+# Does image evidence change which drafting operations should be executed?
+
+This is the fixed-geometry complement to [joint training](typed-links.md). Freeze before inspecting the new development outcomes. Even if operation labels fail to improve the selected topology, the same network can predict instructions on an existing drawing. Is the training lookup sufficient for this purpose? Keep the [500 Joint drawings](neutral-joint-results.md) before any closure, including their generated slots and partners. This is a conditional intervention on a common generator. It cannot answer whether Typed improves its own generated outlines.
+
+## Blind execution
+
+Use only the archived Joint plans and images for the predictions. Restrict the trained classifier to refinements of each selected bundle, preserving all references, order and multiplicity. Compare its most likely operation vector against the within-option shuffle model and the most frequent training vector for that exact option. Use the same training median of log amounts conditional on option and vector. Break ties by lexicographic order. Sum over hidden types for structure in the original experiment. Omit the Marginal reader here because the hidden types have no identified instruction semantics under its loss. Check agreement with every prediction from the original Typed arm when all selected options coincide.
+
+Run the established neutral projection with 10 mm maximum L1 vertex displacement and the same archived controls. No checker reference during proposal or execution. Reuse identical projected requests on the same input only. After all 500 results are sealed, use the original geometric correspondence, independent declarations and the same rematching and cutting safeguards. Reject any change in archived control decisions. First replay ranks 1–8 and 113–120. Keep aggregate tables in Git and all model weights, references and per-design data on the server.
+
+## Decision
+
+The main contrast is Typed against the vector mode in joint successes on all 500, with geometric verification reported alongside. Also show the within-option shuffle and the previously trained Categorical, Separate and Equal policies. Pair gains and losses and use 10,000 design and exact-graph bootstrap draws seeded 1212. Report T2, strict, contour fidelity, stitch F1, full instructions, verification, cut failures, repairs and harms. Show the original unseen subset. Require both joint lower bounds above zero versus mode and shuffle, no fewer verified cases, no more cutting failures and no lower mean IoU or F1 than mode to recommend replacement. Report trade-offs even when the total improves. A named slot match in the structural study has no role in grading here.
