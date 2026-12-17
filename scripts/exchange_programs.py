@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import torch
+from anonymous_pattern import plan
 from compare_vertex_transfer import inputs
 from draw_port_stream import checked
 from marginal_draw import seal
@@ -76,6 +77,7 @@ def run(features, data, serial, plain, root, first):
                     *ARCHIVE.values(),
                     "repeat_typed_draw",
                     "repeat_typed_fit",
+                    "anonymous_pattern",
                     "marginal_draw",
                     "predict_receiver",
                 )
@@ -94,7 +96,8 @@ def run(features, data, serial, plain, root, first):
         old = checked(root / "typed_transfer", paths["typed_transfer"][1], i)
         if old["input"]["typed_draw"] != paths["typed_draw"][1][f"case_{i:03d}.json"]:
             raise ValueError("Wrong draw")
-        v = raw["plans"]["joint"]
+        v = raw["plans"]["joint"].copy()
+        v["stitches"] = plan(v["actions"])[1]
         rules = [old["rules"]["typed"]]
         for seed in SEEDS:
             more = attach(decoder, v, bank, scores[seed, "typed"][0][i - 1])
@@ -121,7 +124,7 @@ def run(features, data, serial, plain, root, first):
         if not (
             d["status"] == "ok"
             and all(sig[k] == v for k, v in prior["input"].items())
-            and d["geometry"]["stitches"] == base["plans"]["joint"]["stitches"]
+            and d["geometry"]["stitches"] == plan(base["plans"]["joint"]["actions"])[1]
         ):
             raise ValueError("Changed drawing or initial status")
         rules, lookup = cache[keys[i]]
