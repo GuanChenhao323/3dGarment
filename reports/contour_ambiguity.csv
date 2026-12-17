@@ -1,0 +1,7 @@
+support,n,small_incidence,small_signed,small_fine,resolution_change,displaced,changed,pred_close,target_close,ambiguous,escape,ambiguous_escape,target_le_1,target_le_2,target_le_5,target_le_10,median_incidence_um,median_signed_um,median_fine_um,median_pred_um,median_target_um
+exact,177,148,148,148,0,249,58,1,19,19,97,1,9,19,24,32,0,0,0,0,0
+miss,49,22,22,22,0,215,45,0,12,12,11,0,6,12,16,21,3238,3238,2854,15505,7829
+other,128,126,126,126,0,34,13,1,7,7,86,1,3,7,8,11,0,0,0,0,0
+panel,45,18,18,18,0,215,45,0,12,12,10,0,6,12,16,21,3502,3502,3512,15727,11391
+edge,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+complete,3,3,3,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
