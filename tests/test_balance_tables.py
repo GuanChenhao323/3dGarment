@@ -1,5 +1,6 @@
 from grade_port_balance import gate
-from test_published_sewn_maps import table
+
+from tests.test_published_sewn_maps import table
 
 
 def test_effects_and_gates():
