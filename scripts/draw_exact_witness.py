@@ -90,10 +90,20 @@ def store_rows(out, stamp, rows, first, extra=None):
     finish(out, "first" if first else "all", saved, extra)
 
 
+def direct_stream(target):
+    sizes, seams = target
+    return stream(
+        {
+            "panels": [{"name": k, "edges": [None] * n} for k, n in sizes.items()],
+            "stitches": seams,
+        }
+    )
+
+
 def generate(ctx, root, src, i, ref, novel, partner, pilot):
     obj = json.loads(ref["geometry_text"])
     target = structure(obj)
-    direct = stream(obj)
+    direct = direct_stream(target)
     a, d = [checked(root / k, src[k][1], i) for k in ("plans", "draw")]
     original = a["plans"]["joint"]["actions"]
     name = f"case_{i:03d}.json"
