@@ -1,0 +1,7 @@
+support,method,n,panels,stitches,valid,both,incidence,sewn_order,oriented,collapsed,exact,degrees,limited,exhausted
+all,counts,42,42,42,42,42,17,14,11,10,6,17,0,0
+all,profile,42,42,42,42,42,36,25,22,17,9,42,0,0
+miss,counts,25,25,25,25,25,0,0,0,0,0,0,0,0
+miss,profile,25,25,25,25,25,19,11,11,7,3,25,0,0
+matched,counts,17,17,17,17,17,17,14,11,10,6,17,0,0
+matched,profile,17,17,17,17,17,17,14,11,10,6,17,0,0
