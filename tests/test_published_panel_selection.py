@@ -95,3 +95,58 @@ def test_vote_signs():
             assert groups == {"gain": 103, "loss": 103, "tie": 294}
     for row in table("vote_availability", "support", "arm").values():
         assert row["invalid"] + row["unpaired"] + row["shifted"] == row["n"]
+
+
+def test_oracle_drawing_bounds():
+    m = table("contour_menu", "support", "menu")
+    funnel = table("contour_funnel", "support")
+    s = table("vote_scores", "support", "policy")
+    old = table("covariance_scores", "support", "arm")
+    assert len(m) == 50
+    for (tag,), t in funnel.items():
+        assert t["n"] == sum(
+            t[k]
+            for k in (
+                "graph_miss",
+                "matching",
+                "cut",
+                "length",
+                "program",
+                "own",
+                "success",
+            )
+        )
+        assert t["incidence"] == t["n"] - t["graph_miss"]
+        q = m[tag, "seven"]
+        assert t["success"] == q["together"]
+        assert q["complete"] == t["incidence"] - t["matching"]
+        assert q["safe"] == q["complete"] - t["cut"]
+        assert q["clean"] == q["safe"] - t["length"]
+        assert q["clean_rule"] == q["clean"] - t["program"]
+        for arm in (
+            "no_ease",
+            "strong",
+            "vote",
+            "full",
+            "equal",
+            "diagonal",
+            "prior",
+            "isotropic",
+        ):
+            z = m[tag, arm]
+            assert (
+                z["exact_together"]
+                <= z["together"]
+                <= z["clean_rule"]
+                <= min(z["recovered"], z["clean"])
+            )
+            assert all(n <= q[k] for k, n in z.items())
+            if arm in ("no_ease", "strong", "vote"):
+                raw = s[tag, "both" if arm == "vote" else arm]
+                assert all(n <= m[tag, "two"][k] for k, n in z.items())
+            elif (tag, arm) in old:
+                raw = old[tag, arm]
+            else:
+                continue
+            for k in ("valid", "complete", "safe", "clean", "own_pass"):
+                assert z[k] == raw[k]
