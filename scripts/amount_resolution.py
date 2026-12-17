@@ -29,6 +29,7 @@ from sewable.gen.stitch_program import expand
 DEPTHS = ("d0", "d1", "d2", "d3", "d4", "observed")
 SCRIPTS = {
     **SOURCES,
+    "topology": "grade_conditional_links",
     "program_capacity": "program_capacity",
     "program_ceiling": "execute_program_capacity",
 }
@@ -125,7 +126,7 @@ def check_option(row, indices, positions, obj, truth, links):
 
 
 def analyze(items, sig, dec, bank, book, ref, i):
-    _, d, old, _, prior, free, _cap, ceiling = items
+    _, d, old, _, prior, free, _topology, _cap, ceiling = items
     if not all(sig[k] == v for k, v in ceiling["input"].items()):
         raise ValueError("Wrong ceiling")
     s = ceiling["stats"]
