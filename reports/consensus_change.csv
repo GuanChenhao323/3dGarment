@@ -1,0 +1,8 @@
+arm,images,changed,add_gather,add_plain,add_unknown,drop_gather,drop_plain,drop_unknown,flip_gather,flip_plain,flip_unknown,amount_gather,amount_plain,amount_unknown
+separate,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+no_ease,354,2878,101,94,206,112,64,193,12,11,21,877,141,1046
+program,140,483,14,6,48,4,9,18,3,0,1,128,17,235
+single,143,490,13,6,48,4,9,18,3,0,1,136,17,235
+measured,148,522,14,3,51,5,7,23,3,0,1,168,29,218
+rotated,143,527,13,7,48,5,5,18,3,1,0,173,26,228
+geometry,148,570,14,6,45,4,11,26,1,0,3,189,33,238
