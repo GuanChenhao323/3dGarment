@@ -1,0 +1,7 @@
+# Where did early ease lose a length pass?
+
+Use the [paired structural audit](order-allocation-results.md) to select the 20 Erase-only geometry passes. Exclude no failures. Condition on maps under which Erase passes every reference length. Check whether every such map contains a failed Interval seam of each type. Also ask whether a map exists on which all failures fall in just one category. Keep declaration recovery, cutting, and own compliance separate.
+
+Classify each failed stitch by the generated operation and whether its own early pair of target lengths changed. For directly changed ease, check whether the reference calls for equality, gathering, ease in the opposite direction, or ease in the same direction with a matching or mismatching bound. Use the existing 3 mm operation agreement. Separate unchanged goals into predicted ease and other instructions. A changed goal on a failing stitch is a location diagnostic. It cannot by itself prove that changing only this goal causes the failure.
+
+If most losses necessarily involve changed ease on equality references, prioritize a conservative execution policy with a separate declaration head. If unaffected goals carry the failures, inspect propagation through closure. If correct ease goals are implicated, inspect projection and cutting. Count solver failures explicitly. Replay the 16 pilot inputs before all 500. No independent scores or training changes enter this check.

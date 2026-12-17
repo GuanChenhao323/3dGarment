@@ -133,3 +133,5 @@ For an incoming 1.20 sleeve and five candidate fullness settings, the [flat-patt
 ## 17 December 2026
 
 The [policy comparison](docs/neutral-joint-results.md) and [movement diagnostic](docs/neutral-radius-results.md) separate missing seam correspondences from geometric infeasibility. The [new allocation study](docs/cone-allocation.md) moves the operation predictions into contour construction. The [assembly replay](docs/permission-transfer.md) traces the four parents and their 16 additional edits through closure and loading. See the [research log](reports/daily/2026-12-17.md).
+
+The [correspondence audit](docs/neutral-correspondence-results.md) tests whether a different assignment could rescue unmatched designs. The [paired allocation results](docs/order-allocation-results.md) show how often removing an endpoint obstruction translates into correct lengths.

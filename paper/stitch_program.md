@@ -1585,3 +1585,9 @@ Only 181 drawings admitted complete initial correspondence. With privileged prog
 ![Geometry and joint verification changes under design and graph resampling](neutral_intervals.svg)
 
 Positive changes favor Interval. The two rows of marks for each contrast use the same paired estimate. The squares keep repeated reference structures together during resampling. The geometric contrast against equality crosses zero under this grouping.
+
+### Does a different stitch correspondence resolve the failures?
+
+Of the 319 initially incomplete assignments, 127 admit a [cyclic correspondence](../docs/neutral-correspondence-results.md) preserving sewn edge order, partners and flips after skipping free edges. Even choosing the most favorable of these maps, Interval satisfies all reference lengths on only 19 of the 127 drawings. On 90, every map has a seam outside the relaxed endpoint bound. The diagnostic uses reference structure and omits independent rematching and T2.
+
+Across all 301 order-compatible graphs, [allocating lengths before closure](../docs/order-allocation-results.md) increased Interval length passes from 100 to 122. Of 24 gains, ten had been excluded by the endpoint bound. Two passes were lost. During early allocation, replacing predicted ease intervals with equality and retaining the original operations at final projection raised the count to 142 with the same 107 joint passes. Joint here requires a single structural correspondence for lengths and instructions as well as cutting and self-compliance. This separates the usefulness of recording an allowance from the effect of using it to choose the initial lengths.
