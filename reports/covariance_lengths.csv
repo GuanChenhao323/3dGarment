@@ -1,0 +1,10 @@
+reference,typed,construction,stable,corrected,introduced,to4,to6,above6,fit_failed,in_loss,affected_losses,approx_over,normalized_over,straight,discrepancy_over_100um,four_steps
+ease,ease,different,545,6,15,5,7,3,15,4,1,0,0,0,0,0
+ease,gather,different,116,1,2,1,0,1,1,0,0,0,0,0,0,0
+ease,seam_equal,different,59,0,0,0,0,0,0,0,0,0,0,0,0,0
+gather,ease,different,101,0,0,0,0,0,0,0,0,0,0,0,0,0
+gather,gather,different,800,27,30,13,8,9,17,1,1,0,0,0,0,0
+gather,seam_equal,different,98,0,1,0,1,0,0,0,0,0,0,0,0
+seam_equal,ease,same,52,0,3,0,3,0,3,0,0,3,2,0,0,3
+seam_equal,gather,different,81,1,2,2,0,0,0,0,0,0,0,0,0,0
+seam_equal,seam_equal,same,7293,14,211,109,71,31,211,20,13,211,89,114,0,210
