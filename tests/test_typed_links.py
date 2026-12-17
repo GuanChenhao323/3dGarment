@@ -328,3 +328,47 @@ def test_transfer_matches_original_archived_arms():
                 == int(t["discordant"])
                 == int(r[field])
             )
+
+
+def test_repeated_differences_and_obstruction_counts():
+    import csv
+    from pathlib import Path
+
+    from repeat_typed_grade import ALL, CONTROLS, PAIRED
+
+    def table(name):
+        with (
+            Path(__file__).resolve().parents[1]
+            / "reports"
+            / ("typed_repeat_" + name + ".csv")
+        ).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    totals = {(r["support"], r["seed"], r["method"]): r for r in table("scores")}
+    pairs = table("pairs")
+    assert len(totals) == 27 and len(pairs) == 3 * len(ALL) * len(CONTROLS) * len(
+        PAIRED
+    )
+    for r in pairs:
+        label, s, c, k = r["support"], r["seed"], r["control"], r["metric"]
+        assert (
+            int(totals[label, s, "typed"][k]) - int(totals[label, s, c][k])
+            == int(r["net"])
+            == int(r["gain"]) - int(r["loss"])
+        )
+        if k == "incidence":
+            for d in ("gain", "loss"):
+                assert sum(
+                    int(r[d + "_" + t])
+                    for t in ("invalid", "panels", "stitches", "partners")
+                ) == int(r[d])
+    for r in table("average"):
+        selected = [
+            v
+            for v in pairs
+            if all(r[k] == v[k] for k in ("support", "control", "metric"))
+        ]
+        assert {v["seed"] for v in selected} == set(ALL)
+        assert int(r["delta_ppm"]) == round(
+            1e6 * sum(int(v["net"]) for v in selected) / (int(r["n"]) * len(ALL))
+        )

@@ -1,5 +1,7 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+[Three training seeds](docs/typed-repeat-results.md) show consistent gains in local instruction recovery on generated pairs. The [structural effect](docs/typed-links-results.md) varies across fits. The [fixed drawing comparison](docs/typed-transfer-results.md) found three joint gains and one loss against a conditional training lookup. The five-page paper below predates these experiments.
+
 [Five-page development paper](paper/freeform.pdf) · [Reproduce the figures](paper/freeform-reproduction.md) · [17 December log](reports/daily/2026-12-17.md)
 
 The [closure experiment](docs/closure-feedback-results.md) improved compliance with the predicted instructions without changing independent verification. The [planner audit](docs/t2-reversal-results.md) and [paired 8B audit](docs/t2-8b-results.md) measure how unmatched seams affect the comparison.

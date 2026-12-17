@@ -1,0 +1,4 @@
+support,seeds,all_negative,reversed,consistent_cost,local_gain_all
+all,3,0,1,0,1
+unseen,3,1,0,0,1
+novel,3,0,1,0,1

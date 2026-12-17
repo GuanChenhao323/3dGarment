@@ -1643,3 +1643,7 @@ We [split a structural choice into its observed drafting operations](../docs/typ
 ### Does the same predictor help on a fixed drawing?
 
 On [one common Free drawing per image](../docs/typed-transfer-results.md), the supervised model recovered 8,594 reference requests against 8,452 for the modal training vector. This gain led to three additional joint successes and one loss. Verification alone gained four designs and lost eight. The joint difference was +0.4 percentage points (95% design interval −0.4 to +1.2). The same model gained seven net joint successes over the within-option shuffle. These comparisons separate the presence of image information from evidence for replacing the conditional training lookup.
+
+### Sensitivity to initialization
+
+[Two additional fits](../docs/typed-repeat-results.md) changed the initial interpretation. The difference between operation supervision and marginal training in panel graph recovery was −17, −5 and +1 of 500. Averaging within each design before resampling yielded −1.40 percentage points (95% design interval −3.07 to +0.27). The direction of the structural difference depended on the fit. Correct operation counts on the same generated addresses improved over the modal vector by 215, 225 and 196. This recurring local effect leaves garment-level generalization open. The projection comparison above uses only the first fit.
