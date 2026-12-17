@@ -1,0 +1,5 @@
+# How much does unmatched scoring matter on the 8B development images?
+
+The [reversal on a shared planner](t2-reversal-results.md) motivates this sensitivity analysis. Use all 500 sealed paired development images. Keep the original geometry, correspondence, rejections and T2 decisions. Reproduce every evaluated T2 and strict decision for raw Geometry, projected Geometry with Equal and Procedure, and Program with Equal, Procedure and Emitted. Validate the sealed scores and origin of both decoders. Count an image with no matches as a failure.
+
+Compare Program with Emitted to each control. Show strict and T2, the number of designs failing solely on the equality fallback and the paired change if these specific failures are ignored. Report verified scores separately in the [original development results](paired8-results.md). Retain paired gains and losses, both complete, neither complete and only one complete. Do not pool conditions, claim a pass for unmatched seams, tune the evaluation or inspect the reserved outputs. Record any reversal in the sign of the paired effect. Run the 16 pilot ranks before the full cohort.

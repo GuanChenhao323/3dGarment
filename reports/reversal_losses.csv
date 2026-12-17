@@ -1,0 +1,13 @@
+support,failed,n,matched,fallback,structural,missing,fallback_only,matched_only,both,matched_bad,fallback_bad
+all,feedback,85,41,68,0,0,44,17,24,106,344
+all,uniform,31,31,0,0,0,0,31,0,62,0
+neither,feedback,74,30,68,0,0,44,6,24,75,344
+neither,uniform,6,6,0,0,0,0,6,0,12,0
+uniform,feedback,0,0,0,0,0,0,0,0,0,0
+uniform,uniform,0,0,0,0,0,0,0,0,0,0
+feedback,feedback,3,3,0,0,0,0,3,0,10,0
+feedback,uniform,0,0,0,0,0,0,0,0,0,0
+both,feedback,8,8,0,0,0,0,8,0,21,0
+both,uniform,25,25,0,0,0,0,25,0,50,0
+same,feedback,38,15,26,0,0,23,12,3,40,82
+same,uniform,31,31,0,0,0,0,31,0,62,0
