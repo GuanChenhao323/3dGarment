@@ -1,4 +1,4 @@
-"""Build the five-page research draft from development aggregates (ReportLab)."""
+"""Build the six-page research draft from development aggregates (ReportLab)."""
 
 import argparse
 import csv
@@ -61,7 +61,7 @@ class Page:
             8,
             GREY,
         )
-        self.text(RIGHT, 25, f"{page}    /    5", 8, BLACK, "Helvetica-Bold", True)
+        self.text(RIGHT, 25, f"{page}    /    6", 8, BLACK, "Helvetica-Bold", True)
         self.y = 765
 
     def text(self, x, y, s, size=10, color=BLACK, font="Helvetica", right=False):
@@ -469,7 +469,96 @@ def mechanism(c):
     p.para(
         "The minimum joint error count equaled the minimum request error count on all 42 novel Direct drawings, totaling 581. Each therefore admits a map minimizing request errors where all endpoint exclusions (at least 215 in total) occur on wrong requests. Does executing those requests during initial closure cause the obstruction?"
     )
-    p.heading("10    Scope of the evidence")
+    p.heading("Where do the request errors arise?")
+    counts = row("witness_minimum", support="novel", method="direct", subset="all")
+    y = p.y - 13
+    for j, (name, key) in enumerate(
+        (
+            ("Wrong family", "family"),
+            ("Family or side", "direction"),
+            ("Including amount", "program"),
+            ("Endpoint exclusion", "endpoint"),
+            ("Either fault", "required"),
+        )
+    ):
+        v = int(counts[key])
+        yy = y - 17 * j
+        p.text(LEFT, yy, name, 9, GREY)
+        p.line(169, yy + 3, 169 + v * 0.54, yy + 3, RED if j == 3 else SEA, 8)
+        p.text(525, yy, str(v), 9, BLACK, "Helvetica-Bold", True)
+    p.y = y - 79
+    p.para(
+        "<b>Figure 2.</b> Minimum counts over 2,194 intended seams on the novel Direct drawings. Each row permits its own optimal correspondence. Either fault counts wrong requests or endpoint exclusions once per affected seam.",
+        True,
+    )
+    p.footer(
+        [
+            ("Map protocol", "docs/witness-obstructions.md"),
+            ("Counts", "reports/witness_maps.csv"),
+            ("Seam minima", "reports/witness_minimum.csv"),
+            ("Implementation", "scripts/witness_obstructions.py"),
+        ]
+    )
+
+
+def timing(c):
+    p = Page(c, 6, "Intervention")
+    p.title("What changes when rules guide the drawing?")
+    p.heading("10    Intervening before the contour closes")
+    p.para(
+        "For each Direct plan, we freeze the image, stitch addresses, edge vectors and curve parameters. Before two passes of contour closure, we vary the target lengths assigned to the sewn edges. The original prediction must reproduce the saved initial coordinates exactly. Each resulting drawing receives the same endpoint test. This intervention changes initial construction, with no final solver or geometric rematching."
+    )
+    p.para(
+        "Declared uses the true rule at every supplied address, including the donor and amount. Gather only replaces ease with equality. Permuted shifts all declarations by one stitch in the same design, retaining the distribution of amounts. These three controls have access to reference information. The model receives no target coordinates or measured edge lengths."
+    )
+    data = []
+    for tag in ("novel", "familiar"):
+        for arm, label in (
+            ("predicted", "Predicted"),
+            ("equal", "Equal"),
+            ("declared", "Declared"),
+            ("gather", "Gather only"),
+            ("permuted", "Permuted"),
+        ):
+            v = row("witness_closure", support=tag, method=arm)
+            data.append(
+                [
+                    tag.title() + " / " + label,
+                    *(
+                        v[k]
+                        for k in (
+                            "minimum",
+                            "fixed",
+                            "over",
+                            "unblocked",
+                            "cut",
+                            "rejected",
+                        )
+                    ),
+                ]
+            )
+    p.table(
+        [
+            "Group / rule",
+            "Min.",
+            "Fixed",
+            "Over 3 mm",
+            "Unblocked",
+            "Cut fail",
+            "Rejected",
+        ],
+        data,
+        [7, 163, 213, 298, 375, 432, 491],
+        (3, 8),
+        17,
+    )
+    p.para(
+        "<b>Table 5.</b> Minimum exclusions over signed maps, exclusions on the supplied addresses, and actual initial seam violations on those addresses count seams. The remaining columns count designs out of 42. Unblocked means a map escapes all individual exclusions. It does not ensure a simultaneous solution or clean cutting.",
+        True,
+    )
+    p.para("With correct declarations the minimum number of excluded seams fell from 215 to 21 on novel designs. Thirty-one newly cleared the bound and none lost it. Gather only achieved the same reduction within one seam. Misplacing the same declarations raised exclusions to 445. Three designs gained cutting failures and one recovered under correct declarations. These results isolate the role of early allocation under supplied plans and rules. Learning that allocation remains open.")
+    p.heading("11    Scope of the evidence")
+
     p.para(
         "On fixed Program drawings predicted relations improved verification over equality. The trained lookup remains competitive across generators. Novelty here is relative to training. Coverage beyond the drafting library, physical fit and the reserved 2,000-image test remain open. Clearing the endpoint bound cannot certify feasibility because adjacent edges share vertices."
     )
@@ -491,10 +580,9 @@ def mechanism(c):
         )
     p.footer(
         [
-            ("Map protocol", "docs/witness-obstructions.md"),
-            ("Counts", "reports/witness_maps.csv"),
-            ("Seam minima", "reports/witness_minimum.csv"),
-            ("Implementation", "scripts/witness_obstructions.py"),
+            ("Experiment protocol", "docs/witness-closure.md"),
+            ("Closure results", "reports/witness_closure.csv"),
+            ("Replication", "docs/exact-witness-results.md"),
         ]
     )
 
@@ -504,7 +592,7 @@ def build(path):
     c = Canvas(str(path), pagesize=(595, 842), invariant=1)
     c.setTitle("Learning executable seam relations for free-form sewing patterns")
     c.setAuthor("guanchenhao")
-    for fn in (opening, main_experiment, attribution, supplied, mechanism):
+    for fn in (opening, main_experiment, attribution, supplied, mechanism, timing):
         fn(c)
     c.save()
 

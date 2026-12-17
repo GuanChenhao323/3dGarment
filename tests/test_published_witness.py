@@ -137,3 +137,34 @@ def test_manuscript_anchors():
         for r in read("paired8_eligibility")
         if r["support"] in {"pass", "fail"}
     ] == [("161", "60", "60"), ("339", "48", "49")]
+
+
+def test_closure_control_reproduces_signed_limits():
+    for tag in ("novel", "familiar"):
+        (base,) = [
+            r
+            for r in read("witness_minimum")
+            if r["support"] == tag and r["method"] == "direct" and r["subset"] == "all"
+        ]
+        (maps,) = [
+            r
+            for r in read("witness_maps")
+            if r["support"] == tag and r["method"] == "direct" and r["subset"] == "all"
+        ]
+        arms = {r["method"]: r for r in read("witness_closure") if r["support"] == tag}
+        assert set(arms) == {"predicted", "equal", "declared", "gather", "permuted"}
+        p = arms["predicted"]
+        assert p["minimum"] == base["endpoint"] and p["unblocked"] == maps["endpoint"]
+        for z in arms.values():
+            assert z["n"] == "42" and z["n_seams"] == base["targets"]
+            assert (
+                0
+                <= int(z["minimum"])
+                <= int(z["fixed"])
+                <= int(z["over"])
+                <= int(z["n_seams"])
+            )
+            for k in ("cut", "unblocked"):
+                assert int(z[k]) - int(p[k]) == int(z[k + "_higher"]) - int(
+                    z[k + "_lower"]
+                )

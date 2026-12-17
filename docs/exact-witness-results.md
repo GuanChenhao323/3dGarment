@@ -52,3 +52,28 @@ Of 37 incomplete novel Direct drawings, 32 required a higher panel cost, one adm
 [Minimum seam counts](../reports/witness_minimum.csv) across 2,194 novel Direct stitches were 282 family errors, 304 family or side errors, 581 errors including the requested amount, 215 endpoint exclusions, and 528 failed achieved lengths. The minimum number with either a request error or an endpoint exclusion on one map was 581. With achieved length error replacing exclusion the minimum was 595. More than one map can attain an optimum. These are different tests from the 1,566 geometric matches on which independent directed errors were measured.
 
 Let R(m) and E(m) be sets of wrong requests and endpoint exclusions on map m. The minimum of the union size is bounded below by the minimum size of R. Equality of the sums over designs implies equality on every design because the differences are nonnegative. On any minimizer of the union, R must then also be minimal and E a subset of R. This is an existence result. It leaves open whether the predicted request caused the exclusion. To test that possibility, change the rule used before contour closure and hold the original predicted vectors fixed.
+
+## Intervening before the contour closes
+
+The [timing intervention](witness-closure.md) uses every supplied Direct stream, original edge vector and predicted curve. For each intended pair, serialization identifies the two target addresses and the declared donor. Only the operation, side and dimensionless parameter enter the length goal. The reference geometry does not enter the constructor. Replaying predicted goals reproduced the original drawings and both signed minima. All five settings produced every drawing in each group.
+
+| Rules before closure | Minimum excluded seams, novel / familiar | Designs escaping exclusion, novel / familiar | Initial cutting failures, novel / familiar |
+|---|---:|---:|---:|
+| Separate predictions | 215 / 204 | 4 / 8 | 23 / 19 |
+| Equality | 284 / 309 | 7 / 2 | 25 / 23 |
+| Correct declarations | 21 / 22 | 35 / 37 | 25 / 21 |
+| Correct gathers only | 20 / 22 | 36 / 37 | 25 / 22 |
+| Declarations shifted one stitch | 445 / 433 | 3 / 2 | 27 / 23 |
+
+The denominators are 2,194 and 2,080 seams across 42 designs per group. [All outcomes](../reports/witness_closure.csv) precede final projection. With directed declarations the minimum exclusion count fell on 38 novel designs and increased on none. Thirty-one gained access to a map with zero exclusions, with no losses. On fixed addresses the number of actual initial failures at 3 mm fell from 557 to 102. These numbers concern all supplied target addresses before projection. The earlier 281 failures used the independent geometric match on the original drawing. The populations of seams differ.
+
+Providing just the correct gather operations, sides and ratios while treating ease as equality removed 195 exclusions relative to predictions, compared with 194 for the full declaration intervention. A difference of one does not establish a benefit from discarding ease. The two-pass constructor can move adjacent edges differently under these two goals. In the familiar group both removed 182. The direction of the effect reversed when the same declarations were shifted by one position.
+
+Both decision criteria clear. The next learned test should address which edges gather and by how much **before** closure. Retain the cutting endpoint. Among novel designs, three gained cutting failures and one lost a failure under the correct declarations. The endpoint bound ignores vertex sharing and gives no guarantee of successful execution. No independent verification gain can be inferred from this diagnostic.
+
+After the previous replay block, use only the first three drawing heads. The paired studies are prerequisites. The first command is for a fresh output archive and the second verifies existing outputs.
+
+```bash
+twice scripts/witness_closure.py "${d[@]}" "${heads[@]:0:3}" "$star" "$paired" "$refs"
+nice -n19 "$py" -B scripts/witness_closure.py "${d[@]}" "${heads[@]:0:3}" "$star" "$paired" "$refs" --published
+```

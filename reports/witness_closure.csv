@@ -1,0 +1,11 @@
+support,method,n,n_seams,rejected,minimum,fixed,over,unblocked,cut,minimum_higher,minimum_lower,unblocked_higher,unblocked_lower,cut_higher,cut_lower
+novel,predicted,42,2194,0,215,215,557,4,23,0,0,0,0,0,0
+novel,equal,42,2194,0,284,285,558,7,25,20,11,3,0,3,1
+novel,declared,42,2194,0,21,21,102,35,25,0,38,31,0,3,1
+novel,gather,42,2194,0,20,20,96,36,25,0,38,32,0,3,1
+novel,permuted,42,2194,0,445,447,827,3,27,35,6,2,3,4,0
+familiar,predicted,42,2080,0,204,204,540,8,19,0,0,0,0,0,0
+familiar,equal,42,2080,0,309,309,512,2,23,24,12,0,6,6,2
+familiar,declared,42,2080,0,22,22,106,37,21,0,34,29,0,4,2
+familiar,gather,42,2080,0,22,22,99,37,22,0,34,29,0,5,2
+familiar,permuted,42,2080,0,433,433,805,2,23,30,7,0,6,5,1
