@@ -1,0 +1,13 @@
+support,method,n,median_hit,median_error,invalid,checked,excluded_joint,excluded,admitted
+all,profile,500,230,1528,94,42,26,28,14
+all,cyclic,500,205,1625,109,42,23,25,17
+all,closest,500,194,1723,105,42,23,24,18
+unseen,profile,111,12,699,35,42,26,28,14
+unseen,cyclic,111,6,709,41,42,23,25,17
+unseen,closest,111,6,723,36,42,23,24,18
+novel,profile,42,2,355,15,42,26,28,14
+novel,cyclic,42,0,355,18,42,23,25,17
+novel,closest,42,0,362,18,42,23,24,18
+miss,profile,36,1,326,12,36,26,28,8
+miss,cyclic,36,0,326,15,36,23,25,11
+miss,closest,36,0,333,16,36,23,24,12
