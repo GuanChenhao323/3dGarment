@@ -31,3 +31,17 @@ done
 "${cpu[@]}" scripts/transfer_permissions.py "$root" --published
 "${cpu[@]}" scripts/summarize_permission_assembly.py "$root"
 ```
+
+## What happened in the 20 trajectories?
+
+All runs reached frame 239 and none converged. All four parents and all 16 edits had intersecting nonlocal triangle pairs at the end. Two parents and four edits had them before simulation. In the remaining two parents and 12 edits they were first observed in the weightless closure samples (frames 0, 10, 20 and 30). Gravity begins at frame 40. These are observation windows, not exact collision times. A shared first window does not establish identical intersections.
+
+In two parents and 12 edits every vertex ended below y = 0 in the procedural body frame. Each of these runs still had a mean final seam gap at most 3 mm. No edit had this outcome without the same outcome in its parent. The largest mean vertical drop across edits was 12.829 m. A small seam gap alone can therefore accompany an assembly that has fallen off the body. The 16 selected edits do not support a general claim about assembly success. See the [summary](../reports/permission_assembly.csv) and the [trajectory audit](../reports/permission_history.csv).
+
+Recheck the aggregate and the recorded phases with the same environment. The phase audit verifies the vertex and face arrays, panel identities, frame numbers, final precision conversion and end point counts before using the intermediate frames.
+
+```bash
+"${cpu[@]}" scripts/summarize_permission_assembly.py "$root" --published
+"${cpu[@]}" scripts/permission_history.py "$root" --first
+"${cpu[@]}" scripts/permission_history.py "$root" --published
+```
