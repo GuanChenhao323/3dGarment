@@ -1,0 +1,9 @@
+method,kind,issued,changed,matched,correct_role,possible,discriminating,correct,gain,loss,new_in_available,lost_in_available
+median,ease,572,0,432,181,168,100,129,0,0,0,0
+median,gather,2376,0,1110,818,616,600,107,0,0,0,0
+frequency,ease,572,361,432,181,168,100,140,13,2,9,1
+frequency,gather,2376,2114,1110,818,616,600,136,90,61,12,10
+image,ease,572,382,432,181,168,100,130,9,8,5,5
+image,gather,2376,2168,1110,818,616,600,131,87,63,21,9
+shuffle,ease,572,387,432,181,168,100,132,12,9,7,4
+shuffle,gather,2376,2149,1110,818,616,600,112,63,58,7,9

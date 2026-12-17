@@ -1,0 +1,13 @@
+method,support,n,match,hits,full_rule,gain,loss
+median,all,500,10138,8594,94,0,0
+median,available,114,1982,1918,94,0,0
+median,blocked,18,251,187,0,0,0
+frequency,all,500,10138,8634,97,7,4
+frequency,available,114,1982,1928,97,7,4
+frequency,blocked,18,251,201,5,5,0
+image,all,500,10138,8619,91,2,5
+image,available,114,1982,1930,91,2,5
+image,blocked,18,251,199,1,1,0
+shuffle,all,500,10138,8602,89,1,6
+shuffle,available,114,1982,1919,89,1,6
+shuffle,blocked,18,251,193,1,1,0
