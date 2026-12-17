@@ -298,7 +298,53 @@ def coverage(c, y):
     return y - 75
 
 
+def direction(c, y):
+    for j, title in enumerate(("Same order", "Reversed order")):
+        x = L + j * 260
+        rect(c, x, y - 95, 248, 92, "#F2F6F8")
+        label(c, x + 10, y - 18, title, INK, 9, "Helvetica-Bold")
+        for i in range(5):
+            a = x + 40 + i * 42
+            b = x + 40 + (4 - i if j else i) * 42
+            line(c, a, y - 39, b, y - 72, TEAL if a == b else RUST, 1.1)
+        for i in range(5):
+            a = x + 40 + i * 42
+            for h in (39, 72):
+                dot(c, a, y - h, 3, INK)
+            label(c, a - 2, y - 32, i, GRAY, 8)
+            label(c, a - 2, y - 86, i, GRAY, 8)
+        for k, h in (("A", 42), ("B", 75)):
+            label(c, x + 12, y - h, k, GRAY, 8, "Helvetica-Bold")
+    return y - 101
+
+
+def direction_table(c, y):
+    rows = []
+    for key, title in (
+        ("incidence", "Panel graph"),
+        ("oriented", "Signed order"),
+        ("exact", "Exact contour"),
+    ):
+        a, b = [
+            one("replay_sewn_inventory", support="all", level=key, reference=t)
+            for t in ("common", "full")
+        ]
+        if a["after"] != b["before"] or a["n"] != b["n"] or a["n"] != "500":
+            raise ValueError("Changed direction audit")
+        rows.append([title, a["before"], a["after"], b["after"]])
+    return table(
+        c,
+        y,
+        ["Structure recovered", "Archive", "Common", "Full"],
+        rows,
+        [9, 253, 371, 498],
+        1,
+    )
+
+
 ART = {
+    "direction": direction,
+    "direction_table": direction_table,
     "sensitivity": sensitivity,
     "coverage": coverage,
     "diagram": diagram,
@@ -337,7 +383,7 @@ def draw(c, page, title, blocks, scale):
         "Helvetica-Bold",
     )
     label(
-        c, R, 759, "DEVELOPMENT STUDY     17 DEC 2026", GRAY, 8, "Helvetica-Bold", True
+        c, R, 759, "DEVELOPMENT STUDY     18 DEC 2026", GRAY, 8, "Helvetica-Bold", True
     )
     line(c, L, 748, R, 748)
     y = para(c, 734, title, 26 if page == 1 else 23, 29, "Times-Bold", INK, 13)
@@ -354,7 +400,7 @@ def draw(c, page, title, blocks, scale):
     label(
         c, L, 27, "Research draft    /    Reserved paired evaluation pending", GRAY, 8
     )
-    label(c, R, 27, f"{page:02d}    /    05", INK, 8, "Helvetica-Bold", True)
+    label(c, R, 27, f"{page:02d}    /    06", INK, 8, "Helvetica-Bold", True)
     return y
 
 
@@ -367,7 +413,7 @@ def build():
     c.setAuthor("guanchenhao")
     source = (PAPER / "freeform.md.in").read_text(encoding="utf8")
     pages = source.strip().removeprefix("# ").split("\n# ")
-    if len(pages) != 5:
+    if len(pages) != 6:
         raise ValueError("Unexpected page count")
     for page, s in enumerate(pages, 1):
         title, *blocks = s.strip().split("\n\n")

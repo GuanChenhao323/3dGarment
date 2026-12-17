@@ -119,3 +119,33 @@ def test_fallback_stages_partition_the_same_drawings():
                 == int(r["sensitivity"])
                 <= int(r["n"])
             )
+
+
+def test_fixed_topology_and_mesh_direction():
+    for level, expected in (
+        ("incidence", (316, 316, 309)),
+        ("oriented", (301, 255, 252)),
+        ("exact", (177, 154, 152)),
+    ):
+        a, b = [
+            one("replay_sewn_inventory", support="all", level=level, reference=t)
+            for t in ("common", "full")
+        ]
+        assert a["after"] == b["before"]
+        assert (int(a["before"]), int(b["before"]), int(b["after"])) == expected
+    m = one("seam_mesh_change")
+    assert [
+        int(m[k])
+        for k in ("n", "vertices", "triangles", "seams", "nodes", "changed", "ends")
+    ] == [3, 13978, 25731, 8, 59, 56, 16]
+    x = one("native_flip_audit", support="dispute", stage="matched")
+    assert int(x["old_bad"]) + int(x["diff"]) - int(x["native_bad"]) == 2 * 7
+    assert int(x["diff"]) == 7 + 5
+    a = one("native_flip_audit", support="all", stage="matched")
+    assert [int(a[k]) for k in ("seams", "diff", "omitted", "with_omitted")] == [
+        14266,
+        346,
+        142,
+        34,
+    ]
+    assert one("native_flip_coverage", support="all")["moved"] == "129"

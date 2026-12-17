@@ -82,9 +82,33 @@ Table 2. Replay of the six 8B conditions. Sensitivity adds back only drawings th
 
 The 8B comparison with raw Geometry favors Emitted under all three definitions. On the same Program drawings, Emitted leads Procedure by four T2 passes and two strict passes. Under the sensitivity check it trails by five. A small difference between instruction sources depends on how the check treats joins with no reference.
 
+# Where a stitch begins matters
+
+## 6   A length check cannot detect a reversal
+
+Reversing a stitch changes which endpoints meet. It leaves every arc length, donor assignment and length residual unchanged. For two ordered lists of samples with indices 0 to m, the same paired edges admit the maps i to i and i to m - i.
+
+@direction
+
+Figure 4. Two ways to pair the same five samples. The lines indicate correspondence across separate panel boundaries. Only the middle sample keeps its partner in this illustration.
+
+We tested this distinction on the 500 development images using a planner that selects optional panels and groups of stitches. Two constructions of each plan used different seam penalties. We chose between them by agreement with image predictions. On 94 drawings, correspondence was complete, cuts passed and all directed residuals were within 3 mm. Each also satisfied its own instructions and recovered the reference types, donors and amounts within tolerance. Three of those drawings disagreed with archived directions on eight seams.
+
+Changing only those eight flags to match the archive left all 13,978 vertices and 25,731 triangles unchanged. Of 59 sample connections along those seams, 56 changed partners, including all 16 endpoint pairs. This static test used a 25 mm target mesh spacing. It does not identify the intended correspondence or measure drape.
+
+## Two conventions for the reference
+
+Endpoint proximity in the stored 3D placements reproduced all 14,266 archived reversal flags. Rerunning the source program gave the same retained stitch addresses on every design, but its native convention differed on 346 reversals and supplied 142 additional marked joins on 34 designs. The original source files were unavailable. On 129 of the 500 designs at least one reconstructed vertex differed by 0.5 mm or more.
+
+@direction_table
+
+Table 3. Fixed predicted plans, varying the reference. Common replaces only directions. Full also includes the additional joins. Signed order ignores free edges. Exact includes their subdivision.
+
+The six correct panel graphs among 42 previously unseen graphs remained the same. No missed graph became correct. On the three mesh examples, seven of the eight direction discrepancies disappeared under replay and five new ones arose. We retain the original evaluation until the source records can be checked.
+
 # What can a solver recover?
 
-## 6   A bound on local corrections
+## 7   A bound on local corrections
 
 For each generated edge let its control points move independently inside 10 mm L1 balls. Pin arcs and incident vertices. Under positive quadrature weights the measured length is a positive weighted sum of speed norms. Its maximum occurs at a product of control-ball corners. For a lower bound, choose one vector of norm at most one at each node and replace each speed by the dot product of this vector with the derivative. The resulting linear function is minimized by moving each control against the largest component of its coefficient.
 
@@ -92,9 +116,9 @@ For a gather with donor interval [a, A], receiver interval [b, B] and ratio r, t
 
 @bounds
 
-Table 3. Complete outputs excluded even with reference declarations. Native permits motion of existing handles. Cubic elevates lines and quadratic curves exactly before allowing bending. A surviving exclusion rules out the whole output. Removing an exclusion leaves feasibility open.
+Table 4. Complete outputs excluded even with reference declarations. Native permits motion of existing handles. Cubic elevates lines and quadratic curves exactly before allowing bending. A surviving exclusion rules out the whole output. Removing an exclusion leaves feasibility open.
 
-## 7   Coverage and downstream use
+## 8   Coverage and downstream use
 
 Neither adapter produced a complete initial match on the 111 development designs with unseen signed contour graphs. A separate transfer test used 112 front views across seven NeuralTailor series. Neither generator matched every stitch on any view. Both requested two panels on all 16 three-panel sleeveless jackets. An endpoint solver cannot introduce a missing panel. Novelty relative to the training split also does not establish novelty relative to the component library.
 
