@@ -1,0 +1,5 @@
+# Marginal profile checks
+
+Implement the [frozen prediction plan](profile-prediction.md) using lower medians for every discrete distribution, including the even-sized training set. Exclude absent slots from every bin. Count an isolated panel at degree zero. Use all target degrees for scoring, including any beyond prediction support. The L1 error sums absolute differences in bin counts. A profile hit requires every bin to agree.
+
+Report odd degree sum and disagreement with Joint panel and stitch totals separately. Also flag zero panels, excess panels beyond the slot list or fewer than two endpoints. These tests are necessary conditions only. Disagreement with Joint can be desirable when its counts are wrong. Do not discard invalid medians. Evaluate the 42 previously identified novel targets and the 36 with incorrect Joint incidence separately. Use a design-paired bootstrap with 10,000 samples and seed 1212, with shifts relative to Joint. Only the original two-part rule selects the next branch.
