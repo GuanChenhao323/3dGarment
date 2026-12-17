@@ -10,8 +10,9 @@ def test_no_overlapping_cached_names():
     chosen, cache = requests(b, base, other)
     assert chosen["position"] == [0] and chosen["frequency"] == [2]
     assert cache["rules"]["frequency"] == [0]
-    with pytest.raises(ValueError):
-        requests(b, base, {"rules": {**other["rules"], "typed": [0]}})
+    conflict = {field: {**other[field], **base[field]} for field in other}
+    with pytest.raises(ValueError, match="Conflicting caches"):
+        requests(b, base, conflict)
 
 
 def test_two_distinct_controls():
