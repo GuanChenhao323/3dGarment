@@ -1,0 +1,10 @@
+support,method,n,valid,complete,matched,t2,strict,verified,exact_verified,t1_fail,over,fixed,harmed,iou_ppm,f1_ppm,self_pass,full_rule,joint,exact_joint,solver_failed,relation_rejected,rejected,unsupported,drawing_failed,incidence,incidence_verified,exact
+novel,joint,42,42,0,1167,2,0,0,0,19,169,12,1,645444,540614,35,0,0,0,0,0,0,0,0,6,0,4
+novel,direct,42,42,5,1566,1,1,1,1,22,267,14,0,696489,706037,36,1,1,1,0,0,0,0,0,42,1,42
+novel,shift,42,42,0,855,1,0,0,0,27,146,5,0,473857,386484,38,0,0,0,0,0,0,0,0,42,0,42
+novel,witness,42,40,5,1534,1,1,1,1,21,265,14,0,660192,690800,34,1,1,1,0,0,0,2,0,40,1,40
+novel,declared,42,42,5,1566,2,1,1,1,22,165,116,0,694339,742964,2,5,1,1,0,0,0,0,0,42,1,42
+familiar,joint,42,42,1,1340,2,1,0,0,18,206,14,1,676538,660594,33,0,0,0,0,0,0,0,0,12,0,4
+familiar,direct,42,42,3,1477,2,1,0,0,19,225,13,1,701981,710808,36,0,0,0,0,0,0,0,0,42,0,42
+familiar,shift,42,42,0,897,2,0,0,0,24,114,4,1,525598,436239,37,0,0,0,0,0,0,0,0,42,0,42
+familiar,declared,42,42,3,1477,3,2,0,0,19,142,95,0,698638,713087,3,3,0,0,0,0,0,0,0,42,0,42
