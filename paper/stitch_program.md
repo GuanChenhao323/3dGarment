@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Working manuscript, 16 December 2026. The results below use development images and exploratory external views. The reserved 2,000-design paired experiment is pending.*
+*Working manuscript, 17 December 2026. The results below use development images and exploratory external views. The reserved 2,000-design paired experiment is pending.*
 
 ## Development findings
 
@@ -23,6 +23,8 @@ A garment designer can change a sleeve outline while keeping a cuff fixed. For a
 We study whether a generator can keep the freedom to draw individual panel contours while stating relations that a solver can enforce across panels. A procedural pattern supplies both geometry and construction decisions during training. At inference, the system must draw its own panels and name its own stitch endpoints from the design image. We test the resulting design against independent reference declarations and measure how much its contour and connectivity change.
 
 ## Relation to existing sewing models
+
+[Suzuki et al., §6](https://arxiv.org/html/2612.24894v1#S6) generate pattern pieces from a garment image and a part caption. They report manual alignment during sewing even after adjusting panel heights. Curved seam lengths can still disagree. This motivates checking the actual paired curves and retaining measurements at each stage of construction. We additionally distinguish a plain join from a permitted or required difference in length.
 
 [PatternGSL](https://arxiv.org/html/2606.24564v1) represents panels, parametrized curves and stitch correspondences, and evaluates simulator readiness before and after deterministic validation. [SewFusion](https://arxiv.org/html/2609.23548v1) separates generation of discrete topology from estimation of continuous panel geometry. We study a further distinction within each generated stitch. Even with its endpoints and edge lengths fixed, the observed lengths need not identify the amount of fabric the designer intended to gather. We therefore compare matching the target structure, satisfying the predicted instructions and satisfying independently specified requests separately.
 
@@ -1591,3 +1593,19 @@ Positive changes favor Interval. The two rows of marks for each contrast use the
 Of the 319 initially incomplete assignments, 127 admit a [cyclic correspondence](../docs/neutral-correspondence-results.md) preserving sewn edge order, partners and flips after skipping free edges. Even choosing the most favorable of these maps, Interval satisfies all reference lengths on only 19 of the 127 drawings. On 90, every map has a seam outside the relaxed endpoint bound. The diagnostic uses reference structure and omits independent rematching and T2.
 
 Across all 301 order-compatible graphs, [allocating lengths before closure](../docs/order-allocation-results.md) increased Interval length passes from 100 to 122. Of 24 gains, ten had been excluded by the endpoint bound. Two passes were lost. During early allocation, replacing predicted ease intervals with equality and retaining the original operations at final projection raised the count to 142 with the same 107 joint passes. Joint here requires a single structural correspondence for lengths and instructions as well as cutting and self-compliance. This separates the usefulness of recording an allowance from the effect of using it to choose the initial lengths.
+
+### Allocating fabric during generation
+
+In the [independent allocation comparison](../docs/cone-allocation-results.md), all methods constructed their own coordinates before a common bounded projection. Interval verified 97 designs and recovered 91 complete, compliant programs on these verified drawings. Erase, which used equality for early ease allocation and restored the same predicted instructions for projection, verified 114 with 90 joint successes. Interval lost 18 verifications and gained one (−3.4 percentage points, graph interval −5.78 to −1.15). The gain coincided with a change from incomplete to complete initial assignment. On the 495 equal initial assignments there were 18 losses and no gains. Seventeen losses were also present under the favorable structural correspondence test.
+
+The measured-length supervision control matched for ease prevalence yielded 87 verified and 64 joint successes. Relative to it, Interval improved joint success by 5.4 points (graph interval +2.75 to +8.58), with an uncertain verification change of +2.0 points (−0.37 to +4.84) and .00391 lower stitch F1. Categorical achieved 100 verified and 93 joint successes. Separate reached 115 verified but only 60 joint successes without a second ease reader.
+
+On verified Erase drawings, [replacing type errors and cap values with reference values](../docs/cone-field-results.md) brought joint recovery from 90 to 108. A [decoder](../docs/window-results.md) using the fitted probabilities to maximize local agreement at the estimated receiver length recovered the same 90 joint designs as the original median. Under a 20% increase in the receiver length used to check amounts, it lost four. The privileged substitutions measure room for improvement on fixed coordinates.
+
+![Paired changes in geometric verification and joint program recovery under early allocation](cone_intervals.svg)
+
+In both panels, positive differences favor Interval. Against Separate, the graph-level intervals fall on opposite sides of zero. Recovering the complete program and generating admissible geometry are distinct outcomes.
+
+### How often do novel connections survive the pipeline?
+
+The [full training inventory](../docs/full-incidence-results.md) identifies 42 unseen panel multigraphs among the 500 targets, including eight outside the original 388-image planning study. Of 38 drawings with a predicted multigraph absent from training, six matched the target multigraph. The model missed the panel count on 19 of the 42 novel targets and the stitch count on another 15. Four had the correct signed contour topology. None had complete geometric correspondence. Even choosing among five existing planners with a reference oracle recovers only nine of the 42 multigraphs and no complete geometric assignments. Absence from the training split does not show that a design is beyond the drafting library.

@@ -1,4 +1,4 @@
-"""Plot paired rule effects under common starting coordinates."""
+"""Plot paired rule effects with common or policy-dependent starting coordinates."""
 
 import csv
 from pathlib import Path
@@ -15,36 +15,57 @@ TEAL = "#007D73"
 MUTED = "#52697C"
 
 
-def read(suffix):
-    with (ROOT / "reports" / ("neutral_joint_" + suffix + ".csv")).open() as f:
+def read(suffix, early):
+    prefix = "cone_" if early else "neutral_joint_"
+    with (ROOT / "reports" / (prefix + suffix + ".csv")).open() as f:
         return list(csv.DictReader(f))
 
 
-def figure():
+def figure(early=False):
     a = {
         (r["metric"], r["control"]): r
-        for r in read("pairs")
+        for r in read("pairs", early)
         if r["support"] == "all" and r["method"] == "interval"
     }
     b = {
         (r["metric"], r["control"]): r
-        for r in read("clusters")
+        for r in read("clusters", early)
         if r["scope"] == "exact" and r["method"] == "interval"
     }
     controls = ["equal", "ease_count", "separate", "categorical"]
+    names = ["Equality", "Ease count", "Separate", "Categorical"]
+    if early:
+        controls = [
+            "erase",
+            "separate",
+            "categorical",
+            "equal",
+            "ease_count",
+            "measured",
+        ]
+        names = [
+            "Erase",
+            "Separate",
+            "Categorical",
+            "Equality",
+            "Ease count",
+            "Measured",
+        ]
     plt.rcParams.update(
         {
-            "svg.hashsalt": "neutral-intervals",
+            "svg.hashsalt": "early-intervals" if early else "neutral-intervals",
             "svg.fonttype": "none",
             "font.family": "DejaVu Sans",
         }
     )
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.3 if early else 4.4))
     fig.subplots_adjust(left=0.16, right=0.965, bottom=0.24, top=0.68, wspace=0.13)
     fig.text(
         0.02,
         0.9,
-        "What changes when the model predicts all seam operations?",
+        "What changes when predicted allowances guide initial lengths?"
+        if early
+        else "What changes when the model predicts all seam operations?",
         weight="bold",
         size=15,
         color=INK,
@@ -56,7 +77,6 @@ def figure():
         size=10,
         color=MUTED,
     )
-    names = ["Equality", "Ease count", "Separate", "Categorical"]
     for ix, (ax, metric, title) in enumerate(
         zip(
             axes,
@@ -66,10 +86,10 @@ def figure():
         )
     ):
         ax.set_title(title, loc="left", weight="bold", size=11, color=INK, pad=10)
-        ax.set_xlim(-4.5, 14.5)
-        ax.set_ylim(3.5, -0.5)
-        ax.set_xticks([-4, 0, 4, 8, 12])
-        ax.set_yticks(range(4), names if ix == 0 else [""] * 4)
+        ax.set_xlim(*((-7.5, 17) if early else (-4.5, 14.5)))
+        ax.set_ylim(len(names) - 0.5, -0.5)
+        ax.set_xticks([-6, 0, 6, 12, 16] if early else [-4, 0, 4, 8, 12])
+        ax.set_yticks(range(len(names)), names if ix == 0 else [""] * len(names))
         ax.set_axisbelow(True)
         ax.grid(axis="x", color="#E7EDF0")
         ax.axvline(0, lw=1.1, color=MUTED)
@@ -106,9 +126,11 @@ def figure():
     return fig
 
 
-if __name__ == "__main__":
-    fig = figure()
-    path = ROOT / "paper/neutral_intervals.svg"
+def save(early=False):
+    fig = figure(early)
+    path = ROOT / (
+        "paper/cone_intervals.svg" if early else "paper/neutral_intervals.svg"
+    )
     fig.savefig(path, metadata={"Date": None})
     path.write_bytes(
         (
@@ -117,3 +139,8 @@ if __name__ == "__main__":
         ).encode()
     )
     plt.close(fig)
+
+
+if __name__ == "__main__":
+    save()
+    save(True)

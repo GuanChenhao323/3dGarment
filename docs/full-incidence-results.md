@@ -19,3 +19,9 @@ check=(nice -n19 "$py" -B scripts/full_incidence.py "$data" "$root" "$paired" "$
 "${check[@]}"
 "${check[@]}" --published
 ```
+
+## Can existing predictions cover the missing designs?
+
+We rechecked the [five image planners](plan-rule-outcomes.md) against the same 42 novel targets after completing the missing labels. Joint, Half, Conditional, Weight and Degree recovered 6, 6, 8, 6 and 5 multigraphs. Their union contains nine correct multigraphs, six correct oriented orders and four correct signed contours. Only 13 targets have any proposal with both counts correct. None of the 210 outputs has a complete geometric assignment. This post hoc union permits a different model on every design and for every metric. It bounds reranking within this particular set of predictions.
+
+[Planner counts](../reports/novel_planners.csv). Reproduce from the sealed scores using `python -B scripts/novel_planners.py "$root" --first` and then `python -B scripts/novel_planners.py "$root" --published`.
