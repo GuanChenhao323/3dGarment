@@ -92,3 +92,26 @@ def test_shared_assembly_controls():
             assert 0 <= int(r["inside"]) <= int(r["vertices"])
         else:
             assert r["frames"] == "-1"
+
+
+def test_amount_control_gate_and_old_gains():
+    rows = read("amount_control_scores")
+    arms = {(r["support"], r["arm"]): r for r in rows}
+    for p in read("amount_control_pairs"):
+        a = arms[p["support"], "emitted"]
+        b = arms[p["support"], p["vs"]]
+        assert int(a["whole"]) == int(p["both"]) + int(p["gain"])
+        assert int(b["whole"]) == int(p["both"]) + int(p["loss"])
+        assert sum(int(p[k]) for k in ("both", "gain", "loss", "neither")) == int(
+            a["n"]
+        )
+    controls = ("minimum", "default", "procedure")
+    advances = all(
+        int(arms["all", "emitted"]["whole"]) > int(arms["all", k]["whole"])
+        for k in controls
+    )
+    assert read("amount_control_gate") == [{"advance": str(int(advances))}]
+    for name in controls:
+        z = arms["old_gain", name]
+        assert z["same"] == z["whole"] == z["n"] == "4"
+    assert arms["all", "emitted"]["earlier"] == "14"

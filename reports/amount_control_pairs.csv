@@ -1,0 +1,13 @@
+support,vs,both,gain,loss,neither
+all,measured,15,4,0,0
+all,minimum,19,0,0,0
+all,default,18,1,0,0
+all,procedure,18,1,0,0
+needed,measured,15,4,0,0
+needed,minimum,19,0,0,0
+needed,default,18,1,0,0
+needed,procedure,18,1,0,0
+old_gain,measured,0,4,0,0
+old_gain,minimum,4,0,0,0
+old_gain,default,4,0,0,0
+old_gain,procedure,4,0,0,0

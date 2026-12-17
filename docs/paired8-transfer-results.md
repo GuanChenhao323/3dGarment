@@ -69,3 +69,21 @@ With the project environment and matching immutable archives on the server, run 
 | scripts/paired8_precision.py | 3094ae33 | c7d85868e48c1f9fe4d2141bf477bfe989659ab5d7162f091a72ab62dc96fa7a |
 | scripts/paired8_edit.py | de241167 | ddf84d241b22f41ca2481232198b149c89827efb6e5a2999e910e63cda4f9ee3 |
 | scripts/paired8_assembly.py | 29dafd2f | d9d59ce3d5d3301ae5e5e266f9aca91ba83455c02a54b9c30f64b719212bc976 |
+
+## Does this edit need an image-specific multiplier?
+
+**No advantage over a lower-bounded measurement on this test.** The [same-address control](paired8-edit-controls.md) removed the original instruction-recovery filter. Of the 500 scheduled images, 76 Program Emitted parents retained independent verification, and 19 had a reference gather. At the first reference gather, all policies received the address and donor, as if specified by an operator. Only the evaluator saw the reference amount. Neither predictor needed the fallback at these addresses. All 19 needed motion to reach the edited reference band.
+
+| Starting multiplier for a 5% increase | Whole analytic passes / 19 | Mean target error, mm | Same starting value as Emitted |
+| --- | ---: | ---: | ---: |
+| Measured on the parent | 15 | 2.070 | 0 |
+| Measured, with a minimum of 1.10 | 19 | 2.016 | 4 |
+| Fixed at 1.10 | 18 | 5.537 | 18 |
+| Training lookup | 18 | 3.777 | 18 |
+| Emitted | 19 | 2.991 | 19 |
+
+The 14 original edits selected exactly the same addresses in this comparison. **All four gains over unbounded measurement used 1.10.** The minimum rule, fixed default and lookup reproduced that starting value in all four cases. The other 15 amounts from the minimum rule differed from Emitted, yet every one passed on both. No method broke a neighboring seam or introduced a cutting failure.
+
+The [registered gate](../reports/amount_control_gate.csv) therefore failed. Do not attribute the four gains to image-specific estimation of a continuous ratio. This finding applies to analytic editing on valid parent geometry already generated with predicted instructions and supplied edit handles. It leaves open how to predict the gather site or donor from the image. It neither measures initial unconstrained generation nor demonstrates equivalent performance after export or simulation.
+
+[Full counts](../reports/amount_control_scores.csv) · [Paired differences](../reports/amount_control_pairs.csv). Run scripts/paired8_amount_controls.py at 6ab16545 with the same four arguments and three phases as above. Private completion SHA256 09cc234f11343bc2f2ce5d48657c6fb3a34f30984f304f08548f8d1246c15df3.

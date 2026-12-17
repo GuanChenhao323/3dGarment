@@ -1,0 +1,16 @@
+support,arm,scheduled,verified,eligible,n,earlier,failed,target,whole,harm,cut,um,fallback,same
+all,measured,500,76,19,19,14,0,15,15,0,0,39338,0,0
+all,minimum,500,76,19,19,14,0,19,19,0,0,38299,0,4
+all,default,500,76,19,19,14,0,18,18,0,0,105207,0,18
+all,procedure,500,76,19,19,14,0,18,18,0,0,71759,0,18
+all,emitted,500,76,19,19,14,0,19,19,0,0,56821,0,19
+needed,measured,500,76,19,19,14,0,15,15,0,0,39338,0,0
+needed,minimum,500,76,19,19,14,0,19,19,0,0,38299,0,4
+needed,default,500,76,19,19,14,0,18,18,0,0,105207,0,18
+needed,procedure,500,76,19,19,14,0,18,18,0,0,71759,0,18
+needed,emitted,500,76,19,19,14,0,19,19,0,0,56821,0,19
+old_gain,measured,500,76,19,4,4,0,0,0,0,0,13002,0,0
+old_gain,minimum,500,76,19,4,4,0,4,4,0,0,11963,0,4
+old_gain,default,500,76,19,4,4,0,4,4,0,0,11963,0,4
+old_gain,procedure,500,76,19,4,4,0,4,4,0,0,11963,0,4
+old_gain,emitted,500,76,19,4,4,0,4,4,0,0,11963,0,4
