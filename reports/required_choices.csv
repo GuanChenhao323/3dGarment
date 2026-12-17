@@ -1,0 +1,4 @@
+support,n,masks_suffice,links_suffice,both_needed,original_miss,mask_forced,mask_skips,mask_designs,link_forced,link_skips,link_designs,any_forced,multiple_forced
+added,12,1,0,11,11,26,2,11,52,9,10,11,11
+missing,11,0,0,11,11,23,2,10,52,9,10,10,10
+covered,1,1,0,0,0,3,0,1,0,0,0,1,1
