@@ -1,0 +1,5 @@
+method,n,initial_panel,initial_edge,initial_tied,initial_limited,initial_complete,final_panel,final_edge,final_tied,final_limited,final_complete,unblocked,length,program,joint
+separate,4,4,0,0,0,0,4,0,0,0,0,0,0,0,0
+interval,4,4,0,0,0,0,4,0,0,0,0,0,0,0,0
+erase,4,4,0,0,0,0,4,0,0,0,0,0,0,0,0
+ease_count,4,4,0,0,0,0,4,0,0,0,0,0,0,0,0

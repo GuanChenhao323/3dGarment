@@ -1,0 +1,10 @@
+support,method,n,panels,stitches,valid,both,incidence,sewn_order,oriented,collapsed,exact,exhausted,limited
+all,joint,42,23,10,42,8,6,6,4,4,4,0,0
+all,exact_counts,42,42,42,42,42,17,14,11,10,6,0,0
+all,shifted,42,6,2,41,0,0,0,0,0,0,0,1
+familiar_counts,joint,37,23,10,37,8,6,6,4,4,4,0,0
+familiar_counts,exact_counts,37,37,37,37,37,16,13,10,9,5,0,0
+familiar_counts,shifted,37,6,2,37,0,0,0,0,0,0,0,0
+novel_counts,joint,5,0,0,5,0,0,0,0,0,0,0,0
+novel_counts,exact_counts,5,5,5,5,5,1,1,1,1,1,0,0
+novel_counts,shifted,5,0,0,4,0,0,0,0,0,0,0,1

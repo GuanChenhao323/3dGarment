@@ -25,3 +25,19 @@ check=(nice -n19 "$py" -B scripts/full_incidence.py "$data" "$root" "$paired" "$
 We rechecked the [five image planners](plan-rule-outcomes.md) against the same 42 novel targets after completing the missing labels. Joint, Half, Conditional, Weight and Degree recovered 6, 6, 8, 6 and 5 multigraphs. Their union contains nine correct multigraphs, six correct oriented orders and four correct signed contours. Only 13 targets have any proposal with both counts correct. None of the 210 outputs has a complete geometric assignment. This post hoc union permits a different model on every design and for every metric. It bounds reranking within this particular set of predictions.
 
 [Planner counts](../reports/novel_planners.csv). Reproduce from the sealed scores using `python -B scripts/novel_planners.py "$root" --first` and then `python -B scripts/novel_planners.py "$root" --published`.
+
+## Why the four exact contours still fail
+
+For the four Joint outputs with exact signed topology, [assignment and length checks](../reports/novel_exact.csv) found three simultaneous problems. All four methods in this diagnostic use the same predicted topology. These are four designs, with repeated measurements.
+
+1. Both before and after projection, a complete correspondence would increase the minimum panel matching cost on every drawing. Resolving ties or changing only the edge assignment cannot recover the joins at that cost.
+2. On each initial drawing, every cyclic sewing map preserving the partners and flips has at least one reference seam excluded by the relaxed 10 mm endpoint bound. Moving vertices with the fixed curve parameterization cannot meet all these requests within budget.
+3. No such map recovers the entire program under any of the four readers. The result is conditional on the same predictions, including the common gather predictions for Interval and Erase.
+
+Reproduce from the sealed allocation and inventory records. Start with the first eligible drawing, then check all four.
+
+```bash
+review=(nice -n19 "$py" -B scripts/novel_exact.py "$root" "$paired" "$refs")
+"${review[@]}" --first
+"${review[@]}" --published
+```
