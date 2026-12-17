@@ -27,6 +27,18 @@ Using reference answers after the fact, picking among all four first choices cou
 
 [Field changes](../reports/number_fields.csv) · [Independent program checks](../reports/number_programs.csv) · [Reference-assisted ranks](../reports/number_ranks.csv)
 
+### Where the numerical changes occurred
+
+We joined every drawing to the earlier [correspondence diagnosis](neutral-correspondence-results.md) by hash after grading. Of 319 incomplete matches, 91 had different panel counts, 84 a different stitch count after matching panel counts, and nine a different panel degree profile. Of the other 135, completing the assignment would raise panel cost for 106 or edge cost for 28. One had a tie. The counts partition the first obstruction. They do not identify causes of model errors.
+
+| Initial condition | Designs | Image changes vs Median | Requests gained | Requests lost | Net change in repaired geometric violations | Joint change |
+|---|---:|---:|---:|---:|---:|---:|
+| Incomplete matches | 319 | 2,206 | 65 | 46 | −49 | 0 |
+| Complete, program unavailable | 67 | 239 | 5 | 11 | +10 | 0 |
+| Complete, program attainable | 114 | 105 | 26 | 14 | +8 | −3 |
+
+In particular, 19 of the net 25 additional numerical hits occurred on designs ineligible for joint success under the original matching. Even on the 114 attainable designs, additional hits and repairs coincided with fewer complete successes. [Stratified counts](../reports/number_obstructions.csv) use the original assignment without a new solver or reclassification. Reproduce after the ordered-radius audit with `scripts/number_obstructions.py "$star" --published`.
+
 ## Simultaneous training hits
 
 We next [registered a common-support comparison](coincident-amounts.md). A group of numerical addresses shares training examples. Each example accepts a set of values per address. Intersecting their hit masks counts designs satisfied simultaneously. An exact search maximizes this count, breaking ties by marginal coverage and median proximity. We compared it with separate optima on the identical training subsets and unrestricted Frequency. All choices were sealed before scoring.

@@ -59,3 +59,29 @@ def test_rank_ceiling_and_common_support():
             b[k]["full_rule"] for k in ("frequency", "marginal")
         )
     assert rows("screen") == [{"solve": int(advance)}]
+
+
+def test_obstructions_partition_changes():
+    for k in ("frequency", "image", "shuffle"):
+        group = [r for r in rows("obstructions") if r["method"] == k]
+        fields = [r for r in rows("fields") if r["method"] == k]
+        assert sum(r["n"] for r in group) == 500
+        assert sum(r["unseen"] for r in group) == 111
+        assert (
+            sum(r["n"] for r in group if r["stratum"] in ("available", "unavailable"))
+            == 181
+        )
+        for metric in ("gain", "loss", "changed"):
+            assert sum(r[metric] for r in group) == sum(r[metric] for r in fields)
+        for r in group:
+            if r["stratum"] != "available":
+                assert r["joint_delta"] == 0
+        for key, metric in (
+            ("joint_delta", "joint"),
+            ("repaired_delta", "fixed"),
+            ("harmed_delta", "harmed"),
+        ):
+            scores = {
+                r["method"]: r[metric] for r in rows("scores") if r["support"] == "all"
+            }
+            assert sum(r[key] for r in group) == scores[k] - scores["median"]
