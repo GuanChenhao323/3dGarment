@@ -191,11 +191,21 @@ def run(root, paired, refs, val, adr, first, published):
     src = {k: inputs(paths[k], "all", v) for k, (v, _) in SOURCES.items()}
     hashes = {k: digest(p / "all/done.json") for k, p in paths.items()}
     locked(val / "graded.json", DEVELOPMENT)
-    cases, texts, source = answers(paired, val, False)
+    paired8 = val.parent / "paired"
+    plan = read(root / "plans/protocol.json")
+    if not (
+        plan["paired"] == digest(paired / "paired.json")
+        and digest(root / "plans/all/done.json")
+        == src["full_incidence"][0]["sources"]["plans"]
+        and digest(paired / "geometry.val.jsonl")
+        == digest(paired8 / "geometry.val.jsonl")
+    ):
+        raise ValueError("Different paired orders")
+    cases, texts, source = answers(paired8, val, False)
     if not (
         hashes == {k: v for k, (_, v) in SOURCES.items()}
         and src["grade8"][0]["refs"] == src["topology"][0]["refs"] == digest(refs)
-        and src["draw8"][0]["paired"] == digest(paired / "paired.json")
+        and src["draw8"][0]["paired"] == digest(paired8 / "paired.json")
         and src["grade8"][0]["draw"] == digest(paths["draw8"] / "protocol.json")
         and read(paths["draw8"] / "all_source.json") == {"source": source}
         and digest(paths["draw8"] / "all_source.json")
