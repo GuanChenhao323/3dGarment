@@ -82,3 +82,59 @@ def test_operation_attaches_to_sorted_original_pair_order():
     assert got["p000", 3] == 0
     assert out["mode"].count(0) == 2
     assert out["slots"] == ["a", "b"]
+
+
+def test_named_diagnostic_checks_direction_and_absence():
+    from anonymous_pattern import plan
+    from grade_typed_links import diagnostic
+
+    t = compile_actions(
+        {("a",): (1, 0, 0), ("b",): (0, 1, 0), ("a", "b"): ((0, 1, 3),)}
+    )
+    _, pairs, _ = plan(t)
+    v = {
+        "actions": t,
+        "slots": ["a", "b"],
+        "stitches": pairs,
+        "mode": [["gather", 1, 1.1]],
+        "operations": [["gather", 0, 1.1]],
+    }
+    truth = {(("a", 0), ("b", 1)): ("gather", ("b", 1), 1.1, 100.0)}
+    x = diagnostic(v, truth)
+    assert x["mode"]["three"] == 0 and x["operations"]["unique_designs"] == 1
+    assert x["operations"]["unique_seams"] == 1
+    v["slots"] = ["a", "c"]
+    assert diagnostic(v, truth)["operations"]["match"] == 0
+    assert diagnostic({}, truth)["mode"]["target"] == 1
+
+
+def test_small_and_overall_drawing_gates():
+    from grade_typed_links import decision
+
+    pairs = [
+        {
+            "control": m,
+            "support": "all",
+            "metric": "incidence",
+            "lo_ppm": 1,
+            "graph_lo": -1,
+        }
+        for m in ("marginal", "shuffled")
+    ]
+    scores = [
+        {"method": m, "support": "all", "exact": 180}
+        for m in ("typed", "joint", "marginal", "shuffled")
+    ]
+    scores.extend(
+        [
+            {"method": "typed", "support": "novel", "incidence": 9, "oriented": 5},
+            {"method": "joint", "support": "novel", "incidence": 6, "oriented": 4},
+        ]
+    )
+    assert (
+        decision(scores, pairs)["draw"] == 1 and not decision(scores, pairs)["positive"]
+    )
+    scores[-2]["oriented"] = 4
+    assert not decision(scores, pairs)["draw"]
+    scores[0]["exact"] = 185
+    assert decision(scores, pairs)["draw"] == 1
