@@ -1,0 +1,13 @@
+# A blind test of image-conditioned bundle requests
+
+The [occurrence diagnostic](signed-amounts-results.md) found that jointly choosing a type vector and observed values could recover 15 of 21 family misses under a privileged correspondence. Test whether image features can identify these alternatives. Use the same 10,000 training images, 500 development images, original Joint plans, unclosed Free drawings and fixed Typed baseline. Use no new test data. Pilot the usual 16 ranks then seal 500 blind programs before reading reference labels. Keep individual predictions private.
+
+For each generated bundle option take up to 25 nearest training occurrences of that exact local structure by cosine similarity of the original standardized, clipped image features. Break similarity ties by training order. Candidate request vectors are the frozen Typed readout and each neighbor's complete observed vector. Score a candidate by the number of neighbors for which **every** request matches the type, side and 3 mm numerical requirement evaluated on the training receiver. Break ties toward Typed, then in neighbor order. No reference operand or target length enters inference. Include three controls.
+
+* Typed retains the original program.
+* Fixed uses the same neighbors and scoring rule but permits only vectors with the Typed labels, including the original gather bin.
+* Shift uses the next development image cyclically to select neighbors on the current generated structure.
+
+Assess complete request recovery on the sealed neutral geometric correspondence over all 500, plus counts at the levels of family, side and individual request. An incomplete drawing cannot recover the complete program. Also report request coverage on exact signed maps among 177, 49 and 21, keeping every decision on one map. Replay Typed and require the existing 94 complete programs on the geometric correspondence and 70 on the exact subset. Report gains and losses against Typed on all subsets. Do not use the privileged matches for inference.
+
+Execute new projections if the joint candidate exceeds Typed, Fixed and Shift in complete program count under the independent correspondence. If the count fails this test but the joint candidate recovers at least three of the 21 where Typed cannot, prioritize conditioning geometry on the requests and reassess after construction. Otherwise stop nearest-neighbor selection. Classify whether any broad loss occurs at family or amount by also scoring the fixed-label control. This experiment evaluates instructions before projection. It cannot add a verified garment by itself.

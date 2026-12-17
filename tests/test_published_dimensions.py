@@ -143,3 +143,66 @@ def test_signed_maps_and_shared_program():
         assert d["next"] == max(("family", "direction", "amount"), key=d.get)
     else:
         assert d["next"] == ("geometry" if d["geometry"] >= 10 else "rematch")
+
+
+def test_vector_support_and_joint_training_values():
+    a = {r["support"]: r for r in data("signed_options")}
+    b = {r["support"]: r for r in data("signed_amounts")}
+    c = {r["support"]: r for r in data("signed_lengths") if r["arm"] == "early"}
+    assert a.keys() == b.keys() == c.keys() | {"type_fail"}
+    for k, r in a.items():
+        z = b[k]
+        assert z["n"] == r["n"]
+        if k != "type_fail":
+            assert [r["typed_kind"], r["typed_side"], r["typed_three"]] == [
+                c[k]["family"],
+                c[k]["direction"],
+                c[k]["program"],
+            ]
+        for j in ("kind", "side", "three"):
+            assert (
+                r["typed_" + j] + r["mode_gain_" + j]
+                == r["mode_" + j] + r["mode_loss_" + j]
+            )
+            assert (
+                max(r["typed_" + j], r["mode_" + j])
+                <= r["bundle_" + j]
+                <= r["seam_" + j]
+                <= r["n"]
+            )
+        assert r["overlap"] == 0
+        assert (
+            sum(r[j] for j in ("equal_ease", "equal_gather", "ease_gather", "mixed"))
+            == r["n"] - r["typed_kind"]
+        )
+        for arm, old in (("typed_", "typed_"), ("any_", "bundle_")):
+            lo, q, d, hi = [
+                z[arm + j] for j in ("median", "quantile", "donor", "independent")
+            ]
+            assert (
+                r[old + "three"]
+                == lo
+                <= min(q, d)
+                <= max(q, d)
+                <= hi
+                <= r[old + "side"]
+            )
+            assert d - z[arm + "donor_extra"] == q - z[arm + "quantile_extra"]
+        for j in ("median", "quantile", "donor", "independent"):
+            assert z["typed_" + j] <= z["any_" + j]
+    x = b["type_fail"]
+    assert a["type_fail"]["bundle_kind"] == 20
+    assert x["n"] == 21 and x["any_median"] == 0
+    assert data("signed_options_decision") == [
+        {"type": 20, "numerical": 0, "next": "joint"}
+    ]
+    action = (
+        "joint"
+        if x["any_donor"] >= 10
+        else "factorized"
+        if x["any_independent"] >= 10
+        else "continuous"
+    )
+    assert data("signed_amount_decision") == [
+        {"donor": x["any_donor"], "independent": x["any_independent"], "next": action}
+    ]

@@ -1,0 +1,6 @@
+support,n,typed_median,typed_quantile,typed_donor,typed_independent,any_median,any_quantile,any_donor,any_independent,typed_quantile_extra,typed_donor_extra,any_quantile_extra,any_donor_extra
+exact,177,70,91,118,118,76,117,157,157,0,27,0,40
+miss,49,9,15,27,27,9,23,43,43,0,12,0,20
+other,128,61,76,91,91,67,94,114,114,0,15,0,20
+panel,45,7,12,23,23,7,20,39,39,0,11,0,19
+type_fail,21,0,0,0,0,0,7,15,15,0,0,0,8
