@@ -1,0 +1,17 @@
+support,method,control,n,same,unmatched_input,complete,joint_a,joint_b,verified_a,verified_b,full_rule_a,full_rule_b,self_pass_a,self_pass_b,gain,gain_same,gain_fail_verified,gain_fail_full_rule,gain_fail_self_pass,loss,loss_same,loss_fail_verified,loss_fail_full_rule,loss_fail_self_pass
+all,early,separate,500,324,0,178,91,60,99,115,94,61,321,320,36,35,4,36,0,4,4,4,4,0
+all,early,equal,500,307,0,174,90,40,98,94,93,41,304,305,52,50,22,52,0,1,0,1,1,0
+all,early,no_ease,500,481,0,181,91,91,99,114,94,94,461,461,1,0,1,1,0,0,0,0,0,0
+all,early,equal_start,500,307,0,174,90,88,98,111,93,93,304,193,4,2,4,2,3,0,0,0,0,0
+all,early,separate_start,500,324,0,178,91,90,99,112,94,94,321,235,2,1,2,1,1,0,0,0,0,0
+all,early,mode,500,382,0,179,90,86,99,99,93,89,372,372,8,6,5,8,0,2,2,2,2,0
+all,separate_start,separate,500,500,0,184,90,60,112,115,94,61,264,475,34,34,2,34,0,4,4,2,4,0
+all,equal_start,equal,500,500,0,186,88,41,111,96,93,42,198,477,48,48,18,48,0,1,1,1,1,1
+unseen,early,separate,111,40,0,9,6,4,6,7,6,4,38,37,2,2,0,2,0,0,0,0,0,0
+unseen,early,equal,111,34,0,9,6,4,6,7,6,4,32,32,2,2,0,2,0,0,0,0,0,0
+unseen,early,no_ease,111,103,0,10,6,6,6,6,6,6,88,88,0,0,0,0,0,0,0,0,0,0
+unseen,early,equal_start,111,34,0,9,6,6,6,6,6,6,32,15,0,0,0,0,0,0,0,0,0,0
+unseen,early,separate_start,111,40,0,9,6,6,6,6,6,6,38,19,0,0,0,0,0,0,0,0,0,0
+unseen,early,mode,111,62,0,9,5,4,5,4,5,4,55,55,3,2,3,3,0,1,1,1,1,0
+unseen,separate_start,separate,111,111,0,10,6,4,6,7,6,4,27,96,2,2,0,2,0,0,0,0,0,0
+unseen,equal_start,equal,111,111,0,10,6,4,6,7,6,4,16,96,2,2,0,2,0,0,0,0,0,0

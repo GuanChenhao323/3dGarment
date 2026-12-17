@@ -1,0 +1,6 @@
+control,intervals,joint,cut,iou,f1,pass_all,joint_intervals
+role,0,1,1,1,1,0,0
+frequency,0,1,1,1,1,0,0
+uniform,1,1,1,1,1,1,0
+early,1,1,1,1,1,1,0
+no_ease,0,1,1,1,1,0,0

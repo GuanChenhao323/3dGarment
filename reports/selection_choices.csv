@@ -1,0 +1,7 @@
+support,menu,n,changed,same_available,different_only,complete,directed,verified,joint,full_rule,self_pass,t1_fail,t2,strict,iou_ppm,f1_ppm
+all,timing,500,2,0,1,181,118,114,91,94,475,83,178,118,740074,775556
+all,ease,500,2,0,1,181,118,114,91,94,475,83,178,118,740083,775348
+all,all,500,3,0,1,181,118,114,91,94,475,82,178,118,740074,775556
+unseen,timing,111,0,0,0,10,6,6,6,6,94,34,14,6,665459,627943
+unseen,ease,111,0,0,0,10,6,6,6,6,94,34,14,6,665459,627943
+unseen,all,111,0,0,0,10,6,6,6,6,94,34,14,6,665459,627943

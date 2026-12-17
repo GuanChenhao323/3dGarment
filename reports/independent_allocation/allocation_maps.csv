@@ -1,0 +1,11 @@
+support,method,control,n,same,unmatched_input,complete,joint_a,joint_b,verified_a,verified_b,full_rule_a,full_rule_b,self_pass_a,self_pass_b,gain,gain_same,gain_fail_verified,gain_fail_full_rule,gain_fail_self_pass,loss,loss_same,loss_fail_verified,loss_fail_full_rule,loss_fail_self_pass,won,won_same,won_invalid,won_assignment,won_length,won_cut,won_rematch,won_t2,lost,lost_same,lost_invalid,lost_assignment,lost_length,lost_cut,lost_rematch,lost_t2
+all,supported,role,500,495,0,182,92,92,112,108,95,95,473,473,0,0,0,0,0,0,0,0,0,0,4,4,0,0,4,0,0,0,1,0,0,1,0,0,0,0
+all,supported,frequency,500,499,0,182,92,92,112,115,95,95,474,474,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,3,0,0,0
+all,supported,uniform,500,499,0,182,92,92,112,106,95,95,474,474,0,0,0,0,0,0,0,0,0,0,6,6,0,0,6,0,0,0,0,0,0,0,0,0,0,0
+all,supported,early,500,483,0,182,92,92,112,100,95,95,463,463,0,0,0,0,0,0,0,0,0,0,12,12,0,0,12,0,0,0,1,0,0,1,0,0,0,0
+all,supported,no_ease,500,496,0,181,91,91,111,114,94,94,472,472,1,0,1,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,3,3,0,0,3,0,0,0
+unseen,supported,role,111,109,0,10,6,6,6,6,6,6,94,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,supported,frequency,111,111,0,10,6,6,6,6,6,6,94,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,supported,uniform,111,110,0,10,6,6,6,6,6,6,93,93,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,supported,early,111,103,0,10,6,6,6,6,6,6,88,88,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,supported,no_ease,111,110,0,10,6,6,6,6,6,6,94,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
