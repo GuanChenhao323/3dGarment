@@ -29,12 +29,12 @@ def test_drawing_thresholds_are_jointly_required():
             strict=True,
         ):
             scores.append(
-                dict(
-                    support=group,
-                    method=k,
-                    incidence=inc,
-                    oriented=oriented,
-                    exact=exact,
-                )
+                {
+                    "support": group,
+                    "method": k,
+                    "incidence": inc,
+                    "oriented": oriented,
+                    "exact": exact,
+                }
             )
     assert [r["draw"] for r in decide(scores)] == [1, 0, 0, 0, 1]

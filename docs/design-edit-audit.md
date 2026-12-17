@@ -1,0 +1,9 @@
+# Does a recovered program predict the whole set of permitted edits?
+
+This is a retrospective decomposition of the [fixed drawing](joint-ease-results.md) and [panel edits](edit-permission-results.md). The previous results are known. Keep the same 500 images, 115 verified parents, original seam addresses and 2,432 proposed resizes. Preserve all refusals and failures. No new fit or threshold. The reference evaluates every proposal at the same addresses independently of the predicted role. The 385 unavailable parents are failures for yield on 500. Report conditional performance as well.
+
+Score one binary outcome per design. A verified design passes the behavioral test if its decisions agree with the reference on **every** proposed change, including blocked changes. Also report parents with at least one allowed edit, parents with any false approval, and the intersection with complete, compliant instruction recovery on the original drawing. The intersection is descriptive and cannot establish edit performance by itself.
+
+The primary comparison is Interval at the existing 0.05 support threshold against the matched Ease count control with the same screen. Also compare Separate, Categorical, Measured, Histogram and the Interval point decision. Use the existing 10,000 paired and graph bootstrap draws and count positive and negative graph groups. Retain the exact two-sided sign test over non-tied graph means. Attribute changes in joint instruction recovery to improved, unchanged or worse complete edit behavior for the primary comparison.
+
+Only pursue a new independent edit cohort if both lower bootstrap bounds for behavioral gain exceed zero, the graph sign test gives p < .05, and false-approval parent counts do not rise against both Ease count and Separate. Otherwise report instruction accuracy and editing separately and prioritize generation on the main endpoint. The edit suite probes only the specified finite resizes.

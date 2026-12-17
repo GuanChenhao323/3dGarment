@@ -139,3 +139,5 @@ The [correspondence audit](docs/neutral-correspondence-results.md) tests whether
 The [independent allocation results](docs/cone-allocation-results.md) compare seven generators on 500 images. See the [field substitution study](docs/cone-field-results.md) and [decoder test](docs/window-results.md) for the gap between correcting instructions with and without references. The [complete panel graph audit](docs/full-incidence-results.md) extends the historical 34 novel targets to all 42 in this cohort.
 
 On the 42 novel targets, the [privileged count and degree comparisons](docs/profile-conditioning-results.md) locate a structural limitation. The [next image-only test](docs/profile-prediction.md) asks whether the frozen predictions can supply the missing information.
+
+The [image-only results](docs/profile-head-results.md), [weight bound](docs/profile-obstruction-results.md), [alternative supervision](docs/profile-rival-results.md) and [visual neighbor study](docs/profile-neighbor-results.md) show how much of the privileged gain survives at inference.
