@@ -239,3 +239,28 @@ def test_blind_neighbor_recovery():
             "next": "project" if win else "construct" if t >= 3 else "stop",
         }
     ]
+
+
+def test_candidate_nesting_and_observed_fallback():
+    inventory = {r["support"]: r for r in data("signed_amounts")}
+    actual = {(r["support"], r["arm"]): r for r in data("bundle_neighbor_signed")}
+    rows = data("bundle_pool")
+    assert len(rows) == len(inventory) == 5
+    for r in rows:
+        k = r["support"]
+        old = inventory[k]
+        assert r["n"] == old["n"]
+        assert old["any_donor"] == r["full"] >= r["observed"] >= r["near"] >= r["joint"]
+        assert r["full"] >= r["observed"] >= r["shifted"] >= r["shift"]
+        assert r["fixed_full"] == r["fixed_observed"] == old["typed_donor"]
+        assert r["fixed"] <= r["fixed_near"] <= min(r["fixed_observed"], r["near"])
+        assert r["near"] + r["shifted_only"] == r["shifted"] + r["aligned_only"]
+        for arm in ("typed", "fixed", "joint", "shift"):
+            if (k, arm) in actual:
+                assert actual[k, arm]["program"] == r[arm]
+    x = next(r for r in rows if r["support"] == "type_fail")
+    (d,) = data("bundle_pool_decision")
+    assert x["full"] - x["observed"] == d["median_loss"] == 0
+    assert x["observed"] - x["near"] == d["shortlist_loss"] == 11
+    assert x["near"] - x["joint"] == d["ranking_loss"] == 4
+    assert d["next"] == "input"

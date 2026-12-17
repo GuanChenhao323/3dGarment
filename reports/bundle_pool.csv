@@ -1,0 +1,6 @@
+support,n,observed,near,shifted,fixed_observed,fixed_near,fixed_shifted,full,fixed_full,typed,fixed,joint,shift,aligned_only,shifted_only
+exact,177,157,102,99,118,86,85,157,118,70,70,70,67,14,11
+miss,49,43,18,15,27,14,14,43,27,9,9,8,8,6,3
+other,128,114,84,84,91,72,71,114,91,61,61,62,59,8,8
+panel,45,39,16,13,23,12,12,39,23,7,7,7,7,6,3
+type_fail,21,15,4,0,0,0,0,15,0,0,0,0,0,4,0
