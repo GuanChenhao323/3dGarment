@@ -1,0 +1,16 @@
+support,method,subset,n,failures,panel,edge,tied,limited,complete,family,direction,program,endpoint,finish,required,common,clean_self,verified,joint,needs_ease,blocked_ease,necessarily_mixed
+novel,direct,all,42,0,32,0,1,4,5,2,2,1,4,1,1,1,1,1,1,23,23,0
+novel,direct,incomplete,37,0,32,0,1,4,0,1,1,0,3,0,0,0,0,0,0,21,21,0
+novel,direct,complete,5,0,0,0,0,0,5,1,1,1,1,1,1,1,1,1,1,2,2,0
+novel,shift,all,42,0,36,1,0,5,0,1,1,0,5,1,0,0,0,0,0,23,23,0
+novel,shift,incomplete,42,0,36,1,0,5,0,1,1,0,5,1,0,0,0,0,0,23,23,0
+novel,shift,complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,witness,all,40,2,31,0,1,3,5,2,2,1,3,1,1,1,1,1,1,22,22,0
+novel,witness,incomplete,35,0,31,0,1,3,0,1,1,0,2,0,0,0,0,0,0,20,20,0
+novel,witness,complete,5,0,0,0,0,0,5,1,1,1,1,1,1,1,1,1,1,2,2,0
+familiar,direct,all,42,0,36,1,0,2,3,4,3,0,8,2,0,0,0,0,0,22,22,1
+familiar,direct,incomplete,39,0,36,1,0,2,0,4,3,0,6,1,0,0,0,0,0,19,19,1
+familiar,direct,complete,3,0,0,0,0,0,3,0,0,0,2,1,0,0,0,0,0,3,3,0
+familiar,shift,all,42,0,39,0,0,3,0,3,3,0,2,1,0,0,0,0,0,22,22,0
+familiar,shift,incomplete,42,0,39,0,0,3,0,3,3,0,2,1,0,0,0,0,0,22,22,0
+familiar,shift,complete,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

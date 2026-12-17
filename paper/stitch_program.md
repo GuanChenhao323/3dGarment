@@ -1740,3 +1740,20 @@ An operation with a range of plausible amounts may score poorly at each specific
 ![Operation, donor and amount recovery for 1,149 matched nondefault gathers](context_priority.svg)
 
 Two simpler whole-vector policies qualified for execution. On the same drawings, whole-vector frequency increased verification from 82 to 87 relative to per-position frequency. All 87 also satisfied their own predicted instructions. Only 77 recovered the independent reference program, down from 78. Of five [new verifications](../reports/context_intersections.csv), three recovered the requested program. Four previous joint successes retained verification and self-compliance but lost program recovery. Plan alone gave 80 verifications and 76 joint successes. Both whole-vector policies increased cutting failures from 72 to 75. These development comparisons show why self-compliance and independent recovery must be recorded separately.
+
+### Does a correct plan suffice for a new panel graph?
+
+The [training vocabulary](../docs/local-recombination-results.md) could express the complete signed contours of 40 of 42 designs whose panel graphs were absent from training. We [drew each supplied plan](../docs/exact-witness-results.md) using the frozen image model, Separate instructions and 10 mm projection. These 40 streams were identical to directly compiling the target boundaries and signed pairs in sorted panel order. Two unsupported designs remained failures in the vocabulary result. The Direct condition also drew those two plans. Neither condition supplied coordinates or reference operations.
+
+| Starting information, 42 novel targets | Complete initial match | Verified | Own rules satisfied | Joint success |
+|---|---:|---:|---:|---:|
+| Autonomous image planner | 0 | 0 | 35 | 0 |
+| Target plan and following image | 0 | 0 | 38 | 0 |
+| Target plan and aligned image | 5 | 1 | 36 | 1 |
+| Same drawing, transferred declarations | 5 | 1 | 2 | 1 |
+
+On the aligned starting geometry 281 matched requests failed the directed check. The learned projection fixed 14 and the declaration control fixed 116, each with no new violations. Neither passed independent verification on any of the other 41 designs. Declarations are transferred through the independent geometric correspondence with equality on unmatched stitches. This comparison does not give the solver the true structural bijection.
+
+We matched each novel design to a distinct design with a familiar panel graph by minimizing the sum of absolute differences in panel and stitch counts. Both counts agreed on just 13 pairs. With the correct plan and aligned image, three familiar controls reached full correspondence and none verified. Although each drawing has the right signed structure, normal geometric assignment can still select different pieces or edges. These observations isolate a failure after structural selection. They do not identify unfamiliarity as its cause.
+
+On those 37 incomplete novel drawings, [searching signed correspondences](../docs/witness-obstructions.md) still excluded at least one directed length under every map in 34 designs. We counted the minimum number of wrong requests and length exclusions jointly. Each component pair incurs its smallest union count over compatible cyclic traversals. Assigning repeated components one to one minimizes the sum. On the 42 novel Direct designs the minimum request count was 581 errors out of 2,194 seams. Adding endpoint exclusions to the union left the minimum unchanged, despite at least 215 such exclusions. Since adding a condition cannot decrease the count on any design, each design admits a request-minimizing map with every exclusion on a wrong request. This does not hold automatically for arbitrary maps. The Separate reader cannot emit ease, required on 23 designs. Four cases reached the enumeration cap in a separate test of panel cost. The signed calculation completed on all 42.

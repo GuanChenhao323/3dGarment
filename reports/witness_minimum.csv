@@ -1,0 +1,16 @@
+support,method,subset,n,targets,ease,family,direction,program,endpoint,finish,required,common
+novel,direct,all,42,2194,122,282,304,581,215,528,581,595
+novel,direct,incomplete,37,1951,118,257,277,535,200,484,535,548
+novel,direct,complete,5,243,4,25,27,46,15,44,46,47
+novel,shift,all,42,2194,122,419,444,647,222,571,647,659
+novel,shift,incomplete,42,2194,122,419,444,647,222,571,647,659
+novel,shift,complete,0,0,0,0,0,0,0,0,0,0
+novel,witness,all,40,2097,118,274,296,567,208,517,567,581
+novel,witness,incomplete,35,1854,114,249,269,521,193,473,521,534
+novel,witness,complete,5,243,4,25,27,46,15,44,46,47
+familiar,direct,all,42,2080,126,273,279,603,204,518,605,616
+familiar,direct,incomplete,39,1944,112,249,255,572,200,499,574,585
+familiar,direct,complete,3,136,14,24,24,31,4,19,31,31
+familiar,shift,all,42,2080,126,405,426,663,273,572,663,678
+familiar,shift,incomplete,42,2080,126,405,426,663,273,572,663,678
+familiar,shift,complete,0,0,0,0,0,0,0,0,0,0

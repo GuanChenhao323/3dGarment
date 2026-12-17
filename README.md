@@ -1,5 +1,15 @@
 # 3dGarment — constrained-sketch sewing patterns
 
+## Image generation with executable seam relations
+
+[Paired 8B results](docs/paired8-results.md) · [Reserved protocol](docs/reserved-e1.md) · [Drawing with a supplied plan](docs/exact-witness-results.md) · [Research log](reports/daily/2026-12-18.md)
+
+On 500 development images the program model passed T2 on 108 designs. Raw geometry passed on 80 and geometry with a training-only lookup passed on 109. The [fixed drawing comparison](docs/context-results.md) shows why verification alone can miss a change in the requested instruction. The reserved 2,000-design comparison remains pending.
+
+The five-page generation draft uses the repository's aggregate tables. From the repository root, with ReportLab 4.4.9 installed, run `python -B scripts/build_seam_paper.py output/pdf/Freeform_Seam_Programs.pdf`. See the [extended manuscript](paper/stitch_program.md) for the experiments behind it.
+
+## Development experiments
+
 [Image-selected request vectors](docs/bundle-projection-results.md) · [Coverage limits](docs/neighbor-support-results.md) · [Working paper](paper/stitch_program.md) · [Daily record](reports/daily/2026-12-18.md). On 500 fixed development drawings, six new programs produced two joint successes. Five lost programs cost four joint successes. The original model remains the control.
 
 [Partner ambiguity](docs/partner-inventory-results.md) · [Operation flags](docs/partner-flags-results.md). With the correct panels, 47 of 59 adjacency errors involved two configurations seen in training. Three garment-wide flags recovered 17 of the 47, matching the shifted control, and caused 63 losses across 500 designs.
