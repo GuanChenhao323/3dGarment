@@ -56,3 +56,29 @@ def test_marginal_is_sum_of_refined_probabilities():
 def test_invalid_amount():
     with pytest.raises(ValueError):
         split_label(3, 0.0)
+
+
+def test_operation_attaches_to_sorted_original_pair_order():
+    from decode_boundary_bundles import Decoder
+    from plan_typed_links import attach
+
+    keys = [("a",), ("b",), ("a", "a"), ("a", "b")]
+    sel = [(1, 1, 1, 1), (1, 1, 0), ((0, 1, 2),), ((2, 0, 3), (3, 1, 0))]
+    v = {
+        "picks": [1] * 4,
+        "actions": compile_actions(dict(zip(keys, sel, strict=True))),
+    }
+    decoder = Decoder(keys, [[(), s] for s in sel])
+    bank = [[] for _ in range(8)]
+    bank[5] = [([2], [np.log(1.05)], 12)]
+    bank[7] = [([0, 0], [0.0, 0.0], 8), ([5, 0], [np.log(2.0), 0.0], 3)]
+    out = attach(decoder, v, bank, np.arange(9))
+    got = {
+        tuple(a): op
+        for (a, b, f), op in zip(out["stitches"], out["operations"], strict=True)
+    }
+    assert got["p001", 0] == ["gather", 0, 2.0]
+    assert got["p000", 1][:2] == ["ease", 1]
+    assert got["p000", 3] == 0
+    assert out["mode"].count(0) == 2
+    assert out["slots"] == ["a", "b"]
