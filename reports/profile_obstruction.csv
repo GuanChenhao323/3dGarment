@@ -1,0 +1,5 @@
+support,n,oracle_graph,excluded_joint,excluded_any,allowed,need_higher
+all,42,36,26,28,14,6
+initial_miss,36,30,26,28,8,6
+remaining,34,28,26,28,6,6
+oracle_recoverable,28,28,21,22,6,6
