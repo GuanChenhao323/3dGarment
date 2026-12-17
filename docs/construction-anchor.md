@@ -1,0 +1,13 @@
+# Do early targets change geometry at fixed stitch addresses?
+
+The [timing comparison](typed-construction.md) assigns references independently on each newly constructed drawing. Before reading its full grades, freeze a complementary diagnostic on the archived matches of the common Free parent. All 500 developments contribute. No reserved designs. The existing [blind check](typed-construction-replay.md) establishes that changing only early ease affected 218 drawings.
+
+## Alignment and endpoints
+
+Join the seven sealed drawings to the same Free assignment by input hashes. Use the original 10,138 matched pairs, including all failures on them. The 181 designs with every reference and prediction matched can pass the whole-design length check. Count all others as failures. Replay final coordinates from the solver steps and measure each directed seam-line residual at 3 mm before and after projection. Re-evaluate the common parent and recheck the recorded failures. Independently verify that the four timing arms emit identical final requests. For a single design an unchanged request may still be wrong.
+
+For Early versus NoEase mark a stitch as directly treated only if its pair of target lengths changed. All directly treated stitches must have predicted ease. Split those matches by the independent reference into equality, gather, opposite ease direction and same direction. Report cases where the correct direction has the wrong numerical allowance using the reference receiver length and original 3 mm request test. Split other stitches into those on a panel touched by a modified target and those on disjoint panels. Retain unmatched counts separately. Count transitions through the final projection. Report designs with all matched geometry within tolerance, changes in this endpoint among complete assignments, and transfers on the subset with all requests correct. Never use a predicted type to decide whether the reference passes.
+
+## Decision
+
+If most new final length errors occur directly on changed targets that fail the independent request test, prioritize protecting against the uncertainty of early ease. If most occur on other edges, prioritize the propagation through closure and the final solve. If neither predominates or there are fewer than five new errors, report without choosing between the two hypotheses. Recheck the conclusion on complete assignments. Require agreement of both counts before choosing a mechanism. This diagnostic can guide a later intervention. It cannot establish cutting safety, rematching, T2 or the primary result. Do not tune a predictor on the affected validation examples.
