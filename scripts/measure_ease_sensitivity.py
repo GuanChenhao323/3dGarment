@@ -222,7 +222,7 @@ def tables(rows):
     }
 
 
-def run(root, val, adr, refs, first, published):
+def run(root, val, adr, refs, paired, first, published):
     private(root)
     src = {k: inputs(root / k, "all", s) for k, s in FILES.items()}
     h = {k: digest(root / k / "all/done.json") for k in src}
@@ -235,7 +235,12 @@ def run(root, val, adr, refs, first, published):
         and h["consensus_verification"] == VERIFY
         and v["sources"]["consensus_projection"] == h["consensus_projection"]
         and m["refs"] == digest(refs)
-        and m["paired"] == d["paired"] == digest(val.parent / "paired" / "paired.json")
+        and m["paired"] == d["paired"] == digest(paired / "paired.json")
+        and digest(val.parent / "paired" / "paired.json")
+        == "93d80ffbb0d6e70f1810ef5a8635fc8f828a1ef49442b606e014d9ec348db759"
+        and digest(paired / "geometry.val.jsonl")
+        == digest(val.parent / "paired/geometry.val.jsonl")
+        == "d69f60c5fab8e9bc36aa9806ced52b777949ff453c0bb4ffb538affca6be8a3b"
         and m["plan"] == digest(PLAN)
         and all(
             digest(Path("sewable") / (k + ".py")) == x for k, x in m["modules"].items()
@@ -300,7 +305,7 @@ def run(root, val, adr, refs, first, published):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for k in ("root", "val", "adr", "refs"):
+    for k in ("root", "val", "adr", "refs", "paired"):
         p.add_argument(k, type=Path)
     g = p.add_mutually_exclusive_group()
     g.add_argument("--first", action="store_true")
