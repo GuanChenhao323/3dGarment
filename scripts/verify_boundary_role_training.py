@@ -12,16 +12,52 @@ from boundary_bundles import encode
 from plan_boundary_roles import RoleSearch
 from predict_stitch_program import digest, read
 from prepare_anonymous import declaration, measured
+from probe_mate_length import curve
 
 from sewable.gen.stitch_program import compact
 from sewable.gen.train import target_of
 
 
-def recover(g, source):
+def roundtrip(g, stats):
+    # Recreate the anonymous reader's subtract-centre then add mean of repeated centres.
+    panels = []
+    for p in g["panels"]:
+        v = np.asarray(p["verts"], dtype=float)
+        c = v.mean(axis=0)
+        offsets = np.repeat(c[None, :], len(v), axis=0)
+        new = v - c + offsets.mean(axis=0)
+        if not np.allclose(v, new, atol=1e-8, rtol=0):
+            raise ValueError("Geometry changed")
+        panels.append({**p, "verts": new.tolist()})
+    raw = measured(g)
+    labels = measured({**g, "panels": panels})
+    lookup = {p["name"]: p for p in g["panels"]}
+    changed = 0
+    for (a, b, _), x, y in zip(g["stitches"], raw, labels, strict=True):
+        if x[0] == y[0]:
+            continue
+        u, v = [float(curve(lookup[k], j).length()) for k, j in (a, b)]
+        near = (
+            abs(abs(u - v) - 1.0) < 1e-8
+            if 0 in (x[0], y[0])
+            else abs(max(u, v) / max(0.1, min(u, v)) - 1.1) < 1e-8
+        )
+        stats["near" if near else "other"] += 1
+        stats[x[0], y[0]] += 1
+        changed += 1
+    stats["designs"] += int(changed > 0)
+    return labels
+
+
+def recover(g, source, stats):
     masks = encode(g)
     port = {}
     amounts = {}
-    values = measured(g) if source == "measured" else map(declaration, g["relations"])
+    values = (
+        roundtrip(g, stats)
+        if source == "measured"
+        else map(declaration, g["relations"])
+    )
     for (a, b, _), (role, val, _) in zip(g["stitches"], values, strict=True):
         u, v = tuple(a), tuple(b)
         port[u] = role
@@ -68,6 +104,7 @@ def check(root, paired, first):
         selections[arm] = np.tile(s.offsets[:-1], (n, 1))
         solvers[arm] = s
     count = 0
+    stats = Counter()
     stitches = 0
     for i, row in enumerate(islice(records(src), n)):
         if row["split"] != "train":
@@ -76,7 +113,7 @@ def check(root, paired, first):
         count += 1
         stitches += len(g["stitches"])
         for arm, s in solvers.items():
-            for key, v, t, vals in recover(g, arm):
+            for key, v, t, vals in recover(g, arm, stats):
                 p = index[key, compact(v)]
                 j = ids[arm][p, t]
                 selections[arm][i, groups[key]] = j
@@ -84,6 +121,7 @@ def check(root, paired, first):
                     logs[arm, j].append(vals)
     if count != n:
         raise ValueError("Truncated training file")
+    print("measured role changes from centering", stats, flush=True)
     for arm, s in solvers.items():
         sel = selections[arm]
         seen = Counter(sel.ravel())
