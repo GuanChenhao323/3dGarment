@@ -158,3 +158,23 @@ def test_failed_assignment_cannot_claim_mode():
     result = assess(v, {(("a", 0), ("b", 0)): ("seam_equal", ("a", 0), None, 22.0)})
     assert result["mode"]["full_rule"] and not result["operations"]["full_rule"]
     assert result["operations"]["target"] == 1
+
+
+def test_missing_assignment_is_not_replaced():
+    from draw_role_pool import requests
+
+    stitches = [[["a", 0], ["b", 1], 0]]
+    good = {
+        "actions": [1],
+        "stitches": stitches,
+        "mode": [0],
+        "operations": [["ease", 1, 0.05]],
+    }
+    bad = {"actions": [1], "stitches": stitches, "mode": [0], "failure": "impossible"}
+    p = {"program": {"latent": bad, "shift": bad}, "measured": {"latent": good}}
+    codes, missing = requests(p, stitches, [0])
+    assert missing == {"program": "impossible", "shift": "impossible"}
+    assert (
+        set(codes) == {"measured", "equal", "separate", "mode"}
+        and codes["measured"] == good["operations"]
+    )
