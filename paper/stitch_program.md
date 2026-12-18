@@ -2023,3 +2023,20 @@ On each Program drawing we [removed all predicted non-equalities](../docs/exempt
 Executing gathers in addition to equalities and ease increased newly failing matched seams from 17 to 140. We [tested a design-level rule](../docs/selective-gathers-results.md) that executes gathers only when their addresses and donors agree with the training lookup. It retained all 76 verified designs and reduced newly failing seams to 26. Further requiring that the full solution satisfy every emitted request within 3 mm reduced the count to 20. Most of this reduction came from drawings with incomplete initial correspondence, which cannot verify. Skipping all gathers verified 75 designs.
 
 The combined rule passed T2 on 111 images against 109 for Geometry with the training lookup. The paired difference was +0.4 percentage points (−2.0 to +2.8). Both verified 76 designs, with 15 unique to each. Mean panel IoU and stitch F1 remained lower on Program. These development results show how selective execution can limit damage. They leave the central comparison between joint generation and lookup unresolved.
+
+
+## When the stitch graph is incomplete
+
+![Obstacles to repairing an incomplete graph](stitch_reach.svg)
+
+Among 342 accepted but incompletely matched Program drawings, only 111 had distinct matches for all reference seam endpoints. We [supplied reference connections and declarations](../docs/paired-stitch-reach-results.md) on this fixed geometric map. With each vertex free to move 10 mm in L1, fixed Bézier controls and pinned arc endpoints, a single-seam length bound excluded 100 of the 111. Eleven admitted a common coordinate solution and ten passed independent verification after rematching. Geometry had seven such recoveries among 333 incompletely matched drawings. These are privileged diagnostic successes. None of the 23 Program or 19 Geometry cases that needed only a different pairing of the same occupied endpoints passed the length bounds.
+
+### A change in the stitches can raise T2 without a new verified design
+
+![Filtering absent addresses in both generated streams](supported_links.svg)
+
+We [filtered links using training support](../docs/stitch-source-results.md), keeping original panels and retained requests. An emitted stitch was retained when its two named addresses and flip occurred together on a training pattern. This control assumes consistent panel names. The policy was selected on development results and then applied symmetrically to both generators.
+
+Program Emitted gained seven T2 passes, from 108 to 115 of 500. All seven remained incomplete. Four passed when we deleted links while holding the original solved coordinates fixed. Every previous failure in those four came from the equality fallback on deleted unmatched joins. The other three required both deletion and a new solution. Verification increased from 76 to 78. Both newly verified designs already passed T2 before filtering, and both recovered and satisfied the full reference program after filtering. Initial matched joins fell by 15 while mean stitch F1 increased by .0113 after rematching.
+
+Filtered Geometry with the procedure lookup verified 77 designs. Program gained 15 and lost 14 against it (+0.2 percentage points, paired 95% interval −2.0 to +2.2). Neither method achieved complete matching on any of the 111 unseen target contours. The different sets of gains motivate reporting verification and coverage alongside the registered T2 endpoint.

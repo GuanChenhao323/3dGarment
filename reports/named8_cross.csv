@@ -1,0 +1,15 @@
+method,direction,n,joint,delete,motion,either,old_failure_subset,fallback_only,fallback_incomplete,fallback_moved,incomplete,verified,moved,removed_matched,removed_unmatched
+geometry_equal,gain,6,1,5,0,0,5,5,4,5,5,1,6,0,22
+geometry_equal,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+geometry_length,gain,4,2,2,0,0,2,2,1,2,3,1,4,0,18
+geometry_length,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+geometry_procedure,gain,5,2,3,0,0,3,3,2,3,4,1,5,0,19
+geometry_procedure,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+program_equal,gain,8,3,5,0,0,5,5,5,4,8,0,7,0,41
+program_equal,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+program_length,gain,5,2,2,0,1,3,3,2,2,4,1,4,0,31
+program_length,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+program_procedure,gain,7,3,3,0,1,4,4,3,3,6,1,6,0,43
+program_procedure,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+program_emitted,gain,7,3,4,0,0,4,4,4,4,7,0,7,0,40
+program_emitted,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0
