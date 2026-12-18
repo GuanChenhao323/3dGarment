@@ -54,3 +54,46 @@ def test_screen_agrees_with_partition():
         count("excluded", group="corrected"),
     ) == (263, 105, 13)
     assert (count("third_only"), count("third_used")) == (42, 2)
+
+
+def test_rematch_and_transitions():
+    from verify_bundle_consensus import ARMS, gate
+
+    scores = {(r["stage"], r["arm"]): r for r in rows("verified")}
+    assert len(scores) == 2 * len(ARMS)
+    for r in scores.values():
+        assert (
+            r["n"]
+            == 500
+            == sum(
+                r[k]
+                for k in (
+                    "valid",
+                    "generation_rejected",
+                    "relation_rejected",
+                    "solver_failed",
+                )
+            )
+        )
+        assert r["joint"] <= min(r["self_pass"], r["verified"], r["full_rule"])
+        assert r["verified"] <= r["strict"] <= r["t2"]
+        assert r["max_um"] <= (0 if r["stage"] == "initial" else 10000)
+    for r in rows("transitions"):
+        arm = r["arm"]
+        k = r["metric"]
+        assert (
+            scores["final", arm][k] - scores["initial", arm][k] == r["up"] - r["down"]
+        )
+    for r in rows("comparison"):
+        k = r["metric"]
+        t = r["stage"]
+        d = scores[t, "program"][k] - scores[t, r["control"]][k]
+        if k.endswith("_ppm"):
+            assert abs(d - r["mean_ppm"]) <= 1
+        else:
+            assert d == r["higher"] - r["lower"]
+            assert d * 2000 == r["mean_ppm"]
+    # Confirm that the rounded public means lead to the same adoption decision.
+    assert [gate({k: scores["final", k] for k in ARMS}, 1)] == rows("retention")
+    base = scores["final", "no_ease"]
+    assert (base["verified"], base["joint"], base["t2"]) == (114, 91, 178)
