@@ -40,3 +40,17 @@ def test_budget_causes_fallback_to_best_legal_subset():
     v = np.array([2 if k == ("c",) else -1 if k == ("b",) else 0 for k in keys])
     change, seq, limit = restricted(j, c, keys, v)
     assert len(change) == 2 and not limit and seq == compile_actions(c)
+
+
+def test_observed_new_choices_do_not_prove_necessity():
+    import pytest
+    from grade_paired_menus import access
+
+    for found, unknown in ((0, 0), (0, 1), (1, 0)):
+        proof = {"found": found, "unresolved": unknown}
+        z = access(0, 0, 0, 1, proof, 3)
+        assert z["necessary"] == int(not (found or unknown))
+        assert z["outside_hits"] == 1 and z["new_choices"] == 3
+    with pytest.raises(ValueError):
+        access(0, 0, 1, 0, {"found": 0, "unresolved": 0}, 1)
+    assert access(1, 0, 0, 1, None, 1)["necessary"] == 0
