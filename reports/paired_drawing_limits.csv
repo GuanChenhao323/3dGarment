@@ -1,0 +1,5 @@
+policy,accepted,construction,cut,lost_clean,lost_switch,new_clean,new_switch,requests
+geometry_procedure,0,0,0,0,77,0,0,0
+geometry_procedure_floor,2,0,0,4,76,0,0,2
+program_ease_floor,1,0,0,6,80,0,0,5
+program_emitted,0,0,0,4,78,0,0,4
