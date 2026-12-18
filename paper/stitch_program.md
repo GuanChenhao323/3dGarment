@@ -2051,3 +2051,14 @@ We [predicted lengths on proposed panel boundaries](../docs/length-before-links-
 On those 375 designs the lowest-cost correct and incorrect graphs differed in panel or stitch count in 371 cases. Only ten comparisons changed a link between two panels that both retained their occupancy masks. A test on fixed edges therefore addresses a small part of this selection problem.
 
 In a separate diagnostic we supplied two possible pairings between the same four edges. We scored each design by the fraction favoring the reference minus the fraction favoring the swap. For trials involving an ease or gather request on 123 designs, predicting the request from one endpoint gave 0.672 with program labels, 0.696 with measured labels and 0.588 under equality. Across all 413 eligible designs these scores were 0.499, 0.508 and 0.499. This controlled result supports distinguishing unequal joins from plain seams under fixed alternatives. It gives no evidence of a benefit specific to program supervision for choosing the stitch graph.
+
+
+### Joint agreement of panel and stitch roles
+
+![Selection under local role agreement](boundary_roles.svg)
+
+In the [role experiment](../docs/boundary-role-results.md), we refined each occupied edge on a panel into five alternatives. A plain edge must meet another plain edge. The donor of an ease or gather must meet a receiver of the same type. A selected bundle specifies a role at each of its endpoints, with the order of the operands independent of sewing flip. For each nonplain role we equate usage by panels and by bundles at each potential edge. Ordinary coverage then enforces agreement for plain edges. We retain the original geometry and connection options and learn joint role vectors locally. Amounts come from conditional training medians.
+
+All three new predictors had 3.10 million parameters. Enforcing the role equations removed endpoint conflicts on 208 of 500 development images with program supervision. Only four of 56 structural changes were necessary for feasibility. Graph agreement moved from 299 to 300, below the 319 of a capacity-matched structural predictor trained without role targets. Thus the losses relative to the latter already appeared with the extra labels before enforcing role agreement.
+
+We next fixed all 500 structures from the predictor trained without role targets and inferred compatible roles on those same structures. Program labels recovered the full set of named requests on 72 images, compared with 49 using labels inferred from training lengths (24 gains and one loss). The most frequent training request vector and a shift of the role features each recovered 65. Assignment failures remained in the denominator. Neither learned reader recovered any complete named program on the 42 novel graphs. This diagnostic uses target addresses for scoring and does not check geometric correspondence.

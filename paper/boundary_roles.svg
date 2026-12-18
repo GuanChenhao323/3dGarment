@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="646" viewBox="0 0 1050 646" role="img" aria-labelledby="title desc">
+<title id="title">Joint choice of panels and directed stitch instructions</title>
+<desc id="desc">Blind outcomes for six decoders, then changes when requiring agreement on both sides of every seam.</desc>
+<rect width="1050" height="646" fill="white"/><g font-family="Arial,sans-serif">
+<text x="25" y="34" font-size="24" fill="#153045" text-anchor="start" font-weight="700">What changes when both panels must agree with the stitch?</text>
+<text x="25" y="64" font-size="16" fill="#516777" text-anchor="start" font-weight="400">One image per design. Six decoders on 500 development designs. Each bar shows correct anonymous graphs.</text>
+<text x="25" y="103" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Decoder</text>
+<text x="515" y="103" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Graph / 500</text>
+<text x="658" y="103" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Order / 500</text>
+<text x="806" y="103" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Contour / 500</text>
+<text x="1006" y="103" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Novel graph / 42</text>
+<rect x="25" y="114" width="1000" height="1" fill="#CBD9DF"/>
+<text x="25" y="139" font-size="16" fill="#516777" text-anchor="start" font-weight="400">Joint</text>
+<rect x="188" y="126" width="265" height="15" fill="#E9F0F4"/>
+<rect x="188" y="126" width="167.48" height="15" fill="#516777"/>
+<text x="515" y="139" font-size="16" fill="#516777" text-anchor="end" font-weight="700">316</text>
+<text x="658" y="139" font-size="16" fill="#516777" text-anchor="end" font-weight="700">301</text>
+<text x="806" y="139" font-size="16" fill="#516777" text-anchor="end" font-weight="700">177</text>
+<text x="1006" y="139" font-size="16" fill="#516777" text-anchor="end" font-weight="700">6</text>
+<text x="25" y="172" font-size="16" fill="#516777" text-anchor="start" font-weight="400">Latent</text>
+<rect x="188" y="159" width="265" height="15" fill="#E9F0F4"/>
+<rect x="188" y="159" width="169.07" height="15" fill="#516777"/>
+<text x="515" y="172" font-size="16" fill="#516777" text-anchor="end" font-weight="700">319</text>
+<text x="658" y="172" font-size="16" fill="#516777" text-anchor="end" font-weight="700">304</text>
+<text x="806" y="172" font-size="16" fill="#516777" text-anchor="end" font-weight="700">179</text>
+<text x="1006" y="172" font-size="16" fill="#516777" text-anchor="end" font-weight="700">4</text>
+<text x="25" y="205" font-size="16" fill="#246298" text-anchor="start" font-weight="400">Measured loose</text>
+<rect x="188" y="192" width="265" height="15" fill="#E9F0F4"/>
+<rect x="188" y="192" width="162.18" height="15" fill="#246298"/>
+<text x="515" y="205" font-size="16" fill="#246298" text-anchor="end" font-weight="700">306</text>
+<text x="658" y="205" font-size="16" fill="#246298" text-anchor="end" font-weight="700">296</text>
+<text x="806" y="205" font-size="16" fill="#246298" text-anchor="end" font-weight="700">177</text>
+<text x="1006" y="205" font-size="16" fill="#246298" text-anchor="end" font-weight="700">5</text>
+<text x="25" y="238" font-size="16" fill="#246298" text-anchor="start" font-weight="700">Measured</text>
+<rect x="188" y="225" width="265" height="15" fill="#E9F0F4"/>
+<rect x="188" y="225" width="160.59" height="15" fill="#246298"/>
+<text x="515" y="238" font-size="16" fill="#246298" text-anchor="end" font-weight="700">303</text>
+<text x="658" y="238" font-size="16" fill="#246298" text-anchor="end" font-weight="700">295</text>
+<text x="806" y="238" font-size="16" fill="#246298" text-anchor="end" font-weight="700">174</text>
+<text x="1006" y="238" font-size="16" fill="#246298" text-anchor="end" font-weight="700">5</text>
+<text x="25" y="271" font-size="16" fill="#007B72" text-anchor="start" font-weight="400">Program loose</text>
+<rect x="188" y="258" width="265" height="15" fill="#E9F0F4"/>
+<rect x="188" y="258" width="158.47" height="15" fill="#007B72"/>
+<text x="515" y="271" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">299</text>
+<text x="658" y="271" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">293</text>
+<text x="806" y="271" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">178</text>
+<text x="1006" y="271" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">3</text>
+<text x="25" y="304" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">Program</text>
+<rect x="188" y="291" width="265" height="15" fill="#E9F0F4"/>
+<rect x="188" y="291" width="159.0" height="15" fill="#007B72"/>
+<text x="515" y="304" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">300</text>
+<text x="658" y="304" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">294</text>
+<text x="806" y="304" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">177</text>
+<text x="1006" y="304" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">3</text>
+<rect x="25" y="323" width="1000" height="1" fill="#CBD9DF"/>
+<text x="25" y="359" font-size="21" fill="#153045" text-anchor="start" font-weight="700">Enforcing role agreement on the same model</text>
+<text x="25" y="389" font-size="15" fill="#516777" text-anchor="start" font-weight="400">Loose keeps ordinary endpoint coverage. Conflicts count designs with any mismatch between a panel and a link.</text>
+<text x="25" y="430" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Training labels</text>
+<text x="273" y="430" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Conflicts</text>
+<text x="426" y="430" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Plan changed</text>
+<text x="564" y="430" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Forced</text>
+<text x="741" y="430" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Graphs + / −</text>
+<text x="988" y="430" font-size="16" fill="#153045" text-anchor="end" font-weight="700">Full requests + / −</text>
+<rect x="25" y="442" width="1000" height="1" fill="#CBD9DF"/>
+<text x="25" y="471" font-size="17" fill="#246298" text-anchor="start" font-weight="700">Measured</text>
+<text x="273" y="471" font-size="16" fill="#246298" text-anchor="end" font-weight="700">310</text>
+<text x="426" y="471" font-size="16" fill="#246298" text-anchor="end" font-weight="700">86</text>
+<text x="564" y="471" font-size="16" fill="#246298" text-anchor="end" font-weight="700">6</text>
+<text x="695" y="471" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">+2</text>
+<text x="710" y="471" font-size="16" fill="#516777" text-anchor="end" font-weight="400">/</text>
+<text x="741" y="471" font-size="16" fill="#AE411D" text-anchor="end" font-weight="700">−5</text>
+<text x="942" y="471" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">+1</text>
+<text x="957" y="471" font-size="16" fill="#516777" text-anchor="end" font-weight="400">/</text>
+<text x="988" y="471" font-size="16" fill="#AE411D" text-anchor="end" font-weight="700">−2</text>
+<text x="25" y="508" font-size="17" fill="#007B72" text-anchor="start" font-weight="700">Program</text>
+<text x="273" y="508" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">208</text>
+<text x="426" y="508" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">56</text>
+<text x="564" y="508" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">4</text>
+<text x="695" y="508" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">+3</text>
+<text x="710" y="508" font-size="16" fill="#516777" text-anchor="end" font-weight="400">/</text>
+<text x="741" y="508" font-size="16" fill="#AE411D" text-anchor="end" font-weight="700">−2</text>
+<text x="942" y="508" font-size="16" fill="#007B72" text-anchor="end" font-weight="700">+1</text>
+<text x="957" y="508" font-size="16" fill="#516777" text-anchor="end" font-weight="400">/</text>
+<text x="988" y="508" font-size="16" fill="#AE411D" text-anchor="end" font-weight="700">−1</text>
+<rect x="25" y="530" width="1000" height="1" fill="#CBD9DF"/>
+<text x="25" y="559" font-size="15" fill="#516777" text-anchor="start" font-weight="400">A plan changes if named panel masks or directed links change. Forced means no assignment of local roles could</text>
+<text x="25" y="584" font-size="15" fill="#516777" text-anchor="start" font-weight="400">preserve that plan. Order includes stitch flips. Contour adds free edges. Full requests require every named pair,</text>
+<text x="25" y="609" font-size="15" fill="#516777" text-anchor="start" font-weight="400">operation, direction and amount within the 3 mm test. These checks precede coordinate generation.</text>
+</g></svg>
