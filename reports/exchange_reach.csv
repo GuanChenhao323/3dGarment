@@ -1,0 +1,13 @@
+support,reason,missed,multiple,in_menu,oracle,known,proper,small_proper
+all,all,181,127,176,92,88,36,3
+all,panels,89,53,85,53,49,15,0
+all,stitches,82,65,81,36,36,19,1
+all,other,10,9,10,3,3,2,2
+unseen,all,80,63,75,37,33,18,1
+unseen,panels,46,36,42,22,18,10,0
+unseen,stitches,29,23,28,14,14,8,1
+unseen,other,5,4,5,1,1,0,0
+novel,all,38,31,36,16,14,8,0
+novel,panels,21,17,19,9,7,4,0
+novel,stitches,14,12,14,6,6,4,0
+novel,other,3,2,3,1,1,0,0
