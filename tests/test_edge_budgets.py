@@ -24,3 +24,25 @@ def test_singleton_and_extreme_inputs():
     assert np.isclose(estimate(m, np.array([1e10]))[0][0], 25)
     with pytest.raises(ValueError):
         estimate(m, np.array([1.0, 1.0]))
+
+
+def test_directed_residual_and_limit():
+    from rank_edge_budgets import penalty
+
+    assert penalty(200, 100, ["gather", 0, 2]) == 0
+    assert penalty(200, 100, ["gather", 1, 2]) == 1
+    assert penalty(110, 100, ["ease", 0, 0.12]) == 0
+    assert penalty(100, 110, ["ease", 0, 0.12]) == pytest.approx(0.7)
+    assert penalty(10, 13, 0) == 0
+    assert penalty(10, 23, 0) == 1
+    with pytest.raises(ValueError):
+        penalty(0, 10, 0)
+
+
+def test_centered_score_cancels_mask_mean_and_detects_shift():
+    from rank_edge_budgets import score
+
+    codes = {"procedure": [["gather", 0, 2]], "length": [0]}
+    r = score([("a", "b", 0)], {"a": [100, 100, 200], "b": [100, 100, 100]}, codes, 3)
+    assert r["equal"] == r["measured"] == r["declared"] == 3
+    assert r["shift"] == 2 and r["uncentered"] == 4 and r["length_only"] == 1
