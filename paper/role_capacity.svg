@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="612" viewBox="0 0 1100 612" role="img" aria-labelledby="title desc">
+<title id="title">Can the drawing carry the requested seam lengths?</title>
+<desc id="desc">The role reader is checked on generated drawings. A matrix separates full instruction agreement from feasibility of the reference lengths.</desc>
+<rect width="1100" height="612" fill="white"/><g font-family="Arial,sans-serif">
+<text x="27" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#153045">Can the drawing carry the requested seam lengths?</text>
+<text x="27" y="71" text-anchor="start" font-size="18" font-weight="400" fill="#516777">Program on 500 image-generated patterns. Each vertex can move up to 10 mm in L1 distance.</text>
+<rect x="25" y="93" width="1050" height="1" fill="#CFDAE1"/>
+<text x="27" y="128" text-anchor="start" font-size="20" font-weight="700" fill="#153045">Structure of the raw drawing</text>
+<text x="374" y="162" text-anchor="end" font-size="17" font-weight="700" fill="#516777">Designs</text>
+<text x="566" y="162" text-anchor="end" font-size="17" font-weight="700" fill="#516777">All seams matched</text>
+<text x="753" y="162" text-anchor="end" font-size="17" font-weight="700" fill="#516777">All instructions</text>
+<text x="920" y="162" text-anchor="end" font-size="17" font-weight="700" fill="#516777">Executed</text>
+<text x="1035" y="162" text-anchor="end" font-size="17" font-weight="700" fill="#516777">Joint</text>
+<text x="32" y="197" text-anchor="start" font-size="17" font-weight="400" fill="#153045">Different panel graph</text>
+<text x="374" y="197" text-anchor="end" font-size="18" font-weight="400" fill="#153045">181</text>
+<text x="566" y="197" text-anchor="end" font-size="18" font-weight="400" fill="#153045">0</text>
+<text x="753" y="197" text-anchor="end" font-size="18" font-weight="400" fill="#153045">0</text>
+<text x="920" y="197" text-anchor="end" font-size="18" font-weight="400" fill="#153045">0</text>
+<text x="1035" y="197" text-anchor="end" font-size="18" font-weight="700" fill="#007B72">0</text>
+<text x="32" y="231" text-anchor="start" font-size="17" font-weight="400" fill="#153045">Graph only</text>
+<text x="374" y="231" text-anchor="end" font-size="18" font-weight="400" fill="#153045">140</text>
+<text x="566" y="231" text-anchor="end" font-size="18" font-weight="400" fill="#153045">63</text>
+<text x="753" y="231" text-anchor="end" font-size="18" font-weight="400" fill="#153045">36</text>
+<text x="920" y="231" text-anchor="end" font-size="18" font-weight="400" fill="#153045">30</text>
+<text x="1035" y="231" text-anchor="end" font-size="18" font-weight="700" fill="#007B72">29</text>
+<text x="32" y="265" text-anchor="start" font-size="17" font-weight="400" fill="#153045">Exact signed contour</text>
+<text x="374" y="265" text-anchor="end" font-size="18" font-weight="400" fill="#153045">179</text>
+<text x="566" y="265" text-anchor="end" font-size="18" font-weight="400" fill="#153045">118</text>
+<text x="753" y="265" text-anchor="end" font-size="18" font-weight="400" fill="#153045">62</text>
+<text x="920" y="265" text-anchor="end" font-size="18" font-weight="400" fill="#153045">52</text>
+<text x="1035" y="265" text-anchor="end" font-size="18" font-weight="700" fill="#007B72">50</text>
+<rect x="25" y="276" width="1050" height="31" fill="#EEF4F7"/>
+<text x="32" y="299" text-anchor="start" font-size="17" font-weight="700" fill="#153045">All drawings</text>
+<text x="374" y="299" text-anchor="end" font-size="18" font-weight="700" fill="#153045">500</text>
+<text x="566" y="299" text-anchor="end" font-size="18" font-weight="700" fill="#153045">181</text>
+<text x="753" y="299" text-anchor="end" font-size="18" font-weight="700" fill="#153045">98</text>
+<text x="920" y="299" text-anchor="end" font-size="18" font-weight="700" fill="#153045">82</text>
+<text x="1035" y="299" text-anchor="end" font-size="18" font-weight="700" fill="#007B72">79</text>
+<text x="27" y="350" text-anchor="start" font-size="20" font-weight="700" fill="#153045">Inside the 181 complete matches</text>
+<text x="328" y="389" text-anchor="middle" font-size="16" font-weight="700" fill="#516777">Lengths feasible</text>
+<text x="495" y="389" text-anchor="middle" font-size="16" font-weight="700" fill="#516777">Infeasible</text>
+<text x="30" y="437" text-anchor="start" font-size="16" font-weight="400" fill="#153045">All instructions correct</text>
+<text x="30" y="501" text-anchor="start" font-size="16" font-weight="400" fill="#153045">One or more incorrect</text>
+<rect x="248" y="399" width="160" height="57" fill="#D6F3EB"/>
+<text x="328" y="437" text-anchor="middle" font-size="28" font-weight="700" fill="#007B72">82</text>
+<rect x="415" y="399" width="160" height="57" fill="#F9E8DD"/>
+<text x="495" y="437" text-anchor="middle" font-size="28" font-weight="700" fill="#AE411D">16</text>
+<rect x="248" y="463" width="160" height="57" fill="#DFECF9"/>
+<text x="328" y="501" text-anchor="middle" font-size="28" font-weight="700" fill="#246298">24</text>
+<rect x="415" y="463" width="160" height="57" fill="#EDF0F3"/>
+<text x="495" y="501" text-anchor="middle" font-size="28" font-weight="700" fill="#153045">59</text>
+<text x="620" y="390" text-anchor="start" font-size="19" font-weight="700" fill="#153045">What prevents a joint success?</text>
+<text x="656" y="426" text-anchor="end" font-size="21" font-weight="700" fill="#AE411D">75</text>
+<text x="672" y="426" text-anchor="start" font-size="17" font-weight="400" fill="#153045">Reference lengths exceed the model limits</text>
+<text x="656" y="457" text-anchor="end" font-size="21" font-weight="700" fill="#246298">24</text>
+<text x="672" y="457" text-anchor="start" font-size="17" font-weight="400" fill="#153045">Feasible lengths, incorrect instructions</text>
+<text x="656" y="488" text-anchor="end" font-size="21" font-weight="700" fill="#516777">3</text>
+<text x="672" y="488" text-anchor="start" font-size="17" font-weight="400" fill="#153045">Both feasible, fail other checks</text>
+<text x="656" y="519" text-anchor="end" font-size="21" font-weight="700" fill="#007B72">79</text>
+<text x="672" y="519" text-anchor="start" font-size="17" font-weight="400" fill="#153045">Joint successes</text>
+<rect x="25" y="545" width="1050" height="1" fill="#CFDAE1"/>
+<text x="27" y="572" text-anchor="start" font-size="16" font-weight="400" fill="#516777">Feasibility uses the transferred reference, fixed sewn directions and curve support. It omits cutting and rematching.</text>
+<text x="27" y="596" text-anchor="start" font-size="16" font-weight="400" fill="#516777">The 16 correct instruction sets outside the feasible region are included in the 75 blocked designs.</text>
+</g></svg>

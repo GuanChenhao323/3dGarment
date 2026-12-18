@@ -24,6 +24,8 @@ We study whether a generator can keep the freedom to draw individual panel conto
 
 ## Relation to existing sewing models
 
+[Lin et al., Refashion](https://arxiv.org/html/2510.11941v1) encode flat and 2:1 gathered joins in a modular garment editor. A gather can force a change on the opposite edge of a panel, and their editor propagates or rejects incompatible edits. This precedent separates two questions. How can a system enforce a specified join across panels? Can an image-conditioned generator also infer the join, its direction and its amount for edges it draws itself? We study the latter question on free contours, with a measured-label model and a training lookup to isolate what the learned instruction contributes.
+
 [Suzuki et al., §6](https://arxiv.org/html/2612.24894v1#S6) generate pattern pieces from a garment image and a part caption. They report manual alignment during sewing even after adjusting panel heights. Curved seam lengths can still disagree. This motivates checking the actual paired curves and retaining measurements at each stage of construction. We additionally distinguish a plain join from a permitted or required difference in length.
 
 [PatternGSL](https://arxiv.org/html/2606.24564v1) represents panels, parametrized curves and stitch correspondences, and evaluates simulator readiness before and after deterministic validation. [SewFusion](https://arxiv.org/html/2609.23548v1) separates generation of discrete topology from estimation of continuous panel geometry. We study a further distinction within each generated stitch. Even with its endpoints and edge lengths fixed, the observed lengths need not identify the amount of fabric the designer intended to gather. We therefore compare matching the target structure, satisfying the predicted instructions and satisfying independently specified requests separately.
@@ -2100,3 +2102,14 @@ We [counted panels and three types of stitches in each of eight regions](../docs
 We next constrained the same optimizer using reference answers. On the 42 images with graphs absent from training, the image predictor recovered six graphs. Supplying all eight regional panel counts raised this to ten. Providing the 24 stitch counts instead gave 32. Using all 32 counts gave 34 correct graphs but only nine exact signed contours. The two types of information differ in dimension. These results describe privileged interventions before drawing and executing seam instructions. They do not measure a gain in blind generation.
 
 Across all 500 images, 20 graphs remained incorrect even with every reference count supplied. In 18 of these cases the model could assemble the named reference plan and assigned a strictly better score to the incorrect plan. Accurate regional totals can coexist with incorrect partners. They also say little about which panel should supply excess length or how much to add.
+
+
+### When does correct instruction recovery suffice?
+
+![Independent reference feasibility and instruction agreement on common drawings](role_capacity.svg)
+
+We [crossed the recovered instructions with a geometric feasibility test](../docs/role-capacity-results.md) on the 181 drawings that matched every target stitch before projection. We minimized the largest vertex displacement under all transferred reference declarations. The linear program holds sewn chord directions and curve shape ratios fixed. Free straight edges can turn. We reconstructed each solution to check the actual length residuals. This analysis uses target declarations only after freezing the predicted drawings.
+
+Seventy-five of the 181 drawings required more than 10 mm, including 16 of the 98 with every instruction correct. Of the 106 remaining drawings, 24 missed at least one instruction. All 82 remaining cases admitted a common solution to both sets of instructions. The original projection met the predicted requests on all 82. Two failed cutting and one lost correspondence on three stitches, leaving 79 joint successes. At these addresses the fixed projection family has little room to improve without changing either the drawing or the instructions.
+
+Of the 79 joint successes, 50 had the exact signed cyclic contour and 29 had a matching panel multigraph with different contour structure. In the second group, 28 retained sewn boundary order and flips. The gains over the measured-label control split evenly across these two groups, 15 in each. The gains over the training mode were two in each. No design with a training-unseen panel multigraph reached the complete correspondence required for this analysis.
