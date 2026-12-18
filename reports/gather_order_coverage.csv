@@ -1,0 +1,5 @@
+support,n,complete,rejected,targets,nonmodal,matched,gather,other,directed,oriented_other,prior_full,any_full,perfect_numbers_full,events
+all,500,126,32,2592,2463,7632,786,675,563,454,69,69,87,426
+nonmodal,303,37,19,2522,2463,5025,721,675,498,454,3,3,21,426
+complete_other,37,37,0,178,167,594,178,167,133,123,3,3,21,123
+novel,42,0,3,518,508,776,95,89,54,49,0,0,0,48
