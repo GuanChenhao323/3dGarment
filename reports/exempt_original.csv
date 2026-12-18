@@ -1,0 +1,17 @@
+support,method,n,t2,verified,static,moved,repair,harm,static_verified
+stationary,equal,16,0,0,0,16,0,34,0
+stationary,procedure,16,15,15,15,1,0,3,15
+stationary,emitted,16,16,15,16,0,0,0,15
+stationary,ratio,16,13,12,12,4,0,6,12
+stationary,lookup_mask,16,16,15,16,0,0,0,15
+stationary,mask,16,16,15,16,0,0,0,15
+stationary,add_ease,16,16,15,16,0,0,0,15
+stationary,add_gather,16,16,15,16,0,0,0,15
+active,equal,6,0,0,1,5,6,8,0
+active,procedure,6,2,0,0,6,2,6,0
+active,emitted,6,6,4,0,6,10,0,0
+active,ratio,6,0,0,2,4,2,6,0
+active,lookup_mask,6,2,0,4,2,2,0,0
+active,mask,6,2,0,4,2,2,0,0
+active,add_ease,6,5,3,1,5,8,0,0
+active,add_gather,6,3,1,3,3,4,0,0
