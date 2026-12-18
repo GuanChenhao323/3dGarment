@@ -1,0 +1,16 @@
+group,region,designs,blocked,seams,retained,crossing,inside,retained_only,crossing_only,inside_only
+complete,local,42,32,85,12,18,13,5,7,9
+complete,incoming,42,16,41,12,8,0,8,4,0
+complete,neighbors,42,12,26,9,5,0,7,3,0
+complete,all,42,5,8,1,5,0,0,4,0
+complete,formed,42,33,101,12,21,17,5,5,7
+lost,local,12,9,13,0,3,6,0,3,6
+lost,incoming,12,3,3,0,3,0,0,3,0
+lost,neighbors,12,3,3,0,3,0,0,3,0
+lost,all,12,3,3,0,3,0,0,3,0
+lost,formed,12,10,19,0,6,7,0,3,4
+gain,local,15,12,37,8,6,1,5,3,1
+gain,incoming,15,9,24,8,3,0,6,1,0
+gain,neighbors,15,6,15,6,1,0,5,0,0
+gain,all,15,1,1,0,1,0,0,1,0
+gain,formed,15,12,34,8,6,2,5,2,1
