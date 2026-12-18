@@ -1,0 +1,9 @@
+method,n,rejected,complete,type,donor,amount,hit,gain_either,loss_either,gain_rotated,loss_rotated
+procedure,500,32,126,39,4,19,64,0,7,0,9
+emitted,500,32,126,24,6,29,67,0,4,0,6
+either,500,32,126,21,7,27,71,0,0,0,2
+numbers,500,32,126,21,7,25,73,2,0,2,2
+measured_plus,500,32,126,16,7,28,75,4,0,3,1
+both,500,32,126,16,7,27,76,5,0,4,1
+aligned,500,32,126,16,7,27,76,5,0,4,1
+rotated,500,32,126,19,7,27,73,2,0,0,0
