@@ -1,0 +1,17 @@
+arm,stage,control,baseline,lower_ppm,verified,joint,other_verified,other_joint,preserve,novel,pass
+G,cone10,G,local10,0,2,2,0,0,1,0,0
+P,cone10,P,local10,0,0,0,0,0,1,0,0
+E,cone10,E,local10,0,0,0,0,0,1,0,0
+native,cone10,native,local10,0,0,0,0,0,1,0,0
+lookup,cone10,lookup,local10,-6000,-1,-1,0,0,1,0,0
+E,cone10,G,cone10,-25642,-2,-1,0,1,0,0,0
+E,cone10,P,cone10,-4229,3,6,0,1,0,0,0
+native,cone10,lookup,cone10,-4107,2,2,0,0,1,0,0
+G,cone20,G,local20,0,0,0,0,0,1,0,0
+P,cone20,P,local20,0,1,0,0,0,1,0,0
+E,cone20,E,local20,0,0,0,0,0,1,0,0
+native,cone20,native,local20,0,0,0,0,0,1,0,0
+lookup,cone20,lookup,local20,-6000,-1,-1,0,0,1,0,0
+E,cone20,G,cone20,-25642,-2,-1,0,1,0,0,0
+E,cone20,P,cone20,-7030,2,6,0,1,0,0,0
+native,cone20,lookup,cone20,-4107,2,2,0,0,1,0,0

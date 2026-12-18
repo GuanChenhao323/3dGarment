@@ -1,0 +1,7 @@
+arm,stage,n,incomplete,type,side,amount,exact,verified,joint,t2,lost_map,residual_fail
+G,cone10,14,11,1,0,0,2,2,2,4,0,1
+G,cone20,45,42,2,0,1,0,0,0,2,1,3
+P,cone10,22,18,3,0,1,0,0,0,5,0,3
+P,cone20,41,33,5,0,2,1,1,0,4,2,6
+E,cone10,29,22,2,1,3,1,0,0,3,1,6
+E,cone20,44,38,4,0,1,1,0,0,5,1,4

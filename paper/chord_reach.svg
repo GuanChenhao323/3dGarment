@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="title desc">
+<title id="title">What limits the recovery of nonmodal gathers?</title>
+<desc id="desc">A correspondence ceiling on development designs, union of successes with correct requests, actual Program results and interventions on complete Program drawings.</desc>
+<rect width="1100" height="820" fill="white"/><g font-family="Arial, sans-serif">
+<text x="24" y="40" fill="#153045" font-size="28" font-weight="700" text-anchor="start">Which gather errors can a solver repair?</text>
+<text x="24" y="74" fill="#516777" font-size="18" font-weight="400" text-anchor="start">303 development images with at least one reference gather ratio other than 1.1</text>
+<line x1="25" y1="114" x2="205.1980198019802" y2="114" stroke="#246298" stroke-width="36"/>
+<line x1="205.1980198019802" y1="114" x2="1075" y2="114" stroke="#DDE7EE" stroke-width="36"/>
+<text x="37" y="120" fill="white" font-size="17" font-weight="700" text-anchor="start">52 complete</text>
+<text x="222.1980198019802" y="120" fill="#153045" font-size="17" font-weight="700" text-anchor="start">251 images with no complete match from either generator</text>
+<text x="24" y="164" fill="#246298" font-size="19" font-weight="700" text-anchor="start">A    Correct instructions on every matched seam</text>
+<text x="24" y="192" fill="#516777" font-size="16" font-weight="400" text-anchor="start">Among the 52 images, count a success if either drawing passes. Only this diagnostic uses the reference to choose.</text>
+<text x="25" y="229" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Original, 10 mm</text>
+<line x1="201" y1="224" x2="959" y2="224" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="201" y1="224" x2="477.96153846153845" y2="224" stroke="#516777" stroke-width="14"/>
+<text x="1066" y="230" fill="#153045" font-size="17" font-weight="700" text-anchor="end">19 / 52</text>
+<text x="25" y="260" fill="#153045" font-size="16" font-weight="400" text-anchor="start">New, 10 mm</text>
+<line x1="201" y1="255" x2="959" y2="255" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="201" y1="255" x2="536.2692307692307" y2="255" stroke="#246298" stroke-width="14"/>
+<text x="1066" y="261" fill="#153045" font-size="17" font-weight="700" text-anchor="end">23 / 52</text>
+<text x="25" y="291" fill="#153045" font-size="16" font-weight="400" text-anchor="start">New, 20 mm</text>
+<line x1="201" y1="286" x2="959" y2="286" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="201" y1="286" x2="754.9230769230769" y2="286" stroke="#246298" stroke-width="14"/>
+<text x="1066" y="292" fill="#153045" font-size="17" font-weight="700" text-anchor="end">38 / 52</text>
+<text x="25" y="322" fill="#153045" font-size="16" font-weight="400" text-anchor="start">New, 40 mm</text>
+<line x1="201" y1="317" x2="959" y2="317" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="201" y1="317" x2="813.2307692307693" y2="317" stroke="#246298" stroke-width="14"/>
+<text x="1066" y="323" fill="#153045" font-size="17" font-weight="700" text-anchor="end">42 / 52</text>
+<text x="25" y="353" fill="#153045" font-size="16" font-weight="400" text-anchor="start">New, 80 mm</text>
+<line x1="201" y1="348" x2="959" y2="348" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="201" y1="348" x2="842.3846153846154" y2="348" stroke="#246298" stroke-width="14"/>
+<text x="1066" y="354" fill="#153045" font-size="17" font-weight="700" text-anchor="end">44 / 52</text>
+<line x1="25" y1="375" x2="1075" y2="375" stroke="#C0D2DF" stroke-width="2"/>
+<text x="24" y="408" fill="#007B72" font-size="19" font-weight="700" text-anchor="start">B    Program executing its own instructions</text>
+<text x="24" y="435" fill="#516777" font-size="16" font-weight="400" text-anchor="start">All 303 attempts count. Self-check requires a valid cut and satisfaction of the proposed operations.</text>
+<text x="25" y="468" fill="#516777" font-size="16" font-weight="700" text-anchor="start">Solver</text>
+<text x="385" y="468" fill="#516777" font-size="16" font-weight="700" text-anchor="end">Self-check</text>
+<text x="570" y="468" fill="#516777" font-size="16" font-weight="700" text-anchor="end">T2</text>
+<text x="744" y="468" fill="#516777" font-size="16" font-weight="700" text-anchor="end">Complete</text>
+<text x="890" y="468" fill="#516777" font-size="16" font-weight="700" text-anchor="end">Verified</text>
+<text x="1065" y="468" fill="#516777" font-size="16" font-weight="700" text-anchor="end">Joint</text>
+<text x="25" y="498" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Local, 10 mm</text>
+<text x="385" y="498" fill="#007B72" font-size="17" font-weight="700" text-anchor="end">40</text>
+<text x="570" y="498" fill="#153045" font-size="17" font-weight="400" text-anchor="end">6</text>
+<text x="744" y="498" fill="#153045" font-size="17" font-weight="400" text-anchor="end">37</text>
+<text x="890" y="498" fill="#AE411D" font-size="17" font-weight="700" text-anchor="end">1</text>
+<text x="1065" y="498" fill="#153045" font-size="17" font-weight="400" text-anchor="end">1</text>
+<text x="25" y="525" fill="#153045" font-size="16" font-weight="400" text-anchor="start">With chords, 10 mm</text>
+<text x="385" y="525" fill="#007B72" font-size="17" font-weight="700" text-anchor="end">61</text>
+<text x="570" y="525" fill="#153045" font-size="17" font-weight="400" text-anchor="end">6</text>
+<text x="744" y="525" fill="#153045" font-size="17" font-weight="400" text-anchor="end">37</text>
+<text x="890" y="525" fill="#AE411D" font-size="17" font-weight="700" text-anchor="end">1</text>
+<text x="1065" y="525" fill="#153045" font-size="17" font-weight="400" text-anchor="end">1</text>
+<text x="25" y="552" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Local, 20 mm</text>
+<text x="385" y="552" fill="#007B72" font-size="17" font-weight="700" text-anchor="end">67</text>
+<text x="570" y="552" fill="#153045" font-size="17" font-weight="400" text-anchor="end">6</text>
+<text x="744" y="552" fill="#153045" font-size="17" font-weight="400" text-anchor="end">37</text>
+<text x="890" y="552" fill="#AE411D" font-size="17" font-weight="700" text-anchor="end">1</text>
+<text x="1065" y="552" fill="#153045" font-size="17" font-weight="400" text-anchor="end">1</text>
+<text x="25" y="579" fill="#153045" font-size="16" font-weight="400" text-anchor="start">With chords, 20 mm</text>
+<text x="385" y="579" fill="#007B72" font-size="17" font-weight="700" text-anchor="end">102</text>
+<text x="570" y="579" fill="#153045" font-size="17" font-weight="400" text-anchor="end">9</text>
+<text x="744" y="579" fill="#153045" font-size="17" font-weight="400" text-anchor="end">37</text>
+<text x="890" y="579" fill="#AE411D" font-size="17" font-weight="700" text-anchor="end">1</text>
+<text x="1065" y="579" fill="#153045" font-size="17" font-weight="400" text-anchor="end">1</text>
+<line x1="25" y1="602" x2="1075" y2="602" stroke="#C0D2DF" stroke-width="2"/>
+<text x="24" y="635" fill="#246298" font-size="19" font-weight="700" text-anchor="start">C    Correcting selected instructions before the chord solve</text>
+<text x="24" y="663" fill="#516777" font-size="16" font-weight="400" text-anchor="start">Reference interventions on 37 complete Program drawings at 20 mm. No local fallback.</text>
+<text x="26" y="700" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Predicted</text>
+<line x1="26" y1="723" x2="192" y2="723" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="26" y1="723" x2="30.486486486486488" y2="723" stroke="#246298" stroke-width="14"/>
+<text x="264" y="729" fill="#153045" font-size="16" font-weight="700" text-anchor="end">1 / 37</text>
+<text x="293" y="700" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Correct roles</text>
+<line x1="293" y1="723" x2="459" y2="723" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="293" y1="723" x2="333.3783783783784" y2="723" stroke="#246298" stroke-width="14"/>
+<text x="531" y="729" fill="#153045" font-size="16" font-weight="700" text-anchor="end">9 / 37</text>
+<text x="560" y="700" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Correct values</text>
+<line x1="560" y1="723" x2="726" y2="723" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="560" y1="723" x2="636.2702702702703" y2="723" stroke="#246298" stroke-width="14"/>
+<text x="798" y="729" fill="#153045" font-size="16" font-weight="700" text-anchor="end">17 / 37</text>
+<text x="827" y="700" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Correct all</text>
+<line x1="827" y1="723" x2="993" y2="723" stroke="#E5EDF2" stroke-width="14"/>
+<line x1="827" y1="723" x2="943.6486486486486" y2="723" stroke="#246298" stroke-width="14"/>
+<text x="1065" y="729" fill="#153045" font-size="16" font-weight="700" text-anchor="end">26 / 37</text>
+<text x="25" y="769" fill="#516777" font-size="16" font-weight="400" text-anchor="start">Roles correct wrong types and donor sides. Values correct amounts only where the type already agrees.</text>
+<text x="25" y="796" fill="#516777" font-size="16" font-weight="400" text-anchor="start">Verification checks the reference requests and a stable match after redrawing. Joint also requires full instruction recovery.</text>
+</g></svg>
