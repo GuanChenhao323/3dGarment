@@ -1,0 +1,10 @@
+support,method,n,valid,panels,stitches,both,incidence,oriented,exact,changed,fewer,extra,outside
+all,joint,500,500,409,327,325,316,301,177,0,108,65,52
+all,local,500,500,410,331,331,319,312,189,188,112,57,56
+all,cache,500,500,407,330,330,322,309,195,210,109,61,64
+unseen,joint,111,111,73,43,41,37,29,6,0,44,24,38
+unseen,local,111,111,69,35,35,32,28,8,77,52,24,37
+unseen,cache,111,111,68,33,33,29,24,7,74,56,22,42
+novel,joint,42,42,23,10,8,6,4,4,0,19,13,22
+novel,local,42,42,22,5,5,4,4,4,27,25,12,21
+novel,cache,42,42,23,9,9,7,6,3,24,21,12,20

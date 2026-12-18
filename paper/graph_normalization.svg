@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="596" viewBox="0 0 1060 596" role="img" aria-labelledby="title desc">
+<title id="title">Does complete graph supervision transfer?</title>
+<desc id="desc">Cache gains exact contours overall, but loses stitch counts on unfamiliar contours. Points show paired differences, with uncertainty by target contour group.</desc>
+<rect width="1060" height="596" fill="white"/><g font-family="Arial,sans-serif">
+<text x="24" y="36" font-size="24" fill="#153045" font-weight="700" text-anchor="start">Does training on complete graphs help unfamiliar designs?</text>
+<text x="24" y="66" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Cache minus Joint on the same images. Points show percentage point changes with 95% intervals by contour group.</text>
+<path d="M312 116 V513" stroke="#DDE7EC" stroke-width="1.4"/>
+<text x="312" y="105" font-size="15" fill="#516777" font-weight="400" text-anchor="middle">-20</text>
+<path d="M432 116 V513" stroke="#DDE7EC" stroke-width="1.4"/>
+<text x="432" y="105" font-size="15" fill="#516777" font-weight="400" text-anchor="middle">-10</text>
+<path d="M552 116 V513" stroke="#516777" stroke-width="1.4"/>
+<text x="552" y="105" font-size="15" fill="#516777" font-weight="400" text-anchor="middle">0</text>
+<path d="M672 116 V513" stroke="#DDE7EC" stroke-width="1.4"/>
+<text x="672" y="105" font-size="15" fill="#516777" font-weight="400" text-anchor="middle">10</text>
+<path d="M792 116 V513" stroke="#DDE7EC" stroke-width="1.4"/>
+<text x="792" y="105" font-size="15" fill="#516777" font-weight="400" text-anchor="middle">20</text>
+<text x="903" y="105" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Gain / loss</text>
+<text x="1028" y="105" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Difference</text>
+<text x="24" y="137" font-size="17" fill="#153045" font-weight="700" text-anchor="start">All designs  ·  500</text>
+<text x="40" y="166" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Panel multigraph</text>
+<path d="M532.11 161 H599.5992" stroke="#516777" stroke-width="3"/><circle cx="566.4" cy="161" r="6" fill="#516777" stroke="white" stroke-width="1"/>
+<text x="903" y="166" font-size="16" fill="#516777" font-weight="400" text-anchor="end">29 / 23</text>
+<text x="1028" y="166" font-size="16" fill="#516777" font-weight="700" text-anchor="end">+1.2 pp</text>
+<text x="40" y="195" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Stitch count</text>
+<path d="M523.6128 190 H593.634" stroke="#516777" stroke-width="3"/><circle cx="559.2" cy="190" r="6" fill="#516777" stroke="white" stroke-width="1"/>
+<text x="903" y="195" font-size="16" fill="#516777" font-weight="400" text-anchor="end">29 / 26</text>
+<text x="1028" y="195" font-size="16" fill="#516777" font-weight="700" text-anchor="end">+0.6 pp</text>
+<text x="40" y="224" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Signed contour</text>
+<path d="M565.9764 219 H624.8063999999999" stroke="#007B72" stroke-width="3"/><circle cx="595.2" cy="219" r="6" fill="#007B72" stroke="white" stroke-width="1"/>
+<text x="903" y="224" font-size="16" fill="#516777" font-weight="400" text-anchor="end">32 / 14</text>
+<text x="1028" y="224" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">+3.6 pp</text>
+<text x="24" y="271" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Unseen contours  ·  111</text>
+<text x="40" y="300" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Panel multigraph</text>
+<path d="M368.2164 295 H562.8108" stroke="#516777" stroke-width="3"/><circle cx="465.5136" cy="295" r="6" fill="#516777" stroke="white" stroke-width="1"/>
+<text x="903" y="300" font-size="16" fill="#516777" font-weight="400" text-anchor="end">6 / 14</text>
+<text x="1028" y="300" font-size="16" fill="#516777" font-weight="700" text-anchor="end">-7.2 pp</text>
+<text x="40" y="329" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Stitch count</text>
+<path d="M346.59479999999996 324 H541.1892" stroke="#AE411D" stroke-width="3"/><circle cx="443.892" cy="324" r="6" fill="#AE411D" stroke="white" stroke-width="1"/>
+<text x="903" y="329" font-size="16" fill="#516777" font-weight="400" text-anchor="end">6 / 16</text>
+<text x="1028" y="329" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">-9.0 pp</text>
+<text x="40" y="358" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Signed contour</text>
+<path d="M519.5676 353 H606.054" stroke="#516777" stroke-width="3"/><circle cx="562.8108" cy="353" r="6" fill="#516777" stroke="white" stroke-width="1"/>
+<text x="903" y="358" font-size="16" fill="#516777" font-weight="400" text-anchor="end">3 / 2</text>
+<text x="1028" y="358" font-size="16" fill="#516777" font-weight="700" text-anchor="end">+0.9 pp</text>
+<text x="24" y="405" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Unseen graphs  ·  42</text>
+<text x="40" y="434" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Panel multigraph</text>
+<path d="M466.28520000000003 429 H694.8576" stroke="#516777" stroke-width="3"/><circle cx="580.572" cy="429" r="6" fill="#516777" stroke="white" stroke-width="1"/>
+<text x="903" y="434" font-size="16" fill="#516777" font-weight="400" text-anchor="end">3 / 2</text>
+<text x="1028" y="434" font-size="16" fill="#516777" font-weight="700" text-anchor="end">+2.4 pp</text>
+<text x="40" y="463" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Stitch count</text>
+<path d="M380.5716 458 H666.2855999999999" stroke="#516777" stroke-width="3"/><circle cx="523.428" cy="458" r="6" fill="#516777" stroke="white" stroke-width="1"/>
+<text x="903" y="463" font-size="16" fill="#516777" font-weight="400" text-anchor="end">3 / 4</text>
+<text x="1028" y="463" font-size="16" fill="#516777" font-weight="700" text-anchor="end">-2.4 pp</text>
+<text x="40" y="492" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Signed contour</text>
+<path d="M466.28520000000003 487 H552.0" stroke="#516777" stroke-width="3"/><circle cx="523.428" cy="487" r="6" fill="#516777" stroke="white" stroke-width="1"/>
+<text x="903" y="492" font-size="16" fill="#516777" font-weight="400" text-anchor="end">0 / 1</text>
+<text x="1028" y="492" font-size="16" fill="#516777" font-weight="700" text-anchor="end">-2.4 pp</text>
+<text x="24" y="551" font-size="15" fill="#516777" font-weight="400" text-anchor="start">The 42 unseen graphs are included in the 111 unseen contours. Gray intervals include zero.</text>
+<text x="24" y="575" font-size="15" fill="#516777" font-weight="400" text-anchor="start">A signed contour records discrete boundary order and sewing orientation. It does not measure coordinates.</text>
+</g></svg>
