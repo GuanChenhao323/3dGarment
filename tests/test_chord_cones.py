@@ -60,3 +60,42 @@ def test_closed_panel_shared_vertices():
             assert np.array_equal(e.start, panel.vertices[i])
             assert np.array_equal(e.end, panel.vertices[j])
     assert solve(q, ops)[1] == "raw"
+
+
+def test_distinct_design_denominator_and_fallback():
+    from audit_gather_chords import union
+
+    def candidate(old, passed, distance):
+        return {
+            "complete": 1,
+            "predicted": 0,
+            "excluded": 1 - old,
+            "old": {"verified": old},
+            "blocks": {"10": [], "40": []},
+            "new": {"verified": passed},
+            "motion": distance,
+        }
+
+    a = candidate(1, 1, 5)
+    b = candidate(0, 1, 15)
+    c = candidate(1, 0, 5)
+    m = {"complete": 0}
+    cases = [
+        {"arms": {"geometry": u, "program": v}}
+        for u, v in ((a, a), (c, a), (b, b), (c, m), (m, m))
+    ]
+    low = union(cases, 10)
+    high = union(cases, 40)
+    assert low["n"] == 5 and low["any_complete"] == 4 and low["both_complete"] == 3
+    assert low["old"] == 3 and low["verified"] == 2 and low["loss"] == 1
+    assert high["gain"] == 1 and high["loss"] == 1 and high["verified"] == 3
+
+
+def test_triangle_inequality_relaxation_contains_changing_directions():
+    from solve_chord_cones import intervals, scaffold
+
+    p = pattern(200, 100)
+    op = ["gather", ["a", 0], ["b", 0], 2.5]
+    assert intervals(scaffold(p)[1], [op], 1)
+    assert not intervals(scaffold(p)[1], [op], 10)
+    assert solve(p, [op], 10)[0] is not None
