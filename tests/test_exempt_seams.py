@@ -25,3 +25,22 @@ def test_threshold_is_symmetric():
     assert close(1, 1.099999)
     with pytest.raises(ValueError):
         close(float("nan"), 1)
+
+
+@pytest.mark.parametrize("baseline", [0, 1])
+@pytest.mark.parametrize(
+    "e,g,name", [(0, 0, "joint"), (1, 0, "ease"), (0, 1, "gather"), (1, 1, "either")]
+)
+def test_adding_a_family_is_relative_to_mask(baseline, e, g, name):
+    from grade_exempt_seams import explain
+
+    r = {
+        "mask": baseline,
+        "add_gather": g ^ baseline,
+        "add_ease": e ^ baseline,
+        "emitted": 1 - baseline,
+    }
+    assert explain({k: {"t2": x} for k, x in r.items()}, "t2") == (
+        "loss" if baseline else "gain",
+        name,
+    )
