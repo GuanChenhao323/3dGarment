@@ -1,0 +1,7 @@
+method,event,n,panel,edge,limited,tied,verified,cut,verified_residual,complete_clean,incomplete_clean,bad_complete,bad_incomplete,only_complete,only_incomplete
+aligned,gain,6,5,0,0,1,1,0,0,1,1,35,33,2,0
+aligned,loss,4,4,0,0,0,3,0,0,3,3,18,18,0,0
+shift,gain,3,1,1,0,1,0,0,0,0,0,17,17,0,0
+shift,loss,5,4,0,1,0,3,1,0,4,4,18,18,0,0
+scale,gain,5,4,0,0,1,2,0,0,2,2,13,13,0,0
+scale,loss,2,2,0,0,0,1,0,0,1,1,18,18,0,0

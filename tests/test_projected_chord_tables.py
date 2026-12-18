@@ -134,3 +134,20 @@ def test_published_transitions():
                 == 2000 * (a[key] - b[key])
                 == 2000 * (r["higher"] - r["lower"])
             )
+
+    address = data("projected_chord_addresses")
+    assert len(address) == 6
+    for z in address:
+        m = z["method"]
+        event = z["event"]
+        assert sum(z[k] for k in ("panel", "edge", "limited", "tied")) == z["n"]
+        assert z["n"] == sum(
+            tr[m, "all", t]["complete_" + event]
+            for t in ("gain", "loss", "stay", "miss")
+        )
+        assert z["verified"] == tr[m, "all", event]["n"]
+        assert z["verified_residual"] <= z["verified"] <= z["complete_clean"]
+        assert (
+            z["bad_complete"] - z["bad_incomplete"]
+            == z["only_complete"] - z["only_incomplete"]
+        )
