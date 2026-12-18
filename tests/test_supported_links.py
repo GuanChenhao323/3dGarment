@@ -27,3 +27,30 @@ def test_proposal_must_be_exactly_reproduced():
     with pytest.raises(ValueError):
         trim(g, [True], [])
     assert "relations" not in trim(g, [True], [[["b", 2], ["a", 1]]])[0]
+
+
+def test_unmatched_t2_gain_is_not_verification():
+    from grade_supported_links import switches
+
+    old = {"t2": 0, "verified": 0, "joint": 0, "complete": 0}
+    x = switches(old, dict(old, t2=1))
+    assert (
+        x["gain_incomplete"] == 1 and not x["gain_complete"] and not x["verified_gain"]
+    )
+    y = switches(old, dict(old, t2=1, verified=1, joint=0, complete=1))
+    assert (
+        y["new_match_verified"] == y["verified_gain"] == 1
+        and not y["verified_gain_joint"]
+    )
+    z = switches(dict(old, t2=1), dict(old, t2=1, complete=1, verified=1, joint=1))
+    assert z["verified_gain_joint"] and not z["t2_gain"]
+
+
+def test_equal_paired_endpoints():
+    from grade_supported_links import FIELDS, compare
+
+    a = dict.fromkeys(FIELDS, 0)
+    b = [(a, a)] * 8
+    assert all(
+        v["lo_ppm"] == v["hi_ppm"] == v["mean_ppm"] == 0 for v in compare(b, "a", "b")
+    )
