@@ -37,3 +37,20 @@ def test_cartesian_cache_matches_local_including_gradient():
     a, b = [c.losses(z, y, torch.arange(4), k)[1] for k in ("local", "cache")]
     torch.testing.assert_close(a, b)
     torch.testing.assert_close(*[torch.autograd.grad(q, z)[0] for q in (a, b)])
+
+
+def test_decision_boundaries():
+    from grade_graph_normalization import decisions
+
+    z = {
+        (tag, k): {"incidence": v, "exact": 10}
+        for tag, vs in (("all", (100, 102, 107)), ("novel", (1, 3, 6)))
+        for k, v in zip(("joint", "local", "cache"), vs, strict=True)
+    }
+    cache, local = decisions(z)
+    assert cache["full"] == cache["novel"] == 1 and not local["draw"]
+    z["all", "cache"]["exact"] = 9
+    z["novel", "cache"]["incidence"] = 5
+    assert not decisions(z)[0]["draw"]
+    z["all", "local"]["incidence"] = 108
+    assert decisions(z)[1]["full"] == 1
