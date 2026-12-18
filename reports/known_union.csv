@@ -1,0 +1,10 @@
+support,n,original,one,one_gain,panel_gain,seam_gain,missing_gain,known,known_gain,all_only,single_only,attempts,errors
+all,500,316,446,130,39,130,62,16,7,35,1,1138,0
+familiar,389,279,372,93,30,93,41,8,4,12,0,642,0
+boundary,69,31,51,20,6,20,10,5,3,12,1,246,0
+novel,42,6,23,17,3,17,11,3,0,11,0,250,0
+all_text,337,222,307,85,23,85,36,9,3,19,1,702,0
+familiar_text,271,199,262,63,17,63,25,5,2,7,0,413,0
+boundary_text,43,21,33,12,4,12,4,2,1,6,1,142,0
+novel_text,23,2,12,10,2,10,7,2,0,6,0,147,0
+miss,18,0,7,7,1,7,7,2,0,6,0,135,0
