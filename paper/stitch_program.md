@@ -1907,3 +1907,13 @@ The [matched comparison](../docs/paired-strict-results.md) applied the same dire
 Requiring a complete initial assignment gave 85 T2 passes per arm at 40 mm. On the same 113 designs with complete initial assignments in both, Program achieved 74 clean drawings against 68. On all 500, requiring exact signed contour topology as well as clean success left 58 per arm. Among 111 unseen signed contours and 42 novel panel multigraphs neither primary method achieved any complete match. A solver acting on emitted addresses cannot recover a missing panel.
 
 All clean outputs in eight downstream conditions retained the directed checks through DXF and rest meshing. We traced the first three distinct topologies among 15 designs that both models improved. On the first, every generated and reference drawing fell below the mannequin despite small final seam gaps. On the second, both models' maximum seam gaps and 95th percentile strains increased after selection. On the third, both decreased. This diagnostic gives no consistent evidence of improved drape.
+
+## Do compatible training pairs improve the completed garment?
+
+![Coverage, selection and construction under regional training](interface_transfer.svg)
+
+In an [exploratory regional training study](../docs/interface-results.md) we combined upper and lower visual features only when the corresponding training garments shared the same directed crossing stitches. Each part supplied its own masks and internal seam bundles. A control replayed intact donors at the same training budget. The named planner recovered 15, 12 and seven additional panel multigraphs in three fits on the same 500 development designs. Averaging the contrasts within design gave +2.27 percentage points (95% interval +0.26 to +4.33 under resampling of 325 reference topology groups). On 42 novel multigraphs the respective changes were +3, −2 and zero.
+
+Only the initial fit underwent continuous drawing. It gained 30 correct graphs and lost 15 versus replay. Of the 30 gains, six achieved complete geometric correspondence and three passed verification. None also recovered and satisfied the full reference program. Across all designs the models produced 116 versus 113 verified drawings (difference +0.6 points, cluster interval −0.65 to +1.95) and 60 versus 61 joint successes. Neither achieved complete correspondence on a novel graph.
+
+For 23 of the 24 incomplete gains, every panel permutation preserving the multigraph cost more in total outline Chamfer distance than the independent optimum. Eleven of those 23 already had the correct signed contour structure, including free edges. These cases separate selection of a compatible topology from drawing shapes that identify the intended partners.

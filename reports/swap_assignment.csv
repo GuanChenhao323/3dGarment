@@ -1,0 +1,11 @@
+subset,reason,n,oriented,exact,verified,joint
+gain,complete,6,5,3,3,0
+gain,panel,23,19,11,0,0
+gain,edge,1,1,0,0,0
+gain,tied,0,0,0,0,0
+gain,limited,0,0,0,0,0
+novel_hit,complete,0,0,0,0,0
+novel_hit,panel,6,5,2,0,0
+novel_hit,edge,0,0,0,0,0
+novel_hit,tied,0,0,0,0,0
+novel_hit,limited,0,0,0,0,0
