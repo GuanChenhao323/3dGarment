@@ -85,7 +85,8 @@ def evaluate(row, old, ref, frequency):
         raise ValueError("First choice changed")
     selected = {m: scores[j] for m, j in row["pick"].items()}
     selected["union"] = {k: max(t[k] for t in scores) for k in METRICS}
-    masks = encode(obj)
+    # Reference rows carry extra instruction fields after the flip bit.
+    masks = encode({"panels": obj["panels"], "stitches": target[1]})
     panels = {v["name"]: v for v in obj["panels"]}
     audit = []
     for name, item in base["budgets"].items():
