@@ -1,0 +1,19 @@
+# Can better seam instructions help the existing drawings?
+
+Use the [shared Latent drawings](role-drawing-results.md) on all 500 development images. This is a post hoc study of the existing seven policies. Joint outcomes and some marginal counts are already known. We will keep the geometric correspondence, 3 mm independent check, cut and rematching rules, T2 and the 10 mm per-vertex L1 limit unchanged. No test inputs, new training, or generated outputs enter this diagnosis. The original evaluation stands.
+
+## Structural and geometric losses
+
+Recompute the anonymous multigraph and exact signed cyclic contour agreement on the raw drawings. Separate a wrong graph, a correct graph with different contour, and an exact contour. Exact means the cyclic free and sewn edges, partners and flips agree up to relabeling, with no metric comparison. Keep the subset with correct sewn order and flips separately within the middle group. Tabulate geometric completeness, full instruction agreement on the geometric mapping, own execution among these, and joint success. Use the raw mapping for all policies. Include rejection and solver failure. For Program versus Measured, Mode, Shift and Separate record changes in full instructions and joint success within each group. Keep all denominators.
+
+## Which input could still change joint success?
+
+For each geometrically complete drawing independently minimize the largest allowed vertex motion using the hard linear model in [the Free radius check](neutral-radius-results.md). First require only all transferred reference instructions. Then require their conjunction with all emitted instructions for every method that passes full instruction agreement. Repeating an edge pair in these constraints is intentional. The target receiver used in instruction grading can differ from the predicted receiver length. Agreement within the instruction tolerance alone does not imply that both constraints can be satisfied by the same drawing.
+
+The hard model preserves sewn edge directions, arc-to-chord ratios, control support bounds and closure, and allows free straight edges to turn. Evaluate the actual nonlinear residuals and vertex motions of each witness to 0.00001 mm. At radius at most 10.000001 mm count the linear witness as feasible. This necessary condition omits cutting, T2 and rematching. It is an upper bound on joint success in this family, under the numerical tolerance. A failed solver invocation stops the run. Proven infeasibility in this family counts as blocked. Record separate endpoint, direction and coupled obstructions for the reference. Do not substitute any witness into the original scores.
+
+Among complete cases with a feasible reference, count incorrect instructions by the first point of disagreement in the hierarchy of operation type, donor and amount. Count designs with a single incorrect seam and with multiple errors. For an incorrect set, report whether the other policy gets every instruction correct. Distinguish image-specific changes from those also achieved with the training mode or a shifted image. Store the case evidence by frozen rank privately. Publish aggregates only. Pilot the usual 16 ranks first and replay all bounds on publication.
+
+## Decision
+
+On Program compare (a) the number of complete drawings with infeasible references, (b) feasible references with incorrect or missing instructions and (c) correct instructions with feasible simultaneous constraints but no joint success. If (a) is largest, test an earlier geometry intervention, using the coupled versus isolated split to choose what to change. If (b) is largest, prioritize the failing level of instruction prediction. If (c) is largest, examine solver and post-check failures before revising the predictor. This ranks possible follow-ups on the fixed drawings only. The incomplete cases remain a distinct generation problem. No count obtained with reference assistance will select a policy at inference.
