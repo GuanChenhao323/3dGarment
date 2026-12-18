@@ -84,3 +84,28 @@ def test_revealing_presence_allows_other_ports_and_absence_is_pinned():
     v[a, b] = ((2, 2, 0),)
     assert solve(d, d.costs(z), v, "cross", t)["state"] == "missing"
     assert inventory(d, z, v, actions, [3] * 5)["stats"]["cross"] == 1
+
+
+def test_degree_keeps_relocated_contacts_and_counts_both_ends_of_dart():
+    from probe_panel_occupancy import intervention, label
+    from propose_bundle_graphs import Search
+
+    a = "left_a"
+    v = {(a,): (1, 1, 0), (a, a): ((0, 1, 0),)}
+    d = Search(
+        [(a,), (a, a)],
+        [
+            [(), (1, 1, 0), (1, 0, 1), (1, 1, 0, 0), (0, 0, 0)],
+            [(), ((0, 1, 0),), ((0, 2, 0),)],
+        ],
+    )
+    z = np.array([10.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0])
+    assert label(v[a,], "degree") == 2
+    model, ranks = intervention(d, v, z, "degree")
+    assert ranks == [1]
+    assert model.A.toarray()[-1].tolist() == [0, 0, 0, 0, 1, 0, 0, 0]
+    model, ranks = intervention(d, v, z, "counts")
+    assert ranks == [2]
+    assert model.A.toarray()[-1].tolist() == [0, 0, 0, 1, 1, 0, 0, 0]
+    assert intervention(d, v, z, "mask")[1] == [2]
+    assert intervention(d, {(a,): (1, 1, 1)}, z, "degree") == (None, [0])
