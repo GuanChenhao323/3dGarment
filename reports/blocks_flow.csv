@@ -1,0 +1,9 @@
+support,n,both,joint_only,caption_only,lost_shared,protected,adopted,created,extra,unknown
+all,500,275,41,51,0,22,25,0,7,0
+all_text,337,191,31,36,0,12,25,0,4,0
+familiar,389,254,25,42,0,10,20,0,2,0
+familiar_text,271,177,22,31,0,7,20,0,1,0
+boundary,69,18,13,7,0,9,4,0,3,0
+boundary_text,43,12,9,4,0,5,4,0,2,0
+novel,42,3,3,2,0,3,1,0,2,0
+novel_text,23,2,0,1,0,0,1,0,1,0
