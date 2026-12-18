@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 505" width="1140" height="505" role="img" aria-labelledby="title desc">
+<title id="title">Agreement in length and permission to edit</title>
+<desc id="desc">Drawing no excess recovers ten more length sets without changing joint instruction recovery. Keeping predicted ease during editing prevents 35 misses and introduces 11 false approvals.</desc>
+<rect width="1140" height="505" fill="white"/><g font-family="Arial, sans-serif">
+<text x="26" y="36" font-size="26" font-weight="700" fill="#153045" text-anchor="start">Length agreement and permission to edit</text>
+<text x="26" y="65" font-size="17" font-weight="400" fill="#516777" text-anchor="start">A sewn edge can match its partner even when its drafting rule allows additional fabric.</text>
+<rect x="567" y="96" width="1" height="311" fill="#C1D0D9"/>
+<text x="26" y="116" font-size="20" font-weight="700" fill="#153045" text-anchor="start">A    Independent length predictions</text>
+<text x="26" y="142" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Complete sets across 500 development designs</text>
+<text x="596" y="116" font-size="20" font-weight="700" fill="#153045" text-anchor="start">B    Decisions on the same proposed edits</text>
+<text x="596" y="142" font-size="16" font-weight="400" fill="#516777" text-anchor="start">888 attempts on 59 verified equality projections</text>
+<rect x="26" y="167" width="13" height="13" fill="#007B72"/>
+<text x="46" y="179" font-size="15" font-weight="400" fill="#516777" text-anchor="start">Lengths and rules</text>
+<rect x="226" y="167" width="13" height="13" fill="#9DB6C6"/>
+<text x="246" y="179" font-size="15" font-weight="400" fill="#516777" text-anchor="start">Lengths alone</text>
+<rect x="596" y="167" width="13" height="13" fill="#246298"/>
+<text x="616" y="179" font-size="15" font-weight="400" fill="#516777" text-anchor="start">Missed valid edits</text>
+<rect x="801" y="167" width="13" height="13" fill="#AE411D"/>
+<text x="821" y="179" font-size="15" font-weight="400" fill="#516777" text-anchor="start">False approvals</text>
+<text x="26" y="222" font-size="16" font-weight="400" fill="#153045" text-anchor="start">All equal</text>
+<rect x="175" y="203" width="120.0" height="25" fill="#007B72"/>
+<rect x="295.0" y="203" width="131.25" height="25" fill="#9DB6C6"/>
+<text x="184" y="222" font-size="16" font-weight="700" fill="white" text-anchor="start">32</text>
+<text x="436.25" y="222" font-size="16" font-weight="700" fill="#153045" text-anchor="start">67</text>
+<text x="26" y="271" font-size="16" font-weight="400" fill="#153045" text-anchor="start">Lookup</text>
+<rect x="175" y="252" width="240.0" height="25" fill="#007B72"/>
+<rect x="415.0" y="252" width="11.25" height="25" fill="#9DB6C6"/>
+<text x="184" y="271" font-size="16" font-weight="700" fill="white" text-anchor="start">64</text>
+<text x="436.25" y="271" font-size="16" font-weight="700" fill="#153045" text-anchor="start">67</text>
+<text x="26" y="320" font-size="16" font-weight="700" fill="#153045" text-anchor="start">Emitted</text>
+<rect x="175" y="301" width="251.25" height="25" fill="#007B72"/>
+<rect x="426.25" y="301" width="33.75" height="25" fill="#9DB6C6"/>
+<text x="184" y="320" font-size="16" font-weight="700" fill="white" text-anchor="start">67</text>
+<text x="470.0" y="320" font-size="16" font-weight="700" fill="#153045" text-anchor="start">76</text>
+<text x="26" y="369" font-size="16" font-weight="700" fill="#153045" text-anchor="start">Draw zero ease</text>
+<rect x="175" y="350" width="251.25" height="25" fill="#007B72"/>
+<rect x="426.25" y="350" width="71.25" height="25" fill="#9DB6C6"/>
+<text x="184" y="369" font-size="16" font-weight="700" fill="white" text-anchor="start">67</text>
+<text x="507.5" y="369" font-size="16" font-weight="700" fill="#153045" text-anchor="start">86</text>
+<text x="596" y="222" font-size="16" font-weight="400" fill="#153045" text-anchor="start">Suppress ease</text>
+<rect x="742" y="203" width="279.5" height="25" fill="#246298"/>
+<text x="881.75" y="222" font-size="16" font-weight="700" fill="white" text-anchor="middle">43</text>
+<text x="1030.5" y="222" font-size="16" font-weight="700" fill="#153045" text-anchor="start">43</text>
+<text x="596" y="271" font-size="16" font-weight="400" fill="#153045" text-anchor="start">Reverse donor</text>
+<rect x="742" y="252" width="266.5" height="25" fill="#246298"/>
+<rect x="1008.5" y="252" width="52.0" height="25" fill="#AE411D"/>
+<text x="875.25" y="271" font-size="16" font-weight="700" fill="white" text-anchor="middle">41</text>
+<text x="1034.5" y="271" font-size="16" font-weight="700" fill="white" text-anchor="middle">8</text>
+<text x="1069.5" y="271" font-size="16" font-weight="700" fill="#153045" text-anchor="start">49</text>
+<text x="596" y="320" font-size="16" font-weight="400" fill="#153045" text-anchor="start">Lookup</text>
+<rect x="742" y="301" width="52.0" height="25" fill="#246298"/>
+<rect x="794.0" y="301" width="58.5" height="25" fill="#AE411D"/>
+<text x="768.0" y="320" font-size="16" font-weight="700" fill="white" text-anchor="middle">8</text>
+<text x="823.25" y="320" font-size="16" font-weight="700" fill="white" text-anchor="middle">9</text>
+<text x="861.5" y="320" font-size="16" font-weight="700" fill="#153045" text-anchor="start">17</text>
+<text x="596" y="369" font-size="16" font-weight="700" fill="#153045" text-anchor="start">Emitted</text>
+<rect x="742" y="350" width="52.0" height="25" fill="#246298"/>
+<rect x="794.0" y="350" width="71.5" height="25" fill="#AE411D"/>
+<text x="768.0" y="369" font-size="16" font-weight="700" fill="white" text-anchor="middle">8</text>
+<text x="829.75" y="369" font-size="16" font-weight="700" fill="white" text-anchor="middle">11</text>
+<text x="874.5" y="369" font-size="16" font-weight="700" fill="#153045" text-anchor="start">19</text>
+<rect x="26" y="408" width="1086" height="1" fill="#C1D0D9"/>
+<text x="26" y="442" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Drawing zero ease keeps the predicted permission.</text>
+<text x="26" y="471" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Ten more length sets pass, with no gain in rule recovery.</text>
+<text x="596" y="442" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Suppressing ease removes that permission.</text>
+<text x="596" y="471" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Keeping it prevents 35 misses but adds 11 false approvals.</text>
+</g></svg>
