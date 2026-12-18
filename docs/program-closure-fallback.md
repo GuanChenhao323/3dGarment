@@ -1,0 +1,13 @@
+# Can the program decline a destructive redraw?
+
+The [unconditional redraw](program-balance-closure-results.md) failed the fidelity and cutting thresholds. Do not rerun the solver or choose an iteration, distance, or threshold. Use the exact two stored drawings per design, including the original. This is a new exploratory development diagnostic designed after seeing the aggregate unconditional results. No final projection or reserved evaluation.
+
+## Selection without a reference
+
+First isolate what rejecting cut failures alone achieves. Keep a candidate only if it passes the cut check. Then test a stricter decision. Keep a candidate only if it passes the cut check and satisfies **every** emitted constraint within the existing 3 mm allowance, and the original did not already pass both. Otherwise return the original drawing. Apply the same decisions to each of the five candidate sources. Blind in the stricter arm receives the emitted constraints at the decision stage. Its name refers only to the preceding length regression. This comparison tests the value of the redraw given a program shared by all methods.
+
+Recompute these two booleans from prediction files alone using T1 and the emitted operations. No ground truth, matches, panel IoU, T2 outcomes, or independent instructions enter selection. Freeze the decisions on ranks 1–8, reproduce them on all 500, and only then consult the sealed evaluations. Require both booleans to match the original reports on every drawing. Verify the counts of new cut failures, including overlapping reasons, against those reports. Rejections count against success in every arm. Report actual switches, cut failures, clean gains and losses versus Raw, joint successes under the original emitted program, IoU, F1, T2 and number of moves over 10 mm.
+
+## Decision
+
+For the stricter policy retain the original screen of more clean designs than Raw, Blind and Shift, no additional cut failures and mean IoU and F1 each within .005 of Raw. Also require more joint successes than Raw and Procedure. If either Direct or Emitted meets these criteria the next question is whether a training lookup or equality can match that improvement under the same formula and selection policy. Otherwise stop this pair of proposals and prioritize protecting local shape during construction. [Dress Anyone](https://igl.ethz.ch/projects/dress_anyone/DressAnyone_2025.pdf) uses a control cage and a boundary distortion loss for refitting. It motivates protecting neighboring directions here, where the design is generated and curved seam lengths can be deliberately unequal.
