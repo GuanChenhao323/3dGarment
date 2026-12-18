@@ -21,3 +21,13 @@ def test_matching_stages():
     assert bad[a, b] == "one_free" and z["positions"] and not z["partners"]
     bad, z, _ = result({(c, d)})
     assert bad[a, b] == "both_free" and z["count"] and not z["positions"]
+
+
+def test_flip_and_involutions():
+    from audit_gather_permutation import compare, swaps
+
+    a, b = ("x", 0), ("y", 0)
+    assert compare({(a, b): True}, {(a, b): False}, {a: b, b: a}) == (1, 0)
+    assert compare({(a, b): True}, {(a, b): True}, {a: b}) == (0, 0)
+    assert swaps({"a": "b", "b": "a", "c": "c"})
+    assert not swaps({"a": "b", "b": "c", "c": "a"})

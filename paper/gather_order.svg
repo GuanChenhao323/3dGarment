@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="554" viewBox="0 0 1060 554" role="img" aria-labelledby="title desc">
+<title id="title">Relative order, absolute precision and complete correspondence</title>
+<desc id="desc">Results on 34 disjoint matched pairs and their 68 individual endpoints. The bottom row reports reference-assisted structural ceilings for 303 designs.</desc>
+<rect width="1060" height="554" fill="white"/><g font-family="Arial,sans-serif">
+<text x="18" y="32" font-size="21" fill="#153045" text-anchor="start" font-weight="700">A   Which gather is stronger?</text>
+<text x="667" y="32" font-size="21" fill="#153045" text-anchor="start" font-weight="700">B   Within 3 mm</text>
+<text x="18" y="58" font-size="16" fill="#516777" text-anchor="start" font-weight="400">34 disjoint image pairs at repeated stitch addresses</text>
+<text x="667" y="58" font-size="16" fill="#516777" text-anchor="start" font-weight="400">68 individual requests from these pairs</text>
+<rect x="200" y="80" width="13" height="13" fill="#007B72"/>
+<text x="220" y="92" font-size="14" fill="#153045" text-anchor="start" font-weight="400">Correct</text>
+<rect x="315" y="80" width="13" height="13" fill="#C9D4DA"/>
+<text x="335" y="92" font-size="14" fill="#153045" text-anchor="start" font-weight="400">Tie</text>
+<rect x="390" y="80" width="13" height="13" fill="#AE411D"/>
+<text x="410" y="92" font-size="14" fill="#153045" text-anchor="start" font-weight="400">Reversed</text>
+<text x="671" y="92" font-size="14" fill="#516777" text-anchor="start" font-weight="400">0</text>
+<text x="918" y="92" font-size="14" fill="#516777" text-anchor="end" font-weight="400">68</text>
+<text x="18" y="128" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Program emission</text>
+<rect x="200" y="110" width="180" height="25" fill="#007B72"/>
+<text x="290.0" y="128" font-size="15" fill="white" text-anchor="middle" font-weight="700">15</text>
+<rect x="380" y="110" width="120" height="25" fill="#C9D4DA"/>
+<text x="440.0" y="128" font-size="15" fill="#153045" text-anchor="middle" font-weight="700">10</text>
+<rect x="500" y="110" width="108" height="25" fill="#AE411D"/>
+<text x="554.0" y="128" font-size="15" fill="white" text-anchor="middle" font-weight="700">9</text>
+<rect x="672" y="110" width="244" height="25" fill="#EDF2F5"/>
+<rect x="672" y="110" width="17.941176470588236" height="25" fill="#246298"/>
+<text x="934" y="128" font-size="16" fill="#246298" text-anchor="start" font-weight="700">5 / 68</text>
+<text x="18" y="169" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Generated lengths</text>
+<rect x="200" y="151" width="216" height="25" fill="#007B72"/>
+<text x="308.0" y="169" font-size="15" fill="white" text-anchor="middle" font-weight="700">18</text>
+<rect x="416" y="151" width="48" height="25" fill="#C9D4DA"/>
+<text x="440.0" y="169" font-size="15" fill="#153045" text-anchor="middle" font-weight="700">4</text>
+<rect x="464" y="151" width="144" height="25" fill="#AE411D"/>
+<text x="536.0" y="169" font-size="15" fill="white" text-anchor="middle" font-weight="700">12</text>
+<rect x="672" y="151" width="244" height="25" fill="#EDF2F5"/>
+<rect x="672" y="151" width="14.352941176470589" height="25" fill="#246298"/>
+<text x="934" y="169" font-size="16" fill="#246298" text-anchor="start" font-weight="700">4 / 68</text>
+<text x="18" y="210" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Rotated log model</text>
+<rect x="200" y="192" width="168" height="25" fill="#007B72"/>
+<text x="284.0" y="210" font-size="15" fill="white" text-anchor="middle" font-weight="700">14</text>
+<rect x="368" y="192" width="240" height="25" fill="#AE411D"/>
+<text x="488.0" y="210" font-size="15" fill="white" text-anchor="middle" font-weight="700">20</text>
+<rect x="672" y="192" width="244" height="25" fill="#EDF2F5"/>
+<rect x="672" y="192" width="3.588235294117647" height="25" fill="#246298"/>
+<text x="934" y="210" font-size="16" fill="#246298" text-anchor="start" font-weight="700">1 / 68</text>
+<text x="18" y="251" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Image log model</text>
+<rect x="200" y="233" width="300" height="25" fill="#007B72"/>
+<text x="350.0" y="251" font-size="15" fill="white" text-anchor="middle" font-weight="700">25</text>
+<rect x="500" y="233" width="108" height="25" fill="#AE411D"/>
+<text x="554.0" y="251" font-size="15" fill="white" text-anchor="middle" font-weight="700">9</text>
+<rect x="672" y="233" width="244" height="25" fill="#EDF2F5"/>
+<rect x="672" y="233" width="10.764705882352942" height="25" fill="#246298"/>
+<text x="934" y="251" font-size="16" fill="#246298" text-anchor="start" font-weight="700">3 / 68</text>
+<text x="18" y="292" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Image hit model</text>
+<rect x="200" y="274" width="300" height="25" fill="#007B72"/>
+<text x="350.0" y="292" font-size="15" fill="white" text-anchor="middle" font-weight="700">25</text>
+<rect x="500" y="274" width="108" height="25" fill="#AE411D"/>
+<text x="554.0" y="292" font-size="15" fill="white" text-anchor="middle" font-weight="700">9</text>
+<rect x="672" y="274" width="244" height="25" fill="#EDF2F5"/>
+<rect x="672" y="274" width="32.294117647058826" height="25" fill="#246298"/>
+<text x="934" y="292" font-size="16" fill="#246298" text-anchor="start" font-weight="700">9 / 68</text>
+<rect x="18" y="321" width="1022" height="1" fill="#CFDCE3"/>
+<text x="18" y="356" font-size="21" fill="#153045" text-anchor="start" font-weight="700">C   Can the original contours support the required stitches?</text>
+<text x="18" y="383" font-size="16" fill="#516777" text-anchor="start" font-weight="400">303 designs with nonmodal gathers. A reference may choose either drawing and reassign contacts.</text>
+<text x="18" y="420" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Original correspondence</text>
+<rect x="280" y="404" width="606" height="20" fill="#EDF2F5"/>
+<rect x="280" y="404" width="104" height="20" fill="#246298"/>
+<text x="904" y="420" font-size="16" fill="#153045" text-anchor="start" font-weight="700">52 / 303</text>
+<text x="18" y="454" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Change partners</text>
+<rect x="280" y="438" width="606" height="20" fill="#EDF2F5"/>
+<rect x="280" y="438" width="134" height="20" fill="#516777"/>
+<text x="904" y="454" font-size="16" fill="#153045" text-anchor="start" font-weight="700">67 / 303</text>
+<text x="18" y="488" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Move contacts, keep count</text>
+<rect x="280" y="472" width="606" height="20" fill="#EDF2F5"/>
+<rect x="280" y="472" width="162" height="20" fill="#516777"/>
+<text x="904" y="488" font-size="16" fill="#153045" text-anchor="start" font-weight="700">81 / 303</text>
+<text x="18" y="522" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Also change stitch count</text>
+<rect x="280" y="506" width="606" height="20" fill="#EDF2F5"/>
+<rect x="280" y="506" width="252" height="20" fill="#516777"/>
+<text x="904" y="522" font-size="16" fill="#153045" text-anchor="start" font-weight="700">126 / 303</text>
+</g></svg>
