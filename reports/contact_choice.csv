@@ -1,0 +1,15 @@
+mode,selector,executed,picked,fewer,missed,complete,t2,verified,joint,iou_ppm,f1_ppm,full_rule,own,t1_fail,oracle_verified,oracle_joint
+free,emitted,emitted,6,5,5,126,111,77,65,670319,610570,68,160,38,79,67
+free,procedure,procedure,7,7,5,128,107,75,60,671053,611217,66,158,30,76,61
+free,procedure,emitted,7,7,5,128,111,78,66,670312,611957,69,158,38,79,67
+free,length,length,7,7,5,128,92,64,46,671049,608921,50,164,27,65,47
+free,length,emitted,7,7,5,128,111,78,66,670312,611957,69,158,38,79,67
+free,equal,equal,6,6,4,128,101,61,34,669894,614556,34,122,50,62,34
+free,equal,emitted,6,6,4,128,111,78,66,670699,612156,69,159,38,79,67
+fixed,emitted,emitted,1,0,1,126,108,76,64,671175,610063,67,157,38,76,64
+fixed,procedure,procedure,0,0,0,126,104,73,58,671923,609740,64,154,30,73,58
+fixed,procedure,emitted,0,0,0,126,108,76,64,671157,610480,67,156,38,76,64
+fixed,length,length,0,0,0,126,89,62,44,671916,607579,48,160,27,62,44
+fixed,length,emitted,0,0,0,126,108,76,64,671157,610480,67,156,38,76,64
+fixed,equal,equal,0,0,0,126,96,59,32,670257,612879,32,117,50,59,32
+fixed,equal,emitted,0,0,0,126,108,76,64,671157,610480,67,156,38,76,64

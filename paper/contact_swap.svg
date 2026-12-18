@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1080" height="676" viewBox="0 0 1080 676">
+<title id="title">Local panel replacement on 500 development images</title>
+<desc id="desc">Matched gains and losses after editing. The incident graph improves, but geometric verification deteriorates. A retrospective gate limits the loss.</desc>
+<rect width="1080" height="676" fill="white"/><g font-family="Arial,sans-serif">
+<text x="24" y="39" text-anchor="start" font-weight="700" font-size="26" fill="#153045">Local replacements improve connections but lose verified drawings</text>
+<text x="24" y="72" text-anchor="start" font-weight="400" font-size="17" fill="#516777">Of 500 Program attempts, 296 used a replacement. The other drawings and rejections remain in the analysis.</text>
+<rect x="24" y="96" width="1032" height="2" fill="#D2DEE8"/>
+<text x="24" y="132" text-anchor="start" font-weight="700" font-size="19" fill="#246298">A    Changes relative to the original Program output</text>
+<text x="24" y="170" text-anchor="start" font-weight="700" font-size="16" fill="#516777">Endpoint</text>
+<text x="364" y="170" text-anchor="end" font-weight="700" font-size="16" fill="#AE411D">Lost</text>
+<text x="440" y="170" text-anchor="start" font-weight="700" font-size="16" fill="#007B72">Gained</text>
+<text x="902" y="170" text-anchor="middle" font-weight="700" font-size="16" fill="#516777">Original</text>
+<text x="1010" y="170" text-anchor="middle" font-weight="700" font-size="16" fill="#516777">Edited</text>
+<text x="24" y="205" text-anchor="start" font-weight="400" font-size="17" fill="#153045">Incident graph</text>
+<rect x="354" y="191" width="48" height="17" fill="#AE411D"/>
+<rect x="402" y="191" width="352" height="17" fill="#007B72"/>
+<text x="344" y="205" text-anchor="end" font-weight="700" font-size="16" fill="#AE411D">6</text>
+<text x="764" y="205" text-anchor="start" font-weight="700" font-size="16" fill="#007B72">44</text>
+<text x="902" y="205" text-anchor="middle" font-weight="400" font-size="18" fill="#516777">185</text>
+<text x="1010" y="205" text-anchor="middle" font-weight="700" font-size="18" fill="#153045">223</text>
+<text x="24" y="246" text-anchor="start" font-weight="400" font-size="17" fill="#153045">Complete match</text>
+<rect x="378" y="232" width="24" height="17" fill="#AE411D"/>
+<rect x="402" y="232" width="144" height="17" fill="#007B72"/>
+<text x="368" y="246" text-anchor="end" font-weight="700" font-size="16" fill="#AE411D">3</text>
+<text x="556" y="246" text-anchor="start" font-weight="700" font-size="16" fill="#007B72">18</text>
+<text x="902" y="246" text-anchor="middle" font-weight="400" font-size="18" fill="#516777">126</text>
+<text x="1010" y="246" text-anchor="middle" font-weight="700" font-size="18" fill="#153045">141</text>
+<text x="24" y="287" text-anchor="start" font-weight="400" font-size="17" fill="#153045">T2</text>
+<rect x="242" y="273" width="160" height="17" fill="#AE411D"/>
+<rect x="402" y="273" width="32" height="17" fill="#007B72"/>
+<text x="232" y="287" text-anchor="end" font-weight="700" font-size="16" fill="#AE411D">20</text>
+<text x="444" y="287" text-anchor="start" font-weight="700" font-size="16" fill="#007B72">4</text>
+<text x="902" y="287" text-anchor="middle" font-weight="400" font-size="18" fill="#516777">108</text>
+<text x="1010" y="287" text-anchor="middle" font-weight="700" font-size="18" fill="#153045">92</text>
+<text x="24" y="328" text-anchor="start" font-weight="400" font-size="17" fill="#153045">Verified</text>
+<rect x="298" y="314" width="104" height="17" fill="#AE411D"/>
+<rect x="402" y="314" width="24" height="17" fill="#007B72"/>
+<text x="288" y="328" text-anchor="end" font-weight="700" font-size="16" fill="#AE411D">13</text>
+<text x="436" y="328" text-anchor="start" font-weight="700" font-size="16" fill="#007B72">3</text>
+<text x="902" y="328" text-anchor="middle" font-weight="400" font-size="18" fill="#516777">76</text>
+<text x="1010" y="328" text-anchor="middle" font-weight="700" font-size="18" fill="#153045">66</text>
+<text x="24" y="369" text-anchor="start" font-weight="400" font-size="17" fill="#153045">Joint</text>
+<rect x="338" y="355" width="64" height="17" fill="#AE411D"/>
+<rect x="402" y="355" width="24" height="17" fill="#007B72"/>
+<text x="328" y="369" text-anchor="end" font-weight="700" font-size="16" fill="#AE411D">8</text>
+<text x="436" y="369" text-anchor="start" font-weight="700" font-size="16" fill="#007B72">3</text>
+<text x="902" y="369" text-anchor="middle" font-weight="400" font-size="18" fill="#516777">64</text>
+<text x="1010" y="369" text-anchor="middle" font-weight="700" font-size="18" fill="#153045">59</text>
+<rect x="401" y="181" width="2" height="201" fill="#ABBBC7"/>
+<text x="24" y="413" text-anchor="start" font-weight="400" font-size="16" fill="#153045">Among 44 new graph matches, 15 matched every stitch and 3 verified. Of 13 verification losses, 12 failed T2 despite a full match.</text>
+<rect x="24" y="438" width="1032" height="2" fill="#D2DEE8"/>
+<text x="24" y="475" text-anchor="start" font-weight="700" font-size="19" fill="#246298">B    After inspecting failures, when should the system take the edit?</text>
+<text x="24" y="508" text-anchor="start" font-weight="700" font-size="16" fill="#516777">Retrospective rule</text>
+<text x="560" y="508" text-anchor="middle" font-weight="700" font-size="16" fill="#516777">Edits</text>
+<text x="700" y="508" text-anchor="middle" font-weight="700" font-size="16" fill="#516777">T2</text>
+<text x="845" y="508" text-anchor="middle" font-weight="700" font-size="16" fill="#516777">Verified</text>
+<text x="995" y="508" text-anchor="middle" font-weight="700" font-size="16" fill="#516777">Joint</text>
+<text x="24" y="540" text-anchor="start" font-weight="400" font-size="17" fill="#153045">Keep the original</text>
+<text x="560" y="540" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">0</text>
+<text x="700" y="540" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">108</text>
+<text x="845" y="540" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">76</text>
+<text x="995" y="540" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">64</text>
+<text x="24" y="572" text-anchor="start" font-weight="400" font-size="17" fill="#153045">Only if the stitch count changes</text>
+<text x="560" y="572" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">217</text>
+<text x="700" y="572" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">108</text>
+<text x="845" y="572" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">78</text>
+<text x="995" y="572" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">67</text>
+<text x="24" y="604" text-anchor="start" font-weight="400" font-size="17" fill="#153045">Only if the incident graph changes</text>
+<text x="560" y="604" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">229</text>
+<text x="700" y="604" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">108</text>
+<text x="845" y="604" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">78</text>
+<text x="995" y="604" text-anchor="middle" font-weight="400" font-size="17" fill="#153045">67</text>
+<text x="24" y="650" text-anchor="start" font-weight="400" font-size="16" fill="#516777">The two filters select different edits but agree on every T2, verification and Joint outcome on this development set.</text>
+</g></svg>
