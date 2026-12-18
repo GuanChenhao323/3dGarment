@@ -30,3 +30,12 @@ def test_swap_respects_attachment_side():
     assert t["scores"] == [[[1, -1]] * 4] * 2
     assert comparison(100, 100, 100, 100, 0, 0) == 0
     assert comparison(100, 190, 300, 210, 0, 0) == 0
+
+
+def test_exact_zero_is_retained():
+    from probe_length_swaps import loss
+
+    assert loss(0, 0, 0) == 0
+    assert loss(0, 16, ["gather", 1, 2]) == 0.5
+    assert loss(16, 0, ["gather", 0, 2]) == 0.5
+    assert comparison(0, 0, 25, 25, 0, 0) == 1

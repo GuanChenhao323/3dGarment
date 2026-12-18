@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -22,6 +23,8 @@ from score_rule_recovery import expected
 from score_stitch_program import reference
 from seam_fragments import signature
 from stitch_topology import structure
+
+from sewable.check.seamline import seam_line_residual
 
 GRADE = "8c7ce6a2a47eac5298065cd75506f1ef6c68c590450d267f2ae9f089f741d58a"
 LENGTHS = ("image", "mean", "shift", "reference")
@@ -62,10 +65,24 @@ def instruction(anchor, entry):
     return 0 if kind == "seam_equal" else [kind, int(anchor != donor), value]
 
 
+def loss(a, b, code):
+    if min(a, b) > 0:
+        return penalty(a, b, code)
+    if min(a, b) < 0 or not all(map(math.isfinite, (a, b))):
+        raise ValueError("Invalid reference length")
+    # Exact zeros occur only in the reference. Extend the same residual continuously.
+    if code == 0:
+        r = abs(a - b)
+    else:
+        k, side, value = code
+        r = seam_line_residual(k, b if side else a, a if side else b, value)
+    return min(1.0, max(0.0, (r - 3.0) / 10.0))
+
+
 def comparison(u, v, x, y, c, d):
     # Anchor u and x. The required operation stays attached to its anchor.
-    direct = penalty(u, v, c) + penalty(x, y, d)
-    crossed = penalty(u, y, c) + penalty(x, v, d)
+    direct = loss(u, v, c) + loss(x, y, d)
+    crossed = loss(u, y, c) + loss(x, v, d)
     return 1 if crossed - direct > 1e-8 else -1 if direct - crossed > 1e-8 else 0
 
 
@@ -196,7 +213,7 @@ def run(root, paired, refs, first, published):
     private(root)
     p = root / "edge_budget_plans"
     q = root / "edge_budget_grade"
-    out = root / "swap_length_grade"
+    out = root / "swap_length_zero_grade"
     a, af = inputs(p, "all", "rank_edge_budgets")
     b, bf = inputs(q, "all", "grade_edge_budgets")
     if not (
