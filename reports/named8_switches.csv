@@ -1,0 +1,15 @@
+support,method,n,t2_gain,t2_loss,gain_incomplete,gain_complete,gain_verified,new_match,new_match_t2,new_match_verified,verified_gain,verified_loss,verified_gain_joint
+all,geometry_equal,500,6,0,5,1,1,2,1,1,1,0,1
+all,geometry_length,500,4,0,3,1,1,2,1,1,1,0,1
+all,geometry_procedure,500,5,0,4,1,1,2,1,1,1,0,1
+all,program_equal,500,8,0,8,0,0,5,2,2,2,0,2
+all,program_length,500,5,0,4,1,1,5,2,2,2,0,2
+all,program_procedure,500,7,0,6,1,1,5,2,2,2,0,2
+all,program_emitted,500,7,0,7,0,0,5,2,2,2,0,2
+unseen,geometry_equal,111,1,0,1,0,0,0,0,0,0,0,0
+unseen,geometry_length,111,0,0,0,0,0,0,0,0,0,0,0
+unseen,geometry_procedure,111,0,0,0,0,0,0,0,0,0,0,0
+unseen,program_equal,111,3,0,3,0,0,0,0,0,0,0,0
+unseen,program_length,111,0,0,0,0,0,0,0,0,0,0,0
+unseen,program_procedure,111,1,0,1,0,0,0,0,0,0,0,0
+unseen,program_emitted,111,3,0,3,0,0,0,0,0,0,0,0

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="544" viewBox="0 0 1070 544" role="img" aria-labelledby="title desc">
+<title id="title">Do new T2 passes correspond to verified designs?</title>
+<desc id="desc">Paired counts before and after deleting links absent from training. New T2 passes are partitioned by whether all reference joins have an initial match. Verification also checks cutting, directed requests and stable correspondence.</desc>
+<rect width="1070" height="544" fill="white"/><g font-family="Arial, sans-serif">
+<text x="20" y="35" font-size="24" fill="#153045" text-anchor="start" font-weight="700">Do new T2 passes correspond to verified designs?</text>
+<text x="20" y="68" font-size="16" fill="#516777" text-anchor="start" font-weight="400">500 development images per generator. The filter removes links whose named addresses and flip never occur in training.</text>
+<rect x="298" y="91" width="15" height="15" fill="#AE411D"/>
+<text x="322" y="104" font-size="16" fill="#516777" text-anchor="start" font-weight="400">Still incomplete</text>
+<rect x="475" y="91" width="15" height="15" fill="#246298"/>
+<text x="499" y="104" font-size="16" fill="#516777" text-anchor="start" font-weight="400">Fully paired</text>
+<text x="20" y="145" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Generator</text>
+<text x="138" y="145" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Instructions</text>
+<text x="298" y="145" font-size="16" fill="#153045" text-anchor="start" font-weight="700">New T2 passes</text>
+<text x="701" y="145" font-size="16" fill="#153045" text-anchor="start" font-weight="700">T2 losses</text>
+<text x="812" y="145" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Complete</text>
+<text x="937" y="145" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Verified</text>
+<text x="20" y="182" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Geometry</text>
+<text x="138" y="182" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Equal</text>
+<rect x="298" y="167" width="213.125" height="18" fill="#AE411D"/>
+<rect x="511.125" y="167" width="42.625" height="18" fill="#246298"/>
+<text x="562.75" y="182" font-size="16" fill="#153045" text-anchor="start" font-weight="700">6</text>
+<text x="701" y="182" font-size="16" fill="#153045" text-anchor="start" font-weight="700">0</text>
+<text x="812" y="182" font-size="16" fill="#153045" text-anchor="start" font-weight="700">141 → 143</text>
+<text x="937" y="182" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">65 → 66</text>
+<text x="138" y="220" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Length lookup</text>
+<rect x="298" y="205" width="127.875" height="18" fill="#AE411D"/>
+<rect x="425.875" y="205" width="42.625" height="18" fill="#246298"/>
+<text x="477.5" y="220" font-size="16" fill="#153045" text-anchor="start" font-weight="700">4</text>
+<text x="701" y="220" font-size="16" fill="#153045" text-anchor="start" font-weight="700">0</text>
+<text x="812" y="220" font-size="16" fill="#153045" text-anchor="start" font-weight="700">141 → 143</text>
+<text x="937" y="220" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">66 → 67</text>
+<text x="138" y="258" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Procedure</text>
+<rect x="298" y="243" width="170.5" height="18" fill="#AE411D"/>
+<rect x="468.5" y="243" width="42.625" height="18" fill="#246298"/>
+<text x="520.125" y="258" font-size="16" fill="#153045" text-anchor="start" font-weight="700">5</text>
+<text x="701" y="258" font-size="16" fill="#153045" text-anchor="start" font-weight="700">0</text>
+<text x="812" y="258" font-size="16" fill="#153045" text-anchor="start" font-weight="700">141 → 143</text>
+<text x="937" y="258" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">76 → 77</text>
+<text x="20" y="310" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Program</text>
+<rect x="20" y="276" width="1025" height="1" fill="#CAD9E0"/>
+<text x="138" y="310" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Equal</text>
+<rect x="298" y="295" width="341.0" height="18" fill="#AE411D"/>
+<text x="648.0" y="310" font-size="16" fill="#153045" text-anchor="start" font-weight="700">8</text>
+<text x="701" y="310" font-size="16" fill="#153045" text-anchor="start" font-weight="700">0</text>
+<text x="812" y="310" font-size="16" fill="#153045" text-anchor="start" font-weight="700">126 → 131</text>
+<text x="937" y="310" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">59 → 61</text>
+<text x="138" y="348" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Length lookup</text>
+<rect x="298" y="333" width="170.5" height="18" fill="#AE411D"/>
+<rect x="468.5" y="333" width="42.625" height="18" fill="#246298"/>
+<text x="520.125" y="348" font-size="16" fill="#153045" text-anchor="start" font-weight="700">5</text>
+<text x="701" y="348" font-size="16" fill="#153045" text-anchor="start" font-weight="700">0</text>
+<text x="812" y="348" font-size="16" fill="#153045" text-anchor="start" font-weight="700">126 → 131</text>
+<text x="937" y="348" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">62 → 64</text>
+<text x="138" y="386" font-size="16" fill="#153045" text-anchor="start" font-weight="400">Procedure</text>
+<rect x="298" y="371" width="255.75" height="18" fill="#AE411D"/>
+<rect x="553.75" y="371" width="42.625" height="18" fill="#246298"/>
+<text x="605.375" y="386" font-size="16" fill="#153045" text-anchor="start" font-weight="700">7</text>
+<text x="701" y="386" font-size="16" fill="#153045" text-anchor="start" font-weight="700">0</text>
+<text x="812" y="386" font-size="16" fill="#153045" text-anchor="start" font-weight="700">126 → 131</text>
+<text x="937" y="386" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">73 → 75</text>
+<text x="138" y="424" font-size="16" fill="#153045" text-anchor="start" font-weight="700">Emitted</text>
+<rect x="298" y="409" width="298.375" height="18" fill="#AE411D"/>
+<text x="605.375" y="424" font-size="16" fill="#153045" text-anchor="start" font-weight="700">7</text>
+<text x="701" y="424" font-size="16" fill="#153045" text-anchor="start" font-weight="700">0</text>
+<text x="812" y="424" font-size="16" fill="#153045" text-anchor="start" font-weight="700">126 → 131</text>
+<text x="937" y="424" font-size="16" fill="#007B72" text-anchor="start" font-weight="700">76 → 78</text>
+<rect x="20" y="452" width="1025" height="1" fill="#CAD9E0"/>
+<text x="20" y="483" font-size="15" fill="#516777" text-anchor="start" font-weight="400">The two right columns compare all designs before and after filtering. Complete requires one-to-one initial seam matches.</text>
+<text x="20" y="509" font-size="15" fill="#516777" text-anchor="start" font-weight="400">Verification also requires T2, cutting validity, directed length tolerances and stable rematching after solving.</text>
+</g></svg>
