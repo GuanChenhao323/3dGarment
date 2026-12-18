@@ -1,0 +1,4 @@
+pair,arm,ran,vertices,faces,frames,start_remote,f40_remote,f239_remote,start_inside,inside,drop_um,seam_mean_um,seam_max_um,strain95_ppm,converged
+1,reference,1,2557,4563,240,0,9,4,0,0,12590424,0,0,4576,0
+2,reference,1,1378,2355,240,0,0,1,0,0,39580,541,11491,369261,1
+3,reference,1,883,1464,240,0,7,0,0,0,34717,41,788,322997,1

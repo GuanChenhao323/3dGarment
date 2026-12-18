@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="590" viewBox="0 0 1150 590" role="img" aria-labelledby="t desc">
+<title id="t">Independent 8B generators on 500 development images</title>
+<desc id="desc">Counts and Program minus Geometry percentages under two displacement limits. Each interval covers zero.</desc>
+<rect width="1150" height="590" fill="white"/><g font-family="Arial,sans-serif">
+<text x="24" y="36" font-size="25" font-weight="700" fill="#153045" text-anchor="start">How much does predicting a sewing program change the outcome?</text>
+<text x="24" y="68" font-size="17" font-weight="400" fill="#516777" text-anchor="start">500 paired development images. Geometry uses a training lookup. Program uses its own predicted declarations.</text>
+<text x="25" y="123" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Drawing cap</text>
+<text x="165" y="123" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Test</text>
+<text x="334" y="123" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Geometry</text>
+<text x="462" y="123" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Program</text>
+<text x="618" y="123" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Difference in percentage points</text>
+<text x="1042" y="123" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Change</text>
+<line x1="648" y1="145" x2="648" y2="438" stroke="#D7E2E6" stroke-width="1"/>
+<text x="648" y="464" font-size="15" font-weight="400" fill="#516777" text-anchor="middle">-2</text>
+<line x1="752" y1="145" x2="752" y2="438" stroke="#516777" stroke-width="2"/>
+<text x="752" y="464" font-size="15" font-weight="400" fill="#516777" text-anchor="middle">0</text>
+<line x1="856" y1="145" x2="856" y2="438" stroke="#D7E2E6" stroke-width="1"/>
+<text x="856" y="464" font-size="15" font-weight="400" fill="#516777" text-anchor="middle">2</text>
+<line x1="960" y1="145" x2="960" y2="438" stroke="#D7E2E6" stroke-width="1"/>
+<text x="960" y="464" font-size="15" font-weight="400" fill="#516777" text-anchor="middle">4</text>
+<line x1="1012" y1="145" x2="1012" y2="438" stroke="#D7E2E6" stroke-width="1"/>
+<text x="1012" y="464" font-size="15" font-weight="400" fill="#516777" text-anchor="middle">5</text>
+<text x="25" y="178" font-size="19" font-weight="700" fill="#153045" text-anchor="start">40 mm</text>
+<text x="165" y="178" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Fixed T2</text>
+<text x="388" y="178" font-size="18" font-weight="400" fill="#153045" text-anchor="middle">117</text>
+<text x="501" y="178" font-size="18" font-weight="700" fill="#153045" text-anchor="middle">129</text>
+<line x1="742.2084" y1="172" x2="1014.86" y2="172" stroke="#246298" stroke-width="3"/>
+<line x1="742.2084" y1="166" x2="742.2084" y2="178" stroke="#246298" stroke-width="2"/>
+<line x1="1014.86" y1="166" x2="1014.86" y2="178" stroke="#246298" stroke-width="2"/>
+<circle cx="876.8" cy="172" r="6" fill="#246298"/>
+<text x="1073" y="178" font-size="18" font-weight="700" fill="#246298" text-anchor="middle">+2.4</text>
+<text x="165" y="223" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Clean</text>
+<text x="388" y="223" font-size="18" font-weight="400" fill="#153045" text-anchor="middle">78</text>
+<text x="501" y="223" font-size="18" font-weight="700" fill="#153045" text-anchor="middle">82</text>
+<line x1="676.1684" y1="217" x2="910.1736" y2="217" stroke="#246298" stroke-width="3"/>
+<line x1="676.1684" y1="211" x2="676.1684" y2="223" stroke="#246298" stroke-width="2"/>
+<line x1="910.1736" y1="211" x2="910.1736" y2="223" stroke="#246298" stroke-width="2"/>
+<circle cx="793.6" cy="217" r="6" fill="#246298"/>
+<text x="1073" y="223" font-size="18" font-weight="700" fill="#246298" text-anchor="middle">+0.8</text>
+<text x="165" y="268" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Joint</text>
+<text x="388" y="268" font-size="18" font-weight="400" fill="#153045" text-anchor="middle">67</text>
+<text x="501" y="268" font-size="18" font-weight="700" fill="#153045" text-anchor="middle">68</text>
+<line x1="676.7716" y1="262" x2="846.354" y2="262" stroke="#246298" stroke-width="3"/>
+<line x1="676.7716" y1="256" x2="676.7716" y2="268" stroke="#246298" stroke-width="2"/>
+<line x1="846.354" y1="256" x2="846.354" y2="268" stroke="#246298" stroke-width="2"/>
+<circle cx="762.4" cy="262" r="6" fill="#246298"/>
+<text x="1073" y="268" font-size="18" font-weight="700" fill="#246298" text-anchor="middle">+0.2</text>
+<text x="25" y="333" font-size="19" font-weight="700" fill="#153045" text-anchor="start">10 mm</text>
+<text x="165" y="333" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Fixed T2</text>
+<text x="388" y="333" font-size="18" font-weight="400" fill="#153045" text-anchor="middle">113</text>
+<text x="501" y="333" font-size="18" font-weight="700" fill="#153045" text-anchor="middle">116</text>
+<line x1="654.0684" y1="327" x2="913.8292" y2="327" stroke="#007B72" stroke-width="3"/>
+<line x1="654.0684" y1="321" x2="654.0684" y2="333" stroke="#007B72" stroke-width="2"/>
+<line x1="913.8292" y1="321" x2="913.8292" y2="333" stroke="#007B72" stroke-width="2"/>
+<circle cx="783.2" cy="327" r="6" fill="#007B72"/>
+<text x="1073" y="333" font-size="18" font-weight="700" fill="#007B72" text-anchor="middle">+0.6</text>
+<text x="165" y="378" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Clean</text>
+<text x="388" y="378" font-size="18" font-weight="400" fill="#153045" text-anchor="middle">78</text>
+<text x="501" y="378" font-size="18" font-weight="700" fill="#153045" text-anchor="middle">78</text>
+<line x1="640.7148" y1="372" x2="862.4116" y2="372" stroke="#007B72" stroke-width="3"/>
+<line x1="640.7148" y1="366" x2="640.7148" y2="378" stroke="#007B72" stroke-width="2"/>
+<line x1="862.4116" y1="366" x2="862.4116" y2="378" stroke="#007B72" stroke-width="2"/>
+<circle cx="752.0" cy="372" r="6" fill="#007B72"/>
+<text x="1073" y="378" font-size="18" font-weight="700" fill="#007B72" text-anchor="middle">0.0</text>
+<text x="165" y="423" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Joint</text>
+<text x="388" y="423" font-size="18" font-weight="400" fill="#153045" text-anchor="middle">67</text>
+<text x="501" y="423" font-size="18" font-weight="700" fill="#153045" text-anchor="middle">65</text>
+<line x1="648.6136" y1="417" x2="810.8224" y2="417" stroke="#007B72" stroke-width="3"/>
+<line x1="648.6136" y1="411" x2="648.6136" y2="423" stroke="#007B72" stroke-width="2"/>
+<line x1="810.8224" y1="411" x2="810.8224" y2="423" stroke="#007B72" stroke-width="2"/>
+<circle cx="731.2" cy="417" r="6" fill="#007B72"/>
+<text x="1073" y="423" font-size="18" font-weight="700" fill="#007B72" text-anchor="middle">-0.4</text>
+<line x1="24" y1="140" x2="1126" y2="140" stroke="#B7C6CD" stroke-width="1"/>
+<line x1="24" y1="289" x2="1126" y2="289" stroke="#B7C6CD" stroke-width="1"/>
+<line x1="24" y1="481" x2="1126" y2="481" stroke="#B7C6CD" stroke-width="1"/>
+<text x="24" y="510" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Fixed T2 uses the original correspondence. Clean requires full rematching, lengths within 3 mm, T2 and cutting checks.</text>
+<text x="24" y="538" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Joint adds correct and satisfied declarations. Markers show Program minus Geometry. Bars show descriptive 95% intervals</text>
+<text x="24" y="565" font-size="16" font-weight="400" fill="#516777" text-anchor="start">from 10,000 paired resamples of 325 reference contour topologies. Rejected generations count against both methods.</text>
+</g></svg>
