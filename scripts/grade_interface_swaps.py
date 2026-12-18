@@ -199,7 +199,7 @@ def run(root, paired, refs, first, published):
     private(root)
     pred = root / "swap_plans"
     orig = root / "quadrant_grade"
-    out = root / "swap_grade"
+    out = root / "swap_checked"
     p, idx = inputs(pred, "all", "decode_interface_swaps")
     a, oid = inputs(orig, "all", "grade_quadrant_plans")
     if not (
@@ -247,7 +247,9 @@ def run(root, paired, refs, first, published):
             bank,
             [idx[name], oid[name]],
         )
-        if published and row != checked(out, files, i):
+        if published and {**row, "source": digest(out / "protocol.json")} != checked(
+            out, files, i
+        ):
             raise ValueError("Changed score")
         rows.append(row)
     t = {} if first else tables(rows, bank.counts)
