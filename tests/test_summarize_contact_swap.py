@@ -55,3 +55,25 @@ def test_count_both_ends_including_darts():
         tuple(origin(["seam_equal", [a, 0], [b, 1]], {"z"}) for a, b in edges)
         == ORIGINS
     )
+
+
+def test_crossed_choice_uses_one_selector_and_one_policy():
+    from summarize_contact_swap import EDITS, RULES, joint_choices
+
+    rows = [sample("host"), sample("free")]
+    for i, r in enumerate(rows):
+        r["group"] = i
+        r["select"] = {
+            "choices": {
+                m: {k: (m if i and k == "emitted" else "host") for k in RULES}
+                for m in EDITS
+            }
+        }
+        for values in r["scores"].values():
+            values["emitted"]["n_pred"] = 6
+            for k in RULES:
+                values[k] = values["emitted"]
+    res = joint_choices(rows)
+    assert len(res["contact_choice.csv"]) == 14
+    assert len(res["contact_choice_pairs.csv"]) == 48
+    assert res["contact_choice.csv"][0]["verified"] == 2

@@ -350,9 +350,7 @@ def joint_choices(rows):
         def diff(r, k, d, m=m):
             val = selection(r, m, "emitted", "emitted")[d]
             other = (
-                score(r, "host")
-                if k == "host"
-                else selection(r, m, k, "emitted", "emitted")
+                score(r, "host") if k == "host" else selection(r, m, k, "emitted")
             )[d]
             return (val - other) / (1e6 if d.endswith("_ppm") else 1)
 
