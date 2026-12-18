@@ -30,3 +30,43 @@ def test_no_reference_features():
     s["E"].update(complete=True, verified=True)
     assert old == choose(s)
     assert old["lookup"] == old["native"] == "G"
+
+
+def test_decision_needs_a_gain_over_the_matched_pair():
+    from grade_paired_redraft import decision
+
+    data = {
+        k: {
+            "verified": 10,
+            "joint": 7,
+            "t1_fail": 2,
+            "iou_ppm": 800000,
+            "f1_ppm": 600000,
+        }
+        for k in ("native", "lookup", "G", "E")
+    }
+    p = [
+        {
+            "method": "native",
+            "control": "lookup",
+            "metric": "verified",
+            "lo_ppm": 10,
+            "group_lo": 1,
+        }
+    ]
+    data["native"]["verified"] = 11
+    assert decision(data, p)["advance"]
+    data["lookup"]["verified"] = 11
+    assert not decision(data, p)["advance"]
+    data["lookup"]["verified"] = 10
+    p[0]["group_lo"] = 0
+    assert not decision(data, p)["advance"]
+    p[0]["group_lo"] = 1
+    data["native"]["iou_ppm"] -= 5001
+    assert not decision(data, p)["advance"]
+
+
+def test_incomplete_t2_pass_is_still_partial():
+    from grade_paired_redraft import step
+
+    assert step({"generation_rejected": 0, "complete": 0, "t2": 1}) == "partial"
