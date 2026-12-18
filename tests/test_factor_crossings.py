@@ -49,3 +49,38 @@ def test_failures_and_no_cross_candidate_credit():
     assert b["first"]["incidence"] == 0
     assert b["four"]["incidence"] == 1 and b["four"]["new_graph"] == 0
     assert b["four"]["fail"] == 1
+
+
+def test_revealing_presence_allows_other_ports_and_absence_is_pinned():
+    from audit_crossing_support import allowed, inventory, reference, solve
+    from propose_bundle_graphs import Search
+
+    a, b, c = "left_a", "wb_b", "wb_c"
+    keys = [(a,), (b,), (c,), (a, b), (b, c)]
+    panel = [(), (1, 0, 0), (0, 1, 0)]
+    edge = [(), ((0, 0, 2),), ((1, 1, 2),)]
+    d = Search(keys, [panel, panel, panel, edge, edge])
+    t, v, actions = reference(
+        {
+            "meta": {},
+            "panels": [{"name": k, "edges": [0] * 3, "verts": [0] * 3} for k in (b, a)],
+            "stitches": [[[b, 0], [a, 0], 0, 1]],
+        }
+    )
+    z = np.array(
+        [0.0, 1.0, 4.0] * 2 + [4.0, 0.0, 0.0] + [0.0, 1.0, 6.0] + [5.0, 1.0, 1.0]
+    )
+    assert allowed(d, v, "presence").tolist() == [1, 2, 4, 5, 6, 9, 10, 11, 12, 13, 14]
+    assert allowed(d, v, "inside").tolist() == list(range(13))
+    assert solve(d, d.costs(z), v, "presence", t)["plan"]["picks"] == [2, 2, 0, 2, 0]
+    assert solve(d, d.costs(z), v, "mask", t)["plan"]["picks"] == [1, 1, 0, 1, 0]
+    assert solve(d, d.costs(z), v, "cross", t)["plan"]["actions"] == actions
+    stats = inventory(d, z, v, actions, [3, 3, 3, 1, 3])["stats"]
+    assert (
+        stats["available"]
+        and stats["new"] == stats["new_four"] == 1
+        and stats["top"] == 0
+    )
+    v[a, b] = ((2, 2, 0),)
+    assert solve(d, d.costs(z), v, "cross", t)["state"] == "missing"
+    assert inventory(d, z, v, actions, [3] * 5)["stats"]["cross"] == 1
