@@ -1,0 +1,10 @@
+support,n,misses,supported,strict,same_names,same_degrees,same_sequence
+all,500,20,18,18,18,0,4
+familiar,389,5,5,5,5,0,1
+boundary,69,7,6,6,7,0,1
+novel,42,8,7,7,6,0,2
+all_text,337,12,10,10,11,0,2
+familiar_text,271,2,2,2,2,0,0
+boundary_text,43,5,4,4,5,0,1
+novel_text,23,5,4,4,4,0,1
+miss,18,5,4,4,4,0,1
