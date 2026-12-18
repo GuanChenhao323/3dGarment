@@ -105,3 +105,71 @@ def test_response_strata():
             == z["full_rule"]
         )
         assert sum(rows[k, s]["n"] for k in ("within20", "within30", "above30")) == 16
+
+
+def test_margin_crossings_and_retention():
+    crossings = table("margins_crossings", "group", "stage")
+    conversion = table("conversion_motion", "schedule", "variant")
+    direct = conversion["direct", "base"]
+    for (g, k), v in crossings.items():
+        assert v["new"] == v["equal"] + v["ease"] + v["gather"]
+        assert 0 <= v["tiny"] <= v["new"] and 0 <= v["close"] <= v["new"]
+        if g == "all":
+            assert v["new"] == direct[k + "_bad_new"]
+        else:
+            assert v["n"] == direct["analytic_pass"]
+    scores = table("margins_scores", "method")
+    orig = scores["direct",]
+    assert orig["retained"] == direct["retained"]
+    for r in scores.values():
+        assert (
+            sum(
+                r[k]
+                for k in (
+                    "original",
+                    "unsatisfied",
+                    "already",
+                    "accepted",
+                    "safety",
+                    "limit",
+                    "budget",
+                    "lost",
+                    "unchanged",
+                )
+            )
+            == r["n"]
+        )
+        assert r["extra_um"] <= 1000
+        assert (
+            0 <= r["retained"] <= r["joint"] <= r["verified"] <= r["n"] == direct["n"]
+        )
+        assert orig["retained"] + r["gain"] - r["loss"] == r["retained"]
+
+
+def test_edit_and_assembly_denominators():
+    convert = table("conversion_motion", "schedule", "variant")
+    for (_, kind), r in convert.items():
+        assert r["n"] == 16
+        if kind == "edit":
+            assert r["available"] + r["no_gather"] + r["solver_failed"] == r["n"]
+        for stage in ("analytic", "dxf", "mesh"):
+            assert (
+                r["retained"]
+                <= r[stage + "_pass"]
+                <= r[stage + "_valid"]
+                <= r["available"]
+            )
+            assert r["target_retained"] <= r[stage + "_target"] <= r[stage + "_valid"]
+    sims = table("assembly_motion", "arm")
+    assert set(sims) == {("original_base",), ("direct_base",), ("direct_edit",)}
+    for a in sims.values():
+        assert (
+            a["attempted"] == 1
+            and a["eligible"] <= convert["direct", "edit"]["available"]
+        )
+        assert a["completed"] + a["exception"] <= 1
+    ref = table("control_motion", "arm")["reference",]
+    for a in [ref, *sims.values()]:
+        if a["completed"]:
+            assert a["frames"] == a["simulated"] == 240
+            assert 0 <= a["seam_mean_um"] <= a["seam_max_um"]

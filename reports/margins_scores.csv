@@ -1,0 +1,4 @@
+method,n,original,unsatisfied,already,accepted,safety,limit,budget,lost,unchanged,extra_um,verified,joint,t2,joint_lost,retained,gain,loss,iou_ppm,f1_ppm
+direct,16,16,0,0,0,0,0,0,0,0,0,10,10,11,0,3,0,0,812603,1000000
+fixed,16,0,5,3,5,0,0,3,0,0,940,10,10,11,0,7,4,0,812609,1000000
+scaled,16,0,5,3,6,0,0,2,0,0,1000,10,10,11,0,8,5,0,812618,988281
