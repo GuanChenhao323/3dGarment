@@ -1,0 +1,13 @@
+method,metric,gain,loss,ppm,lo,hi,group_lo,group_hi
+local,incidence,14,1,26000,12000,42000,11210,42654
+local,oriented,13,1,24000,10000,40000,9690,40161
+local,exact,18,3,30000,14000,48000,10204,52252
+counts,incidence,3,0,6000,0,14000,0,13780
+counts,oriented,4,0,8000,2000,16000,1866,16913
+counts,exact,2,0,4000,0,10000,0,10352
+program,incidence,17,3,28000,12000,46000,10601,47170
+program,oriented,16,2,28000,12000,44000,11561,46123
+program,exact,21,3,36000,18000,56000,15180,59260
+shift,incidence,0,1,-2000,-6000,0,-6508,0
+shift,oriented,0,0,0,0,0,0,0
+shift,exact,0,0,0,0,0,0,0
