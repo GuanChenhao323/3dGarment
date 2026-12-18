@@ -1,0 +1,6 @@
+method,n,ok,missing,infeasible,limit,invalid,both,incidence,oriented,exact,first,four
+presence,42,42,0,0,0,0,18,13,9,4,42,42
+size,42,41,0,1,0,0,34,28,18,18,2,34
+degree,42,42,0,0,0,0,42,41,28,11,4,35
+counts,42,41,0,1,0,0,41,40,27,24,2,25
+mask,42,41,1,0,0,0,41,40,27,27,1,24

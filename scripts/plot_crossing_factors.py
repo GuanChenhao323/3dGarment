@@ -52,17 +52,24 @@ def figure():
         (
             ("blind", "None"),
             ("cross", "Crossings"),
-            ("presence", "Panel set"),
-            ("mask", "Panel masks"),
             ("inside", "Internal seams"),
+            ("presence", "Panel set"),
+            ("size", "Set + edge counts"),
+            ("degree", "Set + degrees"),
+            ("counts", "Set + both counts"),
+            ("mask", "Panel masks"),
         )
     ):
-        r = one("crossing_support_reveal", support="novel", method=method)
+        r = (
+            one("panel_occupancy_counts", method=method)
+            if j >= 3
+            else one("crossing_support_reveal", support="novel", method=method)
+        )
         assert r["n"] == 42
         if not j:
             assert r["incidence"] == first["incidence"]
-        y = 150 + j * 41
-        text(533, y, label, 17, INK, True)
+        y = 136 + j * 28
+        text(533, y, label, 16, INK, True)
         draw(713, y, r["incidence"], RUST if j else TEAL)
     text(
         18,

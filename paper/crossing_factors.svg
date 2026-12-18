@@ -29,26 +29,38 @@
 <rect x="164" y="302" width="252" height="18" rx="2" fill="#EEF2F5"/>
 <rect x="164" y="302" width="78" height="18" rx="2" fill="#246298"/>
 <text x="429" y="317" font-size="16" font-weight="700" fill="#246298">13</text>
-<text x="533" y="150" font-size="17" font-weight="700" fill="#153045">None</text>
-<rect x="713" y="135" width="252" height="18" rx="2" fill="#EEF2F5"/>
-<rect x="713" y="135" width="36" height="18" rx="2" fill="#007B72"/>
-<text x="978" y="150" font-size="16" font-weight="700" fill="#007B72">6</text>
-<text x="533" y="191" font-size="17" font-weight="700" fill="#153045">Crossings</text>
-<rect x="713" y="176" width="252" height="18" rx="2" fill="#EEF2F5"/>
-<rect x="713" y="176" width="96" height="18" rx="2" fill="#AE411D"/>
-<text x="978" y="191" font-size="16" font-weight="700" fill="#AE411D">16</text>
-<text x="533" y="232" font-size="17" font-weight="700" fill="#153045">Panel set</text>
-<rect x="713" y="217" width="252" height="18" rx="2" fill="#EEF2F5"/>
-<rect x="713" y="217" width="78" height="18" rx="2" fill="#AE411D"/>
-<text x="978" y="232" font-size="16" font-weight="700" fill="#AE411D">13</text>
-<text x="533" y="273" font-size="17" font-weight="700" fill="#153045">Panel masks</text>
-<rect x="713" y="258" width="252" height="18" rx="2" fill="#EEF2F5"/>
-<rect x="713" y="258" width="240" height="18" rx="2" fill="#AE411D"/>
-<text x="978" y="273" font-size="16" font-weight="700" fill="#AE411D">40</text>
-<text x="533" y="314" font-size="17" font-weight="700" fill="#153045">Internal seams</text>
-<rect x="713" y="299" width="252" height="18" rx="2" fill="#EEF2F5"/>
-<rect x="713" y="299" width="222" height="18" rx="2" fill="#AE411D"/>
-<text x="978" y="314" font-size="16" font-weight="700" fill="#AE411D">37</text>
+<text x="533" y="136" font-size="16" font-weight="700" fill="#153045">None</text>
+<rect x="713" y="121" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="121" width="36" height="18" rx="2" fill="#007B72"/>
+<text x="978" y="136" font-size="16" font-weight="700" fill="#007B72">6</text>
+<text x="533" y="164" font-size="16" font-weight="700" fill="#153045">Crossings</text>
+<rect x="713" y="149" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="149" width="96" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="164" font-size="16" font-weight="700" fill="#AE411D">16</text>
+<text x="533" y="192" font-size="16" font-weight="700" fill="#153045">Internal seams</text>
+<rect x="713" y="177" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="177" width="222" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="192" font-size="16" font-weight="700" fill="#AE411D">37</text>
+<text x="533" y="220" font-size="16" font-weight="700" fill="#153045">Panel set</text>
+<rect x="713" y="205" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="205" width="78" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="220" font-size="16" font-weight="700" fill="#AE411D">13</text>
+<text x="533" y="248" font-size="16" font-weight="700" fill="#153045">Set + edge counts</text>
+<rect x="713" y="233" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="233" width="168" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="248" font-size="16" font-weight="700" fill="#AE411D">28</text>
+<text x="533" y="276" font-size="16" font-weight="700" fill="#153045">Set + degrees</text>
+<rect x="713" y="261" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="261" width="246" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="276" font-size="16" font-weight="700" fill="#AE411D">41</text>
+<text x="533" y="304" font-size="16" font-weight="700" fill="#153045">Set + both counts</text>
+<rect x="713" y="289" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="289" width="240" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="304" font-size="16" font-weight="700" fill="#AE411D">40</text>
+<text x="533" y="332" font-size="16" font-weight="700" fill="#153045">Panel masks</text>
+<rect x="713" y="317" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="317" width="240" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="332" font-size="16" font-weight="700" fill="#AE411D">40</text>
 <text x="18" y="365" font-size="15" font-weight="400" fill="#516777">A reference checks whether any proposal matches. Only the first choice is selected from the image alone.</text>
 <text x="18" y="387" font-size="15" font-weight="400" fill="#516777">Each intervention in B supplies a different amount of information. All bars span the same 42 designs.</text>
 </g></svg>
