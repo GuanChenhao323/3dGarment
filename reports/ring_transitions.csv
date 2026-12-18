@@ -1,0 +1,5 @@
+control,change,n,length,unstable_or_cut,instruction,success
+original,gain,10,6,0,3,1
+original,loss,6,5,0,0,1
+separate,gain,4,4,0,0,0
+separate,loss,4,4,0,0,0

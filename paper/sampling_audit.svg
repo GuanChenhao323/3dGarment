@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="628" viewBox="0 0 1100 628" role="img" aria-labelledby="title desc">
+<title id="title">Sensitivity to the starting point on each panel</title>
+<desc id="desc">Complete matches on 500 equivalent reference designs and outcomes for archived 8B generations with three different panel sampling origins.</desc>
+<rect width="1100" height="628" fill="white"/><g font-family="Arial, sans-serif">
+<text x="26" y="38" fill="#153045" font-weight="700" font-size="26" text-anchor="start">The first sampled point can change which panels match</text>
+<text x="26" y="73" fill="#246298" font-weight="700" font-size="19" text-anchor="start">A   Reference geometry compared with itself</text>
+<text x="26" y="102" fill="#516777" font-weight="400" font-size="16" text-anchor="start">The cut lines, directions and stitch endpoints are identical in all three comparisons.</text>
+<line x1="294" y1="135" x2="934" y2="135" stroke="#E2EBF0" stroke-width="17"/>
+<line x1="294" y1="135" x2="934.0" y2="135" stroke="#246298" stroke-width="17"/>
+<text x="26" y="141" fill="#153045" font-weight="400" font-size="16" text-anchor="start">Original numbering</text>
+<text x="1064" y="141" fill="#153045" font-weight="700" font-size="18" text-anchor="end">500 / 500</text>
+<line x1="294" y1="171" x2="934" y2="171" stroke="#E2EBF0" stroke-width="17"/>
+<line x1="294" y1="171" x2="795.76" y2="171" stroke="#AE411D" stroke-width="17"/>
+<text x="26" y="177" fill="#153045" font-weight="400" font-size="16" text-anchor="start">Start one edge later</text>
+<text x="1064" y="177" fill="#153045" font-weight="700" font-size="18" text-anchor="end">392 / 500</text>
+<line x1="294" y1="207" x2="934" y2="207" stroke="#E2EBF0" stroke-width="17"/>
+<line x1="294" y1="207" x2="934.0" y2="207" stroke="#246298" stroke-width="17"/>
+<text x="26" y="213" fill="#153045" font-weight="400" font-size="16" text-anchor="start">Canonical start on both sides</text>
+<text x="1064" y="213" fill="#153045" font-weight="700" font-size="18" text-anchor="end">500 / 500</text>
+<line x1="26" y1="238" x2="1070" y2="238" stroke="#C4D5DE" stroke-width="2"/>
+<text x="26" y="271" fill="#007B72" font-weight="700" font-size="19" text-anchor="start">B   Archived 8B generations on 500 development images</text>
+<text x="26" y="301" fill="#516777" font-weight="400" font-size="16" text-anchor="start">Only the panel sampler changes. Each method keeps the same generated geometry and solver outputs.</text>
+<text x="26" y="348" fill="#153045" font-weight="700" font-size="16" text-anchor="start">Sampling</text>
+<text x="375" y="348" fill="#153045" font-weight="700" font-size="16" text-anchor="end">Geometry raw</text>
+<text x="541" y="348" fill="#153045" font-weight="700" font-size="16" text-anchor="end">Procedure</text>
+<text x="690" y="348" fill="#153045" font-weight="700" font-size="16" text-anchor="end">Program</text>
+<text x="1056" y="348" fill="#153045" font-weight="700" font-size="16" text-anchor="end">Program minus Procedure</text>
+<text x="375" y="373" fill="#516777" font-weight="400" font-size="14" text-anchor="end">T2   /   Verified</text>
+<text x="541" y="373" fill="#516777" font-weight="400" font-size="14" text-anchor="end">T2   /   Verified</text>
+<text x="690" y="373" fill="#516777" font-weight="400" font-size="14" text-anchor="end">T2   /   Verified</text>
+<text x="1056" y="373" fill="#516777" font-weight="400" font-size="14" text-anchor="end">Difference in verified count</text>
+<text x="26" y="411" fill="#153045" font-weight="400" font-size="17" text-anchor="start">Original</text>
+<text x="375" y="411" fill="#153045" font-weight="400" font-size="17" text-anchor="end">80   /   59</text>
+<text x="541" y="411" fill="#153045" font-weight="400" font-size="17" text-anchor="end">109   /   76</text>
+<text x="690" y="411" fill="#153045" font-weight="400" font-size="17" text-anchor="end">108   /   76</text>
+<text x="1056" y="411" fill="#007B72" font-weight="700" font-size="18" text-anchor="end">0</text>
+<text x="26" y="459" fill="#153045" font-weight="400" font-size="17" text-anchor="start">Start one edge later</text>
+<text x="375" y="459" fill="#153045" font-weight="400" font-size="17" text-anchor="end">80   /   59</text>
+<text x="541" y="459" fill="#153045" font-weight="400" font-size="17" text-anchor="end">109   /   76</text>
+<text x="690" y="459" fill="#153045" font-weight="400" font-size="17" text-anchor="end">108   /   76</text>
+<text x="1056" y="459" fill="#007B72" font-weight="700" font-size="18" text-anchor="end">0</text>
+<text x="26" y="507" fill="#153045" font-weight="400" font-size="17" text-anchor="start">Canonical start</text>
+<text x="375" y="507" fill="#153045" font-weight="400" font-size="17" text-anchor="end">80   /   59</text>
+<text x="541" y="507" fill="#153045" font-weight="400" font-size="17" text-anchor="end">109   /   76</text>
+<text x="690" y="507" fill="#153045" font-weight="400" font-size="17" text-anchor="end">109   /   76</text>
+<text x="1056" y="507" fill="#007B72" font-weight="700" font-size="18" text-anchor="end">0</text>
+<line x1="26" y1="536" x2="1070" y2="536" stroke="#C4D5DE" stroke-width="2"/>
+<text x="26" y="570" fill="#516777" font-weight="400" font-size="16" text-anchor="start">Procedure uses the geometry model and a training lookup. Program executes its own predicted instructions.</text>
+<text x="26" y="599" fill="#516777" font-weight="400" font-size="16" text-anchor="start">T2 can pass with partial correspondence. Verification requires complete, stable matches and valid cutting geometry.</text>
+</g></svg>

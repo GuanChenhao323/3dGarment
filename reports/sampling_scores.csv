@@ -1,0 +1,10 @@
+mode,method,n,rejected,changed,different,matched,complete,t2,strict,verified
+original,raw,500,26,0,0,7823,141,80,64,59
+original,procedure,500,26,0,0,7823,141,109,81,76
+original,emitted,500,32,0,0,7632,126,108,78,76
+next,raw,500,26,130,110,7838,139,80,64,59
+next,procedure,500,26,130,110,7838,139,109,81,76
+next,emitted,500,32,124,104,7635,128,108,78,76
+anchor,raw,500,26,120,107,7884,142,80,64,59
+anchor,procedure,500,26,120,107,7884,142,109,81,76
+anchor,emitted,500,32,132,120,7737,132,109,78,76
