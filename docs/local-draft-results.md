@@ -34,15 +34,18 @@ Local agreement recovered 14 graphs and lost one, a paired increase of 2.6 perce
 
 Of 7,710 joint votes, 293 had no corresponding local alternative. The original optimum met 5,610. Local met 5,961. Counting named choices including absence, it repaired 92 panel masks and 184 bundles, and broke 42 masks and 86 bundles. On the 42 novel graphs it repaired three masks and broke eight. The corresponding bundle counts were 17 and ten. The conditioned model can improve some choices on a garment while losing a necessary panel.
 
+A retrospective [audit of the source drawings](../reports/local_draft_sources.csv) found that neither native draft had the correct graph on 11 of the 14 Local gains and 14 of the 17 Program-only gains. A selector restricted to whole drafts and the old Joint plan would miss these cases. None of the new graph hits were among the 42 training-novel graphs. The results support local combination for familiar graphs. They cannot establish extrapolation to new graphs.
+
 The [decision](../reports/local_draft_gate.csv) fails the novel-graph requirement. Counts and the wrong-image control show smaller overall gains or none. Program alone gained 17 graphs and lost three. We registered [an exploratory follow-up](single-draft-projection.md) for this control after observing these outcomes. Additional decoding cost and shared model errors preclude claims about equal-compute gains here.
 
 [All strata](../reports/local_draft_scores.csv) · [Paired differences](../reports/local_draft_pairs.csv)
 
 ## Replay
 
-Use the private paths in [redraw replay](redraw-replay.md) and the sealed development archives. With CPU inference and a single numerical thread, run each command with `--first` then without it. Rerun the second with `--published` to compare all stored scores with the public tables. Receipts are in the [daily log](../reports/daily/2026-12-18.md).
+Use the private paths in [redraw replay](redraw-replay.md) and the sealed development archives. With CPU inference and a single numerical thread, run each command with `--first` then without it. Rerun the last two with `--published` to compare all stored scores with the public tables. Receipts are in the [daily log](../reports/daily/2026-12-18.md).
 
 ```bash
 nice -n19 "$py" -B scripts/local_draft_guidance.py "${d[@]}" "$star" "$val" "$paired"
 nice -n19 "$py" -B scripts/grade_local_draft_guidance.py "$star" "$paired" "$refs"
+nice -n19 "$py" -B scripts/audit_local_sources.py "$star"
 ```
