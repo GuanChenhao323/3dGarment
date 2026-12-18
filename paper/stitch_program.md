@@ -2008,3 +2008,18 @@ Degree-first recovered nine of 42 unseen panel graphs, compared with six for Fla
 On the [same 500 images](../docs/paired-fidelity-results.md), 25 of the 37 T2 gains over raw Geometry retained or improved both mean panel IoU and stitch F1. Eighteen also verified. The 37 gains contributed +0.0092 to the mean F1 difference, whereas the 383 shared failures contributed −0.0284. Over all common minima for IoU and F1, Emitted led raw Geometry in passing count across 94.5% of the threshold square. Against Geometry with the training lookup it led across only 17.6% and trailed across 70.8%. Uniform area is a sensitivity measure. It gives no estimate of users' preferences.
 
 On identical Program drawings, Emitted gained 22 T2 passes and lost ten against equalization. In 16 gains the raw pattern already passed and Emitted left every vertex unchanged. In six it actively repaired a failed drawing. Four active repairs and 15 unchanged drawings verified. The distinction matters when judging shape. Among the 22 gains, 15 lost raster IoU relative to equalization. Fourteen losses persisted under polygon integration with frozen panel assignments, with mean IoU change −0.00272 in that subset. Ten occurred on drawings where Emitted made zero movement. The equal-length projection increased their shape overlap but broke the seam check. A smaller displacement bound cannot improve an unchanged result.
+
+
+## Which instructions need to be executed?
+
+![Effect of omitting or executing non-equality constraints](exempt_seams.svg)
+
+On each Program drawing we [removed all predicted non-equalities](../docs/exempt-seams-results.md) from the solver while retaining every seam in the independent check. This preserved all 16 stationary T2 gains over equalization. Full execution raised verification from 71 to 76 of 500 images. It gained five designs and lost none (+1.0 percentage point, paired percentile interval +0.2 to +2.0). With five discordant pairs, a two-sided exact test gives 0.0625. Only two gains recovered all reference instructions. Four verification gains were obtained by adding ease alone and one by adding gathers alone. Full execution reduced mean panel IoU by 0.00170 relative to the equality mask.
+
+### Conditional execution of gathers
+
+![New seam failures by initial correspondence and selection policy](selective_gathers.svg)
+
+Executing gathers in addition to equalities and ease increased newly failing matched seams from 17 to 140. We [tested a design-level rule](../docs/selective-gathers-results.md) that executes gathers only when their addresses and donors agree with the training lookup. It retained all 76 verified designs and reduced newly failing seams to 26. Further requiring that the full solution satisfy every emitted request within 3 mm reduced the count to 20. Most of this reduction came from drawings with incomplete initial correspondence, which cannot verify. Skipping all gathers verified 75 designs.
+
+The combined rule passed T2 on 111 images against 109 for Geometry with the training lookup. The paired difference was +0.4 percentage points (−2.0 to +2.8). Both verified 76 designs, with 15 unique to each. Mean panel IoU and stitch F1 remained lower on Program. These development results show how selective execution can limit damage. They leave the central comparison between joint generation and lookup unresolved.
