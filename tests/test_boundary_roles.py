@@ -178,3 +178,43 @@ def test_missing_assignment_is_not_replaced():
         set(codes) == {"measured", "equal", "separate", "mode"}
         and codes["measured"] == good["operations"]
     )
+
+
+def test_execution_requires_mode_and_matched_fidelity():
+    from verify_role_draw import decision
+
+    scores = [
+        {
+            "method": m,
+            "n": 500,
+            "support": "all",
+            "verified": 5,
+            "iou_sum": 50000000,
+            "f1_sum": 50000000,
+        }
+        for m in ("program", "separate")
+    ]
+    pairs = [
+        {
+            "support": "all",
+            "control": m,
+            "metric": "joint",
+            "lo_ppm": 300,
+            "graph_lo": 100,
+        }
+        for m in ("mode", "measured")
+    ]
+    assert decision(scores, pairs)["advance"] == 1
+    pairs[0]["graph_lo"] = 0
+    assert not decision(scores, pairs)["advance"]
+    pairs[0]["graph_lo"] = 100
+    scores[0]["f1_sum"] -= 2500001
+    assert not decision(scores, pairs)["advance"]
+
+
+def test_invalid_outline_charged_to_all_methods():
+    from verify_role_draw import METHODS, evaluate
+
+    scores, _ = evaluate({"drawing": {"status": "invalid"}}, None, 0)
+    assert set(scores) == set(METHODS)
+    assert all(s["generation_rejected"] and not s["verified"] for s in scores.values())
