@@ -1,0 +1,6 @@
+event,complete_base,complete_program,verified_base,verified_program,joint_program,seams
+new,0,0,0,0,0,11
+new,0,1,0,0,0,1
+new,1,1,0,0,0,3
+removed,0,0,0,0,0,25
+removed,0,1,0,0,0,5

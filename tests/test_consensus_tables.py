@@ -97,3 +97,27 @@ def test_rematch_and_transitions():
     assert [gate({k: scores["final", k] for k in ARMS}, 1)] == rows("retention")
     base = scores["final", "no_ease"]
     assert (base["verified"], base["joint"], base["t2"]) == (114, 91, 178)
+
+
+def test_local_and_garment_events():
+    moved = rows("bridge")
+    for k, v in (("removed", 30), ("new", 15)):
+        assert sum(r["seams"] for r in moved if r["event"] == k) == v
+    assert not any(r["verified_program"] or r["verified_base"] for r in moved)
+    assert not any(r["complete_base"] for r in moved if r["event"] == "removed")
+    (losses,) = rows("losses")
+    assert losses["over"] == losses["false_gathers_on_ease"] == losses["changed"] == 3
+    assert all(
+        losses[k] == 2
+        for k in (
+            "designs",
+            "both_complete",
+            "unchanged",
+            "same_mapping",
+            "same_errors",
+            "self_pass",
+            "still_complete",
+            "t2_fail",
+        )
+    )
+    assert losses["cut_fail"] == losses["base_joint"] == 0
