@@ -24,3 +24,51 @@ def test_add_only_the_within_model_difference():
     w = scores(j, c + 21, c + 20, c + 23, True)
     for k in ("transfer", "placebo"):
         np.testing.assert_array_equal(v[k], w[k])
+
+
+def test_information_decomposition_and_oracle_union():
+    from grade_silent_caption import diagnostic
+
+    def row(j, s, c, t, h):
+        return {
+            "scores": {
+                k: {"incidence": v}
+                for k, v in zip(
+                    ("joint", "silent", "caption", "transfer"),
+                    (j, s, c, t),
+                    strict=True,
+                )
+            },
+            "cache": h,
+        }
+
+    d = diagnostic(
+        [
+            row(0, 0, 1, 0, 0),
+            row(0, 1, 1, 0, 0),
+            row(1, 0, 1, 0, 0),
+            row(0, 0, 0, 0, 1),
+            row(0, 0, 0, 0, 0),
+        ]
+    )
+    assert d["direct_rescue"] == d["training_rescue"] == d["cache_loss_direct"] == 1
+    assert d["joint_or_caption"] == 3
+    assert d["union"] == 4 and d["miss_all"] == 1
+
+
+def test_transfer_requires_both_controls_and_disjoint_strata():
+    from grade_silent_caption import decision
+
+    s = {
+        (g, m): {"incidence": n, "exact": 10}
+        for g in ("all", "boundary", "novel")
+        for m, n in zip(
+            ("joint", "caption", "transfer", "placebo"), (9, 10, 15, 14), strict=True
+        )
+    }
+    assert decision(s)["draw"]
+    s["all", "caption"]["incidence"] += 1
+    assert not decision(s)["draw"]
+    s["all", "caption"]["incidence"] -= 1
+    s["boundary", "transfer"]["incidence"] = 8
+    assert not decision(s)["draw"]
