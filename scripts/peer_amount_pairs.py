@@ -51,9 +51,15 @@ def compare(a, b, m):
     out["outside_failed"] = int(bool(bad - overlap))
     out["both_failed"] = int(bool(bad & overlap) and bool(bad - overlap))
     out["full"] = int(not bad)
+    for reason in ("kind", "donor", "value"):
+        group = {k for k in overlap if conflict(ra[k], rb[k]) == reason}
+        out[reason + "_pairs"] = int(bool(group))
+        out[reason + "_failed"] = int(bool(group & bad))
     for k in overlap:
+        # Both predictions can be right on their own design even when
+        # the two reference roles or sides differ across the pair.
         if conflict(ra[k], rb[k]) != "value":
-            raise ValueError("Shared types and donors required")
+            continue
         kind = ra[k][0]
         out[kind] += 1
         x, y = a[m][k], b[m][k]
@@ -106,6 +112,12 @@ def tables(rows):
                         "conflict_failed",
                         "outside_failed",
                         "both_failed",
+                        "kind_pairs",
+                        "donor_pairs",
+                        "value_pairs",
+                        "kind_failed",
+                        "donor_failed",
+                        "value_failed",
                         "gather",
                         "ease",
                         "ordered",
