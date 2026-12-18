@@ -244,3 +244,22 @@ def test_geometric_recovery_can_differ_from_named():
         and x["loss"] == 1
         and x["instruction"] == 1
     )
+
+
+def test_fidelity_decomposes_zero_imputation():
+    from role_fidelity import decompose
+
+    def response(x):
+        return {"valid": int(x > 0), "iou_ppm": x, "f1_ppm": x}
+
+    rows = [
+        {"program": response(a), "mode": response(b)}
+        for a, b in ((0, 100), (240, 230), (0, 0), (50, 0))
+    ]
+    r = decompose(rows, "mode")[0]
+    assert (
+        r["common"] == 1
+        and r["common_sum"] == 10
+        and r["other_sum"] == -50
+        and r["total_sum"] == -40
+    )
