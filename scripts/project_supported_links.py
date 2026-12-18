@@ -70,7 +70,7 @@ def apply_filter(text, arm, base, candidate, tables):
 def run(root, data, validation, draw, fit, first):
     private(root)
     pred = root / "stitch_candidates"
-    out = root / "supported_plans"
+    out = root / "named8_plans"
     a, af = inputs(pred, "all", "propose_stitch_edits")
     d, df = inputs(draw, "all", "project_stitch_addresses")
     cases, txt, h = answers(data, validation, False)
@@ -122,7 +122,13 @@ def run(root, data, validation, draw, fit, first):
                 txt[arm][i - 1], arm, d["drawings"][arm], v["arms"][arm], tables
             )
             counts[arm] += int(arms[arm] is not None)
-        r = {"rank": i, "source": stamp, "input": [af[name], df[name]], "arms": arms}
+        # Canonical JSON has arrays for both tuple and list edge references.
+        r = {
+            "rank": i,
+            "source": stamp,
+            "input": [af[name], df[name]],
+            "arms": json.loads(compact(arms)),
+        }
         if not first and i <= 8 and checked(out, prev, i) != r:
             raise ValueError("Changed pilot")
         record_json(out / name, r)
