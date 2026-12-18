@@ -1,0 +1,17 @@
+program,geometry,metric,gain,loss,difference
+emitted_40,procedure_40,verified,16,12,4
+emitted_40,procedure_40,retained,16,12,4
+emitted_40,procedure_40,joint,12,11,1
+emitted_40,procedure_40,retained_joint,12,11,1
+ease_floor_40,procedure_floor_40,verified,11,16,-5
+ease_floor_40,procedure_floor_40,retained,11,16,-5
+ease_floor_40,procedure_floor_40,joint,12,11,1
+ease_floor_40,procedure_floor_40,retained_joint,12,11,1
+emitted_10,procedure_10,verified,14,14,0
+emitted_10,procedure_10,retained,14,14,0
+emitted_10,procedure_10,joint,10,12,-2
+emitted_10,procedure_10,retained_joint,10,12,-2
+ease_floor_10,procedure_floor_10,verified,11,18,-7
+ease_floor_10,procedure_floor_10,retained,11,18,-7
+ease_floor_10,procedure_floor_10,joint,10,12,-2
+ease_floor_10,procedure_floor_10,retained_joint,10,12,-2

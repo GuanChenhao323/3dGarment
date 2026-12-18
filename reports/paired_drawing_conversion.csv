@@ -1,0 +1,9 @@
+arm,policy,n,verified,dxf,mesh,retained,joint,retained_joint,dxf_failed,dxf_warn,dxf_lost,dxf_own_bad,mesh_failed,mesh_warn,mesh_lost,mesh_own_bad
+geometry,procedure_40,500,78,78,78,78,67,67,0,0,0,0,0,0,0,0
+geometry,procedure_floor_40,500,90,90,90,90,67,67,0,0,0,0,0,0,0,0
+geometry,procedure_10,500,78,78,78,78,67,67,0,0,0,0,0,0,0,0
+geometry,procedure_floor_10,500,86,86,86,86,67,67,0,0,0,0,0,0,0,0
+program,emitted_40,500,82,82,82,82,68,68,0,0,0,0,0,0,0,0
+program,ease_floor_40,500,85,85,85,85,68,68,0,0,0,0,0,0,0,0
+program,emitted_10,500,78,78,78,78,65,65,0,0,0,0,0,0,0,0
+program,ease_floor_10,500,79,79,79,79,65,65,0,0,0,0,0,0,0,0
