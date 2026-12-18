@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="568" viewBox="0 0 1040 568" role="img" aria-labelledby="title desc">
+<title id="title">Selecting plans and distinguishing partners</title>
+<desc id="desc">The same number of graphs are recovered with or without a length term. The bottom panel uses supplied alternatives for a separate controlled test.</desc>
+<rect width="1040" height="568" fill="white"/><g font-family="Arial, sans-serif">
+<text x="24" y="34" fill="#153045" font-size="24" font-weight="700" text-anchor="start">Does predicting lengths help select a stitch graph?</text>
+<text x="24" y="62" fill="#516777" font-size="16" font-weight="400" text-anchor="start">500 images    /    Four feasible plans per design    /    Correct panel multigraphs</text>
+<rect x="24" y="81" width="626.944" height="36" fill="#007B72"/>
+<text x="337.472" y="105" fill="white" font-size="18" font-weight="700" text-anchor="middle">316</text>
+<rect x="650.944" y="81" width="117.056" height="36" fill="#246298"/>
+<text x="709.472" y="105" fill="white" font-size="18" font-weight="700" text-anchor="middle">59</text>
+<rect x="768.0" y="81" width="248.0" height="36" fill="#516777"/>
+<text x="892.0" y="105" fill="white" font-size="18" font-weight="700" text-anchor="middle">125</text>
+<rect x="24" y="136" width="14" height="14" fill="#007B72"/>
+<text x="48" y="149" fill="#153045" font-size="16" font-weight="400" text-anchor="start">First choice correct</text>
+<rect x="355" y="136" width="14" height="14" fill="#246298"/>
+<text x="379" y="149" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Correct alternative available</text>
+<rect x="796" y="136" width="14" height="14" fill="#516777"/>
+<text x="820" y="149" fill="#153045" font-size="16" font-weight="400" text-anchor="start">All four miss</text>
+<text x="24" y="192" fill="#153045" font-size="18" font-weight="700" text-anchor="start">Declared changed 28 choices</text>
+<text x="365" y="192" fill="#007B72" font-size="17" font-weight="700" text-anchor="start">7 gained</text>
+<text x="516" y="192" fill="#AE411D" font-size="17" font-weight="700" text-anchor="start">7 lost</text>
+<text x="671" y="192" fill="#516777" font-size="17" font-weight="700" text-anchor="start">14 unchanged verdicts</text>
+<rect x="24" y="217" width="992" height="1" fill="#CDDADF"/>
+<text x="24" y="254" fill="#153045" font-size="22" font-weight="700" text-anchor="start">Can a request distinguish two possible partners?</text>
+<text x="24" y="282" fill="#516777" font-size="16" font-weight="400" text-anchor="start">Controlled swaps on matched panel masks. Each design contributes its average win rate minus loss rate.</text>
+<text x="222" y="321" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Two equal seams  (413 designs)</text>
+<text x="24" y="355" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Assume equality</text>
+<rect x="222" y="339" width="294" height="20" fill="#ECF1F4"/>
+<rect x="222" y="339" width="143.796576" height="20" fill="#516777"/>
+<text x="536" y="355" fill="#516777" font-size="16" font-weight="700" text-anchor="start">0.489</text>
+<text x="24" y="394" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Measured labels</text>
+<rect x="222" y="378" width="294" height="20" fill="#ECF1F4"/>
+<rect x="222" y="378" width="142.299234" height="20" fill="#246298"/>
+<text x="536" y="394" fill="#246298" font-size="16" font-weight="700" text-anchor="start">0.484</text>
+<text x="24" y="433" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Program labels</text>
+<rect x="222" y="417" width="294" height="20" fill="#ECF1F4"/>
+<rect x="222" y="417" width="140.33796" height="20" fill="#007B72"/>
+<text x="536" y="433" fill="#007B72" font-size="16" font-weight="700" text-anchor="start">0.477</text>
+<text x="24" y="472" fill="#153045" font-size="16" font-weight="400" text-anchor="start">True requests</text>
+<rect x="222" y="456" width="294" height="20" fill="#ECF1F4"/>
+<rect x="222" y="456" width="143.796576" height="20" fill="#AE411D"/>
+<text x="536" y="472" fill="#AE411D" font-size="16" font-weight="700" text-anchor="start">0.489</text>
+<text x="627" y="321" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Includes ease or gather  (123 designs)</text>
+<rect x="627" y="339" width="294" height="20" fill="#ECF1F4"/>
+<rect x="627" y="339" width="172.76880599999998" height="20" fill="#516777"/>
+<text x="941" y="355" fill="#516777" font-size="16" font-weight="700" text-anchor="start">0.588</text>
+<rect x="627" y="378" width="294" height="20" fill="#ECF1F4"/>
+<rect x="627" y="378" width="204.732192" height="20" fill="#246298"/>
+<text x="941" y="394" fill="#246298" font-size="16" font-weight="700" text-anchor="start">0.696</text>
+<rect x="627" y="417" width="294" height="20" fill="#ECF1F4"/>
+<rect x="627" y="417" width="197.642676" height="20" fill="#007B72"/>
+<text x="941" y="433" fill="#007B72" font-size="16" font-weight="700" text-anchor="start">0.672</text>
+<rect x="627" y="456" width="294" height="20" fill="#ECF1F4"/>
+<rect x="627" y="456" width="198.22097399999998" height="20" fill="#AE411D"/>
+<text x="941" y="472" fill="#AE411D" font-size="16" font-weight="700" text-anchor="start">0.674</text>
+<rect x="24" y="500" width="992" height="1" fill="#CDDADF"/>
+<text x="24" y="527" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Lower panel uses image estimates and supplied pairing alternatives. Each bar starts at zero and the track ends at one.</text>
+<text x="24" y="550" fill="#516777" font-size="15" font-weight="400" text-anchor="start">The last row uses reference instructions. Designs can contribute to both groups. Ties count as zero.</text>
+</g></svg>

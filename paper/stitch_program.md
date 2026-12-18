@@ -2040,3 +2040,14 @@ We [filtered links using training support](../docs/stitch-source-results.md), ke
 Program Emitted gained seven T2 passes, from 108 to 115 of 500. All seven remained incomplete. Four passed when we deleted links while holding the original solved coordinates fixed. Every previous failure in those four came from the equality fallback on deleted unmatched joins. The other three required both deletion and a new solution. Verification increased from 76 to 78. Both newly verified designs already passed T2 before filtering, and both recovered and satisfied the full reference program after filtering. Initial matched joins fell by 15 while mean stitch F1 increased by .0113 after rematching.
 
 Filtered Geometry with the procedure lookup verified 77 designs. Program gained 15 and lost 14 against it (+0.2 percentage points, paired 95% interval −2.0 to +2.2). Neither method achieved complete matching on any of the 111 unseen target contours. The different sets of gains motivate reporting verification and coverage alongside the registered T2 endpoint.
+
+
+### Cut lengths before partner selection
+
+![Selecting a graph and distinguishing two partners](edge_budgets.svg)
+
+We [predicted lengths on proposed panel boundaries](../docs/length-before-links-results.md) before constructing their outlines. On 19,260 occupied edges whose named masks agreed with the target, an image readout reduced mean absolute error from 59.5 mm with a training geometric mean to 47.1 mm. Across all 500 designs, rescoring four proposals by directed compatibility recovered seven correct multigraphs and lost seven. Both the original and revised choices matched 316 targets. The proposals contained a match on 375 designs.
+
+On those 375 designs the lowest-cost correct and incorrect graphs differed in panel or stitch count in 371 cases. Only ten comparisons changed a link between two panels that both retained their occupancy masks. A test on fixed edges therefore addresses a small part of this selection problem.
+
+In a separate diagnostic we supplied two possible pairings between the same four edges. We scored each design by the fraction favoring the reference minus the fraction favoring the swap. For trials involving an ease or gather request on 123 designs, predicting the request from one endpoint gave 0.672 with program labels, 0.696 with measured labels and 0.588 under equality. Across all 413 eligible designs these scores were 0.499, 0.508 and 0.499. This controlled result supports distinguishing unequal joins from plain seams under fixed alternatives. It gives no evidence of a benefit specific to program supervision for choosing the stitch graph.
