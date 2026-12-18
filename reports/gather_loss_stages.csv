@@ -1,0 +1,13 @@
+support,arm,n,complete,partners,positions,count,panels,any_panels,capacity,one_extra,two_extra,gather_edges,gather_pairs
+all,program,500,126,149,172,237,359,364,319,324,334,157,53
+all,geometry,500,141,160,181,242,376,379,333,338,351,166,71
+all,either,500,154,177,201,273,396,400,358,363,375,187,80
+nonmodal,program,303,37,53,67,105,191,195,160,165,174,157,53
+nonmodal,geometry,303,47,59,68,109,201,203,166,170,183,166,71
+nonmodal,either,303,52,67,81,126,215,218,183,188,200,187,80
+novel,program,42,0,0,0,1,16,18,9,11,12,7,1
+novel,geometry,42,0,0,0,0,15,16,6,8,9,5,1
+novel,either,42,0,0,0,1,18,20,10,12,14,9,1
+missing,program,220,0,0,5,41,112,115,80,85,94,85,11
+missing,geometry,220,0,0,4,41,119,121,84,88,101,89,15
+missing,either,220,0,0,7,52,132,135,100,105,117,106,21
