@@ -44,7 +44,7 @@ def swaps(names):
 
 def evaluate_map(p, t, old):
     a, b = _geoms(p, 2.0, "centroid"), _geoms(t, 2.0, "centroid")
-    match = _match_geoms(a, b)["pairs"]
+    match = _match_geoms(a, b, None)["pairs"]
     opt = {i: j for i, j, _ in match}
     same = {i: i for i in p.panels.keys() & t.panels.keys()}
     all_names = p.panels.keys() == t.panels.keys()
