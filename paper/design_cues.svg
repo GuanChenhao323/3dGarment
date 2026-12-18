@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="622" viewBox="0 0 1080 622" role="img" aria-labelledby="title desc">
+<title id="title">Finding and supplying a missing count</title>
+<desc id="desc">Top rows show the results of guessing a single missing regional count. Lower rows show privileged graph checks using target counts.</desc>
+<rect width="1080" height="622" fill="white"/><g font-family="Arial,sans-serif">
+<text x="24" y="36" font-size="24" fill="#153045" font-weight="700" text-anchor="start">Can the inputs identify one missing count?</text>
+<text x="24" y="65" font-size="16" fill="#516777" font-weight="400" text-anchor="start">18 described designs with unseen graphs, all missed by five predictors. Each probe can nominate one value.</text>
+<text x="24" y="103" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Input</text>
+<text x="672" y="103" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Correct</text>
+<text x="808" y="103" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Incorrect</text>
+<text x="928" y="103" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Abstain</text>
+<text x="1052" y="103" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Of 57 gaps</text>
+<rect x="24" y="116" width="1032" height="1" fill="#CAD8E0"/>
+<text x="24" y="143" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Training frequency</text>
+<rect x="226" y="129" width="0" height="15" fill="#007B72"/>
+<text x="672" y="143" font-size="16" fill="#007B72" font-weight="400" text-anchor="end">0</text>
+<rect x="226" y="129" width="342" height="15" fill="#AE411D"/>
+<text x="808" y="143" font-size="16" fill="#AE411D" font-weight="400" text-anchor="end">18</text>
+<rect x="568" y="129" width="0" height="15" fill="#D8E1E6"/>
+<text x="928" y="143" font-size="16" fill="#516777" font-weight="400" text-anchor="end">0</text>
+<text x="1052" y="143" font-size="16" fill="#153045" font-weight="400" text-anchor="end">1</text>
+<text x="24" y="176" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Image</text>
+<rect x="226" y="162" width="19" height="15" fill="#007B72"/>
+<text x="672" y="176" font-size="16" fill="#007B72" font-weight="400" text-anchor="end">1</text>
+<rect x="245" y="162" width="247" height="15" fill="#AE411D"/>
+<text x="808" y="176" font-size="16" fill="#AE411D" font-weight="400" text-anchor="end">13</text>
+<rect x="492" y="162" width="76" height="15" fill="#D8E1E6"/>
+<text x="928" y="176" font-size="16" fill="#516777" font-weight="400" text-anchor="end">4</text>
+<text x="1052" y="176" font-size="16" fill="#153045" font-weight="400" text-anchor="end">6</text>
+<text x="24" y="209" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Description</text>
+<rect x="226" y="195" width="19" height="15" fill="#007B72"/>
+<text x="672" y="209" font-size="16" fill="#007B72" font-weight="400" text-anchor="end">1</text>
+<rect x="245" y="195" width="304" height="15" fill="#AE411D"/>
+<text x="808" y="209" font-size="16" fill="#AE411D" font-weight="400" text-anchor="end">16</text>
+<rect x="549" y="195" width="19" height="15" fill="#D8E1E6"/>
+<text x="928" y="209" font-size="16" fill="#516777" font-weight="400" text-anchor="end">1</text>
+<text x="1052" y="209" font-size="16" fill="#153045" font-weight="400" text-anchor="end">4</text>
+<text x="24" y="242" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Image + description</text>
+<rect x="226" y="228" width="38" height="15" fill="#007B72"/>
+<text x="672" y="242" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">2</text>
+<rect x="264" y="228" width="228" height="15" fill="#AE411D"/>
+<text x="808" y="242" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">12</text>
+<rect x="492" y="228" width="76" height="15" fill="#D8E1E6"/>
+<text x="928" y="242" font-size="16" fill="#516777" font-weight="700" text-anchor="end">4</text>
+<text x="1052" y="242" font-size="16" fill="#153045" font-weight="700" text-anchor="end">4</text>
+<text x="24" y="275" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Rotated inputs</text>
+<rect x="226" y="261" width="0" height="15" fill="#007B72"/>
+<text x="672" y="275" font-size="16" fill="#007B72" font-weight="400" text-anchor="end">0</text>
+<rect x="226" y="261" width="342" height="15" fill="#AE411D"/>
+<text x="808" y="275" font-size="16" fill="#AE411D" font-weight="400" text-anchor="end">18</text>
+<rect x="568" y="261" width="0" height="15" fill="#D8E1E6"/>
+<text x="928" y="275" font-size="16" fill="#516777" font-weight="400" text-anchor="end">0</text>
+<text x="1052" y="275" font-size="16" fill="#153045" font-weight="400" text-anchor="end">1</text>
+<rect x="24" y="290" width="1032" height="1" fill="#CAD8E0"/>
+<text x="24" y="317" font-size="15" fill="#516777" font-weight="400" text-anchor="start">The last column counts correct predictions across all 57 missing values before the single choice.</text>
+<text x="24" y="366" font-size="23" fill="#153045" font-weight="700" text-anchor="start">What if the answer is supplied?</text>
+<text x="24" y="395" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Correct panel graphs after reoptimization. Every column except Original uses target information.</text>
+<text x="24" y="437" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Target designs</text>
+<text x="426" y="437" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Original</text>
+<text x="579" y="437" font-size="16" fill="#153045" font-weight="700" text-anchor="end">Any one</text>
+<text x="738" y="437" font-size="16" fill="#153045" font-weight="700" text-anchor="end">8 panel</text>
+<text x="893" y="437" font-size="16" fill="#153045" font-weight="700" text-anchor="end">24 seam</text>
+<text x="1052" y="437" font-size="16" fill="#153045" font-weight="700" text-anchor="end">All 32</text>
+<rect x="24" y="450" width="1032" height="1" fill="#CAD8E0"/>
+<text x="24" y="479" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Selected misses</text>
+<text x="426" y="479" font-size="16" fill="#153045" font-weight="700" text-anchor="end">0 / 18</text>
+<text x="579" y="479" font-size="16" fill="#246298" font-weight="700" text-anchor="end">7 / 18</text>
+<text x="738" y="479" font-size="16" fill="#153045" font-weight="700" text-anchor="end">1 / 18</text>
+<text x="893" y="479" font-size="16" fill="#153045" font-weight="700" text-anchor="end">12 / 18</text>
+<text x="1052" y="479" font-size="16" fill="#153045" font-weight="700" text-anchor="end">13 / 18</text>
+<text x="24" y="514" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Unseen graphs</text>
+<text x="426" y="514" font-size="16" fill="#153045" font-weight="400" text-anchor="end">6 / 42</text>
+<text x="579" y="514" font-size="16" fill="#246298" font-weight="400" text-anchor="end">23 / 42</text>
+<text x="738" y="514" font-size="16" fill="#153045" font-weight="400" text-anchor="end">10 / 42</text>
+<text x="893" y="514" font-size="16" fill="#153045" font-weight="400" text-anchor="end">32 / 42</text>
+<text x="1052" y="514" font-size="16" fill="#153045" font-weight="400" text-anchor="end">34 / 42</text>
+<text x="24" y="549" font-size="16" fill="#153045" font-weight="400" text-anchor="start">All designs</text>
+<text x="426" y="549" font-size="16" fill="#153045" font-weight="400" text-anchor="end">316 / 500</text>
+<text x="579" y="549" font-size="16" fill="#246298" font-weight="400" text-anchor="end">446 / 500</text>
+<text x="738" y="549" font-size="16" fill="#153045" font-weight="400" text-anchor="end">360 / 500</text>
+<text x="893" y="549" font-size="16" fill="#153045" font-weight="400" text-anchor="end">475 / 500</text>
+<text x="1052" y="549" font-size="16" fill="#153045" font-weight="400" text-anchor="end">480 / 500</text>
+<rect x="24" y="565" width="1032" height="1" fill="#CAD8E0"/>
+<text x="24" y="596" font-size="15" fill="#516777" font-weight="400" text-anchor="start">Any one allows the original plan or the best single question per design. Other columns use fixed question sets.</text>
+</g></svg>
