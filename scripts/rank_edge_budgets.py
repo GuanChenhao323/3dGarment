@@ -163,7 +163,13 @@ def run(features, data, serial, plain, paired, root, proposals, fit, first):
     budget = root / "edge_budget_fit"
     m, ff = inputs(plans, "all", "plan_conditional_links")
     prev, pf = inputs(proposals, "all", "propose_bundle_graphs")
-    tables = load(paired, fit, "all")
+    # The 8B lookup and structural model have distinct study manifests.
+    lookup_data = fit.parent.parent / "paired"
+    for arm in ("geometry", "program"):
+        name = arm + ".train.jsonl"
+        if digest(paired / name) != digest(lookup_data / name):
+            raise ValueError("Incompatible training files")
+    tables = load(lookup_data, fit, "all")
     _, weights = read_fit(budget, "all")
     if not (
         read(budget / "protocol.json") == protocol(data, paired, cfg)
