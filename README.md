@@ -10,6 +10,8 @@ The six-page generation draft uses the repository's aggregate tables. From the r
 
 ## Development experiments
 
+[Regional counts and panel graphs](docs/design-cues-results.md). On 42 development images with unseen graphs, supplying 32 reference counts raised graph matches from six to 34. Only nine had exact signed contours. The automatic predictor identified two correct missing values on 18 selected failures. Neither value alone corrected the graph.
+
 [Execution on common drawings](docs/role-drawing-results.md) · [Graph supervision](docs/graph-normalization-results.md) · [Description effects](docs/description-effects-results.md). On 337 images with descriptions, restoring the text to the same fitted predictor gained 42 correct panel graphs and lost 17. Combining two models recovered 336 graphs on all 500 images but only four of 42 unseen graphs. These structure tests precede geometry generation and seam execution.
 
 [Image-selected request vectors](docs/bundle-projection-results.md) · [Coverage limits](docs/neighbor-support-results.md) · [Working paper](paper/stitch_program.md) · [Daily record](reports/daily/2026-12-18.md). On 500 fixed development drawings, six new programs produced two joint successes. Five lost programs cost four joint successes. The original model remains the control.
