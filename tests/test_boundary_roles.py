@@ -46,3 +46,39 @@ def test_role_constraint_changes_optimum_and_preserves_direction():
     assert strict["fine"] == loose["fine"] + 1
     assert strict["picks"] == loose["picks"] == [1, 1, 1]
     assert solver.solve(z, False) == loose
+
+
+def test_screen_requires_multiple_controls():
+    from grade_boundary_roles import decision
+
+    s = {
+        (g, m): {"incidence": 11 if m == "program" else 10, "exact": 2}
+        for g in ("all", "novel")
+        for m in ("program", "joint", "latent", "measured")
+    }
+    r = {"program": 8, "measured": 2, "program_loose": 4}
+    assert not decision(s, r)["draw"]
+    s["novel", "program"]["incidence"] = 13
+    assert decision(s, r)["novel"]
+    s["all", "joint"]["incidence"] = 12
+    assert not decision(s, r)["draw"]
+    r["program_loose"] = 3
+    assert decision(s, r)["rule"]
+    s["all", "program"]["exact"] = 1
+    assert not decision(s, r)["draw"]
+
+
+def test_conflict_can_change_only_instruction():
+    from grade_boundary_roles import change
+
+    v = {
+        "actions": [1],
+        "slots": ["a"],
+        "picks": [2, 1],
+        "stitches": [1],
+        "operations": [0],
+        "conflicts": 2,
+    }
+    w = {**v, "operations": [["ease", 1, 0.04]], "conflicts": 0}
+    m = change(v, w)
+    assert m["requests_only"] and not m["actions"] and m["affected"]
