@@ -1,0 +1,5 @@
+geometry,report,n,rejected,t2,verified,full_rule,own,joint,gain,loss
+emitted,emitted,500,32,108,76,67,156,64,0,0
+emitted,prior,500,32,108,76,71,130,66,2,0
+prior,emitted,500,32,105,72,67,121,62,0,2
+prior,prior,500,32,105,72,71,152,62,0,2
