@@ -82,3 +82,33 @@ def test_conflict_can_change_only_instruction():
     w = {**v, "operations": [["ease", 1, 0.04]], "conflicts": 0}
     m = change(v, w)
     assert m["requests_only"] and not m["actions"] and m["affected"]
+
+
+def test_fixed_role_support_is_not_just_mask_support():
+    from audit_boundary_roles import Fixed, required
+
+    keys = [("a",), ("b",), ("a", "b")]
+    vocab = [[(), (1, 0, 0)], [(), (1, 0, 0)], [(), ((0, 0, 2),)]]
+    menu = [
+        [0, [], [], 0],
+        [1, [4], [], 4],
+        [2, [], [], 0],
+        [3, [3], [], 4],
+        [4, [], [], 0],
+        [5, [0], [0.0], 10],
+    ]
+    obj = {
+        "meta": {},
+        "panels": [{"name": k, "edges": [0] * 3, "verts": [0] * 3} for k in ("a", "b")],
+        "stitches": [[["b", 0], ["a", 0], 0]],
+    }
+    truth = {(("a", 0), ("b", 0)): ("gather", ("b", 0), 2.0, 100.0)}
+    masks, labels = required(obj, truth)
+    hard = Fixed(keys, vocab, menu)
+    record = hard.target(truth, masks, labels)
+    assert record["structure"] and record["panel_roles"] and not record["link_roles"]
+    assert record["status"] == "impossible"
+    extra = Fixed(keys, vocab, menu + [[5, [3], [0.4], 4]])
+    assert extra.feasible([1, 1, 1]) == "possible"
+    r = extra.target(truth, masks, labels)
+    assert r["status"] == "possible" and r["exact_roles"] and not r["amounts"]
