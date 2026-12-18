@@ -218,3 +218,29 @@ def test_invalid_outline_charged_to_all_methods():
     scores, _ = evaluate({"drawing": {"status": "invalid"}}, None, 0)
     assert set(scores) == set(METHODS)
     assert all(s["generation_rejected"] and not s["verified"] for s in scores.values())
+
+
+def test_geometric_recovery_can_differ_from_named():
+    from trace_role_execution import METHODS, tables
+
+    good = {
+        k: 1
+        for k in ("valid", "complete", "full_rule", "self_pass", "verified", "joint")
+    }
+    good.update(generation_rejected=0, relation_rejected=0, solver_failed=0)
+    bad = {**good, "full_rule": 0, "joint": 0}
+    result = tables(
+        [
+            (
+                {**dict.fromkeys(METHODS, bad), "measured": good},
+                {"program": 1, "mode": 0, "shift": 1, "measured": 0},
+            )
+        ]
+    )
+    x = result["role_flow_cross.csv"][0]
+    assert (
+        x["control"] == "measured"
+        and x["named"] == "gain"
+        and x["loss"] == 1
+        and x["instruction"] == 1
+    )
