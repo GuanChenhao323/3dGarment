@@ -1,0 +1,7 @@
+support,method,n,solved,endpoints,conflicts,affected,named,actions,requests_only,changed_panels,count
+all,program,500,500,27680,1238,208,56,56,73,12,22
+all,measured,500,500,27632,2075,310,86,86,135,12,26
+unseen,program,111,111,8950,524,77,22,22,30,6,9
+unseen,measured,111,111,8892,863,103,34,34,49,8,15
+novel,program,42,42,4140,283,36,13,13,14,3,5
+novel,measured,42,42,4136,414,40,14,14,19,2,6

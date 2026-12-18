@@ -1,0 +1,7 @@
+support,method,n,masks,bundles,structure,panel_roles,link_roles,exact_roles,amounts,possible,impossible,limit,outside
+all,program,500,499,495,495,477,486,472,167,494,1,0,5
+all,measured,500,499,495,495,350,451,345,124,494,1,0,5
+unseen,program,111,110,106,106,92,100,89,13,105,1,0,5
+unseen,measured,111,110,106,106,50,86,49,3,105,1,0,5
+novel,program,42,41,40,40,36,36,33,2,39,1,0,2
+novel,measured,42,41,40,40,16,32,16,0,39,1,0,2
