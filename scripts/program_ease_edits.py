@@ -4,18 +4,20 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 from audit_amount_prior import EXEC
 from check_plan_evidence import render
 from compare_vertex_transfer import inputs
+from compare_visible_repairs import pair
 from draw_port_stream import checked
 from grade_peer_fields import PREVIOUS
 from paired_program_peers import DEVELOPMENT, DRAW, archive, locked, operations
 from predict_stitch_program import digest, read, record_json
-from program_ease_edit_tables import PARENTS, STORED, tables
+from program_ease_edit_tables import METHODS, PARENTS, STORED, tables
 from project_stitch_addresses import answers
 from refine_generated_ease import impose, original
 from score_stitch_program import parse_output
-from screen_panel_edits import accepts, failures, keys, lengths, proposals
+from screen_panel_edits import accepts, failures, keys, lengths, ratios, resize
 from seam_fragments import signature
 
 PLAN = Path("docs/program-ease-edits.md")
@@ -45,9 +47,43 @@ def oracle(requests):
     return ops
 
 
+def attempts(p, programs):
+    graph = sorted(pair(s.a, s.b) for s in p.stitches)
+    if not graph or any(keys(ops) != graph for ops in programs.values()):
+        raise ValueError("Different addresses")
+    addresses = sorted({v for k in graph for v in k})
+    base = lengths(p, addresses)
+    policies = {**programs, "proportional": ratios(graph, base)}
+    for name in sorted({a[0] for a in addresses}):
+        for axis in (0, 1):
+            for sign in (-1, 1):
+                zero = int(np.ptp(p.panels[name].vertices[:, axis]) == 0)
+                cut = 0
+                lens = None
+                approvals = dict.fromkeys(METHODS, 0)
+                if not zero:
+                    q = resize(p, name, axis, sign)
+                    cut = int(bool(failures(q, [name])))
+                    lens = lengths(q, addresses)
+                    for k, ops in policies.items():
+                        approvals[k] = int(not cut and accepts(ops, lens))
+                    approvals["cuttable"] = 1 - cut
+                yield (
+                    {
+                        "panel": name,
+                        "axis": axis,
+                        "sign": sign,
+                        "zero": zero,
+                        "cut": cut,
+                        "approvals": approvals,
+                    },
+                    lens,
+                )
+
+
 def check_parent(p, programs, requests):
     # Generate every approval before looking at the reference instructions.
-    proposed = list(proposals(p, programs))
+    proposed = list(attempts(p, programs))
     truth = oracle(requests)
     addresses = {v for k in keys(truth) for v in k}
     if (
@@ -57,7 +93,12 @@ def check_parent(p, programs, requests):
     ):
         raise ValueError("Invalid parent")
     return [
-        {**edit, "allowed": int(not edit["cut"] and accepts(truth, lens))}
+        {
+            **edit,
+            "allowed": int(
+                not edit["zero"] and not edit["cut"] and accepts(truth, lens)
+            ),
+        }
         for edit, lens in proposed
     ]
 
@@ -92,7 +133,7 @@ def run(val, draw, root, first, published):
             ),
         },
     }
-    out = root / "ease_edits"
+    out = root / "ease_edits_v2"
     if not out.resolve().is_relative_to((Path.home() / "sim_outputs").resolve()):
         raise ValueError("Private directory required")
     if published:

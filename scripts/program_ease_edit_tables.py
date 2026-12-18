@@ -59,6 +59,9 @@ def tables(rows):
             raise ValueError("Missing edits")
         legal = sum(e["allowed"] for g in seq for e in g)
         cut = sum(e["cut"] for g in seq for e in g)
+        zeros = np.array([sum(e["zero"] for e in g) for g in seq])
+        if np.any(zeros >= n):
+            raise ValueError("No executable edit")
         rates = {}
         for m in METHODS:
             c = np.array([counts(g, m) for g in seq])
@@ -71,6 +74,8 @@ def tables(rows):
                     "available": num,
                     "missing": 500 - num,
                     "edits": int(n.sum()),
+                    "zero": int(zeros.sum()),
+                    "executable_error_ppm": round(1e6 * np.mean(c[:, 2] / (n - zeros))),
                     "allowed": legal,
                     "cut": cut,
                     "correct_approvals": legal - int(c[:, 1].sum()),
