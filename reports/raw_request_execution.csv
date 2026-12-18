@@ -1,0 +1,5 @@
+arm,scope,n,cut,emitted,excluded,fixed_joint,joint,numeric,over,own,plain,procedure,stable,t2,verified,numeric_joint,plain_only_joint
+aligned,new,5,0,4,0,5,5,3,0,5,2,5,5,5,5,3,2
+aligned,exclusive,4,0,3,0,4,4,3,0,4,1,4,4,4,4,3,1
+rotated,new,2,0,1,0,1,1,1,1,2,1,1,1,1,1,0,1
+rotated,exclusive,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
