@@ -48,3 +48,18 @@ def test_single_flag_disagreement_and_abstention():
     assert nominate(z, cats, [[0, 2], [1, 3]])["flag"] is None
     assert nominate(z, cats, [[1, 4]])["flag"]["question"] == 1
     assert nominate(np.ones(4), cats, [[1, 3]])["flag"] is None
+
+
+def test_distinct_missing_count_and_missing_link():
+    from audit_design_cues import audit
+    from probe_design_cues import ARMS
+
+    truth = [1, 2, 0, 0, 3, 0, 0, 1]
+    offers = [[1, 1, 0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 2, 0, 0, 0]]
+    guess = {"modes": truth, "flag": {"question": 1, "value": 2, "margin": 0.5}}
+    z = audit(offers, truth, [list(range(3))] * 8, dict.fromkeys(ARMS, guess))
+    assert z["excluded"] == [1, 4, 7] and z["novel_values"] == [4]
+    assert z["missing_panel"] == z["missing_seam"] == 1
+    assert not z["vector"] and z["scores"]["both"]["correct"]
+    with pytest.raises(ValueError):
+        audit(offers + [truth], truth, [list(range(4))] * 8, dict.fromkeys(ARMS, guess))
