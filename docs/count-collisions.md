@@ -1,0 +1,8 @@
+# Are the supplied counts unique to a graph?
+
+An image-conditioned optimum with all [32 reference counts](known-counts.md) still missed 20 of 500 graphs. The remaining analysis asks whether the summary itself distinguishes the graphs. This is a post hoc analysis, separate from any generator.
+
+1. Within the 10,000 training references group garments by all 32 counts, then add exact panel identities, then also add the degree of each named panel including both ends of self joins. For each partition count how many keys contain multiple nonisomorphic panel multigraphs. Compute the minimum empirical mistakes for any deterministic map from that key alone by summing group size minus the size of its largest graph class. This is an in-sample property of the fixed corpus and does not bound any method using a design image or other evidence. Save the first pair of training ranks witnessing each collision on the server.
+2. For every all-count development miss compare its reference and optimized candidate. Check the 32 counts, exact panel set, degree by name, and anonymous degree sequence. Count cases in which the full named target options are representable, including their directions and subdivisions. When feasible, recompile the target under the original menu and verify all constraints and its objective. A strict positive score penalty for that target relative to the wrong winner establishes a ranking error against this named alternative. It does not exclude a different correct solution at tied optimal cost.
+
+Run a small training prefix and original pilot ranks before full replay. No case keys, names, image features or geometry leave the private archive.
