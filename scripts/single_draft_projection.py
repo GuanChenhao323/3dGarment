@@ -32,7 +32,7 @@ SOURCES = {
 }
 
 
-def generate(ctx, i, items, sig, z, dec, idx, drafts):
+def prepare(i, items, sig, z, dec, idx, drafts):
     old, b, r = items
     if (
         b["input"] != sig["plans"]
@@ -52,6 +52,11 @@ def generate(ctx, i, items, sig, z, dec, idx, drafts):
         if k == "program" and a != r["pred"]["program"]:
             raise ValueError("Changed guided plan")
         plans[k] = a["plan"]
+    return plans
+
+
+def generate(ctx, i, items, plans):
+    _, b, r = items
     parent = b["drawings"][b["owners"]["joint"]]["entries"]["separate"]
     known = {}
     owners = {}
@@ -124,11 +129,19 @@ def run(
             **signature((*SOURCES.values(), "anonymous_pattern", "redraw_drafts")),
         },
     }
+    # Initialize HiGHS in the single-threaded integer planner before any continuous solve.
     rows = []
+    scheduled = {}
     for i in PILOT if first else range(1, 501):
         sig = {k: f[f"case_{i:03d}.json"] for k, (_, f) in src.items()}
         items = [checked(root / k, f, i) for k, (_, f) in src.items()]
-        result = generate(ctx, i, items, sig, z, dec, idx, drafts)
+        scheduled[i] = prepare(i, items, sig, z, dec, idx, drafts)
+        if i % 50 == 0 or first:
+            print("plan", i, flush=True)
+    for i, plans in scheduled.items():
+        sig = {k: f[f"case_{i:03d}.json"] for k, (_, f) in src.items()}
+        items = [checked(root / k, f, i) for k, (_, f) in src.items()]
+        result = generate(ctx, i, items, plans)
         rows.append({"rank": i, "input": sig, **result})
         if i % 25 == 0 or first:
             print(i, sum(len(x["entries"]) for x in rows), flush=True)
