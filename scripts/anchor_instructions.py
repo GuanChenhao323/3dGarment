@@ -87,7 +87,7 @@ def objects(paired, size):
 
 def fit(root, paired, small):
     private(root)
-    out = root / "anchor_fit"
+    out = root / "edge_request_fit"
     out.mkdir(exist_ok=True)
     args = {**meta(), "training": config(paired)}
     record_json(out / "protocol.json", args)
@@ -184,12 +184,12 @@ def summarize(rows):
                         hi_ppm=int(hi),
                     )
                 )
-    return {"anchor_scores.csv": totals, "anchor_pairs.csv": contrasts}
+    return {"edge_request_scores.csv": totals, "edge_request_pairs.csv": contrasts}
 
 
 def grade(root, paired, first, published):
     private(root)
-    fitdir = root / "anchor_fit"
+    fitdir = root / "edge_request_fit"
     folder = fitdir / "all"
     stamp = read(folder / "done.json")
     if not (
@@ -202,7 +202,7 @@ def grade(root, paired, first, published):
     table = read(folder / "requests.json")
     p = root / "edge_budget_plans"
     q = root / "swap_length_zero_grade"
-    out = root / "anchor_grade"
+    out = root / "edge_request_grade"
     a, af = inputs(p, "all", "rank_edge_budgets")
     b, bf = inputs(q, "all", "probe_length_swaps")
     if not (
