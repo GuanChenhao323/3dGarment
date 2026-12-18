@@ -1,0 +1,17 @@
+control,graph,n,vertical_complete,vertical_verified,vertical_joint,vertical_invalid,vertical_incomplete,vertical_length,vertical_unstable_or_cut,vertical_instruction,vertical_success,control_complete,control_verified,control_joint,control_invalid,control_incomplete,control_length,control_unstable_or_cut,control_instruction,control_success
+replay,gain,30,6,3,0,0,24,3,0,3,0,0,0,0,0,30,0,0,0,0
+replay,loss,15,0,0,0,0,15,0,0,0,0,1,0,0,0,14,1,0,0,0
+replay,both,298,181,113,60,0,117,64,4,53,60,181,113,61,0,117,65,3,52,61
+replay,neither,157,0,0,0,0,157,0,0,0,0,0,0,0,0,157,0,0,0,0
+horizontal,gain,39,10,6,3,0,29,3,1,3,3,0,0,0,0,39,0,0,0,0
+horizontal,loss,15,0,0,0,0,15,0,0,0,0,3,2,1,0,12,1,0,1,1
+horizontal,both,289,177,110,57,0,112,64,3,53,57,176,111,57,0,113,63,2,54,57
+horizontal,neither,157,0,0,0,0,157,0,0,0,0,0,0,0,0,157,0,0,0,0
+local,gain,24,9,5,2,0,15,4,0,3,2,0,0,0,0,24,0,0,0,0
+local,loss,21,0,0,0,0,21,0,0,0,0,4,1,1,0,17,3,0,0,1
+local,both,304,178,111,58,0,126,63,4,53,58,176,110,58,0,128,63,3,52,58
+local,neither,151,0,0,0,0,151,0,0,0,0,0,0,0,0,151,0,0,0,0
+mixed,gain,40,11,6,2,0,29,5,0,4,2,0,0,0,0,40,0,0,0,0
+mixed,loss,28,0,0,0,0,28,0,0,0,0,8,3,1,0,20,5,0,2,1
+mixed,both,288,176,110,58,0,112,62,4,52,58,176,112,59,0,112,61,3,53,59
+mixed,neither,144,0,0,0,0,144,0,0,0,0,0,0,0,0,144,0,0,0,0
