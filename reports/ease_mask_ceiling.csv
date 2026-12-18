@@ -1,0 +1,13 @@
+arm,metric,n,off,on,either,ceiling,new,above_off
+geometry_procedure,verified,500,76,71,76,76,0,0
+geometry_procedure,fixed_verified,500,73,69,74,74,0,1
+geometry_procedure,joint,500,63,63,63,63,0,0
+geometry_procedure,fixed_joint,500,62,63,63,63,0,1
+program_procedure,verified,500,73,65,73,73,0,0
+program_procedure,fixed_verified,500,69,63,69,69,0,0
+program_procedure,joint,500,58,58,58,58,0,0
+program_procedure,fixed_joint,500,58,58,58,58,0,0
+program_emitted,verified,500,76,71,76,76,0,0
+program_emitted,fixed_verified,500,69,66,69,69,0,0
+program_emitted,joint,500,64,64,64,64,0,0
+program_emitted,fixed_joint,500,63,63,63,63,0,0
