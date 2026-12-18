@@ -82,3 +82,54 @@ def test_paired_figure():
     labels = [e.text for e in root.findall(".//{*}text")]
     assert {"Panel graph", "Complete match", "Joint success", "Verified"} <= set(labels)
     assert sum(s.startswith(("+", "-")) or s == "0" for s in labels) >= 15
+
+
+def test_gap_accounting():
+    rows = data("single_draft_gaps")
+    changes = data("single_draft_changes")
+    assert len(rows) == 6
+    for r in rows:
+        k = r["method"]
+        subset = [v for v in changes if v["method"] == k]
+        assert r["n"] == sum(
+            r[t] for t in ("wrong", "panel", "edge", "tied", "limited", "complete")
+        )
+        assert (
+            r["blocked"] <= r["eligible"] <= min(r["oriented"], r["n"] - r["complete"])
+        )
+        assert r["joint"] <= r["verified"] <= r["complete_t2"] <= r["complete"]
+        if r["subset"] == "graph_gain":
+            (gain,) = [z for z in subset if z["before"] == 0 and z["after"] == 1]
+            assert (r["n"], r["complete"], r["verified"]) == (
+                gain["n"],
+                gain["complete_gain"],
+                gain["verified_gain"],
+            )
+        elif r["subset"] == "verified_loss":
+            assert (
+                r["n"] == sum(z["verified_loss"] for z in subset) and not r["verified"]
+            )
+        else:
+            assert r["subset"] == "match_loss"
+            assert (
+                r["n"] == sum(z["complete_loss"] for z in subset) and not r["complete"]
+            )
+
+
+def test_signed_reach_uses_all_components(monkeypatch):
+    import single_draft_gaps as gaps
+
+    g = (
+        {"a": 3, "b": 3, "c": 3, "d": 3},
+        [(("a", 0), ("b", 0), 0), (("c", 0), ("d", 0), 0)],
+    )
+    labels = {tuple(sorted((x, y))): ("gather", x, 1.1, 100) for x, y, _ in g[1]}
+    monkeypatch.setattr(gaps, "locked", lambda p: set())
+    monkeypatch.setattr(
+        gaps, "bound", lambda p, op, pins: 4 if op[1][0] in ("c", "d") else 0
+    )
+    assert not gaps.reach(None, g, g, labels)
+    monkeypatch.setattr(
+        gaps, "bound", lambda p, op, pins: 0 if op[1][0] in ("a", "c") else 4
+    )
+    assert gaps.reach(None, g, g, labels)
