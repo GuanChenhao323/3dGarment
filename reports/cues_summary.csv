@@ -1,0 +1,10 @@
+support,n,graph,vector,absent,values,unseen,missing_panel,missing_seam
+all,500,390,384,112,321,0,45,95
+familiar,389,336,332,55,142,0,18,45
+boundary,69,42,40,27,74,0,13,22
+novel,42,12,12,30,105,0,14,28
+all_text,337,275,272,62,157,0,16,56
+familiar_text,271,241,239,30,66,0,3,29
+boundary_text,43,29,28,14,34,0,6,11
+novel_text,23,5,5,18,57,0,7,16
+miss,18,0,0,18,57,0,7,16
