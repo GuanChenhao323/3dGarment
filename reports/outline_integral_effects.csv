@@ -1,0 +1,13 @@
+group,n,method,control,fixed,touched,elsewhere,chamfer_um,chamfer_worse
+gain,22,emitted,equal,-13069,-16731,3662,2357,14
+gain,22,emitted,raw,-13063,-11390,-1673,638,5
+gain,22,equal,raw,6,5341,-5335,-1719,8
+loss,10,emitted,equal,-30115,-32321,2206,1400,7
+loss,10,emitted,raw,-36609,-34675,-1934,1620,4
+loss,10,equal,raw,-6494,-2354,-4140,220,6
+verified_gain,19,emitted,equal,-29637,-29637,0,3388,13
+verified_gain,19,emitted,raw,-11390,-11390,0,505,4
+verified_gain,19,equal,raw,18247,18247,0,-2883,6
+raster_drop,15,emitted,equal,-38002,-38107,105,4256,14
+raster_drop,15,emitted,raw,-11281,-11390,109,501,4
+raster_drop,15,equal,raw,26721,26717,4,-3755,1

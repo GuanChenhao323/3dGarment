@@ -1999,3 +1999,12 @@ We replaced the flat panel classifier with a [conditional distribution over comp
 Degree-first recovered nine of 42 unseen panel graphs, compared with six for Flat, two for size-first and seven for the randomized tree. On all 500 designs it gained 17 and lost 25 graph matches relative to Flat, a change of −1.6 percentage points with a 95% paired contour-cluster interval from −4.18 to +0.83. Swapping panel and link scores between Degree and Flat showed that two of the three new matches on unseen graphs required both replacements. The same interaction accounted for 13 losses across the full set. We found no reliable improvement in image-only incidence prediction. This result limits what can be inferred from the large gain under supplied panel degrees.
 
 ![Incidence changes under conditional panel prediction and score exchange](panel_hierarchy.svg)
+
+
+## When the instruction protects an already passing drawing
+
+![Joint threshold sensitivity for generated Program instructions](paired_fidelity.svg)
+
+On the [same 500 images](../docs/paired-fidelity-results.md), 25 of the 37 T2 gains over raw Geometry retained or improved both mean panel IoU and stitch F1. Eighteen also verified. The 37 gains contributed +0.0092 to the mean F1 difference, whereas the 383 shared failures contributed −0.0284. Over all common minima for IoU and F1, Emitted led raw Geometry in passing count across 94.5% of the threshold square. Against Geometry with the training lookup it led across only 17.6% and trailed across 70.8%. Uniform area is a sensitivity measure. It gives no estimate of users' preferences.
+
+On identical Program drawings, Emitted gained 22 T2 passes and lost ten against equalization. In 16 gains the raw pattern already passed and Emitted left every vertex unchanged. In six it actively repaired a failed drawing. Four active repairs and 15 unchanged drawings verified. The distinction matters when judging shape. Among the 22 gains, 15 lost raster IoU relative to equalization. Fourteen losses persisted under polygon integration with frozen panel assignments, with mean IoU change −0.00272 in that subset. Ten occurred on drawings where Emitted made zero movement. The equal-length projection increased their shape overlap but broke the seam check. A smaller displacement bound cannot improve an unchanged result.
