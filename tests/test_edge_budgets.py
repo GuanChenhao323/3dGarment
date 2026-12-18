@@ -46,3 +46,22 @@ def test_centered_score_cancels_mask_mean_and_detects_shift():
     r = score([("a", "b", 0)], {"a": [100, 100, 200], "b": [100, 100, 100]}, codes, 3)
     assert r["equal"] == r["measured"] == r["declared"] == 3
     assert r["shift"] == 2 and r["uncentered"] == 4 and r["length_only"] == 1
+
+
+def test_screen_requires_matched_controls_and_preserved_coverage():
+    from grade_edge_budgets import decision
+
+    stats = {
+        (s, m): {"incidence": 50, "exact": 20}
+        for s in ("all", "novel")
+        for m in ("declared", "measured", "joint")
+    }
+    stats["all", "declared"]["incidence"] += 5
+    assert decision(stats)["overall"] == 1
+    stats["all", "measured"]["incidence"] += 3
+    assert not decision(stats)["draw"]
+    stats["novel", "declared"]["incidence"] += 3
+    stats["all", "declared"]["exact"] -= 2
+    assert decision(stats)["novel"] == 1
+    stats["all", "declared"]["exact"] -= 1
+    assert not decision(stats)["draw"]
