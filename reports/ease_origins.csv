@@ -1,0 +1,11 @@
+source,stage,designs,seams,interval,point,changed_designs,rounded_zero
+all,shard,239,1089,1063,1050,5,6
+all,encoded,239,1089,1064,1048,6,6
+explicit,shard,232,1000,977,965,4,6
+explicit,encoded,232,1000,978,963,5,6
+factor,shard,19,60,57,56,1,0
+factor,encoded,19,60,57,56,1,0
+projection,shard,13,29,29,29,0,0
+projection,encoded,13,29,29,29,0,0
+other,shard,0,0,0,0,0,0
+other,encoded,0,0,0,0,0,0

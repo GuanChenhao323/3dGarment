@@ -1,0 +1,16 @@
+scenario,control,metric,gain,loss,mean_ppm,lo_ppm,hi_ppm
+original,geometry_raw,t2,37,9,56000,30000,82000
+original,geometry_raw,verified,28,11,34000,10000,58000
+original,geometry_procedure,t2,19,20,-2000,-26000,22000
+original,geometry_procedure,verified,15,15,0,-22000,22000
+original,geometry_procedure,joint,11,10,2000,-16000,20000
+explicit,geometry_raw,t2,33,8,50000,26000,76000
+explicit,geometry_raw,verified,23,12,22000,-2000,44000
+explicit,geometry_procedure,t2,17,18,-2000,-26000,22000
+explicit,geometry_procedure,verified,11,15,-8000,-28000,12000
+explicit,geometry_procedure,joint,11,10,2000,-16000,20000
+all,geometry_raw,t2,33,8,50000,26000,76000
+all,geometry_raw,verified,23,12,22000,-2000,44000
+all,geometry_procedure,t2,17,18,-2000,-26000,22000
+all,geometry_procedure,verified,11,15,-8000,-28000,12000
+all,geometry_procedure,joint,11,10,2000,-16000,20000
