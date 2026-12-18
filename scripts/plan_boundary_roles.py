@@ -98,7 +98,7 @@ class RoleSearch(Search):
                 masks[key] = opt
                 local.update(port)
             else:
-                links[key] = opt
+                links[key] = tuple(map(tuple, opt))
                 external.update(port)
                 _, mt, mr, _ = self.menu[self.mode[p]]
                 for (a, b, _), c, w, d, f in zip(opt, t, r, mt, mr, strict=True):

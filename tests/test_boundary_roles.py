@@ -37,7 +37,9 @@ def test_role_constraint_changes_optimum_and_preserves_direction():
         [5, [0], [0.0], 10],
         [5, [3], [0.4], 4],
     ]
-    solver = RoleSearch(keys, vocab, menu)
+    import json
+
+    solver = RoleSearch(keys, json.loads(json.dumps(vocab)), menu)
     z = [0.0, 5.0, 0.0, 5.0, 0.0, 6.0, 5.0]
     loose = solver.solve(z, False)
     strict = solver.solve(z, True)
