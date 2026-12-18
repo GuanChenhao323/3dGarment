@@ -84,3 +84,23 @@ def test_source_attribution():
     assert classify(op, ("ease", None, 0.08, 200), a, True) == "amount"
     assert classify(op, ("seam_equal", None, None, 200), a, True) == "plain"
     assert classify(["seam_equal", a, b], expected, a, True) == "adjacent"
+
+
+def test_loss_breakdown():
+    events = rows("endpoint_losses")
+    assert sum(v["designs"] for v in events) == 18
+    assert sum(v["seams"] for v in events) == 34
+    for v in events:
+        assert v["designs"] == v["with_over"] == v["own"]
+        assert (
+            v["seams"]
+            == v["predicted_pass"]
+            == sum(v[k] for k in ("plain", "side", "amount"))
+        )
+        assert v["remapped"] == v["cut"] == 0
+        diff = next(
+            x
+            for x in rows("endpoint_pairs")
+            if x["left"] == v["arm"] + "_endpoint" and x["metric"] == "verified"
+        )
+        assert diff["down"] == v["designs"] and not diff["up"]
