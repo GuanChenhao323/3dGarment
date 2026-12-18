@@ -1,0 +1,4 @@
+arm,eligible,attempted,completed,exception,simulated,reference_over,own_over,vertices,faces,frames,start_remote,f40_remote,f239_remote,inside,drop_um,strain95_ppm,seam_mean_um,seam_max_um,converged
+original_base,3,1,1,0,240,1,1,1167,2064,240,0,29,27,0,12887885,52064,113,1694,0
+direct_base,3,1,1,0,240,0,0,1177,2082,240,0,37,41,0,12992005,70692,145,3269,0
+direct_edit,3,1,1,0,240,0,0,1184,2097,240,0,17,16,0,13068968,60625,108,2125,0

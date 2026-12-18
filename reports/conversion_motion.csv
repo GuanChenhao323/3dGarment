@@ -1,0 +1,7 @@
+schedule,variant,n,available,no_gather,solver_failed,analytic_valid,analytic_pass,analytic_target,dxf_valid,dxf_pass,dxf_target,dxf_error,dxf_bad_new,dxf_bad_fixed,dxf_own_bad_new,dxf_own_bad_fixed,mesh_valid,mesh_pass,mesh_target,mesh_error,mesh_bad_new,mesh_bad_fixed,mesh_own_bad_new,mesh_own_bad_fixed,retained,target_retained,gain,loss
+original,base,16,16,13,0,14,0,2,16,0,2,0,10,0,10,0,16,0,2,0,12,0,12,0,0,2,0,0
+original,edit,16,3,13,0,3,1,2,3,1,2,0,0,0,0,0,3,0,2,0,2,0,2,0,0,2,0,0
+direct,base,16,16,13,0,15,10,3,16,4,3,0,15,0,15,0,16,5,3,0,15,0,15,0,3,3,3,0
+direct,edit,16,3,13,0,3,3,3,3,1,3,0,5,0,5,0,3,1,3,0,2,0,2,0,1,3,1,0
+staged,base,16,16,13,0,15,10,3,16,4,3,0,15,0,15,0,16,5,3,0,15,0,15,0,3,3,3,0
+staged,edit,16,3,13,0,3,3,3,3,1,3,0,5,0,5,0,3,1,3,0,2,0,2,0,1,3,1,0
