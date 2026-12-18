@@ -33,3 +33,19 @@ def test_permutation_and_codes_are_joint_condition():
     assert Factor([(), a, b]).extended == [(), a, b]
     with pytest.raises(ValueError):
         split(((1, 2, 0), (1, 3, 1)))
+
+
+def test_failures_and_no_cross_candidate_credit():
+    from grade_crossing_factors import METRICS, best
+
+    a = best([])
+    assert a["first"]["valid"] == 0 and a["four"]["short"] == 1
+    b = best(
+        [
+            {**dict.fromkeys(METRICS, 0), "added": 1},
+            {**dict.fromkeys(METRICS, 1), "added": 0},
+        ]
+    )
+    assert b["first"]["incidence"] == 0
+    assert b["four"]["incidence"] == 1 and b["four"]["new_graph"] == 0
+    assert b["four"]["fail"] == 1
