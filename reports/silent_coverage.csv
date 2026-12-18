@@ -1,0 +1,9 @@
+support,n,joint_miss,direct_rescue,training_rescue,silent_only,silent_unique,caption_unique,transfer_unique,cache_loss,cache_loss_caption,cache_loss_direct,either_image,joint_or_caption,union,miss_all
+all,500,184,28,23,17,5,9,5,23,10,2,363,367,390,110
+all_text,337,115,28,8,17,5,9,5,17,6,2,248,258,275,62
+familiar,389,110,23,19,13,3,6,3,9,4,1,315,321,336,53
+familiar_text,271,72,23,8,13,3,6,3,7,2,1,220,230,241,30
+boundary,69,38,4,3,4,2,2,1,12,5,1,38,38,42,27
+boundary_text,43,22,4,0,4,2,2,1,9,3,1,25,25,29,14
+novel,42,36,1,1,0,0,1,1,2,1,0,10,8,12,30
+novel_text,23,21,1,0,0,0,1,1,1,1,0,3,3,5,18
