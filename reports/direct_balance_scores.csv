@@ -1,0 +1,8 @@
+method,n,rejected,complete,matched,compatible,changed,rotated,length_sets,request_sets,both_sets,length_only,request_only
+equal,500,32,126,7632,865,755,1068,67,32,32,35,0
+procedure,500,32,126,7632,865,755,1068,67,64,64,3,0
+emitted,500,32,126,7632,865,755,1068,76,67,67,9,0
+shift,500,32,126,7632,865,755,1068,63,58,58,5,0
+prior,500,32,126,7632,865,755,1068,73,71,71,2,0
+hybrid,500,32,126,7632,865,755,1068,71,67,67,4,0
+ease_floor,500,32,126,7632,865,755,1068,86,67,67,19,0

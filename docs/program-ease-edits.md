@@ -1,0 +1,15 @@
+# Does keeping an ease instruction change a useful edit decision?
+
+[Direct construction](direct-balance-controls.md) with zero excess at predicted ease stitches raised whole length hits from 76 to 86 without changing the 67 cases that also recovered every request. Test the value of the stored permission on fixed parent geometry. This is an exploratory transfer of the [panel edit screen](panel-edit-screen.md) to the 8B Program outputs.
+
+## Population and information
+
+Use the original, independently verified 59 Program drawings projected with equality as the primary parents. The starting solver saw neither the emitted rules nor Procedure. Repeat separately on 76 independently verified Emitted projections and 73 Procedure projections. These cohorts overlap and conditioning on success under each projection changes case difficulty. Report unavailable counts out of 500. No filtering on correctness of emitted instructions, ease presence, candidate outcomes or size of disagreement.
+
+Use the frozen projected coordinates and paired program archive. Generate all four axis and sign changes for every panel incident to a stitch with the existing screen. Keep the 5% edit and the 10 mm vertex limit. Hold the addresses fixed. No solve, fit check, reidentification or estimation of success in cloth. For each parent materialize the candidate decisions before scoring them under its independent, complete original declarations. A cut failure blocks the proposal. A pass requires every directed residual at most 3 mm. No declaration is shown to the policies.
+
+## Controls and interpretation
+
+Compare Emitted, Procedure, Prior, a proportional read of the two parent lengths and equality. For each stored program separately, compare replacing all ease instructions with equality while preserving every gather and all addresses. Test a further Emitted control that reverses each ease donor while keeping its allowance. Include always reject and accept if cuttable. Equality is a subset of the directed 3 mm ease region, so any approval lost by adding an ease allowance indicates an implementation error. Count the newly approved edits, acceptable and false, and how many parents contribute each kind of change.
+
+Report actual proposal counts plus rates of missed and false approvals and their sum averaged within parent, then across parents. For each paired comparison compute 10,000 bootstrap draws by parent and separately by identical named generated stitch graph, preserving repeated groups. Require lower error for Emitted than its equality replacement with both upper 95% endpoints below zero and no increase in mean false approvals to advance the claim of a useful stored ease permission. Distinguish this from superiority to Procedure and proportional readout, which would each need to meet that same rule. Keep raw counts if all differences vanish. Ranks 1–8 have zero eligible parents on all three archived projections. Run ranks 1–8 plus the first eligible parent of each projection as additional pilot checks before all 500. Require exact pilot replay. Do not modify the previous closure gate.
