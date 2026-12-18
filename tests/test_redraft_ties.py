@@ -22,3 +22,20 @@ def test_equal_motion_retains_geometry():
     for k in ("lookup", "native"):
         assert z["flags"][k] == [2, 2, "tie"]
         assert z["choices"][k + "_min"] == z["choices"][k + "_max"] == "G"
+
+
+def test_bound_separates_opposite_conflicts_and_keeps_ties():
+    from grade_redraft_ties import bounds
+
+    rows = []
+    for order, g in [("less", 0), ("more", 1), ("tie", 0), ("tie", 1)]:
+        rows.append(
+            {
+                "flags": {"native": [2, 2, order]},
+                "choices": {"G": "G", "E": "E"},
+                "scores": {"G": {"verified": g}, "E": {"verified": 1 - g}},
+            }
+        )
+    z = bounds(rows, "native", "verified")
+    assert (z["flags"], z["motion"], z["union"]) == (2, 3, 4)
+    assert z["less_than_half"] == 0
