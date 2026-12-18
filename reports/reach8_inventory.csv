@@ -1,0 +1,5 @@
+support,arm,n,rejected,short_panels,short_edges,panel_assignment,edge_assignment,change_count,change_occupancy,change_partner,complete,incomplete,addressable
+all,geometry,500,26,95,46,37,54,61,21,19,141,333,101
+all,program,500,32,104,45,35,47,65,23,23,126,342,111
+unseen,geometry,111,10,43,17,17,10,13,1,0,0,101,14
+unseen,program,111,7,44,22,13,9,13,2,1,0,104,16

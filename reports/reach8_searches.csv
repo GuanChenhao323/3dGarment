@@ -1,0 +1,9 @@
+support,arm,search,n,capacity_fail,excluded,assigned,search_unknown,eligible,joint_excluded,unknown,witness,cut,rematched,directed,clean,same_requests
+all,geometry,fixed,333,141,137,55,0,55,7,1,47,42,0,0,0,0
+all,geometry,cycle,333,141,104,76,12,76,16,2,58,50,0,0,0,0
+all,program,fixed,342,149,133,60,0,60,9,4,47,42,0,0,0,0
+all,program,cycle,342,149,99,75,19,75,18,4,53,47,0,0,0,0
+unseen,geometry,fixed,101,60,35,6,0,6,0,1,5,4,0,0,0,0
+unseen,geometry,cycle,101,60,26,9,6,9,1,0,8,7,0,0,0,0
+unseen,program,fixed,104,66,31,7,0,7,1,2,4,4,0,0,0,0
+unseen,program,cycle,104,66,22,8,8,8,1,1,6,6,0,0,0,0
