@@ -1,0 +1,13 @@
+# What could a perfect interface predictor fix?
+
+This diagnostic follows the [frozen blind comparison](factor-crossings.md). Run it only after sealing generation and grading. The [previous full menu](local-recombination-results.md) already reached 42/42 anonymous multigraphs and 40/42 signed contours with reference assistance. What matters here is whether factorization supplies the *specific* missing options at the target addresses, and whether selecting those crossings would suffice with all other scores frozen.
+
+## Target support
+
+Serialize each validation design with its original panel names sorted. Check the resulting anonymous actions against the reference, including directed flips. Count missing panel masks, internal bundles and crossings for the original and open vocabularies, separating completely missing slots from missing values. Include absent options in every local rank. Report how many nonempty target crossings are new, rank first, or rank in the first four locally. Check the whole target for feasibility in the same compiler and integer constraints. These named choices are sufficient for a correct anonymous graph, and other choices can also match.
+
+## Counterfactual selection
+
+Use the 42 development images with training-novel multigraphs. For each, retain the open objective and exact cover. Separately reveal the reference panel set alone, all panel masks, all within-part bundles or all crossing bundles. Pin the entire specified family including absences and re-optimize all remaining variables. Compare each with blind Open and report also on the subset with at least one true crossing. These interventions reveal different amounts of information. Each tests what remains difficult given the indicated answers, without estimating the performance of a new image model. A missing required option, infeasibility, search limit or compiler rejection counts as a failure. Save all witnesses on the server and check their assignments. Report correctness of both counts, anonymous graph, signed order and signed contour, and paired graph gains and losses. Pilot on the same 16 ranks as generation, solving those ranks even if familiar to exercise the implementation.
+
+If even perfect crossings recover fewer than three additional novel graphs net and Open misses the drawing gate, stop spending drawing or training budget on this interface alone. A larger effect of panel presence than crossings would motivate checking which panel identities can be read from the input. If the larger effect requires full masks, prioritize where the stitches sit on each panel. Leave E1 and the main generation claim unchanged.
