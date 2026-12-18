@@ -1,0 +1,19 @@
+# Why does the reference skirt leave the body?
+
+The [earlier assembly](role-capacity-results.md#one-digital-assembly-including-the-target) fell for the generated pattern and the reference. This diagnostic retains that one default-body design, the original 25 mm rest meshes, placements and solver configuration. The saved unsupported capsule trajectories have already been inspected. The skirt is near the body while sewing, but the top of the reference has dropped below 940 mm by frame 40. We test the body model and the support provided during assembly separately.
+
+The GarmentCode checkout d449629979028123a5c4dc9e732a2ec19b7fce31 uses mean_all as the default sampler body. Its mesh and body measurements are in assets/bodies. Its native simulator supports vertical lower-interface attachments (pygarment/meshgen/garment.py), with finite attachment duration in assets/Sim_props/mid_bending.yaml. Our fixture follows the [shared waist protocol](shared-waist.md) and has different mechanics. No native dataset simulation or new download is required.
+
+## Fixed comparison
+
+Identify the two simple loops made of unsewn edge paths joined across direct seam endpoints. The higher loop by initial mean y is the waist. Do not read panel names, target measurements or reference positions to choose the generated loop. Measure its rest path length, number of bridges and height range. For a horizontal waist enclosing the capsule section in the 960–1350 mm band, the perimeter is at least 250π + 240 mm. Report the corresponding minimum extension allowing 3 mm per bridge. Compare the mean mesh at the starting average height. A single section cannot certify support for a moving, nonplanar line.
+
+Cross the procedural capsule and mean_all body with three levels of support. Reuse the existing unassisted capsule run. Free applies no fixture. Release prevents downward motion of the waist below its initial levels for the first 600 substeps (60 frames through the gravity ramp), then removes the constraint for the remaining 180 frames. Held applies this lower bound throughout. For both use the starting height of each vertex and interpolate to the average of any sewn copies over the first 200 substeps. Do not constrain lateral motion. Do not pool Held with unsupported results.
+
+Pilot the reference on the mean body without support. Finish all six reference cells before comparing the same conditions on Original, Direct and its 5% gather edit. Preserve every failure or timeout. The only reuse permitted is the existing capsule baseline or an identical pilot. Use the frozen cotton settings on CPU, one simulation at a time.
+
+## Checks and decision
+
+At initialization and frames 10, 40, 60, 80 and 239 report contact, height, strain and seam gap. Compute nonlocal intersections at the start, 40, 60 and 239 and exact cloth versus body intersections on the mesh avatar at those times. Record proximity to the surface within 5 mm separately from penetrations. A closed, supported waist here requires the upper loop to wind once in projection around the vertical axis, stay within y=850–1350 mm, and have at most 3 mm separation across its seam bridges. Whole-garment success additionally requires the solver static criterion, at most 3 mm maximum seam gap, zero nonlocal cloth intersections, zero interior vertices and no cloth-body intersections when a triangle body is available. Report separation of failures even when this fails. This is a strict numerical diagnostic on one garment.
+
+If the mean avatar retains the reference without assistance and the capsule does not, retain the matching body in further comparisons. If only Release works, study assembly initialization. If only Held works, report dependence on external support. If a supported waist still fails whole-garment checks, locate residual failures before claiming any benefit for drape. No 2D scores change.
