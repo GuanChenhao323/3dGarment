@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="526" viewBox="0 0 1100 526" role="img" aria-labelledby="t d">
+<title id="t">Which declaration controls acceptance?</title>
+<desc id="d">All rows use the same direct drawing formula. Clean counts test independent geometry. Joint counts also require correct and satisfied acceptance rules.</desc>
+<rect width="1100" height="526" fill="white"/><g font-family="Arial,sans-serif">
+<text x="24" y="34" font-size="25" fill="#153045" font-weight="700" text-anchor="start">Which declarations decide whether to keep the redraw?</text>
+<text x="24" y="65" font-size="17" fill="#516777" font-weight="400" text-anchor="start">All 500 development inputs count. Each row uses the same formula to draw lengths from its own source.</text>
+<text x="24" y="140" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Drawing source</text>
+<text x="220" y="112" font-size="18" fill="#007B72" font-weight="700" text-anchor="start">Clean</text>
+<text x="220" y="140" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Own selector</text>
+<text x="436" y="112" font-size="18" fill="#007B72" font-weight="700" text-anchor="start">Clean</text>
+<text x="436" y="140" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Shared selector</text>
+<text x="652" y="112" font-size="18" fill="#246298" font-weight="700" text-anchor="start">Joint</text>
+<text x="652" y="140" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Own selector</text>
+<text x="868" y="112" font-size="18" fill="#246298" font-weight="700" text-anchor="start">Joint</text>
+<text x="868" y="140" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Shared selector</text>
+<rect x="16" y="154" width="1064" height="41" fill="#F2F6F7"/>
+<text x="24" y="181" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Equality</text>
+<rect x="220" y="168" width="137" height="13" fill="#DFE8EB"/>
+<rect x="220" y="168" width="91.79" height="13" fill="#007B72"/>
+<text x="401" y="181" font-size="18" fill="#153045" font-weight="700" text-anchor="end">67</text>
+<rect x="436" y="168" width="137" height="13" fill="#DFE8EB"/>
+<rect x="436" y="168" width="105.49000000000001" height="13" fill="#007B72"/>
+<text x="617" y="181" font-size="18" fill="#153045" font-weight="700" text-anchor="end">77</text>
+<rect x="652" y="168" width="137" height="13" fill="#DFE8EB"/>
+<rect x="652" y="168" width="43.84" height="13" fill="#246298"/>
+<text x="833" y="181" font-size="18" fill="#153045" font-weight="700" text-anchor="end">32</text>
+<rect x="868" y="168" width="137" height="13" fill="#DFE8EB"/>
+<rect x="868" y="168" width="87.68" height="13" fill="#246298"/>
+<text x="1049" y="181" font-size="18" fill="#153045" font-weight="700" text-anchor="end">64</text>
+<text x="24" y="226" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Training lookup</text>
+<rect x="220" y="213" width="137" height="13" fill="#DFE8EB"/>
+<rect x="220" y="213" width="105.49000000000001" height="13" fill="#007B72"/>
+<text x="401" y="226" font-size="18" fill="#153045" font-weight="700" text-anchor="end">77</text>
+<rect x="436" y="213" width="137" height="13" fill="#DFE8EB"/>
+<rect x="436" y="213" width="101.38" height="13" fill="#007B72"/>
+<text x="617" y="226" font-size="18" fill="#153045" font-weight="700" text-anchor="end">74</text>
+<rect x="652" y="213" width="137" height="13" fill="#DFE8EB"/>
+<rect x="652" y="213" width="84.94" height="13" fill="#246298"/>
+<text x="833" y="226" font-size="18" fill="#153045" font-weight="700" text-anchor="end">62</text>
+<rect x="868" y="213" width="137" height="13" fill="#DFE8EB"/>
+<rect x="868" y="213" width="89.05" height="13" fill="#246298"/>
+<text x="1049" y="226" font-size="18" fill="#153045" font-weight="700" text-anchor="end">65</text>
+<rect x="16" y="244" width="1064" height="41" fill="#F2F6F7"/>
+<text x="24" y="271" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Rotated</text>
+<rect x="220" y="258" width="137" height="13" fill="#DFE8EB"/>
+<rect x="220" y="258" width="93.16000000000001" height="13" fill="#007B72"/>
+<text x="401" y="271" font-size="18" fill="#153045" font-weight="700" text-anchor="end">68</text>
+<rect x="436" y="258" width="137" height="13" fill="#DFE8EB"/>
+<rect x="436" y="258" width="104.12" height="13" fill="#007B72"/>
+<text x="617" y="271" font-size="18" fill="#153045" font-weight="700" text-anchor="end">76</text>
+<rect x="652" y="258" width="137" height="13" fill="#DFE8EB"/>
+<rect x="652" y="258" width="79.46" height="13" fill="#246298"/>
+<text x="833" y="271" font-size="18" fill="#153045" font-weight="700" text-anchor="end">58</text>
+<rect x="868" y="258" width="137" height="13" fill="#DFE8EB"/>
+<rect x="868" y="258" width="89.05" height="13" fill="#246298"/>
+<text x="1049" y="271" font-size="18" fill="#153045" font-weight="700" text-anchor="end">65</text>
+<text x="24" y="316" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Predicted</text>
+<rect x="220" y="303" width="137" height="13" fill="#DFE8EB"/>
+<rect x="220" y="303" width="112.33999999999999" height="13" fill="#007B72"/>
+<text x="401" y="316" font-size="18" fill="#153045" font-weight="700" text-anchor="end">82</text>
+<rect x="436" y="303" width="137" height="13" fill="#DFE8EB"/>
+<rect x="436" y="303" width="112.33999999999999" height="13" fill="#007B72"/>
+<text x="617" y="316" font-size="18" fill="#153045" font-weight="700" text-anchor="end">82</text>
+<rect x="652" y="303" width="137" height="13" fill="#DFE8EB"/>
+<rect x="652" y="303" width="93.16000000000001" height="13" fill="#246298"/>
+<text x="833" y="316" font-size="18" fill="#153045" font-weight="700" text-anchor="end">68</text>
+<rect x="868" y="303" width="137" height="13" fill="#DFE8EB"/>
+<rect x="868" y="303" width="93.16000000000001" height="13" fill="#246298"/>
+<text x="1049" y="316" font-size="18" fill="#153045" font-weight="700" text-anchor="end">68</text>
+<rect x="16" y="334" width="1064" height="41" fill="#F2F6F7"/>
+<text x="24" y="361" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Zero ease</text>
+<rect x="220" y="348" width="137" height="13" fill="#DFE8EB"/>
+<rect x="220" y="348" width="116.45" height="13" fill="#007B72"/>
+<text x="401" y="361" font-size="18" fill="#153045" font-weight="700" text-anchor="end">85</text>
+<rect x="436" y="348" width="137" height="13" fill="#DFE8EB"/>
+<rect x="436" y="348" width="116.45" height="13" fill="#007B72"/>
+<text x="617" y="361" font-size="18" fill="#153045" font-weight="700" text-anchor="end">85</text>
+<rect x="652" y="348" width="137" height="13" fill="#DFE8EB"/>
+<rect x="652" y="348" width="93.16000000000001" height="13" fill="#246298"/>
+<text x="833" y="361" font-size="18" fill="#153045" font-weight="700" text-anchor="end">68</text>
+<rect x="868" y="348" width="137" height="13" fill="#DFE8EB"/>
+<rect x="868" y="348" width="93.16000000000001" height="13" fill="#246298"/>
+<text x="1049" y="361" font-size="18" fill="#153045" font-weight="700" text-anchor="end">68</text>
+<rect x="24" y="394" width="1046" height="1" fill="#B7C6CD"/>
+<text x="24" y="424" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Own uses the drawing source to choose between the two shapes. Shared uses the predicted program for every row.</text>
+<text x="24" y="455" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Clean requires full independent matches, 3 mm compliance, T2 and cutting checks. Joint also requires correct</text>
+<text x="24" y="482" font-size="16" fill="#516777" font-weight="400" text-anchor="start">and satisfied selector declarations. Zero ease draws equal lengths while keeping the predicted permission.</text>
+</g></svg>
