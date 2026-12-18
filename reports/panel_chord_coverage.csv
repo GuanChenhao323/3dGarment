@@ -1,0 +1,8 @@
+support,n,valid_draft,predicted,eligible,repeat,correct_local,scored,different_source,designs,aligned_positive,shift_positive
+all,500,468,4997,1711,1580,2461,1036,316,226,731,625
+identical,140,133,1093,585,539,1071,529,104,103,375,334
+different,360,335,3904,1126,1041,1390,507,212,123,356,291
+graph_gain,17,17,218,113,97,153,68,14,9,51,52
+gain_miss,13,13,180,87,75,131,52,11,7,36,37
+identical_miss,49,46,540,246,219,518,209,36,35,134,126
+novel,42,39,802,167,159,341,99,25,18,81,65
