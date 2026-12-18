@@ -1,0 +1,7 @@
+method,metric,n,pairs,median,max
+separate,start_um,460,1926,10000,10000
+separate,solve_um,460,1926,208,10000
+separate,end_um,460,1926,10000,20000
+paired,start_um,460,1926,10000,10000
+paired,solve_um,460,1926,226,10000
+paired,end_um,460,1926,10000,20000

@@ -1,0 +1,13 @@
+support,input,method,n,panel_changes,complete,matched,gain,loss
+all,reference,base,500,0,500,14266,0,0
+all,reference,rotate,500,108,392,13730,0,108
+all,reference,anchor,500,0,500,14266,0,0
+focus,reference,base,30,0,30,1203,0,0
+focus,reference,rotate,30,12,18,1143,0,12
+focus,reference,anchor,30,0,30,1203,0,0
+focus,vertical,base,30,0,6,892,0,0
+focus,vertical,rotate,30,15,6,861,0,0
+focus,vertical,anchor,30,13,9,948,3,0
+other,reference,base,470,0,470,13063,0,0
+other,reference,rotate,470,96,374,12587,0,96
+other,reference,anchor,470,0,470,13063,0,0
