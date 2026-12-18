@@ -1,0 +1,9 @@
+# Does reference correspondence survive an equivalent edge numbering?
+
+The [sampling audit](panel-phase.md) changed completeness on 19 of 30 reference self-comparisons when shifting the sampling origin by half an interval. These were selected graph gains. No original incomplete prediction became complete. A fractional step need not land on a legal vertex. Test a representational equivalence on all 500 development geometries, retaining the other 470 as a separate stratum. No inference or E1 access.
+
+Use each reference geometry as a prediction without declarations. Re-index every cyclic panel forward by one edge, carrying vertices, endpoints, roles, allowances and stitches with it. Check the original geometry, endpoint object identity, stitch directions and signed topology. Leave the reference and harvested operations alone. Compare initial reference correspondence using the frozen panel and edge costs on the original and re-indexed predictions. On the original 30 also test the same re-indexing on the actual generated geometry.
+
+As a numerical control, choose a common starting edge for panel sampling by taking the lexicographically smallest cyclic sequence of vertex coordinates, independently on each side. Verify the canonical outlines of the two equivalent encodings point for point. Feed the resulting panel matches to the unchanged original edge transfer on the shifted input. Keep this control diagnostic only. Do not optimize any alternative score, substitute it in the prediction study or change E1.
+
+If even one identical reference drawing loses full correspondence after legal re-indexing, report it as a failure of invariance. A canonical start that restores all such cases only demonstrates an anchor for this test. It cannot establish reliability for different shapes or under subdivision.
