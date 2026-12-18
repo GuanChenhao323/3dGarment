@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="418" viewBox="0 0 1050 418" role="img" aria-labelledby="title desc">
+<title id="title">Which panel graphs changed when predicting degree first?</title>
+<desc id="desc">The upper row shows gains and losses relative to Flat. The lower row tests whether changing either score family alone reproduced the change.</desc>
+<rect width="1050" height="418" fill="white"/><g font-family="Arial,sans-serif">
+<text x="20" y="34" font-size="23" fill="#153045" font-weight="700" text-anchor="start">Graph matches gained and lost with degree-first prediction</text>
+<text x="20" y="68" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Compared with Flat</text>
+<text x="552" y="68" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">Losses</text>
+<text x="608" y="68" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">Gains</text>
+<text x="963" y="68" font-size="16" fill="#516777" font-weight="700" text-anchor="middle">Net</text>
+<text x="20" y="103" font-size="16" fill="#153045" font-weight="400" text-anchor="start">All 500 images</text>
+<rect x="305" y="88" width="275" height="18" fill="#AE411D"/>
+<rect x="580" y="88" width="187" height="18" fill="#007B72"/>
+<text x="296" y="103" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">25</text>
+<text x="776" y="103" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">17</text>
+<text x="963" y="103" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">−8</text>
+<text x="20" y="137" font-size="16" fill="#153045" font-weight="400" text-anchor="start">42 with unseen graphs</text>
+<rect x="580" y="122" width="33" height="18" fill="#007B72"/>
+<text x="571" y="137" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">0</text>
+<text x="622" y="137" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">3</text>
+<text x="963" y="137" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">+3</text>
+<rect x="579" y="79" width="2" height="68" fill="#91A4B1"/>
+<rect x="20" y="163" width="1006" height="1" fill="#D0DEE6"/>
+<text x="20" y="195" font-size="19" fill="#153045" font-weight="700" text-anchor="start">Which score change reproduced the flip?</text>
+<text x="20" y="221" font-size="15" fill="#516777" font-weight="400" text-anchor="start">All changed images</text>
+<text x="410" y="221" font-size="15" fill="#AE411D" font-weight="700" text-anchor="middle">Lost</text>
+<text x="559" y="221" font-size="15" fill="#007B72" font-weight="700" text-anchor="middle">Gained</text>
+<text x="824" y="221" font-size="15" fill="#007B72" font-weight="700" text-anchor="middle">Of the gains on unseen graphs</text>
+<text x="20" y="253" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Panel scores alone</text>
+<text x="410" y="253" font-size="17" fill="#AE411D" font-weight="700" text-anchor="middle">3</text>
+<text x="559" y="253" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">3</text>
+<text x="824" y="253" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">0</text>
+<text x="20" y="285" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Link scores alone</text>
+<text x="410" y="285" font-size="17" fill="#AE411D" font-weight="700" text-anchor="middle">6</text>
+<text x="559" y="285" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">2</text>
+<text x="824" y="285" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">0</text>
+<text x="20" y="317" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Either replacement alone</text>
+<text x="410" y="317" font-size="17" fill="#AE411D" font-weight="700" text-anchor="middle">3</text>
+<text x="559" y="317" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">5</text>
+<text x="824" y="317" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">1</text>
+<text x="20" y="349" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Both replacements required</text>
+<text x="410" y="349" font-size="17" fill="#AE411D" font-weight="700" text-anchor="middle">13</text>
+<text x="559" y="349" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">7</text>
+<text x="824" y="349" font-size="17" fill="#007B72" font-weight="700" text-anchor="middle">2</text>
+<text x="20" y="391" font-size="15" fill="#516777" font-weight="400" text-anchor="start">Each row describes a separate set of images. The 42 unseen designs are included in the full development set.</text>
+</g></svg>
