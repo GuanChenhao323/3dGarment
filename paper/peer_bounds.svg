@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="472" viewBox="0 0 1100 472" role="img" aria-labelledby="title desc">
+<title id="title">Instruction recovery on repeated generated structures</title>
+<desc id="desc">The model exceeds a fixed structural lookup ceiling for type and side on 110 complete drawings. The advantage disappears with amounts or when restricting to the 69 verified drawings.</desc>
+<rect width="1100" height="472" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="22" y="32" font-size="24" font-weight="700" text-anchor="start" fill="#153045">Can one instruction set serve every design with the same structure?</text>
+<text x="22" y="60" font-size="17" font-weight="400" text-anchor="start" fill="#516777">Each count requires all seams of a drawing to agree with the reference.</text>
+<text x="22" y="108" font-size="19" font-weight="700" text-anchor="start" fill="#153045">110 complete matches</text>
+<text x="22" y="139" font-size="15" font-weight="400" text-anchor="start" fill="#516777">Fields required</text>
+<text x="247" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Trained</text>
+<text x="340" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Ceiling</text>
+<text x="433" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Emitted</text>
+<text x="520" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Gap</text>
+<rect x="22" y="153" width="510" height="51" fill="#EFF4F6"/>
+<text x="32" y="185" font-size="17" font-weight="400" text-anchor="start" fill="#153045">Type</text>
+<text x="247" y="185" font-size="19" font-weight="400" text-anchor="end" fill="#153045">79</text>
+<text x="340" y="185" font-size="19" font-weight="400" text-anchor="end" fill="#153045">87</text>
+<text x="433" y="185" font-size="19" font-weight="700" text-anchor="end" fill="#153045">92</text>
+<text x="520" y="185" font-size="19" font-weight="700" text-anchor="end" fill="#007B72">+5</text>
+<rect x="22" y="217" width="510" height="51" fill="#F8FAFB"/>
+<text x="32" y="249" font-size="17" font-weight="400" text-anchor="start" fill="#153045">+ Donor</text>
+<text x="247" y="249" font-size="19" font-weight="400" text-anchor="end" fill="#153045">76</text>
+<text x="340" y="249" font-size="19" font-weight="400" text-anchor="end" fill="#153045">84</text>
+<text x="433" y="249" font-size="19" font-weight="700" text-anchor="end" fill="#153045">86</text>
+<text x="520" y="249" font-size="19" font-weight="700" text-anchor="end" fill="#007B72">+2</text>
+<rect x="22" y="281" width="510" height="51" fill="#EFF4F6"/>
+<text x="32" y="313" font-size="17" font-weight="400" text-anchor="start" fill="#153045">+ Amount</text>
+<text x="247" y="313" font-size="19" font-weight="400" text-anchor="end" fill="#153045">59</text>
+<text x="340" y="313" font-size="19" font-weight="400" text-anchor="end" fill="#153045">74</text>
+<text x="433" y="313" font-size="19" font-weight="700" text-anchor="end" fill="#153045">61</text>
+<text x="520" y="313" font-size="19" font-weight="700" text-anchor="end" fill="#AE411D">-13</text>
+<text x="562" y="108" font-size="19" font-weight="700" text-anchor="start" fill="#153045">69 also verified with emitted rules</text>
+<text x="562" y="139" font-size="15" font-weight="400" text-anchor="start" fill="#516777">Fields required</text>
+<text x="787" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Trained</text>
+<text x="880" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Ceiling</text>
+<text x="973" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Emitted</text>
+<text x="1060" y="139" font-size="15" font-weight="700" text-anchor="end" fill="#516777">Gap</text>
+<rect x="562" y="153" width="510" height="51" fill="#EFF4F6"/>
+<text x="572" y="185" font-size="17" font-weight="400" text-anchor="start" fill="#153045">Type</text>
+<text x="787" y="185" font-size="19" font-weight="400" text-anchor="end" fill="#153045">62</text>
+<text x="880" y="185" font-size="19" font-weight="400" text-anchor="end" fill="#153045">66</text>
+<text x="973" y="185" font-size="19" font-weight="700" text-anchor="end" fill="#153045">66</text>
+<text x="1060" y="185" font-size="19" font-weight="700" text-anchor="end" fill="#516777">0</text>
+<rect x="562" y="217" width="510" height="51" fill="#F8FAFB"/>
+<text x="572" y="249" font-size="17" font-weight="400" text-anchor="start" fill="#153045">+ Donor</text>
+<text x="787" y="249" font-size="19" font-weight="400" text-anchor="end" fill="#153045">59</text>
+<text x="880" y="249" font-size="19" font-weight="400" text-anchor="end" fill="#153045">63</text>
+<text x="973" y="249" font-size="19" font-weight="700" text-anchor="end" fill="#153045">61</text>
+<text x="1060" y="249" font-size="19" font-weight="700" text-anchor="end" fill="#AE411D">-2</text>
+<rect x="562" y="281" width="510" height="51" fill="#EFF4F6"/>
+<text x="572" y="313" font-size="17" font-weight="400" text-anchor="start" fill="#153045">+ Amount</text>
+<text x="787" y="313" font-size="19" font-weight="400" text-anchor="end" fill="#153045">56</text>
+<text x="880" y="313" font-size="19" font-weight="400" text-anchor="end" fill="#153045">63</text>
+<text x="973" y="313" font-size="19" font-weight="700" text-anchor="end" fill="#153045">58</text>
+<text x="1060" y="313" font-size="19" font-weight="700" text-anchor="end" fill="#AE411D">-5</text>
+<rect x="22" y="354" width="1050" height="1" fill="#BDCDD2"/>
+<text x="22" y="385" font-size="16" font-weight="400" text-anchor="start" fill="#516777">Trained uses a lookup fitted on training examples. Ceiling uses the evaluation answers to choose a fixed program</text>
+<text x="22" y="409" font-size="16" font-weight="400" text-anchor="start" fill="#516777">per ordered structure and curve layout. Gap subtracts this ceiling from the model count.</text>
+<text x="22" y="445" font-size="16" font-weight="700" text-anchor="start" fill="#153045">The right-hand subset depends on model success. Both subsets come from the same 500 development images.</text>
+</g></svg>
