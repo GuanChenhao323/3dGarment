@@ -1,0 +1,5 @@
+metric,groups,own,best,worst,lost,better,worse,has_hit,covered
+full_rule,39,61,62,55,0,0,1,17,17
+verified,39,69,71,56,0,0,2,18,18
+joint,39,58,59,53,0,0,1,15,15
+t2,39,90,92,70,0,0,2,21,21
