@@ -2129,3 +2129,14 @@ The ten additional joint successes offer a test of what is lost when the curves 
 We repeated the [same skirt](../docs/skirt-closure-results.md) on a capsule and the default mesh avatar. The reference and all three generated variants fell on both bodies without support and after release at the end of the gravity ramp. Continuous support kept all eight waists in place. Every peak seam gap then occurred at one of two junctions between the waistband and skirt. After projecting the vertex copies at each junction to their centre of mass after contact, the largest final gap over the entire garment fell from 5.80–10.77 mm to 0.03–0.89 mm. All eight runs still contained nonadjacent intersecting triangles, and the number meeting the static criterion fell from five to three. The eight conditions share one design. These observations illustrate how a numerical sewing operation can obscure an assembly failure.
 
 ![Peak seam gaps and cloth intersections before and after delayed closure](skirt_support.svg)
+
+
+### Retaining requests through conversion
+
+We tested [conversion margins](../docs/cumulative-margin-results.md) on the same 500 generated drawings. On the 484 outside the previous selected pilot, 79 Program outputs passed the joint analytic check. Only 47 also passed on both the exported DXF sewing lines and triangulated rest boundaries. A fixed 2.90 mm target retained 74. Estimating the length change of each edge for each format retained 80. Both corrections were limited to 1 mm additional vertex movement and a cumulative 30 mm bound from the initial drawing including curve support. We selected the changes from the generated instructions alone. We then reassessed the drawings against independent declarations and measured the converted edges.
+
+Scaled gained 33 retained joint passes without loss (+6.82 percentage points, 95% paired interval +3.35 to +11.20 over 317 contour groups). Thirty-two gains recovered conversion failures, and one recovered three lost matches during geometric reassessment. No T2 outcome changed. Mean IoU moved from .728242 to .728237 and stitch F1 from .754700 to .755078. These development inputs had informed earlier studies.
+
+![Conversion outcomes and shared reader controls](cumulative_margin.svg)
+
+The same intervention improved the training-mode control from 46 to 76 retained joint passes. The learned reader's four additional successes over corrected Mode have a grouped lower bound of zero. Under independent verification after conversion, it retained 91 against Mode's 92. Neither reached a single independent success on the 42 training-unseen graphs. This evidence supports the utility of accounting for conversion while solving, with the separate problem of recovering the required stitch addresses still open.
