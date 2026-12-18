@@ -140,3 +140,21 @@ def test_fixed_decoding_separates_mode_from_selection():
     assert r["operations"][0][:2] == ["gather", 0] and r["mode"] == [0]
     q = Conditional(keys, vocab, menu[:-1]).fix(host, z[:-1])
     assert q["failure"] == "impossible" and q["mode"] == [0] and "operations" not in q
+
+
+def test_failed_assignment_cannot_claim_mode():
+    from anonymous_pattern import CLOSE, END, FREE, NEXT, OPEN, plan
+    from grade_role_pool import assess
+
+    actions = [OPEN, FREE, FREE, NEXT, CLOSE, FREE, FREE, END]
+    _, stitches, _ = plan(actions)
+    v = {
+        "actions": actions,
+        "stitches": stitches,
+        "slots": ["a", "b"],
+        "failure": "impossible",
+        "mode": [0],
+    }
+    result = assess(v, {(("a", 0), ("b", 0)): ("seam_equal", ("a", 0), None, 22.0)})
+    assert result["mode"]["full_rule"] and not result["operations"]["full_rule"]
+    assert result["operations"]["target"] == 1
