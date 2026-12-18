@@ -24,3 +24,31 @@ def test_force_a_bundle_and_keep_both_masks():
     assert model.fixed(obj, (3, 20), truth) == {"failure": "infeasible"}
     # The other requested joins can still be cut when the skirt is absent.
     assert model.fixed(obj, (3,), truth)["fine"] == 0
+
+
+def test_one_value_union_can_differ_from_all_values():
+    from audit_known_counts import opportunities
+
+    def case(base, wins, excluded, known, full):
+        return {
+            "outcomes": {"joint": {"incidence": base}, "all": {"incidence": full}},
+            "changed": [],
+            "failures": {},
+            "wins": wins,
+            "excluded": excluded,
+            "known": known,
+        }
+
+    o = opportunities(
+        [case(1, [], [], None, 0), case(0, [1, 4], [4], 4, 0), case(0, [], [2], 2, 1)]
+    )
+    assert o["original"] == 1 and o["one"] == 2
+    assert (
+        o["one_gain"]
+        == o["panel_gain"]
+        == o["seam_gain"]
+        == o["known_gain"]
+        == o["missing_gain"]
+        == 1
+    )
+    assert o["single_only"] == o["all_only"] == 1 and o["known"] == 2
