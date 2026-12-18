@@ -1,0 +1,11 @@
+support,method,n,ok,missing,infeasible,limit,invalid,both,incidence,oriented,exact,gain,loss
+novel,blind,42,42,0,0,0,0,7,6,5,2,0,0
+novel,presence,42,42,0,0,0,0,18,13,9,4,7,0
+novel,mask,42,41,1,0,0,0,41,40,27,27,34,0
+novel,inside,42,41,1,0,0,0,38,37,33,29,31,0
+novel,cross,42,42,0,0,0,0,17,16,12,8,10,0
+connected,blind,40,40,0,0,0,0,7,6,5,2,0,0
+connected,presence,40,40,0,0,0,0,18,13,9,4,7,0
+connected,mask,40,39,1,0,0,0,39,38,26,26,32,0
+connected,inside,40,39,1,0,0,0,36,35,31,27,29,0
+connected,cross,40,40,0,0,0,0,17,16,12,8,10,0

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="401" viewBox="0 0 1040 401" role="img" aria-labelledby="title desc">
+<title id="title">Correct panel graphs among 42 unseen structures</title>
+<desc id="desc">The left side compares image-only selection with coverage among up to four choices. The right side supplies one reference family before solving.</desc>
+<rect width="1040" height="401" fill="white"/><g font-family="Arial,sans-serif">
+<text x="18" y="33" font-size="24" font-weight="700" fill="#153045">Correct panel graphs on 42 unseen structures</text>
+<text x="18" y="74" font-size="20" font-weight="700" fill="#153045">A   Image proposals</text>
+<text x="533" y="74" font-size="20" font-weight="700" fill="#153045">B   With one family of answers supplied</text>
+<text x="18" y="103" font-size="16" font-weight="700" fill="#007B72">First choice</text>
+<text x="140" y="103" font-size="16" font-weight="700" fill="#246298">Any of four</text>
+<text x="533" y="103" font-size="16" font-weight="400" fill="#516777">Open decoder, one constrained choice</text>
+<text x="18" y="158" font-size="17" font-weight="700" fill="#153045">Original</text>
+<rect x="164" y="130" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="164" y="130" width="36" height="18" rx="2" fill="#007B72"/>
+<text x="429" y="145" font-size="16" font-weight="700" fill="#007B72">6</text>
+<rect x="164" y="154" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="164" y="154" width="78" height="18" rx="2" fill="#246298"/>
+<text x="429" y="169" font-size="16" font-weight="700" fill="#246298">13</text>
+<text x="18" y="232" font-size="17" font-weight="700" fill="#153045">Restricted</text>
+<rect x="164" y="204" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="164" y="204" width="36" height="18" rx="2" fill="#007B72"/>
+<text x="429" y="219" font-size="16" font-weight="700" fill="#007B72">6</text>
+<rect x="164" y="228" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="164" y="228" width="78" height="18" rx="2" fill="#246298"/>
+<text x="429" y="243" font-size="16" font-weight="700" fill="#246298">13</text>
+<text x="18" y="306" font-size="17" font-weight="700" fill="#153045">Open</text>
+<rect x="164" y="278" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="164" y="278" width="36" height="18" rx="2" fill="#007B72"/>
+<text x="429" y="293" font-size="16" font-weight="700" fill="#007B72">6</text>
+<rect x="164" y="302" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="164" y="302" width="78" height="18" rx="2" fill="#246298"/>
+<text x="429" y="317" font-size="16" font-weight="700" fill="#246298">13</text>
+<text x="533" y="150" font-size="17" font-weight="700" fill="#153045">None</text>
+<rect x="713" y="135" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="135" width="36" height="18" rx="2" fill="#007B72"/>
+<text x="978" y="150" font-size="16" font-weight="700" fill="#007B72">6</text>
+<text x="533" y="191" font-size="17" font-weight="700" fill="#153045">Crossings</text>
+<rect x="713" y="176" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="176" width="96" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="191" font-size="16" font-weight="700" fill="#AE411D">16</text>
+<text x="533" y="232" font-size="17" font-weight="700" fill="#153045">Panel set</text>
+<rect x="713" y="217" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="217" width="78" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="232" font-size="16" font-weight="700" fill="#AE411D">13</text>
+<text x="533" y="273" font-size="17" font-weight="700" fill="#153045">Panel masks</text>
+<rect x="713" y="258" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="258" width="240" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="273" font-size="16" font-weight="700" fill="#AE411D">40</text>
+<text x="533" y="314" font-size="17" font-weight="700" fill="#153045">Internal seams</text>
+<rect x="713" y="299" width="252" height="18" rx="2" fill="#EEF2F5"/>
+<rect x="713" y="299" width="222" height="18" rx="2" fill="#AE411D"/>
+<text x="978" y="314" font-size="16" font-weight="700" fill="#AE411D">37</text>
+<text x="18" y="365" font-size="15" font-weight="400" fill="#516777">A reference checks whether any proposal matches. Only the first choice is selected from the image alone.</text>
+<text x="18" y="387" font-size="15" font-weight="400" fill="#516777">Each intervention in B supplies a different amount of information. All bars span the same 42 designs.</text>
+</g></svg>

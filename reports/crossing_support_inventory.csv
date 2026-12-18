@@ -1,0 +1,15 @@
+support,method,n,with_cross,with_new,restored,mask,inside,cross,absent_key,required,new,top,four,new_top,new_four,available
+all,original,500,254,0,0,4,2,3,0,1086,0,436,960,0,0,495
+all,open,500,254,2,2,4,2,1,0,1086,2,436,958,0,0,497
+unseen,original,111,98,0,0,4,2,3,0,446,0,130,363,0,0,106
+unseen,open,111,98,2,2,4,2,1,0,446,2,130,359,0,0,108
+novel,original,42,40,0,0,4,1,1,0,184,0,53,146,0,0,40
+novel,open,42,40,1,1,4,1,0,0,184,1,54,144,0,0,41
+sampled,original,18,18,0,0,0,0,0,0,72,0,23,65,0,0,18
+sampled,open,18,18,0,0,0,0,0,0,72,0,23,64,0,0,18
+known,original,4,4,0,0,0,0,1,0,16,0,4,10,0,0,3
+known,open,4,4,1,1,0,0,0,0,16,1,4,10,0,0,4
+expanded,original,13,13,0,0,0,0,0,0,52,0,15,40,0,0,13
+expanded,open,13,13,0,0,0,0,0,0,52,0,16,41,0,0,13
+outside,original,7,5,0,0,4,1,0,0,44,0,11,31,0,0,6
+outside,open,7,5,0,0,4,1,0,0,44,0,11,29,0,0,6

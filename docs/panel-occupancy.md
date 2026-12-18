@@ -1,0 +1,7 @@
+# Does the decoder need to know which edges are occupied?
+
+In the [reference interventions](crossing-support.md), revealing the panel set led to 13/42 correct novel multigraphs. Revealing complete masks led to 40/42. A mask also reveals how many edges a panel has and how many are stitched. Test these separate signals before designing another visual predictor.
+
+Use precisely the same Open logits, feasible set, pilot, 42 development targets, named slots and failure accounting. Always reveal presence. In three separate conditions, also supply each present panel's total edge count, its number of occupied edges, or both. Count a loop twice on the same panel. Ignore exact positions in all three. Repeat the panel set and full mask interventions and compare against stored witnesses. Report paired gains and losses for graph and exact discrete contour and how many designs have the required local classes ranked first and in the first four for every present panel, conditional on the panel set. Sum probabilities within classes. These local ranks ignore compatibility and do not establish joint feasibility.
+
+If degrees alone come within two graph hits of the full mask, prioritize predicting degrees attached to each panel. If the pair of counts is sufficient by this test but degrees alone are insufficient, include edge count too. If neither qualifies, prioritize positions. Evaluate signed order and exact discrete contour separately because equal degree does not imply equal sewing order. This is a diagnostic with access to the answer, outside the reserved evaluation.
