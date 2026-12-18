@@ -1,0 +1,9 @@
+arm,avatar,join_pairs,join_over,join_um,over_nodes,endpoints,end_over,next_over,deep_over,multi,multi_over,fixture_over,other_um
+reference,capsule,52,4,10769,2,4,4,0,0,4,4,0,2
+reference,mean,52,4,10220,2,4,4,0,0,4,4,0,0
+original_base,capsule,56,4,5816,2,4,4,0,0,4,4,0,4
+original_base,mean,56,4,6174,2,4,4,0,0,4,4,0,0
+direct_base,capsule,56,4,6287,2,4,4,0,0,4,4,0,5
+direct_base,mean,56,4,6475,2,4,4,0,0,4,4,0,3
+direct_edit,capsule,56,4,5802,2,4,4,0,0,4,4,0,21
+direct_edit,mean,56,4,7076,2,4,4,0,0,4,4,0,0
