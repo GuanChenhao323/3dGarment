@@ -144,7 +144,7 @@ def run(root, data, refs, first):
         if "blocked" not in r:
             return out
         a, e, base, b = [
-            checked(root[k], f, i)
+            checked(root / k, f, i)
             for (k, _, _), f in zip(sources[:4], files[:4], strict=True)
         ]
         if (
