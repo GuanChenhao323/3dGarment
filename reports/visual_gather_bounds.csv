@@ -1,0 +1,5 @@
+support,n,full_rule,verified,joint,available,seams,predicted,exact,named,solves
+all,500,68,78,65,69,6653,2288,1583,303,771
+nonmodal,303,2,3,2,3,4209,2086,1454,282,708
+complete_other,37,2,3,2,3,458,144,142,2,87
+novel,42,0,0,0,0,659,397,216,42,101

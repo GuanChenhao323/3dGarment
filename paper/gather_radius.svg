@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="514" viewBox="0 0 1060 514" role="img" aria-labelledby="title desc">
+<title id="title">How much of the sewing graph must change?</title>
+<desc id="desc">The left chart partitions missing matches on two generated drawings. The right chart compares reference-assisted edits on incompatible designs.</desc>
+<rect width="1060" height="514" fill="white"/><g font-family="Arial, sans-serif">
+<text x="25" y="36" fill="#153045" font-size="25" font-weight="700" text-anchor="start">Where the two generated patterns lose correspondence</text>
+<text x="25" y="67" fill="#516777" font-size="17" font-weight="400" text-anchor="start">On 251 nonmodal gather designs neither 8B drawing matched every required seam. Each image counts once.</text>
+<rect x="25" y="88" width="1010" height="2" fill="#CEDBE3"/>
+<rect x="528" y="112" width="1" height="272" fill="#CEDBE3"/>
+<text x="25" y="127" fill="#246298" font-size="19" font-weight="700" text-anchor="start">A    Furthest match reached  /  251</text>
+<text x="552" y="127" fill="#007B72" font-size="19" font-weight="700" text-anchor="start">B    Reference-assisted edits  /  220</text>
+<text x="25" y="155" fill="#516777" font-size="15" font-weight="400" text-anchor="start">First failed test on the better of the two proposals</text>
+<text x="552" y="155" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Cases with no compatible incident graph in either proposal</text>
+<text x="25" y="192" fill="#153045" font-size="16" font-weight="400" text-anchor="start">No valid drawing</text>
+<rect x="238" y="178" width="202" height="15" fill="#EAF0F4"/>
+<rect x="238" y="178" width="5.633466135458168" height="15" fill="#246298"/>
+<text x="492" y="192" fill="#153045" font-size="17" font-weight="700" text-anchor="end">7</text>
+<text x="25" y="229" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Active panel count</text>
+<rect x="238" y="215" width="202" height="15" fill="#EAF0F4"/>
+<rect x="238" y="215" width="97.37848605577689" height="15" fill="#246298"/>
+<text x="492" y="229" fill="#153045" font-size="17" font-weight="700" text-anchor="end">121</text>
+<text x="25" y="266" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Stitch count</text>
+<rect x="238" y="252" width="202" height="15" fill="#EAF0F4"/>
+<rect x="238" y="252" width="61.96812749003984" height="15" fill="#246298"/>
+<text x="492" y="266" fill="#153045" font-size="17" font-weight="700" text-anchor="end">77</text>
+<text x="25" y="303" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Panel degrees</text>
+<rect x="238" y="289" width="202" height="15" fill="#EAF0F4"/>
+<rect x="238" y="289" width="11.266932270916335" height="15" fill="#246298"/>
+<text x="492" y="303" fill="#153045" font-size="17" font-weight="700" text-anchor="end">14</text>
+<text x="25" y="340" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Panel connections</text>
+<rect x="238" y="326" width="202" height="15" fill="#EAF0F4"/>
+<rect x="238" y="326" width="0.8047808764940239" height="15" fill="#246298"/>
+<text x="492" y="340" fill="#153045" font-size="17" font-weight="700" text-anchor="end">1</text>
+<text x="25" y="377" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Compatible graph</text>
+<rect x="238" y="363" width="202" height="15" fill="#EAF0F4"/>
+<rect x="238" y="363" width="24.948207171314742" height="15" fill="#516777"/>
+<text x="492" y="377" fill="#153045" font-size="17" font-weight="700" text-anchor="end">31</text>
+<text x="552" y="192" fill="#153045" font-size="16" font-weight="400" text-anchor="start">One stitch</text>
+<rect x="765" y="178" width="202" height="15" fill="#EAF0F4"/>
+<rect x="765" y="178" width="4.590909090909091" height="15" fill="#AE411D"/>
+<text x="1019" y="192" fill="#153045" font-size="17" font-weight="700" text-anchor="end">5</text>
+<text x="552" y="232" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Up to two panels, keeping at least half the stitches</text>
+<text x="552" y="269" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Signed order</text>
+<rect x="765" y="255" width="202" height="15" fill="#EAF0F4"/>
+<rect x="765" y="255" width="51.41818181818182" height="15" fill="#007B72"/>
+<text x="1019" y="269" fill="#153045" font-size="17" font-weight="700" text-anchor="end">56</text>
+<text x="552" y="303" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Keep free runs</text>
+<rect x="765" y="289" width="202" height="15" fill="#EAF0F4"/>
+<rect x="765" y="289" width="44.07272727272727" height="15" fill="#007B72"/>
+<text x="1019" y="303" fill="#153045" font-size="17" font-weight="700" text-anchor="end">48</text>
+<text x="552" y="337" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Keep all edge positions</text>
+<rect x="765" y="323" width="202" height="15" fill="#EAF0F4"/>
+<rect x="765" y="323" width="25.70909090909091" height="15" fill="#007B72"/>
+<text x="1019" y="337" fill="#153045" font-size="17" font-weight="700" text-anchor="end">28</text>
+<text x="552" y="371" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Also keep contact sites</text>
+<rect x="765" y="357" width="202" height="15" fill="#EAF0F4"/>
+<rect x="765" y="357" width="4.590909090909091" height="15" fill="#007B72"/>
+<text x="1019" y="371" fill="#153045" font-size="17" font-weight="700" text-anchor="end">5</text>
+<rect x="25" y="405" width="1010" height="2" fill="#CEDBE3"/>
+<text x="25" y="439" fill="#153045" font-size="17" font-weight="700" text-anchor="start">Keeping all edge positions permits 28 structural matches. Of those, 23 require a change in where the patch attaches.</text>
+<text x="25" y="473" fill="#516777" font-size="16" font-weight="400" text-anchor="start">The edits use the reference to choose panels and reconnect seams. Their counts measure structural possibilities only.</text>
+</g></svg>

@@ -1,0 +1,16 @@
+support,arm,n,oriented,two,runs,fixed,marked_runs,marked_fixed
+missing,geometry,220,0,41,34,19,8,4
+missing,program,220,0,37,33,16,4,1
+missing,menu,220,76,160,138,93,98,79
+missing,either,220,0,56,48,28,10,5
+missing,all,220,76,161,139,96,100,80
+joint_missing,geometry,135,0,13,10,6,2,2
+joint_missing,program,135,0,12,11,2,1,0
+joint_missing,menu,135,0,75,53,25,14,11
+joint_missing,either,135,0,19,16,7,3,2
+joint_missing,all,135,0,76,54,27,16,12
+novel_missing,geometry,39,0,2,2,2,1,1
+novel_missing,program,39,0,3,3,2,1,1
+novel_missing,menu,39,4,20,15,9,9,8
+novel_missing,either,39,0,4,4,3,2,2
+novel_missing,all,39,4,20,15,9,9,8
