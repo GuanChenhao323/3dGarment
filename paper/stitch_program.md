@@ -1376,6 +1376,8 @@ The interpretation of small coefficient differences affects this comparison. Add
 
 We then [changed only solver execution](../docs/ease-endpoint-results.md), directing every predicted ease seam to its upper bound from the same raw coordinates. Under the original verification rule we lost five successes with Geometry and lookup, eight with Program and lookup, and five with Program and emitted requests. None of the three gained a success. All 34 failed seam observations on these losses met their own predicted instructions. The independent references identified 15 equalities, ten reversed ease directions and nine wrong amounts. We retain the interval solver.
 
+Could a model learn when to use the full allowance? We [searched over individual stitches](../docs/ease-mask-ceiling-results.md) with the same local solver, starting coordinates and predictions. Across three arms, none of 16,956 mixed assignments verified a design that both uniform settings missed. This also held with the additional amount check and for joint success. On the Program model's emitted instructions even a selector with access to the answers could verify only the same 69 designs under the additional check as the interval solver.
+
 Only 126 program outputs have complete initial pairing. Even supplying the reference declarations verifies just 88 of these, with 33 still exceeding the directed residual tolerance. Neither model produces a complete pairing on any of the 111 unseen contour graphs. These findings limit the claim to a gain over raw geometry on development data. The proposed 2,000-input test remains reserved.
 
 ### Jointly predicting boundary occupancy and stitch partners
