@@ -1,0 +1,9 @@
+arm,avatar,remote,gap_um,same_panel,lower_hits,lower_pairs,lower_over,lower_um,join_hits,join_pairs,join_over,join_um,band_hits,band_pairs,band_over,band_um
+reference,capsule,55,10769,2,55,28,2,4629,0,52,4,10769,0,6,2,4629
+reference,mean,42,10220,4,42,28,0,2795,0,52,4,10220,0,6,0,2795
+original_base,capsule,11,5816,0,11,24,0,461,0,56,4,5816,0,6,0,461
+original_base,mean,36,6174,8,36,24,0,854,0,56,4,6174,0,6,0,854
+direct_base,capsule,22,6287,4,22,24,0,1733,0,56,4,6287,0,6,0,1709
+direct_base,mean,35,6475,2,35,24,0,1627,0,56,4,6475,0,6,0,1683
+direct_edit,capsule,15,5802,0,15,24,0,1921,0,56,4,5802,0,6,0,1889
+direct_edit,mean,64,7076,1,64,24,0,1089,0,56,4,7076,0,6,0,1089
