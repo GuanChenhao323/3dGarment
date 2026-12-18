@@ -1,0 +1,9 @@
+metric,support,all_three,both_fixed,measured_only,procedure_only,selection_only
+verified,all,12,12,0,0,1
+verified,none,10,10,0,0,1
+verified,modal_only,2,2,0,0,0
+verified,nonmodal,0,0,0,0,0
+joint,all,17,17,0,0,0
+joint,none,14,14,0,0,0
+joint,modal_only,3,3,0,0,0
+joint,nonmodal,0,0,0,0,0

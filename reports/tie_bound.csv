@@ -1,0 +1,11 @@
+policy,metric,flags,motion,union,less_than_half
+lookup,complete,146,149,154,1
+lookup,t2,118,123,123,0
+lookup,strict,86,90,91,0
+lookup,verified,81,86,87,0
+lookup,joint,68,68,70,1
+native,complete,146,149,154,1
+native,t2,122,126,128,0
+native,strict,86,91,94,0
+native,verified,82,87,91,0
+native,joint,69,70,74,1
