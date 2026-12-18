@@ -1,0 +1,13 @@
+support,level,n,mode,mode_ease,mode_gather,five,five_ease,five_gather,any,any_ease,any_gather
+roles,exact,96,73,119,77,75,123,87,89,126,147
+roles,named,96,73,119,74,74,121,87,92,127,150
+roles,kind,96,74,121,72,75,123,79,96,127,155
+miss,exact,29,6,47,47,8,51,57,22,54,117
+miss,named,29,6,47,44,7,49,57,25,55,120
+miss,kind,29,7,49,42,8,51,49,29,55,125
+solved,exact,10,4,18,10,6,22,14,9,23,20
+solved,named,10,4,18,9,5,20,13,9,23,20
+solved,kind,10,5,20,9,5,20,10,10,23,21
+unreachable,exact,14,0,7,31,0,7,33,8,7,73
+unreachable,named,14,0,7,29,0,7,32,11,8,76
+unreachable,kind,14,0,7,27,0,7,27,14,8,80

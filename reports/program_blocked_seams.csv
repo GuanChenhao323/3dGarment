@@ -1,0 +1,9 @@
+support,kind,designs,seams,address_changed,address_changed_designs,ref_failed,ref_failed_designs,short,short_designs,long,long_designs,blocked20,blocked20_designs,blocked40,blocked40_designs,clean_same_designs
+roles,all,17,43,12,7,4,1,21,9,16,8,20,8,4,3,12
+roles,ease,3,6,3,2,0,0,2,1,4,3,5,2,0,0,2
+roles,gather,12,31,9,5,0,0,19,8,12,5,11,5,4,3,9
+roles,seam_equal,2,6,0,0,4,1,0,0,0,0,4,1,0,0,1
+miss,all,14,34,10,6,0,0,19,8,13,6,12,6,4,3,10
+miss,ease,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0
+miss,gather,12,31,9,5,0,0,19,8,12,5,11,5,4,3,9
+miss,seam_equal,1,2,0,0,0,0,0,0,0,0,0,0,0,0,1
