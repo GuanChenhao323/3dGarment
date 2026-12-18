@@ -1,0 +1,8 @@
+group,n,complete,endpoint,direction,coupled,feasible,blocked_plain,blocked_ease,blocked_gather
+all,500,181,50,6,19,106,22,12,69
+wrong_graph,181,0,0,0,0,0,0,0,0
+graph_only,140,63,17,2,6,38,8,4,18
+exact,179,118,33,4,13,68,14,8,51
+signed_only,125,57,15,2,3,37,4,4,18
+graph_unordered,15,6,2,0,3,1,4,0,0
+novel,42,0,0,0,0,0,0,0,0

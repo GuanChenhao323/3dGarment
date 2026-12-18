@@ -1,0 +1,18 @@
+# Reserving room for final seam projection
+
+[Feasibility analysis](role-capacity.md) found 75 of 181 complete raw matches with no solution for even the independent reference in the 10 mm Free model. Of these, 50 had at least one isolated endpoint obstruction. Among 16 correct Program instruction sets outside the joint radius, seven fit within 20 mm and twelve within 30 mm. These observations on development data motivate the following post hoc change to construction. Keep the original 10 mm scores and the reserved study intact.
+
+## Blind generation and equal total motion
+
+Use the existing Latent image plans, continuous Free drawings and separately predicted instructions from [the shared drawing comparison](role-drawing.md). Keep Equal, Separate, Mode, Program, Shift and Measured, including every rejection. For each policy retain the original projected output if it already satisfies its own requests. Otherwise construct two candidates without target supervision.
+
+1. **Direct** solves the existing soft length problem once from Free with a 30 mm per-vertex L1 bound, the original angle and curve restrictions and the original interior setting. This is the control for extra space.
+2. **Staged** uses the same trial displacement field. For each panel let R be the largest L1 motion of any vertex or supported curve point in the field, including the same conservative curve support as the solver. Construct the panel by taking fraction max(0, 1 − 10/R) of its displacement, using zero at R=0. Apply the same fraction to all of that panel's edge scale changes. A panel using at most 10 mm keeps its raw coordinates. This spends at most 20 mm during construction and leaves at most 10 mm of that field on each panel. Recompute the usual 10 mm soft projection with the same operations on this new drawing. The remaining field motivates the split. Changes in edge directions, domains and cut checks may prevent its realization.
+
+Use a candidate only when it satisfies all its own requests to 3 mm, respects the movement bounds, introduces no new cut or degenerate edge and keeps every stitch. Guard the intermediate drawing too. Otherwise retain the original output and count the reason. Solver errors must be visible. No label, matched edge or reference feasibility enters this choice. Deduplicate identical operation sets on one drawing. Seal predictions for the usual 16 ranks before all 500, then grade. Retain per-case displacements and solutions under the home directory.
+
+## Evaluation and decision
+
+Anchor every arm to the original raw geometric mapping for the independent checks, then reassess each final output geometrically for stability and fidelity. This prevents the construction step from redefining the target. Keep the 500-image denominator with original failures. Measure T2, verified, self compliance, joint success, raw violations fixed and introduced, cuts, IoU, stitch F1, Chamfer on valid outputs, and maximum motion. Report the 42 unseen graphs separately. Retain the old 10 mm policy as a reference for each arm.
+
+Primary contrast is Staged Program versus Direct Program on joint success. Report paired gains and losses, design and signed-contour cluster bootstrap intervals (10,000 draws, seed 1212). Also compare each schedule against its original and each Program against its same-schedule controls. A schedule benefit requires the primary grouped lower limit above zero, no loss in verification and no more than .005 loss in either IoU or F1. Otherwise retain Direct as the simpler control for extra budget. A gain over 10 mm alone cannot support the scheduling idea. Distinguish better compliance with self-issued requests from independent verification. Do not import extra motion into the reserved comparison.

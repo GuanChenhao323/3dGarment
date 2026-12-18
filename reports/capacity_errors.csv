@@ -1,0 +1,8 @@
+method,n,missing,one,multiple,type_seams,donor_seams,amount_seams,type_designs,donor_designs,amount_designs,full_raw,full_equal,full_separate,full_mode,full_program,full_shift,full_measured
+raw,69,0,0,69,256,0,0,69,0,0,0,0,17,41,45,44,32
+equal,69,0,0,69,256,0,0,69,0,0,0,0,17,41,45,44,32
+separate,52,0,1,51,172,0,35,42,0,10,0,0,0,27,31,29,21
+mode,28,0,2,26,91,2,24,20,1,11,0,0,3,0,4,4,2
+program,24,0,3,21,37,20,43,10,3,16,0,0,3,0,0,1,0
+shift,29,0,1,28,101,25,26,20,7,10,4,4,6,5,6,0,2
+measured,56,0,7,49,147,6,44,46,4,16,19,19,25,30,32,29,0
