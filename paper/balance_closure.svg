@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="531" viewBox="0 0 1150 531" role="img" aria-labelledby="title desc">
+<title id="title">Closed panels and independent rematching</title>
+<desc id="desc">Each row gives design counts at five tests of the same length policy. Identities can change after closing a panel or rematching it.</desc>
+<rect width="1150" height="531" fill="white"/><g font-family="Arial,sans-serif">
+<text x="22" y="34" font-size="25" font-weight="700" fill="#153045" text-anchor="start">From independently predicted lengths to closed pattern pieces</text>
+<text x="22" y="64" font-size="17" font-weight="400" fill="#516777" text-anchor="start">500 development designs per row. Counts can rise or fall as outlines change and references are rematched.</text>
+<text x="22" y="111" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Length policy</text>
+<text x="200" y="111" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Independent</text>
+<text x="389" y="111" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Closed</text>
+<text x="578" y="111" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Rematched</text>
+<text x="767" y="111" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Clean</text>
+<text x="956" y="111" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Clean + rules</text>
+<rect x="15" y="127" width="1118" height="42" fill="#F2F6F7"/>
+<text x="22" y="153" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Raw curves</text>
+<rect x="200" y="139" width="115" height="14" fill="#DFE8EB"/>
+<rect x="200" y="139" width="85.51282051282051" height="14" fill="#246298"/>
+<text x="353" y="153" font-size="18" font-weight="700" fill="#153045" text-anchor="end">58</text>
+<rect x="389" y="139" width="115" height="14" fill="#DFE8EB"/>
+<rect x="389" y="139" width="85.51282051282051" height="14" fill="#246298"/>
+<text x="542" y="153" font-size="18" font-weight="700" fill="#153045" text-anchor="end">58</text>
+<rect x="578" y="139" width="115" height="14" fill="#DFE8EB"/>
+<rect x="578" y="139" width="85.51282051282051" height="14" fill="#246298"/>
+<text x="731" y="153" font-size="18" font-weight="700" fill="#153045" text-anchor="end">58</text>
+<rect x="767" y="139" width="115" height="14" fill="#DFE8EB"/>
+<rect x="767" y="139" width="85.51282051282051" height="14" fill="#007B72"/>
+<text x="920" y="153" font-size="18" font-weight="700" fill="#153045" text-anchor="end">58</text>
+<rect x="956" y="139" width="115" height="14" fill="#DFE8EB"/>
+<rect x="956" y="139" width="73.71794871794872" height="14" fill="#AE411D"/>
+<text x="1109" y="153" font-size="18" font-weight="700" fill="#153045" text-anchor="end">50</text>
+<text x="22" y="198" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Blind</text>
+<rect x="200" y="184" width="115" height="14" fill="#DFE8EB"/>
+<rect x="200" y="184" width="79.61538461538461" height="14" fill="#246298"/>
+<text x="353" y="198" font-size="18" font-weight="700" fill="#153045" text-anchor="end">54</text>
+<rect x="389" y="184" width="115" height="14" fill="#DFE8EB"/>
+<rect x="389" y="184" width="79.61538461538461" height="14" fill="#246298"/>
+<text x="542" y="198" font-size="18" font-weight="700" fill="#153045" text-anchor="end">54</text>
+<rect x="578" y="184" width="115" height="14" fill="#DFE8EB"/>
+<rect x="578" y="184" width="79.61538461538461" height="14" fill="#246298"/>
+<text x="731" y="198" font-size="18" font-weight="700" fill="#153045" text-anchor="end">54</text>
+<rect x="767" y="184" width="115" height="14" fill="#DFE8EB"/>
+<rect x="767" y="184" width="78.14102564102564" height="14" fill="#007B72"/>
+<text x="920" y="198" font-size="18" font-weight="700" fill="#153045" text-anchor="end">53</text>
+<rect x="956" y="184" width="115" height="14" fill="#DFE8EB"/>
+<rect x="956" y="184" width="66.34615384615384" height="14" fill="#AE411D"/>
+<text x="1109" y="198" font-size="18" font-weight="700" fill="#153045" text-anchor="end">45</text>
+<rect x="15" y="217" width="1118" height="42" fill="#F2F6F7"/>
+<text x="22" y="243" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Shift</text>
+<rect x="200" y="229" width="115" height="14" fill="#DFE8EB"/>
+<rect x="200" y="229" width="81.08974358974359" height="14" fill="#246298"/>
+<text x="353" y="243" font-size="18" font-weight="700" fill="#153045" text-anchor="end">55</text>
+<rect x="389" y="229" width="115" height="14" fill="#DFE8EB"/>
+<rect x="389" y="229" width="81.08974358974359" height="14" fill="#246298"/>
+<text x="542" y="243" font-size="18" font-weight="700" fill="#153045" text-anchor="end">55</text>
+<rect x="578" y="229" width="115" height="14" fill="#DFE8EB"/>
+<rect x="578" y="229" width="81.08974358974359" height="14" fill="#246298"/>
+<text x="731" y="243" font-size="18" font-weight="700" fill="#153045" text-anchor="end">55</text>
+<rect x="767" y="229" width="115" height="14" fill="#DFE8EB"/>
+<rect x="767" y="229" width="81.08974358974359" height="14" fill="#007B72"/>
+<text x="920" y="243" font-size="18" font-weight="700" fill="#153045" text-anchor="end">55</text>
+<rect x="956" y="229" width="115" height="14" fill="#DFE8EB"/>
+<rect x="956" y="229" width="72.24358974358974" height="14" fill="#AE411D"/>
+<text x="1109" y="243" font-size="18" font-weight="700" fill="#153045" text-anchor="end">49</text>
+<text x="22" y="288" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Procedure</text>
+<rect x="200" y="274" width="115" height="14" fill="#DFE8EB"/>
+<rect x="200" y="274" width="82.56410256410257" height="14" fill="#246298"/>
+<text x="353" y="288" font-size="18" font-weight="700" fill="#153045" text-anchor="end">56</text>
+<rect x="389" y="274" width="115" height="14" fill="#DFE8EB"/>
+<rect x="389" y="274" width="82.56410256410257" height="14" fill="#246298"/>
+<text x="542" y="288" font-size="18" font-weight="700" fill="#153045" text-anchor="end">56</text>
+<rect x="578" y="274" width="115" height="14" fill="#DFE8EB"/>
+<rect x="578" y="274" width="82.56410256410257" height="14" fill="#246298"/>
+<text x="731" y="288" font-size="18" font-weight="700" fill="#153045" text-anchor="end">56</text>
+<rect x="767" y="274" width="115" height="14" fill="#DFE8EB"/>
+<rect x="767" y="274" width="82.56410256410257" height="14" fill="#007B72"/>
+<text x="920" y="288" font-size="18" font-weight="700" fill="#153045" text-anchor="end">56</text>
+<rect x="956" y="274" width="115" height="14" fill="#DFE8EB"/>
+<rect x="956" y="274" width="73.71794871794872" height="14" fill="#AE411D"/>
+<text x="1109" y="288" font-size="18" font-weight="700" fill="#153045" text-anchor="end">50</text>
+<rect x="15" y="307" width="1118" height="42" fill="#F2F6F7"/>
+<text x="22" y="333" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Emitted</text>
+<rect x="200" y="319" width="115" height="14" fill="#DFE8EB"/>
+<rect x="200" y="319" width="98.78205128205128" height="14" fill="#246298"/>
+<text x="353" y="333" font-size="18" font-weight="700" fill="#153045" text-anchor="end">67</text>
+<rect x="389" y="319" width="115" height="14" fill="#DFE8EB"/>
+<rect x="389" y="319" width="98.78205128205128" height="14" fill="#246298"/>
+<text x="542" y="333" font-size="18" font-weight="700" fill="#153045" text-anchor="end">67</text>
+<rect x="578" y="319" width="115" height="14" fill="#DFE8EB"/>
+<rect x="578" y="319" width="100.25641025641026" height="14" fill="#246298"/>
+<text x="731" y="333" font-size="18" font-weight="700" fill="#153045" text-anchor="end">68</text>
+<rect x="767" y="319" width="115" height="14" fill="#DFE8EB"/>
+<rect x="767" y="319" width="98.78205128205128" height="14" fill="#007B72"/>
+<text x="920" y="333" font-size="18" font-weight="700" fill="#153045" text-anchor="end">67</text>
+<rect x="956" y="319" width="115" height="14" fill="#DFE8EB"/>
+<rect x="956" y="319" width="82.56410256410257" height="14" fill="#AE411D"/>
+<text x="1109" y="333" font-size="18" font-weight="700" fill="#153045" text-anchor="end">56</text>
+<text x="22" y="378" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Direct</text>
+<rect x="200" y="364" width="115" height="14" fill="#DFE8EB"/>
+<rect x="200" y="364" width="112.05128205128206" height="14" fill="#246298"/>
+<text x="353" y="378" font-size="18" font-weight="700" fill="#153045" text-anchor="end">76</text>
+<rect x="389" y="364" width="115" height="14" fill="#DFE8EB"/>
+<rect x="389" y="364" width="112.05128205128206" height="14" fill="#246298"/>
+<text x="542" y="378" font-size="18" font-weight="700" fill="#153045" text-anchor="end">76</text>
+<rect x="578" y="364" width="115" height="14" fill="#DFE8EB"/>
+<rect x="578" y="364" width="115.0" height="14" fill="#246298"/>
+<text x="731" y="378" font-size="18" font-weight="700" fill="#153045" text-anchor="end">78</text>
+<rect x="767" y="364" width="115" height="14" fill="#DFE8EB"/>
+<rect x="767" y="364" width="113.52564102564102" height="14" fill="#007B72"/>
+<text x="920" y="378" font-size="18" font-weight="700" fill="#153045" text-anchor="end">77</text>
+<rect x="956" y="364" width="115" height="14" fill="#DFE8EB"/>
+<rect x="956" y="364" width="100.25641025641026" height="14" fill="#AE411D"/>
+<text x="1109" y="378" font-size="18" font-weight="700" fill="#153045" text-anchor="end">68</text>
+<rect x="22" y="412" width="1100" height="1" fill="#B7C6CD"/>
+<text x="22" y="442" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Independent and Closed use the original matches. Rematched repeats the 3 mm test with a new assignment.</text>
+<text x="22" y="471" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Clean also requires passing the T2 and cutting checks. The final column adds recovery and satisfaction of the</text>
+<text x="22" y="498" font-size="16" font-weight="400" fill="#516777" text-anchor="start">original model instructions for every policy. This screen uses no additional endpoint repair.</text>
+</g></svg>
