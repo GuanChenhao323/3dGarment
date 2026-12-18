@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+<title id="title">What limits recovery by changing stitch links?</title>
+<desc id="desc">Mutually exclusive outcomes of a reference-assisted diagnostic on initially incomplete designs from two image generators.</desc>
+<rect width="1040" height="500" fill="white"/><g font-family="Arial, sans-serif">
+<text x="20" y="34" font-size="24" fill="#153045" font-weight="700" text-anchor="start">How many incomplete patterns can new links rescue?</text>
+<text x="20" y="63" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Target links and instructions supplied. Panel outlines keep their edge counts and permit 10 mm of vertex motion.</text>
+<text x="20" y="117" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Geometry</text>
+<rect x="150" y="96" width="317.25" height="30" fill="#153045"/>
+<text x="308.625" y="117" font-size="17" fill="white" font-weight="700" text-anchor="middle">141</text>
+<rect x="467.25" y="96" width="204.75" height="30" fill="#246298"/>
+<text x="569.625" y="117" font-size="17" fill="white" font-weight="700" text-anchor="middle">91</text>
+<rect x="672.0" y="96" width="207.0" height="30" fill="#AE411D"/>
+<text x="775.5" y="117" font-size="17" fill="white" font-weight="700" text-anchor="middle">92</text>
+<rect x="879.0" y="96" width="4.5" height="30" fill="#D7A043"/>
+<rect x="883.5" y="96" width="15.75" height="30" fill="#007B72"/>
+<text x="936" y="117" font-size="17" fill="#153045" font-weight="700" text-anchor="start">333</text>
+<text x="397" y="235" font-size="15" fill="#153045" font-weight="700" text-anchor="end">Geometry</text>
+<text x="397" y="268" font-size="16" fill="#153045" font-weight="700" text-anchor="end">141</text>
+<text x="397" y="300" font-size="16" fill="#153045" font-weight="700" text-anchor="end">91</text>
+<text x="397" y="332" font-size="16" fill="#153045" font-weight="700" text-anchor="end">92</text>
+<text x="397" y="364" font-size="16" fill="#153045" font-weight="700" text-anchor="end">2</text>
+<text x="397" y="396" font-size="16" fill="#153045" font-weight="700" text-anchor="end">7</text>
+<text x="913" y="302" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">5 / 61</text>
+<text x="913" y="342" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">2 / 21</text>
+<text x="913" y="382" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">0 / 19</text>
+<text x="20" y="172" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Program</text>
+<rect x="150" y="151" width="335.25" height="30" fill="#153045"/>
+<text x="317.625" y="172" font-size="17" fill="white" font-weight="700" text-anchor="middle">149</text>
+<rect x="485.25" y="151" width="184.5" height="30" fill="#246298"/>
+<text x="577.5" y="172" font-size="17" fill="white" font-weight="700" text-anchor="middle">82</text>
+<rect x="669.75" y="151" width="225.0" height="30" fill="#AE411D"/>
+<text x="782.25" y="172" font-size="17" fill="white" font-weight="700" text-anchor="middle">100</text>
+<rect x="894.75" y="151" width="2.25" height="30" fill="#D7A043"/>
+<rect x="897.0" y="151" width="22.5" height="30" fill="#007B72"/>
+<text x="936" y="172" font-size="17" fill="#153045" font-weight="700" text-anchor="start">342</text>
+<text x="508" y="235" font-size="15" fill="#153045" font-weight="700" text-anchor="end">Program</text>
+<text x="508" y="268" font-size="16" fill="#153045" font-weight="700" text-anchor="end">149</text>
+<text x="508" y="300" font-size="16" fill="#153045" font-weight="700" text-anchor="end">82</text>
+<text x="508" y="332" font-size="16" fill="#153045" font-weight="700" text-anchor="end">100</text>
+<text x="508" y="364" font-size="16" fill="#153045" font-weight="700" text-anchor="end">1</text>
+<text x="508" y="396" font-size="16" fill="#153045" font-weight="700" text-anchor="end">10</text>
+<text x="1003" y="302" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">8 / 65</text>
+<text x="1003" y="342" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">2 / 23</text>
+<text x="1003" y="382" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">0 / 23</text>
+<rect x="20" y="254" width="15" height="15" fill="#153045"/>
+<text x="46" y="268" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Too few panels or edges</text>
+<rect x="20" y="286" width="15" height="15" fill="#246298"/>
+<text x="46" y="300" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Missing endpoint matches</text>
+<rect x="20" y="318" width="15" height="15" fill="#AE411D"/>
+<text x="46" y="332" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Required length unreachable</text>
+<rect x="20" y="350" width="15" height="15" fill="#D7A043"/>
+<text x="46" y="364" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Lost on rematching</text>
+<rect x="20" y="382" width="15" height="15" fill="#007B72"/>
+<text x="46" y="396" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Verified</text>
+<rect x="540" y="215" width="1" height="191" fill="#CCDCE3"/>
+<text x="20" y="235" font-size="16" fill="#153045" font-weight="700" text-anchor="start">First obstacle or success</text>
+<text x="566" y="235" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Verified by first change in the link set</text>
+<text x="913" y="267" font-size="15" fill="#153045" font-weight="700" text-anchor="end">Geometry</text>
+<text x="1003" y="267" font-size="15" fill="#153045" font-weight="700" text-anchor="end">Program</text>
+<text x="566" y="302" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Link count</text>
+<text x="566" y="342" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Edges used at equal count</text>
+<text x="566" y="382" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Partners only</text>
+<rect x="20" y="425" width="1000" height="1" fill="#CCDCE3"/>
+<text x="20" y="454" font-size="15" fill="#516777" font-weight="400" text-anchor="start">Each generator attempted 500 designs. Bars exclude rejections and already complete drawings. The right table</text>
+<text x="20" y="477" font-size="15" fill="#516777" font-weight="400" text-anchor="start">covers cases with every endpoint available on the initial geometric map. Verification requires stable correspondence.</text>
+</g></svg>

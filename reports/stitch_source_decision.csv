@@ -1,0 +1,14 @@
+arm,method,net,hits,passed
+geometry,veto,1,0,0
+geometry,named,2,1,0
+geometry,interval,-27,0,0
+geometry,sized,1,0,0
+geometry,peer,-12,0,0
+geometry,intersection,-12,0,0
+program,veto,0,0,0
+program,named,5,2,1
+program,interval,-26,0,0
+program,sized,0,0,0
+program,peer,-10,2,0
+program,intersection,-10,1,0
+program,emitted,0,0,0

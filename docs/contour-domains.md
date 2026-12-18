@@ -30,7 +30,7 @@ The [eight inputs](../reports/contour_domains_first.csv) include two rejected st
 | Geometry | 2 | 3 | 0 | 2 | 0 |
 | Program | 3 | 2 | 2 | 1 | 0 |
 
-Both ordered searches give these [same totals](../reports/contour_replay_first.csv). All three coordinate witnesses pass cut checks but none has complete geometric correspondence after rematching. The geometry-map control passes the interval screen on zero geometry drawings and one program drawing. That program assignment fails the joint relaxation. These eight inputs helped develop the test. The full 500-input comparison is pending.
+Both ordered searches give these [same totals](../reports/contour_replay_first.csv). All three coordinate witnesses pass cut checks but none has complete geometric correspondence after rematching. The geometry-map control passes the interval screen on zero geometry drawings and one program drawing. That program assignment fails the joint relaxation. These eight inputs helped develop the test. The [full 500-input comparison](paired-stitch-reach-results.md) now includes T2 and stable correspondence for fixed-map reassignments on originally incomplete drawings.
 
 ## Anonymous image model on 388 development inputs
 
