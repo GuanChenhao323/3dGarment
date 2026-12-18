@@ -1,0 +1,15 @@
+# Constructing replacement contours from predicted boundary conditions
+
+Frozen before constructing contours. Use all 500 previously examined validation designs in [contact replacement](contact-swap-results.md). Keep its unconditional Free edit, host, incoming panels, stitch identities, directions and retained geometry. Do not switch on graph changes or target quality. No additional model training. This tests conditional redrawing of generated panels within the two-generator system. It cannot establish a benefit from joint training.
+
+For every stitch crossing into an incoming panel measure the original curved length on the retained side. Construct the new contour in three ways.
+
+* Equal requests that length.
+* Length uses the existing address lookup trained on measured lengths.
+* Program uses the incoming request learned from procedure labels. Check it agrees with the mixed stream. On a gather the donor must span the factor times the receiver. For ease choose the nearest length inside the oriented allowance.
+
+For each panel, propose the original edge vector scaled by the desired length ratio, preserving heading. Fit a closed ring by penalizing squared discrepancies of edge vectors with weights 1 on crossings and 0.2 elsewhere, plus 0.02 times squared vertex displacements in mm. Limit each panel by a common step with at most 25 mm L1 motion per vertex. Transport curve offsets by each chord's orientation-preserving similarity. Forbid chord collapse or reversal by halving up to eight times and keeping the input if necessary. Preserve the raw and intermediate drawings. This bound applies to vertices, not control points. No change for panels without crossings. No hidden fallback for invalid outputs.
+
+Reapply the existing 10 mm per-vertex projection and independent matching from scratch. The primary comparison fixes the same mixed final instructions for all three constructions. Compare Program versus both equal-budget alternatives on verified designs and Joint, and versus unmodified Free and the original Program host at their original budgets. Also compare coherent pipelines with equal-only, Length or Procedure instructions throughout, distinguishing their final rules. All rejections stay in the denominator. Report T2, complete correspondence, independent verification, Joint, cutting failures, mean contour IoU and stitch F1 with paired gains and losses. Use the original 325 signed-order clusters for intervals. Audit violations of the same mixed crossing requests at input, after construction and after final projection, with internal and retained seams kept separate. They measure agreement with the prediction only.
+
+Advance only if Program construction strictly increases both verified and Joint versus both matched construction controls, unmodified Free and host without increasing cuts or losing more than .005 on either mean fidelity endpoint versus any of them. If local errors decrease but whole designs fail, locate failure on the 13 previous verification losses and 44 newly compatible graphs. No policy selection on these outcomes. Keep the reserved inputs sealed.
