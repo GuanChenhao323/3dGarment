@@ -1,0 +1,7 @@
+arm,policy,n,exposed,changed,generation_rejected,relation_rejected,solver_failed,no_match,ok,complete,matched,t2,verified,joint,full_rule,own,t1_fail,over,iou_ppm,f1_ppm,lost,reassigned,fixed_t2,fixed_verified,fixed_joint
+geometry_procedure,interval,500,191,0,26,0,0,10,464,141,7823,109,76,63,70,165,28,1182,680168,626655,291,250,98,73,62
+geometry_procedure,endpoint,500,191,79,26,0,0,10,464,141,7823,101,71,63,70,163,29,1201,679975,626588,292,254,92,69,63
+program_procedure,interval,500,196,0,32,0,0,11,457,126,7632,104,73,58,64,154,30,1057,671923,609740,315,253,95,69,58
+program_procedure,endpoint,500,196,80,32,0,0,11,457,126,7632,97,65,58,64,154,30,1076,671773,609655,318,254,89,63,58
+program_emitted,interval,500,147,0,32,0,0,11,457,126,7632,108,76,64,67,156,38,1107,671157,610480,336,295,97,69,63
+program_emitted,endpoint,500,147,51,32,0,0,11,457,126,7632,107,71,64,67,156,38,1128,671054,610563,334,297,95,66,63
