@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="422" viewBox="0 0 1150 422" role="img" aria-labelledby="title desc">
+<title id="title">Paired effects of guiding a pattern generator with one draft</title>
+<desc id="desc">Relative to unguided Joint, losses extend left and gains right. Each row is scored independently on the same 500 development images.</desc>
+<rect width="1150" height="422" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="18" y="31" font-size="23" fill="#153045" font-weight="700" text-anchor="start">Local guidance from a single generated draft</text>
+<text x="18" y="57" font-size="16" fill="#516777" font-weight="400" text-anchor="start">500 development images   /   Each row compares one outcome with unguided Joint</text>
+<rect x="830.00" y="20" width="13.00" height="13" fill="#AE411D"/>
+<text x="850" y="33" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">Lost</text>
+<rect x="918.00" y="20" width="13.00" height="13" fill="#007B72"/>
+<text x="938" y="33" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">Gained</text>
+<rect x="1030.00" y="20" width="13.00" height="13" fill="#153045"/>
+<text x="1050" y="33" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Net</text>
+<text x="18" y="95" font-size="17" fill="#516777" font-weight="700" text-anchor="start">Outcome</text>
+<text x="216" y="95" font-size="17" fill="#516777" font-weight="700" text-anchor="end">Joint</text>
+<rect x="8.00" y="109" width="1134.00" height="46" fill="#F1F5F6"/>
+<text x="18" y="136" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Panel graph</text>
+<text x="216" y="136" font-size="17" fill="#516777" font-weight="700" text-anchor="end">316</text>
+<text x="18" y="188" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Signed contour</text>
+<text x="216" y="188" font-size="17" fill="#516777" font-weight="700" text-anchor="end">177</text>
+<rect x="8.00" y="213" width="1134.00" height="46" fill="#F1F5F6"/>
+<text x="18" y="240" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Complete match</text>
+<text x="216" y="240" font-size="17" fill="#516777" font-weight="700" text-anchor="end">184</text>
+<text x="18" y="292" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Verified</text>
+<text x="216" y="292" font-size="17" fill="#516777" font-weight="700" text-anchor="end">115</text>
+<rect x="8.00" y="317" width="1134.00" height="46" fill="#F1F5F6"/>
+<text x="18" y="344" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Joint success</text>
+<text x="216" y="344" font-size="17" fill="#516777" font-weight="700" text-anchor="end">60</text>
+<text x="374" y="95" font-size="18" fill="#153045" font-weight="700" text-anchor="middle">Program draft</text>
+<rect x="350.00" y="120" width="12.00" height="18" fill="#AE411D"/>
+<rect x="362.00" y="120" width="68.00" height="18" fill="#007B72"/>
+<rect x="361.25" y="115" width="1.50" height="28" fill="#78909C"/>
+<text x="343" y="135" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">3</text>
+<text x="437" y="135" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">17</text>
+<text x="521" y="135" font-size="17" fill="#153045" font-weight="700" text-anchor="end">+14</text>
+<rect x="350.00" y="172" width="12.00" height="18" fill="#AE411D"/>
+<rect x="362.00" y="172" width="84.00" height="18" fill="#007B72"/>
+<rect x="361.25" y="167" width="1.50" height="28" fill="#78909C"/>
+<text x="343" y="187" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">3</text>
+<text x="453" y="187" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">21</text>
+<text x="521" y="187" font-size="17" fill="#153045" font-weight="700" text-anchor="end">+18</text>
+<rect x="338.00" y="224" width="24.00" height="18" fill="#AE411D"/>
+<rect x="362.00" y="224" width="20.00" height="18" fill="#007B72"/>
+<rect x="361.25" y="219" width="1.50" height="28" fill="#78909C"/>
+<text x="331" y="239" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">6</text>
+<text x="389" y="239" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">5</text>
+<text x="521" y="239" font-size="17" fill="#153045" font-weight="700" text-anchor="end">-1</text>
+<rect x="346.00" y="276" width="16.00" height="18" fill="#AE411D"/>
+<rect x="362.00" y="276" width="12.00" height="18" fill="#007B72"/>
+<rect x="361.25" y="271" width="1.50" height="28" fill="#78909C"/>
+<text x="339" y="291" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">4</text>
+<text x="381" y="291" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">3</text>
+<text x="521" y="291" font-size="17" fill="#153045" font-weight="700" text-anchor="end">-1</text>
+<rect x="354.00" y="328" width="8.00" height="18" fill="#AE411D"/>
+<rect x="362.00" y="328" width="0.00" height="18" fill="#007B72"/>
+<rect x="361.25" y="323" width="1.50" height="28" fill="#78909C"/>
+<text x="347" y="343" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">2</text>
+<text x="369" y="343" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">0</text>
+<text x="521" y="343" font-size="17" fill="#153045" font-weight="700" text-anchor="end">-2</text>
+<text x="677" y="95" font-size="18" fill="#153045" font-weight="700" text-anchor="middle">Geometry draft</text>
+<rect x="661.00" y="120" width="4.00" height="18" fill="#AE411D"/>
+<rect x="665.00" y="120" width="56.00" height="18" fill="#007B72"/>
+<rect x="664.25" y="115" width="1.50" height="28" fill="#78909C"/>
+<text x="654" y="135" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">1</text>
+<text x="728" y="135" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">14</text>
+<text x="824" y="135" font-size="17" fill="#153045" font-weight="700" text-anchor="end">+13</text>
+<rect x="645.00" y="172" width="20.00" height="18" fill="#AE411D"/>
+<rect x="665.00" y="172" width="84.00" height="18" fill="#007B72"/>
+<rect x="664.25" y="167" width="1.50" height="28" fill="#78909C"/>
+<text x="638" y="187" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">5</text>
+<text x="756" y="187" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">21</text>
+<text x="824" y="187" font-size="17" fill="#153045" font-weight="700" text-anchor="end">+16</text>
+<rect x="649.00" y="224" width="16.00" height="18" fill="#AE411D"/>
+<rect x="665.00" y="224" width="24.00" height="18" fill="#007B72"/>
+<rect x="664.25" y="219" width="1.50" height="28" fill="#78909C"/>
+<text x="642" y="239" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">4</text>
+<text x="696" y="239" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">6</text>
+<text x="824" y="239" font-size="17" fill="#153045" font-weight="700" text-anchor="end">+2</text>
+<rect x="653.00" y="276" width="12.00" height="18" fill="#AE411D"/>
+<rect x="665.00" y="276" width="12.00" height="18" fill="#007B72"/>
+<rect x="664.25" y="271" width="1.50" height="28" fill="#78909C"/>
+<text x="646" y="291" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">3</text>
+<text x="684" y="291" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">3</text>
+<text x="824" y="291" font-size="17" fill="#153045" font-weight="700" text-anchor="end">0</text>
+<rect x="661.00" y="328" width="4.00" height="18" fill="#AE411D"/>
+<rect x="665.00" y="328" width="0.00" height="18" fill="#007B72"/>
+<rect x="664.25" y="323" width="1.50" height="28" fill="#78909C"/>
+<text x="654" y="343" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">1</text>
+<text x="672" y="343" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">0</text>
+<text x="824" y="343" font-size="17" fill="#153045" font-weight="700" text-anchor="end">-1</text>
+<text x="980" y="95" font-size="18" fill="#153045" font-weight="700" text-anchor="middle">Shifted Program</text>
+<rect x="964.00" y="120" width="4.00" height="18" fill="#AE411D"/>
+<rect x="968.00" y="120" width="4.00" height="18" fill="#007B72"/>
+<rect x="967.25" y="115" width="1.50" height="28" fill="#78909C"/>
+<text x="957" y="135" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">1</text>
+<text x="979" y="135" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">1</text>
+<text x="1127" y="135" font-size="17" fill="#153045" font-weight="700" text-anchor="end">0</text>
+<rect x="968.00" y="172" width="0.00" height="18" fill="#AE411D"/>
+<rect x="968.00" y="172" width="0.00" height="18" fill="#007B72"/>
+<rect x="967.25" y="167" width="1.50" height="28" fill="#78909C"/>
+<text x="961" y="187" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">0</text>
+<text x="975" y="187" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">0</text>
+<text x="1127" y="187" font-size="17" fill="#153045" font-weight="700" text-anchor="end">0</text>
+<rect x="968.00" y="224" width="0.00" height="18" fill="#AE411D"/>
+<rect x="968.00" y="224" width="0.00" height="18" fill="#007B72"/>
+<rect x="967.25" y="219" width="1.50" height="28" fill="#78909C"/>
+<text x="961" y="239" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">0</text>
+<text x="975" y="239" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">0</text>
+<text x="1127" y="239" font-size="17" fill="#153045" font-weight="700" text-anchor="end">0</text>
+<rect x="968.00" y="276" width="0.00" height="18" fill="#AE411D"/>
+<rect x="968.00" y="276" width="0.00" height="18" fill="#007B72"/>
+<rect x="967.25" y="271" width="1.50" height="28" fill="#78909C"/>
+<text x="961" y="291" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">0</text>
+<text x="975" y="291" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">0</text>
+<text x="1127" y="291" font-size="17" fill="#153045" font-weight="700" text-anchor="end">0</text>
+<rect x="968.00" y="328" width="0.00" height="18" fill="#AE411D"/>
+<rect x="968.00" y="328" width="0.00" height="18" fill="#007B72"/>
+<rect x="967.25" y="323" width="1.50" height="28" fill="#78909C"/>
+<text x="961" y="343" font-size="16" fill="#AE411D" font-weight="700" text-anchor="end">0</text>
+<text x="975" y="343" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">0</text>
+<text x="1127" y="343" font-size="17" fill="#153045" font-weight="700" text-anchor="end">0</text>
+<text x="18" y="404" font-size="15" fill="#516777" font-weight="400" text-anchor="start">Counts are paired by design. A gain at one stage need not be a gain at another. All arms use the same Separate rule reader.</text>
+</g></svg>

@@ -1,0 +1,13 @@
+method,before,after,n,changed,complete_gain,complete_loss,verified_gain,verified_loss,joint_gain,joint_loss
+program,0,0,167,28,0,0,0,0,0,0
+program,0,1,17,17,4,0,2,0,0,0
+program,1,0,3,3,0,0,0,0,0,0
+program,1,1,313,50,1,6,1,4,0,2
+geometry,0,0,170,31,0,0,0,0,0,0
+geometry,0,1,14,14,3,0,2,0,0,0
+geometry,1,0,1,1,0,0,0,0,0,0
+geometry,1,1,315,58,3,4,1,3,0,1
+shift,0,0,183,7,0,0,0,0,0,0
+shift,0,1,1,1,0,0,0,0,0,0
+shift,1,0,1,1,0,0,0,0,0,0
+shift,1,1,315,3,0,0,0,0,0,0
