@@ -61,3 +61,72 @@ The [diagnostic](contact-internal.md) keeps the 42 complete original assignments
 | Both | 10 | 10 | 11 | 20 |
 
 With both conditions, changing only the construction to use reference requests reduced excluded seams from 85 to 56 but gave no extra all-seam successes under mixed projection. With reference projection it added nine. Equality and Length construction also reached ten under mixed projection. Five of the twelve previous losses met all fixed reference lengths, versus zero without redrawing. These [diagnostic results](../reports/contour_edit_internal.csv) triggered a [full-cohort test](contact-combined.md) with predicted requests.
+
+## Both conditions on the full cohort
+
+![Seam errors and whole-design results](../paper/contact_contours.svg)
+
+The [follow-up protocol](contact-combined.md) added the internal conditions to every method with the same cap. We solved and rematched 395 new drawings after within-design deduplication. We kept the 32 original rejections and eleven cases without a match. All 500 designs contributed, including the 42 that motivated the follow-up. This reuse limits the interpretation to development evidence.
+
+| Both conditions | Complete | T2 | Verified | Joint | Cuts failed | IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Equal, mixed projection | 142 | 103 | 71 | 63 | 49 | .6680 | .6318 |
+| Length, mixed projection | 141 | 102 | 71 | 63 | 53 | .6682 | .6286 |
+| Program, mixed projection | 141 | 103 | 71 | 63 | 53 | .6682 | .6275 |
+| Equal throughout | 142 | 90 | 58 | 34 | 70 | .6667 | .6297 |
+| Length throughout | 141 | 78 | 54 | 45 | 39 | .6687 | .6261 |
+| Procedure throughout | 141 | 100 | 68 | 59 | 43 | .6686 | .6265 |
+
+With Program construction, the fixed-map interface error count went from 480 to 482, internal errors from 143 to 74 and retained errors from 625 to 620. The all-design verification count rose from 68 to 71. All three extra verifications came from one signed contour group, with a paired interval of [0, +1.94] percentage points. Against Free the five gains without losses were confined to three groups [0, +2.52] and recovered five previous losses. Compared to the host the method gained three verifications and lost eight [−2.68, +0.59]. Among 44 newly compatible graphs only three verified. There was one verification on the 303 nonmodal designs and zero on the 42 novel panel graphs. See [outcomes](../reports/combined_edit_scores.csv), [paired changes](../reports/combined_edit_pairs.csv), [seams](../reports/combined_edit_seams.csv) and [motion](../reports/combined_edit_motion.csv).
+
+### Which stage benefited from program labels?
+
+All three constructions with mixed projection agreed on every verification and Joint decision. A separate [factorial comparison](../reports/combined_edit_factorial.csv) holds each drawing constant while swapping the entire set of final instructions. The file uses `new` for the combined objective, `emitted` for mixed requests and `procedure` for applying the declaration lookup to every stitch.
+
+| Fixed combined construction | Final lookup | Verified, 296 edited | Verified, 204 unchanged | Verified, all | Joint, all | Cuts failed |
+|---|---|---:|---:|---:|---:|---:|
+| Length | Length | 4 | 50 | 54 | 45 | 39 |
+| Length | Procedure | 10 | 58 | 68 | 59 | 42 |
+| Program | Length | 8 | 50 | 58 | 45 | 39 |
+| Program | Procedure | 10 | 58 | 68 | 59 | 43 |
+
+Under fixed Program construction, Procedure earned ten additional verifications with no losses [+0.23, +4.36] points compared to Length, with eight gains on unchanged designs. Joint increased by fourteen and cutting failures increased by four. On fixed Length construction the verification difference was fourteen [+0.87, +5.32] points. Swapping the construction affected the result under Length projection. The choice of construction and projection interact. The observed difference between the two end-to-end lookup pipelines cannot be credited solely to drawing the interface.
+
+The combined objective [fails the registered test](../reports/combined_edit_decision.csv). The verification gains over crossing-only construction disappear when a single contour group is removed. We keep the original host for comparison. Further work should prioritize how the generator chooses the contacts and drafting instructions for unusual gathers. This experiment offers little justification for further tuning of contour weights.
+
+### Related work and scope
+
+[Cao et al.](https://cao-cong0.github.io/Learning-Sewing-Patterns-via-Latent-Flow-Matching-of-Implicit-Fields/) model boundaries and seam endpoints with implicit fields. Their [released pipeline](https://github.com/Cao-Cong0/Learning-Sewing-Patterns-via-Latent-Flow-Matching-of-Implicit-Fields#stitch-inference-and-draping) includes extracting patterns and predicting stitches from generated latents. Predicting a partner and constructing the two curved lengths are separable tests. [Suzuki et al.](https://arxiv.org/html/2612.24894v1#S6) report that aligning panel heights can leave discrepancies along curved seams. [FittedGenes](https://arxiv.org/html/2611.28022v1#S3.SS2) considers panel splitting and bounded parametric edits for nesting. A split that deliberately preserves a known outline would test transport of constraints across an edit. It would not establish generation of a previously unseen topology from an image.
+
+## Reproduction
+
+Start with the private archives in the [replacement experiment](contact-swap-results.md). Use the unchanged source revisions and a Linux CPU environment with the same dependencies. All image, geometry, proof and instruction records are private. Every stage uses the same case ranks as the sealed input archive. The commands below use two low-priority workers for multi-process stages and one thread per numerical library.
+
+```bash
+set -eu
+export PYTHONPATH="$PWD:$PWD/scripts:$HOME/GarmentCode"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1
+py="$HOME/venvs/sewable/bin/python"
+star="$HOME/sim_outputs/anonymous_e786812/boundary_projected_99f89d8a/conditional_131e9c7c"
+z="$HOME/sim_outputs/stitch_8b_fb129a5"
+val="$z/validation_0bdd7f0f"
+fit="$z/address_65cde9b2/fit"
+lookup="$z/address_65cde9b2/canonical_fd036c34/grade/generated"
+paired="$HOME/sim_outputs/stitch_program_0f9e492/paired"
+refs="$HOME/sim_outputs/sft/freeze_v2_len/sft.val.jsonl"
+twice() {
+    nice -n19 "$py" -B "$@" --first
+    nice -n19 "$py" -B "$@"
+}
+twice scripts/form_contact_contours.py "$z/paired" "$fit" "$star"
+twice scripts/grade_contact_contours.py "$paired" "$val" "$refs" "$star"
+twice scripts/bound_contact_contours.py "$star" "$paired" "$refs"
+twice scripts/probe_internal_contacts.py "$star" "$paired" "$refs"
+nice -n19 "$py" -B scripts/summarize_contact_contours.py "$star" "$lookup"
+twice scripts/form_combined_contacts.py "$z/paired" "$fit" "$star"
+twice scripts/grade_combined_contacts.py "$paired" "$refs" "$star"
+nice -n19 "$py" -B scripts/summarize_combined_contacts.py "$star" "$lookup"
+```
+
+For sealed runs invoke just the two summary commands with `--published` to check all thirteen tables against the release. The public figure can be reproduced separately with `python -B scripts/plot_contact_contours.py`.

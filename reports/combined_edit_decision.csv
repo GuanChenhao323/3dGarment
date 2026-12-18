@@ -1,0 +1,6 @@
+control,complete,t2,verified,joint,t1_fail,iou_ppm,f1_ppm,pass
+equal,-1,0,0,0,4,221,-4319,0
+length,0,1,0,0,0,-61,-1084,0
+free,0,11,5,4,1,-518,-1709,0
+host,15,-5,-5,-1,15,-2974,17013,0
+crossing,0,5,3,3,-2,-27,-468,1
