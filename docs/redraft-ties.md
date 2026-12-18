@@ -1,0 +1,13 @@
+# Does smaller motion resolve competing executable drawings?
+
+The [two-proposal study](paired-redraft.md) verified the same 81 of 500 drawings with either policy under Geometry priority. Ten of the 15 unique Program successes were missed because both solutions passed their own checks. Under Program priority, nine unique Geometry successes were lost the same way. The full validation outcomes are known. Treat this as retrospective, with no threshold search or model fitting.
+
+## Choice
+
+[Casey et al.](https://arxiv.org/abs/2504.13178) use feedback from a CAD solver to improve predicted constraints while considering distortion. Here ask whether correction size can choose between already accepted garment drawings. Reuse the previously sealed maximum vertex L1 movement in micrometres, computed on the predicted projection relative to that candidate's own drawing. When both candidates pass the acceptance check, prefer smaller movement. Resolve equal movement in favor of Geometry. Keep every other decision fixed. Also run the opposite ordering with the same tie priority to expose the direction of the signal. Apply each ordering to both Lookup and Native. Use the same private prediction archive without any independent grades. Seal choices for ranks 1–8, then 1–500.
+
+## Tests
+
+Compare the smaller-motion choice against both original priorities, against the opposite ordering, and against the smaller-motion Lookup. Keep the same design and contour-group bootstrap, 500 inputs, whole-garment measures and novel groups. Advance only under the [original criteria](paired-redraft.md) against both singles and the matched smaller-motion Lookup, plus strictly more Verified designs than both Native priorities and no fewer Joint than either. Report the motion ordering among disagreements conditional on both being accepted. Do not infer independent evidence from ties.
+
+As an upper bound, group all inputs by the two candidates' usable and accepted flags. For each endpoint a deterministic selector of these flags can attain at most the sum of the two-way maximum count in each group. Subdivide the groups by the three possible motion orders on double acceptance only and repeat. Give the upper bound access to the reference for this calculation only. If the refined bound cannot recover even half of the gap between the original flag bound and the unrestricted union on verification, deprioritize tuning the movement rule. Distinguish structural disagreements using the two predicted signed topology keys. Even an exact predicted key match between candidates leaves metric geometry and instructions unconstrained.
