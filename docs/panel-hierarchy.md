@@ -1,0 +1,19 @@
+# Factoring panel masks by degree and subdivision
+
+The [conditional study](factor-crossings-results.md) recovered 41/42 new development graphs with per-panel degrees supplied, yet only four inputs had all their degrees independently ranked first given presence. Adding total boundary sizes improved exact contours. Earlier [degree supervision](mask-degrees.md) penalized the marginal of a flat classifier. Here each split has its own normalized conditional distribution. We test whether it helps to decide how many edges are sewn before deciding how the contour is subdivided. This is a representation experiment on the named image planner. It does not measure the 8B model or establish generalization outside the drafting library.
+
+## Matched training
+
+Reuse the [Vertical](interface-results.md) image features, 10,000 examples, 18 paired original and exchange presentations per example, source orders, donors, optimizer, initialization, seed and original option menu. Keep all internal and crossing bundle logits flat. Compare the archived Vertical model (Flat) to three new fits, each with the identical trainable tensor dimensions.
+
+Each panel first predicts absence or presence. Given presence, Degree splits by stitched degree, then total number of edges, then exact binary mask. Size reverses the first two counts. Random retains Degree's tree but permutes the mapping of nonempty masks to leaves within each panel slot once, with seed 1213. This matches branch sizes and depths, without matching class frequencies. A self-seam occupies two edges. A present panel with no sewn edges is distinct from absence.
+
+A branch with b children maps b−1 raw scores through an orthonormal Helmert basis of zero-sum logits then uses log softmax. Unary steps cost nothing. A tree with L leaves uses L−1 scores and one unused common direction per slot, matching the effective number of independent logits of the flat categorical model. Each leaf receives the sum of its branch log probabilities. Minimize negative log likelihood of full masks and bundles with unit weight, without auxiliary losses. At inference, optimize all leaf choices and partners together by the original exact-cover decoder. There is no greedy commitment to a parent choice. No target name, count or slot assignment is provided at inference.
+
+Run the existing 128-row, two-epoch training pilot, then full fits, then a blind 16-image pilot at ranks 1–8 and 113–120 and all 500 development inputs. Replay Flat. Seal predictions before independent grading. Do not consult reserved inputs. Use one CPU thread and the existing private feature cache.
+
+## Decision
+
+Measure paired gains, losses and 10,000 signed-contour cluster resamples for graph, signed order and exact contour on the 500 inputs and the original unseen-contour (111) and unseen-multigraph (42) strata. Retain failures. Separately check the exact named panel set and per-panel degrees, degree and size pairs and masks after optimization. Also measure whether local modes are correct on *all* present panels, conditional on the target roster in the scorer, to distinguish label prediction from feasibility. Include missing options as errors.
+
+The primary comparison is Degree against Flat and Random. Advance to drawing only if Degree improves the 42 graph count by at least three against both, without losing overall graph, signed order or exact contour against either. A secondary test uses Size in the same screen, explicitly exploratory. Require positive lower bounds on both full-set paired graph intervals to claim convincing gains. A gain confined to local counts is insufficient for drawing. In that case identify which decisions cancel the change under exact cover. If neither count prediction nor graph recovery improves, stop this family of classifier changes. These development decisions leave the reserved comparison untouched.
