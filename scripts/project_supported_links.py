@@ -30,6 +30,7 @@ def trim(obj, supported, proposal):
     if keep != {pair(*x) for x in proposal} or len(keep) != len(proposal):
         raise ValueError("Wrong link set")
     trimmed = obj.copy()
+    trimmed["meta"] = {**obj["meta"], "n_stitches": len(keep)}
     for k in ("stitches", "relations"):
         if k in obj:
             trimmed[k] = [x for x, on in zip(obj[k], supported, strict=True) if on]
