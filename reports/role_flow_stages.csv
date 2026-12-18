@@ -1,0 +1,8 @@
+method,n,rejected,solver,missing,instruction,execution,independent,success
+raw,500,0,0,319,140,41,0,0
+equal,500,0,0,319,140,4,2,35
+separate,500,0,0,319,122,6,2,51
+mode,500,0,0,319,90,13,3,75
+program,500,5,0,314,83,16,3,79
+shift,500,5,0,314,92,12,3,74
+measured,500,2,0,317,122,9,1,49

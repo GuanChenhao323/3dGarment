@@ -1,0 +1,13 @@
+control,named,n,rejected,solver,missing,instruction,execution,independent,success,gain,loss,control_success
+measured,gain,24,0,0,6,0,5,1,12,12,0,0
+measured,loss,1,0,0,0,1,0,0,0,0,0,0
+measured,both,48,0,0,3,0,6,1,38,0,0,38
+measured,neither,427,5,0,305,82,5,1,29,18,0,11
+mode,gain,7,0,0,2,0,2,0,3,3,0,0
+mode,loss,0,0,0,0,0,0,0,0,0,0,0
+mode,both,65,0,0,7,0,9,2,47,0,0,47
+mode,neither,428,5,0,305,83,5,1,29,1,0,28
+shift,gain,8,0,0,1,0,2,0,5,5,0,0
+shift,loss,1,0,0,0,1,0,0,0,0,1,1
+shift,both,64,0,0,8,0,9,2,45,0,0,45
+shift,neither,427,5,0,305,82,5,1,29,1,0,28
