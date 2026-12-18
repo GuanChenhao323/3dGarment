@@ -1,0 +1,17 @@
+support,kind,n,blocked,own,local,drawing,peer,tenths,hundredths,thousandths
+all,gather,155,31,55,72,77,80,114,155,155
+all,ease,127,6,97,119,123,124,62,127,127
+roles,gather,155,31,55,72,77,80,114,155,155
+roles,ease,127,6,97,119,123,124,62,127,127
+hit,gather,30,0,30,30,30,30,30,30,30
+hit,ease,72,5,72,72,72,72,32,72,72
+miss,gather,125,31,25,42,47,50,84,125,125
+miss,ease,55,1,25,47,51,52,30,55,55
+solved,gather,21,0,2,9,9,12,9,21,21
+solved,ease,23,0,10,18,20,21,8,23,23
+not_solved,gather,104,31,23,33,38,38,75,104,104
+not_solved,ease,32,1,15,29,31,31,22,32,32
+unreachable,gather,80,31,17,27,28,28,61,80,80
+unreachable,ease,8,1,7,7,7,7,0,8,8
+repeat_miss,gather,103,21,21,38,42,45,69,103,103
+repeat_miss,ease,55,1,25,47,51,52,30,55,55

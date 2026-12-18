@@ -1,0 +1,9 @@
+support,n,eligible,own,local,drawing,peer,tenths,hundredths,thousandths,blocked,residual,cut,t2,rematch,success,own_joint,own_verified,value_joint,blocked_miss
+all,500,96,67,73,75,75,52,96,96,17,1,0,4,1,73,64,67,73,12
+roles,96,96,67,73,75,75,52,96,96,17,1,0,4,1,73,64,67,73,12
+hit,67,67,67,67,67,67,47,67,67,3,0,0,1,0,63,64,64,63,0
+miss,29,29,0,6,8,8,5,29,29,14,1,0,3,1,10,0,3,10,12
+solved,10,10,0,4,5,5,0,10,10,0,0,0,0,0,10,0,1,10,0
+not_solved,19,19,0,2,3,3,5,19,19,14,1,0,3,1,0,0,2,0,12
+unreachable,14,14,0,0,0,0,3,14,14,14,0,0,0,0,0,0,0,0,12
+repeat_miss,25,25,0,6,8,8,4,25,25,11,1,0,3,1,9,0,3,9,9

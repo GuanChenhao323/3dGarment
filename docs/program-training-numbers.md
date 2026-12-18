@@ -1,0 +1,13 @@
+# Does the training distribution supply the missing numbers?
+
+The [support test](program-number-support.md) found ten designs where all types and donors were recovered, a number was missed and supplying the original declarations led to joint success. Only four of the ten had all required numbers among the local proposals. Fourteen of the 29 amount misses had a geometric obstruction even with separate per-edge motion. We now examine two possible mechanisms without selecting any reference by model confidence.
+
+## Candidate inventory
+
+Use the 10,000 existing training programs, collecting numerical values by three levels of information. First require the exact named pair, its flip, both edge counts, requested type and donor. Next drop the edge counts. Finally keep only the type. For each level, pool observed values without fitting on validation. Include duplicate observations in frequency calculations. Consider the single most common value, the five most common distinct values, and all distinct values. Break ties by smaller value. Keep the local offers from the previous study where available, including the original. Compare coverage against the frozen independent receiver tolerance. Never use a validation value to define a candidate list. Record how many alternatives are required and how often a selected number could even fix all misses on a design. These are privileged selection ceilings before solving.
+
+## Geometry and provenance
+
+For every blocked seam on an otherwise correctly typed and directed design, compare its declared operation on the encoded reference geometry with the same operation on the raw predicted geometry. Preserve the independent initial match. Count reference violations at 3 mm, including separately when a predicted address differs from its matched reference address. Report whether the prediction has too little or too much donor length. Test the existing bound again at 20 and 40 mm for diagnosis only. The benchmark budget remains 10 mm. A relaxed bound below tolerance does not establish a feasible or cut-safe drawing.
+
+Use the original first 128 training examples to smoke test the inventory and confirm that the full pass reproduces their contributions. Check evaluation ranks 1–8 then 1–500. If a five-value address inventory covers at least eight of the ten solvable cases, investigate a compact selector. If only a large or type-only inventory suffices, target continuous prediction. If the blocked cases predominantly have inconsistent reference geometry or changed addresses, audit supervision and matching before proposing a geometry change. No wider budget is authorized for the reported comparison.
