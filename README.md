@@ -2,13 +2,15 @@
 
 ## Image generation with executable seam relations
 
-[Paired 8B results](docs/paired8-results.md) · [Reserved protocol](docs/reserved-e1.md) · [Drawing with a supplied plan](docs/exact-witness-results.md) · [Research log](reports/daily/2026-12-18.md)
+[Paired 8B results](docs/paired8-results.md) · [Reserved protocol](docs/reserved-e1.md) · [Drawing with a supplied plan](docs/exact-witness-results.md) · [Research log](reports/daily/2026-12-19.md)
 
 On 500 development images the program model passed T2 on 108 designs. Raw geometry passed on 80 and geometry with a training-only lookup passed on 109. The [fixed drawing comparison](docs/context-results.md) shows why verification alone can miss a change in the requested instruction. The reserved 2,000-design comparison remains pending.
 
 The six-page generation draft uses the repository's aggregate tables. From the repository root, with ReportLab 4.4.9 installed, run `python -B scripts/build_seam_paper.py output/pdf/Freeform_Seam_Programs.pdf`. See the [extended manuscript](paper/stitch_program.md) for the experiments behind it.
 
 ## Development experiments
+
+[Execution on common drawings](docs/role-drawing-results.md) · [Graph supervision](docs/graph-normalization-results.md) · [Description effects](docs/description-effects-results.md). On 337 images with descriptions, restoring the text to the same fitted predictor gained 42 correct panel graphs and lost 17. Combining two models recovered 336 graphs on all 500 images but only four of 42 unseen graphs. These structure tests precede geometry generation and seam execution.
 
 [Image-selected request vectors](docs/bundle-projection-results.md) · [Coverage limits](docs/neighbor-support-results.md) · [Working paper](paper/stitch_program.md) · [Daily record](reports/daily/2026-12-18.md). On 500 fixed development drawings, six new programs produced two joint successes. Five lost programs cost four joint successes. The original model remains the control.
 

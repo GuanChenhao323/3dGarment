@@ -1,0 +1,9 @@
+support,n,outside,new_choices,parent_miss,recoverable,restricted_new,open_new,necessary,outside_hits,lost,gained,limit,changed
+all,500,52,210,133,7,0,3,3,24,4,4,0,51
+all_text,337,32,141,79,4,0,2,2,16,2,3,0,32
+familiar,389,27,102,68,2,0,2,2,15,3,2,0,26
+familiar_text,271,15,69,41,1,0,1,1,8,2,1,0,15
+boundary,69,14,41,31,3,0,1,1,9,1,2,0,14
+boundary_text,43,11,29,18,2,0,1,1,8,0,2,0,11
+novel,42,11,67,34,2,0,0,0,0,0,0,0,11
+novel_text,23,6,43,20,1,0,0,0,0,0,0,0,6

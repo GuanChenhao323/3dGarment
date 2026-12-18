@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Working manuscript, 18 December 2026. The results below use development images and exploratory external views. The reserved 2,000-design paired experiment is pending.*
+*Working manuscript, 19 December 2026. The results below use development images and exploratory external views. The reserved 2,000-design paired experiment is pending.*
 
 ## Development findings
 
@@ -2081,3 +2081,11 @@ A [first-obstruction audit](../docs/port-exchange-results.md) on the common draw
 ![Effect of changing the graph training objective](graph_normalization.svg)
 
 We therefore compared [two auxiliary losses](../docs/graph-normalization-results.md) on the original Joint architecture. Both pool fine logits by panel presence and link multiplicity. Local normalizes per group. Cache normalizes over 2,357 complete named training graphs. Decoding still allows new combinations. The two losses recovered 319 and 322 graphs respectively against 316 for Joint. Cache gained 18 exact signed contours over Joint, of which 17 net gains were on familiar contours. In a post hoc partition, its graph hits fell from 31 to 22 on the 69 designs combining a familiar graph with a new signed contour. The 42 designs with new graphs changed from six hits to seven. Neither auxiliary loss met the screening threshold. These are discrete structure outcomes on development images, before drawing or executing any instructions.
+
+### What changes when text is withheld?
+
+![Paired description effects on graph recovery](description_effects.svg)
+
+A [fixed-weight intervention](../docs/description-effects-results.md) removed the optional description from the same image and text predictor. The 337 described inputs gained 42 multigraph matches and lost 17 when descriptions were restored. This is +7.42 percentage points with a grouped interval of +3.14 to +12.07. The other 163 inputs were unchanged. Among 43 described cases with familiar graphs but unseen signed contours, the difference narrowed to five gains and four losses. A rotated description measures disruption from a conflicting input, which can be much larger than the gain from a correct one.
+
+We also combined the two fitted models by averaging the image and caption predictor scores. When restricted to options in the two predicted plans, port constraints split the changes into components whose decisions must agree. Each component can take the higher scoring parent subject to global action limits. This recovered 336 graphs, as did optimizing over all training options at the same scores. The larger menu gained four graphs and lost four. Three gains were impossible with the restricted options under any scoring rule, as verified by exhaustive exchange on those inputs. Both decoders recovered only four of the 42 unseen graphs, compared with six for the original image predictor. We found no net graph advantage from the additional options. All three interventions are development diagnostics on structure before geometry or relation execution.
