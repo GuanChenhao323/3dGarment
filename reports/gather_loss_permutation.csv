@@ -1,0 +1,7 @@
+subset,arm,n,eligible,sewn,bijective,permuted,swaps,original,original_flip,named,named_flip,index,index_flip,rescued,rescued_flip,rescued_swaps,rescued_tie,rescued_small,rescued_large,maps,gap_sum_um,gap_max_um
+original,program,52,41,41,41,4,4,37,37,41,41,17,17,4,4,4,0,4,0,41,303,113
+original,geometry,52,49,48,48,2,2,47,47,48,48,20,20,2,2,2,0,2,0,48,123,73
+original,either,52,52,51,51,6,6,52,52,51,51,24,24,6,6,6,0,6,0,89,426,113
+margin,program,15,12,10,10,10,10,0,0,10,10,2,2,10,10,10,0,6,4,10,56966,32049
+margin,geometry,15,10,10,10,10,10,0,0,10,10,2,2,10,10,10,1,5,4,10,42275,29590
+margin,either,15,15,13,13,13,13,0,0,13,13,3,3,13,13,13,1,7,5,20,99241,32049
