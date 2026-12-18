@@ -1,0 +1,3 @@
+control,gain,loss,exact_ppm
+mask,5,0,62500
+add_ease,1,0,1000000

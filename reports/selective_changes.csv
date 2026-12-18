@@ -1,0 +1,5 @@
+control,direction,n,rule,own,joint,emitted,add_ease,agreement,feasible,both
+mask,gain,5,2,5,2,5,4,5,5,5
+mask,loss,0,0,0,0,0,0,0,0,0
+add_ease,gain,1,1,1,1,1,0,1,1,1
+add_ease,loss,0,0,0,0,0,0,0,0,0
