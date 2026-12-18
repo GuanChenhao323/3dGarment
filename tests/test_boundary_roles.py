@@ -114,3 +114,29 @@ def test_fixed_role_support_is_not_just_mask_support():
     assert extra.feasible([1, 1, 1]) == "possible"
     r = extra.target(truth, masks, labels)
     assert r["status"] == "possible" and r["exact_roles"] and not r["amounts"]
+
+
+def test_fixed_decoding_separates_mode_from_selection():
+    from boundary_bundles import compile_actions
+    from pool_boundary_roles import Conditional
+
+    keys = [("a",), ("b",), ("a", "b")]
+    vocab = [[(), (1, 0, 0)], [(), (1, 0, 0)], [(), ((0, 0, 2),)]]
+    menu = [
+        [0, [], [], 0],
+        [1, [4], [], 4],
+        [2, [], [], 0],
+        [3, [3], [], 4],
+        [4, [], [], 0],
+        [5, [0], [0.0], 10],
+        [5, [3], [0.4], 4],
+    ]
+    host = {
+        "picks": [1, 1, 1],
+        "actions": compile_actions({k: v[1] for k, v in zip(keys, vocab, strict=True)}),
+    }
+    z = np.array([0.0, 5.0, 0.0, 5.0, 0.0, 6.0, 5.0])
+    r = Conditional(keys, vocab, menu).fix(host, z)
+    assert r["operations"][0][:2] == ["gather", 0] and r["mode"] == [0]
+    q = Conditional(keys, vocab, menu[:-1]).fix(host, z[:-1])
+    assert q["failure"] == "impossible" and q["mode"] == [0] and "operations" not in q
