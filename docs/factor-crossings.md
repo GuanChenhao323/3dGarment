@@ -1,0 +1,17 @@
+# Can a generator form new interfaces from familiar endpoints?
+
+The [previous inventory](interface-results.md) could cover 18 of 42 unseen panel multigraphs through exact exchanges and 35 after allowing new crossing labels. That calculation had the target. We will test an autonomous decoder on the same 500 images with no retraining. This is a different candidate space from the two-part inventory. The decoder can combine local choices from many sources. Graph novelty is relative to 10,000 training designs and says nothing by itself about leaving the drafting library.
+
+## Conditional endpoint model
+
+Reuse the frozen Vertical model, its order, image logits and training vocabulary. At each crossing between upper and lower slots, decompose a nonempty stitch bundle by sorting its endpoints within each direction and flip code. Retain the multiplicity of each code and the permutation matching the sorted lists within each code. Conditioned on this pattern, estimate the two lists of boundary indices independently. Each side's log mass is the log-sum-exp of training-option logits with that list and pattern. The score for a pair of lists is the sum of their two log masses minus the log mass of the pattern. Over the full product this preserves the total mass and both one-sided marginals. Retain the empty option. Do not change panel masks, within-part bundles or the action compiler.
+
+Use three conditions with the same image model and the same exact-cover constraints. Original retains the previous discrete logits. Restricted uses the factored scores on the original vocabulary, with no re-normalization of a subset. Open uses the same scores and also admits unseen combinations. Compare Open with Restricted to isolate adding options and Restricted with Original to isolate scoring. Count actual selections of new options, separating top choice and alternatives. Apply the original compiler to each proposal.
+
+## Frozen assessment
+
+Use the highest scoring feasible plan, then generate up to three alternatives with distinct named panel presences or pair multiplicities by adding exclusion constraints. Preserve the original top plan on Original and check its score. Use single-thread CPU, first ranks 1–8 and 113–120, then the complete set with identical pilot results. Seal the predictions before any grading. The grader independently tests both counts, isomorphism including isolates, loops and parallel edges, signed cyclic sewing order and full contours. Report original image ranks in private archives. No validation labels may determine a vocabulary, combination, budget or ranking.
+
+Report top-one and best-of-four coverage on all 500 images, 111 unseen signed contours and 42 unseen panel graphs. Split the latter using the existing exchange inventory and measure whether the top four contain a matching graph specifically using new options. Reference-assisted coverage is not a deployed selection method. Include paired gains and losses and 10,000 signed-contour cluster resamples. Keep all failures in denominators.
+
+Advance Open to drawing only if its top choice gains at least three net novel graph matches over both controls without losing overall incidence, signed order or exact contours. If top four recover at least three additional novel graphs versus Original's four, inspect the selection gap. If no such advantage appears, test whether the expanded scores could even supply the correct crossing choices on the missing designs and distinguish weak ranking from missing structure. This pilot does not change E1.
