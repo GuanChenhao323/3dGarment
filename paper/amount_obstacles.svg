@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="376" viewBox="0 0 1040 376" role="img" aria-labelledby="title desc">
+<title id="title">Can correct seam amounts rescue a generated pattern?</title>
+<desc id="desc">Among 29 designs with all roles correct and some amounts wrong, substituting declared amounts solves 10. Fourteen have certified geometric barriers and five fail further checks.</desc>
+<rect width="1040" height="376" fill="white"/><g font-family="Arial, sans-serif">
+<text x="24" y="33" font-size="25" fill="#153045" font-weight="700" text-anchor="start">Can correct seam amounts rescue a generated pattern?</text>
+<text x="24" y="62" font-size="17" fill="#516777" font-weight="400" text-anchor="start">8B Program on 500 development images, including 32 generation failures</text>
+<text x="24" y="110" font-size="19" fill="#153045" font-weight="700" text-anchor="start">A   How many designs qualify?</text>
+<text x="526" y="110" font-size="19" fill="#153045" font-weight="700" text-anchor="start">B   Replace amounts on the 29 misses</text>
+<rect x="498" y="92" width="1" height="198" fill="#C6D4D9"/>
+<text x="24" y="144" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Complete pairing</text>
+<text x="462" y="144" font-size="17" fill="#153045" font-weight="700" text-anchor="end">126</text>
+<rect x="24" y="154" width="438" height="10" fill="#E5EDF1"/>
+<rect x="24" y="154" width="438.0" height="10" fill="#246298"/>
+<text x="24" y="198" font-size="16" fill="#153045" font-weight="400" text-anchor="start">All types and donors correct</text>
+<text x="462" y="198" font-size="17" fill="#153045" font-weight="700" text-anchor="end">96</text>
+<rect x="24" y="208" width="438" height="10" fill="#E5EDF1"/>
+<rect x="24" y="208" width="333.7142857142857" height="10" fill="#246298"/>
+<text x="24" y="252" font-size="16" fill="#153045" font-weight="400" text-anchor="start">All amounts also correct</text>
+<text x="462" y="252" font-size="17" fill="#153045" font-weight="700" text-anchor="end">67</text>
+<rect x="24" y="262" width="438" height="10" fill="#E5EDF1"/>
+<rect x="24" y="262" width="232.9047619047619" height="10" fill="#246298"/>
+<rect x="526" y="135" width="158" height="38" fill="#007B72"/>
+<text x="605.0" y="161" font-size="20" fill="white" font-weight="700" text-anchor="middle">10</text>
+<rect x="686" y="135" width="222" height="38" fill="#AE411D"/>
+<text x="797.0" y="161" font-size="20" fill="white" font-weight="700" text-anchor="middle">14</text>
+<rect x="910" y="135" width="78" height="38" fill="#516777"/>
+<text x="949.0" y="161" font-size="20" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="526" y="193" width="12" height="12" fill="#007B72"/>
+<text x="549" y="205" font-size="16" fill="#153045" font-weight="700" text-anchor="start">10 pass all checks</text>
+<rect x="526" y="225" width="12" height="12" fill="#AE411D"/>
+<text x="549" y="237" font-size="16" fill="#153045" font-weight="400" text-anchor="start">14 have at least one unreachable seam</text>
+<rect x="526" y="257" width="12" height="12" fill="#516777"/>
+<text x="549" y="269" font-size="16" fill="#153045" font-weight="400" text-anchor="start">5 fail later checks (1 residual, 3 T2, 1 rematch)</text>
+<rect x="24" y="303" width="992" height="1" fill="#C6D4D9"/>
+<text x="24" y="334" font-size="16" fill="#516777" font-weight="400" text-anchor="start">The evaluator supplies the original declarations for this diagnostic. Panel shapes start from model predictions.</text>
+<text x="24" y="359" font-size="16" fill="#516777" font-weight="400" text-anchor="start">The bound allows each edge to move independently within the original 10 mm endpoint budget.</text>
+</g></svg>
