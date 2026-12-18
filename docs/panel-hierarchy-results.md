@@ -9,7 +9,7 @@ The [target-assisted diagnostic](factor-crossings-results.md) recovered 41 of 42
 We tested a conditional model of a mask M. For a present panel with degree D and size S, Degree assigns probability
 
 $$
-p(M|x) = p(\\mathrm{present}|x)\\,p(D|\\mathrm{present},x)\\,p(S|D,x)\\,p(M|D,S,x).
+p(M|x) = p(\mathrm{present}|x)\,p(D|\mathrm{present},x)\,p(S|D,x)\,p(M|D,S,x).
 $$
 
 The last two factors are conditional on presence as well. Size reverses D and S. Random shuffles the nonempty leaves within each Degree tree, preserving branch sizes but changing class frequencies. Flat is the original Vertical model, which predicts a single category for each mask including absence. We checked its logits exactly. A branching node with b children uses b−1 independent scores. Summing over the tree needs one fewer score than there are masks including absence. This keeps the same number of trainable parameters as Flat, with one inactive output for each panel. All models have 1,217,066 parameters. Each learned from the same 10,000 images and the same 18 epochs of paired original and recombined examples. The same exact-cover solver chooses entire masks and stitch bundles jointly. No partial decision is fixed in advance.
@@ -23,7 +23,7 @@ The last two factors are conditional on presence as well. Size reverses D and S.
 | Size | 331 | 325 | 311 | 187 | 2 | 1 | 7 |
 | Random | 338 | 328 | 315 | 185 | 7 | 3 | 7 |
 
-All 500 plans compiled in every arm. On the 42 inputs with unseen panel multigraphs, Degree gained three and lost none against Flat, and gained two and lost none against Random. Those two comparisons fall to 17 gains and 25 losses and 12 gains and 20 losses on the full development set. Both net differences were −1.6 percentage points. The paired 95% intervals from 10,000 resamples of 325 signed-contour clusters were −4.18 to +0.83 and −3.76 to +0.41 points, respectively. The [screen](../reports/panel_tree_decision.csv) required three net novel gains over each control and no decline in full-set structural outcomes. Neither order qualified for drawing.
+All 500 plans compiled in every arm. On the 42 inputs with unseen panel multigraphs, Degree gained three and lost none against Flat, and gained two and lost none against Random. On the full development set, Degree gained 17 graphs and lost 25 against Flat. It gained 12 and lost 20 against Random. Both net differences were −1.6 percentage points. The paired 95% intervals from 10,000 resamples of 325 signed-contour clusters were −4.18 to +0.83 and −3.76 to +0.41 points, respectively. The [screen](../reports/panel_tree_decision.csv) required three net novel gains over each control and no decline in full-set structural outcomes. Neither order qualified for drawing.
 
 [Scores](../reports/panel_tree_scores.csv) · [Paired changes](../reports/panel_tree_pairs.csv) · [Local changes after solving](../reports/panel_tree_flow.csv)
 
