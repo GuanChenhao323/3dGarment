@@ -16,7 +16,8 @@ def test_swap_and_gradient():
     tags = label(
         torch.tensor([[0, 0], [2, 0.03], [3, math.log(1.1)], [4, math.log(10.0)]])
     )
-    assert tags[:, 0].tolist() == [0, 0, N, N + 1]
+    lo, hi, w = tags.double().T
+    assert (lo + w * (hi - lo)).tolist() == pytest.approx([0, 0, N, N + 1], abs=1e-5)
     loss(y, tags).backward()
     assert all(torch.isfinite(p.grad).all() for p in net.parameters())
     with pytest.raises(ValueError):
