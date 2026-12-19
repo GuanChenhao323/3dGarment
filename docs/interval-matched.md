@@ -1,0 +1,3 @@
+# Controlling the number of eligible anchors
+
+Before decoding the [interval experiment](interval-neighborhood.md) we observed different eligible training counts. The pilot had 469 anchors with numerical neighbors versus 770 with same-vector neighbors per epoch. Add a control Matched without changing the primary comparison or gates. Reuse the Joint eligibility mask for each block and the Role targets on those exact anchors. Require identical initialization, batch order and eligible counts in every epoch. This control has access to the numerical eligibility mask during training. It tests whether the additional choice of positive partners helps beyond that mask.
