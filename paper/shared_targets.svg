@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 470" width="944" height="470" role="img" aria-labelledby="title">
+<title id="title">Where the two independent 8B generators recover reference seams and how the local pass difference splits</title>
+<rect width="944" height="470" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="20" y="32" font-size="23" fill="#153045" font-weight="700" text-anchor="start">Which target seams did the two generators find?</text>
+<text x="20" y="60" font-size="16" fill="#516777" font-weight="400" text-anchor="start">All 500 designs, including rejections. Bar widths show the share of requests in each row.</text>
+<rect x="192" y="81" width="15" height="15" fill="#007B72"/>
+<text x="213" y="94" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Both</text>
+<rect x="313" y="81" width="15" height="15" fill="#246298"/>
+<text x="334" y="94" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Geometry only</text>
+<rect x="495" y="81" width="15" height="15" fill="#AE411D"/>
+<text x="516" y="94" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Program only</text>
+<rect x="672" y="81" width="15" height="15" fill="#DCE3E9"/>
+<text x="693" y="94" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Neither</text>
+<text x="20" y="131" font-size="16" fill="#153045" font-weight="700" text-anchor="start">All requests</text>
+<rect x="192" y="111" width="293" height="28" fill="#007B72"/>
+<text x="339.0" y="130" font-size="14" fill="white" font-weight="700" text-anchor="middle">6,520</text>
+<rect x="486" y="111" width="58" height="28" fill="#246298"/>
+<text x="515.5" y="130" font-size="14" fill="white" font-weight="700" text-anchor="middle">1,303</text>
+<rect x="545" y="111" width="49" height="28" fill="#AE411D"/>
+<text x="570.0" y="130" font-size="14" fill="white" font-weight="700" text-anchor="middle">1,112</text>
+<rect x="595" y="111" width="240" height="28" fill="#DCE3E9"/>
+<text x="715.5" y="130" font-size="14" fill="#153045" font-weight="700" text-anchor="middle">5,331</text>
+<text x="915" y="131" font-size="16" fill="#153045" font-weight="700" text-anchor="end">14,266</text>
+<text x="20" y="169" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Equal</text>
+<rect x="192" y="149" width="337" height="28" fill="#007B72"/>
+<text x="361.0" y="168" font-size="14" fill="white" font-weight="700" text-anchor="middle">5,554</text>
+<rect x="530" y="149" width="53" height="28" fill="#246298"/>
+<text x="557.0" y="168" font-size="14" fill="white" font-weight="700" text-anchor="middle">888</text>
+<rect x="584" y="149" width="49" height="28" fill="#AE411D"/>
+<text x="609.0" y="168" font-size="14" fill="white" font-weight="700" text-anchor="middle">824</text>
+<rect x="634" y="149" width="201" height="28" fill="#DCE3E9"/>
+<text x="735.0" y="168" font-size="14" fill="#153045" font-weight="700" text-anchor="middle">3,319</text>
+<text x="915" y="169" font-size="16" fill="#153045" font-weight="700" text-anchor="end">10,585</text>
+<text x="20" y="207" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Ease</text>
+<rect x="192" y="187" width="223" height="28" fill="#007B72"/>
+<text x="304.0" y="206" font-size="14" fill="white" font-weight="700" text-anchor="middle">378</text>
+<rect x="416" y="187" width="73" height="28" fill="#246298"/>
+<text x="453.0" y="206" font-size="14" fill="white" font-weight="700" text-anchor="middle">126</text>
+<rect x="490" y="187" width="52" height="28" fill="#AE411D"/>
+<text x="516.5" y="206" font-size="14" fill="white" font-weight="700" text-anchor="middle">90</text>
+<rect x="543" y="187" width="292" height="28" fill="#DCE3E9"/>
+<text x="689.5" y="206" font-size="14" fill="#153045" font-weight="700" text-anchor="middle">495</text>
+<text x="915" y="207" font-size="16" fill="#153045" font-weight="700" text-anchor="end">1,089</text>
+<text x="20" y="245" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Gather</text>
+<rect x="192" y="225" width="145" height="28" fill="#007B72"/>
+<text x="265.0" y="244" font-size="14" fill="white" font-weight="700" text-anchor="middle">588</text>
+<rect x="338" y="225" width="71" height="28" fill="#246298"/>
+<text x="374.0" y="244" font-size="14" fill="white" font-weight="700" text-anchor="middle">289</text>
+<rect x="410" y="225" width="48" height="28" fill="#AE411D"/>
+<text x="434.5" y="244" font-size="14" fill="white" font-weight="700" text-anchor="middle">198</text>
+<rect x="459" y="225" width="376" height="28" fill="#DCE3E9"/>
+<text x="647.5" y="244" font-size="14" fill="#153045" font-weight="700" text-anchor="middle">1,517</text>
+<text x="915" y="245" font-size="16" fill="#153045" font-weight="700" text-anchor="end">2,592</text>
+<rect x="20" y="276" width="901" height="1" fill="#DCE3E9"/>
+<text x="20" y="309" font-size="20" fill="#153045" font-weight="700" text-anchor="start">Where do the differences in locally correct seams come from?</text>
+<text x="20" y="335" font-size="15" fill="#516777" font-weight="400" text-anchor="start">Program with emitted instructions compared with Geometry with training lookup.</text>
+<rect x="20" y="354" width="290" height="96" fill="#F1F5F7"/>
+<text x="33" y="380" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Common targets</text>
+<text x="33" y="414" font-size="28" fill="#AE411D" font-weight="700" text-anchor="start">−124</text>
+<text x="33" y="436" font-size="14" fill="#516777" font-weight="400" text-anchor="start">264 gains, 388 losses</text>
+<rect x="324" y="354" width="290" height="96" fill="#F1F5F7"/>
+<text x="337" y="380" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Exclusive targets</text>
+<text x="337" y="414" font-size="28" fill="#AE411D" font-weight="700" text-anchor="start">−107</text>
+<text x="337" y="436" font-size="14" fill="#516777" font-weight="400" text-anchor="start">667 vs 774 passes</text>
+<rect x="628" y="354" width="290" height="96" fill="#F1F5F7"/>
+<text x="641" y="380" font-size="16" fill="#153045" font-weight="700" text-anchor="start">All targets</text>
+<text x="641" y="414" font-size="28" fill="#AE411D" font-weight="700" text-anchor="start">−231</text>
+<text x="641" y="436" font-size="14" fill="#516777" font-weight="400" text-anchor="start">Net difference in passes</text>
+</g></svg>
