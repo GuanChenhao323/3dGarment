@@ -79,3 +79,13 @@ def test_candidate_readers_and_selected_plans():
             assert banks[g, "all"]["plans"] == row["candidates"]
             assert banks[g, "representatives"]["plans"] == row["graphs"]
             assert banks[g, "all"]["incidence"] == row["graph_support"]
+
+
+def test_figure_reproduces():
+    from xml.etree import ElementTree
+
+    from plot_cover_programs import ROOT, figure
+
+    s = figure()
+    assert ElementTree.fromstring(s).tag.endswith("svg")
+    assert s == (ROOT / "paper/cover_programs.svg").read_text(encoding="utf8")

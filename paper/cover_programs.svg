@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 403" width="1040" height="403" role="img" aria-labelledby="title desc">
+<title id="title">Program availability before coordinate prediction</title>
+<desc id="desc">Counts of designs with at least one compatible prediction at each level, compared with original selections. Development images include the unfamiliar graphs. Each horizontal scale spans its own denominator.</desc>
+<rect width="1040" height="403" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="18" y="31" fill="#153045" font-size="23" text-anchor="start" font-weight="700">How many designs have a correct program in the candidate list?</text>
+<rect x="19" y="52" width="22" height="11" fill="#153045"/>
+<text x="51" y="63" fill="#153045" font-size="16" text-anchor="start" font-weight="400">Original selection</text>
+<rect x="228" y="52" width="22" height="11" fill="#007B72"/>
+<text x="260" y="63" fill="#153045" font-size="16" text-anchor="start" font-weight="400">Additional designs reachable with reference answers</text>
+<text x="18" y="103" fill="#516777" font-size="16" text-anchor="start" font-weight="700">Cumulative requirements</text>
+<text x="290" y="103" fill="#153045" font-size="18" text-anchor="start" font-weight="700">All 500 images</text>
+<text x="624" y="103" fill="#516777" font-size="14" text-anchor="end" font-weight="400">Original / Any</text>
+<text x="18" y="143" fill="#153045" font-size="16" text-anchor="start" font-weight="400">Sewing graph</text>
+<rect x="290" y="130" width="234" height="16" fill="#E8EFF2"/>
+<rect x="290" y="130" width="172.224" height="16" fill="#007B72"/>
+<rect x="290" y="130" width="148.824" height="16" fill="#153045"/>
+<text x="624" y="143" fill="#153045" font-size="16" text-anchor="end" font-weight="700">318 / 368</text>
+<text x="18" y="183" fill="#153045" font-size="16" text-anchor="start" font-weight="400">Oriented sewing order</text>
+<rect x="290" y="170" width="234" height="16" fill="#E8EFF2"/>
+<rect x="290" y="170" width="170.352" height="16" fill="#007B72"/>
+<rect x="290" y="170" width="142.74" height="16" fill="#153045"/>
+<text x="624" y="183" fill="#153045" font-size="16" text-anchor="end" font-weight="700">305 / 364</text>
+<text x="34" y="223" fill="#153045" font-size="16" text-anchor="start" font-weight="400">+ All operation types</text>
+<rect x="290" y="210" width="234" height="16" fill="#E8EFF2"/>
+<rect x="290" y="210" width="124.488" height="16" fill="#007B72"/>
+<rect x="290" y="210" width="96.876" height="16" fill="#153045"/>
+<text x="624" y="223" fill="#153045" font-size="16" text-anchor="end" font-weight="700">207 / 266</text>
+<text x="34" y="263" fill="#153045" font-size="16" text-anchor="start" font-weight="400">+ All donor sides</text>
+<rect x="290" y="250" width="234" height="16" fill="#E8EFF2"/>
+<rect x="290" y="250" width="119.808" height="16" fill="#007B72"/>
+<rect x="290" y="250" width="89.388" height="16" fill="#153045"/>
+<text x="624" y="263" fill="#153045" font-size="16" text-anchor="end" font-weight="700">191 / 256</text>
+<text x="34" y="303" fill="#153045" font-size="16" text-anchor="start" font-weight="400">+ Amounts within 3 mm</text>
+<rect x="290" y="290" width="234" height="16" fill="#E8EFF2"/>
+<rect x="290" y="290" width="65.052" height="16" fill="#007B72"/>
+<rect x="290" y="290" width="51.948" height="16" fill="#153045"/>
+<text x="624" y="303" fill="#153045" font-size="16" text-anchor="end" font-weight="700">111 / 139</text>
+<text x="34" y="343" fill="#153045" font-size="16" text-anchor="start" font-weight="400">+ Free edge subdivisions</text>
+<rect x="290" y="330" width="234" height="16" fill="#E8EFF2"/>
+<rect x="290" y="330" width="58.968" height="16" fill="#007B72"/>
+<rect x="290" y="330" width="33.228" height="16" fill="#153045"/>
+<text x="624" y="343" fill="#153045" font-size="16" text-anchor="end" font-weight="700">71 / 126</text>
+<text x="672" y="103" fill="#153045" font-size="18" text-anchor="start" font-weight="700">42 unfamiliar graphs</text>
+<text x="1006" y="103" fill="#516777" font-size="14" text-anchor="end" font-weight="400">Original / Any</text>
+<rect x="672" y="130" width="234" height="16" fill="#E8EFF2"/>
+<rect x="672" y="130" width="61.285714285714285" height="16" fill="#007B72"/>
+<rect x="672" y="130" width="22.285714285714285" height="16" fill="#153045"/>
+<text x="1006" y="143" fill="#153045" font-size="16" text-anchor="end" font-weight="700">4 / 11</text>
+<rect x="672" y="170" width="234" height="16" fill="#E8EFF2"/>
+<rect x="672" y="170" width="55.714285714285715" height="16" fill="#007B72"/>
+<rect x="672" y="170" width="22.285714285714285" height="16" fill="#153045"/>
+<text x="1006" y="183" fill="#153045" font-size="16" text-anchor="end" font-weight="700">4 / 10</text>
+<rect x="672" y="210" width="234" height="16" fill="#E8EFF2"/>
+<rect x="672" y="210" width="5.571428571428571" height="16" fill="#007B72"/>
+<rect x="672" y="210" width="0.0" height="16" fill="#153045"/>
+<text x="1006" y="223" fill="#153045" font-size="16" text-anchor="end" font-weight="700">0 / 1</text>
+<rect x="672" y="250" width="234" height="16" fill="#E8EFF2"/>
+<rect x="672" y="250" width="5.571428571428571" height="16" fill="#007B72"/>
+<rect x="672" y="250" width="0.0" height="16" fill="#153045"/>
+<text x="1006" y="263" fill="#153045" font-size="16" text-anchor="end" font-weight="700">0 / 1</text>
+<rect x="672" y="290" width="234" height="16" fill="#E8EFF2"/>
+<rect x="672" y="290" width="5.571428571428571" height="16" fill="#007B72"/>
+<rect x="672" y="290" width="0.0" height="16" fill="#153045"/>
+<text x="1006" y="303" fill="#153045" font-size="16" text-anchor="end" font-weight="700">0 / 1</text>
+<rect x="672" y="330" width="234" height="16" fill="#E8EFF2"/>
+<rect x="672" y="330" width="0.0" height="16" fill="#007B72"/>
+<rect x="672" y="330" width="0.0" height="16" fill="#153045"/>
+<text x="1006" y="343" fill="#153045" font-size="16" text-anchor="end" font-weight="700">0 / 0</text>
+<text x="18" y="384" fill="#516777" font-size="15" text-anchor="start" font-weight="400">Each bar spans its own group size. Both use the learned operation reader. The 42 designs are included in the 500.</text>
+</g>
+</svg>
