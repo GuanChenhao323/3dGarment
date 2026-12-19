@@ -41,6 +41,44 @@ SOURCES = {
 }
 
 
+def early_goal(size, codes):
+    from train_closed_lengths import project
+
+    if len(codes) != len(size) or not torch.isfinite(size).all() or (size < 0).any():
+        raise ValueError("Invalid original lengths")
+    ratio = torch.ones_like(size)
+    preserve = torch.zeros(len(codes), dtype=torch.bool)
+    for j, c in enumerate(codes):
+        if not c:
+            continue
+        kind, side, v = c
+        if kind == "gather":
+            ratio[j, side] = v
+        elif kind == "ease":
+            a, b = size[j, side], size[j, 1 - side]
+            if a > (1 + v) * b:
+                ratio[j, side] = 1 + v
+            elif a >= b:
+                preserve[j] = True
+        else:
+            raise ValueError("Unknown operation")
+    return torch.where(preserve[:, None], size, project(size, ratio))
+
+
+def accepting_ease(head, codes):
+    from train_panel_vectors import construct, measure
+
+    def forward(x, idx, k, c, ratio, linked, top):
+        if not linked:
+            return head(x, idx, k, c, ratio, False, top)
+        _, base, _, d, _, size = head(x, idx, k, c, ratio, False, top)
+        goal = early_goal(size, codes)
+        xy = construct(d, base, idx, k, c, goal, top)
+        return xy, base, goal, d, measure(xy, idx, k, c), size
+
+    return forward
+
+
 def outcome(z, links_same, pinned, radius):
     return {
         "verified": z["verified"],
@@ -67,12 +105,21 @@ def experiment(data, img, net, cls, recv, models, ref):
         "drawing"
     ]
 
-    def make(codes):
-        fields = proposals(net, img, actions, models, cls, draft, codes)
+    def make(codes, extended=False):
+        modified = models
+        if extended:
+            expand(old["closed"]["drawing"]["geometry"], codes)
+            modified = {**models, "free": accepting_ease(models["free"], codes)}
+        # The shared proposal builder validates the old decoder vocabulary.
+        # Its linked auxiliary head is discarded. The late head above receives
+        # the complete interval-valued requests directly.
+        fields = proposals(net, img, actions, modified, cls, draft, draw["rules"])
         return json.loads(compact({"closed": fields["late"], "free": fields["free"]}))
 
     pred = make(draw["rules"])
-    early = make(rules)
+    if make(draw["rules"], True) != pred:
+        raise ValueError("Original closure changed")
+    early = make(rules, True)
     if (
         pred["closed"] != old["closed"]
         or pred["free"] != old["free"]
@@ -207,7 +254,7 @@ def run(
     ):
         raise ValueError("Unpaired")
     truth = cohort(paired, refs)
-    out = root / "orbit_early"
+    out = root / "orbit_early_interval"
     plan = {
         "code": digest(Path(__file__)),
         "plan": digest(Path("docs/orbit-early.md")),
