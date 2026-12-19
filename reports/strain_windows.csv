@@ -1,0 +1,5 @@
+cohort,start,end,n,lower,equal,higher,median_delta_ppm
+all,0,40,7,5,0,2,-657
+all,60,239,7,6,0,1,-4069
+additional,0,40,6,4,0,2,-947.0
+additional,60,239,6,5,0,1,-3132.0

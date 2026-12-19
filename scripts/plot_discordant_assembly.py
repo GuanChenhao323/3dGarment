@@ -97,7 +97,7 @@ def figure():
     text(
         20,
         363,
-        "240 frames per trial. The two projections can have different triangulations.",
+        "At frame 239 both versions had fallen entirely below the body in four pairs. Triangulations can differ.",
         14,
         SLATE,
     )

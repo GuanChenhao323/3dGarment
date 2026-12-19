@@ -76,3 +76,49 @@ def test_bad_address_summary_and_ties():
     ) == {"largest": 1, "residual": 6000, "mean_gap": 300, "max_gap": 800}
     with pytest.raises(ValueError, match="Incomplete mapping"):
         affected([2], {1: 5}, {1: (0.4, 0.6)})
+
+
+def test_final_values_and_cohorts():
+    from plot_contour_audit import ROOT, read
+    from plot_discordant_assembly import figure
+    from trace_discordant_strain import FRAMES
+
+    assert (ROOT / "paper/discordant_assembly.svg").read_text(
+        encoding="utf8"
+    ) == figure()
+    pairs = {
+        (r["cohort"], r["first"], r["metric"]): r
+        for r in read("discordant_differences")
+    }
+    assert len(pairs) == 44
+    heights = {
+        (r["cohort"], r["stage"], r["method"]): r for r in read("assembly_height")
+    }
+    assert len(heights) == 12
+    for tag, n in (("all", 7), ("additional", 6)):
+        frames = [r for r in read("strain_frames") if r["cohort"] == tag]
+        assert [int(r["frame"]) for r in frames] == FRAMES
+        for row in frames:
+            assert sum(int(row[k]) for k in ("lower", "equal", "higher")) == n
+            assert (
+                sum(int(row[k]) for k in ("both_below", "one_below", "neither_below"))
+                == n
+            )
+        ending = pairs[tag, "emitted", "strain95_ppm"]
+        for k in ("lower", "equal", "higher"):
+            assert ending[k] == frames[-1][k]
+        assert float(ending["median_difference"]) == float(
+            frames[-1]["median_delta_ppm"]
+        )
+        for frame, stage in [(frames[4], "f40"), (frames[-1], "final")]:
+            assert 2 * int(frame["both_below"]) + int(frame["one_below"]) == sum(
+                int(heights[tag, stage, arm]["whole"])
+                for arm in ("verified", "unverified")
+            )
+        for r in read("discordant_seams"):
+            if r["cohort"] == tag:
+                assert int(r["eligible"]) == sum(
+                    int(r[k]) for k in ("lower", "tie", "higher")
+                )
+                assert int(r["eligible"]) + int(r["missing"]) <= n
+                assert int(r["largest"]) <= int(r["eligible"])

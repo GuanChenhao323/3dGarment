@@ -63,5 +63,5 @@
 <text x="707.5" y="317" font-size="16" fill="white" font-weight="700" text-anchor="middle">4</text>
 <rect x="804" y="298" width="96" height="27" fill="#AE411D"/>
 <text x="852.5" y="317" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
-<text x="20" y="363" font-size="14" fill="#516777" font-weight="400" text-anchor="start">240 frames per trial. The two projections can have different triangulations.</text>
+<text x="20" y="363" font-size="14" fill="#516777" font-weight="400" text-anchor="start">At frame 239 both versions had fallen entirely below the body in four pairs. Triangulations can differ.</text>
 </g></svg>
