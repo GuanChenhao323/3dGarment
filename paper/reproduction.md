@@ -1963,3 +1963,24 @@ nice -n19 "$py" -B scripts/check_edit_crossings.py "$B" --published
 ```
 
 The last check solves the signed line-distance polynomial for quadratic and cubic curves and requires an interior sign change. It also repeats meshing on failed outputs at both spacings. The original check and the supplementary check remain separate.
+
+## Orbit-dependent training margins
+
+Use the frozen inputs of [incidence-compatible curve training](#incidence-compatible-curve-training) and its sealed small, full, drawing and grading archives. Keep the same single-thread environment and private root. The [gradient screen](../docs/orbit-margin.md) uses the training cache. Repeat it with `--published` after saving the first record. The [training comparison](../docs/orbit-training.md) checks the original Graph training history and parameters on the small split before expanding.
+
+```bash
+set -euo pipefail
+umask 077
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH="scripts:." CUDA_VISIBLE_DEVICES=""
+inputs=("$features" "$data" "$serial" "$plain" "$relations" "$receiver" "$vectors" "$root")
+nice -n19 "$py" -B -m pytest -p no:cacheprovider -q tests/test_{orbit_margin,curve_assignment_loss,incidence_assignment,published_curve_assignment}.py
+nice -n19 "$py" -B scripts/orbit_margin.py "${inputs[@]}"
+nice -n19 "$py" -B scripts/orbit_margin.py "${inputs[@]}" --published
+nice -n19 "$py" -B scripts/train_orbit_margin.py "${inputs[@]}" --first
+nice -n19 "$py" -B scripts/train_orbit_margin.py "${inputs[@]}" &
+trainer=$!
+nice -n19 bash scripts/run_orbit_margin.sh "$py" "${inputs[@]}" "$paired" "$refs" "$trainer"
+wait "$trainer"
+```
+
+The post-training driver runs rendering and grading on the 16 pilot cases before the 500 independent development inputs. It recomputes the Graph predictions and decisions to test the original pipeline. The original Free scores come from the checked archive. Per-design records and references stay private.
