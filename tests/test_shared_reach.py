@@ -4,6 +4,7 @@ from tests.test_plan_evidence_tables import read
 
 
 def test_first_failure_partition():
+    base = dict.fromkeys(("endpoint", "feasible", "union", "conflict"), 0)
     rows = [
         {
             "graph": {"support": "incomplete"},
@@ -13,10 +14,10 @@ def test_first_failure_partition():
             },
         },
         {
-            "graph": {"support": "shared_miss", "scores": {"direction": 1}},
+            "graph": {"support": "shared_miss", "scores": {**base, "direction": 1}},
             "adaptive": {
                 "support": "shared_pass",
-                "scores": {"feasible": 1, "union": 1},
+                "scores": {**base, "feasible": 1, "union": 1},
             },
         },
     ]
