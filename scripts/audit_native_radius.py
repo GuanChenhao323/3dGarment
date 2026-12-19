@@ -1,6 +1,7 @@
 """Diagnose complete native Typed matches with reference instructions only."""
 
 import argparse
+import json
 from pathlib import Path
 
 from check_plan_evidence import render
@@ -12,7 +13,7 @@ from grade_typed_links import SUPPORT
 from guard_cut_geometry import failures
 from marginal_draw import seal
 from plan_conditional_links import PILOT, private
-from predict_stitch_program import digest
+from predict_stitch_program import digest, read
 from repeat_typed_grade import ALL
 from run_free_boundary import grade, mapping_of
 from score_coupled_images import cohort
@@ -129,7 +130,7 @@ def run(root, paired, refs, first, published):
     ):
         raise ValueError("Different evaluation")
     truth = cohort(paired, refs)
-    out = root / "forest_radius"
+    out = root / "forest_radius_v2"
     meta = {
         "code_name": Path(__file__).name,
         "code": digest(Path(__file__)),
@@ -183,11 +184,26 @@ def run(root, paired, refs, first, published):
     if old != meta:
         raise ValueError("Changed protocol")
     for r in rows:
-        if checked(out, idx, r["rank"]) != {
-            **r,
-            "source": digest(out / "protocol.json"),
-        }:
+        expected_row = json.loads(
+            compact(
+                {
+                    **r,
+                    "source": digest(out / "protocol.json"),
+                }
+            )
+        )
+        if checked(out, idx, r["rank"]) != expected_row:
             raise ValueError("Changed certificate")
+        first_attempt = root / "forest_radius"
+        if first_attempt.exists():
+            original = checked(
+                first_attempt,
+                read(first_attempt / part / "done.json")["files"],
+                r["rank"],
+            )
+            original["source"] = expected_row["source"]
+            if original != expected_row:
+                raise ValueError("Different numerical result after JSON normalization")
     for k, v in t.items():
         path = out / part / k
         if (
