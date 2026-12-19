@@ -192,6 +192,8 @@ All nine admitted the intended types and directions when we allowed a choice amo
 
 ![Ordered instruction feasibility under reference-assisted choices](ordered_amounts.svg)
 
+**Blind interval prediction.** We [weighted training intervals](../docs/interval-neighborhood-results.md) by learned visual similarity and selected the whole role vector and shared amount with maximum covered weight. On the same generated Typed plans, mean ordered recovery rose from 112.33 to 120 of 500 (paired change +1.53 percentage points, image bootstrap interval +0.13 to +3.00). A role-only objective on the same eligible anchors also reached 120. The three structural seeds shared one trained reader. Neither the original nor the interval reader recovered a complete ordered program on the 42 novel graphs in these three fits.
+
 ### 5.7 Editing and delivery
 
 We [read back the exported sewing lines and separately measured the triangulated rest boundary](../docs/paired8-transfer-results.md) at a nominal 25 mm resolution. All 76 verified designs in each of Program with Emitted and Geometry with Procedure retained the independent requirements on both branches. One Geometry with Procedure design lost compliance with its own instruction. Retained joint counts were 64 and 62 respectively. The rest mesh is generated directly from the analytic drawing.
