@@ -1,0 +1,15 @@
+support,geometry,issue,designs,events
+all,original,degenerate_edge,36,80
+all,original,spike,67,350
+all,stored,degenerate_edge,9,14
+all,stored,spike,75,379
+novel,original,degenerate_edge,5,12
+novel,original,spike,14,78
+novel,stored,spike,14,78
+familiar,original,degenerate_edge,5,10
+familiar,original,spike,12,66
+familiar,stored,spike,12,66
+other,original,degenerate_edge,26,58
+other,original,spike,41,206
+other,stored,degenerate_edge,9,14
+other,stored,spike,49,235

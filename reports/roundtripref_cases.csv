@@ -1,0 +1,5 @@
+support,n,harvest_bad,ratio_bad,geometry_bad,decoded_bad,original_cut,original_clean,stored_cut,stored_clean,new_cut,lost_cut,infeasible,within10,clean10,within30,clean30
+all,500,212,212,211,211,98,248,75,264,0,23,0,471,401,490,416
+novel,42,28,28,28,28,18,9,14,10,0,4,0,38,26,41,28
+familiar,42,29,29,29,29,15,7,12,9,0,3,0,37,27,41,29
+other,416,155,155,154,154,65,232,49,245,0,16,0,396,348,408,359
