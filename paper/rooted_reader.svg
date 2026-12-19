@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 428" width="960" height="428" role="img" aria-labelledby="title desc">
+<title id="title">When does a sewing graph distinguish the two ends of a seam?</title>
+<desc id="desc">The two focal panels have matching occupancy words. A triangle and a pentagon break the symmetry, whereas two triangles preserve it.</desc>
+<rect width="960" height="428" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="22" y="33" text-anchor="start" font-weight="700" font-size="24" fill="#153045">Can connectivity tell the two sides apart?</text>
+<text x="22" y="61" text-anchor="start" font-weight="400" font-size="16" fill="#516777">Both sides of the highlighted seam have the same boundary sequence of sewn, free, sewn, free.</text>
+<line x1="480" y1="86" x2="480" y2="354" stroke="#DBE3E8" stroke-width="1" stroke-dasharray="none"/>
+<text x="240" y="106" text-anchor="middle" font-weight="700" font-size="19" fill="#153045">Different neighbors</text>
+<polygon points="221,148 136,148 136,233 221,233" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="101,148 101,233 29,190" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<text x="179" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">1010</text>
+<text x="71" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">3</text>
+<line x1="136" y1="148" x2="136" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="101" y1="148" x2="101" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="221" y1="148" x2="221" y2="233" stroke="#AE411D" stroke-width="5" stroke-dasharray="none"/>
+<line x1="136" y1="162" x2="101" y2="162" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="136" y1="190" x2="101" y2="190" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="136" y1="218" x2="101" y2="218" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<polygon points="259,148 344,148 344,233 259,233" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="379,148 379,233 429,233 458,190 429,148" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<text x="301" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">1010</text>
+<text x="409" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">5</text>
+<line x1="344" y1="148" x2="344" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="379" y1="148" x2="379" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="259" y1="148" x2="259" y2="233" stroke="#AE411D" stroke-width="5" stroke-dasharray="none"/>
+<line x1="344" y1="162" x2="379" y2="162" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="344" y1="190" x2="379" y2="190" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="344" y1="218" x2="379" y2="218" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="221" y1="162" x2="259" y2="162" stroke="#AE411D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="221" y1="190" x2="259" y2="190" stroke="#AE411D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="221" y1="218" x2="259" y2="218" stroke="#AE411D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="240" y="276" text-anchor="middle" font-weight="700" font-size="16" fill="#153045">3 edges on one side, 5 on the other</text>
+<text x="240" y="308" text-anchor="middle" font-weight="400" font-size="16" fill="#516777">A traversal can distinguish the sides.</text>
+<text x="240" y="330" text-anchor="middle" font-weight="400" font-size="16" fill="#516777">Training votes can now specify a donor.</text>
+<text x="720" y="106" text-anchor="middle" font-weight="700" font-size="19" fill="#153045">Symmetric neighbors</text>
+<polygon points="701,148 616,148 616,233 701,233" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="581,148 581,233 509,190" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<text x="659" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">1010</text>
+<text x="551" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">3</text>
+<line x1="616" y1="148" x2="616" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="581" y1="148" x2="581" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="701" y1="148" x2="701" y2="233" stroke="#AE411D" stroke-width="5" stroke-dasharray="none"/>
+<line x1="616" y1="162" x2="581" y2="162" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="616" y1="190" x2="581" y2="190" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="616" y1="218" x2="581" y2="218" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<polygon points="739,148 824,148 824,233 739,233" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="859,148 859,233 931,190" fill="#F7FAFB" stroke="#153045" stroke-width="2" stroke-linejoin="round"/>
+<text x="781" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">1010</text>
+<text x="889" y="198" text-anchor="middle" font-weight="700" font-size="17" fill="#516777">3</text>
+<line x1="824" y1="148" x2="824" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="859" y1="148" x2="859" y2="233" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<line x1="739" y1="148" x2="739" y2="233" stroke="#AE411D" stroke-width="5" stroke-dasharray="none"/>
+<line x1="824" y1="162" x2="859" y2="162" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="824" y1="190" x2="859" y2="190" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="824" y1="218" x2="859" y2="218" stroke="#007B72" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="701" y1="162" x2="739" y2="162" stroke="#AE411D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="701" y1="190" x2="739" y2="190" stroke="#AE411D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="701" y1="218" x2="739" y2="218" stroke="#AE411D" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="720" y="276" text-anchor="middle" font-weight="700" font-size="16" fill="#153045">3 edges on both sides</text>
+<text x="720" y="308" text-anchor="middle" font-weight="400" font-size="16" fill="#516777">Exchanging sides preserves the graph.</text>
+<text x="720" y="330" text-anchor="middle" font-weight="400" font-size="16" fill="#516777">A directional choice needs another cue.</text>
+<line x1="22" y1="359" x2="938" y2="359" stroke="#DBE3E8" stroke-width="1" stroke-dasharray="none"/>
+<line x1="30" y1="383" x2="55" y2="383" stroke="#AE411D" stroke-width="4" stroke-dasharray="none"/>
+<text x="66" y="388" text-anchor="start" font-weight="400" font-size="15" fill="#153045">Queried seam</text>
+<line x1="208" y1="383" x2="233" y2="383" stroke="#007B72" stroke-width="4" stroke-dasharray="none"/>
+<text x="244" y="388" text-anchor="start" font-weight="400" font-size="15" fill="#153045">Other seams</text>
+<line x1="379" y1="383" x2="404" y2="383" stroke="#153045" stroke-width="4" stroke-dasharray="none"/>
+<text x="415" y="388" text-anchor="start" font-weight="400" font-size="15" fill="#153045">Free boundary</text>
+<text x="575" y="388" text-anchor="start" font-weight="400" font-size="15" fill="#516777">1 = sewn edge      0 = free edge</text>
+<text x="22" y="416" text-anchor="start" font-weight="400" font-size="14" fill="#516777">Synthetic diagrams. Numbers on the outer panels count edges. All sewing flips are the same.</text>
+</g></svg>

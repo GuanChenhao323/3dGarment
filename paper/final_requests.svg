@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 465" width="960" height="465" role="img" aria-labelledby="title">
+<title id="title">Paired differences in correct local requests, tracking the original pair or using the final match</title>
+<rect width="960" height="465" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="22" y="34" font-size="22" fill="#153045" font-weight="700" text-anchor="start">How much does the matching criterion change the comparison?</text>
+<text x="22" y="60" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Local pass rate difference in percentage points across 14,266 reference requests, first method minus second.</text>
+<rect x="23" y="81" width="13" height="13" fill="#007B72"/>
+<text x="44" y="93" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Track the original pair</text>
+<rect x="259" y="81" width="13" height="13" fill="#AE411D"/>
+<text x="280" y="93" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Use the final match</text>
+<text x="920" y="93" font-size="15" fill="#516777" font-weight="400" text-anchor="end">Paired 95% intervals</text>
+<rect x="340" y="118" width="1" height="274" fill="#DFE5EB"/>
+<text x="340" y="415" font-size="14" fill="#516777" font-weight="400" text-anchor="middle">−3</text>
+<rect x="415" y="118" width="1" height="274" fill="#DFE5EB"/>
+<text x="415" y="415" font-size="14" fill="#516777" font-weight="400" text-anchor="middle">−2</text>
+<rect x="490" y="118" width="1" height="274" fill="#DFE5EB"/>
+<text x="490" y="415" font-size="14" fill="#516777" font-weight="400" text-anchor="middle">−1</text>
+<rect x="565" y="118" width="1.5" height="274" fill="#516777"/>
+<text x="565" y="415" font-size="14" fill="#516777" font-weight="400" text-anchor="middle">0</text>
+<rect x="640" y="118" width="1" height="274" fill="#DFE5EB"/>
+<text x="640" y="415" font-size="14" fill="#516777" font-weight="400" text-anchor="middle">1</text>
+<rect x="715" y="118" width="1" height="274" fill="#DFE5EB"/>
+<text x="715" y="415" font-size="14" fill="#516777" font-weight="400" text-anchor="middle">2</text>
+<text x="22" y="151" font-size="15" fill="#153045" font-weight="700" text-anchor="start">Emitted vs Geometry lookup</text>
+<rect x="308.2825" y="134.7" width="269.29499999999996" height="2.6" fill="#007B72"/>
+<rect x="307.2825" y="132" width="2" height="8" fill="#007B72"/>
+<rect x="576.5775" y="132" width="2" height="8" fill="#007B72"/>
+<circle cx="443.56" cy="136" r="5" fill="#007B72"/>
+<text x="933" y="141" font-size="14" fill="#007B72" font-weight="400" text-anchor="end">−1.62  [−3.42, +0.17]</text>
+<rect x="336.32500000000005" y="154.7" width="272.7299999999999" height="2.6" fill="#AE411D"/>
+<rect x="335.32500000000005" y="152" width="2" height="8" fill="#AE411D"/>
+<rect x="608.055" y="152" width="2" height="8" fill="#AE411D"/>
+<circle cx="474.0475" cy="156" r="5" fill="#AE411D"/>
+<text x="933" y="161" font-size="14" fill="#AE411D" font-weight="400" text-anchor="end">−1.21  [−3.05, +0.59]</text>
+<text x="22" y="205" font-size="15" fill="#153045" font-weight="700" text-anchor="start">Emitted vs Program lookup</text>
+<rect x="455.8825" y="188.7" width="100.35750000000002" height="2.6" fill="#007B72"/>
+<rect x="454.8825" y="186" width="2" height="8" fill="#007B72"/>
+<rect x="555.24" y="186" width="2" height="8" fill="#007B72"/>
+<circle cx="507.1675" cy="190" r="5" fill="#007B72"/>
+<text x="933" y="195" font-size="14" fill="#007B72" font-weight="400" text-anchor="end">−0.77  [−1.45, −0.12]</text>
+<rect x="489.0025" y="208.7" width="95.85750000000002" height="2.6" fill="#AE411D"/>
+<rect x="488.0025" y="206" width="2" height="8" fill="#AE411D"/>
+<rect x="583.86" y="206" width="2" height="8" fill="#AE411D"/>
+<circle cx="538.1875" cy="210" r="5" fill="#AE411D"/>
+<text x="933" y="215" font-size="14" fill="#AE411D" font-weight="400" text-anchor="end">−0.36  [−1.01, +0.26]</text>
+<text x="22" y="259" font-size="15" fill="#153045" font-weight="700" text-anchor="start">Emitted vs Program equality</text>
+<rect x="616.81" y="242.7" width="102.57000000000005" height="2.6" fill="#007B72"/>
+<rect x="615.81" y="240" width="2" height="8" fill="#007B72"/>
+<rect x="718.38" y="240" width="2" height="8" fill="#007B72"/>
+<circle cx="667.5175" cy="244" r="5" fill="#007B72"/>
+<text x="933" y="249" font-size="14" fill="#007B72" font-weight="400" text-anchor="end">+1.37  [+0.69, +2.06]</text>
+<rect x="621.955" y="262.7" width="96.27749999999992" height="2.6" fill="#AE411D"/>
+<rect x="620.955" y="260" width="2" height="8" fill="#AE411D"/>
+<rect x="717.2325" y="260" width="2" height="8" fill="#AE411D"/>
+<circle cx="669.0925" cy="264" r="5" fill="#AE411D"/>
+<text x="933" y="269" font-size="14" fill="#AE411D" font-weight="400" text-anchor="end">+1.39  [+0.76, +2.04]</text>
+<text x="22" y="313" font-size="15" fill="#153045" font-weight="700" text-anchor="start">Exchange vs Program lookup</text>
+<rect x="538.405" y="296.7" width="55.88250000000005" height="2.6" fill="#007B72"/>
+<rect x="537.405" y="294" width="2" height="8" fill="#007B72"/>
+<rect x="593.2875" y="294" width="2" height="8" fill="#007B72"/>
+<circle cx="566.575" cy="298" r="5" fill="#007B72"/>
+<text x="933" y="303" font-size="14" fill="#007B72" font-weight="400" text-anchor="end">+0.02  [−0.35, +0.39]</text>
+<rect x="563.95" y="316.7" width="51.27749999999992" height="2.6" fill="#AE411D"/>
+<rect x="562.95" y="314" width="2" height="8" fill="#AE411D"/>
+<rect x="614.2275" y="314" width="2" height="8" fill="#AE411D"/>
+<circle cx="588.655" cy="318" r="5" fill="#AE411D"/>
+<text x="933" y="323" font-size="14" fill="#AE411D" font-weight="400" text-anchor="end">+0.32  [−0.01, +0.67]</text>
+<text x="22" y="367" font-size="15" fill="#153045" font-weight="700" text-anchor="start">Exchange vs Emitted</text>
+<rect x="582.1825" y="350.7" width="87.55499999999995" height="2.6" fill="#007B72"/>
+<rect x="581.1825" y="348" width="2" height="8" fill="#007B72"/>
+<rect x="668.7375" y="348" width="2" height="8" fill="#007B72"/>
+<circle cx="624.4075" cy="352" r="5" fill="#007B72"/>
+<text x="933" y="357" font-size="14" fill="#007B72" font-weight="400" text-anchor="end">+0.79  [+0.23, +1.40]</text>
+<rect x="574.5475" y="370.7" width="85.58249999999998" height="2.6" fill="#AE411D"/>
+<rect x="573.5475" y="368" width="2" height="8" fill="#AE411D"/>
+<rect x="659.13" y="368" width="2" height="8" fill="#AE411D"/>
+<circle cx="615.4675" cy="372" r="5" fill="#AE411D"/>
+<text x="933" y="377" font-size="14" fill="#AE411D" font-weight="400" text-anchor="end">+0.67  [+0.13, +1.27]</text>
+<text x="22" y="449" font-size="15" fill="#516777" font-weight="400" text-anchor="start">Each resample draws whole designs. All 500 development inputs remain eligible, including rejections.</text>
+</g></svg>

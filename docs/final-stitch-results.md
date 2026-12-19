@@ -23,6 +23,8 @@ To test a substitution we mark the ordered edges of the original reference seam 
 
 ## Following every target in the development set
 
+![Paired differences using the initial and final correspondence criteria](../paper/final_requests.svg)
+
 The original local pass requires a stable ordered edge correspondence, correct instruction including donor and numerical tolerance, and satisfaction of both the generated and transferred operations. The final-only count uses the same instruction and length tests after independent rematching without the stability requirement. The final assignment has no access to the instruction scores. Each target and predicted stitch can contribute at most once.
 
 | Generator and operation source | Tracked | Previously unmatched target | Same stitch, reversed target order | Different stitch | Final | Mean final F1 |
