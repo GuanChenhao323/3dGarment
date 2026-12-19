@@ -114,6 +114,8 @@ Across the two columns, swapping Shape for Graph adds two and zero passing stitc
 
 Among 14 newly complete drawings against Graph, ten met every predicted request and still failed a directed reference check. Substituting all reference requests during final projection rescued just two. On the other eight, the [minimum-motion LP](../docs/orbit-radius.md) required more than the permitted 10 mm. For every one of the eight, even a single reference request could exceed the budget with all other requests removed. This result is conditional on the selected designs and the final solver's deformation family.
 
+Moving the same privileged requests [before panel closure](../docs/orbit-results.md#moving-the-same-request-upstream) made all eight length problems feasible. Four drawings lost complete correspondence and another failed cutting, leaving three additional verifications. All eight changed at least one closed vertex by more than 10 mm relative to the earlier drawing. The final projection limit was unchanged, but total movement was not controlled across closure. This comparison identifies a trade-off between satisfying a join and preserving which panels the evaluator recognizes.
+
 ### 5.3 Coverage and reference quality
 
 Geometry rejects 26 images and Program rejects 32. Another ten and eleven, respectively, have no match. Geometry achieves complete initial matching on 141 designs, Program on 126. Both achieve zero complete matches among [111 targets](../reports/paired8_generation_capacity.csv) with a training-unseen oriented contour graph. This graph encodes cyclic boundary order, partners and flips, ignoring coordinates and panel names. Novelty within one procedural corpus cannot demonstrate coverage beyond its component library.

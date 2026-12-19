@@ -68,7 +68,7 @@ All eight remaining directed failures exceeded the 10 mm limit under the referen
 
 [Minimum radius](../reports/oradius_counts.csv) · [Single-requirement checks](../reports/oradius_single.csv)
 
-The current model already uses generated ratios when it closes panels. The substitution experiment changes the final projection only. A decision-relevant follow-up is to change the same requests **before** closing the boundary, then measure whether the resulting geometry moves within reach while retaining correspondence. Solving with a larger post hoc budget would answer a different question.
+The current model already uses generated ratios when it closes panels. The substitution experiment changes the final projection only. The [timing intervention](#moving-the-same-request-upstream) below changes the same requests before closure.
 
 ## Reproduction
 
@@ -84,3 +84,22 @@ nice -n19 "$py" -B scripts/orbit_radius.py "$root" --published
 ```
 
 On a fresh private study run the last four commands in order, first replacing `--published` with `--first` (use `--pilot` for orbit_obstacles), then omitting that switch for the full pass of the same script. Per-case geometry, solutions and witnesses stay on the research server. The full receipts start with `1fed4a21` for training, `91c9c671` for drawing, `2b12d669` for grading, `5ded2835` for the cross, `aafa7d89` for the failure split, `34fda54e` for request replay and `508d955a` for radii.
+
+## Moving the same request upstream
+
+We [changed the closure targets](orbit-early.md) before both balancing steps, preserving the original Adaptive model, proposed vectors, stitch graph and curve controls. Late is the All intervention above. Early gets the same transferred reference program at closure and projection. The first pilot encountered the legacy gather-only ratio interface. The corrected diagnostic projects proposed lengths inside the ease interval when needed, leaves admissible lengths unchanged and reproduces every original equality/gather prediction exactly. It keeps the same two-step closure and 10 mm **post-closure** projection limit.
+
+| Original eight outside the projection budget | Length-feasible | Pass original addresses | Same correspondence | Verified and retained |
+|---|---:|---:|---:|---:|
+| Late | 0 | 0 | 8 | 0 |
+| Early | 8 | 8 | 4 | 3 |
+
+[Results by group](../reports/oearly_scores.csv). Four outputs lost complete correspondence. Of the four keeping the original correspondence, one failed cutting. Across all 14 cases verified and retained designs increased from five to eight without any loss. On the original eight, the largest change between corresponding closed vertices was 79.672 mm. All eight moved at least one vertex by more than 10 mm, including the three recovered designs, whose maximum was 34.451 mm. On the other six, the maximum was 8.695 mm.
+
+This is a privileged test of timing. Its intervention changes the geometry presented to the solver. It does not give an inference-time predictor or a matched bound on total movement across all stages. The next question is whether the smaller movements sufficient for feasibility can preserve identity. Keep the independent complete correspondence check.
+
+Use the same training inputs and drawing root. The pilot and full receipts begin with `f3a2a39f` and `32711288`. On fresh outputs use `--first` and then omit it before running the final check.
+
+```bash
+nice -n19 "$py" -B scripts/orbit_early.py "${inputs[@]}" "$paired" "$refs" --published
+```

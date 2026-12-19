@@ -1,0 +1,7 @@
+support,method,n,verified,joint,cut,t2,rejected,complete,feasible,same,pinned,retained,gain,loss,peak_um
+blocked,late,8,0,0,2,0,0,8,0,8,0,0,0,0,0
+blocked,early,8,3,3,2,4,0,4,8,4,8,3,3,0,79672
+others,late,6,5,5,1,6,0,6,6,6,6,5,0,0,0
+others,early,6,5,5,1,6,0,6,6,6,6,5,0,0,8695
+all,late,14,5,5,3,6,0,14,6,14,6,5,0,0,0
+all,early,14,8,8,3,10,0,10,14,10,14,8,3,0,79672
