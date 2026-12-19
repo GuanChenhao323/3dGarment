@@ -2,6 +2,8 @@
 
 ## Image generation with executable seam relations
 
+[Development manuscript](paper/manuscript.md) · [How correspondence affects the seam count](docs/fixed-stitch-cross-results.md) · [Margin training protocol](docs/orbit-training.md)
+
 [Paired 8B results](docs/paired8-results.md) · [Reserved protocol](docs/reserved-e1.md) · [Drawing with a supplied plan](docs/exact-witness-results.md) · [Research log](reports/daily/2026-12-19.md)
 
 On 500 development images the program model passed T2 on 108 designs. Raw geometry passed on 80 and geometry with a training-only lookup passed on 109. The [fixed drawing comparison](docs/context-results.md) shows why verification alone can miss a change in the requested instruction. The reserved 2,000-design comparison remains pending.
