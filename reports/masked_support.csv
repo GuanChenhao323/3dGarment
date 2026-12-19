@@ -1,0 +1,13 @@
+support,hints,n,unresolved,ordered,kind,donor,full,max_nodes
+all,free,500,0,499,494,493,180,19
+all,empty,500,0,497,492,491,180,19
+all,structure,500,0,385,382,377,151,11
+all,typed,500,0,385,364,357,149,21
+unseen,free,111,0,110,106,105,17,19
+unseen,empty,111,0,108,104,103,17,19
+unseen,structure,111,0,50,48,47,9,11
+unseen,typed,111,0,50,41,40,8,11
+novel,free,42,0,42,39,39,3,19
+novel,empty,42,0,42,39,39,3,19
+novel,structure,42,0,18,16,16,3,11
+novel,typed,42,0,18,11,11,2,11
