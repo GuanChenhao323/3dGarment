@@ -1,0 +1,15 @@
+drawing,n,complete,control,given,role_perfect,baseline,joint,gain,loss
+geometry,500,141,lookup,roles,97,71,81,10,0
+geometry,500,141,lookup,numbers,97,71,80,9,0
+geometry,500,141,lookup,all,97,71,102,31,0
+geometry,500,141,model,roles,111,74,81,7,0
+geometry,500,141,model,numbers,111,74,87,13,0
+geometry,500,141,model,all,111,74,102,28,0
+geometry,500,141,roles,all,141,81,102,21,0
+program,500,126,lookup,roles,83,64,75,11,0
+program,500,126,lookup,numbers,83,64,72,8,0
+program,500,126,lookup,all,83,64,93,29,0
+program,500,126,model,roles,96,68,75,7,0
+program,500,126,model,numbers,96,68,78,10,0
+program,500,126,model,all,96,68,93,25,0
+program,500,126,roles,all,126,75,93,18,0
