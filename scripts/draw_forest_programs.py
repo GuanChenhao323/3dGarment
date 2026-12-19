@@ -6,7 +6,17 @@ from pathlib import Path
 import torch
 from compare_vertex_transfer import inputs
 from direct_gather_mode import finish
-from draw_panel_vectors import proposals
+from draw_panel_vectors import (
+    combine,
+    encode,
+    links,
+    proposals,
+    redraw,
+    sizes,
+    states,
+    topology,
+    trajectory,
+)
 from draw_port_stream import checked
 from draw_prefix_beam import render_choice
 from fit_bundle_axis import load_fit
@@ -57,12 +67,39 @@ def drawing(ctx, i, v):
     if base["status"] != "ok":
         return base
 
+    h, k, w = encode(net, image, trajectory(t)[None], torch.tensor([len(t)]))
+    (features, sides), _, mask = states(h[0], k[0], w[0], t, cls)
+    x0 = combine(features, sides, "paired")
+    idx, nxt, *_ = links(t)
+    a = idx[:, :2].flatten()
+    edges = (mask.long().cumsum(0) - 1)[torch.stack([a, nxt[a]], 1)]
+    kind = k[0].argmax(1)
+    controls = 60 * w[0, a, 2:6].sinh()
+    top = topology(sizes(t), edges, len(x0))
+
     def draft(r):
-        return proposals(net, image, t, vec, cls, base, r)["free"]["drawing"]
+        ratios = torch.ones(len(r), 2)
+        for j, z in enumerate(r):
+            if z:
+                ratios[j, z[1]] = z[2] + int(z[0] == "ease")
+        xy = vec["free"](x0, edges, kind[a], controls, ratios, False, top)[0]
+        if not torch.isfinite(xy).all():
+            raise ValueError("Nonfinite Free output")
+        return redraw(
+            base["geometry"], t, kind.tolist(), w[0], mask, (xy / 120).asinh()
+        )
 
     d = draft([0] * len(v["stitches"]))
     if i in PILOT and draft(v["operations"]) != d:
         raise ValueError("Program influenced Free")
+    if (
+        i in PILOT
+        and proposals(net, image, t, vec, cls, base, [0] * len(v["stitches"]))["free"][
+            "drawing"
+        ]
+        != d
+    ):
+        raise ValueError("Different Free implementation")
     if d["status"] == "ok" and d["geometry"]["stitches"] != v["stitches"]:
         raise ValueError("Changed stitching")
     return d
