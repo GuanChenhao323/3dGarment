@@ -83,3 +83,47 @@ def test_preserve_whole_results_and_local_denominators():
             r["target"]
             == index[r["support"], 1212, r["control"], r["subset"]]["target"]
         )
+
+
+def test_relaxed_and_fixed_panel_results():
+    def index(name):
+        rows = read(name + "_scores")
+        lookup = {(r["support"], r["subset"], r["seed"], r["reader"]): r for r in rows}
+        assert len(lookup) == len(rows) == 90
+        return lookup
+
+    local = index("panelstar")
+    relaxed = index("panelbound")
+    stages = index("panelrole")
+    for key, r in stages.items():
+        original = local[key]
+        limit = relaxed[key]
+        for f in ("target", "n", "initial", "stable", "requests", "passed"):
+            assert original[f] == limit[f]
+        assert limit["count"] >= r["structure"] == limit["structure"]
+        assert r["commands"] == limit["commands"]
+        assert r["fixed_structure"] == original["stable"]
+        assert r["fixed_commands"] == original["requests"]
+        for f in ("structure", "kind", "donor", "commands"):
+            assert r[f] >= r["fixed_" + f]
+        for prefix in ("", "fixed_"):
+            assert (
+                r["target"]
+                >= r[prefix + "structure"]
+                >= r[prefix + "kind"]
+                >= r[prefix + "donor"]
+                >= r[prefix + "commands"]
+            )
+        if key[1] == "directed" and key[-1] == "equal":
+            assert r["kind"] == 0
+
+
+def test_structural_supplement_links():
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "paper"
+    for name in ("structural_diagnostics.md", "manuscript.md"):
+        for link in re.findall(r"\]\(([^)]+)\)", (root / name).read_text("utf8")):
+            if not link.startswith("https://"):
+                assert (root / link.split("#")[0]).is_file()
