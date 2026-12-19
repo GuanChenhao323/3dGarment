@@ -26,4 +26,6 @@ def test_wrong_direction_and_stages():
     )
     assert trace(q, ["gather", b, a, 1.2], ["gather", a, 1.18, 100])["cause"] == "role"
     assert sign_test("ease", 0.1, 0.2, 96, 100)[:2] == (4, 4)
-    assert stage({"complete": 1, "full_rule": 1, "own": 1}, False) == "transfer"
+    s = {"complete": 1, "full_rule": 1, "own": 1, "t1_fail": 1, "t2": 0, "verified": 0}
+    assert stage(s, False) == "transfer"
+    assert stage(s, True) == "cut"
