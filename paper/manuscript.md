@@ -18,6 +18,10 @@ A procedural generator can propagate such decisions across components. A model t
 
 The second and third claims place stronger demands on the method. A system can satisfy its own declarations by changing their meaning. A system that omits difficult seams can also make a partial evaluation easier to pass.
 
+![The same sleeve and cuff pair supports three different construction requirements](one_stitch.svg)
+
+*Figure 1. With the cuff held fixed, a proposed sleeve edge of 188 mm falls within the 5% ease allowance. It needs shortening for equality and lengthening for a gather at 1.25. This example shows the exact constraints before applying any tolerance or movement budget.*
+
 ## 2. Relation to prior work
 
 [GarmentCodeData](https://arxiv.org/abs/2405.17609) provides a procedural setting for learning from pattern construction. Image-conditioned models such as [AIpparel](https://arxiv.org/abs/2412.03937) and structured representations such as [PatternGSL](https://arxiv.org/abs/2606.24564) motivate a model that emits panel geometry and sewing structure. [SewFusion](https://arxiv.org/html/2609.23548v1) conditions continuous panel geometry on discrete topology. Work on [seam correspondence](https://arxiv.org/abs/2607.21213) also considers complex connections among supplied panels. We limit each operation to one edge on either side but require the model to generate both operands.
