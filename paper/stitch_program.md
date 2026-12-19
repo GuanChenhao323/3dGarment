@@ -2140,3 +2140,20 @@ Scaled gained 33 retained joint passes without loss (+6.82 percentage points, 95
 ![Conversion outcomes and shared reader controls](cumulative_margin.svg)
 
 The same intervention improved the training-mode control from 46 to 76 retained joint passes. The learned reader's four additional successes over corrected Mode have a grouped lower bound of zero. Under independent verification after conversion, it retained 91 against Mode's 92. Neither reached a single independent success on the 42 training-unseen graphs. This evidence supports the utility of accounting for conversion while solving, with the separate problem of recovering the required stitch addresses still open.
+
+
+### Disentangling correspondence and declared lengths
+
+We [supplied the exact signed sewing plan](../docs/witness-dimensions-results.md) on the 42 training-unseen graphs and 42 imperfectly size-matched familiar controls. The planner normally has to infer these decisions. Under this intervention the geometry decoder still chose coordinates and curves. Five novel designs matched every reference stitch after independent reassignment. Supplying the true declarations before closure reduced violations at the given addresses from 557 to 102 of 2,194 seams, yet only four designs now matched completely. Providing each true panel perimeter while retaining its predicted normalized shape produced seven complete matches. The reverse substitution gave six. Thirty cases failed on the original and both single substitutions. Independent rescaling raised the number of violated seams to 1,384.
+
+We examined the 37 incomplete original matches by minimizing the number of whole reference outlines substituted into the generated drawing. We used the dual of the panel assignment problem and required correct incident sewn-edge indices within the intended panel pairs. Thirteen designs recovered their matches under a minimum solution replacing at most two panels. Allowing the computed minimum for each design recovered 22. Choosing the same number by largest predicted seam excess recovered none. The substitutions require target data. They identify a limitation of local correction based on seam error alone.
+
+An [independent rematch](../docs/witness-dimensions-results.md#why-an-optimal-intended-assignment-may-still-lose) of those minimum substitutions found that all 15 remaining failures exchanged targets with indistinguishable centered outlines. Requiring a small preference over geometrically distinct alternatives during substitution left 12 failures of the same kind. This ambiguity appears after incorporating target geometry. On 36 of the initial 37 misses, the intended panel mapping itself had strictly higher cost than the best geometric assignment.
+
+![Exact plan diagnostics and reference residuals](witness_dimensions.svg)
+
+### Checking the source of the reference requirements
+
+The [reference audit](../docs/harvest-roundtrip-results.md) reconstructed all 500 frozen geometry and constraint strings from harvested records. Of 14,266 joins, 664 failed the 3 mm test before serialization and 652 after decoding. The two sets share 642 failures. Ratio rounding alone changed no pass decisions. Of the 118 harvest errors above 30 mm, every one carried a flag for uncertain intent or an unexplained program mismatch. An exact copy of a reference thus need not satisfy every declared requirement. We retain the original labels and report fidelity and directed agreement separately.
+
+Among the 484 designs outside the selected pilot, 403 had neither of these two flags. On this subset conversion-aware correction gained 32 retained joint successes and lost none relative to Direct. The corrected Program and training Mode readers achieved 78 and 75 retained joint successes, respectively, while retaining 89 and 91 independent successes. On the 250 inputs whose decoded references satisfied both cutting and directed requirements, conversion correction gained 21 retained joint successes without loss. These overlapping strata use reference information only for analysis. They differ in difficulty and were defined after examining the aggregate results.

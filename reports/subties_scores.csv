@@ -1,0 +1,9 @@
+support,drawing,method,n,complete,target,source,mixed,other,excess,edge,panels,small,changed,gain,loss,max_excess_nm
+novel,predicted,weak,37,22,15,0,0,0,0,0,112,13,0,0,0,0
+novel,predicted,margin,37,25,12,0,0,0,0,0,132,11,12,3,0,0
+novel,declared,weak,38,22,16,0,0,0,0,0,100,17,0,0,0,0
+novel,declared,margin,38,22,16,0,0,0,0,0,122,12,17,2,2,0
+familiar,predicted,weak,39,17,22,0,0,0,0,0,136,8,0,0,0,0
+familiar,predicted,margin,39,17,22,0,0,0,0,0,155,6,16,3,3,0
+familiar,declared,weak,39,21,18,0,0,0,0,0,125,10,0,0,0,0
+familiar,declared,margin,39,21,18,0,0,0,0,0,146,7,16,2,2,0

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="618" viewBox="0 0 1100 618" role="img" aria-labelledby="title desc">
+<title id="title">Supplying the plan leaves a geometry problem</title>
+<desc id="desc">Five of 42 generated drawings matched the supplied signed plan under independent reassignment. Correct declarations before closure reduced length failures, but only four drawings matched. On all 500 references, most seam failures preceded coordinate serialization.</desc>
+<rect width="1100" height="618" fill="white"/><g font-family="Arial,sans-serif">
+<text x="28" y="41" font-size="26" fill="#153045" font-weight="700" text-anchor="start">An exact sewing plan still leaves a geometry problem</text>
+<text x="28" y="73" font-size="17" fill="#516777" font-weight="400" text-anchor="start">42 designs with unseen panel graphs. The generator receives the correct panels, boundary order and stitch partners.</text>
+<rect x="27" y="92" width="1045" height="1" fill="#CEDBE2"/>
+<text x="28" y="128" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Information supplied</text>
+<text x="313" y="128" font-size="17" fill="#007B72" font-weight="700" text-anchor="start">Complete matches / 42</text>
+<text x="697" y="128" font-size="17" fill="#AE411D" font-weight="700" text-anchor="start">Seams over 3 mm / 2,194</text>
+<rect x="26" y="140" width="1047" height="34" fill="#F2F6F8"/>
+<text x="30" y="163" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Plan</text>
+<rect x="313" y="149" width="278" height="13" fill="#DFE8ED"/>
+<rect x="313" y="149" width="33.095238095238095" height="13" fill="#007B72"/>
+<text x="606" y="163" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">5</text>
+<rect x="697" y="149" width="278" height="13" fill="#DFE8ED"/>
+<rect x="697" y="149" width="70.57702825888788" height="13" fill="#AE411D"/>
+<text x="990" y="163" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">557</text>
+<text x="30" y="200" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Plan + declarations</text>
+<rect x="313" y="186" width="278" height="13" fill="#DFE8ED"/>
+<rect x="313" y="186" width="26.476190476190474" height="13" fill="#007B72"/>
+<text x="606" y="200" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">4</text>
+<rect x="697" y="186" width="278" height="13" fill="#DFE8ED"/>
+<rect x="697" y="186" width="12.924339106654513" height="13" fill="#AE411D"/>
+<text x="990" y="200" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">102</text>
+<rect x="26" y="214" width="1047" height="34" fill="#F2F6F8"/>
+<text x="30" y="237" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Plan + total perimeter</text>
+<rect x="313" y="223" width="278" height="13" fill="#DFE8ED"/>
+<rect x="313" y="223" width="39.714285714285715" height="13" fill="#007B72"/>
+<text x="606" y="237" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">6</text>
+<rect x="697" y="223" width="278" height="13" fill="#DFE8ED"/>
+<rect x="697" y="223" width="71.08386508659981" height="13" fill="#AE411D"/>
+<text x="990" y="237" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">561</text>
+<text x="30" y="274" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Plan + size order</text>
+<rect x="313" y="260" width="278" height="13" fill="#DFE8ED"/>
+<rect x="313" y="260" width="52.95238095238095" height="13" fill="#007B72"/>
+<text x="606" y="274" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">8</text>
+<rect x="697" y="260" width="278" height="13" fill="#DFE8ED"/>
+<rect x="697" y="260" width="163.45487693710118" height="13" fill="#AE411D"/>
+<text x="990" y="274" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">1,290</text>
+<rect x="26" y="288" width="1047" height="34" fill="#F2F6F8"/>
+<text x="30" y="311" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Plan + panel perimeters</text>
+<rect x="313" y="297" width="278" height="13" fill="#DFE8ED"/>
+<rect x="313" y="297" width="46.333333333333336" height="13" fill="#007B72"/>
+<text x="606" y="311" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">7</text>
+<rect x="697" y="297" width="278" height="13" fill="#DFE8ED"/>
+<rect x="697" y="297" width="175.36554238833182" height="13" fill="#AE411D"/>
+<text x="990" y="311" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">1,384</text>
+<text x="30" y="348" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Plan + normalized shapes</text>
+<rect x="313" y="334" width="278" height="13" fill="#DFE8ED"/>
+<rect x="313" y="334" width="39.714285714285715" height="13" fill="#007B72"/>
+<text x="606" y="348" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">6</text>
+<rect x="697" y="334" width="278" height="13" fill="#DFE8ED"/>
+<rect x="697" y="334" width="171.81768459434824" height="13" fill="#AE411D"/>
+<text x="990" y="348" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">1,356</text>
+<rect x="26" y="362" width="1047" height="34" fill="#F2F6F8"/>
+<text x="30" y="385" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Plan + full geometry</text>
+<rect x="313" y="371" width="278" height="13" fill="#DFE8ED"/>
+<rect x="313" y="371" width="278.0" height="13" fill="#007B72"/>
+<text x="606" y="385" font-size="16" fill="#007B72" font-weight="700" text-anchor="start">42</text>
+<rect x="697" y="371" width="278" height="13" fill="#DFE8ED"/>
+<rect x="697" y="371" width="12.037374658158614" height="13" fill="#AE411D"/>
+<text x="990" y="385" font-size="16" fill="#AE411D" font-weight="700" text-anchor="start">95</text>
+<text x="28" y="431" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Matching uses the generated geometry. Lengths use all supplied stitch addresses before final projection.</text>
+<rect x="27" y="450" width="1045" height="1" fill="#CEDBE2"/>
+<text x="28" y="484" font-size="20" fill="#153045" font-weight="700" text-anchor="start">Tracing the reference errors across all 500 designs</text>
+<text x="29" y="530" font-size="30" fill="#153045" font-weight="700" text-anchor="start">664</text>
+<text x="29" y="557" font-size="16" fill="#516777" font-weight="400" text-anchor="start">before encoding</text>
+<text x="265" y="530" font-size="30" fill="#007B72" font-weight="700" text-anchor="start">22</text>
+<text x="265" y="557" font-size="16" fill="#516777" font-weight="400" text-anchor="start">resolved</text>
+<text x="474" y="530" font-size="30" fill="#153045" font-weight="700" text-anchor="start">642</text>
+<text x="474" y="557" font-size="16" fill="#516777" font-weight="400" text-anchor="start">persisted</text>
+<text x="682" y="530" font-size="30" fill="#AE411D" font-weight="700" text-anchor="start">10</text>
+<text x="682" y="557" font-size="16" fill="#516777" font-weight="400" text-anchor="start">introduced</text>
+<text x="891" y="530" font-size="30" fill="#153045" font-weight="700" text-anchor="start">652</text>
+<text x="891" y="557" font-size="16" fill="#516777" font-weight="400" text-anchor="start">after decoding</text>
+<text x="28" y="597" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Of 14,266 reference seams, 642 exceeded the tolerance in both the harvested and decoded drawings.</text>
+</g></svg>
