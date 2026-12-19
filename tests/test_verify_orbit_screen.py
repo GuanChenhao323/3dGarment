@@ -33,7 +33,15 @@ def test_incomplete_screen():
         decide(eligible()[1:])
 
 
-def test_pilot_precedes_full_drawing(tmp_path):
+def test_pilot_precedes_full_drawing():
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as temp:
+        _check_stamps(Path(temp))
+
+
+def _check_stamps(tmp_path):
     from grade_orbit_margin import SOURCES, source_part, source_stamps
 
     for k in SOURCES:
