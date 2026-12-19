@@ -1,0 +1,17 @@
+# Does the image distinguish stitch counts within the same panel set?
+
+[Cover voting](cover-vote-results.md) rarely changed the chosen graph. [Earlier image assignment](graph-image-exchange-results.md) required pairs of development images with particular reference graphs and [ridge selection](graph-ridge-results.md) mixed differences between and within panel sets. Here the training contrast holds all panel names fixed. This is a development test of scoring on a finite bank, using the same frozen 500 designs.
+
+## Before grading
+
+Use the 10,000 standardized projected training descriptors X and one hot Y for the stitch count of each named pair including zero and loops. No degree terms. Group training rows by the exact unordered panel set R. Regress Y minus its group mean on X minus its group mean, pooling all rows. Singleton sets contribute zero. Use ridge with penalty equal to the mean diagonal of the within-group feature Gram matrix. This is equivalent to comparisons of all pairs within a group with inverse group size weighting. Count the training images providing variation and the distinct count options involved. Freeze before any evaluation labels.
+
+For the **generated** panel set, find all training rows with minimum symmetric difference of panel names, with equal weight per row even on ties. Use their mean label vector as Prior. For Within, add the learned slope applied to the image minus the same neighbors' mean image. For Shuffle use the same model after permuting entire training label rows within each exact set with seed 1212, preserving the neighbors' prior. For Pooled estimate the slope with global centering and the same penalty, keeping the local intercept and image centering at prediction. These are linear scores, not probabilities.
+
+On the archived Open lists choose the graph with largest sum over predicted pair categories, counting each group once. Use the cheapest original plan for that graph. Break score ties by lower original cost, original plan, then lexicographic picks. Reuse the original operation reader. Save all choices and score vectors without inspecting reference labels. Pilot 1–8 and 113–120 before sealing all 500. Replay the original plan and check its scores.
+
+## Decision and diagnostics
+
+Report all inputs, graph matches up to renaming, ordered instructions, paired gains and losses, and the earlier 111, 42, 21 and 16 strata. For integration require Within to improve anonymous graph matches by at least two on the 42 over Original, preserve graph and complete ordered instruction counts on 500, beat Prior and Shuffle on graph matches by at least five each on 500, and match or beat Pooled on 500 graphs. A loss stops autonomous integration.
+
+After sealing, for every incorrect named graph with correct panel names, compare the reference multiplicities directly to the incumbent, even outside the candidate bank. Track wins, ties, gains and losses against Prior, including the subset where no other training design had the exact predicted panel set. Also report the diagnostic on all 16 incorrect totals on unfamiliar graphs. If fewer than half the 16 favor the reference under Within or it wins no more often than Shuffle, stop this route for novel graphs. Otherwise distinguish lack of candidate support from competition with third graphs. Neither a positive diagnostic nor a null result establishes intrinsic identifiability from images. No change to the main comparison.
