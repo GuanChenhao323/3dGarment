@@ -48,7 +48,11 @@ def stars(pairs):
 def assess_panels(target, generated, links, after, hit, over, own, cut):
     """Each target and generated star must share the entire incident set."""
     root = stars(target)
-    source = stars(generated)
+    # Only set membership is undirected. Keep the ordered endpoints for
+    # orientation of the transferred donor and the pre/post comparison.
+    source = stars(pair(*edge) for edge in generated)
+    if len({pair(*edge) for edge in generated}) != len(generated):
+        raise ValueError("Repeated generated seam")
     maps = {}
     reverse = {}
     matched = {}
@@ -202,6 +206,14 @@ def evaluate(ref, d, o, b, v):
                 record = evaluate_entry(
                     target, obj, entry, initial, final, stats, generated[u]
                 )
+                if stats["complete"] and set(record["initial"]) != set(panels):
+                    raise ValueError("Complete correspondence lost a panel")
+                if (
+                    stats["joint"]
+                    and not (stats["lost"] or stats["reassigned"])
+                    and set(record["passed"]) != set(panels)
+                ):
+                    raise ValueError("Stable joint success lost a panel")
                 cache[j] = stats, {**record, "joint": stats["joint"]}
             if stats != cache[j][0]:
                 raise ValueError("Different reused result")
@@ -358,7 +370,7 @@ def run(root, paired, refs, first, published):
         )
         if i % 50 == 0:
             print(i, flush=True)
-    out = root / "panel_stars"
+    out = root / "panel_stars_v2"
     data = tables(rows, first)
     if not published:
         seal(out, stamp, rows, first, data)

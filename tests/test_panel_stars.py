@@ -27,3 +27,15 @@ def test_cut_geometry_and_requests_are_distinct():
     assert check(own={pair(*b)})["passed"] == ["A"]
     assert check(over={pair(*a)})["geometry"] == []
     assert len(check(cut=1)["self_ok"]) == 2 and not check(cut=1)["passed"]
+
+
+def test_descending_serialization_preserves_incident_panels_and_endpoint_order():
+    target = [(("m", 0), ("n", 1)), (("m", 1), ("m", 2))]
+    keys = {pair(*t) for t in target}
+    generated = [(("Z", 2), ("B", 1)), (("Z", 3), ("Z", 0))]
+    outcome = assess_panels(keys, generated, target, target, keys, set(), set(), 0)
+    assert set(outcome["passed"]) == {"m", "n"}
+    after = [target[0][::-1], target[1]]
+    assert not assess_panels(keys, generated, target, after, keys, set(), set(), 0)[
+        "stable"
+    ]
