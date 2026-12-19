@@ -1,0 +1,8 @@
+method,role,amount,own,gap,ease,gather,near
+equal,235,0,20,0,0,0,0
+procedure,138,43,23,9,6,3,4
+emitted,61,101,17,17,2,15,16
+procedure_frequency,138,45,21,14,10,4,6
+procedure_contour,138,40,22,16,12,4,6
+emitted_frequency,61,98,24,20,10,10,12
+emitted_contour,61,101,18,25,12,13,13

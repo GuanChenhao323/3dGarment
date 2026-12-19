@@ -1,0 +1,13 @@
+method,event,n,incomplete,wrong,self,transfer,cut,check,match,joint,cut_any,check_any,self_any,wrong_any,role,amount,own,gap,changed,same
+procedure_frequency,new_full,5,0,0,1,4,0,0,0,0,0,4,1,0,0,0,1,10,1,0
+procedure_frequency,lost_joint,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+procedure_frequency,lost_verified,2,0,1,0,1,0,0,0,0,0,1,0,1,0,1,0,1,2,0
+procedure_contour,new_full,6,0,0,1,4,0,0,0,1,0,4,1,0,0,0,1,12,1,0
+procedure_contour,lost_joint,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+procedure_contour,lost_verified,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0
+emitted_frequency,new_full,5,0,0,1,2,0,2,0,0,0,4,1,0,0,0,2,6,0,0
+emitted_frequency,lost_joint,2,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,6,6,0
+emitted_frequency,lost_verified,4,0,0,0,2,0,2,0,0,0,4,0,0,0,0,0,6,6,0
+emitted_contour,new_full,6,0,0,0,4,0,1,0,1,0,4,0,0,0,0,0,10,2,0
+emitted_contour,lost_joint,2,0,1,0,1,0,0,0,0,0,2,0,1,0,2,0,4,6,0
+emitted_contour,lost_verified,4,0,1,0,2,0,1,0,0,0,4,0,1,0,2,0,6,8,0

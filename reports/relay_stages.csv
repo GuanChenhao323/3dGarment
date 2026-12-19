@@ -1,0 +1,8 @@
+method,incomplete,wrong,self,transfer,cut,check,match,joint
+equal,374,94,0,0,0,0,0,32
+procedure,374,62,3,1,0,2,0,58
+emitted,374,59,3,0,0,0,0,64
+procedure_frequency,374,58,4,4,0,2,0,58
+procedure_contour,374,57,4,5,0,1,0,59
+emitted_frequency,374,54,4,4,0,2,0,62
+emitted_contour,374,54,3,5,0,1,0,63
