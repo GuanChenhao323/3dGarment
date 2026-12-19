@@ -50,8 +50,8 @@ def inspect(p, gt, h, names, c, d, ids):
     excess = float(np.trace(a) - actual)
     if abs(actual - optimum(a)) > TOL or excess > 1e-6 or excess < -TOL:
         raise ValueError("Wrong assignment")
-    moved = [(i, j) for i, j in enumerate(perm) if i != j]
-    target = [d[i, j] <= TOL for i, j in moved]
+    moved = [[i, j] for i, j in enumerate(perm) if i != j]
+    target = [bool(d[i, j] <= TOL) for i, j in moved]
     geom = _geoms(q, 2.0, "centroid")
     source = [chamfer_2d(geom[i].samples, geom[j].samples) <= TOL for i, j in moved]
     if hits == len(p.stitches):
