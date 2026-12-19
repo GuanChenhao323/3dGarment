@@ -1,0 +1,13 @@
+method,control,shared,n,residual,cut,t2,rematch,verified_only,joint,any_cut,incomplete_rule,own_failed,over_own_pass,over_recovered,over_own_pass_recovered
+adaptive,graph,0,14,10,1,0,0,1,2,3,11,0,10,0,0
+adaptive,graph,1,186,67,3,0,0,55,61,7,124,1,66,0,0
+graph,adaptive,0,5,4,0,0,0,1,0,1,5,0,4,0,0
+graph,adaptive,1,186,67,3,0,0,55,61,8,124,1,66,0,0
+adaptive,flat,0,13,8,1,0,0,2,2,2,10,0,8,0,0
+adaptive,flat,1,187,69,3,0,0,54,61,8,125,1,68,0,0
+flat,adaptive,0,2,1,0,0,0,1,0,0,2,0,1,0,0
+flat,adaptive,1,187,69,2,0,0,55,61,8,125,1,68,0,0
+adaptive,free,0,20,14,1,0,0,2,3,4,16,0,14,0,0
+adaptive,free,1,180,63,3,0,0,54,60,6,119,1,62,0,0
+free,adaptive,0,4,3,0,0,0,1,0,0,4,0,3,0,0
+free,adaptive,1,180,63,3,0,0,54,60,6,119,1,62,0,0
