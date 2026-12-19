@@ -1,0 +1,15 @@
+# Can training pairs distinguish a generated graph error?
+
+The [latest margin fit](switch-margin-results.md) did not recover more novel graphs. Earlier [exchanges](realized-graph-errors-results.md) required a second development design carrying exactly the wrong graph. Here the question is whether a change separating the correct and generated graphs occurs in some *other* context during training and whether that comparison carries a usable image signal.
+
+## Comparison with reference access
+
+Retain the 500 development images, the earlier 111 and 42 subsets and all nine [original plans](typed-repeat-results.md). Recheck anonymous panel-graph agreement against the stored decisions. For each actual miss compare its named graph with the reference. Encode panel presence, not degree, and every pair's stitch count including loops. Use the set of all differing entries, with no other changes to the assignment of names. Split it into connected components by joining entries that mention a common panel slot. Also test every difference together. A component can contain just a multiplicity change. The decomposition need not give realizable patterns. It is a support and image test.
+
+For the differing entries in one comparison, select all training rows agreeing with the requested values and separately all agreeing with the predicted values. Context is the entire remaining vector of counts and presences. Discard any context without examples of both alternatives. Compare the original standardized 1,440 image features in each set. Normalize each image to unit length. Compute a centroid per side per context. Average those centroids giving every shared context equal weight. Prefer whichever of the two resulting centroids is closer to the query in squared distance. Record both training side counts, shared contexts and matched counts. Compare an unpaired centroid using all eligible rows per side, and repeat both with the query rotated by 250 ranks. Count ties within 1e-10 as unresolved and keep unsupported designs in all denominators. For an error to be resolved in the component test *every* component must independently prefer the reference, with support for both sides. Report counts by first type of error (panel set, partners or multiplicity), retaining all successes in the population but outside the miss counts.
+
+Use no E1 data. Pilot ranks 1–8 and 113–120, then the original 500. This analysis supplies the question using the correct graph. The shifted comparison measures image dependence conditional on that question. It does not control which errors the planner made. It cannot show blind improvement or inherent ambiguity, even if accuracy is high.
+
+## Decision
+
+Try a blind comparison of generated alternatives if either matched view on Typed resolves at least 12 more novel misses than its shifted counterpart across the three runs and at least 30 more misses across all 500. Require a positive difference on novel graphs in each seed. If support or transfer is insufficient, do not train a new ranking model on these contrasts. Separate missing paired examples from failures to identify the correct side among supported contrasts.
