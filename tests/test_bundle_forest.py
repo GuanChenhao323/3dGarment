@@ -43,8 +43,9 @@ def test_cycle_break_and_exact_ragged_maximum():
 
 def test_joint_training_rows_reverse_independent_majorities():
     ids = np.arange(40)
-    a = np.stack((ids < 21, ids < 19), axis=1)
-    b = np.stack((ids >= 19, ids < 19), axis=1)
+    shared = (ids < 10) | (ids >= 31)
+    a = np.stack((ids < 21, shared), axis=1)
+    b = np.stack((ids >= 19, shared), axis=1)
     cells = {0: (ids, a), 1: (ids, b)}
     assert select(cells, [(0, 1)], product=True) == ({0: 0, 1: 0}, 1)
     assert select(cells, [(0, 1)]) == ({0: 1, 1: 1}, 1)
