@@ -81,3 +81,30 @@ def test_exposure_cells():
             sum(r["n"] for r in part if r["cell"].startswith("panel_present_"))
             == indexed("rebalance_rosters")[g, "typed"]["target"]
         )
+
+
+def test_set_transitions():
+    data = read("rebalance_transitions")
+    scores = indexed("rebalance_scores")
+    rosters = indexed("rebalance_rosters")
+    for tag in ("all", "unseen", "novel"):
+        part = [x for x in data if x["support"] == tag]
+        assert (
+            len(part) == 4
+            and len({(x["original_set"], x["balanced_set"]) for x in part}) == 4
+        )
+        for k, col, prefix in (
+            ("typed", "balanced_set", "new"),
+            ("base_typed", "original_set", "old"),
+        ):
+            assert sum(x["n"] for x in part if x[col]) == rosters[tag, k]["final"]
+            assert sum(x["n"] for x in part) == scores[tag, k]["n"]
+            for a, b in (
+                ("both_counts", "both"),
+                ("graph", "incidence"),
+                ("full", "full"),
+            ):
+                assert sum(x[prefix + "_" + a] for x in part) == scores[tag, k][b]
+        for x in part:
+            assert x["new_graph"] - x["old_graph"] == x["gained"] - x["lost"]
+            assert x["gained"] + x["lost"] <= x["n"]
