@@ -1,0 +1,13 @@
+support,n,method,control,loss,predicted,observed,better,worse,panel,edges,commands
+all,500,address,base_typed,signed,239.284221,-162,61,67,-98,-64,-28
+all,500,joint,base_typed,typed,244.672957,-104.0,65,68,-91,-30,4
+all,500,joint,read,typed,5.204923,45.0,12,9,7,34,42
+all,500,read,address,typed,1.995788,-5.0,0,1,0,0,-10
+unseen,111,address,base_typed,signed,125.789331,-52,23,25,-41,-11,-15
+unseen,111,joint,base_typed,typed,125.25599,-35.0,26,24,-35,3,-3
+unseen,111,joint,read,typed,1.101548,19.0,3,2,6,14,12
+unseen,111,read,address,typed,0.08252,0.0,0,0,0,0,0
+novel,42,address,base_typed,signed,72.666958,-81,10,15,-47,-34,-40
+novel,42,joint,base_typed,typed,74.247721,-75.0,11,14,-48,-24,-30
+novel,42,joint,read,typed,0.788334,9.0,1,1,-1,10,10
+novel,42,read,address,typed,0.0,0.0,0,0,0,0,0

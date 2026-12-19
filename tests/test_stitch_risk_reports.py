@@ -51,3 +51,33 @@ def test_scores_and_original_plan():
                 assert not moves
         if r["control"] == "read":
             assert moves <= a["changed_draw"]
+
+
+def test_named_loss_changes():
+    rows = read("riskloss_scores")
+    keys = {(z["support"], z["method"], z["control"]) for z in rows}
+    assert len(keys) == len(rows) == 12
+    for r in rows:
+        assert float(r["predicted"]) >= 0
+        assert r["better"] + r["worse"] <= r["n"]
+        loss = r["edges"] if r["loss"] == "signed" else (r["edges"] + r["commands"]) / 2
+        assert float(r["observed"]) == r["panel"] + loss
+    for tag in ("all", "unseen", "novel"):
+        a, b, c, d = (
+            next(
+                z
+                for z in rows
+                if (z["support"], z["method"], z["control"]) == (tag, m, k)
+            )
+            for m, k in [
+                ("address", "base_typed"),
+                ("joint", "base_typed"),
+                ("joint", "read"),
+                ("read", "address"),
+            ]
+        )
+        for key in ("panel", "edges", "commands"):
+            assert b[key] == a[key] + d[key] + c[key]
+        assert d["edges"] == d["panel"] == 0
+        if tag == "all":
+            assert [float(z["observed"]) for z in (a, b, c, d)] == [-162, -104, 45, -5]
