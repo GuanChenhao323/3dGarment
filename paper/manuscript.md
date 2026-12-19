@@ -24,6 +24,8 @@ The second and third claims place stronger demands on the method. A system can s
 
 [Refashion](https://arxiv.org/abs/2510.11941) already models flat and gathered connections in modular garment editing. Our question concerns predicting an operation, its direction and its parameter for free boundaries generated from an image. In CAD, [ConCAD](https://arxiv.org/html/2609.34494v1) evaluates structure and executed geometry separately. Sewing poses a further evaluation problem. Changing the apparent shape of a panel can change which target requirement a geometric evaluator assigns to its seam.
 
+[EASE](https://arxiv.org/abs/2606.29419) controls material allowance relative to the body through local, directional scale factors on a body-surface mesh. Here an ease instruction specifies how much longer one sewing line may be than its partner. Both choices can vary on the same garment. For example, a loose garment can be assembled with equal-length joins.
+
 ## 3. A stitch-indexed program
 
 ### 3.1 Representation and supervision
