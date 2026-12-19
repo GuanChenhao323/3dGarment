@@ -1,0 +1,16 @@
+support,method,control,n,gain,loss,both,same_gain,same_loss,less_motion,more_motion
+all,local,uniform,14,2,0,6,2,0,9,1
+all,local,early,14,2,2,6,3,1,11,1
+all,uniform,early,14,0,2,6,1,1,11,1
+all,local,late,14,3,0,5,0,2,6,6
+all,uniform,late,14,1,0,5,0,4,5,7
+blocked,local,uniform,8,2,0,1,2,0,7,1
+blocked,local,early,8,2,2,1,3,1,7,1
+blocked,uniform,early,8,0,2,1,1,1,7,1
+blocked,local,late,8,3,0,0,0,2,2,6
+blocked,uniform,late,8,1,0,0,0,4,1,7
+others,local,uniform,6,0,0,5,0,0,2,0
+others,local,early,6,0,0,5,0,0,4,0
+others,uniform,early,6,0,0,5,0,0,4,0
+others,local,late,6,0,0,5,0,0,4,0
+others,uniform,late,6,0,0,5,0,0,4,0
