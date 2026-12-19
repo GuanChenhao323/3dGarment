@@ -153,13 +153,14 @@ def run(data, paired, refs, root, first, published):
     truth = cohort(paired, refs)
     val = list(records(paired / "geometry.val.jsonl"))
     rows = []
+    excluded = Counter()
     for i in PILOT if first else range(1, 501):
         name = f"case_{i:03d}.json"
         row = checked(grade, gf, i)
         if row["input"][draw.name] != df[name]:
             raise ValueError("Wrong plan")
         pred = checked(draw, df, i)
-        obj = json.loads(targets(truth[i - 1])["geometry"])
+        obj = json.loads(targets(truth[i - 1], excluded=excluded)["geometry"])
         tgt = encode(obj)
         if val[i - 1]["garment_id"] != truth[i - 1]["garment_id"] or tgt != encode(
             json.loads(target_of(val[i - 1]))
@@ -175,7 +176,8 @@ def run(data, paired, refs, root, first, published):
                 "novel": row["novel"],
             }
         )
-    out = root / "panel_rebalance_exposure"
+    print("Non-stitch constraints outside the address list", dict(excluded))
+    out = root / "panel_rebalance_local"
     part = "first" if first else "all"
     t = table(rows)
     if not published:
