@@ -7,7 +7,7 @@ from check_plan_evidence import check_design, render
 from compare_vertex_transfer import inputs
 from draw_port_stream import checked
 from grade_conditional_links import STRATA
-from grade_orbit_margin import SOURCES, tables
+from grade_orbit_margin import SOURCES, source_part, source_stamps, tables
 from grade_stitch_vertex import sealed
 from plan_conditional_links import PILOT, private
 from predict_stitch_program import digest, read
@@ -86,7 +86,7 @@ def run(root, first, published):
     part = "first" if first else "all"
     meta, files = inputs(out, part, "grade_orbit_margin")
     folder = root / "orbit_draw"
-    draw, draw_files = inputs(folder, "all", "draw_orbit_margin")
+    draw, draw_files = inputs(folder, part, "draw_orbit_margin")
     if (
         meta["plan"] != digest(Path("docs/orbit-training.md"))
         or draw["plan"] != meta["plan"]
@@ -102,9 +102,14 @@ def run(root, first, published):
         raise ValueError("Changed evaluation inputs")
     if any(digest(Path("sewable", k + ".py")) != v for k, v in meta["modules"].items()):
         raise ValueError("Changed evaluation")
-    if {k: digest(root / k / "all/done.json") for k in SOURCES} != meta["sources"]:
+    if source_stamps(root) != {**meta["sources"], "orbit_draw": meta["draw_pilot"]}:
         raise ValueError("Stale source")
-    upstream = {k: sealed(root / k, "all") for k in SOURCES}
+    if read(out / (part + "_draw.json")) != {
+        "source": digest(out / "protocol.json"),
+        "draw": digest(folder / part / "done.json"),
+    }:
+        raise ValueError("Stale drawing stage")
+    upstream = {k: sealed(root / k, source_part(k, first)) for k in SOURCES}
     pilot = sealed(out, "first")
     draw_pilot = sealed(folder, "first")
     rows = []

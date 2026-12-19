@@ -31,3 +31,21 @@ def test_individual_veto(metric, base, minimum):
 def test_incomplete_screen():
     with pytest.raises(ValueError):
         decide(eligible()[1:])
+
+
+def test_pilot_precedes_full_drawing(tmp_path):
+    from grade_orbit_margin import SOURCES, source_part, source_stamps
+
+    for k in SOURCES:
+        part = "first" if k == "orbit_draw" else "all"
+        assert source_part(k, True) == part and source_part(k, False) == "all"
+        src = tmp_path / k / part
+        src.mkdir(parents=True)
+        (src / "done.json").write_text(k)
+    stamps = source_stamps(tmp_path)
+    folder = tmp_path / "orbit_draw/all"
+    folder.mkdir()
+    (folder / "done.json").write_text("new phase")
+    assert stamps == source_stamps(tmp_path)
+    (tmp_path / "orbit_draw/first/done.json").write_text("changed")
+    assert stamps != source_stamps(tmp_path)

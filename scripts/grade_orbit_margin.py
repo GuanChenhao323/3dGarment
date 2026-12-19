@@ -104,11 +104,21 @@ def tables(rows, first):
     return {**output, "initial.csv": initial}
 
 
+def source_part(k, first):
+    return "first" if first and k == "orbit_draw" else "all"
+
+
+def source_stamps(root):
+    # Only the pilot is sealed when the first grades are computed. Bind the
+    # full draw manifest separately by stage and every case by its own hash.
+    return {k: digest(root / k / source_part(k, True) / "done.json") for k in SOURCES}
+
+
 def run(paired, refs, root, first):
     private(root)
     meta, files = {}, {}
     for k, v in SOURCES.items():
-        meta[k], files[k] = inputs(root / k, "all", v)
+        meta[k], files[k] = inputs(root / k, source_part(k, first), v)
     h = digest(paired / "paired.json")
     refhash = digest(refs)
     for key in ("curve_grade",):
@@ -137,10 +147,18 @@ def run(paired, refs, root, first):
                 **signature(tuple(SOURCES.values())),
             },
             "modules": meta["curve_grade"]["modules"],
-            "sources": {k: digest(root / k / "all/done.json") for k in SOURCES},
+            "sources": {
+                k: v for k, v in source_stamps(root).items() if k != "orbit_draw"
+            },
+            "draw_pilot": source_stamps(root)["orbit_draw"],
         },
     )
     stamp = digest(out / "protocol.json")
+    part = "first" if first else "all"
+    record_json(
+        out / (part + "_draw.json"),
+        {"source": stamp, "draw": digest(root / "orbit_draw" / part / "done.json")},
+    )
     pilot = None if first else inputs(out, "first", "grade_orbit_margin")[1]
     truth = cohort(paired, refs)
     saved = {}
