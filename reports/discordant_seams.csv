@@ -1,0 +1,7 @@
+cohort,metric,n,cut,remapped,missing,over,seams,eligible,largest,verified_um,unverified_um,difference_um,lower,tie,higher
+all,residual,7,0,0,0,5,9,5,1,2081,8468,-5478,5,0,0
+all,mean_gap,7,0,0,0,5,9,5,1,99,122,0,2,1,2
+all,max_gap,7,0,0,0,5,9,5,1,1534,2121,87,1,0,4
+additional,residual,6,0,0,0,4,5,4,1,2535.5,13530.0,-10540.0,4,0,0
+additional,mean_gap,6,0,0,0,4,5,4,1,76.5,80.5,-11.5,2,1,1
+additional,max_gap,6,0,0,0,4,5,4,1,1092.0,1342.0,46.0,1,0,3

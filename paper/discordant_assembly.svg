@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 380" width="944" height="380" role="img" aria-labelledby="title">
+<title id="title">Final XPBD measures, comparing the projection passing 2D verification with the other projection on each design</title>
+<rect width="944" height="380" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="20" y="31" font-size="22" fill="#153045" font-weight="700" text-anchor="start">How often did a 2D pass coincide with lower values after assembly?</text>
+<text x="20" y="57" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Both projections start from the same generated draft. Only one passes the independent 2D checks.</text>
+<rect x="20" y="77" width="15" height="15" fill="#007B72"/>
+<text x="42" y="90" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Lower</text>
+<rect x="122" y="77" width="15" height="15" fill="#DCE3E9"/>
+<text x="144" y="90" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Tied</text>
+<rect x="201" y="77" width="15" height="15" fill="#AE411D"/>
+<text x="223" y="90" font-size="15" fill="#153045" font-weight="400" text-anchor="start">Higher</text>
+<text x="306" y="90" font-size="15" fill="#516777" font-weight="400" text-anchor="start">Counts compare the passing projection with the failing projection.</text>
+<text x="20" y="130" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Final frame</text>
+<text x="433" y="130" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">All disagreements (n = 7)</text>
+<text x="20" y="165" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Intersecting triangle pairs</text>
+<rect x="288" y="146" width="82" height="27" fill="#007B72"/>
+<text x="329.5" y="165" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
+<rect x="371" y="146" width="123" height="27" fill="#DCE3E9"/>
+<text x="433.0" y="165" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">3</text>
+<rect x="495" y="146" width="82" height="27" fill="#AE411D"/>
+<text x="536.5" y="165" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="20" y="203" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Vertices inside body</text>
+<rect x="288" y="184" width="248" height="27" fill="#DCE3E9"/>
+<text x="412.5" y="203" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">6</text>
+<rect x="537" y="184" width="40" height="27" fill="#AE411D"/>
+<text x="557.5" y="203" font-size="16" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="20" y="241" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Mean seam gap</text>
+<rect x="288" y="222" width="40" height="27" fill="#007B72"/>
+<text x="308.5" y="241" font-size="16" fill="white" font-weight="700" text-anchor="middle">1</text>
+<rect x="329" y="222" width="248" height="27" fill="#AE411D"/>
+<text x="453.5" y="241" font-size="16" fill="white" font-weight="700" text-anchor="middle">6</text>
+<text x="20" y="279" font-size="16" fill="#153045" font-weight="400" text-anchor="start">Maximum seam gap</text>
+<rect x="288" y="260" width="82" height="27" fill="#007B72"/>
+<text x="329.5" y="279" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
+<rect x="371" y="260" width="206" height="27" fill="#AE411D"/>
+<text x="474.5" y="279" font-size="16" fill="white" font-weight="700" text-anchor="middle">5</text>
+<text x="20" y="317" font-size="16" fill="#153045" font-weight="400" text-anchor="start">95th percentile strain</text>
+<rect x="288" y="298" width="206" height="27" fill="#007B72"/>
+<text x="391.5" y="317" font-size="16" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="495" y="298" width="82" height="27" fill="#AE411D"/>
+<text x="536.5" y="317" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="756" y="130" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">Excluding the prior example (n = 6)</text>
+<rect x="611" y="146" width="47" height="27" fill="#007B72"/>
+<text x="635.0" y="165" font-size="16" fill="white" font-weight="700" text-anchor="middle">1</text>
+<rect x="659" y="146" width="144" height="27" fill="#DCE3E9"/>
+<text x="731.5" y="165" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">3</text>
+<rect x="804" y="146" width="96" height="27" fill="#AE411D"/>
+<text x="852.5" y="165" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
+<rect x="611" y="184" width="241" height="27" fill="#DCE3E9"/>
+<text x="732.0" y="203" font-size="16" fill="#153045" font-weight="700" text-anchor="middle">5</text>
+<rect x="853" y="184" width="47" height="27" fill="#AE411D"/>
+<text x="877.0" y="203" font-size="16" fill="white" font-weight="700" text-anchor="middle">1</text>
+<rect x="611" y="222" width="47" height="27" fill="#007B72"/>
+<text x="635.0" y="241" font-size="16" fill="white" font-weight="700" text-anchor="middle">1</text>
+<rect x="659" y="222" width="241" height="27" fill="#AE411D"/>
+<text x="780.0" y="241" font-size="16" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="611" y="260" width="96" height="27" fill="#007B72"/>
+<text x="659.5" y="279" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
+<rect x="708" y="260" width="192" height="27" fill="#AE411D"/>
+<text x="804.5" y="279" font-size="16" fill="white" font-weight="700" text-anchor="middle">4</text>
+<rect x="611" y="298" width="192" height="27" fill="#007B72"/>
+<text x="707.5" y="317" font-size="16" fill="white" font-weight="700" text-anchor="middle">4</text>
+<rect x="804" y="298" width="96" height="27" fill="#AE411D"/>
+<text x="852.5" y="317" font-size="16" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="20" y="363" font-size="14" fill="#516777" font-weight="400" text-anchor="start">240 frames per trial. The two projections can have different triangulations.</text>
+</g></svg>
