@@ -1,0 +1,16 @@
+support,control,reader,n,delta_ppm,lo_ppm,hi_ppm,groups,group_lo,group_hi
+all,marginal,mode,500,17333,5333,30000,325,4598,31008
+all,shuffled,operations,500,34000,19333,50000,325,17928,51521
+all,typed,mode,500,14000,2667,26000,325,2045,26797
+all,typed,bundle,500,-22667,-34667,-12000,325,-35564,-11323
+all,typed,independent,500,-22667,-34667,-12000,325,-35564,-11323
+unseen,marginal,mode,111,0,-24024,21021,111,-24024,21021
+unseen,shuffled,operations,111,18018,-6006,45045,111,-6006,48048
+unseen,typed,mode,111,0,-24024,21021,111,-24024,21021
+unseen,typed,bundle,111,-12012,-33033,0,111,-36036,0
+unseen,typed,independent,111,-12012,-33033,0,111,-36036,0
+novel,marginal,mode,42,0,0,0,42,0,0
+novel,shuffled,operations,42,0,0,0,42,0,0
+novel,typed,mode,42,0,0,0,42,0,0
+novel,typed,bundle,42,0,0,0,42,0,0
+novel,typed,independent,42,0,0,0,42,0,0
