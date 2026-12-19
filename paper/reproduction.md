@@ -2007,3 +2007,6 @@ The [structural supplement](structural_diagnostics.md) distinguishes blind choic
 
 
 For the panel-level checks, use the [panel execution replay](../docs/panel-stars-results.md#verification-and-replay). Only the corrected v2 directory is used. Regenerate the analytical sketch with `python -B scripts/plot_one_stitch.py`. Both scripts that produce the new figures read no sample-level material.
+
+
+For the local feasibility analysis, run the [assignment bounds](../docs/panel-star-limits-results.md), then [type, donor and amount checks](../docs/panel-role-limits-results.md), followed by [type support at fixed addresses](../docs/panel-kind-errors-results.md#replay). The last comparison uses alternate predictions on the original geometric correspondence. It must not be combined with outcomes after independently solving the alternate plans.

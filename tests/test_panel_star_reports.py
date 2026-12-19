@@ -127,3 +127,40 @@ def test_structural_supplement_links():
         for link in re.findall(r"\]\(([^)]+)\)", (root / name).read_text("utf8")):
             if not link.startswith("https://"):
                 assert (root / link.split("#")[0]).is_file()
+
+
+def test_supported_type_vectors_and_panel_errors():
+    roles = {
+        (r["support"], r["seed"]): r
+        for r in read("panelrole_scores")
+        if r["subset"] == "directed" and r["reader"] == "original"
+    }
+    scored = read("panelkind_scores")
+    pairs = read("panelkind_pairs")
+    assert len(scored) == 9 and len(pairs) == 54
+    for r in scored:
+        t = roles[r["support"], r["seed"]]
+        assert r["stable"] == t["fixed_structure"]
+        assert r["wrong"] == r["stable"] - t["fixed_kind"]
+        assert r["wrong"] >= r["no_vector"] >= r["no_slot"]
+        assert r["no_vector"] == sum(
+            r[k] for k in ("changed_error", "missing_only", "same_only")
+        )
+        sub = [
+            z for z in pairs if (z["support"], z["seed"]) == (r["support"], r["seed"])
+        ]
+        assert len(sub) == 6
+        assert (
+            sum(z["exclusive"] for z in sub)
+            <= r["wrong"]
+            <= sum(z["wrong"] for z in sub)
+        )
+        for k in ("mode", "joint"):
+            assert r[k + "_loss"] <= t["fixed_kind"]
+            assert r[k + "_gain"] <= r["wrong"] - r["no_vector"]
+            assert all(z[k] <= z["recoverable"] <= z["wrong"] for z in sub)
+            assert sum(z[k] for z in sub) >= r[k + "_gain"]
+    assert (
+        sum(r["wrong"] - r["no_vector"] for r in scored if r["support"] == "unseen")
+        == 205
+    )
