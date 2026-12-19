@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 394" width="1160" height="394" role="img" aria-labelledby="title desc">
+<title id="title">Choosing a seam command under uncertain gathering</title>
+<desc id="desc">On fixed stitch matches, Declared gains equal and ease passes but loses gather passes against Median. Holding the predicted gather count fixed does not recover all gather locations.</desc>
+<rect width="1160" height="394" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="16" y="30" font-size="23" fill="#162c40" font-weight="700" text-anchor="start">A   Net change in passing seams</text>
+<text x="16" y="58" font-size="17" fill="#435e70" font-weight="400" text-anchor="start">Declared minus Median on 10,158 original matches</text>
+<text x="628" y="30" font-size="23" fill="#162c40" font-weight="700" text-anchor="start">B   Correctly located gathers</text>
+<text x="628" y="58" font-size="17" fill="#435e70" font-weight="400" text-anchor="start">1,262 reference gathers on the same matches</text>
+<rect x="602" y="12" width="1" height="346" fill="#dce6ed"/>
+<text x="198" y="104" font-size="17" fill="#435e70" font-weight="600" text-anchor="middle">Planned</text>
+<text x="349" y="104" font-size="17" fill="#435e70" font-weight="600" text-anchor="middle">Closed</text>
+<text x="500" y="104" font-size="17" fill="#435e70" font-weight="600" text-anchor="middle">Projected</text>
+<rect x="16" y="119" width="565" height="1" fill="#dce6ed"/>
+<rect x="628" y="119" width="516" height="1" fill="#dce6ed"/>
+<text x="16" y="158" font-size="18" fill="#162c40" font-weight="400" text-anchor="start">Equal</text>
+<rect x="197" y="136" width="2" height="32" fill="#a4b8c8"/>
+<rect x="198" y="143" width="35" height="18" fill="#00796e"/>
+<text x="239" y="158" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+74</text>
+<rect x="348" y="136" width="2" height="32" fill="#a4b8c8"/>
+<rect x="349" y="143" width="30" height="18" fill="#00796e"/>
+<text x="385" y="158" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+64</text>
+<rect x="499" y="136" width="2" height="32" fill="#a4b8c8"/>
+<rect x="500" y="143" width="28" height="18" fill="#00796e"/>
+<text x="534" y="158" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+60</text>
+<text x="16" y="213" font-size="18" fill="#162c40" font-weight="400" text-anchor="start">Ease</text>
+<rect x="197" y="191" width="2" height="32" fill="#a4b8c8"/>
+<rect x="198" y="198" width="33" height="18" fill="#00796e"/>
+<text x="237" y="213" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+71</text>
+<rect x="348" y="191" width="2" height="32" fill="#a4b8c8"/>
+<rect x="349" y="198" width="30" height="18" fill="#00796e"/>
+<text x="385" y="213" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+64</text>
+<rect x="499" y="191" width="2" height="32" fill="#a4b8c8"/>
+<rect x="500" y="198" width="33" height="18" fill="#00796e"/>
+<text x="539" y="213" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+71</text>
+<text x="16" y="268" font-size="18" fill="#162c40" font-weight="400" text-anchor="start">Gather</text>
+<rect x="197" y="246" width="2" height="32" fill="#a4b8c8"/>
+<rect x="173" y="253" width="25" height="18" fill="#ba491f"/>
+<text x="167" y="268" font-size="17" fill="#ba491f" font-weight="700" text-anchor="end">-53</text>
+<rect x="348" y="246" width="2" height="32" fill="#a4b8c8"/>
+<rect x="326" y="253" width="23" height="18" fill="#ba491f"/>
+<text x="320" y="268" font-size="17" fill="#ba491f" font-weight="700" text-anchor="end">-48</text>
+<rect x="499" y="246" width="2" height="32" fill="#a4b8c8"/>
+<rect x="476" y="253" width="24" height="18" fill="#ba491f"/>
+<text x="470" y="268" font-size="17" fill="#ba491f" font-weight="700" text-anchor="end">-51</text>
+<text x="16" y="323" font-size="18" fill="#162c40" font-weight="700" text-anchor="start">Total</text>
+<rect x="16" y="288" width="565" height="1" fill="#dce6ed"/>
+<rect x="197" y="301" width="2" height="32" fill="#a4b8c8"/>
+<rect x="198" y="308" width="43" height="18" fill="#00796e"/>
+<text x="247" y="323" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+92</text>
+<rect x="348" y="301" width="2" height="32" fill="#a4b8c8"/>
+<rect x="349" y="308" width="38" height="18" fill="#00796e"/>
+<text x="393" y="323" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+80</text>
+<rect x="499" y="301" width="2" height="32" fill="#a4b8c8"/>
+<rect x="500" y="308" width="38" height="18" fill="#00796e"/>
+<text x="544" y="323" font-size="17" fill="#00796e" font-weight="700" text-anchor="start">+80</text>
+<text x="628" y="104" font-size="17" fill="#435e70" font-weight="600" text-anchor="start">Decision</text>
+<text x="781" y="104" font-size="17" fill="#435e70" font-weight="600" text-anchor="start">Correct sites</text>
+<text x="1135" y="104" font-size="17" fill="#435e70" font-weight="600" text-anchor="end">Length passes</text>
+<text x="628" y="158" font-size="18" fill="#162c40" font-weight="400" text-anchor="start">Median</text>
+<rect x="728" y="143" width="212" height="18" fill="#eaf0f4"/>
+<rect x="728" y="143" width="168" height="18" fill="#315f82"/>
+<text x="1001" y="158" font-size="17" fill="#162c40" font-weight="600" text-anchor="end">1,000</text>
+<text x="1135" y="158" font-size="18" fill="#162c40" font-weight="600" text-anchor="end">8,988</text>
+<text x="628" y="213" font-size="18" fill="#162c40" font-weight="400" text-anchor="start">Fixed</text>
+<rect x="728" y="198" width="212" height="18" fill="#eaf0f4"/>
+<rect x="728" y="198" width="168" height="18" fill="#315f82"/>
+<text x="1001" y="213" font-size="17" fill="#162c40" font-weight="600" text-anchor="end">1,000</text>
+<text x="1135" y="213" font-size="18" fill="#162c40" font-weight="600" text-anchor="end">8,975</text>
+<text x="628" y="268" font-size="18" fill="#162c40" font-weight="400" text-anchor="start">Count</text>
+<rect x="728" y="253" width="212" height="18" fill="#eaf0f4"/>
+<rect x="728" y="253" width="161" height="18" fill="#315f82"/>
+<text x="1001" y="268" font-size="17" fill="#162c40" font-weight="600" text-anchor="end">960</text>
+<text x="1135" y="268" font-size="18" fill="#162c40" font-weight="600" text-anchor="end">9,012</text>
+<text x="628" y="323" font-size="18" fill="#162c40" font-weight="700" text-anchor="start">Declared</text>
+<rect x="728" y="308" width="212" height="18" fill="#eaf0f4"/>
+<rect x="728" y="308" width="102" height="18" fill="#315f82"/>
+<text x="1001" y="323" font-size="17" fill="#162c40" font-weight="600" text-anchor="end">605</text>
+<text x="1135" y="323" font-size="18" fill="#162c40" font-weight="600" text-anchor="end">9,080</text>
+<rect x="16" y="353" width="1128" height="1" fill="#dce6ed"/>
+<text x="16" y="380" font-size="16" fill="#435e70" font-weight="400" text-anchor="start">Positive values indicate more passes for Declared.</text>
+<text x="628" y="380" font-size="16" fill="#435e70" font-weight="400" text-anchor="start">Length passes include all seam types before closure.</text>
+</g></svg>
