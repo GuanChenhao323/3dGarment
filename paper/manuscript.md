@@ -115,6 +115,8 @@ We report mean panel intersection over union (IoU) and stitch F1 over all inputs
 
 We then fixed the emitted types and donors and [changed only the numerical estimates](../docs/contour-amount-results.md). Choosing the number that satisfied the most training intervals at the same directed address increased complete instruction recovery from 67 to 72 of 500. Weighting those intervals by the proximity of both generated arc lengths also gave 72. Neither recovered both complete instruction sets in any of the 41 conflicting pairs for which the model got both sets of types and donors right. These pairs share 29 designs.
 
+The extra numerical hits did not yield more verified garments. With the length-weighted estimates, compliance with the model's own requests rose from 156 to 193, while independent verification fell from 76 to 73 and joint success from 64 to 63. Conversely, with the numerical estimator held fixed, replacing the lookup roles with emitted roles gained four joint successes without a loss under each estimator. A [paired identity check](../reports/carc_overlap.csv) showed these were the same four images. Independent verification gained only one image under each estimator and cutting failures increased by ten with unweighted estimates and three with weighted estimates.
+
 ![Complete instruction sets and incompatible pairs under numerical substitutions](amount_hull.svg)
 
 *On each seam, the most permissive mixture of the four estimates can return any value between their extremes. Even choosing with the reference, this range admits both complete programs on only 17 of 41 pairs. This is a limit on interpolation before solving. An independent comparison with the training pool allows different numbers.*

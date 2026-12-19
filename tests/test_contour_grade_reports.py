@@ -56,3 +56,20 @@ def test_pair_counts():
             allowed = coverage[role, est + "1"]
             assert allowed[tag + "_pairs"] == r["both"]
             assert allowed[tag + "_designs"] == r["covered"]
+
+
+def test_shared_gains_are_the_same_designs():
+    rows = read("carc_overlap")
+    assert len(rows) == len({(r["metric"], r["sign"]) for r in rows}) == 10
+    effects = {(r["method"], r["control"], r["metric"]): r for r in read("carc_pairs")}
+    for r in rows:
+        for k in ("frequency", "contour", "original"):
+            suffix = "" if k == "original" else "_" + k
+            row = effects["emitted" + suffix, "procedure" + suffix, r["metric"]]
+            assert row["gain" if r["sign"] == 1 else "loss"] == r[k]
+        assert r["frequency"] + r["contour"] == r["common"] + r["union"]
+        assert r["keys"] <= r["common"] <= min(r["frequency"], r["contour"])
+        assert r["also_original"] <= min(r["common"], r["original"])
+        assert r["repeated"] <= r["common"]
+        if r["metric"] == "joint" and r["sign"] == 1:
+            assert r["common"] == r["also_original"] == r["union"] == 4
