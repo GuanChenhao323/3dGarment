@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 462" width="1120" height="462" role="img" aria-labelledby="title desc">
+<title id="title">Paired effects of changing the drawing or the role source</title>
+<desc id="desc">Each row compares 500 paired images using the same length estimator and directed solver. Points show differences in percentage points. Bars show 95 percent bootstrap intervals.</desc>
+<rect width="1120" height="462" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="22" y="33" fill="#153045" font-size="24" text-anchor="start" font-weight="700">How much changes when we switch the drawing or the role source?</text>
+<text x="22" y="61" fill="#516777" font-size="17" text-anchor="start" font-weight="400">Same 500 development images, length estimator and directed correction. Positive values favor the first method.</text>
+<text x="22" y="103" fill="#153045" font-size="18" text-anchor="start" font-weight="700">Comparison</text>
+<line x1="22" y1="127" x2="1098" y2="127" stroke="#DFE7EB" stroke-width="1"/>
+<text x="22" y="154" fill="#153045" font-size="18" text-anchor="start" font-weight="700">Full pipeline</text>
+<text x="22" y="175" fill="#516777" font-size="15" text-anchor="start" font-weight="400">Program model vs Geometry lookup</text>
+<line x1="22" y1="193" x2="1098" y2="193" stroke="#DFE7EB" stroke-width="1"/>
+<text x="22" y="220" fill="#153045" font-size="18" text-anchor="start" font-weight="700">Drawing source</text>
+<text x="22" y="241" fill="#516777" font-size="15" text-anchor="start" font-weight="400">Same lookup on both generators</text>
+<line x1="22" y1="259" x2="1098" y2="259" stroke="#DFE7EB" stroke-width="1"/>
+<text x="22" y="286" fill="#153045" font-size="18" text-anchor="start" font-weight="700">Role source on Program</text>
+<text x="22" y="307" fill="#516777" font-size="15" text-anchor="start" font-weight="400">Emitted vs lookup</text>
+<line x1="22" y1="325" x2="1098" y2="325" stroke="#DFE7EB" stroke-width="1"/>
+<text x="22" y="352" fill="#153045" font-size="18" text-anchor="start" font-weight="700">Role source on Geometry</text>
+<text x="22" y="373" fill="#516777" font-size="15" text-anchor="start" font-weight="400">Continued vs lookup, two adapters</text>
+<text x="362" y="103" fill="#007B72" font-size="18" text-anchor="start" font-weight="700">Joint success</text>
+<text x="646" y="103" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">Gain / loss</text>
+<line x1="362" y1="127" x2="362" y2="381" stroke="#DFE7EB" stroke-width="1"/>
+<text x="362" y="402" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">-4</text>
+<line x1="470" y1="127" x2="470" y2="381" stroke="#516777" stroke-width="1"/>
+<text x="470" y="402" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<line x1="578" y1="127" x2="578" y2="381" stroke="#DFE7EB" stroke-width="1"/>
+<text x="578" y="402" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">4</text>
+<line x1="405.2" y1="155" x2="502.4" y2="155" stroke="#007B72" stroke-width="3"/>
+<line x1="405.2" y1="150" x2="405.2" y2="160" stroke="#007B72" stroke-width="2"/>
+<line x1="502.4" y1="150" x2="502.4" y2="160" stroke="#007B72" stroke-width="2"/>
+<circle cx="453.8" cy="155" r="6" fill="#007B72" stroke="white" stroke-width="1"/>
+<text x="646" y="154" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">9 / 12</text>
+<text x="646" y="174" fill="#007B72" font-size="15" text-anchor="middle" font-weight="400">-0.6 pp</text>
+<line x1="383.6" y1="221" x2="480.8" y2="221" stroke="#007B72" stroke-width="3"/>
+<line x1="383.6" y1="216" x2="383.6" y2="226" stroke="#007B72" stroke-width="2"/>
+<line x1="480.8" y1="216" x2="480.8" y2="226" stroke="#007B72" stroke-width="2"/>
+<circle cx="432.2" cy="221" r="6" fill="#007B72" stroke="white" stroke-width="1"/>
+<text x="646" y="220" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">7 / 14</text>
+<text x="646" y="240" fill="#007B72" font-size="15" text-anchor="middle" font-weight="400">-1.4 pp</text>
+<line x1="475.4" y1="287" x2="513.2" y2="287" stroke="#007B72" stroke-width="3"/>
+<line x1="475.4" y1="282" x2="475.4" y2="292" stroke="#007B72" stroke-width="2"/>
+<line x1="513.2" y1="282" x2="513.2" y2="292" stroke="#007B72" stroke-width="2"/>
+<circle cx="491.6" cy="287" r="6" fill="#007B72" stroke="white" stroke-width="1"/>
+<text x="646" y="286" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">4 / 0</text>
+<text x="646" y="306" fill="#007B72" font-size="15" text-anchor="middle" font-weight="400">+0.8 pp</text>
+<line x1="464.6" y1="353" x2="513.2" y2="353" stroke="#007B72" stroke-width="3"/>
+<line x1="464.6" y1="348" x2="464.6" y2="358" stroke="#007B72" stroke-width="2"/>
+<line x1="513.2" y1="348" x2="513.2" y2="358" stroke="#007B72" stroke-width="2"/>
+<circle cx="486.2" cy="353" r="6" fill="#007B72" stroke="white" stroke-width="1"/>
+<text x="646" y="352" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">4 / 1</text>
+<text x="646" y="372" fill="#007B72" font-size="15" text-anchor="middle" font-weight="400">+0.6 pp</text>
+<text x="745" y="103" fill="#AE411D" font-size="18" text-anchor="start" font-weight="700">Independent verification</text>
+<text x="1029" y="103" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">Gain / loss</text>
+<line x1="745" y1="127" x2="745" y2="381" stroke="#DFE7EB" stroke-width="1"/>
+<text x="745" y="402" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">-4</text>
+<line x1="853" y1="127" x2="853" y2="381" stroke="#516777" stroke-width="1"/>
+<text x="853" y="402" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<line x1="961" y1="127" x2="961" y2="381" stroke="#DFE7EB" stroke-width="1"/>
+<text x="961" y="402" fill="#516777" font-size="15" text-anchor="middle" font-weight="400">4</text>
+<line x1="788.2" y1="155" x2="896.2" y2="155" stroke="#AE411D" stroke-width="3"/>
+<line x1="788.2" y1="150" x2="788.2" y2="160" stroke="#AE411D" stroke-width="2"/>
+<line x1="896.2" y1="150" x2="896.2" y2="160" stroke="#AE411D" stroke-width="2"/>
+<circle cx="842.2" cy="155" r="6" fill="#AE411D" stroke="white" stroke-width="1"/>
+<text x="1029" y="154" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">12 / 14</text>
+<text x="1029" y="174" fill="#AE411D" font-size="15" text-anchor="middle" font-weight="400">-0.4 pp</text>
+<line x1="782.8" y1="221" x2="890.8" y2="221" stroke="#AE411D" stroke-width="3"/>
+<line x1="782.8" y1="216" x2="782.8" y2="226" stroke="#AE411D" stroke-width="2"/>
+<line x1="890.8" y1="216" x2="890.8" y2="226" stroke="#AE411D" stroke-width="2"/>
+<circle cx="836.8" cy="221" r="6" fill="#AE411D" stroke="white" stroke-width="1"/>
+<text x="1029" y="220" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">11 / 14</text>
+<text x="1029" y="240" fill="#AE411D" font-size="15" text-anchor="middle" font-weight="400">-0.6 pp</text>
+<line x1="853.0" y1="287" x2="869.2" y2="287" stroke="#AE411D" stroke-width="3"/>
+<line x1="853.0" y1="282" x2="853.0" y2="292" stroke="#AE411D" stroke-width="2"/>
+<line x1="869.2" y1="282" x2="869.2" y2="292" stroke="#AE411D" stroke-width="2"/>
+<circle cx="858.4" cy="287" r="6" fill="#AE411D" stroke="white" stroke-width="1"/>
+<text x="1029" y="286" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">1 / 0</text>
+<text x="1029" y="306" fill="#AE411D" font-size="15" text-anchor="middle" font-weight="400">+0.2 pp</text>
+<line x1="836.8" y1="353" x2="869.2" y2="353" stroke="#AE411D" stroke-width="3"/>
+<line x1="836.8" y1="348" x2="836.8" y2="358" stroke="#AE411D" stroke-width="2"/>
+<line x1="869.2" y1="348" x2="869.2" y2="358" stroke="#AE411D" stroke-width="2"/>
+<circle cx="853.0" cy="353" r="6" fill="#AE411D" stroke="white" stroke-width="1"/>
+<text x="1029" y="352" fill="#153045" font-size="17" text-anchor="middle" font-weight="700">1 / 1</text>
+<text x="1029" y="372" fill="#AE411D" font-size="15" text-anchor="middle" font-weight="400">0.0 pp</text>
+<text x="22" y="443" fill="#516777" font-size="16" text-anchor="start" font-weight="400">Scale in percentage points with paired 95% bootstrap intervals. Gain / loss counts discordant images.</text>
+</g>
+</svg>
