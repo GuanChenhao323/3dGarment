@@ -1,0 +1,17 @@
+support,width,unit,n,mapped,possible,complete,eligible_complete,full_rule,incidence_possible,incidence_complete,incidence_verified,incidence_joint,isolated_complete,isolated_verified,isolated_joint,verified,eligible_verified,joint,exact_joint
+all,1,design,500,316,73,184,61,61,73,184,115,60,0,0,0,115,60,60,46
+all,1,plan,500,316,73,184,61,61,73,184,115,60,0,0,0,115,60,60,46
+all,4,design,500,375,76,207,65,65,76,199,121,62,131,60,43,124,63,63,47
+all,4,plan,2000,927,208,452,166,166,76,201,121,62,251,84,60,205,122,122,47
+unseen,1,design,111,37,4,10,4,4,4,10,7,4,0,0,0,7,4,4,1
+unseen,1,plan,111,37,4,10,4,4,4,10,7,4,0,0,0,7,4,4,1
+unseen,4,design,111,54,4,12,4,4,4,12,7,4,4,2,2,7,4,4,1
+unseen,4,plan,444,94,6,18,6,6,4,13,7,4,5,2,2,9,6,6,1
+novel,1,design,42,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,1,plan,42,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,4,design,42,14,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+novel,4,plan,168,18,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+opportunity,1,design,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+opportunity,1,plan,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+opportunity,4,design,59,59,3,15,2,2,3,15,6,2,0,0,0,6,2,2,1
+opportunity,4,plan,236,62,3,15,2,2,3,15,6,2,0,0,0,6,2,2,1
