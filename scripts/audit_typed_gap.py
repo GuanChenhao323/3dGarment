@@ -272,7 +272,9 @@ def run(root, paired, refs, first, published):
                 "novel": prev["novel"],
             }
         )
-    out = root / "typed_gap"
+    # Edge witnesses contain tuples, serialized as JSON arrays by seal.
+    rows = json.loads(compact(rows))
+    out = root / "typed_gap_v2"
     data = tables(rows, first)
     if not published:
         seal(out, stamp, rows, first, data)
