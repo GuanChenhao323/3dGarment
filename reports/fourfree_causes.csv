@@ -1,0 +1,17 @@
+support,baseline,n,incidence_gain,complete_gain,verified_gain,joint_gain,full_rule_gain,exact_joint_gain
+all,wrong,184,59,15,6,2,2,1
+all,incomplete,132,0,8,2,1,2,0
+all,complete,69,0,0,1,0,0,0
+all,verified,115,0,0,0,0,0,0
+unseen,wrong,74,17,2,0,0,0,0
+unseen,incomplete,27,0,0,0,0,0,0
+unseen,complete,3,0,0,0,0,0,0
+unseen,verified,7,0,0,0,0,0,0
+novel,wrong,36,8,1,0,0,0,0
+novel,incomplete,6,0,0,0,0,0,0
+novel,complete,0,0,0,0,0,0,0
+novel,verified,0,0,0,0,0,0,0
+opportunity,wrong,59,59,15,6,2,2,1
+opportunity,incomplete,0,0,0,0,0,0,0
+opportunity,complete,0,0,0,0,0,0,0
+opportunity,verified,0,0,0,0,0,0,0
