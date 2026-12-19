@@ -1,0 +1,13 @@
+support,subset,method,n,covered,clean,endpoints,pairs,cases,labels,hits
+held,all,real,2000,1185,1178,9421,153,7751,7727,7727
+held,all,rotate,2000,1185,62,9421,153,7751,4108,1553
+held,all,within,2000,1185,230,9421,153,7751,7727,2988
+held,changing,real,2000,984,979,6478,153,4908,4892,4892
+held,changing,rotate,2000,984,15,6478,153,4908,2615,60
+held,changing,within,2000,984,29,6478,153,4908,4892,153
+unseen,all,real,705,588,583,4916,149,3967,3945,3945
+unseen,all,rotate,705,588,25,4916,149,3967,2107,809
+unseen,all,within,705,588,81,4916,149,3967,3945,1518
+unseen,changing,real,705,519,515,3393,148,2523,2508,2508
+unseen,changing,rotate,705,519,7,3393,148,2523,1335,37
+unseen,changing,within,705,519,12,3393,148,2523,2508,81
