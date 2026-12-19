@@ -1,0 +1,13 @@
+method,control,n,crossed,metric,avg_ppm,lo_ppm,hi_ppm
+graph,shape,500,500,geometry,2000,-7000,11000
+graph,shape,500,500,assignment,112000,-61000,289000
+graph,shape,500,500,total,114000,-58000,290000
+graph,shape,500,500,interaction,-4000,-10000,0
+graph,free,500,500,geometry,9000,-15000,33000
+graph,free,500,500,assignment,-61000,-276000,145000
+graph,free,500,500,total,-52000,-268000,158000
+graph,free,500,500,interaction,-2000,-18000,14000
+shape,free,500,500,geometry,10000,-14000,32000
+shape,free,500,500,assignment,-176000,-420000,57000
+shape,free,500,500,total,-166000,-414000,66000
+shape,free,500,500,interaction,-8000,-22000,4000

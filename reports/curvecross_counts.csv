@@ -1,0 +1,4 @@
+method,control,n,crossed,same,both_complete,new_cut,fixed_cut,geometry2,assignment2,total2,interaction2,s00,s10,s01,s11,gain0,loss0,gain1,loss1
+graph,shape,500,500,336,183,9,6,2,112,114,-4,8879,8881,8936,8936,5,3,3,3
+graph,free,500,500,307,179,20,15,9,-61,-52,-2,8962,8967,8932,8936,16,11,13,9
+shape,free,500,500,293,177,18,16,10,-176,-166,-8,8962,8969,8876,8879,18,11,14,11

@@ -1,0 +1,7 @@
+method,control,n,crossed,direction,complete,verified,joint,uncrossed,match_change,both_same,both_changed,cut_change
+graph,shape,500,500,gain,8,3,2,0,3,0,0,0
+graph,shape,500,500,loss,4,3,1,0,2,1,0,1
+graph,free,500,500,gain,12,4,2,0,4,0,0,0
+graph,free,500,500,loss,5,2,1,0,2,0,0,0
+shape,free,500,500,gain,10,5,2,0,4,1,0,1
+shape,free,500,500,loss,7,3,2,0,3,0,0,0
