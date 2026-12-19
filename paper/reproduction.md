@@ -1999,3 +1999,8 @@ Use the [four-plan reconstruction](../docs/four-free-plans-results.md#reproducti
 ## Matched joint learning and shared numerical variation
 
 Follow the [typed capacity and continuous parameter replay](../docs/typed-capacity-results.md#replay). This requires the original three matched fits, their generated proposals, projected features and the 10,000 paired training programs. The figure in §5.5 can be regenerated from the released aggregate tables without those inputs.
+
+
+## Structural selection and execution on predicted patterns
+
+The [structural supplement](structural_diagnostics.md) distinguishes blind choices, reference-assisted searches and re-evaluation of existing solutions. After the matched Typed fits, follow the [native drawing study](../docs/native-forest-results.md), then the [interval study](../docs/interval-drawings-results.md#reproduction) for the geometry comparison. The [candidate search](../docs/port-reach-results.md) and [operation distance audit](../docs/operation-distance-results.md) examine the same 42 novel graphs before coordinates are generated. The [matched-context test](../docs/matched-edits-results.md) reuses the three original seeds. The [margin experiment](../docs/switch-margin-results.md#replay) is a separate training comparison at seed 1212. It changes the training objective and does not supply drawings for the native comparison.

@@ -39,3 +39,17 @@ def test_descending_serialization_preserves_incident_panels_and_endpoint_order()
     assert not assess_panels(keys, generated, target, after, keys, set(), set(), 0)[
         "stable"
     ]
+
+
+def test_end_counts_reject_extra_or_missing_and_handle_self_loops():
+    from check_panel_stars import complete
+
+    edges = [(("B", 0), ("A", 1)), (("A", 0), ("A", 2))]
+    target = {pair(*e) for e in edges}
+    stitches = [(*e, 0) for e in edges]
+    links = [{"source": "gt_match", "gt": e} for e in edges]
+    assert complete(target, stitches, links) == {"A", "B"}
+    assert complete(target, stitches[:1], links[:1]) == {"B"}
+    assert complete(
+        target, stitches + [(("C", 0), ("B", 2), 1)], links + [{"source": "unmatched"}]
+    ) == {"A"}
