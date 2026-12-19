@@ -1,0 +1,12 @@
+test,arm,control,metric,up,down,delta_ppm,lo,hi,groups,group_lo,group_hi
+generated,typed,original,incidence,46,30,32000,-2000,66000,325,-2037,66528
+generated,typed,original,named,10,11,-2000,-20000,16000,325,-19355,15119
+generated,typed,marginal,incidence,17,22,-10000,-34000,14000,325,-35448,14056
+generated,typed,marginal,named,6,4,4000,-8000,16000,325,-8130,16736
+generated,typed,shuffled,incidence,16,18,-4000,-28000,18000,325,-29412,20834
+generated,typed,shuffled,named,12,3,18000,4000,34000,325,1976,36232
+fixed,intact,original,full_rule,0,2,-4000,-10000,0,325,-10676,0
+fixed,intact,mode,full_rule,6,2,8000,-2000,20000,325,-2128,19314
+fixed,intact,cells_rotated,full_rule,1,0,2000,0,6000,325,0,6425
+fixed,intact,regions_rotated,full_rule,9,2,14000,2000,28000,325,2155,26846
+fixed,intact,both_rotated,full_rule,9,2,14000,2000,28000,325,4016,26515
