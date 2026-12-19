@@ -1,0 +1,8 @@
+arm,method,n,generation_rejected,no_match,solver_failed,full_rule,t2,verified,joint,t1_fail,repair,harm,iou_ppm,f1_ppm
+geometry,equal,500,26,10,0,34,102,65,34,49,408,160,678495,626414
+geometry,procedure,500,26,10,0,70,109,76,63,28,259,68,680168,626655
+geometry,root,500,26,10,0,71,104,75,66,37,327,189,679646,624897
+program,equal,500,32,11,0,32,96,59,32,50,347,143,670257,612879
+program,procedure,500,32,11,0,64,104,73,58,30,296,59,671923,609740
+program,emitted,500,32,11,0,67,108,76,64,38,332,140,671157,610480
+program,root,500,32,11,0,67,100,69,62,38,302,171,671448,608508
