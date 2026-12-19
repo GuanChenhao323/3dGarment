@@ -1,0 +1,5 @@
+reason,predicted,expected,n,affected,seams
+type,seam_equal,gather,14,5,16
+type,gather,ease,14,2,7
+side,gather,gather,14,1,4
+amount,gather,gather,14,9,49
