@@ -80,3 +80,37 @@ def test_pruned_solver_against_direct_enumeration():
         out = d.offsets[:-1] + result["picks"]
         assert np.isclose(z[out].sum(), max(z[t].sum() for t in feasible))
         assert result["fine"] <= result["bound"] + 1e-5
+
+
+def test_paired_reports():
+    from tests.test_plan_evidence_tables import read
+
+    counts = {(r["support"], r["method"]): r for r in read("panel_blocks")}
+    frozen = {(r["support"], r["method"]): r for r in read("masked_plans")}
+    effects = read("panel_blocks_effects")
+    assert len(counts) == 18 and len(effects) == 90
+    for key, r in counts.items():
+        assert r["n"] == r["valid"] + r["rejected"]
+        assert (
+            r["valid"]
+            >= r["incidence"]
+            >= r["oriented"]
+            >= r["kind"]
+            >= r["donor"]
+            >= r["full"]
+            >= 0
+        )
+        if key in frozen:
+            assert all(
+                v == frozen[key][k]
+                for k, v in r.items()
+                if k not in ("structure_changed", "operation_only")
+            )
+    for r in effects:
+        tag, k = r["support"], r["stage"]
+        delta = counts[tag, "block"][k] - counts[tag, r["control"]][k]
+        assert delta == r["gain"] - r["loss"]
+        assert round(1e6 * delta / r["n"]) == r["delta_ppm"]
+    for r in read("panel_blocks_changes"):
+        assert r["different_structure"] + r["different_commands_only"] <= r["n"]
+        assert r["different_scores"] <= r["n"]
