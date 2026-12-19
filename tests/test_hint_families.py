@@ -19,15 +19,15 @@ def test_each_partition_and_non_nested():
         3,
     )
     assert a == {
-        "pass_both": 2,
+        "pass_both": 1,
         "both_block": 1,
         "unknown": 1,
         "already_missing": 1,
         "link_blocks": 1,
         "panel_blocks": 1,
-        "conflict": 1,
-        "release_panels": 2,
-        "release_links": 2,
+        "conflict": 2,
+        "release_panels": 3,
+        "release_links": 3,
         "panel_only": 4,
         "link_only": 4,
     }
