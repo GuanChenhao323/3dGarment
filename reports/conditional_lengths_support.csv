@@ -1,0 +1,5 @@
+drawing,reader,n,directed,named,eligible,informative,conditional_changed,shuffle_changed,opportunities,selected_changed,previous,current,unchanged_miss,changed_miss,new_full,lost_full,any_stitch
+geometry,lookup,500,2877,2763,2278,2212,573,482,0,0,0,0,0,0,0,0,0
+geometry,model,500,2877,2483,1924,1852,546,509,13,3,0,0,10,3,0,0,0
+program,lookup,500,2962,2843,2345,2248,548,489,0,0,0,0,0,0,0,0,0
+program,model,500,2897,2506,1950,1867,560,534,10,3,1,1,7,2,0,0,1
