@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 412" width="976" height="412" role="img" aria-labelledby="title">
+<title id="title">Reference-assisted coverage under numerical restrictions for unfamiliar and all designs</title>
+<rect width="976" height="412" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="18" y="29" fill="#153045" font-size="21" font-weight="700">How many complete programs can the vocabulary express?</text>
+<text x="18" y="54" fill="#516777" font-size="15" font-weight="400">The reference selects panel assignments and commands. Counts measure capacity before drawing coordinates.</text>
+<text x="18" y="97" fill="#153045" font-size="16" font-weight="700">Allowed amounts</text>
+<text x="18" y="133" fill="#153045" font-size="15" font-weight="400">One median vector</text>
+<text x="18" y="165" fill="#153045" font-size="15" font-weight="400">Up to 8 training choices*</text>
+<text x="18" y="197" fill="#153045" font-size="15" font-weight="400">All training vectors*</text>
+<rect x="18" y="212" width="932" height="1" fill="#D6E1E8"/>
+<text x="18" y="241" fill="#153045" font-size="15" font-weight="400">One scale, 3 bits</text>
+<text x="18" y="273" fill="#153045" font-size="15" font-weight="400">One scale, 5 bits</text>
+<text x="18" y="305" fill="#153045" font-size="15" font-weight="400">One continuous scale</text>
+<rect x="18" y="320" width="932" height="1" fill="#D6E1E8"/>
+<text x="18" y="349" fill="#153045" font-size="15" font-weight="400">Independent ranges</text>
+<text x="256" y="86" fill="#153045" font-size="16" font-weight="700">New graphs / 42</text>
+<text x="256" y="105" fill="#516777" font-size="14" font-weight="400">Sewn edges only</text>
+<rect x="256" y="121" width="171" height="13" fill="#EDF2F5"/>
+<rect x="256" y="121" width="12.21" height="13" fill="#AE411D"/>
+<text x="435" y="133" fill="#AE411D" font-size="15" font-weight="700">3</text>
+<rect x="256" y="153" width="171" height="13" fill="#EDF2F5"/>
+<rect x="256" y="153" width="24.43" height="13" fill="#246298"/>
+<text x="435" y="165" fill="#246298" font-size="15" font-weight="700">6</text>
+<rect x="256" y="185" width="171" height="13" fill="#EDF2F5"/>
+<rect x="256" y="185" width="122.14" height="13" fill="#246298"/>
+<text x="435" y="197" fill="#246298" font-size="15" font-weight="700">30</text>
+<rect x="256" y="229" width="171" height="13" fill="#EDF2F5"/>
+<rect x="256" y="229" width="24.43" height="13" fill="#007B72"/>
+<text x="435" y="241" fill="#007B72" font-size="15" font-weight="700">6</text>
+<rect x="256" y="261" width="171" height="13" fill="#EDF2F5"/>
+<rect x="256" y="261" width="114.0" height="13" fill="#007B72"/>
+<text x="435" y="273" fill="#007B72" font-size="15" font-weight="700">28</text>
+<rect x="256" y="293" width="171" height="13" fill="#EDF2F5"/>
+<rect x="256" y="293" width="138.43" height="13" fill="#007B72"/>
+<text x="435" y="305" fill="#007B72" font-size="15" font-weight="700">34</text>
+<rect x="256" y="337" width="171" height="13" fill="#EDF2F5"/>
+<rect x="256" y="337" width="138.43" height="13" fill="#516777"/>
+<text x="435" y="349" fill="#516777" font-size="15" font-weight="700">34</text>
+<text x="496" y="86" fill="#153045" font-size="16" font-weight="700">New graphs / 42</text>
+<text x="496" y="105" fill="#516777" font-size="14" font-weight="400">Full boundary</text>
+<rect x="496" y="121" width="171" height="13" fill="#EDF2F5"/>
+<rect x="496" y="121" width="12.21" height="13" fill="#AE411D"/>
+<text x="675" y="133" fill="#AE411D" font-size="15" font-weight="700">3</text>
+<rect x="496" y="153" width="171" height="13" fill="#EDF2F5"/>
+<rect x="496" y="153" width="16.29" height="13" fill="#246298"/>
+<text x="675" y="165" fill="#246298" font-size="15" font-weight="700">4</text>
+<rect x="496" y="185" width="171" height="13" fill="#EDF2F5"/>
+<rect x="496" y="185" width="118.07" height="13" fill="#246298"/>
+<text x="675" y="197" fill="#246298" font-size="15" font-weight="700">29</text>
+<rect x="496" y="229" width="171" height="13" fill="#EDF2F5"/>
+<rect x="496" y="229" width="16.29" height="13" fill="#007B72"/>
+<text x="675" y="241" fill="#007B72" font-size="15" font-weight="700">4</text>
+<rect x="496" y="261" width="171" height="13" fill="#EDF2F5"/>
+<rect x="496" y="261" width="105.86" height="13" fill="#007B72"/>
+<text x="675" y="273" fill="#007B72" font-size="15" font-weight="700">26</text>
+<rect x="496" y="293" width="171" height="13" fill="#EDF2F5"/>
+<rect x="496" y="293" width="134.36" height="13" fill="#007B72"/>
+<text x="675" y="305" fill="#007B72" font-size="15" font-weight="700">33</text>
+<rect x="496" y="337" width="171" height="13" fill="#EDF2F5"/>
+<rect x="496" y="337" width="134.36" height="13" fill="#516777"/>
+<text x="675" y="349" fill="#516777" font-size="15" font-weight="700">33</text>
+<text x="736" y="86" fill="#153045" font-size="16" font-weight="700">All designs / 500</text>
+<text x="736" y="105" fill="#516777" font-size="14" font-weight="400">Full boundary</text>
+<rect x="736" y="121" width="171" height="13" fill="#EDF2F5"/>
+<rect x="736" y="121" width="59.17" height="13" fill="#AE411D"/>
+<text x="915" y="133" fill="#AE411D" font-size="15" font-weight="700">173</text>
+<rect x="736" y="153" width="171" height="13" fill="#EDF2F5"/>
+<rect x="736" y="153" width="89.6" height="13" fill="#246298"/>
+<text x="915" y="165" fill="#246298" font-size="15" font-weight="700">262</text>
+<rect x="736" y="185" width="171" height="13" fill="#EDF2F5"/>
+<rect x="736" y="185" width="150.82" height="13" fill="#246298"/>
+<text x="915" y="197" fill="#246298" font-size="15" font-weight="700">441</text>
+<rect x="736" y="229" width="171" height="13" fill="#EDF2F5"/>
+<rect x="736" y="229" width="88.24" height="13" fill="#007B72"/>
+<text x="915" y="241" fill="#007B72" font-size="15" font-weight="700">258</text>
+<rect x="736" y="261" width="171" height="13" fill="#EDF2F5"/>
+<rect x="736" y="261" width="148.77" height="13" fill="#007B72"/>
+<text x="915" y="273" fill="#007B72" font-size="15" font-weight="700">435</text>
+<rect x="736" y="293" width="171" height="13" fill="#EDF2F5"/>
+<rect x="736" y="293" width="161.77" height="13" fill="#007B72"/>
+<text x="915" y="305" fill="#007B72" font-size="15" font-weight="700">473</text>
+<rect x="736" y="337" width="171" height="13" fill="#EDF2F5"/>
+<rect x="736" y="337" width="161.77" height="13" fill="#516777"/>
+<text x="915" y="349" fill="#516777" font-size="15" font-weight="700">473</text>
+<text x="18" y="393" fill="#516777" font-size="14" font-weight="400">* Includes the median. The eight-choice menu uses training coverage. Bit counts refer only to the scale within a class.</text>
+</g></svg>
