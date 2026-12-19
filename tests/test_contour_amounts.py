@@ -40,3 +40,27 @@ def test_brute_force(kind):
             return min(t, key=score)
 
         assert pool.choose(140, 120) == (best(np.ones(n)), best(w))
+
+
+def test_preserve_donor_order_and_match_by_name():
+    from types import SimpleNamespace
+
+    from fit_stitch_address_table import addresses
+    from project_contour_amounts import choose
+
+    a, b = ["p", 0], ["q", 1]
+    obj = {
+        "stitches": [[a, b, 0], [["p", 1], ["q", 0], 1]],
+        "panels": [{"name": p, "edges": [1, 2]} for p in ("p", "q")],
+    }
+    bank = Bank([(next(addresses(obj)), "gather", 1, 1.2, 120, 100)])
+    pattern = SimpleNamespace(
+        edge=lambda endpoint: SimpleNamespace(
+            length=lambda: 100 if endpoint[0] == "p" else 120
+        )
+    )
+    ops = [["seam_equal", ["q", 0], ["p", 1]], ["gather", b, a, 1.6]]
+    x, used = choose(pattern, obj, ops, bank)
+    assert used == [1, 0, 0, 0]
+    assert x["contour"] == x["frequency"] == [ops[0], ["gather", b, a, 1.2]]
+    assert ops[1][-1] == 1.6
