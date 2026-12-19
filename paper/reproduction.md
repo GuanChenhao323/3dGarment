@@ -2004,3 +2004,6 @@ Follow the [typed capacity and continuous parameter replay](../docs/typed-capaci
 ## Structural selection and execution on predicted patterns
 
 The [structural supplement](structural_diagnostics.md) distinguishes blind choices, reference-assisted searches and re-evaluation of existing solutions. After the matched Typed fits, follow the [native drawing study](../docs/native-forest-results.md), then the [interval study](../docs/interval-drawings-results.md#reproduction) for the geometry comparison. The [candidate search](../docs/port-reach-results.md) and [operation distance audit](../docs/operation-distance-results.md) examine the same 42 novel graphs before coordinates are generated. The [matched-context test](../docs/matched-edits-results.md) reuses the three original seeds. The [margin experiment](../docs/switch-margin-results.md#replay) is a separate training comparison at seed 1212. It changes the training objective and does not supply drawings for the native comparison.
+
+
+For the panel-level checks, use the [panel execution replay](../docs/panel-stars-results.md#verification-and-replay). Only the corrected v2 directory is used. Regenerate the analytical sketch with `python -B scripts/plot_one_stitch.py`. Both scripts that produce the new figures read no sample-level material.

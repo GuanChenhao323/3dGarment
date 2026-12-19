@@ -182,6 +182,10 @@ To separate missing structure from incorrect instructions, we gave the reference
 
 We then tested whether an improvement in ordered programs leads to better drawings. An [image-conditioned reader](../docs/interval-neighborhood-results.md) chose the operation and amount with the most support among training intervals. It recovered 120 complete ordered programs per 500 inputs on average, compared with 112.33 for the original reader. Only 19 of the 37 newly correct programs across the three runs [passed joint verification](../docs/interval-drawings-results.md). Cutting failures increased by 13 and mean panel IoU and stitch F1 both fell. We kept the original reader.
 
+**Do individual panels benefit?** We [checked every incident stitch](../docs/panel-stars-results.md) on panels with at least one ease or gather. Among the 111 unfamiliar designs, 104 had such panels. Across the three runs, 663 of 3,852 panel evaluations had every join and no extra join at the initial geometric assignment. Of these, 521 kept the same endpoints after projection, 89 also recovered every instruction, and 55 passed both length and cutting checks. The training mode passed 63. The paired difference in the per-design fraction was −0.31 percentage points (95% image interval −1.36 to +0.43). A local pass did not require the remaining panels to match.
+
+![Progressive checks on target panels with ease or gathering](panel_stars.svg)
+
 ### 5.7 Editing and delivery
 
 We [read back the exported sewing lines and separately measured the triangulated rest boundary](../docs/paired8-transfer-results.md) at a nominal 25 mm resolution. All 76 verified designs in each of Program with Emitted and Geometry with Procedure retained the independent requirements on both branches. One Geometry with Procedure design lost compliance with its own instruction. Retained joint counts were 64 and 62 respectively. The rest mesh is generated directly from the analytic drawing.
