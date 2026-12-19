@@ -122,3 +122,61 @@ def test_final_values_and_cohorts():
                 )
                 assert int(r["eligible"]) + int(r["missing"]) <= n
                 assert int(r["largest"]) <= int(r["eligible"])
+
+
+def test_source_control_counts_by_saved_cohort():
+    from discordant_references import tables
+    from plot_contour_audit import read
+
+    def position(end):
+        return {"f40": "neither", "final": end}
+
+    good = {"converged": 1, "f239_remote": 0}
+    cases = [
+        {
+            "previous": False,
+            "state": good,
+            "generated": position("whole"),
+            "source": position("partial"),
+        },
+        {
+            "previous": False,
+            "state": None,
+            "generated": position("whole"),
+            "source": None,
+        },
+        {
+            "previous": True,
+            "state": good,
+            "generated": position("neither"),
+            "source": position("neither"),
+        },
+    ]
+    records = tables(cases)["discordant_references.csv"]
+    assert (
+        records[1]["n"] == 3
+        and records[1]["completed"] == 2
+        and records[1]["source_partial"] == 1
+    )
+    assert records[1]["shared_whole"] == 0 and records[1]["same"] == 1
+    assert records[0]["same"] == 2
+    scores = {(r["cohort"], r["stage"]): r for r in read("discordant_references")}
+    assert len(scores) == 6
+    for r in read("assembly_height"):
+        if r["stage"] == "start":
+            continue
+        p = scores[r["cohort"], r["stage"]]
+        assert r["whole"] == p["generated_whole"]
+        assert int(p["source_whole"]) + int(p["source_partial"]) + int(
+            p["source_neither"]
+        ) == int(p["completed"])
+        assert int(p["shared_whole"]) <= min(
+            int(p["source_whole"]), int(p["generated_whole"])
+        )
+    for stage in ("f40", "final"):
+        for k in scores["all", stage]:
+            if k in ("cohort", "stage"):
+                continue
+            assert int(scores["all", stage][k]) == sum(
+                int(scores[cohort, stage][k]) for cohort in ("previous", "additional")
+            )

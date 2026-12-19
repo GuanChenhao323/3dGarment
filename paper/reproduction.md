@@ -2010,3 +2010,8 @@ For the panel-level checks, use the [panel execution replay](../docs/panel-stars
 
 
 For the local feasibility analysis, run the [assignment bounds](../docs/panel-star-limits-results.md), then [type, donor and amount checks](../docs/panel-role-limits-results.md), followed by [type support at fixed addresses](../docs/panel-kind-errors-results.md#replay). The last comparison uses alternate predictions on the original geometric correspondence. It must not be combined with outcomes after independently solving the alternate plans.
+
+
+## Context ablations and transfer to assembly
+
+The [panel-block ablation](../docs/panel-blocks-results.md#reproduction) uses the [masked planner](../docs/masked-plans-results.md#reproduction) and the projected image archives. It requires no 8B outputs. The [discordant XPBD comparison](../docs/discordant-assembly-results.md#reproduction) instead reads the 8B Program outputs, paired analytic verification, conversions and the earlier selected assembly. It compares the two numerical projections on a common generated pattern, then introduces source geometry only in a separate diagnostic. Regenerate the aggregate chart with `python -B scripts/plot_discordant_assembly.py`.

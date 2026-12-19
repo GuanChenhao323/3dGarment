@@ -1,0 +1,7 @@
+cohort,stage,n,completed,converged_final,clear_final,converged_clear_final,generated_whole,source_whole,source_partial,source_neither,shared_whole,same
+all,f40,7,7,1,1,0,0,0,0,7,0,7
+all,final,7,7,1,1,0,4,4,0,3,4,7
+additional,f40,6,6,0,1,0,0,0,0,6,0,6
+additional,final,6,6,0,1,0,4,4,0,2,4,6
+previous,f40,1,1,1,0,0,0,0,0,1,0,1
+previous,final,1,1,1,0,0,0,0,0,1,0,1
