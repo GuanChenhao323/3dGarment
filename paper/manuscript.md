@@ -178,6 +178,8 @@ Could the geometric evaluator be rejecting usable drawings because it chooses a 
 
 ![Assignment limits on held-out contour signatures](native_matching.svg)
 
+The generator often omitted panels. We therefore [adjusted structural scores](../docs/structural-frequency-results.md) using the training frequencies of panel degrees and pair multiplicities before exact cover. Across three Typed fits on the same 500 development images, the signed panel deficit fell from 356 to zero, while the sum of absolute errors rose from 780 to 810. Correct graphs increased on 29 predictions and decreased on 50. On the 42 unseen multigraphs, even choosing the best of four prior adjustments (including the unmodified scores) per image with reference access would recover only 0, 2 and 1 additional graphs in the respective fits. We retained the original decoder.
+
 ### 5.7 Editing and delivery
 
 We [read back the exported sewing lines and separately measured the triangulated rest boundary](../docs/paired8-transfer-results.md) at a nominal 25 mm resolution. All 76 verified designs in each of Program with Emitted and Geometry with Procedure retained the independent requirements on both branches. One Geometry with Procedure design lost compliance with its own instruction. Retained joint counts were 64 and 62 respectively. The rest mesh is generated directly from the analytic drawing.

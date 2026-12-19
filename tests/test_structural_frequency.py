@@ -103,3 +103,68 @@ def test_structural_report_recovery():
             for s in (1212, 1214, 1215)
         )
         assert r["delta_ppm"] == round(1e6 * net / (3 * r["n"]))
+
+
+def test_frequency_choices_reconstruct_paired_transitions():
+    from tests.test_plan_evidence_tables import read
+
+    def group(row):
+        return row["support"], row["arm"], row["seed"]
+
+    scores = {(group(r), r["method"]): r for r in read("frequency_scores")}
+    pairs = {group(r): r for r in read("frequency_pairs") if r["method"] == "count"}
+    changes = read("freqaudit_changes")
+    ceilings = {group(r): r for r in read("freqaudit_ceiling")}
+    assert len(changes) == 90 and len(ceilings) == 18
+    assert ceilings.keys() == pairs.keys()
+    for key, r in ceilings.items():
+        a, b = scores[key, "base"], scores[key, "count"]
+        rows = {x["cause"]: x for x in changes if group(x) == key}
+        assert set(rows) == {
+            "panels",
+            "partners",
+            "multiplicity",
+            "detail",
+            "unchanged",
+        }
+
+        def total(k, rows=rows):
+            return sum(x[k] for x in rows.values())
+
+        assert total("cases") == r["n"] == a["n"]
+        assert rows["unchanged"]["cases"] == r["n"] - b["changed"]
+        for k in ("panel_abs", "panel_signed", "stitch_abs", "stitch_signed"):
+            assert total(k) == b[k] - a[k]
+        for k in (
+            "panels",
+            "stitches",
+            "both",
+            "incidence",
+            "oriented",
+            "exact",
+            "named",
+        ):
+            assert r[k + "_base"] == a[k]
+            best = r[k + "_best"]
+            assert (
+                max(scores[key, m][k] for m in ("base", "count", "detail", "fine"))
+                <= best
+                <= r["n"]
+            )
+            assert total(k + "_gain") - total(k + "_loss") == b[k] - a[k]
+            assert a[k] + total(k + "_gain") <= best
+            if k not in ("panels", "stitches"):
+                assert total(k + "_gain") == pairs[key][k + "_up"]
+                assert total(k + "_loss") == pairs[key][k + "_down"]
+        assert (
+            r["exact_best"]
+            <= r["oriented_best"]
+            <= r["incidence_best"]
+            <= r["both_best"]
+        )
+        assert (
+            0
+            <= r["both_added"]
+            <= r["kept_named"]
+            <= r["incidence_best"] - a["incidence"]
+        )
