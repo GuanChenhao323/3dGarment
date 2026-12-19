@@ -1994,3 +1994,8 @@ The [material choice runs](../docs/material-choice-results.md#reproduction) fit 
 ## Alternative sewing graphs and program recovery
 
 Use the [four-plan reconstruction](../docs/four-free-plans-results.md#reproduction) to check the reference ceiling and the five fixed selectors. These are 500 designs with four proposals each, separate from the reserved set. The [program relabeling procedure](../docs/program-relabeling-results.md#reproduction-and-ties) verifies the minimum number of instruction edits under relaxed correspondence. It requires the earlier Joint ease archives. The verifier permits different optimal panel assignments and checks the archived witness costs. No input images, per-design assignments or generated patterns are distributed.
+
+
+## Matched joint learning and shared numerical variation
+
+Follow the [typed capacity and continuous parameter replay](../docs/typed-capacity-results.md#replay). This requires the original three matched fits, their generated proposals, projected features and the 10,000 paired training programs. The figure in §5.5 can be regenerated from the released aggregate tables without those inputs.

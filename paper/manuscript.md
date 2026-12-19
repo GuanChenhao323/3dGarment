@@ -156,7 +156,17 @@ The distinction matters for the [Free generator with learned ease](../docs/joint
 
 Changing the plan can also affect correspondence. Using [four proposals per design](../docs/four-free-plans-results.md) with Separate, reference selection raises multigraph coverage from 316 to 375, verification from 115 to 124 and joint success from 60 to 63. Each maximum permits a different selection. Requiring the full panel multigraph alongside joint success lowers 63 to 62. Matching every stitch can leave isolated panels unaccounted for. On the 42 novel multigraphs, 14 lists contain a correct graph, one yields a complete stitch match, and none verifies. These are diagnostic ceilings for this candidate set and reader.
 
-### 5.5 Editing and delivery
+### 5.5 One material parameter for multiple sewing lines
+
+A [matched training study](../docs/typed-capacity-results.md) splits each structural option for a panel pair into vectors of sewing operations. All models pool the refined classes when choosing the graph. Typed learns the correct vector from the image. Marginal learns only the pooled structural class and uses the most frequent vector for each selected option. Shuffled learns a vector permuted within its structural option. These models can recombine training options but cannot create an arbitrary new local mask. Across three initializations on the same 500 images, Typed increased the fraction permitting full program recovery by 1.73 percentage points relative to Marginal (95% contour bootstrap interval +0.46 to +3.10). On 111 unseen contours the mean difference was zero. These comparisons concern the necessary condition in §5.4.
+
+The numerical vocabulary limits this model. For a fixed panel pair, structural option and directed role vector, we found 331 training groups with several varying parameters. In all 7,266 training occurrences the varying slots within each occurrence carried identical log amounts. This equality held in all 387 corresponding development occurrences across 152 garments. We therefore let one scalar govern these slots. Holding the generated graph fixed, we allowed the reference to choose a role vector and one of 33 positions along the leading direction of training variation, or its median. On unseen contours this increased the mean number of feasible programs from 5.3 to 20.0. Fixing the model's predicted roles reduced that count to 8.3.
+
+![Relaxed program coverage for predicted and reference-selected instructions](bundle_axis.svg)
+
+An image-conditioned ridge predictor for the scalar achieved only 4.0 on this stratum, the same mean as using the median. Across all 500 designs it averaged three fewer feasible programs than the median and tied a control that shifted the image only for predicting the amount. The representation can express more programs than the image model selects. The added capacity has yet to produce a gain in verified garments.
+
+### 5.6 Editing and delivery
 
 We [read back the exported sewing lines and separately measured the triangulated rest boundary](../docs/paired8-transfer-results.md) at a nominal 25 mm resolution. All 76 verified designs in each of Program with Emitted and Geometry with Procedure retained the independent requirements on both branches. One Geometry with Procedure design lost compliance with its own instruction. Retained joint counts were 64 and 62 respectively. The rest mesh is generated directly from the analytic drawing.
 
