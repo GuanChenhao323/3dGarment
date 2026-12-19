@@ -365,7 +365,7 @@ def run(root, paired, refs, first, published, replay):
             raise ValueError("Different designs")
         return {"input": h, **audit(*rows, reference(truth[i - 1]))}
 
-    out = root / "native_maps"
+    out = root / "native_maps_v2"
     part = "first" if first else "all"
     if not published:
         batch(out, meta, first, read_case, replay)
@@ -379,10 +379,10 @@ def run(root, paired, refs, first, published, replay):
             raise ValueError("Changed row")
         rows.append(row)
     tables_out = tables(rows, first)
-    summary = root / "native_map_summary"
+    summary = root / "native_map_summary_v2"
     summary.mkdir(exist_ok=True)
     record_json(summary / "protocol.json", meta)
-    if not published:
+    if not published and not replay:
         finish(summary, part, {"source": digest(out / part / "done.json")}, tables_out)
     _, receipt = inputs(summary, part, Path(__file__).stem)
     if receipt["source"] != digest(out / part / "done.json"):
@@ -391,7 +391,7 @@ def run(root, paired, refs, first, published, replay):
         p = summary / part / k
         if (
             render(v) != p.read_bytes()
-            or published
+            or (published or replay)
             and render(v) != Path("reports", k).read_bytes()
         ):
             raise ValueError("Changed result")
