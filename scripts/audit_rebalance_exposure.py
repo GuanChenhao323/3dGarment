@@ -19,6 +19,8 @@ from score_coupled_images import cohort
 from seam_fragments import signature
 from train_panel_rebalance import ORIGINAL, balance
 
+from sewable.gen.stitch_program import targets
+
 METHODS = ("base_typed", "typed", "placebo")
 
 
@@ -157,8 +159,7 @@ def run(data, paired, refs, root, first, published):
         if row["input"][draw.name] != df[name]:
             raise ValueError("Wrong plan")
         pred = checked(draw, df, i)
-        obj = json.loads(truth[i - 1]["geometry_text"])
-        obj["panels"].sort(key=lambda x: x["name"])
+        obj = json.loads(targets(truth[i - 1])["geometry"])
         tgt = encode(obj)
         if val[i - 1]["garment_id"] != truth[i - 1]["garment_id"] or tgt != encode(
             json.loads(target_of(val[i - 1]))
