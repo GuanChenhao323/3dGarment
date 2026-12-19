@@ -1,0 +1,11 @@
+support,metric,n,both,graph_only,adaptive_only,neither
+shared,miss,186,67,0,0,119
+shared,endpoint,186,39,0,0,147
+shared,feasible,186,146,0,0,40
+shared,union,186,121,0,0,65
+shared,conflict,186,25,0,0,161
+both_miss,miss,67,67,0,0,0
+both_miss,endpoint,67,39,0,0,28
+both_miss,feasible,67,27,0,0,40
+both_miss,union,67,2,0,0,65
+both_miss,conflict,67,25,0,0,42
