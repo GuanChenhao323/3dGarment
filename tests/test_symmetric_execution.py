@@ -55,7 +55,7 @@ def test_gate():
         "iou_ppm": 500000,
         "f1_ppm": 700000,
     }
-    b = {**a, "joint": 9, "verified": 10, "iou_ppm": 1000000}
+    b = {**a, "joint": 9, "verified": 10, "iou_ppm": 1000000, "f1_ppm": 1200000}
     assert gate(a, b)
     for key, z in (
         ("joint", 9),
