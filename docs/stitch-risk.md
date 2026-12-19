@@ -1,0 +1,16 @@
+# Decide which stitches to emit using the expected number of address errors
+
+A panel-pair option contains several stitches. Two mutually exclusive options can agree on most stitches, but standard decoding gives each complete option its own score. Test whether pooling support at individual addresses helps the [free drawing planner](typed-links.md). This study is independent of the [anchor experiment](anchored-links.md) and uses the original Typed model at seed 1212. The connection to [maximum labelwise accuracy](https://proceedings.neurips.cc/paper_files/paper/2006/file/24b43fb034a10d78bec71274033b4096-Paper.pdf) is the additive loss. The probabilities below are local model estimates, without conditioning on global feasibility or assuming calibration.
+
+For each group normalize logits over its training labels. For a panel option use the sum of the probability of the chosen presence status and that of the exact mask, including absence. For a pair, let a be one named endpoint pair with its flip, independent of serialization order. The signed event includes both panel identities and edge indices. Let c be the original operation bin with the donor expressed relative to the canonical pair. Merge support over all possible options in this group. The expected decrease in symmetric difference from emitting a rather than omitting it is 2p(a) − 1. For a joint event it is 2p(a,c) − 1. No independence assumption between individual edges is required for this sum.
+
+Compare the following frozen choices on the 16 pilot and then all 500 development images before looking at references.
+
+- Original uses the archived Typed plan and operations. Check its selected logits against the archived commands.
+- Address optimizes summed signed-event rewards, retaining the ordinary most probable vector at each selected structural option.
+- Read keeps the Address plan fixed. For each chosen option select the available vector maximizing the sum of p(a,c) at its addresses.
+- Joint uses the average of signed and joint rewards, p(a) + p(a,c) − 1 per stitch. Maximize over observed vectors for each option before exact cover. This uses the same vector rule as Read. Break vector ties by higher original logit, then earlier vector index. Use the original vector medians at execution.
+
+No reference counts, existing correspondences, image routing or new fitting. Preserve the model, training vocabulary, port constraints and solver limits. Require both raw and joint event mass to be consistent with direct enumeration on small examples including reversed serialization, loops, parallel seams and more than one option. Verify the addressed command vectors on the emitted streams.
+
+Primary contrast is Joint versus Read on complete ordered requests under the same alignment for every stitch. Advance to the other seeds and shuffled controls only for at least five net additional passes on 500 against both Read and Original, at least one gain over Original on the 111 unfamiliar contours, no drop in graph agreement on 42 novel graphs, and no loss of more than five graph matches on 500. Report paired gains and losses, order with flips, signed contour, type, direction and amounts. Count all failures. A structural screen gives no evidence of assembly or manufacturability by itself.
