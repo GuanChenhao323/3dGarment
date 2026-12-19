@@ -48,3 +48,44 @@ def test_missing_edge_and_ambiguous_inverse():
         bound(*args, {a: a, b: a})
     assert bound(*args, {a: a, b: b})["full"]
     assert not bound(*args, {a: b, b: a})["side"]
+
+
+def test_permutations_against_exhaustive_search():
+    import itertools
+    import random
+
+    rng = random.Random(1212)
+    names = "abc"
+    sizes = dict.fromkeys(names, 3)
+    vertices = list(itertools.product(names, range(3)))
+    rotations = {(0, 1, 2), (1, 2, 0), (2, 0, 1)}
+    for trial in range(12):
+        rng.shuffle(vertices)
+        links = [(vertices[i], vertices[i + 1]) for i in range(0, 8, 2)]
+        required = {}
+        for p in itertools.permutations(names):
+            distance = sum(a != b for a, b in zip(names, p, strict=True))
+            for choices in itertools.product(
+                itertools.permutations(range(3)), repeat=3
+            ):
+                lut = {
+                    (a, i): (b, j)
+                    for a, b, rot in zip(names, p, choices, strict=True)
+                    for i, j in enumerate(rot)
+                }
+                image = frozenset(pair(lut[x], lut[y]) for x, y in links)
+                stage = 1
+                if all(x in rotations for x in choices):
+                    stage = 4 if not distance else 3 if distance == 2 else 2
+                required[image] = max(required.get(image, 0), stage)
+        rng.shuffle(vertices)
+        options = list(required)
+        samples = [rng.choice(options) for _ in range(4)]
+        samples.append(
+            frozenset(pair(vertices[i], vertices[i + 1]) for i in range(0, 8, 2))
+        )
+        for case in samples:
+            z = ask(links, case, sizes)
+            assert [z[k] for k in ("arbitrary", "cyclic", "exchange", "shift")] == [
+                int(required.get(case, 0) >= i) for i in range(1, 5)
+            ], trial
