@@ -1,0 +1,13 @@
+cohort,stage,method,n,whole,partial,neither,changed_pairs
+all,start,verified,7,0,0,7,0
+all,start,unverified,7,0,0,7,0
+all,f40,verified,7,0,0,7,0
+all,f40,unverified,7,0,0,7,0
+all,final,verified,7,4,0,3,0
+all,final,unverified,7,4,0,3,0
+additional,start,verified,6,0,0,6,0
+additional,start,unverified,6,0,0,6,0
+additional,f40,verified,6,0,0,6,0
+additional,f40,unverified,6,0,0,6,0
+additional,final,verified,6,4,0,2,0
+additional,final,unverified,6,4,0,2,0
