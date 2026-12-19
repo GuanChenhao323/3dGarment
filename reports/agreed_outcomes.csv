@@ -1,0 +1,4 @@
+method,n,generation_rejected,no_match,solver_failed,repair,harm,t2,verified,joint,t1_fail,iou_ppm,f1_ppm
+P,500,32,11,0,296,59,104,73,58,30,671923,609740
+E,500,32,11,0,332,140,108,76,64,38,671157,610480
+X,500,32,11,0,296,55,105,73,59,29,672156,610853
