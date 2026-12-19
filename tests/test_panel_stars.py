@@ -1,0 +1,29 @@
+from audit_panel_stars import assess_panels
+from compare_visible_repairs import pair
+
+
+def test_one_extra_stitch_blocks_only_its_panel():
+    a = (("A", 0), ("B", 0))
+    b = (("A", 1), ("A", 2))
+    e = (("A", 3), ("C", 0))
+    target = {pair(*a), pair(*b)}
+    links = [a, b, None]
+    z = assess_panels(target, [a, b, e], links, links, target, set(), set(), 0)
+    assert z["passed"] == ["B"]
+
+
+def test_cut_geometry_and_requests_are_distinct():
+    a = (("A", 0), ("B", 0))
+    b = (("B", 1), ("B", 2))
+    gt = [a, b]
+    s = {pair(*a), pair(*b)}
+
+    def check(after=gt, hits=s, over=frozenset(), own=frozenset(), cut=0):
+        return assess_panels(s, gt, gt, after, hits, over, own, cut)
+
+    assert check(after=[a, b[::-1]])["stable"] == ["A"]
+    assert check(hits=set())["passed"] == []
+    assert len(check(hits=set())["geometry"]) == 2
+    assert check(own={pair(*b)})["passed"] == ["A"]
+    assert check(over={pair(*a)})["geometry"] == []
+    assert len(check(cut=1)["self_ok"]) == 2 and not check(cut=1)["passed"]
