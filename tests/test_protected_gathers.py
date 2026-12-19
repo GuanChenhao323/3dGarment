@@ -24,3 +24,18 @@ def test_inconsistent(mass, command):
         choose([mass], [0], [command])
     with pytest.raises(ValueError):
         choose([0.5], [], [0])
+
+
+def test_indirect_effects():
+    from grade_protected_gathers import compare
+
+    g = ["gather", 0, 1.2]
+    before = [0, 0, 0, 0, 0]
+    after = [g, g, g, 0, g]
+    t = compare(before, after, [(0, 0), (1, 1), (2, None), (3, None)], {1, 2}, {0, 3})
+    assert t["switches"] == 4 and t["matched"] == 3 and t["true_sites"] == 2
+    assert t["donor_after"] == 1 and not t["donor_before"]
+    assert t["true_gain"] == 1 and t["true_loss"] == 1
+    assert t["other_gain"] == 1 and t["local_loss"] == 2
+    with pytest.raises(ValueError):
+        compare([g], [["gather", 1, 1.2]], [], set(), set())
