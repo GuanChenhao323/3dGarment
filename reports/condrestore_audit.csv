@@ -1,0 +1,4 @@
+support,n,verified,invalid,incomplete,length,cut,other,other_errors,affected,also_cut,also_over,mode_verified,exact_verified_both,exact_verified_gain,exact_verified_loss,blind_verified_both,blind_verified_gain,blind_verified_loss,protected_verified_both,protected_verified_gain,protected_verified_loss,mode_joint,exact_joint_both,exact_joint_gain,exact_joint_loss,blind_joint_both,blind_joint_gain,blind_joint_loss,protected_joint_both,protected_joint_gain,protected_joint_loss
+all,35,1,0,31,3,0,0,147,33,11,26,1,1,0,0,1,0,0,1,0,0,1,1,0,0,1,0,0,1,0,0
+complete,6,1,0,2,3,0,0,27,5,1,4,1,1,0,0,1,0,0,1,0,0,1,1,0,0,1,0,0,1,0,0
+incomplete,29,0,0,29,0,0,0,120,28,10,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

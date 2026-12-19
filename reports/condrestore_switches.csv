@@ -1,0 +1,11 @@
+method,control,support,n,touched,restored,changed,matched,true_design,true_sites,true_changed,amount_before,amount_after,amount_gain,amount_loss,true_before,true_after,true_gain,true_loss,other_gain,other_loss,outside_gain,outside_loss,verified_gain,verified_loss,joint_gain,joint_loss,complete_gain,complete_loss,t2_gain,t2_loss,t1_fail_gain,t1_fail_loss
+rmode,restore,all,500,69,104,96,42,35,40,38,2,4,4,2,2,4,4,2,1,3,1,3,1,0,1,0,0,0,1,0,0,0
+rmode,restore,complete,184,6,8,8,8,6,8,8,0,1,1,0,0,1,1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0
+rmode,restore,incomplete,316,63,96,88,34,29,32,30,2,3,3,2,2,3,3,2,1,3,1,3,0,0,0,0,0,0,0,0,0,0
+rmode,restore,exposed,35,34,48,45,40,35,40,38,2,4,4,2,2,4,4,2,1,2,1,2,1,0,1,0,0,0,1,0,0,0
+rmode,restore,unseen,111,27,39,35,12,10,11,11,0,0,0,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,0,0,0,0
+pmode,protect,all,500,69,104,96,42,35,40,38,2,4,4,2,2,4,4,2,0,1,0,1,1,0,1,0,0,0,1,0,0,0
+pmode,protect,complete,184,6,8,8,8,6,8,8,0,1,1,0,0,1,1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0
+pmode,protect,incomplete,316,63,96,88,34,29,32,30,2,3,3,2,2,3,3,2,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+pmode,protect,exposed,35,34,48,45,40,35,40,38,2,4,4,2,2,4,4,2,0,0,0,0,1,0,1,0,0,0,1,0,0,0
+pmode,protect,unseen,111,27,39,35,12,10,11,11,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
