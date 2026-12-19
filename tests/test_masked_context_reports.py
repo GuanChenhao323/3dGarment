@@ -81,3 +81,78 @@ def test_masked_figure():
     data = (ROOT / "paper" / "masked_seams.svg").read_bytes()
     assert data == figure().encode("utf8")
     assert ElementTree.fromstring(data).tag.endswith("svg")
+
+
+def test_execution_against_reader_and_control_tables():
+    summaries = read("masked_context_scores")
+    s = {(r["drawing"], r["subset"], r["method"]): r for r in summaries}
+    assert len(s) == len(summaries) == 48
+    roles = {
+        (r["drawing"], r["group"], r["method"]): r for r in read("seam_context_roles")
+    }
+    ceilings = {
+        r["drawing"]: r
+        for r in read("seam_context_ceilings")
+        if r["level"] == "instruction"
+    }
+    controls = {(r["group"], r["method"]): r for r in read("continued_roles_scores")}
+    ceiling = {
+        r["drawing"]: r for r in read("fixed_reader_limits") if r["given"] == "roles"
+    }
+    for (arm, t, k), r in s.items():
+        assert (
+            r["joint"] + r["joint_missing_own"] + r["joint_missing_verify"]
+            == r["full_rule"]
+        )
+        assert r["joint"] <= r["verified"] <= r["complete"] <= r["n"]
+        assert r["joint"] <= ceiling[arm]["joint"]
+        assert r["full_rule"] <= ceiling[arm]["full_rule"]
+        if t == "unseen":
+            assert r["complete"] == 0 and r["n"] == 111
+        else:
+            for f in ("matched", "kind", "side", "correct"):
+                assert r[f] == roles[arm, t, k][f]
+        if t == "all":
+            assert r["n"] == 500
+            assert r["full_rule"] == ceilings[arm][k]
+            assert r["generation_rejected"] == ceilings[arm]["rejected"]
+            for f in (
+                "n",
+                "matched",
+                "t2",
+                "verified",
+                "t1_fail",
+                "joint",
+                "own",
+                "correct",
+                "full_rule",
+                "iou_ppm",
+                "f1_ppm",
+            ):
+                assert r[f] == s[arm, "complete", k][f] + s[arm, "incomplete", k][f]
+            if k in ("lookup", "model"):
+                old = controls[
+                    t, ("GC" if arm == "geometry" else "PE")[int(k == "model")]
+                ]
+                assert all(
+                    r[f] == x for f, x in old.items() if f not in ("method", "group")
+                )
+
+
+def test_execution_paired_effects():
+    rows = read("masked_context_pairs")
+    assert len(rows) == 90
+    totals = {
+        (r["drawing"], r["method"]): r
+        for r in read("masked_context_scores")
+        if r["subset"] == "all"
+    }
+    for r in rows:
+        arm, k, f = r["drawing"], r["control"], r["metric"]
+        delta = totals[arm, "context"][f] - totals[arm, k][f]
+        assert r["higher"] + r["lower"] <= 500
+        if not f.endswith("_ppm"):
+            assert delta == r["higher"] - r["lower"]
+            assert r["ppm"] == delta * 2000
+        else:
+            assert abs(r["ppm"] - delta / 500) <= 1
