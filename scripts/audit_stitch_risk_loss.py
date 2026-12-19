@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from math import fsum
 from pathlib import Path
 
 import numpy as np
@@ -132,8 +133,9 @@ def utility(tokens, dist):
         row[roster[s]] + 1 - row[()] if s in roster else 2 * row[()]
         for s, row in panels.items()
     )
-    aa = sum(2 * p[h] - 1 for h in a)
-    bb = sum(2 * q[h] - 1 for h in b)
+    # Event sets iterate in hash order across independent pilot and full processes.
+    aa = fsum(2 * p[h] - 1 for h in sorted(a))
+    bb = fsum(2 * q[h] - 1 for h in sorted(b))
     return {"signed": value + aa, "typed": value + (aa + bb) / 2}
 
 
@@ -293,7 +295,7 @@ def run(features, data, serial, plain, root, paired, refs, first, published):
                 "delta": audit(scores[i - 1], r["plans"], truth[i - 1], m, estimator),
             }
         )
-    out = root / "stitch_risk_loss"
+    out = root / "stitch_risk_loss_sorted"
     data = tables(rows, first)
     if not published:
         seal(out, stamp, rows, first, data)
