@@ -168,6 +168,8 @@ def run(val, adr, refs, root, first, published):
         raise ValueError("Archive drift")
     _, pi = inputs(pred, "all", "project_agreed_values")
     _, bi = inputs(base, "all", "grade_agreed_values")
+    names = root / "shared_targets"
+    _, ni = inputs(names, "all", "shared_targets")
     stamp = {
         "code": digest(Path(__file__)),
         "code_name": Path(__file__).name,
@@ -196,8 +198,13 @@ def run(val, adr, refs, root, first, published):
         d, g, sig = source(i)
         rec = checked(pred, pi, i)
         row = checked(base, bi, i)
-        if row["input"][0] != pi[name] or sig["draw8"] != rec["input"]:
+        if row["input"] != [pi[name], ni[name]] or sig["draw8"] != rec["input"]:
             raise ValueError("Unpaired input")
+        labeled = checked(names, ni, i)
+        for t, original in zip(row["targets"], labeled["targets"], strict=True):
+            if any(t[k] != original[k] for k in ("kind", "nonmodal", "P", "E")):
+                raise ValueError("Target order drift")
+            t["ref"] = original["ref"]
         return {
             "input": [pi[name], bi[name]],
             "events": replay(row, d, g, rec, texts["program"][i - 1], truth[i - 1]),
