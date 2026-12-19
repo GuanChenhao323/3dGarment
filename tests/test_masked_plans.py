@@ -87,3 +87,46 @@ def test_hint_selection_uses_an_admissible_child():
         False,
         True,
     ]
+
+
+def test_masked_reports_match_archived_and_paired_outcomes():
+    from grade_masked_plans import MAIN, STAGES, SUPPORT
+
+    from tests.test_plan_evidence_tables import read
+
+    rows = read("masked_plans")
+    effects = read("masked_effects")
+    assert len(rows) == 7 * 3 and len(effects) == 6 * len(STAGES) * 3
+    indexed = {(r["support"], r["method"]): r for r in rows}
+    assert len(indexed) == len(rows)
+    for (support, method), r in indexed.items():
+        assert r["valid"] + r["rejected"] == r["n"] == SUPPORT[support]
+        assert (
+            r["valid"]
+            >= r["incidence"]
+            >= r["oriented"]
+            >= r["kind"]
+            >= r["donor"]
+            >= r["full"]
+            >= 0
+        )
+        assert 0 <= r["exact"] <= r["oriented"] and r["target"] >= r["hits"] >= 0
+        assert r["structure_changed"] + r["operation_only"] <= r["n"]
+        if method == "original":
+            archive = next(
+                x
+                for x in read("intmetric_" + support)
+                if x["plan"] == "typed_1212" and x["reader"] == "original"
+            )
+            for key in ("kind", "donor", "full", "named", "target"):
+                assert r[key] == archive[key]
+            assert (
+                r["oriented"] == archive["structure"] and r["hits"] == archive["three"]
+            )
+    for r in effects:
+        tag = r["support"]
+        k = r["stage"]
+        delta = indexed[tag, MAIN][k] - indexed[tag, r["control"]][k]
+        assert delta == r["gain"] - r["loss"]
+        assert round(delta * 1e6 / SUPPORT[tag]) == r["delta_ppm"]
+        assert r["lo_ppm"] <= r["hi_ppm"] and r["cluster_lo"] <= r["cluster_hi"]
