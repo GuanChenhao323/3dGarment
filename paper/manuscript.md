@@ -228,6 +228,16 @@ This second pass increased joint success from 71 to 74 on Geometry drawings (fou
 
 ### 5.7 Editing and delivery
 
+**Should an edit preserve the observed proportion?** Where the emitted and lookup roles disagreed, we [changed either edge by ±6 mm](../docs/locked-edge-results.md), pinned it and updated the opposite edge within a 10 mm per-vertex budget. A local pass requires the intended length change, a passing independent target, no newly broken matched neighbor and no cutting failure. Of 1,589 Program disagreements, 572 matched a reference and 226 passed before editing. On these 226, the mean success rate over 73 designs was 39.96% for emitted roles, 51.51% for lookup and 71.96% for propagating the measured ratio. The latter reuses lengths already known to satisfy the check.
+
+![Local edits before and after separating initially passing seams](locked_response.svg)
+
+*Means give each contributing design equal weight. The columns use different scales. The 98 Program designs with a failing target and the 73 with a passing target overlap. The initial reference status was used only for analysis.*
+
+On the other 346 matched Program disagreements, emitted roles recovered the type and donor on 225 seams against 72 for lookup. Local success was still only 8.04%, compared with 2.70% for lookup and 0.34% for preserving the ratio. We then kept the ratio whenever either proposed role fit the starting lengths and used the emitted instruction otherwise. Over all 138 contributing designs this reached 30.54% against 30.72% for simply matching lengths (paired difference −0.18 points, 95% interval −1.27 to 0.98). We found no editing advantage over this simpler control. These local tests do not require all other seams to match.
+
+**Export and assembly.**
+
 We [read back the exported sewing lines and separately measured the triangulated rest boundary](../docs/paired8-transfer-results.md) at a nominal 25 mm resolution. All 76 verified designs in each of Program with Emitted and Geometry with Procedure retained the independent requirements on both branches. One Geometry with Procedure design lost compliance with its own instruction. Retained joint counts were 64 and 62 respectively. The rest mesh is generated directly from the analytic drawing.
 
 A 5% increase in the first emitted gather passed the edited requirement and all remaining references through both conversions on 14 eligible parents. Those parents were selected for prior joint success. A second control supplied the first reference gather address and donor on **all 19** eligible independently verified Program drawings. The emitted starting multiplier and a measured ratio bounded below by 1.10 both delivered 19 analytic passes. The latter had smaller mean target error, 2.016 versus 2.991 mm. This test provides no advantage for an image-specific multiplier given that edit handle.

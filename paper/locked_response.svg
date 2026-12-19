@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 464" width="1100" height="464" role="img" aria-labelledby="title desc">
+<title id="title">Editing a seam that already passes differs from repairing it</title>
+<desc id="desc">Success fractions within garments averaged equally over contributing designs, for generated seams where model and lookup disagree. Each column uses an independent percentage scale.</desc>
+<rect width="1100" height="464" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="20" y="32" fill="#153045" font-size="24" font-weight="700" text-anchor="start">Local edit success where the model and lookup disagree</text>
+<text x="20" y="59" fill="#516777" font-size="16" font-weight="400" text-anchor="start">One side is changed by 6 mm and locked. Each design contributes its average across attempts.</text>
+<text x="239" y="98" fill="#153045" font-size="18" font-weight="700" text-anchor="start">Initially passing</text>
+<text x="495" y="98" fill="#516777" font-size="15" font-weight="400" text-anchor="end">0–80%</text>
+<text x="20" y="131" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Program</text>
+<text x="239" y="131" fill="#516777" font-size="15" font-weight="400" text-anchor="start">73 designs, 226 seams</text>
+<text x="35" y="154" fill="#246298" font-size="15" font-weight="400" text-anchor="start">Model</text>
+<rect x="239" y="143" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="143" width="91.90868999999999" height="11" fill="#246298"/>
+<text x="495" y="154" fill="#246298" font-size="15" font-weight="600" text-anchor="end">39.96%</text>
+<text x="35" y="177" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Lookup</text>
+<rect x="239" y="166" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="166" width="118.47391999999999" height="11" fill="#516777"/>
+<text x="495" y="177" fill="#516777" font-size="15" font-weight="600" text-anchor="end">51.51%</text>
+<text x="35" y="200" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Equal</text>
+<rect x="239" y="189" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="189" width="143.95309" height="11" fill="#516777"/>
+<text x="495" y="200" fill="#516777" font-size="15" font-weight="600" text-anchor="end">62.59%</text>
+<text x="35" y="223" fill="#007B72" font-size="15" font-weight="400" text-anchor="start">Original ratio</text>
+<rect x="239" y="212" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="212" width="165.49788" height="11" fill="#007B72"/>
+<text x="495" y="223" fill="#007B72" font-size="15" font-weight="600" text-anchor="end">71.96%</text>
+<text x="35" y="246" fill="#AE411D" font-size="15" font-weight="400" text-anchor="start">Ratio or model</text>
+<rect x="239" y="235" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="235" width="155.03311" height="11" fill="#AE411D"/>
+<text x="495" y="246" fill="#AE411D" font-size="15" font-weight="600" text-anchor="end">67.41%</text>
+<text x="20" y="281" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Geometry + continuation</text>
+<text x="239" y="281" fill="#516777" font-size="15" font-weight="400" text-anchor="start">70 designs, 244 seams</text>
+<text x="35" y="304" fill="#246298" font-size="15" font-weight="400" text-anchor="start">Model</text>
+<rect x="239" y="293" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="293" width="85.12806" height="11" fill="#246298"/>
+<text x="495" y="304" fill="#246298" font-size="15" font-weight="600" text-anchor="end">37.01%</text>
+<text x="35" y="327" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Lookup</text>
+<rect x="239" y="316" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="316" width="125.41670000000002" height="11" fill="#516777"/>
+<text x="495" y="327" fill="#516777" font-size="15" font-weight="600" text-anchor="end">54.53%</text>
+<text x="35" y="350" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Equal</text>
+<rect x="239" y="339" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="339" width="141.09212" height="11" fill="#516777"/>
+<text x="495" y="350" fill="#516777" font-size="15" font-weight="600" text-anchor="end">61.34%</text>
+<text x="35" y="373" fill="#007B72" font-size="15" font-weight="400" text-anchor="start">Original ratio</text>
+<rect x="239" y="362" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="362" width="158.20526999999998" height="11" fill="#007B72"/>
+<text x="495" y="373" fill="#007B72" font-size="15" font-weight="600" text-anchor="end">68.78%</text>
+<text x="35" y="396" fill="#AE411D" font-size="15" font-weight="400" text-anchor="start">Ratio or model</text>
+<rect x="239" y="385" width="184" height="11" fill="#E8EFF2"/>
+<rect x="239" y="385" width="154.91949000000002" height="11" fill="#AE411D"/>
+<text x="495" y="396" fill="#AE411D" font-size="15" font-weight="600" text-anchor="end">67.36%</text>
+<text x="524" y="98" fill="#153045" font-size="18" font-weight="700" text-anchor="start">Initially failing</text>
+<text x="780" y="98" fill="#516777" font-size="15" font-weight="400" text-anchor="end">0–12%</text>
+<text x="524" y="131" fill="#516777" font-size="15" font-weight="400" text-anchor="start">98 designs, 346 seams</text>
+<rect x="524" y="143" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="143" width="123.24626666666667" height="11" fill="#246298"/>
+<text x="780" y="154" fill="#246298" font-size="15" font-weight="600" text-anchor="end">8.04%</text>
+<rect x="524" y="166" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="166" width="41.4184" height="11" fill="#516777"/>
+<text x="780" y="177" fill="#516777" font-size="15" font-weight="600" text-anchor="end">2.70%</text>
+<rect x="524" y="189" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="189" width="96.76713333333333" height="11" fill="#516777"/>
+<text x="780" y="200" fill="#516777" font-size="15" font-weight="600" text-anchor="end">6.31%</text>
+<rect x="524" y="212" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="212" width="5.2808" height="11" fill="#007B72"/>
+<text x="780" y="223" fill="#007B72" font-size="15" font-weight="600" text-anchor="end">0.34%</text>
+<rect x="524" y="235" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="235" width="86.15186666666666" height="11" fill="#AE411D"/>
+<text x="780" y="246" fill="#AE411D" font-size="15" font-weight="600" text-anchor="end">5.62%</text>
+<text x="524" y="281" fill="#516777" font-size="15" font-weight="400" text-anchor="start">108 designs, 369 seams</text>
+<rect x="524" y="293" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="293" width="170.85320000000002" height="11" fill="#246298"/>
+<text x="780" y="304" fill="#246298" font-size="15" font-weight="600" text-anchor="end">11.14%</text>
+<rect x="524" y="316" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="316" width="58.37706666666667" height="11" fill="#516777"/>
+<text x="780" y="327" fill="#516777" font-size="15" font-weight="600" text-anchor="end">3.81%</text>
+<rect x="524" y="339" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="339" width="172.54906666666668" height="11" fill="#516777"/>
+<text x="780" y="350" fill="#516777" font-size="15" font-weight="600" text-anchor="end">11.25%</text>
+<rect x="524" y="362" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="362" width="13.0732" height="11" fill="#007B72"/>
+<text x="780" y="373" fill="#007B72" font-size="15" font-weight="600" text-anchor="end">0.85%</text>
+<rect x="524" y="385" width="184" height="11" fill="#E8EFF2"/>
+<rect x="524" y="385" width="119.11086666666665" height="11" fill="#AE411D"/>
+<text x="780" y="396" fill="#AE411D" font-size="15" font-weight="600" text-anchor="end">7.77%</text>
+<text x="809" y="98" fill="#153045" font-size="18" font-weight="700" text-anchor="start">All matched</text>
+<text x="1065" y="98" fill="#516777" font-size="15" font-weight="400" text-anchor="end">0–40%</text>
+<text x="809" y="131" fill="#516777" font-size="15" font-weight="400" text-anchor="start">138 designs, 572 seams</text>
+<rect x="809" y="143" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="143" width="98.30384000000001" height="11" fill="#246298"/>
+<text x="1065" y="154" fill="#246298" font-size="15" font-weight="600" text-anchor="end">21.37%</text>
+<rect x="809" y="166" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="166" width="107.46289999999999" height="11" fill="#516777"/>
+<text x="1065" y="177" fill="#516777" font-size="15" font-weight="600" text-anchor="end">23.36%</text>
+<rect x="809" y="189" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="189" width="141.31889999999999" height="11" fill="#516777"/>
+<text x="1065" y="200" fill="#516777" font-size="15" font-weight="600" text-anchor="end">30.72%</text>
+<rect x="809" y="212" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="212" width="131.71042" height="11" fill="#007B72"/>
+<text x="1065" y="223" fill="#007B72" font-size="15" font-weight="600" text-anchor="end">28.63%</text>
+<rect x="809" y="235" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="235" width="140.47755999999998" height="11" fill="#AE411D"/>
+<text x="1065" y="246" fill="#AE411D" font-size="15" font-weight="600" text-anchor="end">30.54%</text>
+<text x="809" y="281" fill="#516777" font-size="15" font-weight="400" text-anchor="start">137 designs, 613 seams</text>
+<rect x="809" y="293" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="293" width="91.65638" height="11" fill="#246298"/>
+<text x="1065" y="304" fill="#246298" font-size="15" font-weight="600" text-anchor="end">19.93%</text>
+<rect x="809" y="316" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="316" width="103.00457999999999" height="11" fill="#516777"/>
+<text x="1065" y="327" fill="#516777" font-size="15" font-weight="600" text-anchor="end">22.39%</text>
+<rect x="809" y="339" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="339" width="135.78555999999998" height="11" fill="#516777"/>
+<text x="1065" y="350" fill="#516777" font-size="15" font-weight="600" text-anchor="end">29.52%</text>
+<rect x="809" y="362" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="362" width="116.22038" height="11" fill="#007B72"/>
+<text x="1065" y="373" fill="#007B72" font-size="15" font-weight="600" text-anchor="end">25.27%</text>
+<rect x="809" y="385" width="184" height="11" fill="#E8EFF2"/>
+<rect x="809" y="385" width="132.96438" height="11" fill="#AE411D"/>
+<text x="1065" y="396" fill="#AE411D" font-size="15" font-weight="600" text-anchor="end">28.91%</text>
+<text x="20" y="430" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Scales differ by column. Initially passing and failing seams may occur in the same design.</text>
+<text x="20" y="451" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Ratio or model keeps the original ratio if either proposed operation already fits the drawing.</text>
+</g>
+</svg>
