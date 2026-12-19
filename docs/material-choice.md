@@ -1,0 +1,19 @@
+# Predict a distribution of cut lengths before closing panels
+
+[Why move the choice upstream?](shared-reach-results.md) On 67 shared failures the final projection could satisfy both instruction sets in only two cases. Previous [amount substitution](gather-generation-results.md) could not add a missing gather. We test a single distribution over the presence, direction and size of gathering. This experiment reuses the development set and excludes the reserved test.
+
+## Matched training
+
+Use the same 10,000 training designs, fixed image decoder, anonymous teacher-forced addresses, curves and the original Free vector proposal. No target vertices enter the readout. For each edge encode the frozen hidden states and initial coordinates of both endpoints. Evaluate a shared 392 to 64 to 98 network on the two orders of each pair. Average the first logit for the equality atom. The other 97 logits per order represent directed inverse gather ratios uniformly spaced from 0.1 to 1/1.1 inclusive. A single softmax couples all 195 possibilities. Train on linearly interpolated bin mass using cross entropy. Fold ease into equality as in the original Separate execution. Independent evaluation retains directed ease, so full instruction accuracy remains limited.
+
+Fit one network on the training declarations and one on ratios and categories obtained from training geometry. Use the identical inputs, parameter count, initialization, training order and clipping. Use AdamW at 0.003 with 0.01 weight decay, cosine decay to 0.0003 and a gradient norm limit of one. Use seed 1212 and the original order hashes across 18 epochs. Check training and label order first on 128 designs over two passes. Never choose a checkpoint based on development outcomes.
+
+## Selecting a command
+
+Each candidate corresponds to one point on a ray (r,1), (1,r) or (1,1). Project both proposed curve lengths onto that ray by ordinary least squares before either balancing step. Let (A,B) denote these projected lengths. For each possible target ask whether |A-B|, |u A-B| or |u B-A| is at most 3 mm, where u denotes that target's inverse gather ratio. Sum predicted probabilities of the targets accepting the candidate. Choose the maximal probability, preferring the smallest squared movement in a tie, then a fixed index. The utility uses proposed lengths and predictions only, with no access to the independent correspondence or reference instructions. Save the distribution, the selected command, lengths, closure and projected coordinates. Use the existing two closure passes and 10 mm final projection.
+
+Compare **Declared** and **Measured** under this decision rule. Also decode **Median** from the same declaration logits by the most probable role (flat, first, second), then the conditional median bin. Keep the original **Free** vector drawing with Separate requests. All four share the same generated plan and raw vector head. No procedure name, reference geometry or label enters inference. Reproduce the Free control. This is a comparison under a fixed image planner, separate from the 8B generators. A successful outcome cannot by itself show coverage of new stitch graphs.
+
+## Decision
+
+Use the original 16 ranks before all 500. Seal all proposed outputs before opening independent scores. Preserve every failure. Verify the original Free outcome, test recovery of instructions, own compliance, T2, directed and cutting checks, complete matching, independent verification, joint success, final panel IoU and stitch F1. Include the 111 training-unseen signed contours. Report paired gains and losses. Advance Declared only with more verified designs than Free and both new controls, no reduction in joint or complete designs, no more cutting failures and no drop in IoU or stitch F1 vs Free. A negative result should separate a change in the decision rule from a change in supervision. Do not select per design at evaluation.
