@@ -66,3 +66,9 @@ Do these confusions matter at the scale of a 3 mm residual? [Holding the referen
 ## Can the generated curves arbitrate between predicted instructions?
 
 We [selected between two complete vectors](../docs/permission-vote-results.md) on each panel pair whenever the equality positions agreed but the directed types differed. Switching for a reduction greater than 3 mm in summed excess residual on the unprojected drawing recovered 444 of 4,029 directed instructions across the three fits on 111 unfamiliar contours. Keeping Original recovered 435 and switching every eligible vector recovered 452. On 42 new panel graphs, Length recovered 129 compared with 136 for Original. All 12 lost requests came from a single design and five were gained elsewhere. Only 14 of 333 initial drawings on unfamiliar contours matched all reference stitches, involving seven distinct designs. Even picking each vector with full reference access would raise complete programs from nine to at most ten on those fixed matches.
+
+## Counts and panel correspondence
+
+![First mismatch and oracle exchange reach](typed_gap.svg)
+
+The [fixed-curve analysis](../docs/typed-gap-results.md) spans 1,500 predictions on 500 images. Panel and stitch totals already differed in at least one coordinate for 105 of the 126 predictions on 42 novel graphs. Of the remaining 21, 16 matched the panel multigraph including parallel stitches and loops. Eleven also matched sewn cyclic order and flips. None of those 16 attained complete geometric correspondence. Every complete assignment required a higher panel cost under the independent matcher. For 111 unfamiliar contours, allowing the reference to choose one exchange of equal-sized boundary sequences and cyclic shifts on all panels could recover only 11 of 70 incomplete graph matches. We held coordinates and the original geometric assignment fixed. The three cohorts overlap and each design contributes three fits.
