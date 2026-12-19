@@ -1,0 +1,210 @@
+"""Predict commands and generate drawings before independent reference grading."""
+
+import argparse
+import base64
+import json
+import zlib
+from pathlib import Path
+
+import torch
+from anonymous_pattern import FREE
+from compare_vertex_transfer import inputs
+from direct_gather_mode import finish
+from draw_curve_assignment import check_frozen, solve_once
+from draw_panel_vectors import proposals
+from draw_port_stream import checked
+from draw_prefix_beam import render_choice
+from grade_stitch_vertex import sealed
+from plan_conditional_links import PILOT, private
+from predict_anonymous import trajectory
+from predict_pair_readout import heads
+from predict_receiver import load as receivers
+from predict_stitch_program import digest, record_json
+from seam_fragments import signature
+from train_material_choice import decide, rules
+from train_material_choice import features as pairs
+from train_material_choice import load as material
+from train_pair_readout import backbone, encode
+from train_panel_vectors import load
+from train_stitch_vertex import links
+
+from sewable.gen.stitch_program import compact
+
+ARMS = ("free", "measured", "median", "declared")
+
+
+def predict(net, image, actions, models, before):
+    h, _, v = encode(
+        net, image, trajectory(actions)[None], torch.tensor([len(actions)])
+    )
+    idx, nxt, *_ = links(actions)
+    a = idx[:, :2].flatten()
+    keep = torch.tensor(actions) >= FREE
+    edges = (keep.long().cumsum(0) - 1)[torch.stack((a, nxt[a]), 1)]
+    x = pairs(torch.cat([h[0], v[0, :, :2]], 1)[keep], edges)
+    decoded = {}
+    archive = {}
+    for m, model in models.items():
+        p = model(x).softmax(1)
+        pick, median, value = decide(p, torch.tensor(before, dtype=torch.double))
+        decoded[m] = rules(pick)
+        if m == "declared":
+            decoded["median"] = rules(median)
+        archive[m] = {
+            "shape": list(p.shape),
+            "f32le": base64.b64encode(
+                zlib.compress(p.numpy().astype("<f4").tobytes())
+            ).decode("ascii"),
+            "value": value.tolist(),
+        }
+    return decoded, archive
+
+
+@torch.no_grad()
+def run(
+    features, data, serial, plain, relations, receiver, base, root, first, published
+):
+    private(root)
+    torch.set_num_threads(1)
+    torch.use_deterministic_algorithms(True)
+    net, x, cfg = backbone(features, data, serial, plain, "val")
+    recv, short = receivers(receiver, cfg, plain, relations, False)
+    cls = heads(relations, plain, cfg)
+    original, small = load(base, cfg, plain, relations, receiver)
+    models = material(root, cfg, plain, relations)
+    p, pf = inputs(root / "plans", "all", "plan_conditional_links")
+    b, bf = inputs(root / "draw", "all", "draw_conditional_links")
+    if (
+        short
+        or small
+        or p["paired"] != cfg["paired"]
+        or b["weights"][:4]
+        != [digest(k / "done.json") for k in (plain, relations, receiver, base)]
+        or b["plans"] != digest(root / "plans/all/done.json")
+    ):
+        raise ValueError("Wrong planner or head")
+    out = root / "material_draw"
+    info = {
+        "code": digest(Path(__file__)),
+        "plan": digest(Path("docs/material-choice.md")),
+        "helpers": {
+            **b["helpers"],
+            **signature(
+                (
+                    "train_material_choice",
+                    "draw_curve_assignment",
+                    "draw_panel_vectors",
+                    "draw_prefix_beam",
+                    "predict_receiver",
+                    "train_panel_vectors",
+                    "train_stitch_vertex",
+                    "train_pair_readout",
+                )
+            ),
+        },
+        "origin": digest(root / "draw/all/done.json"),
+        "fit": digest(root / "material_fit/full/done.json"),
+        "paired": cfg["paired"],
+    }
+    if published:
+        meta, archive = inputs(out, "all", "draw_material_choice")
+        if meta != info:
+            raise ValueError("Source change")
+    else:
+        out.mkdir(exist_ok=True)
+        record_json(out / "protocol.json", info)
+    stamp = digest(out / "protocol.json")
+    pilot = None if first else sealed(out, "first")
+    saved = {}
+    for i in PILOT if first else range(1, 501):
+        name = f"case_{i:03d}.json"
+        baseline = checked(root / "draw", bf, i)
+        if baseline["input"] != pf[name]:
+            raise ValueError("Wrong original plan")
+        actions = checked(root / "plans", pf, i)["plans"]["joint"]["actions"]
+        block = baseline["drawings"][baseline["owners"]["joint"]]
+        frozen = block["entries"]["separate"]
+        img = x[i - 1 : i]
+        draft = render_choice(net, img, cls, recv["independent"], actions, i, 1.1)[
+            "drawing"
+        ]
+        decoded, distributions = predict(
+            net, img, actions, models, block["free"]["before"]
+        )
+        decoded["free"] = frozen["rules"]
+        cache = {}
+        owners = {}
+        entries = {}
+        for arm in ARMS:
+            command = decoded[arm]
+            key = compact(command)
+            if key not in cache:
+                result = proposals(net, img, actions, original, cls, draft, command)
+                if json.loads(compact(result["free"])) != block["free"]:
+                    raise ValueError("Changed pre-closure vector proposal")
+                closed = result["late"]
+                d = closed["drawing"]
+                check_frozen(d, frozen["drawing"])
+                solution = solve_once(d, command)
+                if (
+                    arm == "free"
+                    and json.loads(
+                        compact({"drawing": d, "rules": command, "solution": solution})
+                    )
+                    != frozen
+                ):
+                    raise ValueError("Changed Free result")
+                entries[arm] = {
+                    "closed": closed,
+                    "solution": solution,
+                    "rules": command,
+                }
+                cache[key] = arm
+            owners[arm] = cache[key]
+        row = json.loads(
+            compact(
+                {
+                    "rank": i,
+                    "source": stamp,
+                    "input": bf[name],
+                    "entries": entries,
+                    "owners": owners,
+                    "probability": distributions,
+                }
+            )
+        )
+        if pilot and i in PILOT and checked(out, pilot, i) != row:
+            raise ValueError("Pilot drift")
+        if published:
+            if checked(out, archive, i) != row:
+                raise ValueError("Drawing drift")
+        else:
+            record_json(out / name, row)
+        saved[name] = digest(out / name)
+        if i % 50 == 0:
+            print("generated", i, flush=True)
+    part = "first" if first else "all"
+    if not published:
+        finish(out, part, saved)
+    if sealed(out, part) != saved:
+        raise ValueError("Unexpected receipt")
+    print(digest(out / part / "done.json"))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in (
+        "features",
+        "data",
+        "serial",
+        "plain",
+        "relations",
+        "receiver",
+        "base",
+        "root",
+    ):
+        p.add_argument(k, type=Path)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--first", action="store_true")
+    mode.add_argument("--published", action="store_true")
+    run(**vars(p.parse_args()))
