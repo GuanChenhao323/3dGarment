@@ -93,3 +93,61 @@ def test_pairs_and_means_count_each_design_once():
         assert t["groups"] <= t["n"] == COUNTS[support]
         if support == "all":
             assert t["groups"] == 325
+
+
+def test_reference_diagnosis_and_selected_ease_cases():
+    scores = keyed("scores")
+    bounds = read("nativebound_radius")
+    rows = read("nativeease_selected")
+    assert len(bounds) == 9 and len(rows) == 32
+    for z in bounds:
+        s = z["seed"]
+        a = scores[z["support"], s, "declared"]
+        assert a["complete"] == z["complete"]
+        assert a["verified"] == z["verified"]
+        assert (
+            z["blocked"] <= z["outside"] <= z["miss"] == z["complete"] - a["directed"]
+        )
+        if z["support"] == "unseen":
+            assert z["tried"] + z["blocked"] == z["complete"]
+            assert z["tried"] >= z["constructed"] >= z["clean"] >= z["passed"]
+            (match,) = [
+                r
+                for r in rows
+                if r["seed"] == s
+                and r["method"] == "declared"
+                and r["projection"] == "uniform"
+            ]
+            assert (match["n"], match["built"], match["joint"]) == (
+                z["complete"],
+                z["constructed"],
+                z["passed"],
+            )
+    for z in rows:
+        assert (
+            z["unique_joint"]
+            <= z["joint"]
+            <= z["verified"]
+            <= z["clean"]
+            <= z["built"]
+            <= z["n"]
+        )
+        if z["seed"] == "pooled":
+            relevant = [
+                x
+                for x in rows
+                if x["seed"] in SEEDS
+                and x["method"] == z["method"]
+                and x["projection"] == z["projection"]
+            ]
+            assert len(relevant) == 3
+            for k in (
+                "n",
+                "built",
+                "verified",
+                "joint",
+                "ease_fail",
+                "other_fail",
+                "full",
+            ):
+                assert sum(r[k] for r in relevant) == z[k]

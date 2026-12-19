@@ -168,7 +168,13 @@ An image-conditioned ridge predictor for the scalar achieved only 4.0 on this st
 
 We also [coupled decisions across pairs of panels](../docs/forest-results.md). A maximum-weight forest of associations learned from training programs allowed exact joint selection of operation vectors on each generated graph. On the 500 development images it gained 5.3 direction-compatible programs per fit on average, with a cost of 143 fewer correct local operation and donor assignments per fit at named addresses. With these roles fixed, we selected amounts that passed together on the same training examples. This gained three feasible programs per fit over independently maximizing each bundle’s hit rate. Across the three fits, the nine gains came from four distinct designs. All four had training-seen contour signatures. These results concern compatibility under relaxed assignment.
 
-### 5.6 Editing and delivery
+### 5.6 Execution on each predicted graph
+
+We [drew the outlines](../docs/native-forest-results.md) on the Typed and Marginal models’ own generated graphs using a common frozen contour model. On 500 development inputs, paired amount selection achieved joint success on 75, 73 and 78 garments across the three fits. Original Typed achieved 74, 72 and 78. Marginal with a training-mode instruction at each chosen connection achieved 72 in each fit. The paired method improved joint success by 8.20 percentage points over universal equality on the same graph, but only 0.67 points over Marginal with mode (95% contour interval −0.52 to +2.06). Compared with original Typed, cutting failures increased by 3, 3 and 5. We retained the original method.
+
+Only 4, 4 and 6 of the 111 unseen signed contours had complete stitch correspondence on the Typed drawings. Even with reference instructions, satisfying the seam bounds required more than the allowed 10 mm of motion under our original direction constraints on every one of these matches. A diagnostic allowing stitched edges to rotate and tightening the ease residual to 0.99 mm recovered two distinct designs with predicted instructions across the fits. A frequency control recovered as many. This selected comparison supplies no evidence that the image model resolves unfamiliar connections.
+
+### 5.7 Editing and delivery
 
 We [read back the exported sewing lines and separately measured the triangulated rest boundary](../docs/paired8-transfer-results.md) at a nominal 25 mm resolution. All 76 verified designs in each of Program with Emitted and Geometry with Procedure retained the independent requirements on both branches. One Geometry with Procedure design lost compliance with its own instruction. Retained joint counts were 64 and 62 respectively. The rest mesh is generated directly from the analytic drawing.
 
