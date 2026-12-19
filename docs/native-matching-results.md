@@ -67,3 +67,6 @@ python -B scripts/plot_native_matching.py
 ```
 
 Use `--replay` in place of `--published` to recompute all 500 private rows, including the geometric costs. This is a development audit only. No reserved input or evaluation rule changed.
+
+
+The first replay matched all 500 rows, then the summary writer attempted to create an existing CSV and stopped. Revision bdee0516 compares the existing tables in replay mode. Its independent repeat in native_maps_v2 and native_map_summary_v2 reproduced all three published tables byte for byte. The current case receipts start e1457a9b / a2df50e8 and the corresponding table receipts start 527f2cdd / 4a91be8c.
