@@ -1,0 +1,9 @@
+cohort,method,n,complete,converged,clear,clear_and_converged,no_inside
+all,verified,7,7,1,2,0,6
+all,unverified,7,7,1,2,0,7
+all,emitted,7,7,1,2,0,6
+all,procedure,7,7,1,2,0,7
+additional,verified,6,6,0,2,0,5
+additional,unverified,6,6,0,2,0,6
+additional,emitted,6,6,0,2,0,5
+additional,procedure,6,6,0,2,0,6
