@@ -1,0 +1,5 @@
+drawing,level,n,rejected,complete,targets,generated,matched,unmatched,lookup,model,context,visible,structure,measured,whole,stitch
+geometry,role,500,26,141,14266,12452,7823,4629,97,111,91,97,78,71,100,107
+geometry,instruction,500,26,141,14266,12452,7823,4629,75,77,71,72,63,57,73,76
+program,role,500,32,126,14266,12452,7632,4820,83,96,80,84,68,62,87,90
+program,instruction,500,32,126,14266,12452,7632,4820,69,72,68,66,58,53,69,71

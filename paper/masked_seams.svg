@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="934" height="363" viewBox="0 0 934 363" role="img" aria-labelledby="title">
+<title id="title">Effects of withholding both target lengths from the operation classifier on 500 development designs</title>
+<rect width="934" height="363" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="19" y="30" fill="#153045" font-size="19" font-weight="700" text-anchor="start">A    Role changes after masking</text>
+<text x="492" y="30" fill="#153045" font-size="19" font-weight="700" text-anchor="start">B    All instructions correct</text>
+<text x="19" y="56" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Matched stitches by initial residual</text>
+<text x="492" y="56" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Designs out of 500, before execution</text>
+<rect x="471" y="14" width="1" height="331" fill="#DBE6EA"/>
+<text x="19" y="91" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Raw seam</text>
+<text x="260" y="91" fill="#AE411D" font-size="14" font-weight="700" text-anchor="end">Loss</text>
+<text x="295" y="91" fill="#007B72" font-size="14" font-weight="700" text-anchor="start">Gain</text>
+<text x="435" y="91" fill="#153045" font-size="14" font-weight="700" text-anchor="end">Net</text>
+<text x="19" y="117" fill="#153045" font-size="15" font-weight="700" text-anchor="start">Geometry</text>
+<rect x="276" y="125" width="1" height="58" fill="#8C9FAA"/>
+<text x="19" y="145" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Passing (6,419)</text>
+<rect x="195.34" y="134" width="80.66" height="12" fill="#AE411D"/>
+<rect x="277" y="134" width="23.68" height="12" fill="#007B72"/>
+<text x="189.34" y="145" fill="#AE411D" font-size="14" font-weight="700" text-anchor="end">109</text>
+<text x="306.68" y="145" fill="#007B72" font-size="14" font-weight="700" text-anchor="start">32</text>
+<text x="435" y="145" fill="#153045" font-size="14" font-weight="700" text-anchor="end">-77</text>
+<text x="19" y="175" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Failing (1,404)</text>
+<rect x="190.9" y="164" width="85.1" height="12" fill="#AE411D"/>
+<rect x="277" y="164" width="89.53999999999999" height="12" fill="#007B72"/>
+<text x="184.9" y="175" fill="#AE411D" font-size="14" font-weight="700" text-anchor="end">115</text>
+<text x="372.53999999999996" y="175" fill="#007B72" font-size="14" font-weight="700" text-anchor="start">121</text>
+<text x="435" y="175" fill="#153045" font-size="14" font-weight="700" text-anchor="end">+6</text>
+<text x="734" y="91" fill="#246298" font-size="15" font-weight="700" text-anchor="middle">Geometry</text>
+<text x="492" y="122" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Visible</text>
+<text x="734" y="122" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">72</text>
+<text x="492" y="150" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Context</text>
+<text x="734" y="150" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">71</text>
+<rect x="492" y="165" width="420" height="1" fill="#DBE6EA"/>
+<text x="492" y="191" fill="#246298" font-size="14" font-weight="400" text-anchor="start">Select drawing*</text>
+<text x="734" y="191" fill="#246298" font-size="15" font-weight="700" text-anchor="middle">73</text>
+<text x="492" y="219" fill="#246298" font-size="14" font-weight="400" text-anchor="start">Select stitch*</text>
+<text x="734" y="219" fill="#246298" font-size="15" font-weight="700" text-anchor="middle">76</text>
+<rect x="492" y="234" width="420" height="1" fill="#DBE6EA"/>
+<text x="492" y="260" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Lookup</text>
+<text x="734" y="260" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">75</text>
+<text x="492" y="288" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Continued / emitted</text>
+<text x="734" y="288" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">77</text>
+<text x="19" y="219" fill="#153045" font-size="15" font-weight="700" text-anchor="start">Program</text>
+<rect x="276" y="227" width="1" height="58" fill="#8C9FAA"/>
+<text x="19" y="247" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Passing (6,333)</text>
+<rect x="204.96" y="236" width="71.03999999999999" height="12" fill="#AE411D"/>
+<rect x="277" y="236" width="34.04" height="12" fill="#007B72"/>
+<text x="198.96" y="247" fill="#AE411D" font-size="14" font-weight="700" text-anchor="end">96</text>
+<text x="317.04" y="247" fill="#007B72" font-size="14" font-weight="700" text-anchor="start">46</text>
+<text x="435" y="247" fill="#153045" font-size="14" font-weight="700" text-anchor="end">-50</text>
+<text x="19" y="277" fill="#153045" font-size="14" font-weight="400" text-anchor="start">Failing (1,299)</text>
+<rect x="204.22" y="266" width="71.78" height="12" fill="#AE411D"/>
+<rect x="277" y="266" width="79.92" height="12" fill="#007B72"/>
+<text x="198.22" y="277" fill="#AE411D" font-size="14" font-weight="700" text-anchor="end">97</text>
+<text x="362.92" y="277" fill="#007B72" font-size="14" font-weight="700" text-anchor="start">108</text>
+<text x="435" y="277" fill="#153045" font-size="14" font-weight="700" text-anchor="end">+11</text>
+<text x="854" y="91" fill="#246298" font-size="15" font-weight="700" text-anchor="middle">Program</text>
+<text x="854" y="122" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">66</text>
+<text x="854" y="150" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">68</text>
+<text x="854" y="191" fill="#246298" font-size="15" font-weight="700" text-anchor="middle">69</text>
+<text x="854" y="219" fill="#246298" font-size="15" font-weight="700" text-anchor="middle">71</text>
+<text x="854" y="260" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">69</text>
+<text x="854" y="288" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">72</text>
+<text x="19" y="322" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Gain and loss compare Context with Visible.</text>
+<text x="19" y="343" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Passing means a raw reference residual within 3 mm.</text>
+<text x="492" y="322" fill="#516777" font-size="14" font-weight="400" text-anchor="start">* Selection uses the reference to choose between</text>
+<text x="492" y="343" fill="#516777" font-size="14" font-weight="400" text-anchor="start">   Visible and Context. These are diagnostic ceilings.</text>
+</g></svg>
