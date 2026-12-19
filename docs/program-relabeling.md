@@ -1,0 +1,17 @@
+# Can reassigning the seams ever recover the program?
+
+The [four proposals](four-free-plans.md) test whether a correct graph becomes a verified pattern after drawing. This separate diagnostic tests a necessary condition for **joint** success before considering coordinates. It deliberately allows the most favorable relabeling of panels and incident edges. It cannot certify a geometric match or replace independent evaluation. Fix this analysis before opening the full four-plan grades.
+
+## Independent variable
+
+On each generated action sequence with the target stitch count, keep the pairing graph. Compare Separate (the Free drawing's predicted instructions), Equal, and the existing Procedure and Measured training lookups on that graph. Use the saved codes of each lookup in the original **named** address space. The named lookup has extra information about panel identities. This is an attribution test, not an equal-information model comparison. Use reference labels only for the test. No new weights or geometry. Evaluate all 500 first proposals and the per-metric ceiling over four. Report the 111 training-unseen contours, the 42 unseen multigraphs, and the 59 available graph corrections. If a drawing lacks predicted operations, record that separately and grant it a possible pass for the bound.
+
+## A necessary condition independent of movement budget
+
+A complete geometric match induces a bijection of the panels incident to stitches, since the checker assigns panels one to one and covers every stitch on both sides. Drop isolated panels on both sides. Keep self-stitches and edge multiplicity. Enumerate multigraph isomorphisms. Within each image of a panel pair, permit any bijection of the two stitch lists. For a self-stitch also permit either ordering of its ends. This drops perimeter order, flip, local coordinates, cut validity and displacement limits. Each physical edge occurs in a single stitch, so these within-pair assignments do not compete across groups.
+
+For each requirement level (type, direction, amount), assign unit cost to a disagreement and zero to agreement under the existing independent rule score. Solve the assignment within each panel pair and sum costs. Take the minimum separately over panel maps. The minima can have different witnesses. A positive minimum proves that even the best reordering cannot recover that level without changing at least that many commands on this fixed graph. Zero only establishes consistency in the relaxation. For the numerical check use the target receiving length and the directed 3 mm criterion, including the upper boundary for ease. If a graph exceeds 20,000 maps without an exact optimum, mark unresolved and allow success in every upper bound. Preserve witness maps in the private archive.
+
+## Checks and decision
+
+Use the same 16 pilot ranks, then all 500. Confirm that every recovered Free program passes this relaxation. Compare lookup and predicted instruction ceilings on the same proposal at rank one. Keep count mismatch, no map, type, direction, amount and possible success mutually exclusive. If fewer than two additional unseen designs can recover the program under any of the four predicted command lists, do not pursue a geometry-only fix for unseen joint success on those lists. If there is room to change the outcome, compare relaxed successes to independently verified results before committing to a model change. No changes to the reserved evaluation.
