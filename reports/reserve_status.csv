@@ -1,0 +1,9 @@
+policy,mode,rejected,ineligible,inside,stationary,guard,changed
+emitted_contour,tight,32,275,85,0,0,108
+emitted_contour,reserve,32,275,67,0,0,126
+procedure_contour,tight,32,278,86,0,0,104
+procedure_contour,reserve,32,278,66,0,0,124
+emitted,tight,32,312,92,0,0,64
+emitted,reserve,32,312,67,0,0,89
+procedure,tight,32,314,87,0,0,67
+procedure,reserve,32,314,66,0,0,88
