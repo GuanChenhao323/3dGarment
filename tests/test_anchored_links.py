@@ -60,3 +60,22 @@ def test_exhaustive_scores_and_offsets():
         energy(dec, owners, raw, [0, 0, 1, 0], plan)
     with pytest.raises(ValueError):
         factors(dec, [-1, -1, 1, 1], raw)
+
+
+def test_roster_turnover_and_renaming():
+    from grade_anchored_links import diagnose
+
+    local = {"present": ["a", "b", "d"], "rotated": ["a", "b", "c"]}
+    v = diagnose(["a", "b", "c"], local, ["b", "c", "e"], True)
+    assert (
+        v["rotation"]
+        == v["restored"]
+        == v["removed"]
+        == v["inserted"]
+        == v["dropped"]
+        == 1
+    )
+    assert v["right_graph_wrong_names"] == 1
+    assert not v["wrong_graph_right_names"]
+    fail = diagnose(["a", "b", "d"], local, None, False)
+    assert fail["failed"] == fail["lost_set"] == 1 and fail["dropped"] == 3
