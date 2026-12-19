@@ -63,6 +63,8 @@ For log-uniform cells with positive endpoints a and b, the maximum relative erro
 
 **Decision.** The five-bit menu merits a blind prediction test. The numbers above cannot show that an image supplies the missing information. The [cross-stitch weighting experiment](conditional-stitch-lengths-results.md) on the two 8B drawing sources recovered no new complete programs at 3 mm. The [prior continuous regressor](typed-capacity-results.md) was also insufficient on generated plans. A new predictor has to outperform matched controls on autonomous outputs before any claim about verification, novelty or usable garments.
 
+The [subsequent blind comparison](scale-reader-results.md) failed its development screen. Uniform training weights recovered two more complete programs across three repetitions than image-weighted selection from the five-bit menu.
+
 ## Reproduction
 
 Use the [Typed data and fit](typed-links-results.md#replay) with the [archived Open comparison](within-roster-results.md#reproduction), in the server environment with one CPU thread. The Typed and Open studies must be intact. The private archives keep all witness assignments, training indices, scores and rejection information. Ranks 001–008 and 113–120 precede the full 001–500. The new fitting step uses only training observations. Each table is generated from the private per-design archives or the training bank.
