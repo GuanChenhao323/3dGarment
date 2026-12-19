@@ -1,0 +1,16 @@
+support,n,method,missing,mapped,rotating,fixed,program,rotating_joint,fixed_joint
+all,500,original,334,174,47,46,27,18,18
+all,500,pair,334,174,47,46,30,18,18
+all,500,original_pair,334,174,47,46,31,19,19
+all,500,mode,334,174,47,46,23,14,14
+all,500,m_mode,336,177,52,50,22,17,17
+unseen,111,original,108,34,3,3,2,2,2
+unseen,111,pair,108,34,3,3,2,2,2
+unseen,111,original_pair,108,34,3,3,2,2,2
+unseen,111,mode,108,34,3,3,1,0,0
+unseen,111,m_mode,108,37,5,4,1,0,0
+novel,42,original,42,9,0,0,0,0,0
+novel,42,pair,42,9,0,0,0,0,0
+novel,42,original_pair,42,9,0,0,0,0,0
+novel,42,mode,42,9,0,0,0,0,0
+novel,42,m_mode,42,9,1,1,0,0,0
