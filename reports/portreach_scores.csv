@@ -1,0 +1,17 @@
+arm,stage,n,proposals,both,incidence,oriented,exact,role,emitted,reassigned,adjusted,feasible
+typed,base,42,42,6,5,4,3,0,0,0,0,2
+typed,four,42,168,11,9,7,5,0,0,0,0,4
+typed,single,42,3106,25,12,11,8,0,0,0,0,8
+typed,double,42,33706,34,19,16,10,1,0,0,1,13
+shuffled,base,42,42,7,6,5,2,0,0,0,0,4
+shuffled,four,42,168,16,12,9,6,0,0,0,0,6
+shuffled,single,42,3093,29,15,13,8,0,0,0,0,9
+shuffled,double,42,32992,36,20,17,11,0,0,0,0,14
+marginal,base,42,42,9,8,7,3,1,0,1,1,5
+marginal,four,42,168,17,13,10,5,2,0,1,2,7
+marginal,single,42,3108,27,14,13,6,2,0,1,2,9
+marginal,double,42,33810,36,22,19,10,4,0,1,4,16
+union,base,42,126,11,10,8,4,1,0,1,1,5
+union,four,42,504,18,14,11,6,2,0,1,2,8
+union,single,42,9307,29,17,16,9,2,0,1,2,13
+union,double,42,100508,37,23,20,12,4,0,1,4,17
