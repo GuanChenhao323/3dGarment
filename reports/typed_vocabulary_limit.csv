@@ -1,0 +1,16 @@
+support,mode,n,unknown,structure,kind,side,full,open,max_nodes
+all,identity,500,0,495,488,486,171,129,4
+all,exact,500,0,496,489,489,173,129,7
+all,sewn,500,0,499,494,493,180,142,19
+unseen,identity,111,0,106,100,100,15,3,4
+unseen,exact,111,0,107,101,101,17,3,7
+unseen,sewn,111,0,110,106,105,17,7,19
+novel,identity,42,0,40,36,36,3,0,4
+novel,exact,42,0,40,36,36,3,0,7
+novel,sewn,42,0,42,39,39,3,1,19
+matched_set,identity,21,0,21,21,21,2,0,2
+matched_set,exact,21,0,21,21,21,2,0,5
+matched_set,sewn,21,0,21,21,21,2,1,14
+wrong_total,identity,16,0,16,16,16,1,0,2
+wrong_total,exact,16,0,16,16,16,1,0,5
+wrong_total,sewn,16,0,16,16,16,1,0,14
