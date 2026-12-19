@@ -38,7 +38,11 @@ def evaluate(draw, early, orig, replay, ref):
         if measure(base, g["drawing"], g["solution"], ops) != g["stats"]:
             raise ValueError("Motion changed")
         z, raw, proof = score(
-            {**g, "rules": draw["rules"]},
+            {
+                "drawing": g["drawing"],
+                "solution": g["solution"],
+                "rules": draw["rules"],
+            },
             orig["free"],
             ref,
             target,
