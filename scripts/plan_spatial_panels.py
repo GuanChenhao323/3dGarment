@@ -14,6 +14,7 @@ from local_choices import FROZEN
 from plan_conditional_links import private
 from plan_typed_links import attach
 from predict_stitch_program import digest, read
+from propose_bundle_graphs import Search
 from seam_fragments import signature
 from seam_owners import presence
 from train_spatial_panels import ARMS, SEED, channels, combine, spatial
@@ -69,6 +70,7 @@ def run(features, data, serial, plain, root, bands, first, replay):
         for k, choices in zip(keys, m["vocab"], strict=True)
     ]
     decoder = Decoder(keys, vocab)
+    verifier = Search(keys, vocab)
     parent = torch.tensor(m["parent"])
     scores = {}
     path = new / "all"
@@ -101,6 +103,7 @@ def run(features, data, serial, plain, root, bands, first, replay):
                     "train_typed_links",
                     "train_spatial_panels",
                     "decode_regional_programs",
+                    "propose_bundle_graphs",
                     "train_regional_programs",
                     "pool_fold_bands",
                     "seam_owners",
@@ -133,7 +136,7 @@ def run(features, data, serial, plain, root, bands, first, replay):
         for arm, (raw, merged) in scores.items():
             v = decoder.decode(merged[i - 1])["joint"]
             plans[arm] = attach(decoder, v, m["bank"], raw[i - 1])
-            check(decoder, m["bank"], plans[arm], raw[i - 1], merged[i - 1])
+            check(verifier, m["bank"], plans[arm], raw[i - 1], merged[i - 1])
         for arm, z0 in {**base_scores, **{k: t[1] for k, t in scores.items()}}.items():
             local[arm] = {
                 "present": presence(decoder, z0[i - 1]),
