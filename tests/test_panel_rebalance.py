@@ -74,3 +74,45 @@ def test_predeclared_gate():
         x = [r.copy() for r in records]
         x[j][k] = v
         assert not passes(x)
+
+
+def test_exposure_rebuild_and_overwrite():
+    from audit_rebalance_exposure import rebuild
+
+    k, v, y = toy([90, 10, 10, 90])
+    *_, counts = balance(k, v, y)
+    scores = rebuild(k, v, y, counts)
+    assert scores[0, (), True] == "up"
+    assert scores[1, (1,), True] == "down"
+    assert scores[3, (), False] == "down"
+    with pytest.raises(ValueError, match="exposure"):
+        rebuild(k, v, y, {**counts, "permuted": 0})
+
+
+def test_exposure_failures_and_unseen():
+    from audit_rebalance_exposure import METHODS, tally
+    from boundary_bundles import compile_actions
+
+    keys = [("a",), ("b",), ("a", "b")]
+    values = [(1, 0, 0), (1, 0, 0), ((0, 0, 0),)]
+    vocab = [[(), v] for v in values]
+    selected = dict(zip(keys, values, strict=True))
+    truth = {**selected, ("b",): (1, 0, 0, 0), ("c",): (0, 0, 0)}
+    actions = compile_actions(selected)
+    plans = {m: {"actions": actions, "picks": [1] * 3} for m in METHODS}
+    plans["base_typed"] = {}
+    cells = tally(keys, vocab, plans, truth, [-1] * 3, {(0, values[0], False): "down"})
+    assert cells["panel_present_down"]["typed_fixed"] == 1
+    assert cells["panel_present_unseen"]["typed"] == 0
+    assert cells["panel_present_outside"]["placebo"] == 0
+    assert cells["seam_present_unseen"]["typed"] == 1
+    assert sum(c["n"] for c in cells.values()) == 4
+    with pytest.raises(ValueError, match="sequence"):
+        tally(
+            keys,
+            vocab,
+            {**plans, "typed": {"actions": [], "picks": [1] * 3}},
+            truth,
+            [-1] * 3,
+            {},
+        )
