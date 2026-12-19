@@ -1,0 +1,5 @@
+subset,n,kind,inside,higher,lower
+eligible,96,gather,120,19,16
+eligible,96,ease,123,0,4
+in_pairs,29,gather,68,11,16
+in_pairs,29,ease,61,0,4

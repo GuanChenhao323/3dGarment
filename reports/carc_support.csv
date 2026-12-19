@@ -1,0 +1,17 @@
+source,menu,n,complete,full,all_pairs,all_designs,roles_pairs,roles_designs
+procedure,role,500,126,83,17,13,13,12
+procedure,support,500,126,80,7,10,7,10
+procedure,frequency1,500,126,68,0,0,0,0
+procedure,frequency2,500,126,70,1,2,1,2
+procedure,frequency4,500,126,72,5,6,5,6
+procedure,contour1,500,126,69,0,0,0,0
+procedure,contour2,500,126,71,1,2,1,2
+procedure,contour4,500,126,72,3,5,3,5
+emitted,role,500,126,96,41,29,41,29
+emitted,support,500,126,89,21,21,21,21
+emitted,frequency1,500,126,72,0,0,0,0
+emitted,frequency2,500,126,75,3,5,3,5
+emitted,frequency4,500,126,78,11,11,11,11
+emitted,contour1,500,126,72,0,0,0,0
+emitted,contour2,500,126,75,3,5,3,5
+emitted,contour4,500,126,77,6,6,6,6

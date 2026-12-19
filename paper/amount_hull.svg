@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 554" width="1100" height="554" role="img" aria-labelledby="title desc">
+<title id="title">Recovering numerical instructions with the same generated stitch roles</title>
+<desc id="desc">No individual estimator recovers both garments in any of 41 conflicting pairs. Interpolating with target information raises the ceiling to 17 pairs.</desc>
+<rect width="1100" height="554" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="22" y="33" fill="#153045" font-size="24" font-weight="700">Do the predicted numbers distinguish garments with the same sewing graph?</text>
+<text x="22" y="62" fill="#516777" font-size="17" font-weight="400">All estimates keep the model’s stitch addresses, operation types and donor sides fixed.</text>
+<text x="380" y="101" fill="#153045" font-size="18" font-weight="700">Complete instructions</text>
+<text x="762" y="101" fill="#153045" font-size="18" font-weight="700">Both garments correct</text>
+<text x="380" y="124" fill="#516777" font-size="15" font-weight="400">500 images, 96 with all roles correct</text>
+<text x="762" y="124" fill="#516777" font-size="15" font-weight="400">41 conflicting pairs from 29 images</text>
+<text x="22" y="149" fill="#007B72" font-size="18" font-weight="700">Prediction</text>
+<text x="22" y="326" fill="#AE411D" font-size="18" font-weight="700">Upper bounds using the reference</text>
+<text x="22" y="177" fill="#153045" font-size="17" font-weight="400">Model output</text>
+<rect x="380" y="164" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="164" width="210.77" height="14" fill="#007B72"/>
+<text x="695" y="177" fill="#007B72" font-size="18" font-weight="700">67</text>
+<rect x="762" y="164" width="246.00" height="14" fill="#E8EEF1"/>
+<text x="1021" y="177" fill="#007B72" font-size="18" font-weight="700">0</text>
+<text x="22" y="212" fill="#153045" font-size="17" font-weight="400">Lengths measured on the drawing</text>
+<rect x="380" y="199" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="199" width="201.33" height="14" fill="#007B72"/>
+<text x="695" y="212" fill="#007B72" font-size="18" font-weight="700">64</text>
+<rect x="762" y="199" width="246.00" height="14" fill="#E8EEF1"/>
+<text x="1021" y="212" fill="#007B72" font-size="18" font-weight="700">0</text>
+<text x="22" y="247" fill="#153045" font-size="17" font-weight="400">Training frequency</text>
+<rect x="380" y="234" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="234" width="226.50" height="14" fill="#007B72"/>
+<text x="695" y="247" fill="#007B72" font-size="18" font-weight="700">72</text>
+<rect x="762" y="234" width="246.00" height="14" fill="#E8EEF1"/>
+<text x="1021" y="247" fill="#007B72" font-size="18" font-weight="700">0</text>
+<text x="22" y="282" fill="#153045" font-size="17" font-weight="400">Length-weighted frequency</text>
+<rect x="380" y="269" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="269" width="226.50" height="14" fill="#007B72"/>
+<text x="695" y="282" fill="#007B72" font-size="18" font-weight="700">72</text>
+<rect x="762" y="269" width="246.00" height="14" fill="#E8EEF1"/>
+<text x="1021" y="282" fill="#007B72" font-size="18" font-weight="700">0</text>
+<text x="22" y="354" fill="#153045" font-size="17" font-weight="400">Select one of the four</text>
+<rect x="380" y="341" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="341" width="235.94" height="14" fill="#AE411D"/>
+<text x="695" y="354" fill="#AE411D" font-size="18" font-weight="700">75</text>
+<rect x="762" y="341" width="246.00" height="14" fill="#E8EEF1"/>
+<rect x="762" y="341" width="6.00" height="14" fill="#AE411D"/>
+<text x="1021" y="354" fill="#AE411D" font-size="18" font-weight="700">1</text>
+<text x="22" y="389" fill="#153045" font-size="17" font-weight="400">Interpolate between the four</text>
+<rect x="380" y="376" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="376" width="264.25" height="14" fill="#AE411D"/>
+<text x="695" y="389" fill="#AE411D" font-size="18" font-weight="700">84</text>
+<rect x="762" y="376" width="246.00" height="14" fill="#E8EEF1"/>
+<rect x="762" y="376" width="102.00" height="14" fill="#AE411D"/>
+<text x="1021" y="389" fill="#AE411D" font-size="18" font-weight="700">17</text>
+<text x="22" y="424" fill="#153045" font-size="17" font-weight="400">Any value in the training pool</text>
+<rect x="380" y="411" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="411" width="279.98" height="14" fill="#AE411D"/>
+<text x="695" y="424" fill="#AE411D" font-size="18" font-weight="700">89</text>
+<rect x="762" y="411" width="246.00" height="14" fill="#E8EEF1"/>
+<rect x="762" y="411" width="126.00" height="14" fill="#AE411D"/>
+<text x="1021" y="424" fill="#AE411D" font-size="18" font-weight="700">21</text>
+<text x="22" y="459" fill="#153045" font-size="17" font-weight="400">Any admissible number</text>
+<rect x="380" y="446" width="302.00" height="14" fill="#E8EEF1"/>
+<rect x="380" y="446" width="302.00" height="14" fill="#AE411D"/>
+<text x="695" y="459" fill="#AE411D" font-size="18" font-weight="700">96</text>
+<rect x="762" y="446" width="246.00" height="14" fill="#E8EEF1"/>
+<rect x="762" y="446" width="246.00" height="14" fill="#AE411D"/>
+<text x="1021" y="459" fill="#AE411D" font-size="18" font-weight="700">41</text>
+<rect x="22" y="483" width="1056.00" height="1" fill="#CBD7DE"/>
+<text x="22" y="510" fill="#516777" font-size="16" font-weight="400">Bar lengths use the attainable limits of 96 designs and 41 pairs. Counts include all scheduled inputs.</text>
+<text x="22" y="534" fill="#516777" font-size="16" font-weight="400">Each bound allows a separate choice per stitch. The training pool and interpolation use different candidate sets.</text>
+</g>
+</svg>
