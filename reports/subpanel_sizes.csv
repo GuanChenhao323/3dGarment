@@ -1,0 +1,13 @@
+support,drawing,choice,n,zero,one,two,three_four,five_plus,maximum
+novel,predicted,panel,37,1,9,9,11,7,8
+novel,predicted,forced,37,30,6,1,0,0,2
+novel,predicted,joint,37,1,9,8,12,7,10
+novel,declared,panel,38,2,11,12,7,6,7
+novel,declared,forced,38,29,7,2,0,0,2
+novel,declared,joint,38,2,11,11,7,7,8
+familiar,predicted,panel,39,1,7,6,16,9,8
+familiar,predicted,forced,39,33,3,2,1,0,4
+familiar,predicted,joint,39,0,7,6,15,11,8
+familiar,declared,panel,39,1,7,10,14,7,9
+familiar,declared,forced,39,30,6,3,0,0,2
+familiar,declared,joint,39,0,7,10,15,7,9
