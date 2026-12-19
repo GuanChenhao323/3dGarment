@@ -54,3 +54,15 @@ def test_serialization():
         assert canonical(canonical(c, f), f) == c
         assert canonical(c, f) == canonical(c, f ^ 1)
     assert [canonical(i, 2) for i in range(7)] == [0, 2, 1, 4, 3, 6, 5]
+
+
+def test_identical_drawing_control():
+    from grade_stitch_risk import validate
+
+    z = {"actions": [1], "operations": [0]}
+    q = {"actions": [1], "operations": [["gather", 0, 1.1]]}
+    plans = {"base_typed": z, "read": q, "joint": q, "address": z}
+    assert validate(plans) == {"changed_read": 1, "changed_draw": 0, "changed_base": 0}
+    plans["read"] = {"actions": [2]}
+    with pytest.raises(ValueError):
+        validate(plans)
