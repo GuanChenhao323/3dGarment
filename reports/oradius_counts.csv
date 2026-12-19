@@ -1,0 +1,7 @@
+support,method,n,within,within_clean,infeasible,above_ten,above_twenty,above_thirty
+all,emitted,14,14,11,0,0,0,0
+all,declared,14,6,5,0,8,6,3
+all,union,14,4,3,2,8,8,7
+remaining,emitted,8,8,6,0,0,0,0
+remaining,declared,8,0,0,0,8,6,3
+remaining,union,8,0,0,2,6,6,6

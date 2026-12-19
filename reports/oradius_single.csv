@@ -1,0 +1,5 @@
+kind,n,affected,blocked,seams,seams_blocked,seams_infeasible
+all,8,8,8,34,30,0
+seam_equal,8,0,0,0,0,0
+ease,8,2,2,6,4,0
+gather,8,6,6,28,26,0

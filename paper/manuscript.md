@@ -110,6 +110,10 @@ We examine this confound in a separate [controlled image experiment](../docs/cur
 
 Across the two columns, swapping Shape for Graph adds two and zero passing stitches, respectively. Averaging the two orders attributes one of the 57 additional passes to geometry and 56 to reassignment. Both estimates have paired intervals spanning zero. The heads each verify 117 designs, with three gains and three losses. Better matching can be useful, but this comparison gives little evidence of improved length execution on the same reference seams.
 
+**Can a stronger assignment loss remove the bottleneck?** We [trained two further heads](../docs/orbit-results.md), comparing a constant margin with one that decreases for geometrically similar target panels. The latter raised complete matches from 191 to 200 against Graph, but independent verification rose only from 117 to 119. Its IoU and cutting checks failed the predeclared comparison with the original Free head. We retain Free.
+
+Among 14 newly complete drawings against Graph, ten met every predicted request and still failed a directed reference check. Substituting all reference requests during final projection rescued just two. On the other eight, the [minimum-motion LP](../docs/orbit-radius.md) required more than the permitted 10 mm. For every one of the eight, even a single reference request could exceed the budget with all other requests removed. This result is conditional on the selected designs and the final solver's deformation family.
+
 ### 5.3 Coverage and reference quality
 
 Geometry rejects 26 images and Program rejects 32. Another ten and eleven, respectively, have no match. Geometry achieves complete initial matching on 141 designs, Program on 126. Both achieve zero complete matches among [111 targets](../reports/paired8_generation_capacity.csv) with a training-unseen oriented contour graph. This graph encodes cyclic boundary order, partners and flips, ignoring coordinates and panel names. Novelty within one procedural corpus cannot demonstrate coverage beyond its component library.
