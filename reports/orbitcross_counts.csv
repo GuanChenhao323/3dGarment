@@ -1,0 +1,4 @@
+method,control,n,crossed,same,both_complete,new_cut,fixed_cut,geometry2,assignment2,total2,interaction2,s00,s10,s01,s11,gain0,loss0,gain1,loss1
+adaptive,graph,500,500,327,186,10,10,2,132,134,0,8936,8937,9002,9003,3,2,5,4
+flat,graph,500,500,333,184,7,10,-11,61,50,-2,8936,8931,8967,8961,1,6,1,7
+adaptive,flat,500,500,335,187,10,7,10,74,84,4,8961,8965,8997,9003,6,2,8,2

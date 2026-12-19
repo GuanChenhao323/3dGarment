@@ -1,0 +1,13 @@
+method,control,n,crossed,metric,avg_ppm,lo_ppm,hi_ppm
+adaptive,graph,500,500,geometry,2000,-8000,12000
+adaptive,graph,500,500,assignment,132000,-60025,327000
+adaptive,graph,500,500,total,134000,-58000,330000
+adaptive,graph,500,500,interaction,0,-8000,8000
+flat,graph,500,500,geometry,-11000,-27000,0
+flat,graph,500,500,assignment,61000,-130025,255000
+flat,graph,500,500,total,50000,-140050,246000
+flat,graph,500,500,interaction,-2000,-10000,4000
+adaptive,flat,500,500,geometry,10000,-2000,23000
+adaptive,flat,500,500,assignment,74000,-121000,270000
+adaptive,flat,500,500,total,84000,-112050,280050
+adaptive,flat,500,500,interaction,4000,0,10000
