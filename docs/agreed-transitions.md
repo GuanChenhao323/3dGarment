@@ -1,0 +1,5 @@
+# Did the replacement number itself explain a new local pass?
+
+The [agreed gather comparison](agreed-gather-values.md) met the numerical screen by three local passes. Its instruction count dropped, and 231 equalities changed local pass state even though we only replaced gather ratios. This is a follow-up attribution check after seeing the outcomes. Read the sealed evaluation and no new drawings.
+
+Partition the 12 nonmodal gains and two losses by whether the target's own request changed, then by the losing instruction's correctness. With correct instructions in both versions, check fixed-map residual before rematch and own compliance. Count how many of the 299 changed nonmodal targets gained or lost instruction accuracy independently of solving. Separately partition equality switches by the same failure order and check whether their commands changed. Compare the strict outcomes with a descriptive version holding the original correspondence fixed. Never use that version to override the score. Keep results for all targets, including missing. Do not attribute a changed geometry to a particular neighboring stitch without isolating it.
