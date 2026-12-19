@@ -1,0 +1,7 @@
+arm,frame,condition,n,completed,retained,whole_loss,median_height_mm,clear,median_remote,final_converged,final_no_inside,final_median_strain95_pct,final_all_checks
+source,40,original,7,7,6,0,982.16,1,18,1,5,2.38,
+source,40,released,7,7,7,0,1100.32,2,12,1,5,22.68,
+source,60,original,7,7,3,0,872.6,0,21,1,5,2.38,
+source,60,released,7,7,7,0,1088.56,4,0,1,5,22.68,
+source,239,original,7,7,1,4,-10454.01,1,28,1,5,2.38,0
+source,239,released,7,7,2,3,178.57,4,0,1,5,22.68,1
