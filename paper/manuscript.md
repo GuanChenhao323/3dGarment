@@ -206,6 +206,8 @@ We then allowed the reference to choose among three planners and [all single and
 
 We then [estimated the probability that all members succeed on the same training example](../docs/joint-occurrences-results.md). Among 1,648 groups with all addresses matched, 560 passed, compared with 539 when summing member scores using the same examples and weights. Complete ordered plans fell from 362 to 361 in this comparison. On the 42 novel graphs only 11 of 126 plans had compatible sewing order across the three runs, and none recovered all requests.
 
+**Training against feasible alternatives.** We [added a margin](../docs/switch-margin-results.md) to the pooled structural scores for 73,814 balanced replacements of training assignments. With the original decoder and seed 1212, Typed recovered 317 graphs instead of 308 on the 500 development images. Complete programs stayed at 113, with six gains and six losses. On 42 novel graphs it recovered five under either loss, exchanging one success for one failure. The modified Shuffled and Marginal controls recovered six and seven respectively. This screen did not support expanding the comparison to additional seeds.
+
 ### 5.7 Editing and delivery
 
 We [read back the exported sewing lines and separately measured the triangulated rest boundary](../docs/paired8-transfer-results.md) at a nominal 25 mm resolution. All 76 verified designs in each of Program with Emitted and Geometry with Procedure retained the independent requirements on both branches. One Geometry with Procedure design lost compliance with its own instruction. Retained joint counts were 64 and 62 respectively. The rest mesh is generated directly from the analytic drawing.
