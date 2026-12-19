@@ -1,6 +1,6 @@
 # Beyond stitch pairing: Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 19 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 20 December 2026 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -148,6 +148,10 @@ Choosing the multiplier that maximizes the predicted pass probability on the giv
 
 Geometry rejects 26 images and Program rejects 32. Another ten and eleven, respectively, have no match. Geometry achieves complete initial matching on 141 designs, Program on 126. Both achieve zero complete matches among [111 targets](../reports/paired8_generation_capacity.csv) with a training-unseen oriented contour graph. This graph encodes cyclic boundary order, partners and flips, ignoring coordinates and panel names. Novelty within one procedural corpus cannot demonstrate coverage beyond its component library.
 
+**Can the same formats express a different construction?** We tested the two 8B models on [112 front views from NeuralTailor](../docs/external-fronts.md#external-8b-results), 16 per template family. The families limit the number of distinct construction decisions sampled. Sixteen sleeveless jackets use two fronts and one continuous back. The pinned [default upper choices](https://github.com/maria-korosteleva/GarmentCode/blob/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/design_params/default.yaml#L3-L8) instead [join two back halves](https://github.com/maria-korosteleva/GarmentCode/blob/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/garment_programs/bodice.py#L427-L482). This identifies a specific decomposition outside that branch. It does not exclude a similar appearance or establish library exclusion for the remaining designs.
+
+With the reference panels and connections supplied, [both grammars](../reports/external_8b_capacity.csv) accepted all 112 designs and preserved all 1,536 undirected stitch addresses. For this capacity check we filled the operation fields with equality placeholders. With only the image and prompt, [Geometry and Program](../reports/external_8b_transfer_scores.csv) generated the correct panel count on eight and two designs respectively. Neither recovered a complete unsigned contour graph. Geometry raw recovered ten reference stitches and Program with Emitted recovered four, with 24 and 15 generation rejections retained in the denominator. We cannot evaluate operation correctness on this collection because it lacks independent construction declarations. The gap between encoding and image generation leaves both the rendering change and the training distribution as possible sources of error.
+
 Even a supplied plan leaves geometry unresolved. In a [separate diagnostic](../docs/witness-dimensions-results.md) with a different generator we supply the exact discrete plan on 42 designs with training-unseen panel multigraphs. Only five recover complete correspondence. Supplying reference rule values cannot repair the missing identities. The 42 and 111 cohorts use different definitions of novelty.
 
 We also [replayed the source declarations](../docs/harvest-roundtrip-results.md) against the development references. Of 14,266 seams, 664 fail the directed tolerance on harvested coordinates and 652 on serialized drawings, with 642 failures in common. Most discrepancies are already present before serialization. We keep the declared labels and report this source of uncertainty. These discrepancies alone do not establish which measurements or declarations are incorrect.
@@ -185,6 +189,8 @@ We then tested whether an improvement in ordered programs leads to better drawin
 **Do individual panels benefit?** We [checked every incident stitch](../docs/panel-stars-results.md) on panels with at least one ease or gather. Among the 111 unfamiliar designs, 104 had such panels. Across the three runs, 663 of 3,852 panel evaluations had every join and no extra join at the initial geometric assignment. Of these, 521 kept the same endpoints after projection, 89 also recovered every instruction, and 55 passed both length and cutting checks. The training mode passed 63. The paired difference in the per-design fraction was −0.31 percentage points (95% image interval −1.36 to +0.43). A local pass did not require the remaining panels to match.
 
 ![Progressive checks on target panels with ease or gathering](panel_stars.svg)
+
+**Does local shading reveal missing pieces?** We [added a spatial image encoder](../docs/spatial-panels-results.md) to the discrete planner. Two equally sized models differed only in access to six fine-scale brightness channels. Among 828 reference panel instances on 42 unfamiliar graphs, the independent panel decisions omitted 63 with coarse inputs and 67 with fine inputs. After joint decoding both omitted 66. On all 500 images the fine model recovered two additional graphs but lost eight net complete ordered programs. These single-seed results give no support for adding these channels to the planner.
 
 ### 5.7 Editing and delivery
 
