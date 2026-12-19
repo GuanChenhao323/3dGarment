@@ -1,0 +1,5 @@
+label,n,harvest,above10,above30,decoded,ratio_changes_raw,ratio_changes_decoded
+intent_uncertain,31,31,25,14,31,0,0
+program_mismatch_unexplained,269,269,192,104,264,0,0
+program_warning,2439,348,24,0,335,0,0
+other,11527,16,0,0,22,0,0

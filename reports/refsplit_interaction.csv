@@ -1,0 +1,13 @@
+support,predicted,size,shape,both,n
+novel,0,0,0,1,30
+novel,0,0,1,1,2
+novel,0,1,0,1,4
+novel,0,1,1,1,1
+novel,1,0,0,1,1
+novel,1,0,1,1,2
+novel,1,1,0,1,1
+novel,1,1,1,1,1
+familiar,0,0,0,1,35
+familiar,0,0,1,1,4
+familiar,1,0,0,1,1
+familiar,1,1,1,1,2
