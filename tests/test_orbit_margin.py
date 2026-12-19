@@ -60,3 +60,31 @@ def test_gradient_and_brute_force(exact):
         direction = rng.normal(size=x.shape)
         slope = (f(x + 1e-6 * direction) - f(x - 1e-6 * direction)) / 2e-6
         assert (xt.grad.numpy() * direction).sum() == pytest.approx(slope, abs=1e-7)
+
+
+@pytest.mark.parametrize("mode", ["graph", "adaptive", "flat"])
+def test_batch_matches_individual(mode):
+    from train_orbit_margin import terms
+
+    rng = np.random.default_rng(27)
+    y = torch.tensor(rng.normal(size=(8, 13, 2)) * 8)
+    x = (
+        y[[1, 2, 0, 3, 4, 7, 6, 5]] + torch.tensor(rng.normal(size=y.shape))
+    ).requires_grad_()
+    plans = [
+        choices((4, ((0, 1), (1, 2), (2, 3)))),
+        choices((4, ((0, 1), (0, 2), (0, 3)))),
+    ]
+    parts = []
+    mats = []
+    for a, b, p in zip(x.chunk(2), y.chunk(2), plans, strict=True):
+        c = costs(a.detach().numpy(), b.numpy())
+        mats.append(margins(costs(b.numpy(), b.numpy()), p)[mode])
+        parts.append(penalty(a, b, c, best(c, p), mats[-1])[0])
+    _, batch, count = terms(x, y, plans, mats)
+    avg = sum(parts) / 2
+    assert count == sum(t.item() > 0 for t in parts)
+    torch.testing.assert_close(batch, avg)
+    torch.testing.assert_close(
+        torch.autograd.grad(batch, x)[0], torch.autograd.grad(avg, x)[0]
+    )
