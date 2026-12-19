@@ -297,7 +297,7 @@ def run(root, paired, refs, first, published):
         values = make_grid(model["bank"], {k: z[k] for k in z.files})
     truth = cohort(paired, refs)
     rows = []
-    out = root / "axis_grade"
+    out = root / "forest_grade"
     for i in PILOT if first else range(1, 501):
         f = f"case_{i:03d}.json"
         sig = {k: v[f] for k, (_, v) in src.items()}
