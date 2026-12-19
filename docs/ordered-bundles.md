@@ -1,0 +1,7 @@
+# Can the available bundle vectors repair the ordered type deficit?
+
+The [ordered audit](ordered-instructions-results.md) found nine novel designs with a candidate matching sewn order and flip, but only one could recover every operation type. Keep the same twelve candidates and cyclic correspondences. Distinguish a vocabulary limitation from a selection error.
+
+For each ordered-compatible candidate, compare its recorded commands against any full vector for the same selected local structural option from the 10,000 training programs. Then allow each stitch independently to choose from the vectors at that local slot. Do not change panels, stitch incidence, flips, cyclic order or the training medians. A shared vector must work on all parallel stitches of a panel pair and on both ends of each stitch. Test the same hierarchy of type, donor and 3 mm agreement. Preserve every excluded input in the denominator. Include previous nine, new three and the union. Cross-check the emitted solution against the previous assessment. Use the 16 pilot anchors and then 500.
+
+This uses access to the answers and cannot be deployed. If at least five of the nine admit a type-correct vector, prioritize vector selection. If only independent choices reach five, prioritize flexibility within bundles. Otherwise inspect missing local type support. If even the full-vector ceiling at 3 mm is below three, address numerical compatibility alongside type before fitting a new reader. Report the overall and unseen subsets separately.
