@@ -26,6 +26,8 @@ The second and third claims place stronger demands on the method. A system can s
 
 [EASE](https://arxiv.org/abs/2606.29419) controls material allowance relative to the body through local, directional scale factors on a body-surface mesh. Here an ease instruction specifies how much longer one sewing line may be than its partner. Both choices can vary on the same garment. For example, a loose garment can be assembled with equal-length joins.
 
+The role of a graph also depends on where it enters the pipeline. [GenPattern](https://research.polyu.edu.hk/en/publications/genpattern-dual-graph-enhanced-sewing-pattern-generation-via-mult/) uses graph convolutions to encode geometric and semantic dependencies during sequence generation. Our output graph exposes each sewing operation for execution and checking after decoding. [InverseDraping](https://arxiv.org/abs/2604.02764) infers a structured intermediate mesh from a draped 3D garment before recovering parametric patterns. Our image-conditioned experiments have no measured surface at inference.
+
 ## 3. A stitch-indexed program
 
 ### 3.1 Representation and supervision
@@ -133,6 +135,10 @@ This limit also appears outside the newly matched cases. Of 186 designs complete
 ![Decoding under a common distribution](material_stages.svg)
 
 On the [original 10,158 matched stitches](../docs/material-stages-results.md), switching from Median to Declared gains 80 projected length passes while losing 51 gather passes. Of the 42 removed gather commands with at least 90% predicted probability of gathering, 40 are true gathers. Probability mass dispersed over many multipliers can lose to a concentrated equality prediction. Fixed preserves Median's sites and directions and selects only the amounts. Count optimizes the sites as well, subject to Median's predicted number of gathers per design. Neither recovers the missing length performance on true gathers. These last two comparisons use intended cut lengths before closure.
+
+We [restored high-probability gathers](../docs/protect-gathers-results.md) wherever the length decision had requested equality. Of 104 restorations, 42 had an original match. The longer side was correct on all 40 confirmed gathers, yet only two reached the target length. [Supplying the true multiplier](../docs/restored-amounts-results.md) or its nearest inverse-grid value brought all 40 within tolerance. Only one of the 35 affected designs verified. Under the exact multiplier, 31 designs lacked a complete match at projection entry and three others retained excessive length residuals. Here, numerical resolution was sufficient and the intervention affected too few of the requirements for a whole garment.
+
+Choosing the multiplier that maximizes the predicted pass probability on the given side, [without selecting sites by reference](../docs/conditional-restoration-results.md), recovered one additional design under both policies. With low-probability gathers also suppressed, verification rose from 115 under Free to 121 and joint success from 60 to 61. The verification difference was +1.2 percentage points, with a 95% interval of −0.20 to +2.71 points when resampling contour groups. Panel IoU fell from .7410 to .7359, stitch F1 from .7694 to .7654, and cutting failures rose from 80 to 82. Both verified seven of the 111 training-unseen contours. We retain Free under the development decision rule.
 
 ### 5.3 Coverage and reference quality
 

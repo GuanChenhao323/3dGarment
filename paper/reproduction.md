@@ -1984,3 +1984,8 @@ wait "$trainer"
 ```
 
 The post-training driver runs rendering and grading on the 16 pilot cases before the 500 independent development inputs. It recomputes the Graph predictions and decisions to test the original pipeline. The original Free scores come from the checked archive. Per-design records and references stay private.
+
+
+## Choosing the amount of gathering
+
+The [material choice runs](../docs/material-choice-results.md#reproduction) fit the predictors and reconstruct closed patterns from a common vector proposal. The [fixed-address analysis](../docs/material-stages-results.md#reproduction) retains the first correspondence throughout and provides the direction-conditioned alternatives. Then run [role protection](../docs/protect-gathers-results.md#reproduction), the [selected amount diagnostic](../docs/restored-amounts-results.md#reproduction) and [blind conditional restoration](../docs/conditional-restoration-results.md#reproduction) in order. Only the diagnostic uses the reference locations in choosing which requests to replace. Its output goes to the final audit, never to blind generation. All studies reuse the same 500 development images. They provide no additional independent evaluation cohort.
