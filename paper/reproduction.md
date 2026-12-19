@@ -1989,3 +1989,8 @@ The post-training driver runs rendering and grading on the 16 pilot cases before
 ## Choosing the amount of gathering
 
 The [material choice runs](../docs/material-choice-results.md#reproduction) fit the predictors and reconstruct closed patterns from a common vector proposal. The [fixed-address analysis](../docs/material-stages-results.md#reproduction) retains the first correspondence throughout and provides the direction-conditioned alternatives. Then run [role protection](../docs/protect-gathers-results.md#reproduction), the [selected amount diagnostic](../docs/restored-amounts-results.md#reproduction) and [blind conditional restoration](../docs/conditional-restoration-results.md#reproduction) in order. Only the diagnostic uses the reference locations in choosing which requests to replace. Its output goes to the final audit, never to blind generation. All studies reuse the same 500 development images. They provide no additional independent evaluation cohort.
+
+
+## Alternative sewing graphs and program recovery
+
+Use the [four-plan reconstruction](../docs/four-free-plans-results.md#reproduction) to check the reference ceiling and the five fixed selectors. These are 500 designs with four proposals each, separate from the reserved set. The [program relabeling procedure](../docs/program-relabeling-results.md#reproduction-and-ties) verifies the minimum number of instruction edits under relaxed correspondence. It requires the earlier Joint ease archives. The verifier permits different optimal panel assignments and checks the archived witness costs. No input images, per-design assignments or generated patterns are distributed.

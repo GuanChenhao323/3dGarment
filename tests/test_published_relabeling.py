@@ -96,3 +96,29 @@ def test_ease_arms():
     for r in read("easebound_pairs"):
         s, w, m, c = (r[k] for k in ("support", "width", "method", "control"))
         assert by[s, w, m] - by[s, w, c] == r["gain"] - r["loss"]
+
+
+def test_reader_bound_matches_old_execution():
+    x = {(r["support"], r["method"]): r for r in read("joint_ease_scores")}
+    leaf = {
+        (r["support"], r["width"]): r
+        for r in read("leaf_counts")
+        if r["method"] == "separate"
+    }
+    rows = read("readerbound_scores")
+    assert len(rows) == 24
+    for r in rows:
+        s, m = r["support"], r["method"]
+        if s != "novel":
+            for k in ("n", "full_rule", "joint"):
+                assert r[k] == x[s, m][k]
+        if m == "separate":
+            assert r["possible"] == leaf[s, 1]["possible"]
+        assert r["n"] == sum(
+            r[k] for k in ("count", "graph", "kind", "side", "three", "possible")
+        )
+        assert r["joint"] <= r["full_rule"] <= r["eligible_complete"] <= r["possible"]
+        assert (
+            r["possible"]
+            == r["joint"] + r["unmatched"] + r["mismatched"] + r["execution_gap"]
+        )
