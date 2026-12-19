@@ -1,0 +1,9 @@
+# Does a global assembly metric hide the seam that failed?
+
+Alongside the [discordant-pair assembly](discordant-assembly.md), inspect the same named sewing addresses at the two ends of each pair. This is a secondary, exploratory diagnosis on seven selected development designs. The previously published example's garment-level results were already known. No trajectory is selected by final gap.
+
+Recreate independent directed requests from the initial draft and hold them fixed. In the unverified version identify every address with an analytic directed residual greater than 3 mm. Compare it with the identical edge pair in the verified version. Also report cases failing cutting or rematching, including any unverified drawing with no such residual. Require the simulated mesh's ordered stitch addresses and flips to match the analytic plan, check the saved trajectory hash, rest mesh and final vertices, and reproduce the whole-garment seam summary.
+
+Within each design with an affected seam and both complete trajectories, compute the unweighted mean of analytic residuals and of final mean point gaps on affected addresses, and the largest final point gap across those addresses. Compare the two versions in micrometres after rounding. Also count how often any failing address ties for the largest final mean gap among all seams of the unverified garment. Report a separate line without the previous example. Count missing and ineligible designs. Keep addresses and raw outputs private.
+
+The analytic residual concerns length and intended gathering, while the final gap is spatial separation of sampled stitch pairs. Neither has the same interpretation as cloth strain. A small final gap cannot by itself validate a drafting operation. These diagnostics do not estimate population correlations or manufacturing suitability.
