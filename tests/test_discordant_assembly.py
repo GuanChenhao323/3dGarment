@@ -56,3 +56,23 @@ def test_paired_difference_and_incomplete_handling():
     assert c["additional", "verified"]["clear_and_converged"] == 1
     assert c["all", "unverified"]["complete"] == 2
     assert c["all", "unverified"]["n"] == 3
+
+
+def test_component_maximum_and_threshold():
+    import numpy as np
+    from audit_assembly_height import classify
+
+    parts = [np.array([0, 1]), np.array([2])]
+    assert classify(parts, np.array([-100.0, 1.0, 1.0]), 1.0) == "neither"
+    assert classify(parts, np.array([-100.0, 0.0, 1.0]), 1.0) == "partial"
+    assert classify(parts, np.array([-100.0, 0.0, 0.0]), 1.0) == "whole"
+
+
+def test_bad_address_summary_and_ties():
+    from discordant_seams import affected
+
+    assert affected(
+        [1, 2], {1: 5, 2: 7, 3: 2}, {1: (0.4, 0.6), 2: (0.2, 0.8), 3: (0.4, 1.0)}
+    ) == {"largest": 1, "residual": 6000, "mean_gap": 300, "max_gap": 800}
+    with pytest.raises(ValueError, match="Incomplete mapping"):
+        affected([2], {1: 5}, {1: (0.4, 0.6)})
