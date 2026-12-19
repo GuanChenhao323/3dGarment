@@ -32,6 +32,8 @@ The second and third claims place stronger demands on the method. A system can s
 
 The role of a graph also depends on where it enters the pipeline. [GenPattern](https://research.polyu.edu.hk/en/publications/genpattern-dual-graph-enhanced-sewing-pattern-generation-via-mult/) uses graph convolutions to encode geometric and semantic dependencies during sequence generation. Our output graph exposes each sewing operation for execution and checking after decoding. [InverseDraping](https://arxiv.org/abs/2604.02764) infers a structured intermediate mesh from a draped 3D garment before recovering parametric patterns. Our image-conditioned experiments have no measured surface at inference.
 
+[Casey et al.](https://autodeskailab.github.io/aligning-constraint-generation/) use solver feedback to train CAD constraint generators while penalizing distortion and solver failures. Garment seams pose a different objective. A flat join can satisfy equality perfectly even when the design calls for gathering. Our evaluator checks the intended operation separately from the residual of the predicted one. [SemDraft](https://arxiv.org/abs/2610.21579) recovers sequences of patternmaking edits from two supplied patterns and verifies them by recompilation and replay. Here the image-conditioned generator must supply the boundaries and identify which pairs carry each relation.
+
 ## 3. A stitch-indexed program
 
 ### 3.1 Representation and supervision
@@ -205,6 +207,14 @@ We then tested whether an improvement in ordered programs leads to better drawin
 ![Progressive checks on target panels with ease or gathering](panel_stars.svg)
 
 **Does local shading reveal missing pieces?** We [added a spatial image encoder](../docs/spatial-panels-results.md) to the discrete planner. Two equally sized models differed only in access to six fine-scale brightness channels. Among 828 reference panel instances on 42 unfamiliar graphs, the independent panel decisions omitted 63 with coarse inputs and 67 with fine inputs. After joint decoding both omitted 66. On all 500 images the fine model recovered two additional graphs but lost eight net complete ordered programs. These single-seed results give no support for adding these channels to the planner.
+
+**Matching the numerical treatment across generators.** We gave Geometry the same length estimator and directed correction in a [development comparison](../docs/symmetric-execution-results.md). With lookup roles, switching from Geometry to Program reduced joint passes from 71 to 64. Replacing the lookup with emitted roles on the Program drawings recovered four passes, reaching 68. The total difference against Geometry was nine gains and twelve losses (−0.6 percentage points, paired 95% interval −2.4 to 1.2). Verification fell from 80 to 78, T2 from 115 to 110, mean IoU from .6799 to .6713 and stitch F1 from .6227 to .6082. Among 113 designs with complete initial assignments under both models, each pipeline passed 63 jointly. Geometry alone had complete assignments on 28 further designs and passed eight. Program alone did so on 13 and passed five. Neither achieved a complete assignment on any of 111 unseen signed contours.
+
+![Paired effects of the drawing and role source](symmetric_roles.svg)
+
+*The first three rows compare single adapters. The final row uses both adapters, giving the Program reader a second image pass with Geometry's drawing fixed. All rows use the same length estimator and directed correction.*
+
+This second pass increased joint success from 71 to 74 on Geometry drawings (four gains and one loss). Verification stayed at 80 (one gain and one loss). On both drawing sources, [every joint gain from the model's roles](../reports/continued_roles_paths.csv) occurred where lookup already passed independent verification. Only one of the four gains was shared across drawing sources. The improvement concerns which instructions were recovered, with little change to the number of drawings that passed the independent geometric checks.
 
 ### 5.7 Editing and delivery
 

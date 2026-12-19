@@ -1,0 +1,6 @@
+metric,geometry_higher,program_higher,shared,union,both_lookups_verified,shared_lower
+joint,4,4,1,7,1,0
+verified,1,1,0,2,0,0
+full_rule,4,4,1,7,1,1
+t2,4,3,0,7,0,1
+t1_fail,9,10,0,19,0,0
