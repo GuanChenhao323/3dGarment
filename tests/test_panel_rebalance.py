@@ -8,7 +8,11 @@ def toy(cells):
     rows = []
     for n, (a, b) in zip(cells, [(0, 0), (0, 1), (1, 0), (1, 1)], strict=True):
         rows.extend([[a, b + 2, a + 4, 6 + a]] * n)
-    return [("a",), ("b",), ("c",), ("a", "c")], [[(), (1,)]] * 4, torch.tensor(rows)
+    return (
+        [("a",), ("b",), ("c",), ("a", "c")],
+        [[(), (1,)] for _ in range(4)],
+        torch.tensor(rows),
+    )
 
 
 def test_preserves_each_label_and_placebo_histogram():
