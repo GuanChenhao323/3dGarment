@@ -1,0 +1,6 @@
+method,full_rule,self_pass,peak_um,panel_changed,lost,reassigned,f1_ppm,iou_ppm,stable_cut,t2,verified,joint,t2_failures,ease_failures,min_ratio,max_ratio
+previous,1,1,10000,1,3,0,903226,759032,0,1,0,0,0,0,,
+boundary,1,1,10000,1,3,0,903226,761122,0,0,0,0,8,8,0.097726,0.153467
+capped,1,1,7495,0,0,0,1000000,760636,1,0,0,0,10,10,0.097592,0.147133
+plain,1,1,7402,0,0,0,1000000,757500,1,0,0,0,10,10,0.097548,0.149986
+reserve,1,1,8257,0,0,0,1000000,748937,1,1,1,1,0,0,,
