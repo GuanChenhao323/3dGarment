@@ -2,7 +2,7 @@
 
 from html import escape
 
-from plot_contour_audit import BLUE, INK, ROOT, RUST, SLATE, TEAL, read
+from scripts.plot_contour_audit import BLUE, INK, ROOT, RUST, SLATE, TEAL, read
 
 
 def figure():

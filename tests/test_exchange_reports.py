@@ -81,7 +81,7 @@ def test_no_graph_gain_beyond_exchange_catalog():
 
 
 def test_edit_signs_and_chart():
-    from plot_exchange_results import ROOT, figure
+    from experiments.structure.plot_exchange_results import ROOT, figure
 
     assert (ROOT / "paper" / "exchange_results.svg").read_text(
         encoding="utf8"
@@ -104,7 +104,7 @@ def test_edit_signs_and_chart():
 
 
 def test_report_lines():
-    from plot_exchange_results import ROOT
+    from experiments.structure.plot_exchange_results import ROOT
 
     rows = read("exchanged_counts")
     doc = (ROOT / "docs" / "exchanged-training-results.md").read_text(encoding="utf8")
