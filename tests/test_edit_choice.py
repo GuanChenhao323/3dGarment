@@ -20,3 +20,13 @@ def test_exclude_empty_and_constant_lists():
     full = fit(data, "fullscore")
     assert full["lists"] == 1 and select(x, full) == 1
     assert select(x, fit(data, "planner")) == 0
+
+
+def test_keep_term_can_only_switch_original():
+    from experiments.structure.evaluate_edit_choice import no_keep
+
+    x = np.array([[1.0, 0.0], [0.0, 1.0], [0.0, 2.0]])
+    w = {"weights": [3.0, 1.0]}
+    assert select(x, w) == 0
+    assert no_keep(x, w) == 2
+    assert np.array_equal(w["weights"], [3.0, 1.0])
