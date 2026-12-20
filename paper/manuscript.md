@@ -280,7 +280,19 @@ This second pass increased joint success from 71 to 74 on Geometry drawings (fou
 
 Could other seams in the drawing resolve those numerical errors? We [reweighted training examples](../docs/conditional-stitch-lengths-results.md) using predicted lengths at other directed joins, holding the operations and drawings fixed. At 2 mm each 8B arm gained two complete instruction sets. At 3 mm the same 77 Geometry and 72 Program designs out of 500 passed before and after reweighting. This screen checked the instructions alone, before projection.
 
-### 5.7 Editing and delivery
+### 5.7 Which recovered instructions can the drawing satisfy?
+
+We [tested a second image generator](../docs/panel-role-projection-results.md) with named panel slots, predicted partners and continuous outlines. For each of three fixed fits we kept the 500 generated drawings unchanged across interventions. Counts below refer to 1,500 image–fit events. We averaged paired differences within each image before resampling 325 contour groups.
+
+For each panel, we looked for a single training profile that agreed with the predicted operations and donors around its boundary. Each disagreement cost log(2) in the sum of class logits. An endpoint control could select a separate profile for each edge. Sharing a profile increased complete programs from 235 to 239. Only one additional drawing passed jointly. Each of the other three required at least 11.705 mm of movement in our linear model, above the 10 mm limit.
+
+Holding these roles fixed, we estimated amounts by matching the two incident boundary sequences to training examples. Including surrounding roles increased complete programs from 270 to 273 but left the same 219 joint successes. The extra three programs required 18.941–20.628 mm. On the 111 unseen contours, only 14 of 333 generations had complete geometric matches. All seven recovered programs in this comparison exceeded the motion budget. These bounds concern the permitted deformation family and precede cutting and rematching.
+
+![Fixed-drawing role and numerical comparisons](panel_role_projection.svg)
+
+*Structure uses boundary connectivity. Context also uses predicted roles. Both improve joint success over Panel, but neither surpasses the original Typed reader. Context adds one cutting failure net and lowers mean stitch F1 by 0.00235 relative to Panel, failing both preservation criteria.*
+
+### 5.8 Editing and delivery
 
 **Should an edit preserve the observed proportion?** Where the emitted and lookup roles disagreed, we [changed either edge by ±6 mm](../docs/locked-edge-results.md), pinned it and updated the opposite edge within a 10 mm per-vertex budget. A local pass requires the intended length change, a passing independent target, no newly broken matched neighbor and no cutting failure. Of 1,589 Program disagreements, 572 matched a reference and 226 passed before editing. On these 226, the mean success rate over 73 designs was 39.96% for emitted roles, 51.51% for lookup and 71.96% for propagating the measured ratio. The latter reuses lengths already known to satisfy the check.
 
