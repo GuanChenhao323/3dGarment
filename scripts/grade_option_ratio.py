@@ -34,6 +34,23 @@ FIRST = "3ab442ddb20d4442c3433992f1bba76701b5c24504f71daf38a818580e38d0b8"
 TEST = ("both", "incidence", "oriented", "exact", "pooled")
 
 
+def archived_structure(option):
+    # grade_seam_probability also evaluates three instruction levels.
+    # Compare the complete structural record for these pre-command proposals.
+    if set(option) != {*METRICS, "kind", "donor", "full"}:
+        raise ValueError("Unexpected archived score schema")
+    if (
+        not 0
+        <= option["full"]
+        <= option["donor"]
+        <= option["kind"]
+        <= option["oriented"]
+        <= 1
+    ):
+        raise ValueError("Inconsistent archived instruction scores")
+    return {k: option[k] for k in METRICS}
+
+
 def evaluate(lib, model, truth, target, old, plan, mode):
     s = lib.dec
     menu = np.zeros(len(s.groups), dtype=bool)
@@ -51,7 +68,7 @@ def evaluate(lib, model, truth, target, old, plan, mode):
         seen.add(profile(s, ids))
         raw = tally(c, target, base["actions"])
         score = {k: raw[k] for k in METRICS}
-        if (mode == "sum" or not i) and score != old["options"][i]:
+        if (mode == "sum" or not i) and score != archived_structure(old["options"][i]):
             raise ValueError("Changed scoring")
         if i and mode != "sum":
             last = plan["steps"][i - 1][-1]

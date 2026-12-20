@@ -2,8 +2,25 @@ import itertools
 
 import numpy as np
 import pytest
+from grade_option_ratio import archived_structure
 from propose_bundle_graphs import Search
 from propose_option_ratio import profile, ratio
+
+
+def test_archived_instruction_fields_do_not_change_structural_check():
+    scores = dict.fromkeys(
+        ("valid", "panels", "stitches", "both", "incidence", "oriented", "exact"), 1
+    )
+    event = dict(scores, kind=1, donor=1, full=0)
+    assert archived_structure(event) == scores
+    for k in scores:
+        assert archived_structure(dict(event, **{k: 0}, kind=0, donor=0)) != scores
+        with pytest.raises(ValueError):
+            archived_structure({j: v for j, v in event.items() if j != k})
+    with pytest.raises(ValueError):
+        archived_structure(dict(event, kind=0))
+    with pytest.raises(ValueError):
+        archived_structure(dict(event, other=1))
 
 
 @pytest.mark.parametrize("mode", ["new", "base"])
