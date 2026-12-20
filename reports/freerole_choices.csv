@@ -1,0 +1,13 @@
+subset,arm,drafts,changed_drafts,peak,errors,raw_errors,unseen,changed
+all,edge,1500,56,0,1007,1091,29,88
+all,panel,1500,282,256,366,1091,29,468
+all,near,1500,331,150,1071,1915,139,572
+all,shift,1500,541,1008,2773,4413,29,1013
+unseen,edge,333,26,0,446,488,17,50
+unseen,panel,333,108,256,202,488,17,192
+unseen,near,333,121,150,506,844,74,230
+unseen,shift,333,153,480,955,1443,17,313
+novel,edge,126,18,0,307,342,8,38
+novel,panel,126,56,256,161,342,8,120
+novel,near,126,66,150,266,485,48,147
+novel,shift,126,65,168,465,681,8,135
