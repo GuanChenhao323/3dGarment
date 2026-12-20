@@ -13,7 +13,7 @@ Recomputed both instruction streams and every lookup level on the [same drawings
 
 Another 26 and 32 designs were rejected. Of 2,274 changed instructions on incomplete Geometry drawings, 1,450 lacked a matched reference. They cannot be scored as individual recovered commands. They can still move neighboring edges in the coupled solve. A complete match is required by the joint endpoint itself. The concentration of extra damage on incomplete designs is an empirical result.
 
-The largest net loss on Geometry is the transition from a size-specific Named hit to an Ordinal word fallback (two gains, 97 losses), then to an Ordinal key without sizes (three gains, 66 losses). After removing free edges, a binary occupancy word consists entirely of ones. It encodes degree while losing gap positions. Across all previous levels, commands with the most specific Ordinal key gained 44 and lost 26. Program had the same sign there (32 gains, 20 losses). These are local before/after counts. They do not assign blame for neighboring seam damage.
+The largest net loss on Geometry is the transition from a size-specific Named hit to an Ordinal word fallback (two gains, 97 losses), then to an Ordinal key without sizes (three gains, 66 losses). After removing free edges, a binary occupancy word consists entirely of ones. It encodes degree while losing gap positions. Across all previous levels, commands with the most specific Ordinal key gained 44 and lost 26. Program had the same sign there (33 gains, 20 losses). These are local before/after counts. They do not assign blame for neighboring seam damage.
 
 Register a [single whole-drawing fallback](sewn-address-backoff.md) using only observable training support. No access to initial reference completeness at prediction time.
 
