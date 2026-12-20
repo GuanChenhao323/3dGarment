@@ -8,7 +8,8 @@ from plan_panel_scales import (
     reach,
     resize,
 )
-from test_free_boundary_lengths import sample
+
+from tests.test_free_boundary_lengths import sample
 
 
 def test_need_scale():
@@ -42,7 +43,11 @@ def test_center_and_offsets():
             ["line"],
         ],
     }
-    g = {"panels": [d], "stitches": []}
+    g = {
+        "meta": {"n_panels": 1, "n_stitches": 1},
+        "panels": [d],
+        "stitches": [[["a", 0], ["a", 2], 0]],
+    }
     z = resize(g, {"a": 0.05})
     assert np.mean(z["panels"][0]["verts"], axis=0) == pytest.approx([60, 60])
     assert d["edges"][1][1] == 8
