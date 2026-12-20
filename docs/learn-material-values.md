@@ -1,0 +1,28 @@
+# Learning two material values and the seams that use them
+
+The [capacity test](two-material-values-results.md) permits extra typed values and chooses their destinations with the answer. Here both the proposals and the bindings must come from training and prediction alone. This development experiment is conditional on Joint's first signed graph and existing role proposals. It is a second-stage model using an additional Program image pass. It cannot fix topology. Keep all reserved evaluations closed.
+
+## Data and supervision
+
+1. Exercise the implementation on the first 128 training ranks and the next eight supplied layouts. Fit on ranks 1–8,000 and predict the last 2,000 training layouts from their sewn slots, mates, flips and cached images. Read no target quantities or lengths for the queries until scoring. Use only Ordinal fitted on the same prefix. These supplied-layout results test conditional estimation, with a fixed identity correspondence. The archived feature projection itself predates this split. This is an internal diagnostic, not independent test data.
+2. Refit on 10,000 programs and use all 500 development images with the [sealed first proposals](cross-draft-fields-results.md). Reproduce every Ordinal command. Offer the compatible Port Whole command alongside it. No role outside those offers is possible. A rejected auxiliary draft falls back to Ordinal. Use an eight-recipient pilot before the 500, retaining the full rotation pool. Seal each prediction set before scoring. Require a consistent independent signed cyclic correspondence for each level. Count incompatible orders and failed proposals as failures.
+
+## Predictor
+
+For each address learn the expected indicator that a complete command passes the type, donor and 3 mm check. An address uses names and sewn ranks of both endpoints, flip and both sewn degrees. With fewer than 16 training observations, drop degrees, then keep the original command when fewer than 16 remain. Reversing operands must reverse the side bit. Use the program-declared training role and numerical value and its decoded training receiver length. For a directed request of type k and amount t on receiver L, the label at v is one for the correct role when L |v − t| ≤ 3(t+c), where c is one for ease and zero for gathers. Equality uses the type alone. No test lengths.
+
+Use the archived 1,440-channel projected visual features, standardize on the fit prefix with SD floor .01, clip to ±5, compress with a fixed 192-column Gaussian projection (seed 1212) and normalize each row. Fit ridge with unit penalty and unpenalized intercept per address, using the same linear weights for all candidate indicators. The signed scores are not calibrated probabilities. Frequency replaces regression by the empirical mean. Rotation uses the same regression with the next image's features cyclically on the query split. Structure and originally offered commands always stay fixed.
+
+## Exact decoder on a finite grid
+
+Compare the original offers on each stitch. Allow an extra value to override the number of any offered role of its own type while preserving donor. Use 51 uniformly spaced ease caps from 0 through .10 and .125 to .5 in steps of .025, and 161 log-spaced gather multipliers from 1.1 through 3. Existing offers are unquantized. This restricts only new values. Allow reuse across arbitrary panel pairs.
+
+Select up to two typed values to maximize the sum of predicted hits after assigning each stitch independently to an original offer or a compatible selected value. If a and b are the vectors of nonnegative gains over the best original command, the two-value gain is (sum(a)+sum(b)+‖a−b‖₁)/2. Search all pairs including a null value. Prefer no override, then original offer order and grid order on ties. Round scores to ten decimal places to stabilize ties. Keep the exact two-value optimum, its stitch assignments and the counterfactual offers. Verify pair optimization against explicit enumeration on small inputs.
+
+Compare Ordinal, Port Whole where available, predicted choice without new values, two gathers, one of each, freely typed two (primary), and unlimited independent amounts. Use two freely typed values also with Frequency and Rotation. Score all assigned commands without access to the target at inference.
+
+## Readouts and decision
+
+For every arm report whole type, role and full recovery and the number of modified designs and seams. For the internal study also count correctly specified stitches. For development, replay all previous individual grades, and report paired gains, losses and 95% bootstrap intervals across the original contour groups. Report full hits if references assign either original offer and the predicted values, and then with the automatically selected roles fixed but the assignment of compatible amounts optimized. Include all original order failures. These two readouts use answers, so only the fully autonomous scores determine whether to move to the drawing test.
+
+Advance Adaptive to projection if it adds at least three complete development programs over Ordinal, beats the no-new-value selector and Rotation, and loses no net full programs on either the 111 unfamiliar contours or the 42 new graphs. Separately require a strict full gain over both fixed allocations to claim a benefit of adaptive typing. If the learned pair supplies fewer than ten additional full programs even with privileged assignment over the original per-seam oracle, focus on value estimation before more assignment learning. Otherwise measure assignment losses. Do not substitute these structural endpoints for verified drawings.
