@@ -1,0 +1,5 @@
+method,control,hits,base,delta,lo,hi,advance
+visual,wrong_images,11,6.8016,4.1984,0.38868,8.48106,0
+joint,wrong_images,8,5.6994,2.3006,-0.50306,5.52104,0
+reference_best,length,25,2.0,23.0,16.0,30.0,0
+reference_worst,length,15,2.0,13.0,7.0,19.0,1

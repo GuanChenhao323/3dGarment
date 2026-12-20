@@ -73,3 +73,28 @@ def test_single_witness_per_garment():
     assert correct(ops, groups, req) == 1
     t = {tuple(g["key"]): {0: (1.2, 1, 1), 1: (2.0, 1, 1)} for g in groups}
     assert sufficient(groups, req, t) == {"individual": 1, "tuples": 0}
+
+
+def test_report_controls_and_figure():
+    from plot_gather_vectors import ROOT, figure, read
+
+    assert figure() == (ROOT / "paper/gather_vectors.svg").read_text(encoding="utf8")
+    counts = {(r["subset"], r["method"]): r for r in read("vecpool_totals")}
+    for row in read("vecpool_pairs"):
+        a, b = [
+            int(counts[row["subset"], m][row["metric"]])
+            for m in ("joint", row["control"])
+        ]
+        assert a - b == int(row["delta"])
+        if row["metric"] != "correct":
+            assert a - b == int(row["gain"]) - int(row["loss"])
+    s = read("groupedit_support")[0]
+    assert (
+        int(s["single"]) + int(s["multi"]) + int(s["both"])
+        == int(s["one"]) + int(s["several"])
+        == 45
+    )
+    assert [r["method"] for r in read("vecrank_pairs") if int(r["advance"])] == [
+        "reference_worst"
+    ]
+    assert read("vecpool_gate")[0]["advance"] == "0"
