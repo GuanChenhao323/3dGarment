@@ -1,0 +1,10 @@
+support,n,matched_designs,kind,min_errors_per_design,max_errors_per_design,affected,total,both,only_one,miss,same_seam_equal,same_ease,same_gather,different
+all,500,356,seam_equal,0,20,56,6213,5929,24,260,0,36,217,7
+all,500,356,ease,0,20,69,733,412,34,287,38,0,241,8
+all,500,356,gather,0,20,54,1385,1008,41,336,189,142,0,5
+unseen,111,41,seam_equal,0,20,14,1055,993,6,56,0,0,55,1
+unseen,111,41,ease,0,20,22,153,48,9,96,16,0,80,0
+unseen,111,41,gather,0,20,5,303,236,16,51,47,4,0,0
+novel,42,9,seam_equal,4,20,6,316,284,4,28,0,0,27,1
+novel,42,9,ease,4,20,8,63,6,0,57,14,0,43,0
+novel,42,9,gather,4,20,2,78,57,9,12,11,1,0,0
