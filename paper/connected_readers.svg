@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 369" width="1010" height="369" role="img" aria-labelledby="title">
+<title id="title">Directed role recall and exhaustive alternative donor combinations on unseen contours</title>
+<rect width="1010" height="369" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="18" y="29" font-size="20" fill="#153045" font-weight="700">A   Can a new reader recover all roles?</text>
+<text x="18" y="54" font-size="15" fill="#516777" font-weight="400">111 unseen contours  /  best of 64 entries</text>
+<rect x="18" y="76" width="14" height="12" fill="#246298"/>
+<text x="39" y="87" font-size="15" fill="#153045" font-weight="400">Sewn order</text>
+<rect x="186" y="76" width="14" height="12" fill="#007B72"/>
+<text x="207" y="87" font-size="15" fill="#153045" font-weight="400">Full boundary</text>
+<text x="18" y="129" font-size="15" fill="#153045" font-weight="400">Copy</text>
+<rect x="131" y="110" width="276" height="11" fill="#246298"/>
+<text x="414" y="120" font-size="14" fill="#246298" font-weight="700">12</text>
+<rect x="131" y="125" width="0" height="11" fill="#007B72"/>
+<text x="138" y="135" font-size="14" fill="#007B72" font-weight="700">0</text>
+<text x="18" y="172" font-size="15" fill="#153045" font-weight="400">Graph</text>
+<rect x="131" y="153" width="184" height="11" fill="#246298"/>
+<text x="322" y="163" font-size="14" fill="#246298" font-weight="700">8</text>
+<rect x="131" y="168" width="46" height="11" fill="#007B72"/>
+<text x="184" y="178" font-size="14" fill="#007B72" font-weight="700">2</text>
+<text x="18" y="215" font-size="15" fill="#153045" font-weight="400">Shape</text>
+<rect x="131" y="196" width="161" height="11" fill="#246298"/>
+<text x="299" y="206" font-size="14" fill="#246298" font-weight="700">7</text>
+<rect x="131" y="211" width="23" height="11" fill="#007B72"/>
+<text x="161" y="221" font-size="14" fill="#007B72" font-weight="700">1</text>
+<text x="18" y="258" font-size="15" fill="#153045" font-weight="400">Metric</text>
+<rect x="131" y="239" width="230" height="11" fill="#246298"/>
+<text x="368" y="249" font-size="14" fill="#246298" font-weight="700">10</text>
+<rect x="131" y="254" width="0" height="11" fill="#007B72"/>
+<text x="138" y="264" font-size="14" fill="#007B72" font-weight="700">0</text>
+<text x="18" y="301" font-size="15" fill="#153045" font-weight="400">Shift image</text>
+<rect x="131" y="282" width="69" height="11" fill="#246298"/>
+<text x="207" y="292" font-size="14" fill="#246298" font-weight="700">3</text>
+<rect x="131" y="297" width="23" height="11" fill="#007B72"/>
+<text x="161" y="307" font-size="14" fill="#007B72" font-weight="700">1</text>
+<text x="18" y="349" font-size="14" fill="#516777" font-weight="400">A single candidate must get every type and side right.</text>
+<rect x="486" y="15" width="1" height="337" fill="#D7E0E5"/>
+<text x="507" y="29" font-size="20" fill="#153045" font-weight="700">B   What did deduplication remove?</text>
+<text x="507" y="54" font-size="15" fill="#516777" font-weight="400">Same eight targets with exact boundary matches</text>
+<text x="507" y="102" font-size="24" fill="#153045" font-weight="700">95024</text>
+<text x="612" y="100" font-size="15" fill="#153045" font-weight="400">possible joins across 111 images</text>
+<text x="507" y="136" font-size="24" fill="#153045" font-weight="700">110</text>
+<text x="612" y="134" font-size="15" fill="#153045" font-weight="400">joins with a matching boundary</text>
+<text x="507" y="170" font-size="24" fill="#AE411D" font-weight="700">0</text>
+<text x="612" y="168" font-size="15" fill="#153045" font-weight="400">designs with all operation types correct</text>
+<text x="507" y="214" font-size="16" fill="#153045" font-weight="700">Minimum number of role edits across eight designs</text>
+<text x="507" y="251" font-size="15" fill="#153045" font-weight="400">Retained</text>
+<rect x="627" y="235" width="302.25" height="20" fill="#516777"/>
+<text x="937.25" y="251" font-size="15" fill="#516777" font-weight="700">65</text>
+<text x="507" y="291" font-size="15" fill="#153045" font-weight="400">Best available</text>
+<rect x="627" y="275" width="227.85000000000002" height="20" fill="#007B72"/>
+<text x="862.85" y="291" font-size="15" fill="#007B72" font-weight="700">49</text>
+<text x="507" y="349" font-size="14" fill="#516777" font-weight="400">Best available uses the reference to choose among all joins.</text>
+</g></svg>

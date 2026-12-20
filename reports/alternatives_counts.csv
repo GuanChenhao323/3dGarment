@@ -1,0 +1,10 @@
+subset,n,scope,exact,kind,roles,full
+all,500,base,319,239,230,139
+all,500,same,319,251,243,148
+all,500,all,323,254,246,149
+unseen,111,base,8,0,0,0
+unseen,111,same,8,0,0,0
+unseen,111,all,8,0,0,0
+novel,42,base,2,0,0,0
+novel,42,same,2,0,0,0
+novel,42,all,2,0,0,0

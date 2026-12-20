@@ -1,0 +1,7 @@
+subset,all_pairs,filtered,band,images,matches,several,role_hits,crossing_only,best_errors
+all,432984,77784,retained,204,54155,202,147,,
+all,432984,77784,missing,4,19,3,3,,
+unseen,95024,511,retained,8,110,8,0,0,49
+unseen,95024,511,missing,0,0,0,0,0,0
+novel,40644,82,retained,2,18,2,0,0,18
+novel,40644,82,missing,0,0,0,0,0,0
