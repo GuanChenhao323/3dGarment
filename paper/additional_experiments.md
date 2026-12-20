@@ -320,4 +320,12 @@ On the 42 development designs with novel panel multigraphs, matching local link 
 
 A [target-assisted search](../docs/conditional-role-limit.md) could choose any feasible structure from the full dictionary, retaining each model's first command vector for every possible bundle. It recovered all directed roles on at most 11 of the 42 for any one model. Allowing the search to select within the first two vectors per bundle raised Directed's ceiling from nine to 26. Training frequency alone allowed 27. Even with unrestricted role selection the fixed training medians allowed only three complete programs. These are limits on candidate coverage with access to answers.
 
+## S19. Joint selection around a panel boundary
+
+We [trained two transition tables](../docs/boundary-transitions-results.md) for consecutive sewn edges that belong to different panel pairs. One table covers touching edges and the other covers gaps of unsewn edges. States express a command from the current panel's viewpoint. A single variable chooses a vector of commands covering all parallel stitches in a pair. We trained on 10,000 patterns by conditional likelihood given the other true vectors. At inference we maximized the joint score exactly over the first two predicted alternatives at each pair, retaining cycles.
+
+On Typed's generated structures, the new policy gained five and lost six complete sets of directed operations on 500 development images. The paired difference was −0.2 percentage points (95% interval −1.52 to +1.09 across contour groups). Full programs fell from 113 to 111. A second planner, Directed, also lost one net directed program. Neither recovered any complete directed program on the 42 novel graphs.
+
+The [structure and command comparison](../docs/cross-structure-menus.md) gave the reference control of each decision separately. Keeping Directed's first structure allowed zero of the 42 with its top two command vectors per bundle and four with every vector. Choosing among four generated structures raised those limits to one and six. The 26 and 39 attainable with the full structural vocabulary in S18 therefore require substantial changes to structural generation. Fixed medians further limit numerical accuracy.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
