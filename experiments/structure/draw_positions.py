@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import draw_panel_vectors as vectors_lib
 import torch
 from direct_gather_mode import finish
 from draw_panel_vectors import proposals
@@ -98,15 +99,42 @@ def generate(ctx, i, seq, codes, test):
     orig = render_choice(net, image, cls, rec, seq, i, 1.1)["drawing"]
     d = orig
     if orig["status"] == "ok":
+        # The shared wrapper validates ratios for the other, linked heads.
+        # Call only the unlinked head here. It ignores the ratio argument.
+        h, k, v = vectors_lib.encode(
+            net, image, vectors_lib.trajectory(seq)[None], torch.tensor([len(seq)])
+        )
+        (base_values, sides), _, mask = vectors_lib.states(h[0], k[0], v[0], seq, cls)
+        features = vectors_lib.combine(base_values, sides, "paired")
+        idx, nxt, *_ = vectors_lib.links(seq)
+        a = idx[:, :2].flatten()
+        edges = (mask.long().cumsum(0) - 1)[torch.stack([a, nxt[a]], 1)]
+        kind = k[0].argmax(1)
+        controls = 60 * v[0, a, 2:6].sinh()
+        top = vectors_lib.topology(vectors_lib.sizes(seq), edges, len(features))
 
-        def free(m):
-            return proposals(net, image, seq, vec, cls, orig, codes[m])["free"][
+        def free(ops):
+            ratio = torch.ones(len(ops), 2)
+            for j, op in enumerate(ops):
+                if op:
+                    typ, donor, value = op
+                    ratio[j, donor] = value if typ == "gather" else 1 + value
+            xy = vec["free"](features, edges, kind[a], controls, ratio, False, top)[0]
+            if not torch.isfinite(xy).all():
+                raise ValueError("Invalid vertices")
+            return vectors_lib.redraw(
+                orig["geometry"], seq, kind.tolist(), v[0], mask, (xy / 120).asinh()
+            )
+
+        d = free(codes["equal"])
+        if test and (
+            d != free(codes["program"])
+            or d
+            != proposals(net, image, seq, vec, cls, orig, codes["equal"])["free"][
                 "drawing"
             ]
-
-        d = free("equal")
-        if test and d != free("program"):
-            raise ValueError("Program entered Free drawing")
+        ):
+            raise ValueError("Free coordinates changed")
         if d["status"] == "ok" and structure(d["geometry"]) != shape(seq):
             raise ValueError("Drawing changed stitching")
     return solve(d, codes)
