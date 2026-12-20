@@ -1,0 +1,60 @@
+import pytest
+from draw_assignment_prior import ARMS, programs
+from report_assignment_prior import CONTRASTS, ORDER, advance
+
+
+def test_differences():
+    score = {"free": 8, "adaptive": 11, "role": 10, "combined": 18}
+    values = {
+        k: sum(v * score[m] for v, m in zip(weights, ORDER, strict=True))
+        for k, weights in CONTRASTS.items()
+    }
+    assert values == {
+        "adaptive_free": 3,
+        "combined_role": 8,
+        "combined_adaptive": 7,
+        "interaction": 5,
+    }
+
+
+def test_gate():
+    ref = {
+        "n": 500,
+        "plan": "base",
+        "subset": "all",
+        "decoder": "role",
+        "feasible": 85,
+        "cut_fail": 32,
+        "complete": 185,
+        "iou_ppm": 360000000,
+        "f1_ppm": 370000000,
+    }
+    alt = {
+        **ref,
+        "decoder": "combined",
+        "complete": 186,
+        "cut_fail": 37,
+        "iou_ppm": 359000000,
+    }
+    assert advance([alt, ref])
+    for key, value in [
+        ("complete", 185),
+        ("cut_fail", 38),
+        ("feasible", 84),
+        ("iou_ppm", 358999999),
+        ("f1_ppm", 368999999),
+    ]:
+        assert not advance([ref, {**alt, key: value}])
+
+
+def test_deduplication_counts_distinct_controls():
+    base = {"actions": [1], "operations": [0], "mode": [0]}
+    plans = dict.fromkeys(ARMS, base)
+    runs = dict.fromkeys(ARMS, 0)
+    assert programs(plans, runs) == [base]
+    for field in base:
+        changed = {**base, field: [2]}
+        v = {**plans, "local": changed}
+        with pytest.raises(ValueError):
+            programs(v, runs)
+        assert programs(v, {**runs, "local": 1}) == [base, changed]
