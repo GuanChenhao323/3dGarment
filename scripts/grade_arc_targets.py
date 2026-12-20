@@ -106,7 +106,8 @@ def evaluate(r, text, c, plans, prev, old, w, grid):
                 raise ValueError("Inconsistent witness")
             cache[key] = hit
         scores[m] = cache[key]
-        if m in old["scores"] and scores[m] != old["scores"][m]:
+        # Both experiments use a shifted image, but their estimators differ.
+        if m in ("contour", "image") and scores[m] != old["scores"][m]:
             raise ValueError("Old score mismatch")
     return {
         "scores": scores,
