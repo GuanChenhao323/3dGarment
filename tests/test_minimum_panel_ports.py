@@ -2,7 +2,8 @@ import random
 
 from find_minimum_panel_ports import build, cover, find_source, width
 from fragment_cover import Layout, graph, partition
-from test_fragment_cover import example
+
+from tests.test_fragment_cover import example
 
 
 def test_exact_width_against_enumeration():
