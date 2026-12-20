@@ -250,6 +250,21 @@ class Problem:
             ceiling = (
                 mu @ b + nu @ e + np.maximum(low * residual, high * residual).sum()
             )
+            # The relaxation sometimes finds an integral assignment before
+            # all arcs are expanded. Only its actual cyclic score is feasible.
+            y = np.rint(lp.x[:n])
+            actual = A[: len(self.lower), :n] @ y
+            if (
+                np.all(y >= low[:n])
+                and np.all(y <= high[:n])
+                and np.all(actual >= self.lower)
+                and np.all(actual <= self.upper)
+            ):
+                candidate = self.ids[y[self.a.width :] > 0].tolist()
+                score = self.base @ y + self.prior.score(mode, candidate)
+                if score > floor:
+                    ids = candidate
+                    floor = score
             if ceiling < floor - 1e-5:
                 raise ValueError("Invalid relaxation")
             keep[self.a.width :] &= ceiling + residual[self.a.width : n] >= floor - 1e-4
