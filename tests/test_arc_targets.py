@@ -67,3 +67,42 @@ def test_preference_and_cancellation():
     arcs = np.array([[130.0, 100.0], [110.0, 100.0]])
     assert choose(menu, arcs.sum(0, keepdims=True)) == 1.19
     assert choose(menu, arcs) == 1.2
+
+
+def test_same_correspondence_for_entire_menu():
+    from grade_arc_selection import possible
+
+    menus = [{"menus": {"interval": [1.1]}}] * 2
+    requests = [
+        [[{"t": v, "y": 100}] for v in values] for values in ((1.1, 2.0), (2.0, 1.1))
+    ]
+    assert not possible(menus, requests, "interval")
+    menus[0] = {"menus": {"interval": [1.1, 2.0]}}
+    assert possible(menus, requests, "interval")
+
+
+def test_public_arc_counts():
+    from plot_arc_targets import ROOT, figure, read
+
+    assert (ROOT / "paper/arc_targets.svg").read_text(encoding="utf8") == figure()
+    heads = {(r["subset"], r["method"]): r for r in read("archead_totals")}
+    for row in read("arcpick_totals"):
+        old = heads.get((row["subset"], row["method"]))
+        if old:
+            assert all(row[k] == old[k] for k in ("sewn", "boundary", "correct"))
+    for row in read("arcpick_limits"):
+        assert int(row["possible"]) >= max(int(row["selected"]), int(row["first"]))
+    assert all(int(r["grid_all"]) == int(r["n"]) for r in read("archead_errors"))
+    for row in read("arcfactor_direct"):
+        assert int(row["passed"]) == int(row["baseline"]) + int(row["gain"]) - int(
+            row["loss"]
+        )
+    for row in read("arcpaired_changes"):
+        if (
+            row["more_self_consistent_groups"] == "1"
+            and row["subset"] == "nonmodal_eligible"
+        ):
+            assert [
+                int(row[k]) for k in ("more_correct", "equal_correct", "fewer_correct")
+            ] == [0, 12, 3]
+    assert read("archead_gate")[0]["advance"] == "0"

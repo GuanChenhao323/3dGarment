@@ -1,0 +1,5 @@
+subset,more_self_consistent_groups,more_correct,equal_correct,fewer_correct
+eligible,0,4,40,6
+eligible,1,0,12,3
+nonmodal_eligible,0,4,23,6
+nonmodal_eligible,1,0,12,3

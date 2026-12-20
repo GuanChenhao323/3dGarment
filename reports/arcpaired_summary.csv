@@ -1,0 +1,10 @@
+subset,change,designs,n,before,after,correct_a,correct_b,first,selected,median_a,median_b
+all,all,317,1789,217,480,70,62,19,17,68.69431,39.13217
+all,lower_max,268,1630,136,390,32,24,2,0,79.79674,51.67233
+all,same_max,49,159,81,90,38,38,17,17,2.25358,2.25358
+eligible,all,65,210,58,90,70,62,19,17,25.70749,8.51377
+eligible,lower_max,44,164,19,51,32,24,2,0,45.95229,16.64013
+eligible,same_max,21,46,39,39,38,38,17,17,1.54948,1.54948
+nonmodal_eligible,all,48,176,26,58,36,28,2,0,41.76143,14.73052
+nonmodal_eligible,lower_max,44,164,19,51,32,24,2,0,45.95229,16.64013
+nonmodal_eligible,same_max,4,12,7,7,4,4,0,0,9.01414,9.01414

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="333" viewBox="0 0 980 333" role="img" aria-labelledby="title">
+<title id="title">Projected lengths and reference recovery on identical eligible designs</title>
+<rect width="980" height="333" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="18" y="28" font-size="21" font-weight="700" fill="#153045">Choosing a gather amount from the same eight candidates</text>
+<text x="18" y="54" font-size="16" font-weight="400" fill="#516777">One fixed set of 48 designs with nonmodal gathers and 176 directed panel pairs</text>
+<text x="18" y="96" font-size="17" font-weight="700" fill="#153045">Directed pairs passing the 3 mm check</text>
+<text x="568" y="96" font-size="17" font-weight="700" fill="#153045">Designs passing every instruction</text>
+<rect x="540" y="80" width="1.000" height="187" fill="#CFDADF"/>
+<text x="18" y="148" font-size="15" font-weight="400" fill="#153045">Generated lengths</text>
+<rect x="186" y="134" width="285.000" height="17" fill="#EFF3F6"/>
+<rect x="186" y="134" width="42.102" height="17" fill="#246298"/>
+<text x="481" y="148" font-size="15" font-weight="700" fill="#246298">26</text>
+<rect x="186" y="159" width="285.000" height="17" fill="#EFF3F6"/>
+<rect x="186" y="159" width="93.920" height="17" fill="#007B72"/>
+<text x="481" y="173" font-size="15" font-weight="700" fill="#007B72">58</text>
+<text x="18" y="227" font-size="15" font-weight="400" fill="#153045">Reference requests</text>
+<rect x="186" y="213" width="285.000" height="17" fill="#EFF3F6"/>
+<rect x="186" y="213" width="58.295" height="17" fill="#246298"/>
+<text x="481" y="227" font-size="15" font-weight="700" fill="#246298">36</text>
+<rect x="186" y="238" width="285.000" height="17" fill="#EFF3F6"/>
+<rect x="186" y="238" width="45.341" height="17" fill="#007B72"/>
+<text x="481" y="252" font-size="15" font-weight="700" fill="#007B72">28</text>
+<text x="568" y="149" font-size="15" font-weight="400" fill="#153045">First choice</text>
+<rect x="718" y="135" width="205.000" height="17" fill="#EFF3F6"/>
+<rect x="718" y="135" width="8.542" height="17" fill="#246298"/>
+<text x="933" y="149" font-size="15" font-weight="700" fill="#246298">2</text>
+<text x="568" y="198" font-size="15" font-weight="400" fill="#153045">Length selection</text>
+<rect x="718" y="184" width="205.000" height="17" fill="#EFF3F6"/>
+<rect x="718" y="184" width="0.000" height="17" fill="#007B72"/>
+<text x="933" y="198" font-size="15" font-weight="700" fill="#007B72">0</text>
+<text x="568" y="247" font-size="15" font-weight="400" fill="#153045">Reference ceiling</text>
+<rect x="718" y="233" width="205.000" height="17" fill="#EFF3F6"/>
+<rect x="718" y="233" width="46.979" height="17" fill="#AE411D"/>
+<text x="933" y="247" font-size="15" font-weight="700" fill="#AE411D">11</text>
+<rect x="18" y="279" width="13.000" height="13" fill="#246298"/>
+<text x="39" y="291" font-size="14" font-weight="400" fill="#153045">First choice</text>
+<rect x="170" y="279" width="13.000" height="13" fill="#007B72"/>
+<text x="191" y="291" font-size="14" font-weight="400" fill="#153045">Length selection</text>
+<rect x="367" y="279" width="13.000" height="13" fill="#AE411D"/>
+<text x="388" y="291" font-size="14" font-weight="400" fill="#153045">Reference ceiling</text>
+<text x="18" y="319" font-size="15" font-weight="400" fill="#516777">The ceiling allows the grader to pick a different candidate for each pair under one consistent correspondence.</text>
+</g>
+</svg>
