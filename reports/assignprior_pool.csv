@@ -1,0 +1,13 @@
+subset,n,choices,valid,complete,full_rule,feasible,initial_clean_feasible
+all,500,role,500,185,94,85,83
+all,500,either,500,195,95,85,84
+all,500,four,500,202,99,88,87
+all,500,all,500,205,99,88,87
+unseen,111,role,111,5,4,1,0
+unseen,111,either,111,6,4,1,1
+unseen,111,four,111,6,4,1,1
+unseen,111,all,111,7,4,1,1
+novel,42,role,42,0,0,0,0
+novel,42,either,42,0,0,0,0
+novel,42,four,42,0,0,0,0
+novel,42,all,42,0,0,0,0

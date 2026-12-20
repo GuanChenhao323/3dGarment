@@ -1,0 +1,5 @@
+decoder,panels,stitches,matched,fixed_panel_level,same_edges,iou_ppm,f1_ppm
+free,6,20,12,0,0,565049,600000
+adaptive,6,20,12,0,0,563001,600000
+role,6,20,12,0,0,569695,600000
+combined,6,20,12,0,0,569239,600000
