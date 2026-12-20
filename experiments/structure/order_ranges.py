@@ -29,7 +29,7 @@ def bounds(mark):
     kind, donor, value, _ = mark
     if kind == "seam_equal":
         return (1.0, 1.0)
-    if not math.isfinite(value) or value <= 0:
+    if not math.isfinite(value) or value < 0:
         raise ValueError("Bad coefficient")
     if kind == "ease":
         lo, hi = 1.0, 1.0 + value
@@ -146,7 +146,7 @@ def run(root, paired, refs, first, published):
     private(root)
     if first and published:
         raise ValueError("Invalid mode")
-    out = root / "order_ranges"
+    out = root / "order_ranges_v2"
     out.mkdir(parents=True, exist_ok=True)
     part = "first" if first else "all"
     ids = range(1, 9) if first else range(1, 501)
