@@ -19,6 +19,7 @@ At test time the graph and each vector's median numerical values came from the f
 | Frequency joint | 157 | 146 | 94 | 160 | 151 | 93 |
 | Shift | 144 | 126 | 98 | 130 | 113 | 90 |
 | Shift joint | 145 | 122 | 97 | 133 | 110 | 92 |
+
 The instruction columns require one signed cyclic correspondence across every stitch. Joint changed 372 bundle decisions on 129 Typed images. On the 111 unfamiliar contours, it retained the same seven correct directed programs without adding one. Directed gained one net directed program on this subset, from seven to eight. Neither planner recovered a whole directed program on any of the 42 novel graphs. [All outcomes](../reports/transition_counts.csv) · [Paired comparisons](../reports/transition_pairs.csv)
 
 ## Where the missing programs went
