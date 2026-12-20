@@ -1,0 +1,16 @@
+support,method,n,aux_rejected,seams,covered,affected_designs,order,order_gain,order_loss,kind,kind_gain,kind_loss,direction,direction_gain,direction_loss,full,full_gain,full_loss
+all,ordinal,500,32,13992,0,0,301,0,0,174,0,0,168,0,0,110,0,0
+all,emission,500,32,13992,8052,443,301,0,0,191,37,20,173,28,23,105,7,12
+all,length,500,32,13992,8803,466,301,0,0,50,4,128,49,4,123,25,0,85
+all,emission_shift,500,32,13992,8052,443,301,0,0,131,16,59,118,8,58,89,2,23
+all,length_shift,500,32,13992,8803,466,301,0,0,24,1,151,21,1,148,13,0,97
+unseen,ordinal,111,7,4566,0,0,29,0,0,6,0,0,6,0,0,3,0,0
+unseen,emission,111,7,4566,2700,104,29,0,0,5,1,2,5,1,2,2,0,1
+unseen,length,111,7,4566,2812,104,29,0,0,0,0,6,0,0,6,0,0,3
+unseen,emission_shift,111,7,4566,2700,104,29,0,0,2,1,5,2,1,5,1,0,2
+unseen,length_shift,111,7,4566,2812,104,29,0,0,0,0,6,0,0,6,0,0,3
+novel,ordinal,42,3,2126,0,0,4,0,0,0,0,0,0,0,0,0,0,0
+novel,emission,42,3,2126,1217,39,4,0,0,0,0,0,0,0,0,0,0,0
+novel,length,42,3,2126,1272,39,4,0,0,0,0,0,0,0,0,0,0,0
+novel,emission_shift,42,3,2126,1217,39,4,0,0,0,0,0,0,0,0,0,0,0
+novel,length_shift,42,3,2126,1272,39,4,0,0,0,0,0,0,0,0,0,0,0
