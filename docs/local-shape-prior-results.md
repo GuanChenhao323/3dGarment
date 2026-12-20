@@ -113,3 +113,5 @@ nice -n19 "$py" -B scripts/bound_shape_partners.py "$star" "$paired" "$refs" --p
 ```
 
 For initial drawings the counts table sums all columns except `max_um`, which is the largest motion across the subset. `mean_um` sums per-design mean vertex L1 changes, `peak_um` sums per-design maxima and `peak_gt_10mm` counts maxima above 10 mm after rounding to micrometres. Support is a property of the available bank repeated for each arm. In effects tables, binary outcomes are in percentage points, IoU and F1 are parts per million, and other differences are means in the original units. Independent geometric scores use the updated mapping. The two fixed columns count seam changes under Free's original mapping. The stages table partitions gains and losses in feasible programs by the first unmet condition on the other side. A loss in `feasible` there is specific to the movement constraint after earlier stages passed.
+
+[Joining consecutive stitches](continuous-contacts-results.md) checks whether different subdivision explains the apparent need to change partners.
