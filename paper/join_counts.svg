@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="512" viewBox="0 0 1040 512" role="img" aria-labelledby="title desc">
+<title id="title">Image-based stitch counts and remaining errors on unfamiliar panel graphs</title>
+<desc id="desc">The first block uses images alone. The second block progressively supplies reference information on 42 examples. All denominators include rejected predictions.</desc>
+<rect width="1040" height="512" fill="white"/>
+<text x="24" y="33" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#153045">What can an image tell us about stitch counts?</text>
+<text x="24" y="66" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Image only</text>
+<text x="261" y="66" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Graph / 500</text>
+<text x="453" y="66" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Full / 500</text>
+<text x="645" y="66" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Graph / 42 new</text>
+<text x="837" y="66" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Full / 42 new</text>
+<text x="24" y="98" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Allowed counts</text>
+<rect x="261" y="85" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="85" width="71.55" height="13" fill="#516777"/>
+<text x="401" y="98" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">269</text>
+<rect x="453" y="85" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="85" width="24.74" height="13" fill="#516777"/>
+<text x="593" y="98" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">93</text>
+<rect x="645" y="85" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="85" width="12.67" height="13" fill="#516777"/>
+<text x="785" y="98" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">4</text>
+<rect x="837" y="85" width="133.00" height="13" fill="#e7edef"/>
+<text x="977" y="98" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">0</text>
+<text x="24" y="128" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Training frequency</text>
+<rect x="261" y="115" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="115" width="66.77" height="13" fill="#246298"/>
+<text x="401" y="128" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">251</text>
+<rect x="453" y="115" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="115" width="20.75" height="13" fill="#246298"/>
+<text x="593" y="128" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">78</text>
+<rect x="645" y="115" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="115" width="19.00" height="13" fill="#246298"/>
+<text x="785" y="128" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">6</text>
+<rect x="837" y="115" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="115" width="3.17" height="13" fill="#246298"/>
+<text x="977" y="128" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">1</text>
+<text x="24" y="158" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Image prediction</text>
+<rect x="261" y="145" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="145" width="79.00" height="13" fill="#007B72"/>
+<text x="401" y="158" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">297</text>
+<rect x="453" y="145" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="145" width="26.33" height="13" fill="#007B72"/>
+<text x="593" y="158" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">99</text>
+<rect x="645" y="145" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="145" width="19.00" height="13" fill="#007B72"/>
+<text x="785" y="158" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">6</text>
+<rect x="837" y="145" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="145" width="3.17" height="13" fill="#007B72"/>
+<text x="977" y="158" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<text x="24" y="188" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Shifted prediction</text>
+<rect x="261" y="175" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="175" width="51.07" height="13" fill="#AE411D"/>
+<text x="401" y="188" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">192</text>
+<rect x="453" y="175" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="175" width="17.02" height="13" fill="#AE411D"/>
+<text x="593" y="188" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">64</text>
+<rect x="645" y="175" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="175" width="9.50" height="13" fill="#AE411D"/>
+<text x="785" y="188" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">3</text>
+<rect x="837" y="175" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="175" width="3.17" height="13" fill="#AE411D"/>
+<text x="977" y="188" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<path d="M24 211H1012" stroke="#bccbd0"/>
+<text x="24" y="246" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#153045">What remains when we supply reference information?</text>
+<text x="24" y="273" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Each row adds one input. All 42 unfamiliar graphs stay in the denominator, including infeasible cases.</text>
+<text x="24" y="305" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Cumulative input</text>
+<text x="261" y="305" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Graph</text>
+<text x="453" y="305" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Signed order</text>
+<text x="645" y="305" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Directed roles</text>
+<text x="837" y="305" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Full program</text>
+<text x="24" y="336" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Panel names</text>
+<rect x="261" y="323" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="323" width="19.00" height="13" fill="#516777"/>
+<text x="401" y="336" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">6</text>
+<rect x="453" y="323" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="323" width="9.50" height="13" fill="#246298"/>
+<text x="593" y="336" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">3</text>
+<rect x="645" y="323" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="323" width="3.17" height="13" fill="#007B72"/>
+<text x="785" y="336" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<rect x="837" y="323" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="323" width="3.17" height="13" fill="#AE411D"/>
+<text x="977" y="336" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<text x="24" y="366" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">+ Connected pairs</text>
+<rect x="261" y="353" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="353" width="76.00" height="13" fill="#516777"/>
+<text x="401" y="366" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">24</text>
+<rect x="453" y="353" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="353" width="22.17" height="13" fill="#246298"/>
+<text x="593" y="366" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">7</text>
+<rect x="645" y="353" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="353" width="3.17" height="13" fill="#007B72"/>
+<text x="785" y="366" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<rect x="837" y="353" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="353" width="3.17" height="13" fill="#AE411D"/>
+<text x="977" y="366" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<text x="24" y="396" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">+ Stitch counts per pair</text>
+<rect x="261" y="383" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="383" width="133.00" height="13" fill="#516777"/>
+<text x="401" y="396" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">42</text>
+<rect x="453" y="383" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="383" width="28.50" height="13" fill="#246298"/>
+<text x="593" y="396" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">9</text>
+<rect x="645" y="383" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="383" width="3.17" height="13" fill="#007B72"/>
+<text x="785" y="396" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<rect x="837" y="383" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="383" width="3.17" height="13" fill="#AE411D"/>
+<text x="977" y="396" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<text x="24" y="426" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">+ Edges per panel</text>
+<rect x="261" y="413" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="413" width="133.00" height="13" fill="#516777"/>
+<text x="401" y="426" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">42</text>
+<rect x="453" y="413" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="413" width="28.50" height="13" fill="#246298"/>
+<text x="593" y="426" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">9</text>
+<rect x="645" y="413" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="413" width="3.17" height="13" fill="#007B72"/>
+<text x="785" y="426" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<rect x="837" y="413" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="413" width="3.17" height="13" fill="#AE411D"/>
+<text x="977" y="426" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<text x="24" y="456" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">+ Sewn positions</text>
+<rect x="261" y="443" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="443" width="133.00" height="13" fill="#516777"/>
+<text x="401" y="456" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">42</text>
+<rect x="453" y="443" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="443" width="28.50" height="13" fill="#246298"/>
+<text x="593" y="456" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">9</text>
+<rect x="645" y="443" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="443" width="3.17" height="13" fill="#007B72"/>
+<text x="785" y="456" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<rect x="837" y="443" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="443" width="3.17" height="13" fill="#AE411D"/>
+<text x="977" y="456" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<text x="24" y="486" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">+ Pairings and flips</text>
+<rect x="261" y="473" width="133.00" height="13" fill="#e7edef"/>
+<rect x="261" y="473" width="126.67" height="13" fill="#516777"/>
+<text x="401" y="486" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">40</text>
+<rect x="453" y="473" width="133.00" height="13" fill="#e7edef"/>
+<rect x="453" y="473" width="126.67" height="13" fill="#246298"/>
+<text x="593" y="486" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">40</text>
+<rect x="645" y="473" width="133.00" height="13" fill="#e7edef"/>
+<rect x="645" y="473" width="19.00" height="13" fill="#007B72"/>
+<text x="785" y="486" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">6</text>
+<rect x="837" y="473" width="133.00" height="13" fill="#e7edef"/>
+<rect x="837" y="473" width="3.17" height="13" fill="#AE411D"/>
+<text x="977" y="486" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+</svg>

@@ -1,0 +1,13 @@
+support,method,n,signed,unsigned,valid,kind,direction,full
+all,predicted,500,319,341,496,260,254,132
+all,mode,500,319,341,496,175,167,102
+all,chosen,500,319,341,496,489,487,171
+all,either,500,319,341,496,489,487,171
+unseen,predicted,111,30,40,107,25,24,10
+unseen,mode,111,30,40,107,15,14,4
+unseen,chosen,111,30,40,107,101,101,16
+unseen,either,111,30,40,107,101,101,16
+novel,predicted,42,9,12,40,6,6,1
+novel,mode,42,9,12,40,4,3,0
+novel,chosen,42,9,12,40,36,36,3
+novel,either,42,9,12,40,36,36,3

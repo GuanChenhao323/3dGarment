@@ -366,4 +366,14 @@ The number of matching panel graphs fell from 307 to 244 to 197 on 500 designs. 
 
 At fixed names and edge positions, the expanded vocabulary could express 496 target structures compared with 495 before relaxation. Its 272 proposals containing locally new combinations yielded no complete contour matches. The individual-stitch model with true operation supervision recovered 81 full numerical programs versus 70 with marginal training and 52 with shuffled operations. All three recovered zero on the 42 unfamiliar panel graphs. These tests concern discrete generation. They provide no independent evidence of a geometric improvement.
 
+## S24. Predicting how many stitches connect each panel pair
+
+A pair of panels may meet along several edge segments. We [predicted contact and conditional stitch counts separately](../docs/join-counts-results.md). For each positive count, we normalized the weights of all subsets of that size before enforcing disjoint endpoints. The training labels admitted multiple positive counts for 47 of 202 panel pairs. We kept the original image-based edge scores, operation readout and training vocabulary of individual stitches.
+
+![Image prediction and progressively supplied reference information](join_counts.svg)
+
+Against training frequencies with identical contact odds, predicting counts from the image gained 47 correct panel graphs and lost one on 500 designs (+9.2 percentage points, 95% contour-group interval +5.64 to +13.26). Complete numerical programs increased from 78 to 99. Both methods recovered exactly the same six graphs, three signed orders and one complete program on the 42 unfamiliar graphs. The planned generalization criterion failed.
+
+In a separate diagnostic, supplying the full panel graph, boundary lengths and sewn positions yielded nine signed orders on the 42 designs. Ignoring flips raised this to twelve. Supplying correct partners and flips left 40 feasible designs. The model selected all directed operations correctly on six. Reference-guided selection among the available labels at fixed addresses could recover 36 complete sets of directed operations, but only three programs met every numerical tolerance. Of 498 gathers on those 40 designs, 398 had a compatible operation and donor but no stored value within 3 mm. This limits what a more accurate correspondence predictor can achieve with the current numerical representation.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

@@ -1,0 +1,4 @@
+support,n,contact_extra,contact_match,contact_miss,frequency_correct,frequency_dropped,frequency_gain,frequency_gain_absent,frequency_gain_survive,frequency_gain_unique,frequency_kept,frequency_loss,frequency_loss_absent,frequency_loss_survive,frequency_loss_unique,frequency_repaired,multi,multi_unsupported,pairs,predicted_correct,predicted_dropped,predicted_kept,predicted_repaired,shift_correct,shift_dropped,shift_gain,shift_gain_absent,shift_gain_survive,shift_gain_unique,shift_kept,shift_loss,shift_loss_absent,shift_loss_survive,shift_loss_unique,shift_repaired,unknown_pair,unsupported
+all,500,496,306,710,1821,104,794,55,730,54,1665,34,9,15,5,680,2694,0,8359,2581,148,2413,13,1671,100,948,57,883,367,1549,38,7,23,15,518,0,0
+unseen,111,222,34,346,602,47,283,32,245,15,528,20,8,6,1,231,933,0,2958,865,71,782,6,624,53,265,25,235,110,560,24,6,12,8,126,0,0
+novel,42,84,8,164,253,11,104,6,95,4,230,11,2,5,0,91,379,0,1403,346,15,326,5,268,14,92,4,87,44,248,14,3,7,3,43,0,0
