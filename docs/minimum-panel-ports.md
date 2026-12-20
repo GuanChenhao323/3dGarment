@@ -1,0 +1,7 @@
+# Minimum exposed stitches for a complete role-labelled assembly
+
+Run after observing that 28 of the 42 unseen multigraphs have a single-panel role witness with unrestricted width but no witness at width four. Keep the same 10,000 programs. For those 28 only, minimize the maximum number of exposed stitches over all connected pieces of an exact role cover. Keep the other eight as width at most four and the remaining six as impossible at any width. For comparison, compute the minimum on the nine additional designs reachable with the actual nearest 64. The corresponding one bounded hit and 32 exclusions remain in the denominator. Do not use source roles or target joins to change any blind model predictions.
+
+Each search must independently exclude four, pass at the reported cap and fail at the preceding cap. The exact per-panel construction supplies an upper bound. Save source edges, target slots and widths and recheck the rebuilt sewing program. Check the search on small graphs against the earlier enumerator for all feasible widths. Pilot on the first two rank-ordered additional designs per pool before processing the others.
+
+Report cumulative reach at every cap. Find the first cap reaching half the 42 with the whole library, and the first retaining all possible matches per pool. A width increase can help a generator only if retrieval and interface matching can supply the parts. No inference or geometric accuracy is measured here.
