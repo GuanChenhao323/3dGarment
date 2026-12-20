@@ -1,5 +1,7 @@
 # Can one training garment supply the missing choices?
 
+The [paired image follow-up](matched-switches-results.md) asks whether both endpoints can be observed on the same remaining structure.
+
 [Protocol](option-sources.md) · [Component counts](../reports/sourcebound_blocks.csv) · [Source counts](../reports/sourcebound_counts.csv) · [Paired support](../reports/sourcebound_pairs.csv) · [Decision](../reports/sourcebound_gate.csv)
 
 The original image model produced four legal sewing structures. For 32 of the 42 new panel graphs, even a reference-assisted combination of their local choices could not recover the correct signed sewing order. We asked two questions. How many of the [missing choices](option-distance-results.md) have to change together? Can the generator borrow all these decisions from one training design?
