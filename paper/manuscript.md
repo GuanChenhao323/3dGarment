@@ -356,11 +356,17 @@ We tracked the [highest opening](../docs/assembly-support-results.md) in each so
 
 Emitted had lower final 95th percentile absolute edge strain than Procedure on all seven designs. This was an exploratory observation among several diagnostics. At frame 40, before any complete fall, six favored Emitted. The sign varied during sewing, with three favoring Emitted at frame 20. Independent triangulations, incomplete drapes and selection on 2D disagreement prevent an inference of physical improvement.
 
-### 5.7 Which decisions remain after generating four proposals?
+### 5.10 Which decisions remain after generating four proposals?
 
 We [integrated the probability of a join meeting its receiver tolerance](../docs/seam-probability-results.md) over log length errors estimated on the training set. On the same four Joint proposals per development image, this changed 26 choices. Correct panel graphs increased from 316 to 322 out of 500 (nine gains and three losses). With the original training vote supplying each join's instruction, complete ordered programs rose from 100 to 102. An equal-length selector recovered the same 102 programs. Even a reference-assisted choice among these proposals could recover only 106 with the votes fixed.
 
 On the 42 new multigraphs, eight designs had a proposal with the correct cyclic sewing order and flips. None also had all types correct. Allowing the evaluator to choose any type previously seen at each matching training address made seven of the eight reachable. This bound ignores direction and amount. On the original Joint proposal, choosing directed classes from nearby training examples using both image features and generated seam addresses improved full recovery from 100 to 107 across the 500 designs. Each cue alone also recovered 107. All seven additional successes were on familiar contour structures. These development checks leave two separate problems on new graphs. Most inputs lacked a proposal with the required order, and the predicted instructions failed even on the reachable subset.
+
+**How many choices are missing?** For each panel slot and panel pair, we collected every local option emitted across the four proposals. We [minimized the number of choices outside these sets](../docs/option-distance-results.md) needed for one legal assignment with the target's signed sewing order. A change to absence also costs one if every proposal used the slot or connection. Recombination raised attainable orders from 350 to 363 on 500 images and from eight to ten on the 42 new graphs. Among the remaining 32 new graphs, 27 needed both new panel masks and new connection bundles. Twenty-five needed at least six decisions beyond those already proposed.
+
+![Minimum new choices and stage-specific dictionary limits on 42 novel graphs](option_distance.svg)
+
+*Each search uses the reference. The training dictionary admits all 42 orders but only three complete programs when numerical requests are fixed at training medians. The [continuous scale study](../docs/ordered-dictionary-results.md) raised the latter bound to 34. These limits concern different stages of the generator and do not measure drawing accuracy.*
 
 ## 6. Interpretation and confirmatory test
 
