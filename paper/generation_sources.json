@@ -1,0 +1,142 @@
+{
+  "2994272": {
+    "authors": "Miles Macklin, Matthias Müller, Nuttapong Chentanez",
+    "year": 2016,
+    "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+    "source": "Motion in Games",
+    "url": "https://doi.org/10.1145/2994258.2994272"
+  },
+  "3618351": {
+    "authors": "Maria Korosteleva, Olga Sorkine-Hornung",
+    "year": 2023,
+    "title": "GarmentCode: Programming Parametric Sewing Patterns",
+    "source": "ACM Transactions on Graphics 42, 6, Article 197",
+    "url": "https://doi.org/10.1145/3618351"
+  },
+  "2405.17609": {
+    "authors": "Maria Korosteleva, Timur Levent Kesdogan, Fabian Kemper, Stephan Wenninger, Jasmin Koller, Yuhan Zhang, Mario Botsch, Olga Sorkine-Hornung",
+    "year": 2024,
+    "title": "GarmentCodeData: A Dataset of 3D Made-to-Measure Garments With Sewing Patterns",
+    "source": "arXiv 2405.17609",
+    "url": "https://arxiv.org/abs/2405.17609"
+  },
+  "2412.03937": {
+    "authors": "Kiyohiro Nakayama, Jan Ackermann, Timur Levent Kesdogan, Yang Zheng, Maria Korosteleva, Olga Sorkine-Hornung, Leonidas J. Guibas, Guandao Yang, Gordon Wetzstein",
+    "year": 2024,
+    "title": "AIpparel: A Multimodal Foundation Model for Digital Garments",
+    "source": "arXiv 2412.03937",
+    "url": "https://arxiv.org/abs/2412.03937"
+  },
+  "2606.24564": {
+    "authors": "Zhenyang Li, Lutao Jiang, Yizhou Zhao, Ying-Cong Chen, Xin Wang, Weikai Chen, Yifan Peng",
+    "year": 2026,
+    "title": "PatternGSL: A Structured Specification Language for Template-Free and Simulation-Ready 3D Garments",
+    "source": "arXiv 2606.24564",
+    "url": "https://arxiv.org/abs/2606.24564"
+  },
+  "2610.15582": {
+    "authors": "Nanxiang Jiang, Yunuo Chen, Zeng Tao, Zizhang Li, Qi Guo, Jiajun Wu, Yin Yang, Chenfanfu Jiang",
+    "year": 2026,
+    "title": "Inverse Garment Design with Visual Agents",
+    "source": "arXiv 2610.15582",
+    "url": "https://arxiv.org/abs/2610.15582"
+  },
+  "2605.26391": {
+    "authors": "Kiyohiro Nakayama, I-Chao Shen, Ruofan Liu, Yiming Wang, Gordon Wetzstein, Takeo Igarashi",
+    "year": 2026,
+    "title": "Garment Particles: A 2D--3D Symmetric Garment Representation for Generation and Editing",
+    "source": "arXiv 2605.26391",
+    "url": "https://arxiv.org/abs/2605.26391"
+  },
+  "2609.23548": {
+    "authors": "Jiaxin Lin, Xiao Pan, Hangjie Yuan, Luyan Liang, Wan Li, Daquan Feng",
+    "year": 2026,
+    "title": "SewFusion: Tailored Generation of Topology and Panel-Level Geometry for Sewing Patterns",
+    "source": "arXiv 2609.23548",
+    "url": "https://arxiv.org/abs/2609.23548"
+  },
+  "2601.17740": {
+    "authors": "Cong Cao, Ren Li, Corentin Dumery, Hao Li",
+    "year": 2026,
+    "title": "Learning Sewing Patterns via Latent Flow Matching of Implicit Fields",
+    "source": "arXiv 2601.17740",
+    "url": "https://arxiv.org/abs/2601.17740"
+  },
+  "2602.22052": {
+    "authors": "Pablo Ríos-Navarro, Elena Garces, Jorge Lopez-Moreno",
+    "year": 2026,
+    "title": "AutoSew: A Geometric Approach to Stitching Prediction with Graph Neural Networks",
+    "source": "arXiv 2602.22052",
+    "url": "https://arxiv.org/abs/2602.22052"
+  },
+  "2607.21213": {
+    "authors": "Zhendong Wang, Jintong Wang, Chen Liu, Yao Jin, Ligang Liu, Huamin Wang",
+    "year": 2026,
+    "title": "Learning-based Seam Correspondence Reconstruction in Sewing Patterns",
+    "source": "arXiv 2607.21213",
+    "url": "https://arxiv.org/abs/2607.21213"
+  },
+  "2606.29419": {
+    "authors": "Kristijan Bartol, Frieda Hentschel, Nataliya Sadretdinova, Benjamin Russig, Melinos Averkiou, Yordan Kyosev, Stefan Gumhold",
+    "year": 2026,
+    "title": "EASE: Parametric garment design with explicit and local ease control",
+    "source": "arXiv 2606.29419",
+    "url": "https://arxiv.org/abs/2606.29419"
+  },
+  "2609.18483": {
+    "authors": "Hong Qu, Zhaoxiang Xu, Jinbo Luo, Yujie Zhao, Jie Zhang, Yadie Yang",
+    "year": 2026,
+    "title": "EasyFashion: A Human-AI Co-Creation System for Personalized Fashion Design and Sewing Pattern Generation",
+    "source": "arXiv 2609.18483",
+    "url": "https://arxiv.org/abs/2609.18483"
+  },
+  "2510.11941": {
+    "authors": "Rebecca Lin, Michal Lukáč, Mackenzie Leake",
+    "year": 2025,
+    "title": "Refashion: Reconfigurable Garments via Modular Design",
+    "source": "arXiv 2510.11941",
+    "url": "https://arxiv.org/abs/2510.11941"
+  },
+  "2604.02764": {
+    "authors": "Leyang Jin, Zirong Jin, Zisheng Ye, Haokai Pang, Xiaoguang Han, Yujian Zheng, Hao Li",
+    "year": 2026,
+    "title": "InverseDraping: Recovering Sewing Patterns from 3D Garment Surfaces via BoxMesh Bridging",
+    "source": "arXiv 2604.02764",
+    "url": "https://arxiv.org/abs/2604.02764"
+  },
+  "2609.34494": {
+    "authors": "Chenxi Zhai, Xi Cheng, Hang Cheng, Zhicheng Guan, Mingyu Fan, Yanzhe Tang, Pingfa Feng, Long Zeng",
+    "year": 2026,
+    "title": "ConCAD: Constraint-Aware Image-to-CAD Generation with Dual-Granularity Rewards",
+    "source": "arXiv 2609.34494",
+    "url": "https://arxiv.org/abs/2609.34494"
+  },
+  "2610.21579": {
+    "authors": "Zhuotao Xu, Chi Zeng, Liying Yang, Xinxing Yu, Yanyan Liang",
+    "year": 2026,
+    "title": "Learning to Search for Executable Patternmaking from Certified Programs",
+    "source": "arXiv 2610.21579",
+    "url": "https://arxiv.org/abs/2610.21579"
+  },
+  "son": {
+    "authors": "Hyungjin Son, Dukyun Nam",
+    "title": "Toward Edge-Level Comparison of Sewing Patterns: A Construction-Aware Edge-Role Representation",
+    "year": 2026,
+    "source": "ICCT, paper 1721",
+    "url": "https://www.iacst.org/iacst/Conferences/icct2026/program_paper_view.php?submitno=1721"
+  },
+  "gui": {
+    "authors": "Hongquan Gui, Zhanpeng Yang, Arjun Rachana Harish, Cheng Ren, Yishu Yang, Ming Li",
+    "year": 2025,
+    "title": "GenPattern: dual-graph enhanced sewing pattern generation via multimodal large language model",
+    "source": "Journal of Manufacturing Systems 83, 822–838",
+    "url": "https://doi.org/10.1016/j.jmsy.2025.11.005"
+  },
+  "casey": {
+    "authors": "Evan Casey, Tianyu Zhang, Shu Ishida, William P. McCarthy, John R. Thompson, Amir Khasahmadi, Joseph George Lambourne, Pradeep Kumar Jayaraman, Karl D.D. Willis",
+    "title": "Aligning Constraint Generation with Design Intent in Parametric CAD",
+    "year": 2025,
+    "source": "ICCV",
+    "url": "https://autodeskailab.github.io/aligning-constraint-generation/"
+  }
+}
