@@ -1,0 +1,13 @@
+support,method,n,reuse,direction,exact,full,incidence,kind,oriented,valid
+all,original,500,348,179,163,111,297,191,288,500
+all,coupled,500,348,204,190,116,321,222,308,500
+all,base,500,348,170,127,101,321,182,256,500
+all,neighbor,500,348,188,170,113,321,202,309,500
+unseen,original,111,47,8,8,4,31,8,27,111
+unseen,coupled,111,47,11,8,4,33,11,30,111
+unseen,base,111,47,5,3,2,33,5,18,111
+unseen,neighbor,111,47,6,5,2,33,6,28,111
+novel,original,42,16,2,4,1,6,2,5,42
+novel,coupled,42,16,0,3,0,6,0,5,42
+novel,base,42,16,0,2,0,6,0,3,42
+novel,neighbor,42,16,0,3,0,6,0,5,42
