@@ -80,3 +80,5 @@ For the post hoc analysis, reproduce the sealed grades at the recorded revision 
 twice scripts/decompose_joint_commands.py "$star"
 nice -n19 "$py" -B scripts/decompose_joint_commands.py "$star" --published
 ```
+
+The [paired drawing follow-up](command-transfer-results.md) traces the Sum reader gains through independent verification and tests a second set of geometric constraints on the same emitted program.
