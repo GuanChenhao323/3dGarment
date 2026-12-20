@@ -1,0 +1,13 @@
+support,mode,n,graph,sewn,exact,program,degree,extra,width
+all,first,500,316,301,177,100,316,0,500
+all,original,500,375,350,209,106,391,2268,2000
+all,presence,500,378,352,212,106,394,2379,2000
+all,degree,500,378,353,210,106,400,2578,2000
+unseen,first,111,37,29,6,2,37,0,111
+unseen,original,111,54,39,10,2,58,586,444
+unseen,presence,111,55,40,11,2,57,629,444
+unseen,degree,111,55,40,11,2,59,711,444
+novel,first,42,6,4,4,0,6,0,42
+novel,original,42,14,8,5,0,16,238,168
+novel,presence,42,14,8,5,0,15,261,168
+novel,degree,42,14,8,5,0,17,293,168
