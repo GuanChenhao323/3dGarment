@@ -1,0 +1,10 @@
+support,arm,n,switch_complete,switch_incomplete,generation_rejected,no_match,solver_failed,full_rule,t2,verified,joint,t1_fail,harm,repair,iou_ppm,f1_ppm
+all,geometry,500,70,94,26,10,0,73,108,76,66,29,67,266,680263,625996
+all,program,500,61,98,32,11,0,68,105,73,62,36,60,303,671995,609019
+all,joint,500,91,254,0,3,0,93,105,77,74,69,114,4645,742235,764169
+unseen,geometry,111,0,22,10,2,0,0,3,0,0,13,10,63,580326,428315
+unseen,program,111,0,20,7,1,0,0,2,0,0,13,13,80,599321,439853
+unseen,joint,111,0,90,0,1,0,5,2,0,0,28,24,1238,667638,606098
+novel,geometry,42,0,8,6,0,0,0,1,0,0,6,7,16,522567,343282
+novel,program,42,0,6,3,0,0,0,1,0,0,8,11,35,569269,369007
+novel,joint,42,0,38,0,0,0,0,0,0,0,17,9,489,646482,525002
