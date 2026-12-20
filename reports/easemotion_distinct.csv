@@ -1,0 +1,10 @@
+policy,solver,drawings,full_rule,self_pass,self_bad,t2,t1_fail,cut_directed,stable_cut,post_complete,lost,reassigned,verified,joint,peak_um,panel_changed,fallback
+equal,previous,24,4,1,113,1,1,0,0,21,8,3,0,0,235000,2,0
+equal,plain,24,4,1,113,1,1,0,0,20,11,3,0,0,231413,3,23
+equal,reserve,24,4,1,113,1,1,0,0,20,11,3,0,0,231413,3,23
+mode,previous,24,12,1,105,2,1,1,1,21,8,5,1,0,235000,2,0
+mode,plain,24,12,1,105,1,1,1,1,20,11,5,1,0,230485,3,23
+mode,reserve,24,12,1,105,2,1,1,1,21,8,5,1,0,230488,2,23
+original,previous,24,14,2,90,2,1,1,0,19,15,7,0,0,235000,4,0
+original,plain,24,14,2,90,0,1,1,1,19,15,7,0,0,227887,4,22
+original,reserve,24,14,2,90,2,1,1,1,20,12,7,1,1,228745,3,22
