@@ -292,7 +292,19 @@ Holding these roles fixed, we estimated amounts by matching the two incident bou
 
 *Structure uses boundary connectivity. Context also uses predicted roles. Both improve joint success over Panel, but neither surpasses the original Typed reader. Context adds one cutting failure net and lowers mean stitch F1 by 0.00235 relative to Panel, failing both preservation criteria.*
 
-### 5.8 Editing and delivery
+### 5.8 Changing the initial outline
+
+We tested whether a better initial drawing puts otherwise correct instructions within reach. For fit 1212 we [estimated a local shape distribution](../docs/local-shape-prior-results.md) from training panels with cyclically compatible seam positions. We aligned the closest 32 available panels by vertex order, after removing their centroids and normalizing their RMS radii. The decoder moves a query toward the local mean most strongly in directions of low training variance, then restores its centroid and radius. Conditioning the neighbourhood on predicted operations and donors yielded the same 85 feasible correct programs as conditioning on boundary structure alone. Only the former met the initial fidelity and coverage screen.
+
+![Generation and projection with a local shape prior](local_shape_prior.svg)
+
+*Paired counts on 500 development images. The generated partners and instructions are identical across rows. The 10 mm limit applies from each decoder's own initial coordinates. Relative to Free, the new decoder moved at least one vertex by over 10 mm on 455 designs.*
+
+With predicted instructions, the revised drawings gained 14 verifications and lost three, a difference of +2.20 percentage points [0.43, 4.13] under paired contour-group resampling. Joint successes increased from 74 to 83. Mean IoU rose by .00484 and mean pairing F1 fell by .00144. The training mode also benefited, verifying 92 revised drawings against 88 for the predicted instructions. The geometric improvement does not establish that the learned instructions outperform this control.
+
+Neither decoder verified a design among the 111 unseen contours. Only five revised drawings had complete initial correspondence. One satisfied its own requests, the reference lengths and T2 but retained a self-intersecting panel. The experiment therefore missed the specified criterion for testing additional fits.
+
+### 5.9 Editing and delivery
 
 **Should an edit preserve the observed proportion?** Where the emitted and lookup roles disagreed, we [changed either edge by ±6 mm](../docs/locked-edge-results.md), pinned it and updated the opposite edge within a 10 mm per-vertex budget. A local pass requires the intended length change, a passing independent target, no newly broken matched neighbor and no cutting failure. Of 1,589 Program disagreements, 572 matched a reference and 226 passed before editing. On these 226, the mean success rate over 73 designs was 39.96% for emitted roles, 51.51% for lookup and 71.96% for propagating the measured ratio. The latter reuses lengths already known to satisfy the check.
 

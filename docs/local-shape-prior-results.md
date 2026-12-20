@@ -37,3 +37,65 @@ The [motion audit](../reports/shapemotion_counts.csv) found a mean within-design
 The median panel maximum was 9.52 mm and the 99th percentile was 65.10 mm. Fifteen panels in 14 designs exceeded 100 mm. The largest change was 509.991 mm on a nine-vertex panel with RMS radius 346.148 mm. It had 163 compatible training panels, yet the nearest normalized RMS distance was 0.611. The scale restoration factor was 0.9996. Little of the displacement came from that final rescaling.
 
 We [integrated signed area](../scripts/audit_shape_area.py) along the actual curves using Green's theorem. The [panel transition counts](../reports/shapemotion_area.csv) separate endpoint polygons from sewn outlines. All 19 endpoint sign reversals retained the sign of the curved boundary, including the largest displacement. A different panel changed curved area sign and failed cutting both times. Signed area alone cannot establish a valid winding for a self-intersecting outline. Of the 4,975 panels, 78 changed from cutting failure to pass and three from pass to failure. In the table, fail_10 denotes a failure before and pass after. A garment can contain several affected panels.
+
+## After projection
+
+![Initial matches and execution on the two starting geometries](../paper/local_shape_prior.svg)
+
+[Full counts](../reports/shapeexec_counts.csv) · [Paired differences](../reports/shapeexec_effects.csv) · [First failed checks](../reports/shapeexec_changes.csv)
+
+Each solver receives its own initial drawing and the same 10 mm per-vertex L1 limit. All policies within Role share its original prediction-conditioned coordinates, including the control policies. In both decoders, the operation source varies only at projection. The raw drawings have no instructions to score. Declared supplies reference instructions to the solver and serves only as a diagnostic. There were no generation rejections, relation rejections or solver exceptions.
+
+| Drawing | Requests | T2 | Verified | Joint | Cutting failures | Fixed seams | New violations |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Free | Raw | 0 | 0 | — | 77 | 0 | 0 |
+| Free | Equal | 101 | 66 | 35 | 76 | 4,610 | 94 |
+| Free | Mode | 110 | 84 | 74 | 71 | 4,620 | 92 |
+| Free | Typed | 114 | 77 | 74 | 70 | 4,666 | 83 |
+| Free | Declared | 146 | 103 | 103 | 76 | 5,012 | 0 |
+| Role | Raw | 5 | 5 | — | 32 | 0 | 0 |
+| Role | Equal | 124 | 76 | 37 | 31 | 3,466 | 122 |
+| Role | Mode | 126 | 92 | 80 | 31 | 3,481 | 140 |
+| Role | Typed | 134 | 88 | 83 | 31 | 3,575 | 101 |
+| Role | Declared | 180 | 121 | 121 | 31 | 3,889 | 0 |
+
+**Better initial shapes improve execution on familiar designs.** With Typed instructions Role gained 14 independent verifications and lost three, +2.20 points [0.43, 4.13]. It gained 12 joint successes and lost three, +1.80 [0.19, 3.68]. Ten of these 12 gains arose where Free failed to satisfy its own requests. The other two came from an incomplete assignment and a cutting failure. Mean post-projection IoU improved by .00484. Mean stitch F1 fell by .00144. Cutting failures fell by 39 net. Free started with 6,668 wrong seams under its initial matching and ended with 2,085. Role started with 5,199 and ended with 1,725 on its own matching.
+
+**The result does not establish an instruction advantage over Mode.** On the Role drawing, Typed had four more joint successes and one loss against Mode, +0.60 points [−0.21, 1.50]. Verification gained four and lost eight, −0.80 [−3.65, 1.19]. With equality the corresponding differences were +9.20 [4.81, 14.61] and +2.40 [−1.26, 7.69]. Changing Free to Role also helped Mode (+8 verified) and equality (+10 verified). The same 85 programs passed the two initial feasibility screens. The tested comparisons support the coordinate intervention on this development fit and leave the source of any specific role benefit unresolved.
+
+**No expansion to other fits.** Role with Typed verified zero of the 111 unseen contours, missing a required criterion. Just five drawings had complete initial correspondence. One met every reference length, its own requests and T2 but failed cutting. A [post hoc check](../scripts/check_local_shape_cuts.py) restored its projected coordinates and found self-intersection on a panel already failing for that reason in Free. Of all 85 attainable and correct Role programs, 83 passed jointly. The other two met their own requests and T2, yet both retained a self-intersection and one also retained a spike. Feasibility alone misses these defects. The primary obstacle on the unseen subset remains the absence of a complete initial match in 106 of 111 designs.
+
+### Verification history
+
+Original generation and independent initial grading receipts start with ac47cd01 and fce29dd2. The first projection receipt caefc895 was sealed before verification. The first verification pilot stopped at rank 2 because the two evaluations used different assignments for the auxiliary list of old errors. The corrected evaluator uses the original Free assignment for that list and each drawing's own independent assignment for the evaluated seams. We recomputed all 500 solution records under the new protocol (9d0dceb5) and compared every field except the protocol hash with the original. They agreed. We also reproduced the previous Free projections and grades for the 16 pilot cases. The corrected pilot and full grading receipts begin fa2beeaa and 5c958874. No failed pair was removed. All grading, movement and outcome tables were checked against the seals.
+
+## Reproduction
+
+Use the [Typed study paths](typed-links-results.md#replay) and the [completed forest drawing and verification archives](native-forest-results.md). The original drawing records include both Free geometry and the already emitted operations. Only the training split supplies local examples. The initial geometry is sealed before opening any development references.
+
+```bash
+twice scripts/local_shape_prior.py "$star" "$paired"
+twice scripts/grade_local_shape_prior.py "$star" "$paired" "$refs"
+nice -n19 "$py" -B scripts/report_local_shape_prior.py "$star"
+twice scripts/execute_local_shape_prior.py "$star" "$paired" "$refs"
+twice scripts/execute_local_shape_prior.py "$star" "$paired" "$refs" --grade
+nice -n19 "$py" -B scripts/report_local_shape_execution.py "$star"
+nice -n19 "$py" -B scripts/audit_shape_motion.py "$star" "$paired"
+nice -n19 "$py" -B scripts/audit_shape_area.py "$star"
+nice -n19 "$py" -B scripts/check_local_shape_cuts.py "$star"
+"$py" -B scripts/plot_local_shape_prior.py
+"$py" -B -m pytest -q -p no:cacheprovider tests/test_local_shape_prior.py tests/test_local_shape_report.py tests/test_local_shape_execution.py tests/test_shape_area.py
+```
+
+The `twice` function runs ranks 1–8 and 113–120 with `--first`, then the entire 500. For a saved study, verify in place as follows. Dropping `--first` on the second line repeats all geometric assignments.
+
+```bash
+nice -n19 "$py" -B scripts/local_shape_prior.py "$star" "$paired" --published
+nice -n19 "$py" -B scripts/grade_local_shape_prior.py "$star" "$paired" "$refs" --first --replay
+nice -n19 "$py" -B scripts/report_local_shape_prior.py "$star" --published
+nice -n19 "$py" -B scripts/report_local_shape_execution.py "$star" --published
+nice -n19 "$py" -B scripts/audit_shape_motion.py "$star" "$paired" --published
+nice -n19 "$py" -B scripts/audit_shape_area.py "$star" --published
+```
+
+For initial drawings the counts table sums all columns except `max_um`, which is the largest motion across the subset. `mean_um` sums per-design mean vertex L1 changes, `peak_um` sums per-design maxima and `peak_gt_10mm` counts maxima above 10 mm after rounding to micrometres. Support is a property of the available bank repeated for each arm. In effects tables, binary outcomes are in percentage points, IoU and F1 are parts per million, and other differences are means in the original units. Independent geometric scores use the updated mapping. The two fixed columns count seam changes under Free's original mapping. The stages table partitions gains and losses in feasible programs by the first unmet condition on the other side. A loss in `feasible` there is specific to the movement constraint after earlier stages passed.
