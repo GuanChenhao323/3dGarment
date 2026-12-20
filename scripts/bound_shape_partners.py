@@ -12,6 +12,7 @@ from execute_local_shape_prior import BLIND, GRADE, SEED
 from grade_typed_links import SUPPORT
 from plan_conditional_links import private
 from predict_stitch_program import digest
+from scipy.optimize import linear_sum_assignment
 from score_coupled_images import cohort
 from score_rule_recovery import agreement, expected
 from score_stitch_program import reference
@@ -31,22 +32,49 @@ LEVELS = (
 
 
 def incidence(items):
-    g = nx.Graph()
+    # Store parallel stitches together. Each ordered panel pair contains a
+    # local record for each join. A self seam has two freely swappable ends.
+    g = nx.DiGraph()
     degree = Counter()
     used = set()
-    for j, (a, b, kind, value, length) in enumerate(items):
+    for a, b, kind, value, length in items:
         if a == b or used.intersection((a, b)):
             raise ValueError("Repeated sewn edge")
         used.update([a, b])
         u, v = a[0], b[0]
         degree.update([u, v])
-        g.add_node(j, kind=kind, value=value, length=length)
-        for p in sorted({u, v}):
-            if not isinstance(p, str):
-                raise TypeError("String panel names required")
-            g.add_node(p, kind="panel")
-            g.add_edge(j, p, donor=kind != "seam_equal" and p == u and u != v)
+        for p, q in sorted({(u, v), (v, u)}):
+            if not g.has_edge(p, q):
+                g.add_edge(p, q, joins=[])
+            donor = kind != "seam_equal" and p == u and u != v
+            g[p][q]["joins"].append((kind, donor, value, length))
     return g, sorted(degree.values())
+
+
+def parallel(x, y, level):
+    a, b = x["joins"], y["joins"]
+    if len(a) != len(b):
+        return False
+    if level == 3:
+        return True
+    if level < 6:
+        return Counter(z[: level - 3] for z in a) == Counter(z[: level - 3] for z in b)
+    # Fixed panel map: use distinct compatible reference stitches per block.
+    # Reversing the ordered pair preserves the same compatibility matrix.
+    matrix = [
+        [
+            int(
+                s[:2] != t[:2]
+                or not agreement(t[0], t[2], t[3], [s[0], (), (), s[2]], ()).get(
+                    "three"
+                )
+            )
+            for t in b
+        ]
+        for s in a
+    ]
+    ix, jx = linear_sum_assignment(matrix)
+    return all(matrix[i][j] == 0 for i, j in zip(ix, jx, strict=True))
 
 
 def first_failure(src, ref):
@@ -61,32 +89,9 @@ def first_failure(src, ref):
     for k in (3, 4, 5, 6):
 
         def test(x, y, k=k):
-            if x["kind"] == "panel" or y["kind"] == "panel":
-                return x["kind"] == y["kind"]
-            if k < 4:
-                return True
-            if x["kind"] != y["kind"]:
-                return False
-            if k < 6:
-                return True
-            # The incidence edges check which mapped panel donates. A self stitch
-            # can swap its edges freely in this relaxation.
-            return bool(
-                agreement(
-                    y["kind"],
-                    y["value"],
-                    y["length"],
-                    [x["kind"], (), (), x["value"]],
-                    (),
-                ).get("three")
-            )
+            return parallel(x, y, k)
 
-        edges = (
-            nx.algorithms.isomorphism.categorical_edge_match("donor", False)
-            if k >= 5
-            else None
-        )
-        if not nx.is_isomorphic(a, b, node_match=test, edge_match=edges):
+        if not nx.is_isomorphic(a, b, edge_match=test):
             return LEVELS[k]
     return "compatible"
 
