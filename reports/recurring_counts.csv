@@ -1,0 +1,13 @@
+support,method,n,both,direction,exact,full,incidence,kind,oriented,outside,panels,stitches,valid,wrong_counts,wrong_links
+all,typed,500,319,199,180,113,308,212,296,54,403,320,500,181,11
+all,directed,500,321,197,180,107,313,207,299,59,405,322,500,179,8
+all,structure,500,329,202,182,109,319,212,307,64,408,330,500,171,10
+all,permuted,500,324,203,178,113,313,217,300,56,404,324,500,176,11
+unseen,typed,111,34,7,5,2,29,7,24,33,66,35,111,77,5
+unseen,directed,111,37,7,8,2,33,7,27,36,69,38,111,74,4
+unseen,structure,111,39,7,7,2,34,7,29,40,68,40,111,72,5
+unseen,permuted,111,39,7,8,3,35,7,28,38,70,39,111,72,4
+novel,typed,42,6,0,3,0,5,0,4,20,21,7,42,36,1
+novel,directed,42,9,0,5,0,8,0,6,24,25,10,42,33,1
+novel,structure,42,12,0,5,0,10,0,8,24,27,13,42,30,2
+novel,permuted,42,9,0,4,0,8,0,5,23,23,9,42,33,1
