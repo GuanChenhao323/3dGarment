@@ -136,3 +136,11 @@ For a fixed initial assignment, an incomplete map or a single wrong directed rol
 ![Role gains and joint outcomes on Geometry](shape_map.svg)
 
 Among 303 nonmodal designs, Shape recovered every role under the original geometric correspondence on 34 Geometry drawings. The reference length bound excluded 23. Three passed jointly. Supplying the exact values recovered all 11 unblocked cases. The upper bound depends on the original pairs and the pinned 10 mm endpoint model. Neither generator produced a complete initial geometric match on the 111 unfamiliar signed contours.
+
+## Local changes and initial structure
+
+On the 111, [first discrepancies](../docs/panel-excision-results.md) included a wrong panel count on 66 designs per model. After rejections and differences in panel or stitch counts, only six Geometry drafts and five Program drafts remained. The reference panel multigraph matched three Program drafts and no Geometry drafts. Even allowing the reference to choose either draft and replace up to two panels per side, only four designs could preserve all remaining boundary slots and fixed interface locations under the specified retention test.
+
+![Assignment failures and proposal recall](connected_donors.svg)
+
+We also [spliced two connected groups](../docs/connected-donors-results.md) from retrieved training patterns before scoring. Keeping 64 entries per image, the distance-ranked list recovered eight of the 111 exact signed contours and three of 42 new panel multigraphs. No candidate on the 111 combined an exact contour and the right operation and donor at every stitch. Preferring agreement at the join reduced proposals with a source conflict from 3,656 to 453 across 500 images. Both policies reached the same 12 of 111 on sewn order with roles. These are candidate recall tests with named attachment points. They do not test coordinates, autonomous selection or physical feasibility.

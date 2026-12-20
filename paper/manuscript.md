@@ -264,6 +264,8 @@ We then tested whether an improvement in ordered programs leads to better drawin
 
 **Matching the numerical treatment across generators.** We gave Geometry the same length estimator and directed correction in a [development comparison](../docs/symmetric-execution-results.md). With lookup roles, switching from Geometry to Program reduced joint passes from 71 to 64. Replacing the lookup with emitted roles on the Program drawings recovered four passes, reaching 68. The total difference against Geometry was nine gains and twelve losses (−0.6 percentage points, paired 95% interval −2.4 to 1.2). Verification fell from 80 to 78, T2 from 115 to 110, mean IoU from .6799 to .6713 and stitch F1 from .6227 to .6082. Among 113 designs with complete initial assignments under both models, each pipeline passed 63 jointly. Geometry alone had complete assignments on 28 further designs and passed eight. Program alone did so on 13 and passed five. Neither achieved a complete assignment on any of 111 unseen signed contours.
 
+On those 111 designs, each generator produced the wrong panel count 66 times. After excluding rejections and differences in either panel or stitch count, six Geometry and five Program drafts remained. Of these, only three Program drafts had the target panel multigraph. The [structural diagnostics](structural_diagnostics.md#local-changes-and-initial-structure) examine how much of the initial structure a local replacement could preserve.
+
 ![Paired effects of the drawing and role source](symmetric_roles.svg)
 
 *The first three rows compare single adapters. The final row uses both adapters, giving the Program reader a second image pass with Geometry's drawing fixed. All rows use the same length estimator and directed correction.*
