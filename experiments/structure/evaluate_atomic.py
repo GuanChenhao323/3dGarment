@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from audit_bundle_counts import vocabulary
 from audit_realized_graphs import named
+from audit_stitch_novelty import records
 from boundary_bundles import encode
 from check_plan_evidence import render
 from cluster_plan_rules import cluster
@@ -20,12 +21,14 @@ from predict_stitch_program import digest, read, record_json
 from propose_bundle_graphs import Search
 from score_coupled_images import cohort
 from seam_fragments import signature
+from stitch_topology import structure
 
 from experiments.structure import atomic_edges as model
 from experiments.structure import decode_atomic as decoder
 from experiments.structure import evaluate_recurring as historic
 from experiments.structure import evaluate_walk as base
 from sewable.gen.stitch_program import compact
+from sewable.gen.train import target_of
 
 DRAW = "fb6b0219a91d8e87173fff9b7ffcbcbfc4211c723ab368198d9ec2feaf0d2354"
 GRADE = "b9ad262a525e4c7aa420049f604aad67231bc8c04f0f0f6bcea44e4c13cc1156"
@@ -228,12 +231,23 @@ def coverage(target, book, domain):
     }
 
 
+def geometry_options(annotated, geometry):
+    # The archived program carries additional per-stitch payload. Both views
+    # must agree on sizes, ordered operands and flips before reading options.
+    if structure(annotated) != structure(geometry):
+        raise ValueError("Unpaired structural labels")
+    return encode(geometry)
+
+
 def grade(root, paired, refs, pred, ids):
     meta = model.original(root, "all")
     book = read(root / model.STUDY / "all/book.json")
     domain = dict(zip(*vocabulary(meta), strict=True))
     files = read(pred / "all/done.json")["files"]
     truth = cohort(paired, refs)
+    raw = list(records(paired / "geometry.val.jsonl"))
+    if [r["garment_id"] for r in raw] != [r["garment_id"] for r in truth]:
+        raise ValueError("Wrong reference order")
     old = root / "edge_contract_test/grade"
     if digest(old / "all/done.json") != OLDGRADE:
         raise ValueError("Changed prior grades")
@@ -244,7 +258,9 @@ def grade(root, paired, refs, pred, ids):
         oldrow = checked(old, grades, i)
         if r["scores"]["coupled"] != oldrow["scores"]["coupled"]:
             raise ValueError("Prior grade drift")
-        target = encode(json.loads(truth[i - 1]["geometry_text"]))
+        target = geometry_options(
+            json.loads(truth[i - 1]["geometry_text"]), json.loads(target_of(raw[i - 1]))
+        )
         cover = coverage(target, book, domain)
         details = {m: delta(row["plans"][m], target, domain) for m in ALL}
         for m, d in details.items():
@@ -427,23 +443,37 @@ def run(features, data, serial, plain, root, paired, stage, refs, first, publish
             )
         ),
     }
+    # Accept the original sealed generation only by its exact receipt.
+    # Its failed grade pilot wrote no rows. Fresh runs use this version.
+    original = root / STUDY / "execute" / "all" / "done.json"
+    generation = stamp.copy()
+    if (
+        original.exists()
+        and digest(original)
+        == "d67f07828e366cdc58edf09256dc6003f6dd931b4c7900b3336aafaec7ec77ac"
+    ):
+        generation["code"] = (
+            "dcac1789abbf6fa207f65ce522cea114496726bbb4dd8f64f3a91e8c5bfa6f00"
+        )
     if stage == "grade":
         pred = root / STUDY / "execute"
         base.check(pred, "all")
         if (
-            read(pred / "protocol.json") != stamp
+            read(pred / "protocol.json") != generation
             or len(read(pred / "all/done.json")["files"]) != 500
         ):
             raise ValueError("Unsealed outputs")
         stamp.update(
             {
                 "references": digest(refs),
+                "generation_code": generation["code"],
                 "control": GRADE,
                 "pred": digest(pred / "all/done.json"),
             }
         )
         stream = grade(root, paired, refs, pred, ids)
     else:
+        stamp = generation
         stream = execute(features, data, serial, plain, root, paired, ids)
     if first:
         record_json(out / "protocol.json", stamp)

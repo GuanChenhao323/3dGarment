@@ -25,3 +25,17 @@ def test_atomic_criteria():
     assert all(decision(s).values())
     s["novel", "coupled"]["incidence"] = 8
     assert decision(s) == {"structural": 0, "instructions": 1}
+
+
+def test_paired_program_metadata_never_enters_geometry_options():
+    import pytest
+
+    from experiments.structure.evaluate_atomic import geometry_options
+
+    panel = {"name": "x", "verts": [0, 1, 2], "edges": [0, 1, 2]}
+    seam = [["x", 0], ["x", 2], 1]
+    geometry = {"meta": {}, "panels": [panel], "stitches": [seam]}
+    annotated = {**geometry, "stitches": [[*seam, {"kind": "extra"}]]}
+    assert geometry_options(annotated, geometry)[("x", "x")] == ((0, 2, 1),)
+    with pytest.raises(ValueError):
+        geometry_options({**annotated, "stitches": [[*seam[:2], 0, {}]]}, geometry)
