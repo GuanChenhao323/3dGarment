@@ -38,21 +38,36 @@ The sewing correction clamp limits a projection. The next substep can also move 
 
 None of the six met its original frame 39 mean gap within the 1 mm allowance under either condition. With the body present, three original runs reached half the initial gap before any observed intersection. No Reset run did so. We therefore reject Reset for initialization under the same time budget. This also leaves the effect of retained velocity at equivalent closure unresolved. The seventh source, initially intersecting, had no observed crossings during Reset but ended with a 109.53 mm gap under each condition.
 
+## Preserving whole-panel motion
+
+[Protocol](assembly-rigid.md) · [Velocity projection](../scripts/check_panel_velocity.py) · [Counts](../reports/panelvel_counts.csv) · [Milestones](../reports/panelvel_milestones.csv) · [Decision](../reports/panelvel_gate.csv)
+
+Clearing all velocity also removes the motion that brings entire panels together. Following [Müller et al., §3.5](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf#page=5), we fitted a translation and infinitesimal rotation to the vertex velocities of each cut panel separately, weighting by vertex mass (Rigid). Translate kept only each panel's mean velocity. Both interventions occur after position correction at each substep. Positions remain deformable. The pilot reproduced every archived frame of the original and zero-velocity controls with and without the body. Tests compared the projection with a separate least-squares fit and checked linear and angular momentum before the original damping and speed clamp.
+
+| Initially clear sources with body | Any crossing / 6 | Median affected frames | Median gap (mm) | Within gap budget | Within budget and at most half the affected frames | Within budget and clear |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 6 | 31 | 23.14 | 6 | 0 | 0 |
+| Reset | 1 | 0 | 125.14 | 0 | 0 | 0 |
+| Rigid | 5 | 21.5 | 21.19 | 3 | 1 | 0 |
+| Translate | 6 | 20 | 18.39 | 4 | 2 | 0 |
+
+Each design's gap budget equals its own original frame 39 mean plus 1 mm. The lower median gap for Rigid conceals three individual misses. All six reached half their initial mean gap under Original, Rigid and Translate. Three, two and one respectively reached that point without an observed crossing. Three designs reached a tenth of their starting mean gap under each method, all with crossings by then. Without the body both filters led to crossings in all six. The initially intersecting seventh design also crossed in both variants. Neither filter qualified for a new initialization experiment. We stop velocity-only trials.
+
 ## Reproduction
 
 Use the CPU setup and private paths of [the source study](assembly-support-results.md). All commands use the original fixed solver and development references. For a fresh output directory, retain the predecessor archives and run the pilot followed by the full study in the order below. To check the completed study, use only the published replays. The replay reads archived coordinates and reconstructs scores without new simulations.
 
 ```bash
 cpu=(nice -n19 "$py" -B)
-for script in audit_assembly_crossings check_assembly_forces check_assembly_reset; do
+for script in audit_assembly_crossings check_assembly_forces check_assembly_reset check_panel_velocity; do
     cmd=("${cpu[@]}" "scripts/$script.py" "$val" "$addr" "$refs" "$star")
     "${cmd[@]}" --first
     "${cmd[@]}"
 done
 
-for script in audit_assembly_crossings check_assembly_forces check_assembly_reset; do
+for script in audit_assembly_crossings check_assembly_forces check_assembly_reset check_panel_velocity; do
     "${cpu[@]}" "scripts/$script.py" "$val" "$addr" "$refs" "$star" --published
 done
-"${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_assembly_{crossings,forces,reset}.py
+"${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_assembly_{crossings,forces,reset}.py tests/test_panel_velocity.py
 "${cpu[@]}" scripts/plot_assembly_forces.py
 ```

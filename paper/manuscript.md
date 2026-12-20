@@ -366,6 +366,8 @@ Emitted had lower final 95th percentile absolute edge strain than Procedure on a
 
 With both sewing and body contact active, clearing velocity at every substep reduced the number of intersecting designs from six to one. The median mean gap rose from 23.14 to 125.14 mm. None reached half its starting gap. We could not establish a reduction in intersections at comparable closure. A small spatial gap and an intersection-free trajectory each fail separately as evidence of a successfully assembled garment.
 
+We next [preserved the rigid component of each panel's velocity](../docs/assembly-forces-results.md#preserving-whole-panel-motion). All six reached half their starting gap. Two reached that point without an observed intersection, compared with three under the original dynamics. Neither rigid velocity nor translation alone kept any design free of intersections through frame 39 while closing to within 1 mm of its original mean gap.
+
 ### 5.10 Which decisions remain after generating four proposals?
 
 We [integrated the probability of a join meeting its receiver tolerance](../docs/seam-probability-results.md) over log length errors estimated on the training set. On the same four Joint proposals per development image, this changed 26 choices. Correct panel graphs increased from 316 to 322 out of 500 (nine gains and three losses). With the original training vote supplying each join's instruction, complete ordered programs rose from 100 to 102. An equal-length selector recovered the same 102 programs. Even a reference-assisted choice among these proposals could recover only 106 with the votes fixed.

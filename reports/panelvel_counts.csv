@@ -1,0 +1,13 @@
+filter,clear,method,n,original_hit,filtered_hit,frames_base,frames_filtered,gap_base,gap_filtered,closed,closed_half,closed_clear
+reset,1,both,6,6,1,31.0,0.0,23.1435,125.1445,0,0,0
+reset,1,sew,6,6,0,34.0,0.0,1.0095,122.637,0,0,0
+reset,0,both,1,1,0,37,0,17.203,109.531,0,0,0
+reset,0,sew,1,1,0,37,0,1.501,109.531,0,0,0
+rigid,1,both,6,6,5,31.0,21.5,23.1435,21.192,3,1,0
+rigid,1,sew,6,6,6,34.0,36.0,1.0095,1.6935,3,0,0
+rigid,0,both,1,1,1,37,38,17.203,13.939,1,0,0
+rigid,0,sew,1,1,1,37,38,1.501,1.143,1,0,0
+translate,1,both,6,6,6,31.0,20.0,23.1435,18.394,4,2,0
+translate,1,sew,6,6,6,34.0,35.0,1.0095,1.9125,4,0,0
+translate,0,both,1,1,1,37,37,17.203,10.184,1,0,0
+translate,0,sew,1,1,1,37,37,1.501,1.625,1,0,0
