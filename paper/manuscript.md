@@ -304,6 +304,8 @@ With predicted instructions, the revised drawings gained 14 verifications and lo
 
 Neither decoder verified a design among the 111 unseen contours. Only five revised drawings had complete initial correspondence. One satisfied its own requests, the reference lengths and T2 but retained a self-intersecting panel. The experiment therefore missed the specified criterion for testing additional fits.
 
+How many of the other 106 unseen designs could a coordinate change recover? We [allowed arbitrary panel and sewn-edge correspondences](../docs/local-shape-prior-results.md#how-much-can-another-coordinate-decoder-recover) while preserving the generated partners. Fifty drawings had too few stitches and 26 too many. Six more failed the panel count or degree test. Among the remaining 24, 18 had incompatible operation types and five more failed the numerical requirement under every allowed map. At most one of the 106 could recover the full program with these partners and instructions held fixed.
+
 ### 5.9 Editing and delivery
 
 **Should an edit preserve the observed proportion?** Where the emitted and lookup roles disagreed, we [changed either edge by ±6 mm](../docs/locked-edge-results.md), pinned it and updated the opposite edge within a 10 mm per-vertex budget. A local pass requires the intended length change, a passing independent target, no newly broken matched neighbor and no cutting failure. Of 1,589 Program disagreements, 572 matched a reference and 226 passed before editing. On these 226, the mean success rate over 73 designs was 39.96% for emitted roles, 51.51% for lookup and 71.96% for propagating the measured ratio. The latter reuses lengths already known to satisfy the check.

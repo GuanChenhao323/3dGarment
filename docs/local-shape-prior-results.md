@@ -65,6 +65,18 @@ Each solver receives its own initial drawing and the same 10 mm per-vertex L1 li
 
 **No expansion to other fits.** Role with Typed verified zero of the 111 unseen contours, missing a required criterion. Just five drawings had complete initial correspondence. One met every reference length, its own requests and T2 but failed cutting. A [post hoc check](../scripts/check_local_shape_cuts.py) restored its projected coordinates and found self-intersection on a panel already failing for that reason in Free. Of all 85 attainable and correct Role programs, 83 passed jointly. The other two met their own requests and T2, yet both retained a self-intersection and one also retained a spike. Feasibility alone misses these defects. The primary obstacle on the unseen subset remains the absence of a complete initial match in 106 of 111 designs.
 
+## How much can another coordinate decoder recover?
+
+The [post hoc bound](../reports/shapeexec_limits.csv) removes the geometric cost, cyclic order, free edges, placement and seam flip requirements. Allow any bijection of panels with sewn edges and any bijection of their sewn edges. Every complete match from the independent checker must induce such a bijection. We first require equal numbers of stitches, active panels and the same multiset of sewn endpoint counts per panel. Then require the same panel multigraph, including loops and parallel seams. We add operation, donor and 3 mm agreement in sequence. At each level a single map must satisfy all requirements. Parallel seams between a matched panel pair use a one-to-one assignment. Two edges of a self seam may swap. Matching the numerical parameter uses the reference receiver length from the independent checker.
+
+| Subset with incomplete initial correspondence | Designs | Wrong stitch count | Further panel or degree mismatch | Further incidence mismatch | Wrong operation | Wrong donor | Wrong amount | Still possible |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| All | 315 | 180 | 12 | 0 | 57 | 5 | 38 | 23 |
+| Unseen contours | 106 | 76 | 6 | 0 | 18 | 0 | 5 | 1 |
+| Novel graphs | 42 | 35 | 2 | 0 | 5 | 0 | 0 | 0 |
+
+Each row partitions its own designs at the first failing requirement. On the 106 unseen misses, 50 had too few stitches and 26 too many. Another four had the wrong number of active panels and two the wrong degree multiset. Only 24 could possibly match every stitch under a coordinate change. With the emitted instructions frozen, at most **one** of those 24 could recover the entire program. A compatible abstract assignment need not be achievable by drawing the panels. The relaxation is an upper bound, with access to the references, for these fixed graph and command predictions. It does not constrain a generator allowed to add or remove stitches. The [test suite](../tests/test_bound_shape_partners.py) compares the result against enumeration of all panel and seam permutations on 150 small graph pairs.
+
 ### Verification history
 
 Original generation and independent initial grading receipts start with ac47cd01 and fce29dd2. The first projection receipt caefc895 was sealed before verification. The first verification pilot stopped at rank 2 because the two evaluations used different assignments for the auxiliary list of old errors. The corrected evaluator uses the original Free assignment for that list and each drawing's own independent assignment for the evaluated seams. We recomputed all 500 solution records under the new protocol (9d0dceb5) and compared every field except the protocol hash with the original. They agreed. We also reproduced the previous Free projections and grades for the 16 pilot cases. The corrected pilot and full grading receipts begin fa2beeaa and 5c958874. No failed pair was removed. All grading, movement and outcome tables were checked against the seals.
@@ -83,8 +95,9 @@ nice -n19 "$py" -B scripts/report_local_shape_execution.py "$star"
 nice -n19 "$py" -B scripts/audit_shape_motion.py "$star" "$paired"
 nice -n19 "$py" -B scripts/audit_shape_area.py "$star"
 nice -n19 "$py" -B scripts/check_local_shape_cuts.py "$star"
+nice -n19 "$py" -B scripts/bound_shape_partners.py "$star" "$paired" "$refs"
 "$py" -B scripts/plot_local_shape_prior.py
-"$py" -B -m pytest -q -p no:cacheprovider tests/test_local_shape_prior.py tests/test_local_shape_report.py tests/test_local_shape_execution.py tests/test_shape_area.py
+"$py" -B -m pytest -q -p no:cacheprovider tests/test_local_shape_prior.py tests/test_local_shape_report.py tests/test_local_shape_execution.py tests/test_shape_area.py tests/test_bound_shape_partners.py
 ```
 
 The `twice` function runs ranks 1–8 and 113–120 with `--first`, then the entire 500. For a saved study, verify in place as follows. Dropping `--first` on the second line repeats all geometric assignments.
@@ -96,6 +109,7 @@ nice -n19 "$py" -B scripts/report_local_shape_prior.py "$star" --published
 nice -n19 "$py" -B scripts/report_local_shape_execution.py "$star" --published
 nice -n19 "$py" -B scripts/audit_shape_motion.py "$star" "$paired" --published
 nice -n19 "$py" -B scripts/audit_shape_area.py "$star" --published
+nice -n19 "$py" -B scripts/bound_shape_partners.py "$star" "$paired" "$refs" --published
 ```
 
 For initial drawings the counts table sums all columns except `max_um`, which is the largest motion across the subset. `mean_um` sums per-design mean vertex L1 changes, `peak_um` sums per-design maxima and `peak_gt_10mm` counts maxima above 10 mm after rounding to micrometres. Support is a property of the available bank repeated for each arm. In effects tables, binary outcomes are in percentage points, IoU and F1 are parts per million, and other differences are means in the original units. Independent geometric scores use the updated mapping. The two fixed columns count seam changes under Free's original mapping. The stages table partitions gains and losses in feasible programs by the first unmet condition on the other side. A loss in `feasible` there is specific to the movement constraint after earlier stages passed.
