@@ -1,0 +1,13 @@
+source,metric,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm
+supplied,order,0,0,732,0,0,0
+supplied,type,133,64,732,34500,4828,68857
+supplied,role,131,57,732,37000,8363,70325
+supplied,full,64,6,732,29000,8700,60177
+first,order,0,0,732,0,0,0
+first,type,61,31,732,15000,-4276,38645
+first,role,59,24,732,17500,-600,40487
+first,full,35,4,732,15500,2352,36784
+diagnostic,order,0,0,732,0,0,0
+diagnostic,type,69,38,732,15500,-6167,42804
+diagnostic,role,65,30,732,17500,-2921,44227
+diagnostic,full,39,4,732,17500,2605,42169

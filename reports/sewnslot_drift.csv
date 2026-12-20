@@ -1,0 +1,11 @@
+method,drift,unique,ambiguous,ordinal_same,repaired,broken,retained_error,retained_correct,full_gain,full_loss,represented,damaged,improved
+named,all,30357,2536,27099,434,652,3014,26257,308,470,1076,211,177
+named,panel,572,0,0,10,102,70,390,13,59,82,14,4
+named,edge,6504,0,3826,387,516,994,4607,256,388,567,178,157
+named,size,1758,0,1750,37,34,119,1568,39,23,312,23,21
+named,stable,21523,0,21523,0,0,1831,19692,0,0,977,0,0
+ordinal,all,30357,2536,27099,200,533,3059,26565,47,300,1076,123,57
+ordinal,panel,572,0,0,9,105,68,390,10,50,82,14,3
+ordinal,edge,6504,0,3826,190,425,987,4902,37,250,567,107,53
+ordinal,size,1758,0,1750,1,3,119,1635,0,0,312,2,1
+ordinal,stable,21523,0,21523,0,0,1885,19638,0,0,977,0,0
