@@ -1,0 +1,9 @@
+support,arm,drawing,n,interval,archived,shared,single,unattributed,witness,open,remaining,first_step,mean,from_initial,from_local,errors,iterative,iterative_clean,iterative_declared,new_clean,lower,upper
+novel,declared,start,42,38,2,0,0,0,2,0,2,0,2,2,2,0,2,1,2,2,4,4
+novel,declared,extended,42,25,2,1,0,0,14,0,15,1,13,13,13,0,14,3,14,3,16,16
+novel,predicted,start,42,6,34,0,0,0,2,0,2,0,2,1,1,0,1,0,0,0,36,36
+novel,predicted,extended,42,5,32,0,0,0,5,0,5,1,2,4,4,0,4,1,0,2,37,37
+familiar,declared,start,42,36,3,0,0,0,3,0,3,0,3,3,3,0,3,0,3,0,6,6
+familiar,declared,extended,42,24,6,0,0,0,11,1,12,0,7,11,11,0,11,7,11,7,17,18
+familiar,predicted,start,42,9,31,0,0,0,2,0,2,0,2,2,2,0,2,0,0,0,33,33
+familiar,predicted,extended,42,11,30,0,0,0,1,0,1,0,1,0,1,0,1,0,0,0,31,31

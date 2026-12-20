@@ -272,4 +272,8 @@ The middle row rules out an explanation based solely on poor ranking. On 32 desi
 
 **Allowing continuous motion.** With the original [10 mm local solver](../docs/panel-library-motion-results.md) on the starting drawing, 34 of the 42 novel designs satisfied every predicted request. Only one of those 34 satisfied every independent declaration. Using the independent declarations directly in the solver gave two passes. Even allowing adjacent edges to move their common vertex inconsistently excluded 38 of 42 on that starting drawing. With training panels available before the 10 mm adjustment, this optimistic test excluded 19. A fixed selection minimizing the worst initial error still produced only two passes after solving. These tests use the supplied seam addresses throughout. They isolate a limitation of late correction under the specified controls and budget.
 
+## S12. Can every requested length be attained simultaneously?
+
+For the same fixed panel selections under independent declarations, individual edge intervals excluded 25 of the 42 novel plans. A [joint bound](../docs/panel-shared-motion-results.md) excluded one more. Two requests at a shared vertex were separately feasible but together required a residual of at least 3.95 mm. We found feasible displacements for all 16 other plans. Recomputing the length derivatives with a cumulative movement limit added 14 successes to the original two. Only three of these additional solutions passed cutting checks. Ten of the 14 selections already had cutting defects before adjustment. These results assume the designer supplies the correct seam plan and declarations.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

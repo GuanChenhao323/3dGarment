@@ -1,0 +1,9 @@
+support,arm,drawing,shared,two,larger,some_passing,max_size
+novel,declared,start,0,0,0,0,0
+novel,declared,extended,1,1,0,0,2
+novel,predicted,start,0,0,0,0,0
+novel,predicted,extended,0,0,0,0,0
+familiar,declared,start,0,0,0,0,0
+familiar,declared,extended,0,0,0,0,0
+familiar,predicted,start,0,0,0,0,0
+familiar,predicted,extended,0,0,0,0,0
