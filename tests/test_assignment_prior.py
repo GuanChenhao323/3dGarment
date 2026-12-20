@@ -69,3 +69,18 @@ def test_complete_filter_keeps_different_programs():
     assert eligible(
         {"results": [item(["adaptive"]), item([]), item(["role", "combined"])]}
     ) == [(0, "adaptive"), (2, "role"), (2, "combined")]
+
+
+def test_pool_must_use_one_candidate():
+    from audit_assignment_menu import ceiling, obstruction
+
+    base = {"valid": 1, "complete": 1, "full_rule": 1, "feasible": 1, "cut_fail": 1}
+    second = {**base, "feasible": 0, "cut_fail": 0}
+    p = {
+        "scores": {"first": base, "second": second},
+        "proofs": {"second": {"radius": 11.8}},
+    }
+    z = ceiling([{"results": [p]}], ["first", "second"], False)
+    assert z["feasible"] == 1 and z["initial_clean_feasible"] == 0
+    assert obstruction(p, "first") == "ready"
+    assert obstruction(p, "second") == "over10"
