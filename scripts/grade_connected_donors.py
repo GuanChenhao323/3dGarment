@@ -177,13 +177,18 @@ def run(paired, refs, root, first, published):
         }
 
     if published:
-        record, idx = inputs(path, "all", Path(__file__).stem)
+        record, output_idx = inputs(path, "all", Path(__file__).stem)
+        # The first published reader shadowed the input index. Allow only
+        # that producer or this one, and always recompute every verdict.
+        original = "31b0b471568d41008cf18bf3a8f980e2eaac3d6b668885052b55783fc10f0a7d"
+        if record.get("code") == original:
+            stamp["code"] = original
         if record != stamp:
             raise ValueError("Protocol drift")
         rows = []
         for i in range(1, 501):
             row = one(i, f"case_{i:03d}.json")
-            saved = checked(path, idx, i)
+            saved = checked(path, output_idx, i)
             if any(saved[k] != v for k, v in row.items()):
                 raise ValueError("Verdict drift")
             rows.append(row)
