@@ -36,3 +36,17 @@ def test_zero_bonus_for_successful_modal_seam():
     t, s = summarize([e], True, 1)
     assert t["directed"] == 1 and t["all_seams"] == 0
     assert s["shared"]["full_rule"] == 1 and s["shared"]["other"] == 0
+
+
+def test_empty_archive_counters_still_compare_and_do_not_hide_mismatches():
+    import pytest
+    from grade_interface_gather import check_previous
+
+    totals, scores = summarize([], False, 3)
+    prev = {
+        "totals": {"any_full": 0, "perfect_numbers_full": 0},
+        "scores": {m: {"full_rule": 0} for m in METHODS},
+    }
+    check_previous([], totals, scores, prev)
+    with pytest.raises(ValueError):
+        check_previous([event(set())], totals, scores, prev)

@@ -111,24 +111,29 @@ def assess(text, item, b, old, pred, prev, ref):
                 }
             )
     totals, scores = summarize(events, prev["complete"], len(labels))
-    if (
-        len(events) != prev["totals"]["matched"]
-        or totals["old_full"] != prev["totals"]["any_full"]
-        or totals["perfect_full"] != prev["totals"]["perfect_numbers_full"]
-        or totals["all_seams"] != prev["totals"]["oriented_other"]
-    ):
-        raise ValueError("Original coverage mismatch")
-    for m in ALL:
-        if any(
-            scores[m][k] != prev["scores"][m][k]
-            for k in ("correct", "other", "full_rule")
-        ):
-            raise ValueError("Old score changed")
+    check_previous(events, totals, scores, prev)
     info = {
         k: prev[k]
         for k in ("nonmodal", "complete_other", "complete", "novel", "rejected")
     }
     return {**info, "totals": totals, "scores": scores, "events": events}
+
+
+def check_previous(events, totals, scores, prev):
+    # The old Counter omits fields that were never incremented on empty maps.
+    if (
+        len(events) != prev["totals"].get("matched", 0)
+        or totals["old_full"] != prev["totals"]["any_full"]
+        or totals["perfect_full"] != prev["totals"]["perfect_numbers_full"]
+        or totals["all_seams"] != prev["totals"].get("oriented_other", 0)
+    ):
+        raise ValueError("Original coverage mismatch")
+    for m in ALL:
+        if any(
+            scores[m][k] != prev["scores"][m].get(k, 0)
+            for k in ("correct", "other", "full_rule")
+        ):
+            raise ValueError("Old score changed")
 
 
 def intervals(rows):
