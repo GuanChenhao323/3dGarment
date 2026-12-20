@@ -1,0 +1,10 @@
+support,budget,eligible,gain,loss,net
+all,1,136,69,1,68
+all,2,136,87,2,85
+all,10000,136,90,2,88
+unseen,1,69,22,0,22
+unseen,2,69,39,1,38
+unseen,10000,69,41,1,40
+novel,1,32,8,0,8
+novel,2,32,17,0,17
+novel,10000,32,18,0,18

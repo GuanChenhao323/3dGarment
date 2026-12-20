@@ -1,0 +1,10 @@
+support,mode,n,dictionary_excluded,already,need,one,two,three,four_plus,unavailable,max
+all,bank,500,1,363,136,116,17,2,1,0,5
+all,nearest,500,1,363,136,85,22,3,0,26,3
+all,shift,500,1,363,136,17,5,0,0,114,2
+unseen,bank,111,1,41,69,49,17,2,1,0,5
+unseen,nearest,111,1,41,69,28,18,2,0,21,3
+unseen,shift,111,1,41,69,6,2,0,0,61,2
+novel,bank,42,0,10,32,19,10,2,1,0,5
+novel,nearest,42,0,10,32,9,10,1,0,12,3
+novel,shift,42,0,10,32,1,1,0,0,30,2

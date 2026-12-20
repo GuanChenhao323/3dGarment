@@ -1,0 +1,7 @@
+support,min_distance,n,outside,one,two,three_plus,parts,internal_only,direct,multi_outside,supported_parts,all_supported,all_mixes
+all,1,136,1660,80,38,18,216,7,216,1612,148,80,136
+all,6,105,1580,60,29,16,171,5,171,1563,108,54,105
+unseen,1,69,962,36,21,12,120,3,120,931,76,34,69
+unseen,6,52,918,24,17,11,96,3,96,904,55,20,52
+novel,1,32,526,15,12,5,57,1,57,517,34,14,32
+novel,6,25,506,9,11,5,49,1,49,501,27,8,25
