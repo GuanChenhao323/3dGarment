@@ -88,3 +88,11 @@ A separate [decoding experiment](../docs/stitch-risk-results.md) kept the origin
 ![Local order support and fixed-plan command comparison](panel_inventory.svg)
 
 On the original Typed plans, visual message passing raised whole-design donor recovery from 127 to 158 relative to a matched network without neighbor messages. The original predictor still recovered 199. When numeric values were checked too, the graph reader gained two designs and lost 13 relative to the original. This diagnostic uses generated links and omits coordinates. It supplies no evidence of better post-solve geometry.
+
+## Which new donor assignments survive the amount test?
+
+The [shape study](../docs/cycle-shape-results.md) reuses the independently generated Geometry outputs. Shape predicts operations from an image, the sewing graph and the relative outlines. Procedure reads the same stitch addresses using training votes. Shape recovered all donors on 36 designs that Procedure missed. It lost 13 that Procedure recovered. Of these two groups, 28 of 36 and four of 13 respectively contained a nonmodal gather. Only six designs in each group passed the common amount test. Even with reference selection on the 30 remaining Shape-only cases, the fixed training pool could rescue 18 and four suggestions per stitch could rescue two.
+
+![How directed successes carry through to the amount check](cycle_shape.svg)
+
+The results depend on the geometry source. On the 122 Geometry drawings with the correct signed boundary, a reader using absolute and relative chord lengths lost 19 complete donor assignments and gained four when supplied coordinates were replaced by generated ones. The reader using relative outlines lost four and gained one. This comparison holds topology fixed and measures sensitivity to the change of coordinates and edge descriptions.

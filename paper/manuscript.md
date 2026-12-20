@@ -178,6 +178,8 @@ Choosing the multiplier that maximizes the predicted pass probability on the giv
 
 We checked whether these 42 graphs required unfamiliar [local panel structures](../docs/panel-inventory-results.md). For 40, an evaluator could select all needed panel cycles from at most two training garments if given the desired contacts and their order. A separate planner using named slots recovered four orders from the images. Even allowing the evaluator to choose among its 3,944 proposals recovered only 16 orders and one complete set of types and donors. Local coverage leaves both selection and joint operation prediction unresolved.
 
+**Can shape recover missing decisions?** On the same Geometry drawings, a [reader using relative panel outlines](../docs/cycle-shape-results.md) recovered all operation types and donor sides on 139 designs, compared with 116 for Procedure. It gained 36 designs and lost 13. Of those 36 gains, 28 contained a gather with a multiplier other than 1.1. After applying the same training-based amount estimator to both readers, each recovered 87 complete programs at the 3 mm tolerance. This comparison concerns the instructions before execution.
+
 ![Whole-design differences at each level of structural and numerical agreement](ordered_drawings.svg)
 
 *The structural comparisons require one correspondence for all stitches. The geometric test uses the original predicted and reference shapes. In a sensitivity check we constrained panel assignment to preserve the entire boundary whenever possible, without using operation labels to select panels. Joint rose from 64 to 69 for Emitted and from 63 to 69 for Geometry with Procedure. All generated coordinates stayed fixed.*

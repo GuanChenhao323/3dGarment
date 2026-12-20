@@ -2025,3 +2025,5 @@ The [final target sensitivity check](../docs/final-stitch-results.md#reproductio
 The [shared gather study](../docs/interface-gather-results.md#reproduction) uses frozen visual features and development drawings. The [ordered drawing comparison](../docs/ordered-drawings-results.md#reproduction) also needs the archived Typed predictions. It includes constrained assignment costs, independent pre- and post-solve scoring, and the chart in `paper/ordered_drawings.svg`.
 
 The [panel inventory and command comparison](../docs/panel-inventory-results.md#reproduction) reuses those ordered predictions, trains on the same 10,000 drawings and checks all 26,580 proposals. Its four verification commands compare the private records with aggregate results. Rebuild the figure with `python -B scripts/plot_panel_inventory.py`.
+
+The [panel shape and scalar comparison](../docs/cycle-shape-results.md#reproduction) starts from the same training pool and archived 8B generations. It includes the double-precision replay, independent checks of the fixed-role predictions and reference-assisted amount support. The figure uses `python -B scripts/plot_cycle_shape.py`.
