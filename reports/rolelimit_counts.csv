@@ -1,0 +1,14 @@
+method,n,unknown,signed,kind,direction,full,max_nodes
+typed,42,0,42,9,7,1,22
+typed_two,42,0,42,30,24,1,22
+directed,42,0,42,11,9,1,22
+directed_two,42,0,42,31,26,2,22
+structure,42,0,42,9,8,1,22
+structure_two,42,0,42,30,25,1,22
+permuted,42,0,42,12,11,1,22
+permuted_two,42,0,42,32,27,3,22
+shifted,42,0,42,5,4,1,19
+shifted_two,42,0,42,16,11,2,19
+frequency,42,0,42,12,10,0,19
+frequency_two,42,0,42,32,27,2,19
+all,42,0,42,39,39,3,19
