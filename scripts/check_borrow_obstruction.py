@@ -206,7 +206,9 @@ def run(features, data, serial, plain, paired, root, refs, published):
     ks, vs, y, _ = train_rows(data, paired, cfg, 10000)
     if compact([ks, vs]) != compact([keys, vocab]):
         raise ValueError("Dictionary")
-    lib = Library(Search(keys, vocab), read(fit)["bank"])
+    # named_keys checks tuple membership. Use the tuple-valued training
+    # vocabulary after checking its serialized identity against the fit.
+    lib = Library(Search(ks, vs), read(fit)["bank"])
     z = torch.cat([net.net(x[:112]), net.net(x[112:])]).numpy()
     stamp = {
         "code_name": Path(__file__).name,
