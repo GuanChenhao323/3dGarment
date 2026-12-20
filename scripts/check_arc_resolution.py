@@ -200,7 +200,7 @@ def run(data, root, first, published):
         for arm in ARMS:
             epoch = m["models"][arm]["chosen"]
             for method in (arm,) if arm.endswith("_dark") else (arm, arm + "_shift"):
-                values[method] = grid[f"{method}_{epoch}_index"][:, 0]
+                values[method] = grid[f[f"{method}_{epoch}_index"][:, 0]]
     assignments, reports = tables(ids, keys, y, values, first)
     out = root / "arc_resolution" / ("first" if first else "all")
     info = {
