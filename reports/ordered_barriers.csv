@@ -1,0 +1,17 @@
+subset,scope,n,sewn_order,sewn_kind,sewn_donor,sewn_full,passed
+all,geometry,500,311,66,7,33,83
+all,program,500,318,36,11,44,91
+all,either,500,299,45,12,48,96
+all,typed,500,204,84,13,86,113
+nonmodal,geometry,303,232,44,2,24,1
+nonmodal,program,303,232,25,4,38,4
+nonmodal,either,303,223,31,4,41,4
+nonmodal,typed,303,158,62,4,75,4
+unseen,geometry,111,111,0,0,0,0
+unseen,program,111,109,2,0,0,0
+unseen,either,111,109,2,0,0,0
+unseen,typed,111,87,17,0,5,2
+novel,geometry,42,42,0,0,0,0
+novel,program,42,42,0,0,0,0
+novel,either,42,42,0,0,0,0
+novel,typed,42,38,4,0,0,0
