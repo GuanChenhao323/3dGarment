@@ -1,0 +1,7 @@
+arm,stratum,n,changed,unmatched,role_gain,role_loss,gain,loss,add_non_equal,drop_non_equal,named_joint,named_harm,named_repair,named_t1_fail,named_correct,named_full_rule,ordinal_joint,ordinal_harm,ordinal_repair,ordinal_t1_fail,ordinal_correct,ordinal_full_rule
+geometry,complete,141,214,0,20,0,14,4,25,10,63,35,76,0,1803,70,66,35,82,0,1813,73
+geometry,incomplete,333,2274,1450,52,221,41,195,401,335,0,33,183,28,4870,0,0,170,202,36,4716,0
+geometry,rejected,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+program,complete,126,166,0,7,0,10,2,5,6,58,22,67,2,1575,64,62,22,68,2,1583,68
+program,incomplete,342,2360,1617,52,189,38,163,403,370,0,37,229,28,5029,0,0,134,238,40,4904,0
+program,rejected,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
