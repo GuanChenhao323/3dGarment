@@ -6,6 +6,7 @@ def result(full=True, failed=None):
     r = {"full_rule": int(full), **dict.fromkeys(CHECKS, 1)}
     if failed:
         r[failed] = 0
+    r["verified"] = int(failed in (None, "self_pass"))
     r["joint"] = int(full and not failed)
     return r
 
