@@ -1,6 +1,6 @@
 # Beyond stitch pairing: Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 20 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 21 December 2026 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -28,7 +28,7 @@ The second and third claims place stronger demands on the method. A system can s
 
 [DressAgent](https://arxiv.org/html/2610.15582v1) extends GarmentCode with additional panel constructors and layer relationships. Its feedback loop revises design parameters after simulation. A single parameter change can therefore coordinate many panel decisions. [Garment Particles](https://arxiv.org/html/2605.26391v1) generates corresponding 2D and 3D points and recovers a vector pattern. Its [decoder](https://github.com/garment-particles/GarmentParticles/blob/main/src/datasets/garment_edge_dataset.py#L529-L537) pairs edges using predicted stitch tags. We study how to attach a separately testable length requirement to each proposed pair.
 
-[SewFusion](https://arxiv.org/html/2609.23548v1) conditions continuous panel geometry on discrete topology and exposes its geometry predictor to model-generated topology during training. [AutoSew](https://arxiv.org/abs/2602.22052) and work on [seam correspondence](https://arxiv.org/abs/2607.21213) predict connections among supplied panels. Our generator draws the panels and chooses both operands. We restrict each operation to one edge on either side.
+[SewFusion](https://arxiv.org/html/2609.23548v1) conditions continuous panel geometry on discrete topology and exposes its geometry predictor to model-generated topology during training. [Cao et al.](https://arxiv.org/html/2601.17740v1#S3.SS3) recover stitching from the geometry and spatial arrangement of generated edges. They subdivide edges to turn many-to-many matches into individual pairs for simulation. [AutoSew](https://arxiv.org/abs/2602.22052) and work on [seam correspondence](https://arxiv.org/abs/2607.21213) predict connections among supplied panels. Our generator draws the panels and chooses both operands. Each operation refers to one edge on either side. Subdividing a gathered edge would also require a decision about how the excess length is distributed across its new pairs.
 
 **What a seam specifies.** [Son and Nam](https://icct.iacst.org/icct2026/generated/pdf/1721.pdf) annotate boundary intervals by their function in a garment. For example, a bodice armhole and a sleeve cap can be complementary parts of one join. Their representation also accommodates partial and one-to-many connections. We use the term *role* below for a different decision on a single edge pair, namely the sewing operation and which side supplies any excess length. Even given the two functional labels, an executor still needs the admissible difference in length.
 
