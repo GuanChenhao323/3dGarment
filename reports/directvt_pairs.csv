@@ -1,0 +1,7 @@
+arm,outcome,pairs,direct,contacts,no_updates,isolated_clear
+both,survived,9,5,8,0,1
+both,resolved,7,5,6,0,5
+both,reappeared,0,0,0,0,0
+sew,survived,7,3,6,1,0
+sew,resolved,5,4,5,0,4
+sew,reappeared,0,0,0,0,0
