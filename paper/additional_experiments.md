@@ -346,4 +346,14 @@ On all 500 designs this score corrected 15 graph errors and introduced seven (+1
 
 An [independent ranking model](../docs/learning-edit-choice.md) learned from a separate planner's errors within the training split. Across 767,897 candidate proposals for 2,000 training inputs it found 1,747 lists with both correct and incorrect panel graphs. On the same 167,584 development candidates, the learned model recovered 311 graphs versus 316 for the fixed score and 308 for the original. It recovered the same five novel graphs as the original. Even with a reference choosing the best generated plan for each endpoint, the 42 novel designs allowed 19 correct graphs, 16 signed sewing orders, one complete directed role program and zero complete numerical programs. Ranking alone cannot supply the missing construction instructions.
 
+## S22. Edge roles before partner selection
+
+We [predicted a seven-way distribution](../docs/edge-contracts-results.md) at each possible sewing position, conditional on its use. An assignment of compatible roles to all edges of a proposed bundle has a probability under the product of these distributions. We summed over training-observed assignments and added half the log probability to the bundle score. The same probabilities select a directed operation vector. Separate used the same supervised endpoint loss but kept this term out of structural training and decoding.
+
+![Structural and instruction matches before and after role interventions](edge_roles.svg)
+
+On 500 images Coupled recovered 321 graphs compared with 315 under Separate (+1.20 percentage points, 95% contour-group interval −1.71 to +3.98). It recovered 116 complete commands within 3 mm compared with 110 (+1.20 points, −0.18 to +2.60). Permuting training instructions within each structural option reduced the number of complete directed role assignments from 204 to 137. On 42 unfamiliar graphs Coupled recovered six graphs compared with eight under Separate. Neither recovered a complete numerical program there.
+
+A [reference-assisted diagnostic](../docs/contract-rank.md) kept each endpoint's probabilities but swapped the winner with the correct role wherever it was wrong. Of 81 new complete sets of directed operations, 72 were on already correct graphs. Among unfamiliar graphs, correcting every such ranking recovered seven graphs. Switching to a different incorrect label at those same sites recovered eight. Both changes use the reference. These results motivate separating the question of material allocation from the evidence that an additional panel must be present.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

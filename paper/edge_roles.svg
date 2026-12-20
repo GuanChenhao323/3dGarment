@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="488" viewBox="0 0 1060 488" role="img" aria-labelledby="title desc">
+<title id="title">Edge roles and predicted panel graphs</title>
+<desc id="desc">The first four rows use one image each. Both final rows use target information after grading. Each bar spans the stated number of development images.</desc>
+<rect width="1060" height="488" fill="white"/>
+<text x="22" y="35" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#153045">Can the predicted roles of two edges guide their pairing?</text>
+<text x="22" y="64" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Each test requires one complete match per design. Dark bars show the number of matches.</text>
+<text x="262" y="102" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">All 500 images</text>
+<text x="650" y="102" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">42 images with unfamiliar graphs</text>
+<path d="M262 112H614 M650 112H1030" stroke="#bccbd0" fill="none"/>
+<text x="22" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Image only</text>
+<text x="262" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Graph</text>
+<text x="456" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">All roles</text>
+<text x="650" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Graph</text>
+<text x="844" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">All roles</text>
+<text x="22" y="330" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Target-assisted role changes</text>
+<text x="22" y="169" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Separate</text>
+<rect x="262" y="154" width="135.00" height="18" fill="#e6edef"/>
+<rect x="262" y="154" width="85.05" height="18" fill="#246298"/>
+<text x="406" y="169" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">315</text>
+<rect x="456" y="154" width="135.00" height="18" fill="#e6edef"/>
+<rect x="456" y="154" width="52.92" height="18" fill="#246298"/>
+<text x="600" y="169" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">196</text>
+<rect x="650" y="154" width="135.00" height="18" fill="#e6edef"/>
+<rect x="650" y="154" width="25.71" height="18" fill="#246298"/>
+<text x="794" y="169" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">8</text>
+<rect x="844" y="154" width="135.00" height="18" fill="#e6edef"/>
+<rect x="844" y="154" width="3.21" height="18" fill="#246298"/>
+<text x="988" y="169" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">1</text>
+<text x="22" y="206" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Shuffled labels</text>
+<rect x="262" y="191" width="135.00" height="18" fill="#e6edef"/>
+<rect x="262" y="191" width="85.59" height="18" fill="#516777"/>
+<text x="406" y="206" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">317</text>
+<rect x="456" y="191" width="135.00" height="18" fill="#e6edef"/>
+<rect x="456" y="191" width="36.99" height="18" fill="#516777"/>
+<text x="600" y="206" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">137</text>
+<rect x="650" y="191" width="135.00" height="18" fill="#e6edef"/>
+<rect x="650" y="191" width="16.07" height="18" fill="#516777"/>
+<text x="794" y="206" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">5</text>
+<rect x="844" y="191" width="135.00" height="18" fill="#e6edef"/>
+<rect x="844" y="191" width="0.00" height="18" fill="#516777"/>
+<text x="988" y="206" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">0</text>
+<text x="22" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Coupled</text>
+<rect x="262" y="228" width="135.00" height="18" fill="#e6edef"/>
+<rect x="262" y="228" width="86.67" height="18" fill="#007B72"/>
+<text x="406" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#007B72">321</text>
+<rect x="456" y="228" width="135.00" height="18" fill="#e6edef"/>
+<rect x="456" y="228" width="55.08" height="18" fill="#007B72"/>
+<text x="600" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#007B72">204</text>
+<rect x="650" y="228" width="135.00" height="18" fill="#e6edef"/>
+<rect x="650" y="228" width="19.29" height="18" fill="#007B72"/>
+<text x="794" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#007B72">6</text>
+<rect x="844" y="228" width="135.00" height="18" fill="#e6edef"/>
+<rect x="844" y="228" width="0.00" height="18" fill="#007B72"/>
+<text x="988" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#007B72">0</text>
+<text x="22" y="280" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Coupled, scoring off</text>
+<rect x="262" y="265" width="135.00" height="18" fill="#e6edef"/>
+<rect x="262" y="265" width="86.40" height="18" fill="#246298"/>
+<text x="406" y="280" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">320</text>
+<rect x="456" y="265" width="135.00" height="18" fill="#e6edef"/>
+<rect x="456" y="265" width="54.81" height="18" fill="#246298"/>
+<text x="600" y="280" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">203</text>
+<rect x="650" y="265" width="135.00" height="18" fill="#e6edef"/>
+<rect x="650" y="265" width="22.50" height="18" fill="#246298"/>
+<text x="794" y="280" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">7</text>
+<rect x="844" y="265" width="135.00" height="18" fill="#e6edef"/>
+<rect x="844" y="265" width="0.00" height="18" fill="#246298"/>
+<text x="988" y="280" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298">0</text>
+<text x="22" y="360" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Correct role</text>
+<rect x="262" y="345" width="135.00" height="18" fill="#e6edef"/>
+<rect x="262" y="345" width="88.02" height="18" fill="#AE411D"/>
+<text x="406" y="360" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AE411D">326</text>
+<rect x="456" y="345" width="135.00" height="18" fill="#e6edef"/>
+<rect x="456" y="345" width="76.68" height="18" fill="#AE411D"/>
+<text x="600" y="360" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AE411D">284</text>
+<rect x="650" y="345" width="135.00" height="18" fill="#e6edef"/>
+<rect x="650" y="345" width="22.50" height="18" fill="#AE411D"/>
+<text x="794" y="360" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AE411D">7</text>
+<rect x="844" y="345" width="135.00" height="18" fill="#e6edef"/>
+<rect x="844" y="345" width="12.86" height="18" fill="#AE411D"/>
+<text x="988" y="360" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AE411D">4</text>
+<text x="22" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Another wrong role</text>
+<rect x="262" y="382" width="135.00" height="18" fill="#e6edef"/>
+<rect x="262" y="382" width="89.10" height="18" fill="#516777"/>
+<text x="406" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">330</text>
+<rect x="456" y="382" width="135.00" height="18" fill="#e6edef"/>
+<rect x="456" y="382" width="54.81" height="18" fill="#516777"/>
+<text x="600" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">203</text>
+<rect x="650" y="382" width="135.00" height="18" fill="#e6edef"/>
+<rect x="650" y="382" width="25.71" height="18" fill="#516777"/>
+<text x="794" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">8</text>
+<rect x="844" y="382" width="135.00" height="18" fill="#e6edef"/>
+<rect x="844" y="382" width="0.00" height="18" fill="#516777"/>
+<text x="988" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777">0</text>
+<text x="22" y="444" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">Both interventions change the same misclassified target edges, keeping each edge’s confidence values fixed.</text>
+<text x="22" y="469" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">All roles requires a common signed sewing order with the correct operation and donor on every seam.</text>
+</svg>
