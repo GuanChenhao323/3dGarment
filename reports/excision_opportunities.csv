@@ -1,0 +1,10 @@
+subset,source,n,exact,free,paired,joint,new_runs,mixed_target,fixed1,fixed2,relaxed1,relaxed2,relax_only
+all,geometry,500,122,186,123,191,5,1,12,38,19,63,32
+all,program,500,109,177,111,179,2,0,14,37,18,63,30
+all,union,500,130,199,132,205,6,1,15,38,24,66,37
+unseen,geometry,111,0,0,0,1,1,1,0,2,0,6,4
+unseen,program,111,0,2,0,2,0,0,0,3,1,6,4
+unseen,union,111,0,2,0,3,1,1,0,4,1,8,5
+novel,geometry,42,0,0,0,0,0,0,0,1,0,3,2
+novel,program,42,0,0,0,0,0,0,0,2,1,2,1
+novel,union,42,0,0,0,0,0,0,0,2,1,3,2
