@@ -1,0 +1,13 @@
+# How much of a generated drawing can stay fixed?
+
+Use the two sealed image-conditioned 8B drafts for each of 500 development designs, in original order. Report the same 111 unseen signed contours and 42 unseen multigraphs as in the cycle audit, retaining generation failures. Register before running. Pilot ranks 1–8, then require identical pilot rows on replay. No new predictions or changes to T2, Joint, model selection or evaluation correspondence.
+
+## Diagnostic ladder
+
+Keep original complete geometric matches separate. Among incomplete cases partition the first obstruction into rejection, fewer or more panels, fewer or more stitches, degree sequence, anonymous multigraph including multiplicity and self loops, incompatibility of the original centered panel assignment with those contacts, or a residual failure within matched panels. Count all panels including isolates. These are ordered discrepancies, not causal attributions. Independently compare signed cycles before and after contracting free runs and synchronized paired segments as in [paired runs](paired-runs.md). Count hits gained beyond collapsing free runs and flag designs with heterogeneous target runs. Contractions can erase instruction boundaries.
+
+## Local replacement test
+
+For each accepted drawing without exact cyclic agreement, enumerate removing zero to two entire panels on **each** side, allowing different numbers removed. Keep at least half of each original panel set and at least one seam wholly inside the retained portion. Compare all remaining rings under anonymous permutation and cyclic rotation. Require every boundary slot, every internal stitch and its flip. A fixed interface marks each retained edge that used to connect to a removed panel, preserving its flip but forgetting its external partner. A relaxed interface marks those same edges free instead. No geometry or instructions are tested. Count the smallest maximum removals needed under each policy, separating cases gaining only under relaxation. Include a paired union across drafts per input. The reference chooses all witnesses. This is a structural opportunity count for a specified family of edits, not evidence of realizable repair.
+
+For a decision on the 111, require at least 12 additional distinct non-exact inputs in the two-draft union for a route to warrant development (about one in ten). Test fixed interfaces first, then the increment from relaxing them. Also check joint contraction beyond free contraction against the same 12-input threshold. Use the best available result across both drafts for each baseline. Below all gates prioritize changing initial multi-panel generation. This is an exploratory resource decision on a heavily reused development set.
