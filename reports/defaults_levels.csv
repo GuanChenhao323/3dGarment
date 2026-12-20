@@ -1,0 +1,4 @@
+subset,n,roles,eligible,one_or_less,zero,one,two,three,more,max
+overall,500,139,132,97,84,13,32,2,1,4
+nonmodal,303,49,48,13,0,13,32,2,1,4
+other,197,90,84,84,84,0,0,0,0,0
