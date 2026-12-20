@@ -1,0 +1,10 @@
+subset,arm,baseline,gain_valid,gain_complete,gain_full_side,gain_full_rule,gain_feasible,loss_valid,loss_complete,loss_full_side,loss_full_rule,loss_feasible
+all,geometry,free,0,2,0,0,10,0,2,0,0,1
+all,role,free,0,2,0,0,10,0,2,0,0,1
+all,role,geometry,0,0,0,0,0,0,0,0,0,0
+unseen,geometry,free,0,1,0,0,0,0,0,0,0,0
+unseen,role,free,0,1,0,0,0,0,0,0,0,0
+unseen,role,geometry,0,0,0,0,0,0,0,0,0,0
+novel,geometry,free,0,0,0,0,0,0,0,0,0,0
+novel,role,free,0,0,0,0,0,0,0,0,0,0
+novel,role,geometry,0,0,0,0,0,0,0,0,0,0
