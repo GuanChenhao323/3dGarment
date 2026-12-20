@@ -1,0 +1,4 @@
+method,n,initial,weightless,ramp,full,never,initial_and_last,early_and_last,final_pairs,also_at_start,also_by_thirty
+source,7,1,6,0,0,0,0,4,4053,0,35
+emitted,7,2,4,0,0,1,0,5,3964,0,164
+procedure,7,2,4,0,0,1,0,4,4038,0,158
