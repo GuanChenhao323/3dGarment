@@ -26,7 +26,9 @@ On the 94 simultaneous successes, disagreements numbered eight under either conv
 
 ## Scope and replay
 
-We retain frozen scores and archived loaders. For new imports only, the [optional native reader](../sewable/core/native_seams.py) preserves the native seam indices and winding convention. A missing supervised edge must not silently acquire an equality label. Future data versions require a fresh program trace with operation provenance on those edges, explicit comparison with stored raw records and a new split receipt. Do not write over the reserved study.
+We retain frozen scores and archived loaders. For new imports only, the [optional native reader](../sewable_native/__init__.py) preserves the native seam indices and winding convention. A missing supervised edge must not silently acquire an equality label. Future data versions require a fresh program trace with operation provenance on those edges, explicit comparison with stored raw records and a new split receipt. Do not write over the reserved study.
+
+Use `from sewable_native import load_native_seams` for the optional reader. This replaces the earlier import from `sewable.core.native_seams`. Keeping the reader in a separate package preserves both frozen source trees used by [E1](reserved-e1.md). The package is included by the existing `sewable*` discovery rule.
 
 The script reads designated cached harvest files on the server. It verifies the GarmentCode revision and isolates each temporary body file in a private directory that is removed after that case. Use the same environment as [the construction study](contour-covariance-results.md#reproduction).
 

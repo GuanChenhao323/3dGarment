@@ -5,9 +5,9 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from sewable.core.native_seams import load_native_seams
 from sewable.core.pattern import FormatError, load_garmentcode
 from sewable.pipeline.mesh import mesh_pattern
+from sewable_native import load_native_seams
 
 
 def fixture(cw_a, cw_b):

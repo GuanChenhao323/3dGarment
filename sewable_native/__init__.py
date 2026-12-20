@@ -7,7 +7,7 @@ specific to GarmentCode records. It preserves stitch order including right_wrong
 import json
 from pathlib import Path
 
-from .pattern import FormatError, Pattern, Stitch, load_garmentcode
+from sewable.core.pattern import FormatError, Pattern, Stitch, load_garmentcode
 
 
 def load_native_seams(src: str | Path | dict, name: str | None = None) -> Pattern:
