@@ -19,7 +19,7 @@ from visual_gather_votes import FEATURES, PAIRING, features
 from sewable.gen.train import target_of
 
 PLAN = Path("docs/connected-donors.md")
-MODES = ("rank", "compatible")
+MODES = ("distance", "compatible")
 
 
 def partitions(sizes, links):

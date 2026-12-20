@@ -44,5 +44,6 @@ def test_selection():
     pool = [chain(4, 5), chain(6, 7), chain(8, 9)]
     pool[1][2][1] = 0
     x = propose(pool, make_reader(pool), [0, 1, 2])
-    assert x["rank"][0][-1] == 1 and x["compatible"][0][-1] == 0
-    assert len(x["rank"]) == 6
+    assert "rank" not in x
+    assert x["distance"][0][-1] == 1 and x["compatible"][0][-1] == 0
+    assert len(x["distance"]) == 6
