@@ -174,3 +174,86 @@ def test_cross_draft_supplement():
             ] == [118, 28, 43, 12, 37, 150, 189]
             assert choices[tag, "full"]["either"] == 117
     assert "28 required one, 43 required two and 12 required at least three" in MORE
+
+
+def test_learned_parameters_are_separate_from_assignment_bounds():
+    def section(name, support="all"):
+        return {
+            r["method"]: r for r in read(name + "_counts") if r["support"] == support
+        }
+
+    shadow = section("slotlearntrain", "train")
+    assert [shadow[m]["full"] for m in ("adaptive", "ordinal", "frequency")] == [
+        507,
+        498,
+        515,
+    ]
+    pair = next(
+        r
+        for r in read("slotlearn_pairs")
+        if (r["support"], r["baseline"], r["metric"]) == ("all", "select", "full")
+    )
+    assert [pair[k] for k in ("groups", "gain", "loss", "lo_ppm", "hi_ppm")] == [
+        325,
+        5,
+        5,
+        -11858,
+        12712,
+    ]
+    for tag in ("all", "unseen", "novel"):
+        model = section("slotlearn", tag)
+        accept = section("slotaccept", tag)
+        place = section("slotplace", tag)
+        for k in ("adaptive", "select", "frequency"):
+            assert model[k]["full"] == accept[k]["full"] == place[k]["full"]
+        a = model["adaptive"]
+        assert (
+            a["full"]
+            <= accept["best_group"]["full"]
+            <= place["original"]["full"]
+            == accept["best_stitch"]["full"]
+        )
+        assert (
+            a["role_fixed"]
+            == place["both"]["full"]
+            == accept["reassign"]["full"]
+            <= a["supply"]
+            <= a["capacity"]
+        )
+        assert (
+            a["slots"] == accept["group"]["tested"]
+            and a["assigned"] == accept["stitch"]["tested"]
+        )
+        if tag != "all":
+            assert a["full"] == a["role_fixed"] == (3 if tag == "unseen" else 0)
+    a = section("slotlearn")["adaptive"]
+    assert [a[k] for k in ("full", "role_fixed", "supply", "capacity", "shared")] == [
+        115,
+        126,
+        129,
+        189,
+        308,
+    ]
+    p = section("slotplace")
+    assert [
+        p[k]["full"]
+        for k in ("original", "alternates", "relocate", "both", "local", "context")
+    ] == [119, 121, 125, 126, 114, 112]
+    combos = [r for r in read("slotplace_combos") if r["support"] == "all"]
+    assert {(r["alternate"], r["relocate"]): r["n"] for r in combos} == {
+        (0, 0): 0,
+        (0, 1): 5,
+        (1, 0): 1,
+        (1, 1): 1,
+    }
+    assert (
+        p["context"]["moved_designs"] == 169 and sum(r["context"] for r in combos) == 0
+    )
+    assert all(
+        read(k + "_gate")[0]["draw"] == 0
+        for k in ("slotlearn", "slotaccept", "slotplace")
+    )
+    assert (
+        "from 110 to 115 compared with Ordinal" in MORE
+        and "169 designs but recovered none" in MORE
+    )

@@ -1,0 +1,13 @@
+support,alternate,relocate,n,new,local,context
+all,0,0,0,0,0,0
+all,0,1,5,5,0,0
+all,1,0,1,0,0,0
+all,1,1,1,0,0,0
+unseen,0,0,0,0,0,0
+unseen,0,1,0,0,0,0
+unseen,1,0,0,0,0,0
+unseen,1,1,0,0,0,0
+novel,0,0,0,0,0,0
+novel,0,1,0,0,0,0
+novel,1,0,0,0,0,0
+novel,1,1,0,0,0,0
