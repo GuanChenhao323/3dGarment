@@ -51,3 +51,15 @@ def test_short_prefix_and_anonymous_exposure():
     a, b = recipe["catalog"]
     add(a)
     assert a != b and includes(b) and not includes(dec.codes[y[0].numpy()])
+
+
+def test_all_closest_positive_and_nonempty():
+    from experiments.structure.exchange_displacements import closest, measure
+
+    d = np.array([0, 2, 1, 2, 0, 4])
+    assert list(closest(d, np.array([1, 1, 0, 1, 1, 1], dtype=bool))) == [1, 3]
+    assert not len(closest(d, d == 0))
+    x = np.array([1.0, 0.0])
+    assert measure(x, 2 * x) == (1, 1.0, 1.0)
+    assert measure(x, -x) == (0, -1.0, 4.0)
+    assert measure(x, x * 0) is None
