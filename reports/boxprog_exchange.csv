@@ -1,0 +1,13 @@
+task,subset,metric,control,n,plans,other_images,own_ppm,other_ppm,delta_ppm,low_ppm,high_ppm
+full,all,auc,shift,66,27,66,533780,485637,48144,-709,105409
+full,all,top64,shift,66,27,66,909091,893939,15152,-56604,76923
+full,repeated,auc,shift,58,19,58,524538,489029,35509,-16025,94562
+full,repeated,auc,peer,58,19,379,524538,500033,24505,-4406,62311
+full,repeated,top64,shift,58,19,58,896552,879310,17241,-65601,85714
+full,repeated,top64,peer,58,19,379,896552,905608,-9056,-56604,44444
+roles,all,auc,shift,99,40,99,527355,484196,43159,12832,85440
+roles,all,top64,shift,99,40,99,979798,979798,0,-30612,27778
+roles,repeated,auc,shift,84,25,84,519738,501743,17996,-8128,51650
+roles,repeated,auc,peer,84,25,508,519738,492565,27173,8557,53236
+roles,repeated,top64,shift,84,25,84,976190,976190,0,-35714,32609
+roles,repeated,top64,peer,84,25,508,976190,977393,-1203,-16529,15326
