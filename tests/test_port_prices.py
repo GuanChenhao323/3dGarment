@@ -44,3 +44,29 @@ def test_transfer(batch, marginal):
         return cost(s, group, parent, t, marginal).mean()
 
     assert torch.autograd.gradcheck(loss, (z,))
+
+
+def test_conflict_accounting():
+    import numpy as np
+    from audit_port_prices import analyze
+
+    v = (1, 0, 0)
+    keys = [("a",), ("b",), ("a", "b")]
+    link = ((0, 0, 0),)
+    dec = Decoder(keys, [[(), v], [(), v], [(), link, ((0, 0, 1),)]])
+    z = np.array([0.0, 4.0, 0.0, 4.0, 2.0, 1.0, 0.0])
+    final = {"actions": [1], "picks": [1, 1, 1], "regret": 1.0}
+    target = dict(zip(keys, [v, v, link], strict=True))
+    a = analyze(dec, z, final, target)
+    assert (a["endpoints_missing"], a["restored"], a["pair_fixed"], a["same"]) == (
+        2,
+        1,
+        1,
+        1,
+    )
+    target[keys[-1]] = ((0, 0, 1),)
+    a = analyze(dec, z, final, target)
+    assert (a["harm"], a["available"], a["gap_micro"]) == (1, 1, 1000000)
+    target[keys[-1]] = ((0, 0, 2),)
+    a = analyze(dec, z, final, target)
+    assert a["available"] == 0 and a["restored"] == 1
