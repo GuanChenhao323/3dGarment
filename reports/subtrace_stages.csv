@@ -1,0 +1,17 @@
+arm,stage,designs,pairs
+both,integrate,5,9
+both,stretch,0,0
+both,shear,0,0
+both,bend,0,0
+both,sew,0,0
+both,body,0,0
+both,vt,2,5
+both,vv,0,0
+sew,integrate,5,7
+sew,stretch,0,0
+sew,shear,0,0
+sew,bend,0,0
+sew,sew,0,0
+sew,body,0,0
+sew,vt,1,5
+sew,vv,0,0
