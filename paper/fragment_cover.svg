@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="465" viewBox="0 0 980 465" role="img" aria-labelledby="title"><title id="title">Exact boundary and role coverage on 42 novel multigraphs</title><rect width="980" height="465" fill="white"/><g font-family="Arial, sans-serif">
+<text x="25" y="36" fill="#153045" font-weight="700" text-anchor="start" font-size="23">How many of the 42 novel sewing graphs could be assembled?</text>
+<text x="25" y="66" fill="#516777" font-weight="400" text-anchor="start" font-size="16">A hit requires all boundary slots, partner edges, flips, operation types and donor directions.</text>
+<text x="25" y="108" fill="#153045" font-weight="700" text-anchor="start" font-size="18">Capacity by exposed stitches per piece</text>
+<path d="M60,355.0 L556,355.0" stroke="#D8E1E7" stroke-width="1"/>
+<text x="48" y="360.0" fill="#516777" font-weight="400" text-anchor="end" font-size="14">0</text>
+<path d="M60,302.0 L556,302.0" stroke="#D8E1E7" stroke-width="1"/>
+<text x="48" y="307.0" fill="#516777" font-weight="400" text-anchor="end" font-size="14">10</text>
+<path d="M60,249.0 L556,249.0" stroke="#D8E1E7" stroke-width="1"/>
+<text x="48" y="254.0" fill="#516777" font-weight="400" text-anchor="end" font-size="14">20</text>
+<path d="M60,196.0 L556,196.0" stroke="#D8E1E7" stroke-width="1"/>
+<text x="48" y="201.0" fill="#516777" font-weight="400" text-anchor="end" font-size="14">30</text>
+<path d="M60,143.0 L556,143.0" stroke="#D8E1E7" stroke-width="1"/>
+<text x="48" y="148.0" fill="#516777" font-weight="400" text-anchor="end" font-size="14">40</text>
+<text x="60" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">4</text>
+<text x="122" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">6</text>
+<text x="184" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">8</text>
+<text x="246" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">10</text>
+<text x="308" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">12</text>
+<text x="370" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">14</text>
+<text x="432" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">16</text>
+<text x="494" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">18</text>
+<text x="556" y="377" fill="#516777" font-weight="400" text-anchor="middle" font-size="14">20</text>
+<path d="M60,312.6 L91,312.6" stroke="#007B72" stroke-width="2.6"/>
+<path d="M91,312.6 L91,286.1" stroke="#007B72" stroke-width="2.6"/>
+<path d="M91,286.1 L122,286.1" stroke="#007B72" stroke-width="2.6"/>
+<path d="M122,286.1 L122,275.5" stroke="#007B72" stroke-width="2.6"/>
+<path d="M122,275.5 L153,275.5" stroke="#007B72" stroke-width="2.6"/>
+<path d="M153,275.5 L153,275.5" stroke="#007B72" stroke-width="2.6"/>
+<path d="M153,275.5 L184,275.5" stroke="#007B72" stroke-width="2.6"/>
+<path d="M184,275.5 L184,238.4" stroke="#007B72" stroke-width="2.6"/>
+<path d="M184,238.4 L215,238.4" stroke="#007B72" stroke-width="2.6"/>
+<path d="M215,238.4 L215,201.3" stroke="#007B72" stroke-width="2.6"/>
+<path d="M215,201.3 L246,201.3" stroke="#007B72" stroke-width="2.6"/>
+<path d="M246,201.3 L246,169.5" stroke="#007B72" stroke-width="2.6"/>
+<path d="M246,169.5 L277,169.5" stroke="#007B72" stroke-width="2.6"/>
+<path d="M277,169.5 L277,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M277,164.20000000000002 L308,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M308,164.20000000000002 L308,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M308,164.20000000000002 L339,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M339,164.20000000000002 L339,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M339,164.20000000000002 L370,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M370,164.20000000000002 L370,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M370,164.20000000000002 L401,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M401,164.20000000000002 L401,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M401,164.20000000000002 L432,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M432,164.20000000000002 L432,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M432,164.20000000000002 L463,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M463,164.20000000000002 L463,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M463,164.20000000000002 L494,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M494,164.20000000000002 L494,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M494,164.20000000000002 L525,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M525,164.20000000000002 L525,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M525,164.20000000000002 L556,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<path d="M556,164.20000000000002 L556,164.20000000000002" stroke="#007B72" stroke-width="2.6"/>
+<circle cx="60" cy="312.6" r="3.3" fill="#007B72"/>
+<circle cx="91" cy="286.1" r="3.3" fill="#007B72"/>
+<circle cx="122" cy="275.5" r="3.3" fill="#007B72"/>
+<circle cx="153" cy="275.5" r="3.3" fill="#007B72"/>
+<circle cx="184" cy="238.4" r="3.3" fill="#007B72"/>
+<circle cx="215" cy="201.3" r="3.3" fill="#007B72"/>
+<circle cx="246" cy="169.5" r="3.3" fill="#007B72"/>
+<circle cx="277" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="308" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="339" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="370" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="401" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="432" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="463" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="494" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="525" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<circle cx="556" cy="164.20000000000002" r="3.3" fill="#007B72"/>
+<text x="566" y="169.20000000000002" fill="#007B72" font-weight="700" text-anchor="start" font-size="15">36</text>
+<path d="M70,404 L99,404" stroke="#007B72" stroke-width="3"/>
+<text x="111" y="409" fill="#007B72" font-weight="700" text-anchor="start" font-size="15">All 10,000 sources</text>
+<path d="M60,349.7 L91,349.7" stroke="#246298" stroke-width="2.6"/>
+<path d="M91,349.7 L91,344.4" stroke="#246298" stroke-width="2.6"/>
+<path d="M91,344.4 L122,344.4" stroke="#246298" stroke-width="2.6"/>
+<path d="M122,344.4 L122,339.1" stroke="#246298" stroke-width="2.6"/>
+<path d="M122,339.1 L153,339.1" stroke="#246298" stroke-width="2.6"/>
+<path d="M153,339.1 L153,333.8" stroke="#246298" stroke-width="2.6"/>
+<path d="M153,333.8 L184,333.8" stroke="#246298" stroke-width="2.6"/>
+<path d="M184,333.8 L184,328.5" stroke="#246298" stroke-width="2.6"/>
+<path d="M184,328.5 L215,328.5" stroke="#246298" stroke-width="2.6"/>
+<path d="M215,328.5 L215,323.2" stroke="#246298" stroke-width="2.6"/>
+<path d="M215,323.2 L246,323.2" stroke="#246298" stroke-width="2.6"/>
+<path d="M246,323.2 L246,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M246,302.0 L277,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M277,302.0 L277,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M277,302.0 L308,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M308,302.0 L308,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M308,302.0 L339,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M339,302.0 L339,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M339,302.0 L370,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M370,302.0 L370,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M370,302.0 L401,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M401,302.0 L401,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M401,302.0 L432,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M432,302.0 L432,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M432,302.0 L463,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M463,302.0 L463,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M463,302.0 L494,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M494,302.0 L494,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M494,302.0 L525,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M525,302.0 L525,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M525,302.0 L556,302.0" stroke="#246298" stroke-width="2.6"/>
+<path d="M556,302.0 L556,302.0" stroke="#246298" stroke-width="2.6"/>
+<circle cx="60" cy="349.7" r="3.3" fill="#246298"/>
+<circle cx="91" cy="344.4" r="3.3" fill="#246298"/>
+<circle cx="122" cy="339.1" r="3.3" fill="#246298"/>
+<circle cx="153" cy="333.8" r="3.3" fill="#246298"/>
+<circle cx="184" cy="328.5" r="3.3" fill="#246298"/>
+<circle cx="215" cy="323.2" r="3.3" fill="#246298"/>
+<circle cx="246" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="277" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="308" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="339" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="370" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="401" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="432" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="463" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="494" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="525" cy="302.0" r="3.3" fill="#246298"/>
+<circle cx="556" cy="302.0" r="3.3" fill="#246298"/>
+<text x="566" y="307.0" fill="#246298" font-weight="700" text-anchor="start" font-size="15">10</text>
+<path d="M326,404 L355,404" stroke="#246298" stroke-width="3"/>
+<text x="367" y="409" fill="#246298" font-weight="700" text-anchor="start" font-size="15">Nearest 64</text>
+<path d="M609,101 L609,409" stroke="#D8E1E7" stroke-width="1"/>
+<text x="631" y="108" fill="#153045" font-weight="700" text-anchor="start" font-size="18">Without a port limit</text>
+<text x="631" y="147" fill="#153045" font-weight="400" text-anchor="start" font-size="15">Boundary and flips</text>
+<text x="950" y="147" fill="#516777" font-weight="700" text-anchor="end" font-size="16">40 / 42</text>
+<rect x="631" y="159" width="319" height="17" fill="#E6EDF2"/><rect x="631" y="159" width="303.8095238095238" height="17" fill="#516777"/>
+<text x="631" y="225" fill="#153045" font-weight="400" text-anchor="start" font-size="15">Also types</text>
+<text x="950" y="225" fill="#246298" font-weight="700" text-anchor="end" font-size="16">37 / 42</text>
+<rect x="631" y="237" width="319" height="17" fill="#E6EDF2"/><rect x="631" y="237" width="281.0238095238095" height="17" fill="#246298"/>
+<text x="631" y="303" fill="#153045" font-weight="400" text-anchor="start" font-size="15">Also donor sides</text>
+<text x="950" y="303" fill="#007B72" font-weight="700" text-anchor="end" font-size="16">36 / 42</text>
+<rect x="631" y="315" width="319" height="17" fill="#E6EDF2"/><rect x="631" y="315" width="273.42857142857144" height="17" fill="#007B72"/>
+<text x="631" y="370" fill="#AE411D" font-weight="700" text-anchor="start" font-size="16">Six designs lack at least one</text>
+<text x="631" y="393" fill="#AE411D" font-weight="700" text-anchor="start" font-size="16">required panel in the full library.</text>
+<text x="25" y="448" fill="#516777" font-weight="400" text-anchor="start" font-size="15">Reference-assisted assembly from training programs. Counts do not measure autonomous generation or geometry.</text>
+</g></svg>
