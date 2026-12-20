@@ -180,6 +180,8 @@ We checked whether these 42 graphs required unfamiliar [local panel structures](
 
 **Can shape recover missing decisions?** On the same Geometry drawings, a [reader using relative panel outlines](../docs/cycle-shape-results.md) recovered all operation types and donor sides on 139 designs, compared with 116 for Procedure. It gained 36 designs and lost 13. Of those 36 gains, 28 contained a gather with a multiplier other than 1.1. After applying the same training-based amount estimator to both readers, each recovered 87 complete programs at the 3 mm tolerance. This comparison concerns the instructions before execution.
 
+Could a better calibration of the generated length ratio close the gap? We held the Shape decisions and the Contour ease values fixed. A [finite-sample bound](../docs/monotone-gathers-results.md) allowed the evaluator to choose any nondecreasing function of that ratio after seeing all reference multipliers. At most 90 of 500 designs could pass. Allowing a separate curve per garment raised the ceiling to 120. This identifies conflicts between designs for a shared scalar rule. It leaves open whether images or panel context can resolve them.
+
 ![Whole-design differences at each level of structural and numerical agreement](ordered_drawings.svg)
 
 *The structural comparisons require one correspondence for all stitches. The geometric test uses the original predicted and reference shapes. In a sensitivity check we constrained panel assignment to preserve the entire boundary whenever possible, without using operation labels to select panels. Joint rose from 64 to 69 for Emitted and from 63 to 69 for Geometry with Procedure. All generated coordinates stayed fixed.*

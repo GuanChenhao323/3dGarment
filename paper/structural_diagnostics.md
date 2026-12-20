@@ -96,3 +96,13 @@ The [shape study](../docs/cycle-shape-results.md) reuses the independently gener
 ![How directed successes carry through to the amount check](cycle_shape.svg)
 
 The results depend on the geometry source. On the 122 Geometry drawings with the correct signed boundary, a reader using absolute and relative chord lengths lost 19 complete donor assignments and gained four when supplied coordinates were replaced by generated ones. The reader using relative outlines lost four and gained one. This comparison holds topology fixed and measures sensitivity to the change of coordinates and edge descriptions.
+
+## A limit on recalibrating a single gather score
+
+Let a stitch have scalar score x, target gather multiplier t and positive receiver length L. An acceptable multiplier lies between max(1.1, t − 3t/L) and t + 3t/L. A nondecreasing function of x can hit all such intervals exactly when each lower endpoint is no larger than every upper endpoint at an equal or higher score. Necessity follows by monotonicity. For sufficiency take the running maximum of lower endpoints, including ties. The criterion involves only pairs of observations. We represent a complete role-preserving correspondence by one vertex, drop internally incompatible vertices, and join compatible assignments from different designs. The maximum clique cardinality is exactly the number of programs the best common curve could recover on this finite cohort. We [verify a constructive curve and an independent upper bound](../docs/monotone-gathers-results.md).
+
+![Synthetic interval conflict and shared versus individual calibration bounds](monotone_gathers.svg)
+
+On the 500 Geometry outputs with Shape roles and Contour ease, 139 designs had every donor correct and 132 also had acceptable ease. Even allowing the evaluator to fit all labels, one nondecreasing function of measured ratio could recover at most 90 programs. It could preserve at most 86 of the 87 original Contour successes. Replacing the ratio by the unrounded Shape estimate raised the ceiling to 94. The bound concerns recalibration after the score order has been fixed.
+
+Of the 48 eligible designs containing a nonmodal gather, 35 needed more than one extra value beyond 1.1. Tying multipliers on the same directed pair of panels permitted all 48 under the 3 mm tolerance while reducing 252 scalar slots to 176. The evaluator chose the values, so these are representational capacities.

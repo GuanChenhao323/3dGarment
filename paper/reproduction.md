@@ -2027,3 +2027,5 @@ The [shared gather study](../docs/interface-gather-results.md#reproduction) uses
 The [panel inventory and command comparison](../docs/panel-inventory-results.md#reproduction) reuses those ordered predictions, trains on the same 10,000 drawings and checks all 26,580 proposals. Its four verification commands compare the private records with aggregate results. Rebuild the figure with `python -B scripts/plot_panel_inventory.py`.
 
 The [panel shape and scalar comparison](../docs/cycle-shape-results.md#reproduction) starts from the same training pool and archived 8B generations. It includes the double-precision replay, independent checks of the fixed-role predictions and reference-assisted amount support. The figure uses `python -B scripts/plot_cycle_shape.py`.
+
+The [gather calibration study](../docs/monotone-gathers-results.md#reproduction) uses the archived Shape roles and Contour estimates. Its checks replay the original scalar choices, bound compatible programs under all signed cyclic correspondences and verify the per-panel grouping counts. Rebuild the illustration with `python -B scripts/plot_monotone_gathers.py`.
