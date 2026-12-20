@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title"><title id="title">Paired gains from image instructions on the same drawings</title><rect width="960" height="460" fill="white"/><g font-family="Arial, sans-serif">
+<text x="24" y="34" font-size="23" font-weight="700" text-anchor="start" fill="#153045">Where did the 28 newly correct sewn programs go?</text>
+<rect x="25" y="51" width="388.85714285714283" height="45" fill="#516777"/>
+<text x="219.42857142857142" y="79" font-size="16" font-weight="700" text-anchor="middle" fill="white">12   Incomplete mapping</text>
+<rect x="415.85714285714283" y="51" width="226.0" height="45" fill="#AE411D"/>
+<text x="528.8571428571429" y="79" font-size="16" font-weight="700" text-anchor="middle" fill="white">7   Unmet requests</text>
+<rect x="643.8571428571429" y="51" width="291.14285714285717" height="45" fill="#007B72"/>
+<text x="789.4285714285714" y="79" font-size="16" font-weight="700" text-anchor="middle" fill="white">9   Joint success</text>
+<text x="24" y="129" font-size="19" font-weight="700" text-anchor="start" fill="#153045">All 1,500 image and fit pairs</text>
+<text x="275" y="158" font-size="14" font-weight="500" text-anchor="end" fill="#516777">Gained</text>
+<text x="346" y="158" font-size="14" font-weight="500" text-anchor="end" fill="#516777">Lost</text>
+<text x="933" y="158" font-size="14" font-weight="500" text-anchor="end" fill="#516777">Net (pp)</text>
+<path d="M397,169 V385" stroke="#dce5e9"/>
+<text x="397" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">-4</text>
+<path d="M462,169 V385" stroke="#dce5e9"/>
+<text x="462" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">-3</text>
+<path d="M527,169 V385" stroke="#dce5e9"/>
+<text x="527" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">-2</text>
+<path d="M592,169 V385" stroke="#dce5e9"/>
+<text x="592" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">-1</text>
+<path d="M657,169 V385" stroke="#516777"/>
+<text x="657" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">0</text>
+<path d="M722,169 V385" stroke="#dce5e9"/>
+<text x="722" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">1</text>
+<path d="M787,169 V385" stroke="#dce5e9"/>
+<text x="787" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">2</text>
+<path d="M852,169 V385" stroke="#dce5e9"/>
+<text x="852" y="158" font-size="14" font-weight="400" text-anchor="middle" fill="#516777">3</text>
+<text x="24" y="196" font-size="16" font-weight="400" text-anchor="start" fill="#153045">Sewn order + requests</text>
+<text x="275" y="196" font-size="16" font-weight="700" text-anchor="end" fill="#007B72">28</text>
+<text x="346" y="196" font-size="16" font-weight="700" text-anchor="end" fill="#AE411D">5</text>
+<text x="933" y="196" font-size="16" font-weight="700" text-anchor="end" fill="#153045">+1.53</text>
+<path d="M684.98211,191 H836.435425 M684.98211,185 v12 M836.435425,185 v12" stroke="#246298" stroke-width="2.5"/><circle cx="756.666645" cy="191" r="6" fill="#246298"/>
+<text x="24" y="239" font-size="16" font-weight="400" text-anchor="start" fill="#153045">Mapped requests</text>
+<text x="275" y="239" font-size="16" font-weight="700" text-anchor="end" fill="#007B72">16</text>
+<text x="346" y="239" font-size="16" font-weight="700" text-anchor="end" fill="#AE411D">4</text>
+<text x="933" y="239" font-size="16" font-weight="700" text-anchor="end" fill="#153045">+0.80</text>
+<path d="M652.4955,234 H777.63285 M652.4955,228 v12 M777.63285,228 v12" stroke="#246298" stroke-width="2.5"/><circle cx="709.0" cy="234" r="6" fill="#246298"/>
+<text x="24" y="282" font-size="16" font-weight="400" text-anchor="start" fill="#153045">Joint success</text>
+<text x="275" y="282" font-size="16" font-weight="700" text-anchor="end" fill="#007B72">9</text>
+<text x="346" y="282" font-size="16" font-weight="700" text-anchor="end" fill="#AE411D">3</text>
+<text x="933" y="282" font-size="16" font-weight="700" text-anchor="end" fill="#153045">+0.40</text>
+<path d="M637.72295,277 H741.73374 M637.72295,271 v12 M741.73374,271 v12" stroke="#246298" stroke-width="2.5"/><circle cx="683.0" cy="277" r="6" fill="#246298"/>
+<text x="24" y="325" font-size="16" font-weight="400" text-anchor="start" fill="#153045">Independent verification</text>
+<text x="275" y="325" font-size="16" font-weight="700" text-anchor="end" fill="#007B72">8</text>
+<text x="346" y="325" font-size="16" font-weight="700" text-anchor="end" fill="#AE411D">24</text>
+<text x="933" y="325" font-size="16" font-weight="700" text-anchor="end" fill="#153045">-1.07</text>
+<path d="M431.83545000000004,320 H692.233965 M431.83545000000004,314 v12 M692.233965,314 v12" stroke="#AE411D" stroke-width="2.5"/><circle cx="587.666645" cy="320" r="6" fill="#AE411D"/>
+<text x="24" y="368" font-size="16" font-weight="400" text-anchor="start" fill="#153045">T2 alone</text>
+<text x="275" y="368" font-size="16" font-weight="700" text-anchor="end" fill="#007B72">23</text>
+<text x="346" y="368" font-size="16" font-weight="700" text-anchor="end" fill="#AE411D">16</text>
+<text x="933" y="368" font-size="16" font-weight="700" text-anchor="end" fill="#153045">+0.47</text>
+<path d="M601.113065,363 H783.734725 M601.113065,357 v12 M783.734725,357 v12" stroke="#246298" stroke-width="2.5"/><circle cx="687.333355" cy="363" r="6" fill="#246298"/>
+<text x="24" y="414" font-size="15" font-weight="400" text-anchor="start" fill="#516777">Image instructions minus training mode on identical Typed outlines. Each row is a separate paired comparison.</text>
+<text x="24" y="437" font-size="15" font-weight="400" text-anchor="start" fill="#516777">Points show percentage point changes. Bars show 95% intervals from resampling 325 contour groups.</text>
+</g></svg>
