@@ -110,3 +110,5 @@ twice scripts/retrieve_fragment_panels.py "$star" "$paired" "$refs" "$features" 
 ```
 
 To check existing results, use one full invocation of each study with `--published`. The first three full receipts begin with 65b4b6c0, 293c1022 and 49605f5b. In the minimum width table, the entry at four is cumulative. In the bounded support table, pieces sums the minimum number over covered designs. Each pool is allowed to choose from its own source records. The minimum-width conclusions apply to this exact grammar, including flip orientation and unrestricted reuse.
+
+The [whole-panel follow-up](panel-role-projection-results.md) tests whether compatible training roles help when the image model supplies its own outlines and stitch partners.
