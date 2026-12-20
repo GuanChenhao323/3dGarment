@@ -1,0 +1,15 @@
+subset,method,n,valid,eligible,pairs,sewn,boundary,correct,retained,new
+all,contour,500,474,132,210,87,60,66,87,0
+all,image,500,474,132,210,88,61,72,85,3
+all,regression,500,474,132,210,70,44,19,70,0
+all,point,500,474,132,210,86,60,71,84,2
+all,interval,500,474,132,210,86,60,70,84,2
+all,dark,500,474,132,210,86,60,70,84,2
+all,shift,500,474,132,210,85,59,60,83,2
+nonmodal,contour,303,285,48,176,3,2,32,3,0
+nonmodal,image,303,285,48,176,4,3,38,1,3
+nonmodal,regression,303,285,48,176,0,0,13,0,0
+nonmodal,point,303,285,48,176,2,2,37,0,2
+nonmodal,interval,303,285,48,176,2,2,36,0,2
+nonmodal,dark,303,285,48,176,2,2,36,0,2
+nonmodal,shift,303,285,48,176,2,2,27,0,2
