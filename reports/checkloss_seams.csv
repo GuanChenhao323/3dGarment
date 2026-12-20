@@ -1,0 +1,9 @@
+change,reason,reference,failing,passing,pass_difference,own_error,count
+gain,same,seam_equal,seam_equal,seam_equal,same,1,6
+gain,type,ease,gather,ease,value,0,6
+gain,type,ease,gather,ease,value,1,14
+gain,type,seam_equal,ease,seam_equal,same,0,1
+loss,direction,ease,ease,seam_equal,type,0,12
+loss,type,ease,gather,ease,value,0,5
+loss,type,seam_equal,ease,seam_equal,same,0,23
+loss,value,ease,ease,seam_equal,type,0,15
