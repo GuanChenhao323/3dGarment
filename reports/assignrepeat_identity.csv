@@ -1,0 +1,7 @@
+subset,n,model,other_model,same_status,same_addresses,same_geometry,same_commands,same_program
+other,110,1212,1214,110,40,19,24,19
+motivation,1,1212,1214,1,0,0,0,0
+other,110,1212,1215,110,37,16,22,15
+motivation,1,1212,1215,1,0,0,0,0
+other,110,1214,1215,110,33,17,23,17
+motivation,1,1214,1215,1,0,0,1,0
