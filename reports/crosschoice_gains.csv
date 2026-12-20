@@ -1,0 +1,13 @@
+support,method,direction,n,either_full,switch_full,still_missing,min_changes
+all,port,gained,26,3,3,23,115
+all,port,lost,20,7,7,13,50
+all,rotated,gained,8,1,1,7,42
+all,rotated,lost,57,24,24,33,132
+unseen,port,gained,0,0,0,0,0
+unseen,port,lost,2,1,1,1,2
+unseen,rotated,gained,1,0,0,1,8
+unseen,rotated,lost,5,2,2,3,12
+novel,port,gained,0,0,0,0,0
+novel,port,lost,0,0,0,0,0
+novel,rotated,gained,0,0,0,0,0
+novel,rotated,lost,0,0,0,0,0
