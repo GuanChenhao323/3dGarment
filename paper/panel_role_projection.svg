@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 455" width="1080" height="455" role="img" aria-labelledby="title description">
+<title id="title">Program recovery and geometric checks on the same generated patterns</title>
+<desc id="description">The first three rows change operation selection. The next two change only numerical values on Panel. The final rows are controls. Bars start at zero and count successes in 1,500 paired image and fit combinations.</desc>
+<rect width="1080" height="455" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="20" y="30" font-size="23" fill="#153045" font-weight="700">Which changes survive projection?</text>
+<text x="20" y="56" font-size="16" fill="#516777" font-weight="400">500 development images × 3 fixed fits. Each bar counts successes on the same 1,500 generated drawings.</text>
+<text x="20" y="95" font-size="17" fill="#153045" font-weight="700">Reader</text>
+<text x="218" y="95" font-size="17" fill="#246298" font-weight="700">Complete program</text>
+<text x="504" y="95" font-size="17" fill="#007B72" font-weight="700">Verified geometry</text>
+<text x="790" y="95" font-size="17" fill="#AE411D" font-weight="700">Both + self-check</text>
+<rect x="20" y="105" width="1036" height="1" fill="#CCD7DE"/>
+<rect x="20" y="215" width="1036" height="1" fill="#CCD7DE"/>
+<rect x="20" y="294" width="1036" height="1" fill="#CCD7DE"/>
+<rect x="20" y="405" width="1036" height="1" fill="#CCD7DE"/>
+<text x="20" y="132" font-size="16" fill="#153045" font-weight="400">Shape</text>
+<rect x="218" y="119" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="119" width="164.5" height="14" fill="#246298"/>
+<text x="437" y="132" font-size="16" fill="#153045" font-weight="700">235</text>
+<rect x="504" y="119" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="119" width="153.3" height="14" fill="#007B72"/>
+<text x="723" y="132" font-size="16" fill="#153045" font-weight="700">219</text>
+<rect x="790" y="119" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="119" width="135.8" height="14" fill="#AE411D"/>
+<text x="1009" y="132" font-size="16" fill="#153045" font-weight="700">194</text>
+<text x="20" y="166" font-size="16" fill="#153045" font-weight="400">Edge</text>
+<rect x="218" y="153" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="153" width="164.5" height="14" fill="#246298"/>
+<text x="437" y="166" font-size="16" fill="#153045" font-weight="700">235</text>
+<rect x="504" y="153" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="153" width="153.3" height="14" fill="#007B72"/>
+<text x="723" y="166" font-size="16" fill="#153045" font-weight="700">219</text>
+<rect x="790" y="153" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="153" width="135.8" height="14" fill="#AE411D"/>
+<text x="1009" y="166" font-size="16" fill="#153045" font-weight="700">194</text>
+<text x="20" y="200" font-size="16" fill="#153045" font-weight="700">Panel</text>
+<rect x="218" y="187" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="187" width="167.3" height="14" fill="#246298"/>
+<text x="437" y="200" font-size="16" fill="#153045" font-weight="700">239</text>
+<rect x="504" y="187" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="187" width="154.0" height="14" fill="#007B72"/>
+<text x="723" y="200" font-size="16" fill="#153045" font-weight="700">220</text>
+<rect x="790" y="187" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="187" width="136.5" height="14" fill="#AE411D"/>
+<text x="1009" y="200" font-size="16" fill="#153045" font-weight="700">195</text>
+<text x="20" y="244" font-size="16" fill="#153045" font-weight="400">Panel + Structure</text>
+<rect x="218" y="231" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="231" width="189.0" height="14" fill="#246298"/>
+<text x="437" y="244" font-size="16" fill="#153045" font-weight="700">270</text>
+<rect x="504" y="231" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="231" width="167.3" height="14" fill="#007B72"/>
+<text x="723" y="244" font-size="16" fill="#153045" font-weight="700">239</text>
+<rect x="790" y="231" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="231" width="153.3" height="14" fill="#AE411D"/>
+<text x="1009" y="244" font-size="16" fill="#153045" font-weight="700">219</text>
+<text x="20" y="278" font-size="16" fill="#153045" font-weight="700">Panel + Context</text>
+<rect x="218" y="265" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="265" width="191.1" height="14" fill="#246298"/>
+<text x="437" y="278" font-size="16" fill="#153045" font-weight="700">273</text>
+<rect x="504" y="265" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="265" width="167.3" height="14" fill="#007B72"/>
+<text x="723" y="278" font-size="16" fill="#153045" font-weight="700">239</text>
+<rect x="790" y="265" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="265" width="153.3" height="14" fill="#AE411D"/>
+<text x="1009" y="278" font-size="16" fill="#153045" font-weight="700">219</text>
+<text x="20" y="322" font-size="16" fill="#153045" font-weight="400">Original Typed</text>
+<rect x="218" y="309" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="309" width="198.1" height="14" fill="#246298"/>
+<text x="437" y="322" font-size="16" fill="#153045" font-weight="700">283</text>
+<rect x="504" y="309" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="309" width="162.4" height="14" fill="#007B72"/>
+<text x="723" y="322" font-size="16" fill="#153045" font-weight="700">232</text>
+<rect x="790" y="309" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="309" width="156.8" height="14" fill="#AE411D"/>
+<text x="1009" y="322" font-size="16" fill="#153045" font-weight="700">224</text>
+<text x="20" y="356" font-size="16" fill="#153045" font-weight="400">Training mode</text>
+<rect x="218" y="343" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="343" width="189.7" height="14" fill="#246298"/>
+<text x="437" y="356" font-size="16" fill="#153045" font-weight="700">271</text>
+<rect x="504" y="343" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="343" width="173.6" height="14" fill="#007B72"/>
+<text x="723" y="356" font-size="16" fill="#153045" font-weight="700">248</text>
+<rect x="790" y="343" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="343" width="152.6" height="14" fill="#AE411D"/>
+<text x="1009" y="356" font-size="16" fill="#153045" font-weight="700">218</text>
+<text x="20" y="390" font-size="16" fill="#153045" font-weight="400">Equal lengths</text>
+<rect x="218" y="377" width="210" height="14" fill="#EDF2F5"/>
+<rect x="218" y="377" width="84.0" height="14" fill="#246298"/>
+<text x="437" y="390" font-size="16" fill="#153045" font-weight="700">120</text>
+<rect x="504" y="377" width="210" height="14" fill="#EDF2F5"/>
+<rect x="504" y="377" width="136.5" height="14" fill="#007B72"/>
+<text x="723" y="390" font-size="16" fill="#153045" font-weight="700">195</text>
+<rect x="790" y="377" width="210" height="14" fill="#EDF2F5"/>
+<rect x="790" y="377" width="72.1" height="14" fill="#AE411D"/>
+<text x="1009" y="390" font-size="16" fill="#153045" font-weight="700">103</text>
+<text x="20" y="434" font-size="15" fill="#516777" font-weight="400">Each scale runs from 0 to 300. Joint success also requires the drawing to satisfy every instruction it emits.</text>
+</g></svg>
