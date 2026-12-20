@@ -1,0 +1,7 @@
+support,sources,n,truncated,intact_n,intact_graph,intact_sewn,intact_exact,union_n,union_graph,union_sewn,union_exact,support_inventory,support_degree,support_neighbors,added_graph,added_sewn,added_exact
+all,same,500,10,1167,329,314,206,9677,340,322,215,449,336,331,11,8,9
+all,shift,500,3,1279,317,301,177,5444,318,302,178,423,313,307,1,1,1
+unseen,same,111,8,307,38,30,6,4618,41,32,8,86,42,40,3,2,2
+unseen,shift,111,1,287,37,29,6,1428,37,29,6,83,36,36,0,0,0
+novel,same,42,5,113,6,4,4,2419,6,4,4,29,6,6,0,0,0
+novel,shift,42,0,105,6,4,4,278,6,4,4,26,6,6,0,0,0
