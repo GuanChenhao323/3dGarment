@@ -376,4 +376,14 @@ Against training frequencies with identical contact odds, predicting counts from
 
 In a separate diagnostic, supplying the full panel graph, boundary lengths and sewn positions yielded nine signed orders on the 42 designs. Ignoring flips raised this to twelve. Supplying correct partners and flips left 40 feasible designs. The model selected all directed operations correctly on six. Reference-guided selection among the available labels at fixed addresses could recover 36 complete sets of directed operations, but only three programs met every numerical tolerance. Of 498 gathers on those 40 designs, 398 had a compatible operation and donor but no stored value within 3 mm. This limits what a more accurate correspondence predictor can achieve with the current numerical representation.
 
+## S25. Using neighboring stitches to choose partners
+
+We held the generated panel graph fixed, including the number of stitches on each pair of panels. The [new decoder](../docs/sewn-neighbors-results.md) can change the length of the discrete boundary, the positions to be sewn, their partners and flips. On each panel a stitch endpoint predicts the next sewn endpoint around the boundary. A mixture with its marginal occurrence rate keeps unseen transitions available. A sparse integer program selects the stitches and rewards observed transitions only when no selected endpoint lies in the open interval between them.
+
+![Image generation and the separate experiment with supplied sewing positions](sewn_neighbors.svg)
+
+On 500 generated graphs the original model recovered 242 signed orders. Adding endpoint frequencies gave 250, shuffling training successors within each panel gave 231 and using the true training adjacencies gave 288. Against the original model this gained 47 orders and lost one (+9.2 percentage points, 95% contour-group interval +6.33 to +12.45). The number of full programs rose from 99 to 111. On the 42 unfamiliar graphs only six graphs were correct. Signed orders rose from three to five and the full count remained one. With supplied graphs and sewn positions, correct orders rose from nine to 21 on those designs. This assisted comparison concerns partner assignment only.
+
+In a follow-up we applied the frozen scorer to the panel graphs proposed by Coupled. The cyclic score raised the number of signed orders from 256 to 309 on those graphs. Coupled's original planner recovered 308. Against that planner we gained seven complete programs and lost ten. Of 89 transferred proposals using a new mask or new local stitch combination, 42 matched the signed order, ten matched all instructions and none recovered the complete discrete contour. We therefore retain the local finding about adjacency without claiming a broader range of correctly generated designs.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
