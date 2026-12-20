@@ -1,0 +1,13 @@
+support,measure,n,excluded,not_excluded,min_margin_micro
+all,mean,85,81,4,38448
+all,visual,85,84,1,92531
+all,frequency,85,62,23,93740
+all,flex,85,54,31,15615
+unseen,mean,28,27,1,38448
+unseen,visual,28,28,0,92531
+unseen,frequency,28,24,4,109365
+unseen,flex,28,18,10,15615
+novel,mean,9,9,0,53666
+novel,visual,9,9,0,122967
+novel,frequency,9,8,1,218740
+novel,flex,9,5,4,343740

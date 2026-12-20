@@ -74,3 +74,42 @@ def test_parallel_independent_switches():
     assert all(p["direct"] and p["support"] for p in info["parts"])
     info = switches(lib.dec, footprint(lib.dec), bank[:1], bank[1], menu, bank)
     assert not info["box"] and sum(p["direct"] for p in info["parts"]) == 1
+
+
+def test_per_group_bound_against_exhaustive_scores():
+    from check_borrow_obstruction import Problem
+
+    lib, plans = fixture()
+    s = lib.dec
+    rng = np.random.default_rng(54)
+    observed = set()
+    for anchor in (0, 6):
+        rival = plans[anchor][0]
+        menu = np.isin(s.ind, rival)
+        for sources in ((1, 3), (3, 5), (0, 2)):
+            rows = np.stack([plans[j][0] for j in sources])
+            for _, t, ref in plans:
+                reachable = [
+                    ids
+                    for ids, _, other in plans
+                    if match(other, ref) == 4
+                    and any((menu[ids] | (ids == row)).all() for row in rows)
+                ]
+                if not reachable:
+                    continue
+                model = Model(lib, prepare(lib, t), 1)
+                problem = Problem(model, (rings(t, False), ref), menu, rows)
+                q, f = rng.random((2, len(s.groups)))
+                a = q - q[rival[s.groups]]
+                b = f - f[rival[s.groups]]
+                test = problem.maximize(np.maximum(a, b))
+                best = max(
+                    np.where(mask, a[ids], b[ids]).sum()
+                    for ids in reachable
+                    for mask in product((0, 1), repeat=len(s.keys))
+                )
+                assert abs(test["achieved"] - best) < 1e-7
+                assert best <= test["upper"] < best + 2e-5
+                assert test["excluded"] == int(best < -1.1e-4)
+                observed.add(test["excluded"])
+    assert observed == {0, 1}
