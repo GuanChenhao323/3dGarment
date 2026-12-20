@@ -45,7 +45,7 @@ def policies(d):
     return u, {k: e["rules"] for k, e in pairs.items()}
 
 
-def evaluate(ref, d, rules, solutions):
+def evaluate(ref, d, rules, solutions, anchor=None):
     if d["status"] != "ok":
         if any(v["status"] != "generation_rejected" for v in solutions.values()):
             raise ValueError("Changed rejection")
@@ -58,7 +58,7 @@ def evaluate(ref, d, rules, solutions):
         contour_key(*structure(obj))
         == contour_key(*structure(json.loads(ref["geometry_text"])))
     )
-    base, tr, p = initial(d, *truth, None)
+    base, tr, p = initial(d, *truth, anchor)
     trace = as_trace(tr)
     proof = {"initial": tr, "final": {}}
     check = verifier(
@@ -92,7 +92,7 @@ def evaluate(ref, d, rules, solutions):
 def run(root, paired, refs, first, replay, grade):
     private(root)
     records = list(BLIND)
-    out = root / "shape_prior_solve"
+    out = root / "shape_prior_solve_v2"
     if grade:
         records.extend(
             [
@@ -173,7 +173,13 @@ def run(root, paired, refs, first, replay, grade):
             or any(g[k] != b[k] for k in LABELS)
         ):
             raise ValueError("Unpaired grading")
-        scores, proof = evaluate(truth[i - 1], drawing, rules, z["solutions"])
+        scores, proof = evaluate(
+            truth[i - 1],
+            drawing,
+            rules,
+            z["solutions"],
+            b["proofs"]["free"].get("trace"),
+        )
         if drawing["status"] == "ok" and (
             json.loads(json.dumps(proof["initial"])) != b["proofs"]["role"]["trace"]
             or scores["original"]["full_rule"] != b["scores"]["role"]["full_rule"]
@@ -198,7 +204,9 @@ def run(root, paired, refs, first, replay, grade):
             "proof": proof,
         }
 
-    batch(root / "shape_prior_execution" if grade else out, stamp, first, one, replay)
+    batch(
+        root / "shape_prior_execution_v2" if grade else out, stamp, first, one, replay
+    )
 
 
 if __name__ == "__main__":
