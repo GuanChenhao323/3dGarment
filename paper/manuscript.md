@@ -174,6 +174,14 @@ Choosing the multiplier that maximizes the predicted pass probability on the giv
 
 ### 5.3 Coverage and reference quality
 
+**Where does the program gain whole designs?** We [matched the generated sewing graphs](../docs/ordered-drawings-results.md) up to panel renaming and cyclic offsets, preserving every stitch and flip. Ignoring unsewn edges, 182 Program drawings recovered the sewing order. Of those, Emitted recovered every operation type on 141 designs and Procedure on 117. The gain shrank from 24 to eight after checking donors and amounts. Preserving the entire boundary reduced the latter gap to four (58 versus 54). Geometry with Procedure reached 60. Neither 8B generator recovered even the sewing order on any of the 42 training-unseen panel multigraphs.
+
+![Whole-design differences at each level of structural and numerical agreement](ordered_drawings.svg)
+
+*The structural comparisons require one correspondence for all stitches. The geometric test uses the original predicted and reference shapes. In a sensitivity check we constrained panel assignment to preserve the entire boundary whenever possible, without using operation labels to select panels. Joint rose from 64 to 69 for Emitted and from 63 to 69 for Geometry with Procedure. All generated coordinates stayed fixed.*
+
+**Can a common multiplier survive different subdivisions?** All 4,487 training groups with multiple gather stitches between the same directed panel pair shared a multiplier. A [shared visual estimate](../docs/interface-gather-results.md) reduced mean error from 30.22 to 26.67 mm against edge-wise prediction on 454 correctly directed nonmodal gathers. Hits within 3 mm fell from 68 to 64. Only 37 of 303 designs with a nonmodal gather had complete correspondence on Program drawings. Complete instruction recovery on those designs rose from two to three.
+
 **Which seams did both generators recover?** We [paired predictions by reference edge pair](../docs/shared-targets-results.md). Of 14,266 requested seams, both generators initially matched 6,520, only Geometry matched 1,303, only Program matched 1,112 and neither matched 5,331. Both matched 52.5% of equalities but only 22.7% of gathers.
 
 For a local pass we required the same ordered assignment after projection, agreement with the reference instruction and satisfaction of both the predicted and reference requests. On common targets, Program with Emitted gained 264 local passes and lost 388 against Geometry with Procedure (−1.90 percentage points, 95% design bootstrap interval −3.33 to −0.49). Across all requests the difference was −231 passes (−1.62 points, −3.42 to 0.17). Restricting evaluation to the 113 designs both generators matched completely gave a net gain of four passes on 1,666 seams. The whole-design verification tie therefore conceals a deficit on partially recovered designs. This local diagnostic does not penalize extra stitches or test cutting feasibility.
