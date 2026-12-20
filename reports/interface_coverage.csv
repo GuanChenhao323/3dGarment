@@ -1,0 +1,5 @@
+subset,n,rejected,complete,old_full,union_full,perfect_full,directed
+all,500,32,126,69,70,87,563
+nonmodal,303,19,37,3,4,21,498
+complete_other,37,0,37,3,4,21,133
+novel,42,3,0,0,0,0,54
