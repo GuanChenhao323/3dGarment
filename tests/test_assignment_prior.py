@@ -98,7 +98,8 @@ def test_motion_budget():
 
 def test_reserve_tightens_ease_only():
     from assignment_ease import minimum_motion, optimize, residual, restore, tolerance
-    from test_free_boundary_lengths import sample
+
+    from tests.test_free_boundary_lengths import sample
 
     p, ops = sample()
     assert minimum_motion(p, ops, "plain") == minimum_motion(p, ops, "reserve")
