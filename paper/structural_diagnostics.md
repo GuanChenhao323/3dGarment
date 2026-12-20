@@ -114,3 +114,11 @@ Only three of the 45 designs failing solely on gathers could be repaired by chan
 ![Conditional coverage and retrieval of training garments](gather_vectors.svg)
 
 Of the 45 failures, 30 had a training neighbor satisfying all requested amounts. Ranking by generated arc lengths placed such a neighbor in the first ten on two designs. Using both reference arc lengths placed one in the first ten on 15 to 25 designs, depending on the consistent correspondence chosen. This intervention uses target measurements that encode the drafting ratio. In contrast, retrieval by the frozen visual descriptor alone reached 11 with the correct image and 6.80 on average with the other 499 images. The paired improvement of 4.20 designs had a 95% interval of 0.39 to 8.48.
+
+## Does a better fit to the generated arcs recover the intended amount?
+
+We trained [matched predictors of nominal arc lengths](../docs/arc-target-results.md) from images and relative panel shape. The interval predictor puts probability mass on actions within 3 mm on every contact in a directed pair. It reduced mean absolute log-ratio error from 0.152 to 0.077 on 65 eligible designs with gathers. It recovered 86 of 500 sewn programs, the same count as the point classifier. Giving the interval predictor the target relative outlines, partners and directions still recovered just two of the 48 eligible nonmodal designs. On supplied outlines the first action recovered every gather group on 169 of 324 nonmodal training designs and 10 of 303 nonmodal development designs.
+
+![Contact selection and actual instruction recovery](arc_targets.svg)
+
+For each generated pair we tested the eight most likely interval actions in order. We accepted the first multiplier t with |D/t − R| at most 3 mm on every contact, using the generated donor and receiver lengths D and R. If none qualified, we minimized the largest mismatch. The median worst mismatch across the 48 designs fell from 41.76 to 14.73 mm. Fifteen designs gained pairs satisfying this internal check. In those same designs the number of pairs matching the reference stayed constant on twelve and decreased on three. Selection changed only the multiplier. No geometric optimization was applied.

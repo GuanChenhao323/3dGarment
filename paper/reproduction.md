@@ -2031,3 +2031,5 @@ The [panel shape and scalar comparison](../docs/cycle-shape-results.md#reproduct
 The [gather calibration study](../docs/monotone-gathers-results.md#reproduction) uses the archived Shape roles and Contour estimates. Its checks replay the original scalar choices, bound compatible programs under all signed cyclic correspondences and verify the per-panel grouping counts. Rebuild the illustration with `python -B scripts/plot_monotone_gathers.py`.
 
 The [gather vector study](../docs/gather-vector-results.md#reproduction) archives the grouping diagnostic, the training bank, sealed decisions, whole-program scores and a separate retrieval audit. Only the final audit substitutes reference measurements into retrieval. The figure uses only aggregate reports.
+
+The [nominal arc experiments](../docs/arc-target-results.md#reproduction) cover size and ratio interventions, four matched supervised models, a supplied-input diagnostic and projected contact length selection. Each prediction archive precedes its independent assessment. Only aggregate tables are needed to render the paired comparison with `python -B scripts/plot_arc_targets.py`.
