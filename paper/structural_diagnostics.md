@@ -122,3 +122,17 @@ We trained [matched predictors of nominal arc lengths](../docs/arc-target-result
 ![Contact selection and actual instruction recovery](arc_targets.svg)
 
 For each generated pair we tested the eight most likely interval actions in order. We accepted the first multiplier t with |D/t − R| at most 3 mm on every contact, using the generated donor and receiver lengths D and R. If none qualified, we minimized the largest mismatch. The median worst mismatch across the 48 designs fell from 41.76 to 14.73 mm. Fifteen designs gained pairs satisfying this internal check. In those same designs the number of pairs matching the reference stayed constant on twelve and decreased on three. Selection changed only the multiplier. No geometric optimization was applied.
+
+## Generalization within the training pool
+
+We [assigned entire designs](../docs/arc-internal-results.md) to fit, selection and check partitions of 8,000, 1,000 and 1,000. The inputs include supplied relative panel shapes and directions. Among nonmodal designs, the original interval model recovered all gather amounts on 2,864/5,204 fitted designs and 31/646 checked designs. The proposed binary predictor with image masking passed 27/646, gaining 12 and losing 16 relative to the original interval model. No image variant showed a positive lower interval for whole-design improvement over both its matched no-image and shifted-image controls.
+
+The original image predictor did reduce mean worst receiver error per design from 66.70 mm without images to 54.00 mm. In a post hoc comparison of 315 pairs of designs sharing a directed panel address and differing in multiplier by more than a factor of 1.25, it ordered the amounts correctly 72.7% of the time, counting ties at half credit. The no-image reader reached 64.1% and shifted images 56.5%. On 315 pairs differing by at most a factor of 1.10, the advantage over no image was uncertain at 5.1 percentage points [−1.9, 11.9].
+
+## Replaying the joint endpoint on the geometric map
+
+For a fixed initial assignment, an incomplete map or a single wrong directed role precludes joint success. On every role-perfect design we [checked all predicted Contour commands](../docs/shape-map-results.md) for exact agreement with the stored request list before reusing its projection. The three previously executed controls agreed on all 500 inputs. The implication only determines joint success and does not determine T2 when a role is wrong.
+
+![Role gains and joint outcomes on Geometry](shape_map.svg)
+
+Among 303 nonmodal designs, Shape recovered every role under the original geometric correspondence on 34 Geometry drawings. The reference length bound excluded 23. Three passed jointly. Supplying the exact values recovered all 11 unblocked cases. The upper bound depends on the original pairs and the pinned 10 mm endpoint model. Neither generator produced a complete initial geometric match on the 111 unfamiliar signed contours.
