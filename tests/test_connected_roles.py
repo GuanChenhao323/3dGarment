@@ -55,7 +55,10 @@ def test_regions_against_exhaustive_relabelling():
     types = (0, ["gather", 0, 1.2], ["gather", 1, 1.2])
 
     def parts(ops):
-        return rings(annotated(data, ops=ops), False)
+        sizes, links = annotated(data, ops=ops)
+        # A synthetic reference needs a receiver length for amount checks.
+        filled = {p: (q, f, (*op[:3], 100.0)) for p, (q, f, op) in links.items()}
+        return rings((sizes, filled), False)
 
     candidates = {v: parts([types[k] for k in v]) for v in product(range(3), repeat=4)}
     source = (0, 1, 1, 2)
