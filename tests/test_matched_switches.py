@@ -1,5 +1,5 @@
 import numpy as np
-from audit_matched_switches import contrast, gate, heldout, margin, summary
+from audit_matched_switches import contrast, gate, heldout, summary
 
 
 def test_exact_context_and_duplicate_weight():
@@ -13,8 +13,11 @@ def test_exact_context_and_duplicate_weight():
     r = contrast(bank, x, np.array([[7], [1]]), bank[0], bank[3], np.array([0, 2]))
     assert r["contexts"] == [[[4, 8], [5]], [[6], [7]]]
     assert r["shared"] == 4 and r["before"] == r["after"] == 5
-    assert r["matched"] == margin(7, 4, 8.5) > 0 and r["rotated"] < 0
-    assert r["unmatched"] == margin(7, 11 / 3, 67 / 3) < 0
+    assert r["matched"] == (7 - 4) ** 2 - (7 - 8.5) ** 2 > 0 and r["rotated"] < 0
+    assert (
+        np.isclose(r["unmatched"], (7 - 11 / 3) ** 2 - (7 - 67 / 3) ** 2)
+        and r["unmatched"] < 0
+    )
     assert r["accuracy"] == 1
 
 
