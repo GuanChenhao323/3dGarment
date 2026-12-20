@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="367" viewBox="0 0 1110 367" role="img" aria-labelledby="title desc">
+<title id="title">Cloth intersections before gravity</title>
+<desc id="desc">First observations on seven matched triplets, followed by four controlled simulations on each initially clear source pattern.</desc>
+<rect width="1110" height="367" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="22" y="35" fill="#153045" font-size="26" font-weight="700" text-anchor="start">When does cloth first intersect itself?</text>
+<rect x="22" y="54" width="1066" height="1" fill="#CCD9E1"/>
+<text x="22" y="89" fill="#153045" font-size="20" font-weight="700" text-anchor="start">A   First observation on seven designs</text>
+<text x="22" y="116" fill="#516777" font-size="16" font-weight="400" text-anchor="start">One run per version and design</text>
+<rect x="22" y="138" width="14" height="14" fill="#AE411D"/>
+<text x="43" y="151" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Initial</text>
+<rect x="129" y="138" width="14" height="14" fill="#246298"/>
+<text x="150" y="151" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Before gravity</text>
+<rect x="324" y="138" width="14" height="14" fill="#007B72"/>
+<text x="345" y="151" fill="#153045" font-size="16" font-weight="400" text-anchor="start">Never seen</text>
+<text x="22" y="196" fill="#153045" font-size="17" font-weight="700" text-anchor="start">Source</text>
+<rect x="140" y="172" width="41" height="32" fill="#AE411D"/>
+<text x="156" y="195" fill="white" font-size="18" font-weight="700" text-anchor="start">1</text>
+<rect x="184" y="172" width="261" height="32" fill="#246298"/>
+<text x="310" y="195" fill="white" font-size="18" font-weight="700" text-anchor="start">6</text>
+<text x="22" y="237" fill="#153045" font-size="17" font-weight="700" text-anchor="start">Emitted</text>
+<rect x="140" y="213" width="85" height="32" fill="#AE411D"/>
+<text x="178" y="236" fill="white" font-size="18" font-weight="700" text-anchor="start">2</text>
+<rect x="228" y="213" width="173" height="32" fill="#246298"/>
+<text x="310" y="236" fill="white" font-size="18" font-weight="700" text-anchor="start">4</text>
+<rect x="404" y="213" width="41" height="32" fill="#007B72"/>
+<text x="420" y="236" fill="white" font-size="18" font-weight="700" text-anchor="start">1</text>
+<text x="22" y="278" fill="#153045" font-size="17" font-weight="700" text-anchor="start">Procedure</text>
+<rect x="140" y="254" width="85" height="32" fill="#AE411D"/>
+<text x="178" y="277" fill="white" font-size="18" font-weight="700" text-anchor="start">2</text>
+<rect x="228" y="254" width="173" height="32" fill="#246298"/>
+<text x="310" y="277" fill="white" font-size="18" font-weight="700" text-anchor="start">4</text>
+<rect x="404" y="254" width="41" height="32" fill="#007B72"/>
+<text x="420" y="277" fill="white" font-size="18" font-weight="700" text-anchor="start">1</text>
+<rect x="490" y="73" width="1" height="224" fill="#CCD9E1"/>
+<text x="517" y="89" fill="#153045" font-size="20" font-weight="700" text-anchor="start">B   Four controls on six initially clear sources</text>
+<text x="517" y="116" fill="#516777" font-size="16" font-weight="400" text-anchor="start">Frames 0–39 with cloth self-contact enabled throughout</text>
+<text x="517" y="151" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Active forces</text>
+<text x="715" y="151" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Any crossing</text>
+<text x="963" y="151" fill="#516777" font-size="15" font-weight="400" text-anchor="end">Frames</text>
+<text x="1085" y="151" fill="#516777" font-size="15" font-weight="400" text-anchor="end">Gap (mm)</text>
+<text x="517" y="184" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Sewing and body</text>
+<rect x="715" y="170" width="14" height="15" fill="#AE411D"/>
+<rect x="732" y="170" width="14" height="15" fill="#AE411D"/>
+<rect x="749" y="170" width="14" height="15" fill="#AE411D"/>
+<rect x="766" y="170" width="14" height="15" fill="#AE411D"/>
+<rect x="783" y="170" width="14" height="15" fill="#AE411D"/>
+<rect x="800" y="170" width="14" height="15" fill="#AE411D"/>
+<text x="831" y="184" fill="#153045" font-size="16" font-weight="700" text-anchor="start">6/6</text>
+<text x="963" y="184" fill="#153045" font-size="16" font-weight="400" text-anchor="end">31.0</text>
+<text x="1085" y="184" fill="#153045" font-size="16" font-weight="400" text-anchor="end">23.1</text>
+<text x="517" y="217" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Sewing alone</text>
+<rect x="715" y="203" width="14" height="15" fill="#AE411D"/>
+<rect x="732" y="203" width="14" height="15" fill="#AE411D"/>
+<rect x="749" y="203" width="14" height="15" fill="#AE411D"/>
+<rect x="766" y="203" width="14" height="15" fill="#AE411D"/>
+<rect x="783" y="203" width="14" height="15" fill="#AE411D"/>
+<rect x="800" y="203" width="14" height="15" fill="#AE411D"/>
+<text x="831" y="217" fill="#153045" font-size="16" font-weight="700" text-anchor="start">6/6</text>
+<text x="963" y="217" fill="#153045" font-size="16" font-weight="400" text-anchor="end">34.0</text>
+<text x="1085" y="217" fill="#153045" font-size="16" font-weight="400" text-anchor="end">1.0</text>
+<text x="517" y="250" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Body alone</text>
+<rect x="715" y="236" width="14" height="15" fill="#DDE6EC"/>
+<rect x="732" y="236" width="14" height="15" fill="#DDE6EC"/>
+<rect x="749" y="236" width="14" height="15" fill="#DDE6EC"/>
+<rect x="766" y="236" width="14" height="15" fill="#DDE6EC"/>
+<rect x="783" y="236" width="14" height="15" fill="#DDE6EC"/>
+<rect x="800" y="236" width="14" height="15" fill="#DDE6EC"/>
+<text x="831" y="250" fill="#153045" font-size="16" font-weight="700" text-anchor="start">0/6</text>
+<text x="963" y="250" fill="#153045" font-size="16" font-weight="400" text-anchor="end">0.0</text>
+<text x="1085" y="250" fill="#153045" font-size="16" font-weight="400" text-anchor="end">231.4</text>
+<text x="517" y="283" fill="#153045" font-size="16" font-weight="700" text-anchor="start">Neither</text>
+<rect x="715" y="269" width="14" height="15" fill="#DDE6EC"/>
+<rect x="732" y="269" width="14" height="15" fill="#DDE6EC"/>
+<rect x="749" y="269" width="14" height="15" fill="#DDE6EC"/>
+<rect x="766" y="269" width="14" height="15" fill="#DDE6EC"/>
+<rect x="783" y="269" width="14" height="15" fill="#DDE6EC"/>
+<rect x="800" y="269" width="14" height="15" fill="#DDE6EC"/>
+<text x="831" y="283" fill="#153045" font-size="16" font-weight="700" text-anchor="start">0/6</text>
+<text x="963" y="283" fill="#153045" font-size="16" font-weight="400" text-anchor="end">0.0</text>
+<text x="1085" y="283" fill="#153045" font-size="16" font-weight="400" text-anchor="end">231.4</text>
+<rect x="22" y="306" width="1066" height="1" fill="#CCD9E1"/>
+<text x="22" y="338" fill="#516777" font-size="16" font-weight="400" text-anchor="start">A uses saved snapshots. B checks every frame and reports median affected frames and median final mean seam gap.</text>
+</g></svg>

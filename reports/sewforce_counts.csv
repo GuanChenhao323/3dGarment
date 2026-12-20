@@ -1,0 +1,9 @@
+clear,n,arm,any,within,across,median_first_if_hit,median_frames,median_last_gap_mm
+1,6,both,6,6,6,4.0,31.0,23.1435
+1,6,sew,6,6,6,4.0,34.0,1.0095
+1,6,body,0,0,0,,0.0,231.373
+1,6,neither,0,0,0,,0.0,231.373
+0,1,both,1,1,1,3,37,17.203
+0,1,sew,1,1,1,3,37,1.501
+0,1,body,0,0,0,,0,201.897
+0,1,neither,0,0,0,,0,201.897
