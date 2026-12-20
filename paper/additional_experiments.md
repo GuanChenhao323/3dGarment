@@ -328,4 +328,12 @@ On Typed's generated structures, the new policy gained five and lost six complet
 
 The [structure and command comparison](../docs/cross-structure-menus.md) gave the reference control of each decision separately. Keeping Directed's first structure allowed zero of the 42 with its top two command vectors per bundle and four with every vector. Choosing among four generated structures raised those limits to one and six. The 26 and 39 attainable with the full structural vocabulary in S18 therefore require substantial changes to structural generation. Fixed medians further limit numerical accuracy.
 
+## S20. Training on exchanged sewing structures
+
+We [exchanged a connected set of panel and sewing decisions](../docs/exchanged-training-results.md) between two training examples, requiring both products to satisfy the coverage equations and retain every local operation vector with its structural option. Both new named graphs had to be absent from the original training catalog. The 2,036 disjoint pairs produced 2,720 distinct named graphs. In six of 18 epochs we replaced the participating rows with their mixtures, holding all other labels and optimization steps fixed. We used a linear map from training graph indicators to image features to estimate a corresponding feature change.
+
+![Whole graph recovery by original and synthetic training exposure](exchange_results.svg)
+
+The model recovered 325 panel graphs on 500 development designs compared with 308 for the original fit. Permuting the channels of the added change gave 323. The difference from the original split into 19 net gains on familiar graphs and two losses on the 42 novel graphs. Five novel graphs occurred in the exchanged rows up to panel renaming. On the remaining 37, the original fit recovered three and the new fit one. We found no basis to attribute the overall gain to correct visual simulation of a sewing edit. The result concerns discrete proposals before drawing.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

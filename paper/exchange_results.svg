@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="365" viewBox="0 0 1000 365" role="img" aria-labelledby="title desc">
+<title id="title">Panel graph recovery after exchanging training components</title>
+<desc id="desc">Counts are split into three disjoint groups by graph novelty and synthetic training exposure. Bar scales differ by group.</desc>
+<rect width="1000" height="365" fill="white"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#153045">Whole panel graphs recovered from images</text>
+<text x="24" y="62" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">500 development designs split by graph exposure. Each column uses its own denominator.</text>
+<text x="211" y="104" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">Original training</text>
+<text x="211" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777">458 designs</text>
+<text x="473" y="104" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">Exchange only</text>
+<text x="473" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777">5 designs</text>
+<text x="735" y="104" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">Absent from both</text>
+<text x="735" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777">37 designs</text>
+<text x="24" y="163" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Original</text>
+<rect x="211" y="148" width="182.000" height="18" fill="#e8edef"/>
+<rect x="211" y="148" width="120.406" height="18" fill="#516777"/>
+<text x="403" y="163" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">303</text>
+<rect x="473" y="148" width="182.000" height="18" fill="#e8edef"/>
+<rect x="473" y="148" width="72.800" height="18" fill="#516777"/>
+<text x="665" y="163" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">2</text>
+<rect x="735" y="148" width="182.000" height="18" fill="#e8edef"/>
+<rect x="735" y="148" width="14.757" height="18" fill="#516777"/>
+<text x="927" y="163" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">3</text>
+<text x="24" y="203" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">Transport</text>
+<rect x="211" y="188" width="182.000" height="18" fill="#e8edef"/>
+<rect x="211" y="188" width="127.956" height="18" fill="#007B72"/>
+<text x="403" y="203" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">322</text>
+<rect x="473" y="188" width="182.000" height="18" fill="#e8edef"/>
+<rect x="473" y="188" width="72.800" height="18" fill="#007B72"/>
+<text x="665" y="203" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">2</text>
+<rect x="735" y="188" width="182.000" height="18" fill="#e8edef"/>
+<rect x="735" y="188" width="4.919" height="18" fill="#007B72"/>
+<text x="927" y="203" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<text x="24" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Static</text>
+<rect x="211" y="228" width="182.000" height="18" fill="#e8edef"/>
+<rect x="211" y="228" width="124.777" height="18" fill="#246298"/>
+<text x="403" y="243" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">314</text>
+<rect x="473" y="228" width="182.000" height="18" fill="#e8edef"/>
+<rect x="473" y="228" width="36.400" height="18" fill="#246298"/>
+<text x="665" y="243" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">1</text>
+<rect x="735" y="228" width="182.000" height="18" fill="#e8edef"/>
+<rect x="735" y="228" width="19.676" height="18" fill="#246298"/>
+<text x="927" y="243" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">4</text>
+<text x="24" y="283" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045">Permuted</text>
+<rect x="211" y="268" width="182.000" height="18" fill="#e8edef"/>
+<rect x="211" y="268" width="125.969" height="18" fill="#AE411D"/>
+<text x="403" y="283" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">317</text>
+<rect x="473" y="268" width="182.000" height="18" fill="#e8edef"/>
+<rect x="473" y="268" width="72.800" height="18" fill="#AE411D"/>
+<text x="665" y="283" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">2</text>
+<rect x="735" y="268" width="182.000" height="18" fill="#e8edef"/>
+<rect x="735" y="268" width="19.676" height="18" fill="#AE411D"/>
+<text x="927" y="283" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">4</text>
+<path d="M24 308H976" stroke="#bdcbd0"/>
+<text x="24" y="333" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">Exposure allows panel renaming and preserves stitch multiplicities. All methods use the same groups.</text>
+<text x="24" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">A graph hit can still have an incorrect sewing order or operation.</text>
+</svg>
