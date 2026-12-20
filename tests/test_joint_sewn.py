@@ -10,7 +10,11 @@ def test_keep_island_and_donor():
     x = ["ease", 1, 0.05]
     q = {"graph": g, "votes": {m: {"ops": [x, 0]} for m in ("named", "ordinal")}}
     obj = {
-        "panels": [{"name": f"p{i:03d}", "edges": [0] * 3} for i in range(3)],
+        "meta": {},
+        "panels": [
+            {"name": f"p{i:03d}", "edges": [0] * 3, "verts": [[0, 0], [1, 0], [0, 1]]}
+            for i in range(3)
+        ],
         "stitches": [[["p000", 2], ["p002", 1], 0], [["p002", 0], ["p000", 1], 1]],
     }
     assert transfer(q, obj)["ordinal"] == [0, x]
