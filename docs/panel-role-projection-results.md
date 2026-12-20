@@ -109,3 +109,5 @@ nice -n19 "$py" -B scripts/check_panel_motion.py "$star"
 ```
 
 For existing archives, replace `twice` with `nice -n19 "$py" -B`. On each of the four execution lines add `--first --replay` to repeat the pilot, or `--replay` to recompute all cases. On each of the seven other study lines add `--published` to verify the full archive and any released tables. Repeat the trace with `--published` to check the paired transitions and displacement bounds. Only aggregate results are in the repository. Raw predictions, reference assignments and solution steps remain on the research server.
+
+The [initial shape study](local-shape-prior-results.md) changes vertex coordinates before the first assignment while holding the generated partners and commands fixed.

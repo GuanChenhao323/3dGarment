@@ -1,0 +1,13 @@
+subset,chord_flip,curve_flip,panels,images,fail_00,fail_01,fail_10,fail_11
+all,0,0,4955,500,4828,1,78,48
+all,0,1,1,1,0,0,0,1
+all,1,0,19,16,17,2,0,0
+all,1,1,0,0,0,0,0,0
+large,0,0,11,10,7,0,4,0
+large,0,1,0,0,0,0,0,0
+large,1,0,4,4,2,2,0,0
+large,1,1,0,0,0,0,0,0
+maximum,0,0,0,0,0,0,0,0
+maximum,0,1,0,0,0,0,0,0
+maximum,1,0,1,1,1,0,0,0
+maximum,1,1,0,0,0,0,0,0
