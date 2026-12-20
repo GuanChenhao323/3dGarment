@@ -94,3 +94,22 @@ def test_motion_budget():
     assert cap(9.99) == 10.0
     assert cap(4.2) == pytest.approx(4.3)
     assert cap(0) == 0.1
+
+
+def test_reserve_tightens_ease_only():
+    from assignment_ease import minimum_motion, optimize, residual, restore, tolerance
+    from test_free_boundary_lengths import sample
+
+    p, ops = sample()
+    assert minimum_motion(p, ops, "plain") == minimum_motion(p, ops, "reserve")
+    ops[0] = ["ease", ("b", 0), ("a", 0), 0.05]
+    old = optimize(p, ops, hard=True)
+    assert minimum_motion(p, ops, "replay")[0] == pytest.approx(old["radius"])
+    a, _ = minimum_motion(p, ops, "plain")
+    b, plan = minimum_motion(p, ops, "reserve")
+    assert a <= b <= 10
+    q = restore(p, plan)
+    for op in ops:
+        assert residual(q, op) <= tolerance(op, "reserve") + 1e-5
+    assert tolerance(ops[0], "reserve") == 0.99
+    assert tolerance(["gather"], "reserve") == 2.99
