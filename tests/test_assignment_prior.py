@@ -114,3 +114,76 @@ def test_reserve_tightens_ease_only():
         assert residual(q, op) <= tolerance(op, "reserve") + 1e-5
     assert tolerance(ops[0], "reserve") == 0.99
     assert tolerance(["gather"], "reserve") == 2.99
+
+
+def test_replication_uses_unique_designs():
+    from repeat_assignment_grade import METHODS, POLICIES, SEEDS, totals
+
+    def item(hit):
+        v = {
+            "initial": {
+                "valid": 1,
+                "complete": hit,
+                "full_rule": hit,
+                "iou_ppm": 0,
+                "f1_ppm": 0,
+            }
+        }
+        if hit:
+            v["scores"] = {
+                p: {
+                    k: {
+                        "joint": int(k == "reserve"),
+                        "verified": 1,
+                        "self_pass": 1,
+                        "fallback": 0,
+                        "stable_cut": 1,
+                        "t2": 1,
+                        "lost": 0,
+                    }
+                    for k in METHODS
+                }
+                for p in POLICIES
+            }
+        return v
+
+    rows = [
+        {
+            "motivation": int(i == 0),
+            "other": int(i != 0),
+            "novel": int(i >= 69),
+            "runs": {s: item(int(i == 0 or (i == 2 and s == SEEDS[0]))) for s in SEEDS},
+        }
+        for i in range(111)
+    ]
+    data = totals(rows)
+    u = {
+        v["subset"]: v
+        for v in data["assignrepeat_unique.csv"]
+        if v["solver"] == "reserve" and v["policy"] == "original"
+    }
+    assert (u["unseen"]["joint"], u["other"]["joint"], u["novel"]["joint"]) == (2, 1, 0)
+    assert u["other"]["n"] == 110
+    v = [
+        r
+        for r in data["assignrepeat_scores.csv"]
+        if r["solver"] == "reserve"
+        and r["policy"] == "original"
+        and r["subset"] == "unseen"
+    ]
+    assert [r["joint_gain"] for r in v] == [2, 1]
+
+
+def test_command_identity_does_not_imply_same_drawing():
+    from check_repeat_identity import compare
+
+    a = {
+        "drawing": {"status": "ok", "geometry": {"stitches": [], "panels": [1]}},
+        "rules": {"original": [0]},
+    }
+    b = {
+        "drawing": {"status": "ok", "geometry": {"stitches": [], "panels": [2]}},
+        "rules": {"original": [0]},
+    }
+    assert compare(a, a)["same_program"] == 1
+    assert compare(a, b)["same_commands"] == 1 and compare(a, b)["same_program"] == 0
