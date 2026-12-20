@@ -1,0 +1,7 @@
+# Independent check of the two-value capacity
+
+[The first count](additional-material-values-results.md) found 43 designs requiring two new scalar values with type tags. Determine whether allocating one value to each type is sufficient or whether a role can need multiple amounts. Preserve all 500 first proposals and the same 3 mm comparison. Use every admissible map, not only a previous witness.
+
+Enumerate trial sets of zero, one and two extra values at the lower endpoints for every directed reference seam. A nonempty intersection contains a lower endpoint, so these suffice. For each trial check bipartite component assignment independently of the earlier interval packing and subset pruning. Within a component enumerate rooted maps, preserving mates, flips and successors. Verify each candidate with the original inequality in rational arithmetic. Check the minimum up to two against the archived 500 decisions and every direction failure against the all-values relaxation. Count every successful type combination on the two-value cases and separately count designs admitting multiple combinations.
+
+Report the coverage of two slots assigned to two gathers, one gather and one ease, or two ease values, and of a pair with predicted types. If the best fixed allocation misses at least five designs versus adaptive types, keep type prediction in any proposed shared-value representation. These are oracle comparisons. Pilot on eight before running all 500.
