@@ -55,5 +55,7 @@ def test_all_cyclic_optima():
                         + pr.score(mode, [i, j])
                     )
             assert abs(p.solve(mode)["score"] - max(vals)) < 1e-6
+            if mode in pr.extra:
+                assert abs(p.solve(mode, p.solve("base"))["score"] - max(vals)) < 1e-6
         fixed = Problem(pr, graph, x, links, True)
         assert fixed.solve("neighbor")["ids"] == [0, 2]

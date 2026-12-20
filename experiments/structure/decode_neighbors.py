@@ -5,8 +5,8 @@ from collections import Counter, defaultdict
 
 import numpy as np
 from anonymous_pattern import LIMIT
-from scipy.optimize import Bounds, LinearConstraint, milp
-from scipy.sparse import coo_matrix
+from scipy.optimize import Bounds, LinearConstraint, linprog, milp
+from scipy.sparse import coo_matrix, vstack
 
 from experiments.structure import atomic_edges as atom
 from experiments.structure import sewn_neighbors as train
@@ -152,7 +152,7 @@ class Problem:
         )
         return u[ok], v[ok], val[ok]
 
-    def matrix(self, mode):
+    def matrix(self, mode, arcs=None):
         n = len(self.base)
         values = self.base.copy()
         arrays = [self.rows]
@@ -161,7 +161,7 @@ class Problem:
             values[self.a.width :] += self.prior.logp.reshape(-1, 2).sum(1)[self.ids]
         if mode in self.prior.arc:
             values[self.a.width :] += np.log(0.1)
-            u, v, val = self.arcs(mode)
+            u, v, val = self.arcs(mode) if arcs is None else arcs
             cols = np.arange(n, n + len(u))
             values = np.r_[values, val]
             for nodes in (u, v):
@@ -199,12 +199,80 @@ class Problem:
         mat = coo_matrix((data, (r, c)), shape=(len(lo), len(values))).tocsc()
         return values, mat, lo, hi
 
-    def solve(self, mode):
-        values, mat, lo, hi = self.matrix(mode)
+    def screen(self, mode, incumbent):
+        # Relax unexpanded outgoing transitions to their largest possible bonus.
+        # Recompute a dual bound from nonnegative multipliers, independent of
+        # simplex tolerances. A forced variable loses its negative coefficient.
         n = len(self.base)
+        active = np.zeros(len(self.a.atoms), bool)
+        keep = np.ones(n, bool)
+        ids = incumbent["ids"]
+        active[ids] = True
+        floor = incumbent["raw"] + self.prior.score(mode, ids)
+        u, v, val = self.arcs(mode)
+        for _ in range(4):
+            eligible = keep[self.idx[u // 2]] & keep[self.idx[v // 2]]
+            expanded = eligible & active[u // 2]
+            relax = eligible & ~expanded
+            scores, A, lo, hi = self.matrix(
+                mode, (u[expanded], v[expanded], val[expanded])
+            )
+            best = np.zeros(len(self.prior.logp))
+            np.maximum.at(best, u[relax], val[relax])
+            scores[self.a.width : n] += best.reshape(-1, 2).sum(1)[self.ids]
+            low = np.r_[self.bounds[0], np.zeros(len(scores) - n)]
+            high = np.r_[self.bounds[1] * keep, np.ones(len(scores) - n)]
+            eq = lo == hi
+            lower = (~eq) & np.isfinite(lo)
+            upper = (~eq) & np.isfinite(hi)
+            B = vstack([A[upper], -A[lower]], format="csc")
+            b = np.r_[hi[upper], -lo[lower]]
+            E = A[eq]
+            e = hi[eq]
+            with warnings.catch_warnings():
+                warnings.filterwarnings(
+                    "ignore", message="Unrecognized options detected.*threads.*"
+                )
+                lp = linprog(
+                    -scores,
+                    A_ub=B,
+                    b_ub=b,
+                    A_eq=E,
+                    b_eq=e,
+                    bounds=np.column_stack((low, high)),
+                    options={"threads": 1},
+                )
+            if not lp.success:
+                raise ValueError(lp.message)
+            mu = np.maximum(0.0, -lp.ineqlin.marginals)
+            nu = -lp.eqlin.marginals
+            residual = scores - B.T @ mu - E.T @ nu
+            ceiling = (
+                mu @ b + nu @ e + np.maximum(low * residual, high * residual).sum()
+            )
+            if ceiling < floor - 1e-5:
+                raise ValueError("Invalid relaxation")
+            keep[self.a.width :] &= ceiling + residual[self.a.width : n] >= floor - 1e-4
+            if not keep[self.idx[ids]].all():
+                raise ValueError("Pruned incumbent")
+            grow = self.ids[lp.x[self.a.width : n] > 1e-7]
+            if active[grow].all():
+                break
+            active[grow] = True
+        use = keep[self.idx[u // 2]] & keep[self.idx[v // 2]]
+        return keep, (u[use], v[use], val[use])
+
+    def solve(self, mode, incumbent=None):
+        n = len(self.base)
+        keep, arcs = (
+            self.screen(mode, incumbent)
+            if incumbent and mode in self.prior.arc
+            else (np.ones(n, bool), None)
+        )
+        values, mat, lo, hi = self.matrix(mode, arcs)
         bounds = Bounds(
             np.r_[self.bounds[0], np.zeros(len(values) - n)],
-            np.r_[self.bounds[1], np.ones(len(values) - n)],
+            np.r_[self.bounds[1] * keep, np.ones(len(values) - n)],
         )
         with warnings.catch_warnings():
             warnings.filterwarnings(
