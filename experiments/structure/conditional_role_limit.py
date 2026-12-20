@@ -93,7 +93,8 @@ def evaluate(bank, dec, scores, plans, marks, target, limit):
     result = {
         key: solve(Library(dec, b), target, truth, "sewn") for key, b in choices.items()
     }
-    if result["all"] != limit:
+    # The archived witness stores each (column, vector) tuple as a JSON array.
+    if json.loads(compact(result["all"])) != limit:
         raise ValueError("Different full dictionary witness")
     for name in scores:
         a = result[name]["level"]
