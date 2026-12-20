@@ -240,12 +240,12 @@ def run(val, adr, refs, amounts, root, first, published):
     src = root / "cycle_options"
     prev = root / "option_scores"
     out = root / "arc_inputs"
-    m, pf = inputs(src, "all", "predict_cycle_options")
+    _, pf = inputs(src, "all", "predict_cycle_options")
     history, of = inputs(prev, "all", "grade_cycle_options")
     if (
         digest(src / "all/done.json") != PRED
         or digest(prev / "all/done.json") != PREV
-        or digest(PLAN) != m["plan"]
+        or history["pred"] != PRED
         or digest(refs) != history["refs"]
         or digest(amounts / "fit/all/done.json") != FIT
     ):
