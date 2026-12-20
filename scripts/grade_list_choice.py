@@ -164,7 +164,8 @@ def run(root, paired, refs, first, published):
     _, pilot = inputs(picks, "first", "apply_list_choice")
     if (
         len(af) != 500
-        or len(bf) != 500
+        or set(af) != {f"case_{i:03d}.json" for i in range(1, 501)}
+        or set(af) != {name for name in bf if name.endswith(".json")}
         or len(pilot) != 16
         or any(af[k] != v for k, v in pilot.items())
         or not src["spec"] == a["spec"] == digest(SPEC)
