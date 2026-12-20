@@ -178,11 +178,6 @@ def run(paired, refs, root, first, published):
 
     if published:
         record, output_idx = inputs(path, "all", Path(__file__).stem)
-        # The first published reader shadowed the input index. Allow only
-        # that producer or this one, and always recompute every verdict.
-        original = "31b0b471568d41008cf18bf3a8f980e2eaac3d6b668885052b55783fc10f0a7d"
-        if record.get("code") == original:
-            stamp["code"] = original
         if record != stamp:
             raise ValueError("Protocol drift")
         rows = []
