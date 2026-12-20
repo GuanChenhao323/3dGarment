@@ -48,3 +48,67 @@ def test_design_reduction_and_calibration():
     d = summary(torch.tensor(ids), torch.tensor(y), torch.tensor(m["hits"]))
     assert (d["whole"], d["hits"], d["pairs"]) == (1, 2, 3)
     assert np.isclose(ece(np.array([0.25, 0.75]), np.array([False, True]))[0], 0.25)
+
+
+def test_alternative_disjointness_and_pairing():
+    from check_arc_resolution import band, paired_metrics, pairs
+
+    assert band(1.1, 10.0, 1.15, 10.0) is None
+    assert band(1.1, 500.0, 1.21, 500.0) == "near"
+    assert band(1.5, 500.0, 1.2, 500.0) == "middle"
+    ids = np.arange(4)
+    y = np.array([[t, 1000.0] for t in (1.2, 1.25, 1.3, 1.35)])
+    combo = pairs(ids, [("a", "b", 1)] * 4, y)["near"]
+    assert sorted(i for pair in combo for i in pair) == [0, 1, 2, 3]
+    out = paired_metrics(y[:, 0], y, combo)
+    assert np.all(out["choice"] == 1) and np.all(out["order"] == 1)
+    tie = paired_metrics(np.full(4, 1.2), y, combo)
+    assert np.all(tie["choice"] == 0.5) and np.all(tie["order"] == 0.5)
+
+
+def test_joint_replay_does_not_grant_roles_or_change_command():
+    import pytest
+    from replay_shape_map import reconstruct
+
+    ops = [["gather", ["a", 1], ["b", 2], 1.3]]
+    case = {
+        "operations": {"length": {"operations": ops}},
+        "roles": {"full_rule": 1, "joint": 1},
+        "bounds": [1, 1, 1],
+        "all": {"joint": 1},
+    }
+    assert reconstruct(case, 1, 1, ops)["joint"] == 1
+    assert not reconstruct(case, 0, 0, ops)["joint"]
+    with pytest.raises(ValueError):
+        reconstruct(case, 1, 1, [[*ops[0][:3], 1.2]])
+    with pytest.raises(ValueError):
+        reconstruct(None, 1, 0)
+    with pytest.raises(ValueError):
+        reconstruct({**case, "bounds": [0, 1, 1]}, 1, 1, ops)
+
+
+def test_public_counts_and_replay():
+    from plot_shape_map import ROOT, figure, read
+
+    assert (ROOT / "paper/shape_map.svg").read_text(encoding="utf8") == figure()
+    check = {
+        r["method"]: r
+        for r in read("arcinner_check")
+        if r["subset"] == "nonmodal" and r["stage"] == "selected"
+    }
+    for r in read("arcres_widths"):
+        ref = check[r["method"]]
+        assert r["mm3"] == ref["whole"] and r["mean_log"] == ref["mae"]
+    counts = {
+        (r["subset"], r["source"], r["method"]): r for r in read("shapemap_totals")
+    }
+    for r in counts.values():
+        assert int(r["joint"]) + int(r["room"]) == int(r["limit"])
+        assert int(r["limit"]) + int(r["blocked"]) == int(r["donor"])
+        assert int(r["exact"]) <= int(r["limit"])
+    for r in read("shapemap_pairs"):
+        k = r["metric"]
+        a, b = [
+            int(counts[r["subset"], r["source"], m][k]) for m in ("shape", r["control"])
+        ]
+        assert a - b == int(r["delta"]) == int(r["gain"]) - int(r["loss"])

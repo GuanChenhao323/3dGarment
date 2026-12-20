@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="353" viewBox="0 0 980 353" role="img" aria-labelledby="title">
+<title id="title">Paired role gains and losses on the frozen geometric correspondence</title>
+<rect width="980" height="353" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="18" y="28" font-size="21" font-weight="700" fill="#153045">Which additional role predictions reached joint success?</text>
+<text x="18" y="54" font-size="15" font-weight="400" fill="#516777">500 Geometry inputs with the same initial correspondence, numerical estimator and 10 mm motion budget</text>
+<text x="18" y="92" font-size="16" font-weight="700" fill="#153045">Only one reader recovered every role</text>
+<text x="714" y="92" font-size="15" font-weight="700" fill="#516777">Total</text>
+<text x="812" y="92" font-size="15" font-weight="700" fill="#516777">Passed jointly</text>
+<text x="18" y="134" font-size="16" font-weight="700" fill="#153045">Shape only</text>
+<rect x="172" y="112" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="194" y="112" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="216" y="112" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="238" y="112" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="260" y="112" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="282" y="112" width="19" height="30" rx="1" fill="#246298"/>
+<rect x="304" y="112" width="19" height="30" rx="1" fill="#246298"/>
+<rect x="326" y="112" width="19" height="30" rx="1" fill="#246298"/>
+<rect x="348" y="112" width="19" height="30" rx="1" fill="#246298"/>
+<rect x="370" y="112" width="19" height="30" rx="1" fill="#246298"/>
+<rect x="392" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="414" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="436" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="458" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="480" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="502" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="524" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="546" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="568" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="590" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="612" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="634" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="656" y="112" width="19" height="30" rx="1" fill="#AE411D"/>
+<text x="724" y="134" font-size="18" font-weight="700" fill="#153045">23</text>
+<text x="854" y="134" font-size="18" font-weight="700" fill="#007B72">5</text>
+<text x="18" y="186" font-size="16" font-weight="700" fill="#153045">Procedure only</text>
+<rect x="172" y="164" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="194" y="164" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="216" y="164" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="238" y="164" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="260" y="164" width="19" height="30" rx="1" fill="#007B72"/>
+<rect x="282" y="164" width="19" height="30" rx="1" fill="#246298"/>
+<rect x="304" y="164" width="19" height="30" rx="1" fill="#246298"/>
+<rect x="326" y="164" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="348" y="164" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="370" y="164" width="19" height="30" rx="1" fill="#AE411D"/>
+<rect x="392" y="164" width="19" height="30" rx="1" fill="#AE411D"/>
+<text x="724" y="186" font-size="18" font-weight="700" fill="#153045">11</text>
+<text x="854" y="186" font-size="18" font-weight="700" fill="#007B72">5</text>
+<rect x="18" y="221" width="14" height="14" rx="1" fill="#007B72"/>
+<text x="41" y="234" font-size="15" font-weight="400" fill="#153045">Joint success</text>
+<rect x="227" y="221" width="14" height="14" rx="1" fill="#246298"/>
+<text x="250" y="234" font-size="15" font-weight="400" fill="#153045">Unblocked, failed another check</text>
+<rect x="582" y="221" width="14" height="14" rx="1" fill="#AE411D"/>
+<text x="605" y="234" font-size="15" font-weight="400" fill="#153045">Excluded by the motion bound</text>
+<rect x="18" y="259" width="938" height="1" rx="1" fill="#D0DDE3"/>
+<text x="18" y="290" font-size="16" font-weight="700" fill="#153045">Net change in complete roles</text>
+<text x="18" y="321" font-size="19" font-weight="700" fill="#007B72">+12 designs</text>
+<text x="168" y="321" font-size="16" font-weight="400" fill="#516777">95% interval [1, 24]</text>
+<text x="502" y="290" font-size="16" font-weight="700" fill="#153045">Net change in joint successes</text>
+<text x="502" y="321" font-size="19" font-weight="700" fill="#007B72">0 designs</text>
+<text x="652" y="321" font-size="16" font-weight="400" fill="#516777">95% interval [-6, 6]</text>
+</g>
+</svg>
