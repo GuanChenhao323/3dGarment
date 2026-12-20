@@ -182,6 +182,8 @@ We checked whether these 42 graphs required unfamiliar [local panel structures](
 
 Could a better calibration of the generated length ratio close the gap? We held the Shape decisions and the Contour ease values fixed. A [finite-sample bound](../docs/monotone-gathers-results.md) allowed the evaluator to choose any nondecreasing function of that ratio after seeing all reference multipliers. At most 90 of 500 designs could pass. Allowing a separate curve per garment raised the ceiling to 120. This identifies conflicts between designs for a shared scalar rule. It leaves open whether images or panel context can resolve them.
 
+We then [estimated one multiplier per directed panel pair](../docs/gather-vector-results.md) using the input image and generated arc lengths. Choosing all multipliers together recovered 86 programs, the same count as choosing each separately with identical training weights. Relative to Contour, the joint estimate gained two and lost three (paired change −1, 95% interval −6 to +3). Among 45 failures attributable solely to gather amounts, 30 had a training garment with a compatible set of multipliers. The joint estimate recovered two of these 30.
+
 ![Whole-design differences at each level of structural and numerical agreement](ordered_drawings.svg)
 
 *The structural comparisons require one correspondence for all stitches. The geometric test uses the original predicted and reference shapes. In a sensitivity check we constrained panel assignment to preserve the entire boundary whenever possible, without using operation labels to select panels. Joint rose from 64 to 69 for Emitted and from 63 to 69 for Geometry with Procedure. All generated coordinates stayed fixed.*

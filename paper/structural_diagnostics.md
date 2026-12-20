@@ -106,3 +106,11 @@ Let a stitch have scalar score x, target gather multiplier t and positive receiv
 On the 500 Geometry outputs with Shape roles and Contour ease, 139 designs had every donor correct and 132 also had acceptable ease. Even allowing the evaluator to fit all labels, one nondecreasing function of measured ratio could recover at most 90 programs. It could preserve at most 86 of the 87 original Contour successes. Replacing the ratio by the unrounded Shape estimate raised the ceiling to 94. The bound concerns recalibration after the score order has been fixed.
 
 Of the 48 eligible designs containing a nonmodal gather, 35 needed more than one extra value beyond 1.1. Tying multipliers on the same directed pair of panels permitted all 48 under the 3 mm tolerance while reducing 252 scalar slots to 176. The evaluator chose the values, so these are representational capacities.
+
+## Selecting amounts together
+
+Only three of the 45 designs failing solely on gathers could be repaired by changing repeated contacts alone. We [estimated all multipliers together](../docs/gather-vector-results.md) using the image and summed arc lengths of each directed panel pair. Each training garment containing all requested pairs contributes one tolerance box. We maximize the weight of boxes containing the chosen vector. The marginal control maximizes coverage of each coordinate separately with identical weights. Both methods recovered 86 of 500 programs. The joint decision gained one and lost one relative to the marginal decision.
+
+![Conditional coverage and retrieval of training garments](gather_vectors.svg)
+
+Of the 45 failures, 30 had a training neighbor satisfying all requested amounts. Ranking by generated arc lengths placed such a neighbor in the first ten on two designs. Using both reference arc lengths placed one in the first ten on 15 to 25 designs, depending on the consistent correspondence chosen. This intervention uses target measurements that encode the drafting ratio. In contrast, retrieval by the frozen visual descriptor alone reached 11 with the correct image and 6.80 on average with the other 499 images. The paired improvement of 4.20 designs had a 95% interval of 0.39 to 8.48.
