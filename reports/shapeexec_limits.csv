@@ -1,0 +1,10 @@
+subset,selection,n,stitch_count,panel_count,degree,incidence,operation,donor,amount,compatible,too_few,too_many,observed_full
+all,all,500,180,10,2,0,90,13,88,117,117,63,94
+all,incomplete,315,180,10,2,0,57,5,38,23,117,63,0
+all,complete,185,0,0,0,0,33,8,50,94,0,0,94
+unseen,all,111,76,4,2,0,19,0,5,5,50,26,4
+unseen,incomplete,106,76,4,2,0,18,0,5,1,50,26,0
+unseen,complete,5,0,0,0,0,1,0,0,4,0,0,4
+novel,all,42,35,2,0,0,5,0,0,0,23,12,0
+novel,incomplete,42,35,2,0,0,5,0,0,0,23,12,0
+novel,complete,0,0,0,0,0,0,0,0,0,0,0,0

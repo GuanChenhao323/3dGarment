@@ -35,3 +35,67 @@ def test_degree_sequence_is_insufficient():
         first_failure(edges(["ab", "bc", "cd", "da"]), edges(["ab", "ab", "cd", "cd"]))
         == "incidence"
     )
+
+
+def test_assignment_matches_exhaustive_bijections():
+    import random
+    from itertools import permutations
+
+    from bound_shape_partners import LEVELS
+    from score_rule_recovery import agreement
+
+    rng = random.Random(1212)
+
+    def make():
+        items = []
+        for i in range(4):
+            k = rng.choice(["seam_equal", "gather", "ease"])
+            items.append(
+                (
+                    (rng.choice("abc"), 2 * i),
+                    (rng.choice("abc"), 2 * i + 1),
+                    k,
+                    1.5 if k == "gather" else 0.1,
+                    80.0,
+                )
+            )
+        return items
+
+    def brute(src, dst):
+        def degree(rows):
+            from collections import Counter
+
+            return Counter(a[0] for row in rows for a in row[:2])
+
+        a, b = degree(src), degree(dst)
+        if len(a) != len(b):
+            return "panel_count"
+        if sorted(a.values()) != sorted(b.values()):
+            return "degree"
+        best = 3
+        for names in permutations(b):
+            lut = dict(zip(a, names, strict=True))
+            for perm in permutations(dst):
+                level = 7
+                for (u, v, k, t, _), (x, y, l, w, h) in zip(src, perm, strict=True):
+                    if sorted([lut[u[0]], lut[v[0]]]) != sorted([x[0], y[0]]):
+                        level = 3
+                        break
+                    if k != l:
+                        level = min(level, 4)
+                    elif k != "seam_equal" and lut[u[0]] != x[0]:
+                        level = min(level, 5)
+                    elif not agreement(l, w, h, [k, (), (), t], ()).get("three"):
+                        level = min(level, 6)
+                best = max(best, level)
+        return LEVELS[best]
+
+    for i in range(150):
+        a = make()
+        b = make() if i % 3 == 0 else list(a)
+        if i % 3 == 1:
+            j = rng.randrange(len(b))
+            u, v, k, t, h = b[j]
+            b[j] = (v, u, k, t + rng.choice([0.01, 0.3]), h)
+        rng.shuffle(b)
+        assert first_failure(a, b) == brute(a, b)
