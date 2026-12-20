@@ -1,0 +1,16 @@
+support,n,method,both,incidence,oriented,exact,internal,added,changed
+all,500,sum,393,375,350,209,,,
+all,500,base,419,400,370,222,,,
+all,500,new,402,381,356,211,,,
+all,500,anchor,402,381,356,212,4850,778,402
+all,500,any,413,394,367,220,8405,928,446
+unseen,111,sum,63,54,39,10,,,
+unseen,111,base,70,59,42,11,,,
+unseen,111,new,65,57,42,10,,,
+unseen,111,anchor,65,57,43,11,1131,182,98
+unseen,111,any,68,57,43,10,1984,215,106
+novel,42,sum,19,14,8,5,,,
+novel,42,base,22,16,10,5,,,
+novel,42,new,18,13,9,4,,,
+novel,42,anchor,18,13,8,4,360,64,35
+novel,42,any,21,15,10,4,661,81,39

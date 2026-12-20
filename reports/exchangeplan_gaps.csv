@@ -1,0 +1,7 @@
+support,subset,n,anchor,any
+all,gap,48,2,18
+all,off_anchor,34,0,17
+unseen,gap,11,2,3
+unseen,off_anchor,4,0,2
+novel,gap,5,0,2
+novel,off_anchor,3,0,2

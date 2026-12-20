@@ -1,5 +1,7 @@
 # More attainable sewing orders than correct whole proposals
 
+The [blind exchange comparison](plan-exchange-results.md) tests how many of the available orders survive selection without the reference.
+
 [Registered comparison](option-ratio.md) · [Generator](../scripts/propose_option_ratio.py) · [Evaluation](../scripts/grade_option_ratio.py) · [Coverage](../reports/optratio_counts.csv) · [Paired changes](../reports/optratio_pairs.csv) · [Decision](../reports/optratio_gate.csv)
 
 ## Identical first choice and a fixed list budget
