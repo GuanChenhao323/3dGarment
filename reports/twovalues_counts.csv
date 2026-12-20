@@ -1,0 +1,5 @@
+support,n,directed,zero,one,two,multiple_pairs,more,adaptive,exact_EE,fixed_EE,exact_EG,fixed_EG,exact_GG,fixed_GG
+all,500,201,118,28,43,0,12,189,2,128,4,150,37,175
+unseen,111,9,3,1,4,0,1,8,0,3,0,4,4,8
+novel,42,0,0,0,0,0,0,0,0,0,0,0,0,0
+gained,26,26,3,12,10,0,1,25,0,5,1,16,9,22

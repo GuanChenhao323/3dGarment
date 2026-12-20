@@ -103,3 +103,74 @@ def test_ease_interpretation_and_pairing():
         12000,
     ]
     assert "11 gains and 15 losses (−0.8 points [−2.8, +1.2])" in ARTICLE
+
+
+def test_cross_draft_supplement():
+    def group(prefix):
+        return {
+            r["method"]: r for r in read(prefix + "_counts") if r["support"] == "all"
+        }
+
+    contacts = group("crosscontact")
+    fields = group("crossfields")
+    assert [contacts[m]["full"] for m in ("ordinal", "emission", "length")] == [
+        110,
+        105,
+        25,
+    ]
+    assert [
+        fields[m]["full"]
+        for m in ("ordinal", "pooled_whole", "port_role", "rotated_role")
+    ] == [110, 105, 106, 87]
+    for m, k in (("ordinal", "ordinal"), ("emission", "pooled_whole")):
+        assert all(
+            contacts[m][a] == fields[k][a]
+            for a in ("order", "kind", "direction", "full")
+        )
+    assert (contacts["ordinal"]["kind"], contacts["emission"]["kind"]) == (174, 191)
+    pair = next(
+        r
+        for r in read("crossfields_pairs")
+        if (r["support"], r["method"], r["baseline"], r["metric"])
+        == ("all", "port_role", "ordinal", "full")
+    )
+    assert [pair[k] for k in ("groups", "gain", "loss", "lo_ppm", "hi_ppm")] == [
+        325,
+        3,
+        7,
+        -19531,
+        2169,
+    ]
+    old = {r["support"]: r for r in read("materialvalues_counts")}
+    choices = {
+        (r["support"], r["metric"]): r
+        for r in read("crosschoice_counts")
+        if r["method"] == "port"
+    }
+    for r in read("twovalues_counts"):
+        tag = r["support"]
+        prev = old[tag]
+        if tag != "gained":
+            assert r["zero"] == choices[tag, "full"]["switch"]
+            assert r["directed"] == choices[tag, "direction"]["switch"]
+        assert r["adaptive"] + r["more"] == prev["direction"] == r["directed"]
+        assert all(prev[k] == r[k] for k in ("n", "zero", "one", "two"))
+        assert (
+            r["two"] == sum(r["exact_" + k] for k in ("EE", "EG", "GG"))
+            and r["multiple_pairs"] == 0
+        )
+        if tag == "all":
+            assert [
+                r[k]
+                for k in (
+                    "zero",
+                    "one",
+                    "two",
+                    "more",
+                    "exact_GG",
+                    "fixed_EG",
+                    "adaptive",
+                )
+            ] == [118, 28, 43, 12, 37, 150, 189]
+            assert choices[tag, "full"]["either"] == 117
+    assert "28 required one, 43 required two and 12 required at least three" in MORE
