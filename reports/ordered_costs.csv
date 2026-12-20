@@ -1,0 +1,4 @@
+method,structural_only,incomplete,structure_tie,program_tie,same_panels,command_premium,structure_replay,program_replay,median_positive_structure_mm,max_structure_mm,median_positive_program_mm,max_program_mm,map_only,map_only_order,map_only_kind,map_only_donor,map_only_full,map_only_sewn,joint_only,joint_only_order,joint_only_kind,joint_only_donor,joint_only_full,joint_only_sewn
+program_emitted,9,9,1,1,1,0,8,8,5.728785,16.11084,5.728785,16.11084,18,18,0,0,0,18,17,17,0,0,0,17
+program_procedure,6,6,0,0,0,0,6,6,9.39647,16.11084,9.39647,16.11084,16,16,0,0,0,16,15,15,0,0,0,15
+geometry_procedure,6,6,0,0,0,0,6,6,5.82512,16.11084,5.82512,16.11084,16,16,0,0,0,16,15,15,0,0,0,15
