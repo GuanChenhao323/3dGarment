@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="543" viewBox="0 0 1060 543" role="img" aria-labelledby="title desc">
+<title id="title">Choosing seam partners using cyclic order</title>
+<desc id="desc">The upper group decodes image-generated panel graphs. The lower group receives correct panel graphs and sewn positions. Each bar starts at zero and the track ends at the cohort size.</desc>
+<rect width="1060" height="543" fill="white"/>
+<text x="22" y="33" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#153045">Does the next seam help identify a partner?</text>
+<text x="22" y="62" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Complete matches per garment. The 42 unfamiliar panel graphs are a subset of the 500 designs.</text>
+<text x="22" y="104" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#153045">Generated panel graphs and variable boundaries</text>
+<text x="22" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Scoring rule</text>
+<text x="230" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Order / 500</text>
+<text x="432" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Full / 500</text>
+<text x="634" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Order / 42</text>
+<text x="836" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Full / 42</text>
+<text x="22" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Original scores</text>
+<rect x="230" y="155" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="155" width="70.18" height="13" fill="#516777"/>
+<text x="382" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">242</text>
+<rect x="432" y="155" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="155" width="28.71" height="13" fill="#516777"/>
+<text x="584" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">99</text>
+<rect x="634" y="155" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="155" width="10.36" height="13" fill="#516777"/>
+<text x="786" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">3</text>
+<rect x="836" y="155" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="155" width="3.45" height="13" fill="#516777"/>
+<text x="988" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">1</text>
+<text x="22" y="200" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#246298">Frequency</text>
+<rect x="230" y="187" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="187" width="72.50" height="13" fill="#246298"/>
+<text x="382" y="200" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">250</text>
+<rect x="432" y="187" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="187" width="29.87" height="13" fill="#246298"/>
+<text x="584" y="200" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">103</text>
+<rect x="634" y="187" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="187" width="10.36" height="13" fill="#246298"/>
+<text x="786" y="200" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">3</text>
+<rect x="836" y="187" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="187" width="3.45" height="13" fill="#246298"/>
+<text x="988" y="200" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">1</text>
+<text x="22" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#AE411D">Shuffled order</text>
+<rect x="230" y="219" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="219" width="66.99" height="13" fill="#AE411D"/>
+<text x="382" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">231</text>
+<rect x="432" y="219" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="219" width="26.97" height="13" fill="#AE411D"/>
+<text x="584" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">93</text>
+<rect x="634" y="219" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="219" width="6.90" height="13" fill="#AE411D"/>
+<text x="786" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">2</text>
+<rect x="836" y="219" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="219" width="3.45" height="13" fill="#AE411D"/>
+<text x="988" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<text x="22" y="264" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Cyclic neighbors</text>
+<rect x="230" y="251" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="251" width="83.52" height="13" fill="#007B72"/>
+<text x="382" y="264" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">288</text>
+<rect x="432" y="251" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="251" width="32.19" height="13" fill="#007B72"/>
+<text x="584" y="264" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">111</text>
+<rect x="634" y="251" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="251" width="17.26" height="13" fill="#007B72"/>
+<text x="786" y="264" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">5</text>
+<rect x="836" y="251" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="251" width="3.45" height="13" fill="#007B72"/>
+<text x="988" y="264" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<text x="22" y="317" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#153045">Supplied panel graphs and sewn positions</text>
+<text x="22" y="349" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Scoring rule</text>
+<text x="230" y="349" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Order / 500</text>
+<text x="432" y="349" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Full / 500</text>
+<text x="634" y="349" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Order / 42</text>
+<text x="836" y="349" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Full / 42</text>
+<text x="22" y="381" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Original scores</text>
+<rect x="230" y="368" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="368" width="92.51" height="13" fill="#516777"/>
+<text x="382" y="381" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">319</text>
+<rect x="432" y="368" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="368" width="28.42" height="13" fill="#516777"/>
+<text x="584" y="381" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">98</text>
+<rect x="634" y="368" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="368" width="31.07" height="13" fill="#516777"/>
+<text x="786" y="381" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">9</text>
+<rect x="836" y="368" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="368" width="3.45" height="13" fill="#516777"/>
+<text x="988" y="381" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">1</text>
+<text x="22" y="413" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#246298">Frequency</text>
+<rect x="230" y="400" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="400" width="98.60" height="13" fill="#246298"/>
+<text x="382" y="413" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">340</text>
+<rect x="432" y="400" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="400" width="30.45" height="13" fill="#246298"/>
+<text x="584" y="413" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">105</text>
+<rect x="634" y="400" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="400" width="37.98" height="13" fill="#246298"/>
+<text x="786" y="413" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">11</text>
+<rect x="836" y="400" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="400" width="3.45" height="13" fill="#246298"/>
+<text x="988" y="413" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">1</text>
+<text x="22" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#AE411D">Shuffled order</text>
+<rect x="230" y="432" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="432" width="91.93" height="13" fill="#AE411D"/>
+<text x="382" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">317</text>
+<rect x="432" y="432" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="432" width="28.13" height="13" fill="#AE411D"/>
+<text x="584" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">97</text>
+<rect x="634" y="432" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="432" width="34.52" height="13" fill="#AE411D"/>
+<text x="786" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">10</text>
+<rect x="836" y="432" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="432" width="3.45" height="13" fill="#AE411D"/>
+<text x="988" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">1</text>
+<text x="22" y="477" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Cyclic neighbors</text>
+<rect x="230" y="464" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="230" y="464" width="125.28" height="13" fill="#007B72"/>
+<text x="382" y="477" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">432</text>
+<rect x="432" y="464" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="432" y="464" width="35.38" height="13" fill="#007B72"/>
+<text x="584" y="477" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">122</text>
+<rect x="634" y="464" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="634" y="464" width="72.50" height="13" fill="#007B72"/>
+<text x="786" y="477" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">21</text>
+<rect x="836" y="464" width="145.00" height="13" fill="#e8eef0"/>
+<rect x="836" y="464" width="3.45" height="13" fill="#007B72"/>
+<text x="988" y="477" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">1</text>
+<path d="M22 287H1036" stroke="#bccbd0"/>
+<text x="22" y="519" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">Order includes flips. Full adds operations, donor sides and the 3 mm test on every numerical request.</text>
+</svg>
