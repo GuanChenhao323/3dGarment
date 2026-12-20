@@ -58,7 +58,7 @@ def test_whole_design_tradeoff():
     }
 
     def number(v):
-        return f"{v / 1e6:.4f}".replace("-0.", "−.").removeprefix("0")
+        return f"{v / 1e6:+.4f}".replace("-0.", "−.").replace("+0.", "+.")
 
     for key in ("iou_ppm", "f1_ppm"):
         a, b, c = [number(comp[key][k]) for k in ("ppm", "lo_ppm", "hi_ppm")]
