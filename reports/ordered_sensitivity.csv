@@ -1,0 +1,13 @@
+method,metric,n,eligible,pre,post,initial_gap,final_gap,original,adjusted,gained,lost
+program_emitted,complete,500,109,19,17,19,17,126,143,17,0
+program_emitted,full_rule,500,109,19,17,19,17,67,75,8,0
+program_emitted,verified,500,109,19,17,19,17,76,81,5,0
+program_emitted,joint,500,109,19,17,19,17,64,69,5,0
+program_procedure,complete,500,109,19,19,19,19,126,143,17,0
+program_procedure,full_rule,500,109,19,19,19,19,64,70,6,0
+program_procedure,verified,500,109,19,19,19,19,73,78,5,0
+program_procedure,joint,500,109,19,19,19,19,58,63,5,0
+geometry_procedure,complete,500,122,19,22,18,19,141,159,18,0
+geometry_procedure,full_rule,500,122,19,22,18,19,70,76,6,0
+geometry_procedure,verified,500,122,19,22,18,19,76,82,6,0
+geometry_procedure,joint,500,122,19,22,18,19,63,69,6,0

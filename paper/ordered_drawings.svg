@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 704" width="1040" height="704" role="img" aria-labelledby="title">
+<title id="title">Paired differences for Program with emitted instructions relative to Procedure on two sets of drawings</title>
+<rect width="1040" height="704" fill="white"/><g font-family="Arial,sans-serif">
+<text x="18" y="31" font-size="24" font-weight="700" fill="#153045" text-anchor="start">Where does the generated program gain complete designs?</text>
+<text x="18" y="57" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Emitted minus Procedure on 500 development images. Positive values favor Emitted.</text>
+<text x="20" y="96" font-size="16" font-weight="700" fill="#153045" text-anchor="start">Test</text>
+<text x="225" y="96" font-size="15" font-weight="700" fill="#153045" text-anchor="end">Emitted</text>
+<rect x="12" y="118" width="1016" height="28" fill="#EDF3F6"/>
+<text x="20" y="138" font-size="15" font-weight="700" fill="#153045" text-anchor="start">Sewn edges only</text>
+<rect x="12" y="295" width="1016" height="28" fill="#EDF3F6"/>
+<text x="20" y="315" font-size="15" font-weight="700" fill="#153045" text-anchor="start">All boundary edges</text>
+<rect x="12" y="472" width="1016" height="28" fill="#EDF3F6"/>
+<text x="20" y="492" font-size="15" font-weight="700" fill="#153045" text-anchor="start">Original geometry check</text>
+<text x="446" y="83" font-size="17" font-weight="700" fill="#007B72" text-anchor="middle">Same Program drawings</text>
+<text x="263.0" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">−30</text>
+<text x="324.5" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">−15</text>
+<text x="386.0" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">0</text>
+<text x="447.5" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">15</text>
+<text x="509.0" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">30</text>
+<rect x="263.0" y="147" width="1" height="135" fill="#DBE4EB"/>
+<rect x="324.5" y="147" width="1" height="135" fill="#DBE4EB"/>
+<rect x="386.0" y="147" width="1" height="135" fill="#516777"/>
+<rect x="447.5" y="147" width="1" height="135" fill="#DBE4EB"/>
+<rect x="509.0" y="147" width="1" height="135" fill="#DBE4EB"/>
+<text x="21" y="172" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Order and flip</text>
+<text x="222" y="172" font-size="15" font-weight="700" fill="#153045" text-anchor="end">182</text>
+<rect x="386.0" y="165.7" width="0.0" height="2.6" fill="#007B72"/>
+<rect x="385.0" y="163" width="2" height="8" fill="#007B72"/>
+<rect x="385.0" y="163" width="2" height="8" fill="#007B72"/>
+<circle cx="386.0" cy="167" r="5" fill="#007B72"/>
+<text x="623" y="172" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">0 (fixed)</text>
+<text x="21" y="205" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Also operation</text>
+<text x="222" y="205" font-size="15" font-weight="700" fill="#153045" text-anchor="end">141</text>
+<rect x="443.4" y="198.7" width="86.1" height="2.6" fill="#007B72"/>
+<rect x="442.4" y="196" width="2" height="8" fill="#007B72"/>
+<rect x="528.5" y="196" width="2" height="8" fill="#007B72"/>
+<circle cx="484.4" cy="200" r="5" fill="#007B72"/>
+<text x="623" y="205" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+24 [14, 35]</text>
+<text x="21" y="238" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Also donor</text>
+<text x="222" y="238" font-size="15" font-weight="700" fill="#153045" text-anchor="end">132</text>
+<rect x="431.1" y="231.7" width="82.0" height="2.6" fill="#007B72"/>
+<rect x="430.1" y="229" width="2" height="8" fill="#007B72"/>
+<rect x="512.1" y="229" width="2" height="8" fill="#007B72"/>
+<circle cx="472.1" cy="233" r="5" fill="#007B72"/>
+<text x="623" y="238" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+21 [11, 31]</text>
+<text x="21" y="271" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Also amount</text>
+<text x="222" y="271" font-size="15" font-weight="700" fill="#153045" text-anchor="end">86</text>
+<rect x="386.0" y="264.7" width="65.6" height="2.6" fill="#007B72"/>
+<rect x="385.0" y="262" width="2" height="8" fill="#007B72"/>
+<rect x="450.6" y="262" width="2" height="8" fill="#007B72"/>
+<circle cx="418.8" cy="266" r="5" fill="#007B72"/>
+<text x="623" y="271" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+8 [0, 16]</text>
+<rect x="263.0" y="324" width="1" height="135" fill="#DBE4EB"/>
+<rect x="324.5" y="324" width="1" height="135" fill="#DBE4EB"/>
+<rect x="386.0" y="324" width="1" height="135" fill="#516777"/>
+<rect x="447.5" y="324" width="1" height="135" fill="#DBE4EB"/>
+<rect x="509.0" y="324" width="1" height="135" fill="#DBE4EB"/>
+<text x="21" y="349" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Order and flip</text>
+<text x="222" y="349" font-size="15" font-weight="700" fill="#153045" text-anchor="end">109</text>
+<rect x="386.0" y="342.7" width="0.0" height="2.6" fill="#007B72"/>
+<rect x="385.0" y="340" width="2" height="8" fill="#007B72"/>
+<rect x="385.0" y="340" width="2" height="8" fill="#007B72"/>
+<circle cx="386.0" cy="344" r="5" fill="#007B72"/>
+<text x="623" y="349" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">0 (fixed)</text>
+<text x="21" y="382" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Also operation</text>
+<text x="222" y="382" font-size="15" font-weight="700" fill="#153045" text-anchor="end">86</text>
+<rect x="390.1" y="375.7" width="61.49999999999999" height="2.6" fill="#007B72"/>
+<rect x="389.1" y="373" width="2" height="8" fill="#007B72"/>
+<rect x="450.6" y="373" width="2" height="8" fill="#007B72"/>
+<circle cx="418.8" cy="377" r="5" fill="#007B72"/>
+<text x="623" y="382" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+8 [1, 16]</text>
+<text x="21" y="415" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Also donor</text>
+<text x="222" y="415" font-size="15" font-weight="700" fill="#153045" text-anchor="end">82</text>
+<rect x="386.0" y="408.7" width="57.39999999999999" height="2.6" fill="#007B72"/>
+<rect x="385.0" y="406" width="2" height="8" fill="#007B72"/>
+<rect x="442.4" y="406" width="2" height="8" fill="#007B72"/>
+<circle cx="414.7" cy="410" r="5" fill="#007B72"/>
+<text x="623" y="415" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+7 [0, 14]</text>
+<text x="21" y="448" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Also amount</text>
+<text x="222" y="448" font-size="15" font-weight="700" fill="#153045" text-anchor="end">58</text>
+<rect x="373.7" y="441.7" width="57.39999999999999" height="2.6" fill="#007B72"/>
+<rect x="372.7" y="439" width="2" height="8" fill="#007B72"/>
+<rect x="430.1" y="439" width="2" height="8" fill="#007B72"/>
+<circle cx="402.4" cy="443" r="5" fill="#007B72"/>
+<text x="623" y="448" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+4 [−3, 11]</text>
+<rect x="263.0" y="501" width="1" height="135" fill="#DBE4EB"/>
+<rect x="324.5" y="501" width="1" height="135" fill="#DBE4EB"/>
+<rect x="386.0" y="501" width="1" height="135" fill="#516777"/>
+<rect x="447.5" y="501" width="1" height="135" fill="#DBE4EB"/>
+<rect x="509.0" y="501" width="1" height="135" fill="#DBE4EB"/>
+<text x="21" y="526" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Complete match</text>
+<text x="222" y="526" font-size="15" font-weight="700" fill="#153045" text-anchor="end">126</text>
+<rect x="386.0" y="519.7" width="0.0" height="2.6" fill="#007B72"/>
+<rect x="385.0" y="517" width="2" height="8" fill="#007B72"/>
+<rect x="385.0" y="517" width="2" height="8" fill="#007B72"/>
+<circle cx="386.0" cy="521" r="5" fill="#007B72"/>
+<text x="623" y="526" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">0 (fixed)</text>
+<text x="21" y="559" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Full instructions</text>
+<text x="222" y="559" font-size="15" font-weight="700" fill="#153045" text-anchor="end">67</text>
+<rect x="373.7" y="552.7" width="53.3" height="2.6" fill="#007B72"/>
+<rect x="372.7" y="550" width="2" height="8" fill="#007B72"/>
+<rect x="426.0" y="550" width="2" height="8" fill="#007B72"/>
+<circle cx="398.3" cy="554" r="5" fill="#007B72"/>
+<text x="623" y="559" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+3 [−3, 10]</text>
+<text x="21" y="592" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Verified</text>
+<text x="222" y="592" font-size="15" font-weight="700" fill="#153045" text-anchor="end">76</text>
+<rect x="377.8" y="585.7" width="41.0" height="2.6" fill="#007B72"/>
+<rect x="376.8" y="583" width="2" height="8" fill="#007B72"/>
+<rect x="417.8" y="583" width="2" height="8" fill="#007B72"/>
+<circle cx="398.3" cy="587" r="5" fill="#007B72"/>
+<text x="623" y="592" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+3 [−2, 8]</text>
+<text x="21" y="625" font-size="15" font-weight="400" fill="#153045" text-anchor="start">Joint</text>
+<text x="222" y="625" font-size="15" font-weight="700" fill="#153045" text-anchor="end">64</text>
+<rect x="394.2" y="618.7" width="36.9" height="2.6" fill="#007B72"/>
+<rect x="393.2" y="616" width="2" height="8" fill="#007B72"/>
+<rect x="430.1" y="616" width="2" height="8" fill="#007B72"/>
+<circle cx="410.6" cy="620" r="5" fill="#007B72"/>
+<text x="623" y="625" font-size="14" font-weight="700" fill="#007B72" text-anchor="end">+6 [2, 11]</text>
+<text x="839" y="83" font-size="17" font-weight="700" fill="#246298" text-anchor="middle">Independent Geometry drawings</text>
+<text x="656.0" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">−30</text>
+<text x="717.5" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">−15</text>
+<text x="779.0" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">0</text>
+<text x="840.5" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">15</text>
+<text x="902.0" y="107" font-size="13" font-weight="400" fill="#516777" text-anchor="middle">30</text>
+<rect x="656.0" y="147" width="1" height="135" fill="#DBE4EB"/>
+<rect x="717.5" y="147" width="1" height="135" fill="#DBE4EB"/>
+<rect x="779.0" y="147" width="1" height="135" fill="#516777"/>
+<rect x="840.5" y="147" width="1" height="135" fill="#DBE4EB"/>
+<rect x="902.0" y="147" width="1" height="135" fill="#DBE4EB"/>
+<rect x="705.2" y="165.7" width="90.19999999999999" height="2.6" fill="#246298"/>
+<rect x="704.2" y="163" width="2" height="8" fill="#246298"/>
+<rect x="794.4" y="163" width="2" height="8" fill="#246298"/>
+<circle cx="750.3" cy="167" r="5" fill="#246298"/>
+<text x="1016" y="172" font-size="14" font-weight="700" fill="#246298" text-anchor="end">−7 [−18, 4]</text>
+<rect x="803.6" y="198.7" width="106.6" height="2.6" fill="#246298"/>
+<rect x="802.6" y="196" width="2" height="8" fill="#246298"/>
+<rect x="909.2" y="196" width="2" height="8" fill="#246298"/>
+<circle cx="856.9" cy="200" r="5" fill="#246298"/>
+<text x="1016" y="205" font-size="14" font-weight="700" fill="#246298" text-anchor="end">+19 [6, 32]</text>
+<rect x="795.4" y="231.7" width="98.39999999999999" height="2.6" fill="#246298"/>
+<rect x="794.4" y="229" width="2" height="8" fill="#246298"/>
+<rect x="892.8" y="229" width="2" height="8" fill="#246298"/>
+<circle cx="844.6" cy="233" r="5" fill="#246298"/>
+<text x="1016" y="238" font-size="14" font-weight="700" fill="#246298" text-anchor="end">+16 [4, 28]</text>
+<rect x="758.5" y="264.7" width="73.8" height="2.6" fill="#246298"/>
+<rect x="757.5" y="262" width="2" height="8" fill="#246298"/>
+<rect x="831.3" y="262" width="2" height="8" fill="#246298"/>
+<circle cx="795.4" cy="266" r="5" fill="#246298"/>
+<text x="1016" y="271" font-size="14" font-weight="700" fill="#246298" text-anchor="end">+4 [−5, 13]</text>
+<rect x="656.0" y="324" width="1" height="135" fill="#DBE4EB"/>
+<rect x="717.5" y="324" width="1" height="135" fill="#DBE4EB"/>
+<rect x="779.0" y="324" width="1" height="135" fill="#516777"/>
+<rect x="840.5" y="324" width="1" height="135" fill="#DBE4EB"/>
+<rect x="902.0" y="324" width="1" height="135" fill="#DBE4EB"/>
+<rect x="680.6" y="342.7" width="86.1" height="2.6" fill="#246298"/>
+<rect x="679.6" y="340" width="2" height="8" fill="#246298"/>
+<rect x="765.7" y="340" width="2" height="8" fill="#246298"/>
+<circle cx="725.7" cy="344" r="5" fill="#246298"/>
+<text x="1016" y="349" font-size="14" font-weight="700" fill="#246298" text-anchor="end">−13 [−24, −3]</text>
+<rect x="742.1" y="375.7" width="82.0" height="2.6" fill="#246298"/>
+<rect x="741.1" y="373" width="2" height="8" fill="#246298"/>
+<rect x="823.1" y="373" width="2" height="8" fill="#246298"/>
+<circle cx="783.1" cy="377" r="5" fill="#246298"/>
+<text x="1016" y="382" font-size="14" font-weight="700" fill="#246298" text-anchor="end">+1 [−9, 11]</text>
+<rect x="742.1" y="408.7" width="77.89999999999999" height="2.6" fill="#246298"/>
+<rect x="741.1" y="406" width="2" height="8" fill="#246298"/>
+<rect x="819.0" y="406" width="2" height="8" fill="#246298"/>
+<circle cx="779.0" cy="410" r="5" fill="#246298"/>
+<text x="1016" y="415" font-size="14" font-weight="700" fill="#246298" text-anchor="end">+0 [−9, 10]</text>
+<rect x="733.9" y="441.7" width="73.8" height="2.6" fill="#246298"/>
+<rect x="732.9" y="439" width="2" height="8" fill="#246298"/>
+<rect x="806.7" y="439" width="2" height="8" fill="#246298"/>
+<circle cx="770.8" cy="443" r="5" fill="#246298"/>
+<text x="1016" y="448" font-size="14" font-weight="700" fill="#246298" text-anchor="end">−2 [−11, 7]</text>
+<rect x="656.0" y="501" width="1" height="135" fill="#DBE4EB"/>
+<rect x="717.5" y="501" width="1" height="135" fill="#DBE4EB"/>
+<rect x="779.0" y="501" width="1" height="135" fill="#516777"/>
+<rect x="840.5" y="501" width="1" height="135" fill="#DBE4EB"/>
+<rect x="902.0" y="501" width="1" height="135" fill="#DBE4EB"/>
+<rect x="664.2" y="519.7" width="102.49999999999999" height="2.6" fill="#246298"/>
+<rect x="663.2" y="517" width="2" height="8" fill="#246298"/>
+<rect x="765.7" y="517" width="2" height="8" fill="#246298"/>
+<circle cx="717.5" cy="521" r="5" fill="#246298"/>
+<text x="1016" y="526" font-size="14" font-weight="700" fill="#246298" text-anchor="end">−15 [−28, −3]</text>
+<rect x="725.7" y="552.7" width="77.89999999999999" height="2.6" fill="#246298"/>
+<rect x="724.7" y="550" width="2" height="8" fill="#246298"/>
+<rect x="802.6" y="550" width="2" height="8" fill="#246298"/>
+<circle cx="766.7" cy="554" r="5" fill="#246298"/>
+<text x="1016" y="559" font-size="14" font-weight="700" fill="#246298" text-anchor="end">−3 [−13, 6]</text>
+<rect x="733.9" y="585.7" width="90.19999999999999" height="2.6" fill="#246298"/>
+<rect x="732.9" y="583" width="2" height="8" fill="#246298"/>
+<rect x="823.1" y="583" width="2" height="8" fill="#246298"/>
+<circle cx="779.0" cy="587" r="5" fill="#246298"/>
+<text x="1016" y="592" font-size="14" font-weight="700" fill="#246298" text-anchor="end">+0 [−11, 11]</text>
+<rect x="746.2" y="618.7" width="73.8" height="2.6" fill="#246298"/>
+<rect x="745.2" y="616" width="2" height="8" fill="#246298"/>
+<rect x="819.0" y="616" width="2" height="8" fill="#246298"/>
+<circle cx="783.1" cy="620" r="5" fill="#246298"/>
+<text x="1016" y="625" font-size="14" font-weight="700" fill="#246298" text-anchor="end">+1 [−8, 10]</text>
+<rect x="15" y="644" width="1010" height="1" fill="#DBE4EB"/>
+<text x="18" y="668" font-size="15" font-weight="400" fill="#516777" text-anchor="start">Bars show paired 95% bootstrap intervals in designs. The first two tests permit cyclic offsets and panel renaming.</text>
+<text x="18" y="691" font-size="15" font-weight="400" fill="#516777" text-anchor="start">Each structural test requires one assignment to satisfy every stitch. The last block uses the original geometric assignment.</text>
+</g></svg>
