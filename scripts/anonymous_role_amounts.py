@@ -12,8 +12,9 @@ from check_plan_evidence import render
 from compare_vertex_transfer import inputs
 from draw_port_stream import checked
 from exchange_free_role_amounts import ARMS, MEASURES, TOOLS, evaluate
-from fit_contour_amounts import Pool, protocol
-from fit_stitch_address_table import addresses
+from fit_contour_amounts import TRAIN as BANK_PAIR
+from fit_contour_amounts import Pool
+from fit_stitch_address_table import addresses, config
 from grade_joint_commands import ALL, interval
 from grade_typed_links import SUPPORT
 from marginal_draw import seal
@@ -24,6 +25,7 @@ from score_coupled_images import cohort
 from seam_fragments import signature
 from stitch_topology import structure
 from trace_command_transfer import LABELS
+from visual_gather_votes import PAIRING
 
 from sewable.gen.stitch_program import compact
 from sewable.gen.train import target_of
@@ -78,12 +80,17 @@ def keys(obj, ops):
 
 
 def fit(paired, store):
-    cfg = protocol(paired)
+    cfg = read(store / "fit/protocol.json")
+    # The two frozen manifests differ. Require identical training file, readers and engine.
+    source = config(paired)
     path = store / "fit/all"
     meta = read(path / "done.json")
     if (
         digest(path / "done.json") != TRAIN
-        or read(store / "fit/protocol.json") != cfg
+        or source["paired"] != PAIRING
+        or cfg["source"] != {**source, "paired": BANK_PAIR}
+        or cfg["code"] != digest(Path(__file__).with_name("fit_contour_amounts.py"))
+        or cfg["helpers"] != signature(cfg["helpers"])
         or meta["source"] != digest(store / "fit/protocol.json")
         or digest(path / "bank.json") != meta["hash"]
     ):
