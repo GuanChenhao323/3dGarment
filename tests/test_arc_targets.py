@@ -55,3 +55,15 @@ def test_scale_and_label_blinding():
     assert predict(a, ops, im, grid, net) == predict(b, alt, im, grid, net)
     x, y = lengths(0, 2.0)
     np.testing.assert_allclose([x * y, x / y], [10000.0, 2])
+
+
+def test_preference_and_cancellation():
+    from select_arc_targets import choose
+
+    menu = [1.19, 1.2, 1.3]
+    arcs = np.array([[120.0, 100.0]])
+    assert choose(menu, arcs) == 1.19
+    assert choose(menu, arcs, True) == 1.2
+    arcs = np.array([[130.0, 100.0], [110.0, 100.0]])
+    assert choose(menu, arcs.sum(0, keepdims=True)) == 1.19
+    assert choose(menu, arcs) == 1.2
