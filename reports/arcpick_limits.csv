@@ -1,0 +1,9 @@
+subset,method,eligible_gather,first,selected,possible
+all,interval,65,19,17,28
+all,point,65,19,19,26
+all,dark,65,19,17,28
+all,shift,65,18,17,22
+nonmodal,interval,48,2,0,11
+nonmodal,point,48,2,2,9
+nonmodal,dark,48,2,0,11
+nonmodal,shift,48,2,0,5
