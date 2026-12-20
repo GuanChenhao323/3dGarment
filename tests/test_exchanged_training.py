@@ -1,0 +1,32 @@
+import numpy as np
+import pytest
+from propose_bundle_graphs import Search
+
+from experiments.structure.exchanged_training import exchange, indicators, ridge
+
+
+def test_balanced_exchanges():
+    # Two independent triangular pairs can change their number of occupied edges.
+    keys = [(k,) for k in "abcd"] + [("a", "b"), ("c", "d")]
+    vocab = [[(), (1, 0, 0), (1, 1, 0)] for _ in range(4)] + [
+        [(), ((0, 0, 0),), ((0, 0, 0), (1, 1, 1))] for _ in range(2)
+    ]
+    dec = Search(keys, vocab)
+    y = dec.offsets[:-1] + np.array([[1] * 6, [2] * 6])
+    u, v, swaps = exchange(dec, y, 2 * y, np.arange(36) // 2)
+    assert len(swaps) == 1
+    assert np.array_equal(v, 2 * u)
+    assert np.array_equal(u.sum(0), y.sum(0))
+    assert np.all((y != u).sum(1) == 3)
+    assert not set(map(tuple, dec.codes[u])) & set(map(tuple, dec.codes[y]))
+
+
+def test_centered_displacement():
+    ids = np.array([[0, 3], [1, 2], [0, 2], [1, 3]])
+    a = indicators(ids, 4)
+    x = np.array([[1.0, -1.0], [-1.0, 1.0], [0.0, 0.0], [0.0, 0.0]])
+    w = ridge(ids, x, 4)
+    assert np.allclose(w, ridge(ids, x + 2, 4))
+    assert np.allclose((a[1] - a[0]) @ w, (a[1] - a[2] + a[2] - a[0]) @ w)
+    with pytest.raises(ValueError):
+        indicators(np.array([[0, 0]]), 2)
