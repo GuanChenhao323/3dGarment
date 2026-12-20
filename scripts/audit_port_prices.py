@@ -3,6 +3,7 @@
 import argparse
 import json
 from base64 import b64decode
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,8 @@ from report_assignment_prior import save
 from score_coupled_images import cohort
 from seam_fragments import signature
 from train_port_prices import ORIGINAL, SPEC, Decoder
+
+from sewable.gen.stitch_program import targets
 
 
 def joins(options):
@@ -191,7 +194,9 @@ def run(root, paired, refs, first, published):
             r = checked(grade, g, i)
             if r["input"]["port_price_draw"] != d[f"case_{i:03d}.json"]:
                 raise ValueError("Different prediction")
-            target = encode(json.loads(truth[i - 1]["geometry_text"]))
+            target = encode(
+                json.loads(targets(truth[i - 1], excluded=Counter())["geometry"])
+            )
             audit = {
                 k: analyze(
                     dec,
