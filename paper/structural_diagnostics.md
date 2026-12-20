@@ -1,6 +1,6 @@
 # From the proposed sewing graph to verified instructions
 
-Supplement to [§5.6](manuscript.md#56-execution-on-each-predicted-graph). These tests reuse the same 500 development inputs. They address three possible causes of failure. A proposal can omit the correct sewing structure, the reader can assign unsuitable instructions, and the geometry can fail to realize the chosen instructions. When we use the reference to search among possible answers we label that result as a diagnostic. A feasible program still has to survive the geometric checks.
+Supplement to [§S6](additional_experiments.md#s6-execution-on-each-predicted-graph). These tests reuse the same 500 development inputs. They address three possible causes of failure. A proposal can omit the correct sewing structure, the reader can assign unsuitable instructions, and the geometry can fail to realize the chosen instructions. When we use the reference to search among possible answers we label that result as a diagnostic. A feasible program still has to survive the geometric checks.
 
 ## What can a new correspondence rescue?
 
