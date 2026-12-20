@@ -76,3 +76,5 @@ nice -n19 "$py" -B scripts/check_dual_recovery.py "$star"
 ```
 
 Here `twice` runs the 16-image pilot with `--first` and then the full command without that flag. To verify existing archives, replace each invocation of `twice` with `nice -n19 "$py" -B` and append `--published`. The four full receipts start with 6c800218, af878188, 38bb3c42 and de4fea56. In the dual tables, fixed and harmed count seams against the initial reference assignment. Their changes are per image. The two rightmost columns of the changes table always track the image baseline against mode, even for comparisons to another baseline.
+
+The [connected fragment follow-up](fragment-cover-results.md) measures which novel sewing programs can be assembled from the training sources and tests fixed-budget source selection.
