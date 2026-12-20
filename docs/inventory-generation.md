@@ -1,0 +1,17 @@
+# Generate balanced changes using predicted counts of anonymous panel types
+
+The [panel inventory screen](panel-inventory.md) found that 40 of 42 novel graphs can be supplied locally by two training designs. No planner failed an ordered graph with the correct local inventory on these 42. Predict an inventory from the image and use it to choose coordinated changes to the drawing. This is a development experiment on discrete plans. The vocabulary that proposes edits still uses named panel slots. We remove the names in the new score only.
+
+## Blind selection
+
+Freeze the original Typed model (1212), the 64 retrieved training neighbors, the projected features and the 10,000 training programs. For every image include the original and every legal graph-changing [single balanced component](port-components-results.md) from those neighbors. Also form all pairs among the eight lowest extra summed structural costs, breaking ties by sorted edit. Only combine changes with disjoint decision groups. Check the global constraints again, remove identical edits and compile the proposals. Attach the original model's own predicted commands. Every selector uses this menu. Preserve the base on score ties, then the lower Typed cost and finally enumeration order.
+
+Encode an inventory by one indicator for every (panel type, copy index) up to its count, divided by the square root of panel count. Compare inventories by inner product, equal to multiset intersection size divided by the geometric mean of sizes. Unseen types and excess copies add to the normalization even though they have no training feature. Fit a free-intercept linear regression with unit ridge penalty from the frozen normalized image descriptors to these vectors. Use no development labels. Inference scores a feasible program by its inner product with the regressed vector.
+
+The primary score averages anonymous sewn structural and donor-labeled scores equally. Structure uses only the former. Named keeps literal panel and neighbor names at both levels. Shift uses the primary regressor with validation descriptors rotated by 250 places while keeping the original menu and its inferred commands. Prior uses the mean training output vector. Original uses the unchanged base. Retain the original subblock batching and verify reproduced plans against the existing single proposals. Train only on the original 10,000. First seal the first eight development outputs, then all 500. Save every menu and scores before grading.
+
+## Decision
+
+Compare complete panel and stitch counts, anonymous multigraph, ordered and full boundary matches, complete types, donors and 3 mm programs. Include the same 42 novel graphs and 111 unseen contours. Use the sewn criterion for commands. Report paired gains and losses on the same images with 10,000 percentile resamples, seed 1212. Count the designs with some viable proposal at each stage and retain all predictions including failures. This is a reference-assisted ceiling, separate from the autonomous selections.
+
+To carry a new policy to drawing, require at least two additional sewn orders on 42 relative to Original, no fewer ordered programs on 500, at least as many signed contours on 500, and strictly more sewn orders than Prior and Shift on 500. If only Structure or Named passes these same gates report it as a secondary result and replicate before adoption. If no model passes, check the overlap of structure and command opportunities within these same proposals before investing in more search. No changes to the reserved comparison.
