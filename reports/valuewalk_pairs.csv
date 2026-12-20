@@ -1,0 +1,17 @@
+support,n,method,control,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm
+all,1600,forward,named,4,4,657,0,-3009,2967
+all,1600,reverse,gap,5,6,657,-625,-4302,3072
+all,1600,ease,named,2,1,657,625,0,2089
+all,1600,gather,named,2,3,657,-625,-3489,2003
+unseen,282,forward,named,0,1,262,-3546,-10870,0
+unseen,282,reverse,gap,0,0,262,0,0,0
+unseen,282,ease,named,0,0,262,0,0,0
+unseen,282,gather,named,0,1,262,-3546,-10870,0
+agree,688,forward,named,4,3,197,1453,-4910,8237
+agree,688,reverse,gap,3,4,197,-1453,-8237,4910
+agree,688,ease,named,2,1,197,1453,0,4854
+agree,688,gather,named,2,2,197,0,-5882,6098
+disagree,912,forward,named,0,1,507,-1096,-3745,0
+disagree,912,reverse,gap,2,2,507,0,-4510,4425
+disagree,912,ease,named,0,0,507,0,0,0
+disagree,912,gather,named,0,1,507,-1096,-3745,0

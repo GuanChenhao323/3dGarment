@@ -56,3 +56,20 @@ On a completed run, use the environment above with the commands below to rebuild
 "${cmd[@]}" predict --published
 "${cmd[@]}" grade --published
 ```
+
+## What changed when only numerical values moved?
+
+[Fixed-role protocol](traversal-values.md) · [Exchange](../experiments/structure/cross_values.py) · [Counts](../reports/valuewalk_counts.csv) · [Paired changes](../reports/valuewalk_pairs.csv) · [Exclusive successes](../reports/valuewalk_split.csv) · [Decision](../reports/valuewalk_gate.csv)
+
+The two readers agreed on every role on 688 patterns. On those, Named and Gap recovered 297 and 298 full programs. On the 912 with at least one differing role the counts were 46 and 59. Of 63 full successes found only by Gap, four had complete role agreement. Of 49 found only by Named, three had complete agreement. The other 105 exclusive successes necessarily involved an incorrect role in the losing reader. This does not rule out simultaneous numerical errors.
+
+Keeping the Named roles, we replaced the requested amount wherever Gap proposed the same operation and donor. This changed 7,431 requests on 978 designs. The identical 343 total masked four gains and four losses, a paired difference of 0.00 percentage points (95% order-group interval −0.30 to +0.30). All four gains and three of the losses were on designs with complete role agreement. One further loss occurred on an unfamiliar order with disagreement elsewhere. Reversing the exchange gave 356 against Gap's 357, five gains and six losses. Under Named, replacing ease alone gained two and lost one. Replacing gather alone gained two and lost three. No separate replication is warranted under the stated criterion.
+
+Using the environment above, run the two pilot phases before the full phases. To replay an existing study run only the two commands in the last loop. The original roles are checked by address. The independent scoring script recomputes both original decisions' results and the four hybrids.
+
+```bash
+swap=("${cpu[@]}" experiments/structure/cross_values.py "$paired" "$star")
+for stage in predict grade; do "${swap[@]}" "$stage" --first; done
+for stage in predict grade; do "${swap[@]}" "$stage"; done
+for stage in predict grade; do "${swap[@]}" "$stage" --published; done
+```
