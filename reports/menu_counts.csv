@@ -1,0 +1,10 @@
+support,mode,n,ordered,zero,one,two,more,min_total
+all,vote,500,350,183,24,28,115,899
+all,first,500,350,343,0,1,6,37
+all,any,500,350,348,1,0,1,4
+unseen,vote,111,39,7,1,7,24,209
+unseen,first,111,39,37,0,1,1,8
+unseen,any,111,39,38,1,0,0,1
+novel,vote,42,8,0,0,0,8,88
+novel,first,42,8,7,0,0,1,6
+novel,any,42,8,8,0,0,0,0
