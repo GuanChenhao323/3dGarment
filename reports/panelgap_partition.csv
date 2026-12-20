@@ -1,0 +1,5 @@
+support,arm,n,all_blocked,chosen_blocked,remaining,attained,attained_clean,ruled_out_seams,start_both,start_own_only,start_ref_only,start_neither,extended_both,extended_own_only,extended_ref_only,extended_neither
+novel,declared,42,19,6,15,2,2,204,2,0,0,40,2,0,0,40
+novel,predicted,42,5,0,5,32,16,36,1,33,0,8,1,31,0,10
+familiar,declared,42,16,8,12,6,5,206,3,0,0,39,6,0,0,36
+familiar,predicted,42,7,4,1,30,17,50,2,29,0,11,2,28,0,12

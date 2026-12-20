@@ -254,4 +254,22 @@ On the [8B Geometry drawings](../docs/sewn-address-drawings-results.md), joint s
 
 On [Joint Free](../docs/sewn-address-joint-results.md), 11 structural gains yielded seven gains under the initial geometric map and three additional joint successes. All three already passed geometry verification with the original commands. Across all 500 designs verification fell from 78 to 77. A [whole-drawing fallback](../docs/sewn-address-backoff-results.md) allowed the change only when each modified command had an exact training key including both sewn degrees. It reduced the damaged seam count on Geometry to 67 but left an extra cutting failure and one fewer T2 pass relative to the original reader. None of the three streams passed its replacement criteria.
 
+## S11. Can independently plausible panels work together?
+
+We supplied the exact sewing plan to the [same drawing model](../docs/exact-witness-results.md) on the 42 unfamiliar panel multigraphs and 42 approximately count-matched familiar designs. This removes the need to infer connections. It lets us ask whether the model can draw panels that are recognizable individually and compatible at their joins. These experiments do not measure generation from an image alone.
+
+**Retrieving intact outlines.** All 828 panel slots in the novel group had at least one training outline with the same cyclic mask of sewn edges. [Replacing each panel](../docs/panel-library-results.md) with the closest such outline by centered vertex distance reduced the number of designs failing the cutting check from 23 to 14. Complete geometric correspondence fell from five to four. The number of seams violating their declarations rose from 557 to 1,400 out of 2,194. Allowing the query to see the target outline improved complete correspondence to 14. Restricting that privileged query to the 32 nearest candidates to each predicted panel reduced it to six.
+
+**Checking whether compatible choices exist.** For seam e joining panels i and j, let C_e(a,b) denote its directed residual in mm when i takes outline a and j takes outline b. A self-join uses a single candidate. We [minimized the largest residual](../docs/panel-library-compatibility-results.md) by testing a sequence of thresholds. Each threshold restricts which candidate pairs may be selected together. Intersect the restrictions of parallel seams, remove choices without a viable partner and branch on remaining alternatives. This gives an exact answer for the fixed candidate set and the supplied addresses.
+
+| Choices allowed on 42 novel plans | Every seam possible separately | Every panel pair possible separately | All panel choices consistent |
+|---|---:|---:|---:|
+| 32 nearest, independent declarations | 4 | 3 | 0 |
+| Also allow each original outline | 10 | 9 | 1 |
+| Same extended choices, predicted requests | 38 | 38 | 24 |
+
+The middle row rules out an explanation based solely on poor ranking. On 32 designs at least one seam had no candidate pair within tolerance even in isolation. On another nine designs the choices needed by different seams conflicted. The third row illustrates how often a model could satisfy its own requests while missing the target. The comparison ignores cutting checks and rematching. On familiar designs the corresponding whole-design counts with original outlines allowed were three and 27.
+
+**Allowing continuous motion.** With the original [10 mm local solver](../docs/panel-library-motion-results.md) on the starting drawing, 34 of the 42 novel designs satisfied every predicted request. Only one of those 34 satisfied every independent declaration. Using the independent declarations directly in the solver gave two passes. Even allowing adjacent edges to move their common vertex inconsistently excluded 38 of 42 on that starting drawing. With training panels available before the 10 mm adjustment, this optimistic test excluded 19. A fixed selection minimizing the worst initial error still produced only two passes after solving. These tests use the supplied seam addresses throughout. They isolate a limitation of late correction under the specified controls and budget.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

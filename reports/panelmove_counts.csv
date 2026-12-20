@@ -1,0 +1,9 @@
+support,arm,bank,n,local,block,possible,missed,initial,solved,before,after,repair,harm,independent,independent_bad,cut,initial_cut,best_of_two,median_peak_um,median_declared_um,max_motion_um
+novel,declared,start,42,4,4,4,251,1,2,557,469,88,0,2,469,22,23,2,76279,76279,10000
+novel,declared,extended,42,27,27,23,37,1,2,1236,906,330,0,2,906,22,19,2,17862,17862,10000
+novel,predicted,start,42,36,36,36,39,24,34,89,53,36,0,1,545,23,23,34,2216,94534,10000
+novel,predicted,extended,42,41,41,37,1,24,32,243,151,92,0,1,614,21,21,34,2196,94534,10000
+familiar,declared,start,42,6,6,6,256,2,3,540,452,88,0,3,452,22,19,3,56395,56395,10000
+familiar,declared,extended,42,31,31,26,34,3,6,995,742,253,0,6,742,18,14,7,13237,13237,10000
+familiar,predicted,start,42,33,33,33,51,27,31,98,75,23,0,2,535,19,19,31,1736,85368,10000
+familiar,predicted,extended,42,38,38,35,6,27,30,313,150,163,0,2,594,20,18,31,1713,85368,10000
