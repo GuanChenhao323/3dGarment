@@ -125,13 +125,60 @@ def edge_cost(states, links):
     return cost
 
 
+def prune(dims, tables):
+    # Aggregate parallel seams. Split off exact unary terms before pruning.
+    unary = [np.zeros(n) for n in dims]
+    pairs = {}
+    for scope, x in tables:
+        if len(scope) == 1:
+            unary[scope[0]] += x
+        else:
+            pairs[scope] = pairs.get(scope, 0) + x
+    keep = [np.arange(n) for n in dims]
+    while True:
+        for (i, j), x in list(pairs.items()):
+            if np.max(np.abs((x - x[:, 0:1]) - (x[0:1, :] - x[0, 0]))) < 1e-12:
+                unary[i] += x[:, 0]
+                unary[j] += x[0, :] - x[0, 0]
+                del pairs[i, j]
+        changed = False
+        for i, u in enumerate(unary):
+            if len(u) <= 1:
+                continue
+            incident = [
+                x if i == a else x.T for (a, b), x in pairs.items() if i in (a, b)
+            ]
+            if not incident:
+                keep_i = np.array([int(u.argmax())])
+            else:
+                # Compare against a fixed competitor over every possible neighboring state.
+                ref = int((u + sum(m.max(1) for m in incident)).argmax())
+                diff = u - u[ref] + sum((m - m[ref]).max(1) for m in incident)
+                keep_i = np.flatnonzero(diff >= -1e-10)
+            if len(keep_i) == len(u):
+                continue
+            keep[i] = keep[i][keep_i]
+            unary[i] = u[keep_i]
+            for (a, b), x in pairs.items():
+                if i == a:
+                    pairs[a, b] = x[keep_i, :]
+                if i == b:
+                    pairs[a, b] = x[:, keep_i]
+            changed = True
+        if not changed:
+            break
+    reduced = [((i,), x) for i, x in enumerate(unary)] + list(pairs.items())
+    ids, best, peak = eliminate(list(map(len, keep)), reduced)
+    return [int(x[k]) for x, k in zip(keep, ids, strict=True)], best, peak
+
+
 def project(states, factors, z):
     dims = list(map(len, states))
     tables = [
         (scope, (row - cost).max(-1))
         for (scope, cost), row in zip(factors, z, strict=True)
     ]
-    chosen, best, peak = eliminate(dims, tables)
+    chosen, best, peak = prune(dims, tables)
     costs = np.array([c[tuple(chosen[i] for i in scope)] for scope, c in factors])
     labels = (z - costs).argmax(1)
     value = float((z - costs).max(1).sum())
