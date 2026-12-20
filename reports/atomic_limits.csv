@@ -1,0 +1,13 @@
+support,level,n,old,single,added,lost,selected,selected_added,missed_available
+all,structure,500,495,496,1,0,83,0,413
+all,kind,500,488,489,1,0,70,0,419
+all,side,500,486,487,1,0,70,0,417
+all,full,500,171,171,2,2,53,1,118
+unseen,structure,111,106,107,1,0,2,0,105
+unseen,kind,111,100,101,1,0,1,0,100
+unseen,side,111,100,101,1,0,1,0,100
+unseen,full,111,15,16,1,0,0,0,16
+novel,structure,42,40,40,0,0,1,0,39
+novel,kind,42,36,36,0,0,0,0,36
+novel,side,42,36,36,0,0,0,0,36
+novel,full,42,3,3,0,0,0,0,3

@@ -1,0 +1,13 @@
+support,group,n,can_size,can_atoms,can_old_masks,can_old_groups,can_free,can_masks,can_bundles,hit_both,hit_incidence,hit_oriented,hit_exact,hit_kind,hit_direction,hit_full,named_exact,new
+all,all,500,500,496,499,495,496,496,495,224,197,170,103,125,120,81,83,272
+all,added,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0
+all,supported,495,495,495,495,495,495,495,495,223,196,170,103,125,120,81,83,269
+all,missing,4,4,0,3,0,0,0,0,1,1,0,0,0,0,0,0,3
+unseen,all,111,111,107,110,106,107,107,106,24,13,8,3,3,3,1,2,75
+unseen,added,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0
+unseen,supported,106,106,106,106,106,106,106,106,23,12,8,3,3,3,1,2,72
+unseen,missing,4,4,0,3,0,0,0,0,1,1,0,0,0,0,0,0,3
+novel,all,42,42,40,41,40,40,40,40,7,2,2,2,0,0,0,1,28
+novel,added,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,supported,40,40,40,40,40,40,40,40,7,2,2,2,0,0,0,1,27
+novel,missing,2,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1

@@ -356,4 +356,14 @@ On 500 images Coupled recovered 321 graphs compared with 315 under Separate (+1.
 
 A [reference-assisted diagnostic](../docs/contract-rank.md) kept each endpoint's probabilities but swapped the winner with the correct role wherever it was wrong. Of 81 new complete sets of directed operations, 72 were on already correct graphs. Among unfamiliar graphs, correcting every such ranking recovered seven graphs. Switching to a different incorrect label at those same sites recovered eight. Both changes use the reference. These results motivate separating the question of material allocation from the evidence that an additional panel must be present.
 
+## S23. Releasing local boundary and stitching restrictions
+
+We [generated the state of every possible edge](../docs/atomic-edges-results.md) as absent, free or sewn. Each individual stitch receives a symmetric score from the log probabilities of choosing it at its two endpoints. The solver chooses contiguous panel boundaries and disjoint stitches. Keeping the weights and images fixed, we first required training-observed masks and joint stitch groups, then released the groups, then released both restrictions. The model still uses named panels and the 2,318 individual stitch alternatives from training.
+
+![Effect of releasing local restrictions](atomic_edges.svg)
+
+The number of matching panel graphs fell from 307 to 244 to 197 on 500 designs. Removing both restrictions gained three graphs and lost 113 (−22.0 percentage points, 95% contour-group interval −26.63 to −17.23). Of the 113 losses, 103 retained the correct panel roster under both policies. In 89 of those designs the number of seams became incorrect. Only ten of the 89 recovered a signed sewing order under synchronized seam contraction. Even among those ten, eight contained at least one reference run with a change of instruction, donor panel or amount.
+
+At fixed names and edge positions, the expanded vocabulary could express 496 target structures compared with 495 before relaxation. Its 272 proposals containing locally new combinations yielded no complete contour matches. The individual-stitch model with true operation supervision recovered 81 full numerical programs versus 70 with marginal training and 52 with shuffled operations. All three recovered zero on the 42 unfamiliar panel graphs. These tests concern discrete generation. They provide no independent evidence of a geometric improvement.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

@@ -1,0 +1,7 @@
+support,method,n,novel,state,state_pair,conflict,companion,both,blocked,blocked_correct
+all,masks,500,193,0,0,185,96,95,186,38
+all,free,500,272,1,113,194,126,112,266,42
+unseen,masks,111,64,0,0,63,42,42,63,3
+unseen,free,111,75,1,25,61,49,47,73,4
+novel,masks,42,25,0,0,24,17,17,24,0
+novel,free,42,28,0,10,22,17,17,26,0

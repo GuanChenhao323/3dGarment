@@ -1,0 +1,4 @@
+group,n,parallel_only,neighbor,loop,short,order,contour,mixed,mixed_order
+all,89,58,27,9,63,10,0,50,8
+parallel,58,58,0,0,42,10,0,36,8
+other,31,0,27,9,21,0,0,14,0

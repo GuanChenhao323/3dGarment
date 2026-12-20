@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="431" viewBox="0 0 1030 431" role="img" aria-labelledby="title desc">
+<title id="title">Effect of generating individual stitches and edges</title>
+<desc id="desc">Three feasible sets share the same image predictions. All bars show counts of matching designs relative to their group size. The bottom rows show incorrect panel totals for novel graphs.</desc>
+<rect width="1030" height="431" fill="white"/>
+<text x="20" y="34" font-family="Arial, sans-serif" font-size="24" fill="#153045" font-weight="700">One model, three sets of possible sewing plans</text>
+<text x="20" y="61" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="400">Counts show complete matches per design. Every method receives the same image and uses the same weights.</text>
+<text x="252" y="99" font-family="Arial, sans-serif" font-size="17" fill="#153045" font-weight="700">All 500 images</text>
+<text x="632" y="99" font-family="Arial, sans-serif" font-size="17" fill="#153045" font-weight="700">42 images with unfamiliar graphs</text>
+<path d="M252 108H608 M632 108H988" stroke="#bccbd0" fill="none"/>
+<text x="20" y="133" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="700">Training restrictions</text>
+<text x="252" y="133" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Graph</text>
+<text x="442" y="133" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Full program</text>
+<text x="632" y="133" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Graph</text>
+<text x="822" y="133" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Signed order</text>
+<text x="20" y="162" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Masks and bundles</text>
+<rect x="252" y="148" width="130.00" height="16" fill="#e6edef"/>
+<rect x="252" y="148" width="79.82" height="16" fill="#516777"/>
+<text x="390" y="162" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">307</text>
+<rect x="442" y="148" width="130.00" height="16" fill="#e6edef"/>
+<rect x="442" y="148" width="28.34" height="16" fill="#516777"/>
+<text x="580" y="162" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">109</text>
+<rect x="632" y="148" width="130.00" height="16" fill="#e6edef"/>
+<rect x="632" y="148" width="15.48" height="16" fill="#516777"/>
+<text x="770" y="162" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">5</text>
+<rect x="822" y="148" width="130.00" height="16" fill="#e6edef"/>
+<rect x="822" y="148" width="15.48" height="16" fill="#516777"/>
+<text x="960" y="162" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">5</text>
+<text x="20" y="196" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Masks only</text>
+<rect x="252" y="182" width="130.00" height="16" fill="#e6edef"/>
+<rect x="252" y="182" width="63.44" height="16" fill="#246298"/>
+<text x="390" y="196" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">244</text>
+<rect x="442" y="182" width="130.00" height="16" fill="#e6edef"/>
+<rect x="442" y="182" width="25.48" height="16" fill="#246298"/>
+<text x="580" y="196" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">98</text>
+<rect x="632" y="182" width="130.00" height="16" fill="#e6edef"/>
+<rect x="632" y="182" width="6.19" height="16" fill="#246298"/>
+<text x="770" y="196" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">2</text>
+<rect x="822" y="182" width="130.00" height="16" fill="#e6edef"/>
+<rect x="822" y="182" width="6.19" height="16" fill="#246298"/>
+<text x="960" y="196" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">2</text>
+<text x="20" y="230" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Individual edges</text>
+<rect x="252" y="216" width="130.00" height="16" fill="#e6edef"/>
+<rect x="252" y="216" width="51.22" height="16" fill="#007B72"/>
+<text x="390" y="230" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">197</text>
+<rect x="442" y="216" width="130.00" height="16" fill="#e6edef"/>
+<rect x="442" y="216" width="21.06" height="16" fill="#007B72"/>
+<text x="580" y="230" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">81</text>
+<rect x="632" y="216" width="130.00" height="16" fill="#e6edef"/>
+<rect x="632" y="216" width="6.19" height="16" fill="#007B72"/>
+<text x="770" y="230" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">2</text>
+<rect x="822" y="216" width="130.00" height="16" fill="#e6edef"/>
+<rect x="822" y="216" width="6.19" height="16" fill="#007B72"/>
+<text x="960" y="230" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">2</text>
+<text x="20" y="275" font-family="Arial, sans-serif" font-size="18" fill="#153045" font-weight="700">Count errors on the 42 unfamiliar graphs</text>
+<text x="252" y="304" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="700">Too few panels</text>
+<text x="442" y="304" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="700">Too many panels</text>
+<text x="632" y="304" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="700">Too few seams</text>
+<text x="822" y="304" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="700">Too many seams</text>
+<text x="20" y="333" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Masks and bundles</text>
+<rect x="252" y="319" width="130.00" height="16" fill="#e6edef"/>
+<rect x="252" y="319" width="43.33" height="16" fill="#246298"/>
+<text x="390" y="333" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">14</text>
+<rect x="442" y="319" width="130.00" height="16" fill="#e6edef"/>
+<rect x="442" y="319" width="24.76" height="16" fill="#AE411D"/>
+<text x="580" y="333" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">8</text>
+<rect x="632" y="319" width="130.00" height="16" fill="#e6edef"/>
+<rect x="632" y="319" width="61.90" height="16" fill="#246298"/>
+<text x="770" y="333" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">20</text>
+<rect x="822" y="319" width="130.00" height="16" fill="#e6edef"/>
+<rect x="822" y="319" width="40.24" height="16" fill="#AE411D"/>
+<text x="960" y="333" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">13</text>
+<text x="20" y="367" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Masks only</text>
+<rect x="252" y="353" width="130.00" height="16" fill="#e6edef"/>
+<rect x="252" y="353" width="46.43" height="16" fill="#246298"/>
+<text x="390" y="367" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">15</text>
+<rect x="442" y="353" width="130.00" height="16" fill="#e6edef"/>
+<rect x="442" y="353" width="18.57" height="16" fill="#AE411D"/>
+<text x="580" y="367" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">6</text>
+<rect x="632" y="353" width="130.00" height="16" fill="#e6edef"/>
+<rect x="632" y="353" width="74.29" height="16" fill="#246298"/>
+<text x="770" y="367" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">24</text>
+<rect x="822" y="353" width="130.00" height="16" fill="#e6edef"/>
+<rect x="822" y="353" width="30.95" height="16" fill="#AE411D"/>
+<text x="960" y="367" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">10</text>
+<text x="20" y="401" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Individual edges</text>
+<rect x="252" y="387" width="130.00" height="16" fill="#e6edef"/>
+<rect x="252" y="387" width="43.33" height="16" fill="#246298"/>
+<text x="390" y="401" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">14</text>
+<rect x="442" y="387" width="130.00" height="16" fill="#e6edef"/>
+<rect x="442" y="387" width="24.76" height="16" fill="#AE411D"/>
+<text x="580" y="401" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">8</text>
+<rect x="632" y="387" width="130.00" height="16" fill="#e6edef"/>
+<rect x="632" y="387" width="65.00" height="16" fill="#246298"/>
+<text x="770" y="401" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">21</text>
+<rect x="822" y="387" width="130.00" height="16" fill="#e6edef"/>
+<rect x="822" y="387" width="43.33" height="16" fill="#AE411D"/>
+<text x="960" y="401" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">14</text>
+</svg>
