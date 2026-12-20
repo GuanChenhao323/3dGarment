@@ -358,6 +358,14 @@ We tracked the [highest opening](../docs/assembly-support-results.md) in each so
 
 Emitted had lower final 95th percentile absolute edge strain than Procedure on all seven designs. This was an exploratory observation among several diagnostics. At frame 40, before any complete fall, six favored Emitted. The sign varied during sewing, with three favoring Emitted at frame 20. Independent triangulations, incomplete drapes and selection on 2D disagreement prevent an inference of physical improvement.
 
+**When does cloth first cross itself?** Six of the seven source patterns started clear and developed nonlocal triangle intersections before gravity. In a [controlled replay](../docs/assembly-forces-results.md), we retained the original virtual seam exclusions and varied the sewing projection and the body collider independently. All six crossed during sewing even without the body, despite a median mean seam gap of only 1.01 mm at frame 39. All six stayed clear without sewing, leaving a median gap of 231.37 mm.
+
+![Onset of nonlocal cloth intersections and four controlled simulations](assembly_forces.svg)
+
+*Left, first observation in the archived trajectories. Right, every frame was checked on each initially clear source pattern. Frame counts and gaps are medians across six designs. The seventh source already intersected at placement.*
+
+With both sewing and body contact active, clearing velocity at every substep reduced the number of intersecting designs from six to one. The median mean gap rose from 23.14 to 125.14 mm. None reached half its starting gap. We could not establish a reduction in intersections at comparable closure. A small spatial gap and an intersection-free trajectory each fail separately as evidence of a successfully assembled garment.
+
 ### 5.10 Which decisions remain after generating four proposals?
 
 We [integrated the probability of a join meeting its receiver tolerance](../docs/seam-probability-results.md) over log length errors estimated on the training set. On the same four Joint proposals per development image, this changed 26 choices. Correct panel graphs increased from 316 to 322 out of 500 (nine gains and three losses). With the original training vote supplying each join's instruction, complete ordered programs rose from 100 to 102. An equal-length selector recovered the same 102 programs. Even a reference-assisted choice among these proposals could recover only 106 with the votes fixed.

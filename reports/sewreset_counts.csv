@@ -1,0 +1,5 @@
+clear,method,n,original_hit,reset_hit,frames_base,frames_reset,gap_base,gap_reset,closed,closed_half,closed_clear
+1,both,6,6,1,31.0,0.0,23.1435,125.1445,0,0,0
+1,sew,6,6,0,34.0,0.0,1.0095,122.637,0,0,0
+0,both,1,1,0,37,0,17.203,109.531,0,0,0
+0,sew,1,1,0,37,0,1.501,109.531,0,0,0
