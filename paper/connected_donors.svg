@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 366" width="1000" height="366" role="img" aria-labelledby="title">
+<title id="title">First discrepancy of 8B drafts and coverage of lists from connected panel groups</title>
+<rect width="1000" height="366" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="18" y="29" font-size="20" fill="#153045" font-weight="700">A   Where do the 8B drafts first disagree?</text>
+<text x="18" y="55" font-size="15" fill="#516777" font-weight="400">111 unfamiliar contours  /  one draft per image</text>
+<rect x="18" y="75" width="16" height="12" fill="#246298"/>
+<text x="42" y="87" font-size="15" fill="#153045" font-weight="400">Geometry</text>
+<text x="18" y="130" font-size="15" fill="#153045" font-weight="400">Rejected</text>
+<rect x="135" y="113" width="40" height="11" fill="#246298"/>
+<text x="183" y="123" font-size="13" fill="#246298" font-weight="700">10</text>
+<text x="18" y="173" font-size="15" fill="#153045" font-weight="400">Panel count</text>
+<rect x="135" y="156" width="264" height="11" fill="#246298"/>
+<text x="407" y="166" font-size="13" fill="#246298" font-weight="700">66</text>
+<text x="18" y="216" font-size="15" fill="#153045" font-weight="400">Stitch count</text>
+<rect x="135" y="199" width="116" height="11" fill="#246298"/>
+<text x="259" y="209" font-size="13" fill="#246298" font-weight="700">29</text>
+<text x="18" y="259" font-size="15" fill="#153045" font-weight="400">Graph</text>
+<rect x="135" y="242" width="24" height="11" fill="#246298"/>
+<text x="167" y="252" font-size="13" fill="#246298" font-weight="700">6</text>
+<text x="18" y="302" font-size="15" fill="#153045" font-weight="400">Assignment</text>
+<rect x="135" y="285" width="0" height="11" fill="#246298"/>
+<text x="143" y="295" font-size="13" fill="#246298" font-weight="700">0</text>
+<rect x="156" y="75" width="16" height="12" fill="#007B72"/>
+<text x="180" y="87" font-size="15" fill="#153045" font-weight="400">Program</text>
+<rect x="135" y="128" width="28" height="11" fill="#007B72"/>
+<text x="171" y="138" font-size="13" fill="#007B72" font-weight="700">7</text>
+<rect x="135" y="171" width="264" height="11" fill="#007B72"/>
+<text x="407" y="181" font-size="13" fill="#007B72" font-weight="700">66</text>
+<rect x="135" y="214" width="132" height="11" fill="#007B72"/>
+<text x="275" y="224" font-size="13" fill="#007B72" font-weight="700">33</text>
+<rect x="135" y="257" width="8" height="11" fill="#007B72"/>
+<text x="151" y="267" font-size="13" fill="#007B72" font-weight="700">2</text>
+<rect x="135" y="300" width="12" height="11" fill="#007B72"/>
+<text x="155" y="310" font-size="13" fill="#007B72" font-weight="700">3</text>
+<rect x="473" y="15" width="1" height="330" fill="#D5DFE4"/>
+<text x="495" y="29" font-size="20" fill="#153045" font-weight="700">B   What can two connected groups recover?</text>
+<text x="495" y="55" font-size="15" fill="#516777" font-weight="400">Designs with a hit anywhere in 64 candidates</text>
+<rect x="495" y="75" width="16" height="12" fill="#516777"/>
+<text x="518" y="87" font-size="15" fill="#153045" font-weight="400">Intact</text>
+<text x="495" y="130" font-size="15" fill="#153045" font-weight="400">Graph  /  42</text>
+<rect x="645" y="107" width="0.0" height="10" fill="#516777"/>
+<text x="652.0" y="117" font-size="13" fill="#516777" font-weight="700">0</text>
+<text x="495" y="186" font-size="15" fill="#153045" font-weight="400">Sewn order  /  111</text>
+<rect x="645" y="163" width="75.4054054054054" height="10" fill="#516777"/>
+<text x="727.4054054054054" y="173" font-size="13" fill="#516777" font-weight="700">31</text>
+<text x="495" y="242" font-size="15" fill="#153045" font-weight="400">All roles  /  111</text>
+<rect x="645" y="219" width="26.756756756756758" height="10" fill="#516777"/>
+<text x="678.7567567567568" y="229" font-size="13" fill="#516777" font-weight="700">11</text>
+<text x="495" y="298" font-size="15" fill="#153045" font-weight="400">Full contour  /  111</text>
+<rect x="645" y="275" width="0.0" height="10" fill="#516777"/>
+<text x="652.0" y="285" font-size="13" fill="#516777" font-weight="700">0</text>
+<rect x="636" y="75" width="16" height="12" fill="#246298"/>
+<text x="659" y="87" font-size="15" fill="#153045" font-weight="400">Distance</text>
+<rect x="645" y="121" width="19.285714285714285" height="10" fill="#246298"/>
+<text x="671.2857142857143" y="131" font-size="13" fill="#246298" font-weight="700">3</text>
+<rect x="645" y="177" width="87.56756756756756" height="10" fill="#246298"/>
+<text x="739.5675675675676" y="187" font-size="13" fill="#246298" font-weight="700">36</text>
+<rect x="645" y="233" width="29.18918918918919" height="10" fill="#246298"/>
+<text x="681.1891891891892" y="243" font-size="13" fill="#246298" font-weight="700">12</text>
+<rect x="645" y="289" width="19.45945945945946" height="10" fill="#246298"/>
+<text x="671.4594594594595" y="299" font-size="13" fill="#246298" font-weight="700">8</text>
+<rect x="777" y="75" width="16" height="12" fill="#007B72"/>
+<text x="800" y="87" font-size="15" fill="#153045" font-weight="400">Compatible</text>
+<rect x="645" y="135" width="19.285714285714285" height="10" fill="#007B72"/>
+<text x="671.2857142857143" y="145" font-size="13" fill="#007B72" font-weight="700">3</text>
+<rect x="645" y="191" width="87.56756756756756" height="10" fill="#007B72"/>
+<text x="739.5675675675676" y="201" font-size="13" fill="#007B72" font-weight="700">36</text>
+<rect x="645" y="247" width="29.18918918918919" height="10" fill="#007B72"/>
+<text x="681.1891891891892" y="257" font-size="13" fill="#007B72" font-weight="700">12</text>
+<rect x="645" y="303" width="17.027027027027028" height="10" fill="#007B72"/>
+<text x="669.027027027027" y="313" font-size="13" fill="#007B72" font-weight="700">7</text>
+<text x="18" y="350" font-size="14" fill="#AE411D" font-weight="600">No complete assignment on this subset.</text>
+<text x="495" y="350" font-size="14" fill="#516777" font-weight="400">Reference used for scoring only. No coordinates evaluated.</text>
+</g></svg>
