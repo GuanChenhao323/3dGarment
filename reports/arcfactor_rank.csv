@@ -1,0 +1,9 @@
+witness,method,n,top1,top5,top10
+all,generated,45,0,1,2
+all,size,45,2,2,3
+all,ratio,45,3,6,6
+all,both,45,14,14,15
+any,generated,45,0,1,2
+any,size,45,3,3,4
+any,ratio,45,4,7,8
+any,both,45,21,22,25
