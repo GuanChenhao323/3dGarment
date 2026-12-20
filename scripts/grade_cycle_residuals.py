@@ -191,7 +191,7 @@ def run(val, adr, refs, root, first, published):
 
     def one(i, name):
         p, c, h, t = [
-            checked(root[k[0]], f, i) for k, f in zip(sources, indexes, strict=True)
+            checked(root / k[0], f, i) for k, f in zip(sources, indexes, strict=True)
         ]
         r = truth[i - 1]
         valid = p["options"] is not None
