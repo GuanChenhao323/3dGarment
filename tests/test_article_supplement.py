@@ -78,3 +78,28 @@ def test_supplied_structure_counts_and_cross():
     assert (row["gain"], row["loss"]) == (4, 4)
     assert "618 designs" in MORE and "357 and 343 programs" in MORE
     assert "gained four and lost four" in MORE
+
+
+def test_ease_interpretation_and_pairing():
+    origins = {
+        r["source"]: r["seams"] for r in read("ease_origins") if r["stage"] == "encoded"
+    }
+    assert (origins["all"], origins["explicit"]) == (1089, 1000)
+    rows = {(r["scenario"], r["arm"]): r for r in read("ease_scenarios")}
+    for arm, n in (("program_emitted", 69), ("geometry_procedure", 73)):
+        assert rows["original", arm]["verified"] == 76
+        assert rows["explicit", arm]["verified"] == n
+    (pair,) = [
+        r
+        for r in read("ease_scenario_pairs")
+        if (r["scenario"], r["control"], r["metric"])
+        == ("explicit", "geometry_procedure", "verified")
+    ]
+    assert [pair[k] for k in ("gain", "loss", "mean_ppm", "lo_ppm", "hi_ppm")] == [
+        11,
+        15,
+        -8000,
+        -28000,
+        12000,
+    ]
+    assert "11 gains and 15 losses (−0.8 points [−2.8, +1.2])" in ARTICLE
