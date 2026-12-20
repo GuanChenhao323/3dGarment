@@ -1,0 +1,16 @@
+support,arm,method,n,generation_rejected,relation_rejected,solver_failed,empty,satisfied,excluded,retained,changed,first,reached,errors,changed_complete,changed_full_rule,changed_verified,changed_joint,changed_t2
+all,geometry,procedure,500,26,0,0,0,165,302,1,6,1,6,0,2,2,2,2,2
+all,geometry,equal,500,26,0,0,0,114,336,2,22,6,23,0,13,0,5,0,10
+all,program,emitted,500,32,0,0,0,156,293,4,15,4,16,0,2,0,0,0,2
+all,program,procedure,500,32,0,0,0,154,303,2,9,3,9,0,0,0,0,0,2
+all,program,equal,500,32,0,0,0,117,330,1,20,3,20,0,10,0,2,0,8
+unseen,geometry,procedure,111,10,0,0,0,3,97,1,0,0,0,0,0,0,0,0,0
+unseen,geometry,equal,111,10,0,0,0,3,96,1,1,0,1,0,0,0,0,0,1
+unseen,program,emitted,111,7,0,0,0,5,94,2,3,1,4,0,0,0,0,0,0
+unseen,program,procedure,111,7,0,0,0,3,98,1,2,1,2,0,0,0,0,0,0
+unseen,program,equal,111,7,0,0,0,2,100,1,1,1,1,0,0,0,0,0,0
+novel,geometry,procedure,42,6,0,0,0,1,35,0,0,0,0,0,0,0,0,0,0
+novel,geometry,equal,42,6,0,0,0,1,35,0,0,0,0,0,0,0,0,0,0
+novel,program,emitted,42,3,0,0,0,2,37,0,0,0,0,0,0,0,0,0,0
+novel,program,procedure,42,3,0,0,0,1,38,0,0,0,0,0,0,0,0,0,0
+novel,program,equal,42,3,0,0,0,1,38,0,0,0,0,0,0,0,0,0,0
