@@ -159,18 +159,32 @@ def execute(val, adr, root, ids):
         }
 
 
+def verify_map(source, target, pairs):
+    # The structural check retains an isolated (-1) node for an unsewn panel.
+    left = {u: t for part in core.rings(source, True) for u, t in part.items()}
+    right = {u: t for part in core.rings(target, True) for u, t in part.items()}
+    mapping = {tuple(x): tuple(y) for x, y in pairs}
+    if (
+        set(mapping) != set(left)
+        or set(mapping.values()) != set(right)
+        or len(pairs) != len(mapping)
+        or len(mapping) != len(right)
+    ):
+        raise ValueError("Invalid correspondence")
+    for u, (nxt, mate, label, _) in left.items():
+        if (mapping[nxt], mapping[mate] if mate is not None else None, label) != right[
+            mapping[u]
+        ][:3]:
+            raise ValueError("Invalid cyclic map")
+    return mapping
+
+
 def witness(plan, signals, z, target):
     item, _ = transfer(plan, signals)
-    mapping = {tuple(x): tuple(y) for x, y in z["map"]}
+    mapping = verify_map(core.policy(item, "ordinal"), target, z["map"])
     bad = {tuple(a) for a in z["bad"]}
     base_ops = core.policy(item, "ordinal")[1]
     named = core.policy(plan, "named")[1]
-    if (
-        set(mapping) != set(base_ops)
-        or set(mapping.values()) != set(target[1])
-        or len(mapping) != len(target[1])
-    ):
-        raise ValueError("Invalid correspondence")
     out = {}
     for method in ALL:
         counts = Counter()
@@ -329,7 +343,7 @@ def run(val, adr, root, paired, stage, refs, first, published):
     private(root)
     if (first and published) or (stage == "grade") != (refs is not None):
         raise ValueError("Invalid stage or reference access")
-    study = root / "cross_draft_contact"
+    study = root / "cross_draft_contact_v2"
     out = study / stage
     out.mkdir(parents=True, exist_ok=True)
     ids = range(1, 9) if first else range(1, 501)

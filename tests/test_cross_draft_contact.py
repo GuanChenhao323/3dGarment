@@ -75,3 +75,20 @@ def test_cross_draft():
     assert x["votes"]["emission_shift"] == plan["votes"]["ordinal"]
     assert x["votes"]["length"] == x["votes"]["length_shift"]
     assert transfer(plan, [])[1] == {}
+
+
+def test_unsewn_panel_keeps_isolated_node():
+    from audit_ordered_instructions import annotated
+
+    from experiments.structure.cross_draft_contact import verify_map
+
+    g = annotated(({"x": 3, "y": 4, "loose": 3}, [(("x", 1), ("y", 2), 0)]), ops=[0])
+    pairs = [(u, u) for u in (("x", 1), ("y", 2), ("loose", -1))]
+    assert len(verify_map(g, g, pairs)) == 3
+    for bad in [
+        pairs[:2],
+        pairs + pairs[:1],
+        [(pairs[0][0], pairs[2][1]), pairs[1], (pairs[2][0], pairs[0][1])],
+    ]:
+        with pytest.raises(ValueError):
+            verify_map(g, g, bad)
