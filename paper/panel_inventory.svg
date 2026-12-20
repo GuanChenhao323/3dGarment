@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title">
+<title id="title">Local order coverage, generated orders and complete commands</title>
+<rect width="1000" height="360" fill="white"/>
+<g font-family="Arial, sans-serif">
+<rect x="500" y="16" width="1.00" height="326" rx="2" fill="#D1DEE4"/>
+<text x="20" y="32" fill="#153045" font-size="21" font-weight="700" text-anchor="start">A   Unseen panel graphs</text>
+<text x="20" y="60" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Designs out of 42   /   3,944 candidate plans</text>
+<text x="527" y="32" fill="#153045" font-size="21" font-weight="700" text-anchor="start">B   Commands on identical plans</text>
+<text x="527" y="60" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Designs out of 500   /   296 with correct sewing order</text>
+<text x="527" y="91" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Reader</text>
+<text x="693" y="91" fill="#007B72" font-size="14" font-weight="700" text-anchor="start">Through donor</text>
+<text x="855" y="91" fill="#246298" font-size="14" font-weight="700" text-anchor="start">Through 3 mm</text>
+<text x="20" y="91" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Condition</text>
+<text x="463" y="91" fill="#516777" font-size="14" font-weight="400" text-anchor="end">Count</text>
+<text x="20" y="122" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Local orders in training</text>
+<rect x="232" y="111" width="196.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="232" y="111" width="186.67" height="12" rx="2" fill="#516777"/>
+<text x="463" y="122" fill="#516777" font-size="16" font-weight="700" text-anchor="end">40</text>
+<text x="527" y="122" fill="#153045" font-size="15" font-weight="700" text-anchor="start">Original</text>
+<rect x="693" y="111" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="693" y="111" width="53.11" height="12" rx="2" fill="#007B72"/>
+<text x="811" y="122" fill="#007B72" font-size="16" font-weight="700" text-anchor="end">199</text>
+<rect x="855" y="111" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="855" y="111" width="30.16" height="12" rx="2" fill="#246298"/>
+<text x="973" y="122" fill="#246298" font-size="16" font-weight="700" text-anchor="end">113</text>
+<text x="20" y="159" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Correct order in menu</text>
+<rect x="232" y="148" width="196.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="232" y="148" width="74.67" height="12" rx="2" fill="#516777"/>
+<text x="463" y="159" fill="#516777" font-size="16" font-weight="700" text-anchor="end">16</text>
+<text x="527" y="159" fill="#153045" font-size="15" font-weight="700" text-anchor="start">Graph</text>
+<rect x="693" y="148" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="693" y="148" width="42.17" height="12" rx="2" fill="#007B72"/>
+<text x="811" y="159" fill="#007B72" font-size="16" font-weight="700" text-anchor="end">158</text>
+<rect x="855" y="148" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="855" y="148" width="27.22" height="12" rx="2" fill="#246298"/>
+<text x="973" y="159" fill="#246298" font-size="16" font-weight="700" text-anchor="end">102</text>
+<text x="20" y="196" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Order chosen by Typed</text>
+<rect x="232" y="185" width="196.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="232" y="185" width="18.67" height="12" rx="2" fill="#007B72"/>
+<text x="463" y="196" fill="#007B72" font-size="16" font-weight="700" text-anchor="end">4</text>
+<text x="527" y="196" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Local only</text>
+<rect x="693" y="185" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="693" y="185" width="33.90" height="12" rx="2" fill="#007B72"/>
+<text x="811" y="196" fill="#007B72" font-size="16" font-weight="700" text-anchor="end">127</text>
+<rect x="855" y="185" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="855" y="185" width="21.62" height="12" rx="2" fill="#246298"/>
+<text x="973" y="196" fill="#246298" font-size="16" font-weight="700" text-anchor="end">81</text>
+<text x="20" y="233" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Order chosen by inventory</text>
+<rect x="232" y="222" width="196.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="232" y="222" width="9.33" height="12" rx="2" fill="#246298"/>
+<text x="463" y="233" fill="#246298" font-size="16" font-weight="700" text-anchor="end">2</text>
+<text x="527" y="233" fill="#153045" font-size="15" font-weight="400" text-anchor="start">No image</text>
+<rect x="693" y="222" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="693" y="222" width="31.49" height="12" rx="2" fill="#007B72"/>
+<text x="811" y="233" fill="#007B72" font-size="16" font-weight="700" text-anchor="end">118</text>
+<rect x="855" y="222" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="855" y="222" width="26.16" height="12" rx="2" fill="#246298"/>
+<text x="973" y="233" fill="#246298" font-size="16" font-weight="700" text-anchor="end">98</text>
+<text x="20" y="270" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Full program in menu¹</text>
+<rect x="232" y="259" width="196.00" height="12" rx="2" fill="#EAF0F3"/>
+<text x="463" y="270" fill="#AE411D" font-size="16" font-weight="700" text-anchor="end">0</text>
+<text x="527" y="270" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Shifted image</text>
+<rect x="693" y="259" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="693" y="259" width="14.68" height="12" rx="2" fill="#007B72"/>
+<text x="811" y="270" fill="#007B72" font-size="16" font-weight="700" text-anchor="end">55</text>
+<rect x="855" y="259" width="79.00" height="12" rx="2" fill="#EAF0F3"/>
+<rect x="855" y="259" width="11.74" height="12" rx="2" fill="#246298"/>
+<text x="973" y="270" fill="#246298" font-size="16" font-weight="700" text-anchor="end">44</text>
+<text x="20" y="309" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Training coverage allows up to two source designs.</text>
+<text x="20" y="332" fill="#516777" font-size="14" font-weight="400" text-anchor="start">¹ Best of all candidates with the original commands.</text>
+<text x="527" y="309" fill="#516777" font-size="14" font-weight="400" text-anchor="start">Bars span the 296 eligible plans. Counts require every</text>
+<text x="527" y="332" fill="#516777" font-size="14" font-weight="400" text-anchor="start">stitch to pass under one consistent panel alignment.</text>
+</g></svg>
