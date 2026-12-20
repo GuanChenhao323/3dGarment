@@ -52,3 +52,24 @@ def test_unsupported():
         groups, {1: {"values": {"shared": 1.4}}}, defaultdict(dict), None, None, 1
     )
     assert p["common"] == 0 and set(groups[0]["values"].values()) == {1.4}
+
+
+def test_ranks_and_chance():
+    from audit_gather_retrieval import chance, ranks
+
+    scores = np.array([[2.0, 1.0, 1.0], [2.0, 0.0, 2.0], [2.0, 2.0, 3.0]])
+    assert ranks(scores, np.array([False, True, True])).tolist() == [2, 1, 1]
+    assert ranks(scores, np.zeros(3, dtype=bool)).tolist() == [4, 4, 4]
+    assert np.isclose(chance(10, 2, 2), 1 - 8 * 7 / 90)
+    assert chance(10, 10, 10) == 1 and chance(10, 0, 10) == 0
+
+
+def test_single_witness_per_garment():
+    from grade_gather_vectors import correct, sufficient
+
+    groups = [{"key": [a, b], "slots": [j]} for j, (a, b) in enumerate(("ab", "cd"))]
+    ops = [["gather", [a, 0], [b, 0], 1.2] for a, b in ("ab", "cd")]
+    req = [[[{"t": t, "y": 100}] for t in vs] for vs in ((1.2, 2.0), (2.0, 1.2))]
+    assert correct(ops, groups, req) == 1
+    t = {tuple(g["key"]): {0: (1.2, 1, 1), 1: (2.0, 1, 1)} for g in groups}
+    assert sufficient(groups, req, t) == {"individual": 1, "tuples": 0}
