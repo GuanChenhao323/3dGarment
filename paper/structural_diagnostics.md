@@ -152,3 +152,11 @@ We [reconstructed the spliced candidates](../docs/connected-readers-results.md) 
 ![Directed roles and the exhaustive source comparison](connected_readers.svg)
 
 Over the 111 unfamiliar contours we enumerated 95,024 eligible joins before deduplication. There were 110 exact matches across the same eight designs. None carried the correct types everywhere. Allowing the reference to choose both a source combination and a coherent correspondence lowered the minimum total number of incorrect roles from 65 to 49. Over all 500, the same relaxation gained 16 exact role hits, all on familiar contours. This bounds one named two-source mechanism with its original 32-source pool, cut limits and command precedence. It leaves open methods that generate new instructions jointly with the structure.
+
+### Does committing to a command change the generated connections?
+
+A [matched decoding experiment](../docs/joint-command-choice-results.md) used 500 images with three seeds per model. The same Typed logits either sum over operation alternatives for each connection or commit to one vector during exact cover. Both rules emit that option's most likely vector. Commitment changed 26, 17 and 19 plans, with net full sewn program changes of +1, +1 and 0. Across fits, 15 plans lost stitches and three gained them. Multigraph changes were −2, +1 and −2. This failed the test for advancing the new decoder to coordinate prediction.
+
+![Joint and marginal decoding under the same Typed model](joint_commands.svg)
+
+A post hoc path on the same inputs attributed most of the complete sewn instruction difference from Marginal with lookup to changing the commands on fixed Typed plans. This step gained 28 and lost five image and seed combinations, with 13 positive and four negative design means. The gains were much smaller for matching full boundary cycles and for unseen structures. The analysis tests cyclic instruction recovery before a geometric map or physical solve.

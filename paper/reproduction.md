@@ -2039,3 +2039,5 @@ The [internal amount study](../docs/arc-internal-results.md#reproduction) isolat
 The [panel replacement audit](../docs/panel-excision-results.md#reproduction) partitions the two original image drafts. The [connected block study](../docs/connected-donors-results.md#reproduction) instead uses archived image features to retrieve and compose structures. Recreate the sealed candidate lists before grading. Both readers recompute per-design scores and verify the aggregate files.
 
 The [connected reader and exhaustive source tests](../docs/connected-readers-results.md#reproduction) reconstruct the original donor panels and predict commands before loading the scoring labels. The reference-assisted alternative search verifies the number of raw joins on every input. Its upper bounds apply only to the stated donor mechanism.
+
+The [joint command comparison](../docs/joint-command-choice-results.md#reproduction) requires the original nine classifier fits and plans. The same frozen network outputs feed both decoding rules. An independent check rebuilds command addresses, donor sides and score changes. The decomposition uses no additional predictions.
