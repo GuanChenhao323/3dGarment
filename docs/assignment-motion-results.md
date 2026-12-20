@@ -57,3 +57,5 @@ nice -n19 "$py" -B scripts/assignment_ease.py "$star" "$paired" "$refs" --publis
 ```
 
 For these two studies the first pass uses eight complete outputs on two images. Both full runs check the pilot hashes. Verification on saved coordinates repeats all independent assignments and checks the aggregate files byte for byte.
+
+[Replication across planner fits](assignment-repeat-results.md) found no further recovery.
