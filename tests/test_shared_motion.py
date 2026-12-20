@@ -65,3 +65,18 @@ def test_pinned_and_zero_budget():
     assert all(k != "b" for k, _, _ in serialize(p, step(p, p, ops)))
     with pytest.raises(ValueError):
         replay(p, [["b", 0, [0.0, 1.0]]])
+
+
+def test_relinearization_corrects_diagonal_length_without_restarting_budget():
+    from solve_local_seam_graph import solve_local
+
+    panels = {}
+    for k, point in (("a", [80.0, 60.0]), ("b", [64.0, 0.0])):
+        v = np.array([[0.0, 0.0], point])
+        panels[k] = Panel(k, v, [(0, 1)], [Line(*v)])
+    p = Pattern("angle", panels, [])
+    ops = [["seam_equal", ["a", 0], ["b", 0]]]
+    q, r = refine(p, ops)
+    assert worst(solve_local(p, ops), ops) > 3 and r["first"]["peak"] > 3
+    assert len(r["trace"]) >= 3 and worst(replay(p, serialize(p, q)), ops) <= 3
+    assert max(sum(abs(x) for x in v) for k, i, v in serialize(p, q)) <= 10.000001
