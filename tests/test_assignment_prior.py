@@ -84,3 +84,13 @@ def test_pool_must_use_one_candidate():
     assert z["feasible"] == 1 and z["initial_clean_feasible"] == 0
     assert obstruction(p, "first") == "ready"
     assert obstruction(p, "second") == "over10"
+
+
+def test_motion_budget():
+    from assignment_motion import cap
+
+    assert cap(None) == 10.0
+    assert cap(15) == 10.0
+    assert cap(9.99) == 10.0
+    assert cap(4.2) == pytest.approx(4.3)
+    assert cap(0) == 0.1
