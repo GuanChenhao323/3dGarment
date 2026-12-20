@@ -1,0 +1,21 @@
+# Estimate a vector of gather amounts on the generated garment
+
+[The edit test](gather-edit-support.md) left only three possible additional complete programs from changing repeated groups alone. In 43 of 45 potentially recoverable failures at least two groups need changes. Use all directed panel pairs, including singletons. Compare joint and marginal decisions with precisely the same training support and weighting.
+
+## Inputs and controls
+
+Keep all 500 Geometry generations, Shape types and donors, Contour ease and pre-solve geometry. Group gathers by ordered panel names. A training design supplies at most one amount per key. Require exact agreement of its repeated declarations. Sum the donor and receiver arc lengths separately across contacts for each pair, and retain the longest generated receiver in the group. Each training amount t contributes the interval [max(1.1,t−3t/L), t+3t/L] on the longest generated receiver L. This intersects the proxy tests across all subdivisions under a shared t. Zero L permits every candidate.
+
+Fit on the original 10,000 training designs with no validation references. Use 128 designs and eight prompts as a pipeline test first. Archive the full training groups before predicting. Keep all raw generated drawings on the server.
+
+Compare the following alternatives.
+
+- Contour retains the archived per-stitch amounts. Median shares their median within each pair. Image applies the [previous image ridge vote](interface-gather-results.md) to these Geometry drawings, using the median as fallback if fewer than ten training observations exist for this pair. Pair uses the same training key and interval sweep with positive weights from the two aggregate arc lengths. Median is the fallback for all unsupported pairs. Repeat changes only groups with at least two contacts using Pair.
+- For all the remaining arms take the intersection of the training IDs containing every requested key. With fewer than ten such designs use Pair for all groups. Otherwise weight each training garment once. Its log weight is the mean over requested keys of −0.5 times the summed squared donor and receiver deviations, with each deviation divided by 10 mm plus 3% of the generated total on that side. Add the cosine similarity of the two frozen visual descriptors standardized over those training neighbors, using a standard deviation floor of 0.01. Subtract the maximum before exponentiation. Marginal maximizes the weight of satisfied training observations separately for each key. Joint maximizes the weight of training garments with all requested intervals simultaneously satisfied. Use continuous choices and require an exact optimum. Use the marginal vector on an objective tie. Use deterministic ascending interval endpoints for residual ties. In one dimension require identical decisions. Test length weights alone, visual weights alone, uniform weights and an image shifted by 250 ranks using the same joint decision and fallback.
+- Before grading seal the first eight predictions and then all 500. Verify the same decisions on the pilot. Record whether the joint decision strictly improves the training objective and which cases it changes. Preserve rejections and unsupported keys. Test the optimization on small exhaustive examples, including ties.
+
+## Decision
+
+Compare sewn and full boundary 3 mm programs under the prior consistent cyclic matching, on all designs and the nonmodal subset of 303. For joint minus each control give both discordant counts and 95% intervals over 10,000 design resamples, seed 1212. Replay all original decisions. Also count correct directed pairs on the 132 eligible designs by maximizing the number of completely satisfied pairs under one role and ease preserving correspondence. Do not use references to pick candidates.
+
+Require at least five additional complete sewn programs over Contour, no reduction in full-boundary programs and strictly better recovery on nonmodal designs than Contour, Image and Marginal before testing the new decisions in execution. If Joint fails, distinguish no support, unchanged marginal action, wrong weight adjustment and failures shared by all decisions. Use the common training set to determine whether jointly observed vectors cover the actual reference tolerances. Never credit target-assisted selections as model performance.
