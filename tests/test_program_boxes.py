@@ -48,3 +48,12 @@ def test_incoherent_modes():
     rows = [[a, b, b], [b, a, b], [b, b, a]]
     joint, sep, idx = select(rows, [0] * 3, [1.0, 1.0, 1.0], separate=True)
     assert idx == [0] and joint[0] == 0 and all(sep)
+
+
+def test_pairwise_cosines():
+    from exchange_program_boxes import area
+
+    sim = np.array([0.1, 0.1, 0.2, 0.3])
+    pos = np.array([True, False, False, True])
+    assert area(sim, pos) == 0.625
+    assert area(-sim, pos) == 0.375
