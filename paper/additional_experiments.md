@@ -282,4 +282,10 @@ On 500 paired development images, we [tested the same iterative solver](../docs/
 
 A post hoc bound explains the unchanged joint count for Program. Only 67 outputs recovered all rules under the initial correspondence. On the three remaining failures, both independent edge intervals and replayed dual bounds exclude simultaneous satisfaction of the emitted commands. Holding the original drawing, requests, controls and 10 mm motion budget fixed, 64 is the maximum joint count attainable by endpoint projection on this development set.
 
+## S14. Which panel choices are missing before drawing?
+
+To test whether the generators supply complementary parts, we [recombined local sewing patterns](../docs/merge-stars-results.md) from the first Joint prediction and the two 8B drafts for each image. Each chosen panel retained the positions of all its sewn edges. Both ends of every connection had to agree on multiplicity, the ordering of parallel seams and their flips. The initial list limit of 256 combinations recovered 340 of 500 target multigraphs compared with 329 using intact plans alone. The reference picked any successful list entry. None of the 42 training-novel graphs benefited.
+
+An [uncapped search](../docs/star-assignment-results.md) found one additional graph overall. On the 42 novel designs it recovered six graphs, the same six already available intact. Adding the next three Joint proposals raised coverage to 16, including 14 intact. We then allowed every predicted panel slot to represent any target panel with the same number of sewn edges, ignoring all stitch partners. Under this relaxation only 20 of 42 designs admitted a complete assignment. For each failure, a subset of slots had fewer compatible target items than slots even after accounting for absence. Thus 22 designs require new local choices before any rewiring can recover the graph. This limitation concerns the emitted proposals. It does not establish that the full model vocabulary lacks the required panel degrees.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
