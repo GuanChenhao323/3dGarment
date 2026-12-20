@@ -144,3 +144,11 @@ On the 111, [first discrepancies](../docs/panel-excision-results.md) included a 
 ![Assignment failures and proposal recall](connected_donors.svg)
 
 We also [spliced two connected groups](../docs/connected-donors-results.md) from retrieved training patterns before scoring. Keeping 64 entries per image, the distance-ranked list recovered eight of the 111 exact signed contours and three of 42 new panel multigraphs. No candidate on the 111 combined an exact contour and the right operation and donor at every stitch. Preferring agreement at the join reduced proposals with a source conflict from 3,656 to 453 across 500 images. Both policies reached the same 12 of 111 on sewn order with roles. These are candidate recall tests with named attachment points. They do not test coordinates, autonomous selection or physical feasibility.
+
+### Where do the wrong instructions come from?
+
+We [reconstructed the spliced candidates](../docs/connected-readers-results.md) and used independent frozen readers. On the eight unfamiliar exact boundaries Graph recovered all roles twice, Shape once and Metric never. On the same set, leaving the source commands on internal stitches made all eight impossible even if every new crossing command could be chosen using the reference.
+
+![Directed roles and the exhaustive source comparison](connected_readers.svg)
+
+Over the 111 unfamiliar contours we enumerated 95,024 eligible joins before deduplication. There were 110 exact matches across the same eight designs. None carried the correct types everywhere. Allowing the reference to choose both a source combination and a coherent correspondence lowered the minimum total number of incorrect roles from 65 to 49. Over all 500, the same relaxation gained 16 exact role hits, all on familiar contours. This bounds one named two-source mechanism with its original 32-source pool, cut limits and command precedence. It leaves open methods that generate new instructions jointly with the structure.
