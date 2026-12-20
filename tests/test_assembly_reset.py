@@ -1,4 +1,11 @@
-from check_assembly_reset import milestone, summary
+from check_assembly_reset import milestone, reset_damping, summary
+
+
+def test_zero_carryover():
+    h = (1 / 60) / 10
+    assert 600 * h < 1
+    d = reset_damping(h)
+    assert max(0, 1 - d * h) == 0 and 600 < d < 600.000000000001
 
 
 def states(gaps, cross=-1):

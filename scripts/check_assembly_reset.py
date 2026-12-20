@@ -128,6 +128,12 @@ def evaluate(path, mesh, cfg, arm):
     return states
 
 
+def reset_damping(h):
+    # A rounded reciprocal can leave a nonzero velocity multiplier.
+    v = 1 / h
+    return float(np.nextafter(v, np.inf)) if v * h < 1 else v
+
+
 def run(val, adr, refs, root, first, published):
     parent = root / "assembly_forces"
     stamp, idx = inputs(parent, "all", "check_assembly_forces")
@@ -138,9 +144,11 @@ def run(val, adr, refs, root, first, published):
         or any(digest(parent / k) != v for k, v in idx.items())
     ):
         raise ValueError("Different force control")
-    cfg = replace(cfg, damping=1 / cfg.h, frame_cap=40)
+    cfg = replace(cfg, damping=reset_damping(cfg.h), frame_cap=40)
     if (
-        cfg.damping * cfg.h != 1
+        max(0.0, 1.0 - cfg.damping * cfg.h) != 0
+        or cfg.fps != 60
+        or cfg.substeps != 10
         or cfg.backend != "warp"
         or cfg.device != "cpu"
         or not cfg.self_collision
