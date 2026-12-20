@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="360" viewBox="0 0 1020 360" role="img" aria-labelledby="title desc">
+<title id="title">Feasible edits and selected outputs on 42 novel panel graphs</title>
+<desc id="desc">The first two rows let the target choose a different candidate per test. The lower three rows use one actual prediction per input. All bars share a scale of 42 designs.</desc>
+<rect width="1020" height="360" fill="white"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#153045">Correct options enter the pool but rarely become the chosen pattern</text>
+<text x="20" y="58" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">42 development images with novel panel graphs. Bars show designs out of 42.</text>
+<text x="20" y="95" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">Target-assisted coverage</text>
+<text x="246" y="95" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">Both counts</text>
+<text x="441" y="95" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">Panel graph</text>
+<text x="636" y="95" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">Signed order</text>
+<text x="831" y="95" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">All roles</text>
+<text x="20" y="126" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Up to one edit</text>
+<rect x="246" y="112" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="246" y="112" width="83.333" height="16" fill="#246298"/>
+<text x="394" y="126" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">25</text>
+<rect x="441" y="112" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="441" y="112" width="40.000" height="16" fill="#246298"/>
+<text x="589" y="126" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">12</text>
+<rect x="636" y="112" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="636" y="112" width="36.667" height="16" fill="#246298"/>
+<text x="784" y="126" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">11</text>
+<rect x="831" y="112" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="831" y="112" width="0.000" height="16" fill="#246298"/>
+<text x="979" y="126" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">0</text>
+<text x="20" y="159" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Up to two edits</text>
+<rect x="246" y="145" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="246" y="145" width="113.333" height="16" fill="#246298"/>
+<text x="394" y="159" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">34</text>
+<rect x="441" y="145" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="441" y="145" width="63.333" height="16" fill="#246298"/>
+<text x="589" y="159" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">19</text>
+<rect x="636" y="145" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="636" y="145" width="53.333" height="16" fill="#246298"/>
+<text x="784" y="159" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">16</text>
+<rect x="831" y="145" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="831" y="145" width="3.333" height="16" fill="#246298"/>
+<text x="979" y="159" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">1</text>
+<text x="20" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Original</text>
+<rect x="246" y="218" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="246" y="218" width="20.000" height="16" fill="#516777"/>
+<text x="394" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">6</text>
+<rect x="441" y="218" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="441" y="218" width="16.667" height="16" fill="#516777"/>
+<text x="589" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">5</text>
+<rect x="636" y="218" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="636" y="218" width="13.333" height="16" fill="#516777"/>
+<text x="784" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">4</text>
+<rect x="831" y="218" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="831" y="218" width="0.000" height="16" fill="#516777"/>
+<text x="979" y="232" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">0</text>
+<text x="20" y="265" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Fixed joint score</text>
+<rect x="246" y="251" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="246" y="251" width="20.000" height="16" fill="#007B72"/>
+<text x="394" y="265" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">6</text>
+<rect x="441" y="251" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="441" y="251" width="16.667" height="16" fill="#007B72"/>
+<text x="589" y="265" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">5</text>
+<rect x="636" y="251" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="636" y="251" width="13.333" height="16" fill="#007B72"/>
+<text x="784" y="265" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">4</text>
+<rect x="831" y="251" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="831" y="251" width="0.000" height="16" fill="#007B72"/>
+<text x="979" y="265" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">0</text>
+<text x="20" y="298" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045">Learned choice</text>
+<rect x="246" y="284" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="246" y="284" width="20.000" height="16" fill="#AE411D"/>
+<text x="394" y="298" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">6</text>
+<rect x="441" y="284" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="441" y="284" width="16.667" height="16" fill="#AE411D"/>
+<text x="589" y="298" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">5</text>
+<rect x="636" y="284" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="636" y="284" width="13.333" height="16" fill="#AE411D"/>
+<text x="784" y="298" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">4</text>
+<rect x="831" y="284" width="140.000" height="16" fill="#e9eef1"/>
+<rect x="831" y="284" width="0.000" height="16" fill="#AE411D"/>
+<text x="979" y="298" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">0</text>
+<text x="20" y="201" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#516777">One blind prediction</text>
+<text x="20" y="338" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">Target-assisted coverage can select a different plan for each test. Roles require a common signed match.</text>
+</svg>

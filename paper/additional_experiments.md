@@ -336,4 +336,14 @@ We [exchanged a connected set of panel and sewing decisions](../docs/exchanged-t
 
 The model recovered 325 panel graphs on 500 development designs compared with 308 for the original fit. Permuting the channels of the added change gave 323. The difference from the original split into 19 net gains on familiar graphs and two losses on the 42 novel graphs. Five novel graphs occurred in the exchanged rows up to panel renaming. On the remaining 37, the original fit recovered three and the new fit one. We found no basis to attribute the overall gain to correct visual simulation of a sewing edit. The result concerns discrete proposals before drawing.
 
+## S21. Can a visual prediction correct the generated structure?
+
+We [searched up to two compatible edits](../docs/visual-residual-results.md) from the original Typed proposal. Each edit transfers a balanced set of local decisions from one of 64 training neighbors. Disjoint edits preserve the linear edge coverage equations. The score combines the original planner cost with half the squared error between observed features and the features predicted from the candidate graph, whitened by a regularized estimate of the training residual covariance. Each candidate receives its own predicted operation vectors. We checked the selected scores against direct calculation.
+
+![Available and chosen sewing structures on 42 new graphs](edit_pool.svg)
+
+On all 500 designs this score corrected 15 graph errors and introduced seven (+1.6 percentage points, 95% contour-group interval −0.20 to +3.62). Of 37 original errors on novel graphs, 23 lacked a correct graph among the candidates. On all 14 remaining cases a wrong graph had a strictly better score. The exact target graph itself explained the input features better than the original wrong proposal in only 17 of 37 under whitened error.
+
+An [independent ranking model](../docs/learning-edit-choice.md) learned from a separate planner's errors within the training split. Across 767,897 candidate proposals for 2,000 training inputs it found 1,747 lists with both correct and incorrect panel graphs. On the same 167,584 development candidates, the learned model recovered 311 graphs versus 316 for the fixed score and 308 for the original. It recovered the same five novel graphs as the original. Even with a reference choosing the best generated plan for each endpoint, the 42 novel designs allowed 19 correct graphs, 16 signed sewing orders, one complete directed role program and zero complete numerical programs. Ranking alone cannot supply the missing construction instructions.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
