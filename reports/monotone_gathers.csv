@@ -1,0 +1,17 @@
+subset,reader,source,ease,n,original,roles,eligible,individual,recoverable,shared,kept_max,add_if_kept
+overall,shape,generated,fixed,500,87,139,132,120,34,90,86,
+overall,shape,generated,perfect,500,87,139,139,127,41,96,86,
+overall,shape,supplied,fixed,500,87,139,132,131,44,131,87,44
+overall,shape,supplied,perfect,500,87,139,139,138,51,138,87,51
+overall,procedure,generated,fixed,500,87,116,110,106,19,91,87,3
+overall,procedure,generated,perfect,500,87,116,116,112,25,97,87,9
+overall,procedure,supplied,fixed,500,87,116,110,110,23,110,87,23
+overall,procedure,supplied,perfect,500,87,116,116,116,29,116,87,29
+nonmodal,shape,generated,fixed,303,3,49,48,36,34,6,2,
+nonmodal,shape,generated,perfect,303,3,49,49,37,35,7,2,
+nonmodal,shape,supplied,fixed,303,3,49,48,47,44,47,3,44
+nonmodal,shape,supplied,perfect,303,3,49,49,48,45,48,3,45
+nonmodal,procedure,generated,fixed,303,2,25,25,21,19,6,2,3
+nonmodal,procedure,generated,perfect,303,2,25,25,21,19,6,2,3
+nonmodal,procedure,supplied,fixed,303,2,25,25,25,23,25,2,23
+nonmodal,procedure,supplied,perfect,303,2,25,25,25,23,25,2,23
