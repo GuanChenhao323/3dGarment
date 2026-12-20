@@ -1,0 +1,9 @@
+# Does a correct sewn cycle transfer to a generated pattern?
+
+This is a development diagnosis after [command decoding](joint-command-choice-results.md) and [native drawings](native-forest-results.md). Both sets of margins have already been seen. The pairing between the two tests is the new observation. No model selection on a reserved set.
+
+Freeze 500 images, fits 1212, 1214, 1215 and the nested 111 and 42 design strata. Match sealed image and plan hashes, exact stitches, command vectors and draft ownership before scoring. Keep failures. Compare Marginal Sum with its training mode, Typed Sum with mode, and Typed Sum with emitted requests. The last contrast isolates instructions on identical coordinates with the original 10 mm projection. No maximization over matches in the geometric test. No new drawing of the rejected joint decoder.
+
+For each design and fit compare signed sewn cyclic recovery including amounts, full boundary recovery, complete original geometric assignment, correct requests on that assignment, joint success, independent verification and T2. Record overlap in both directions, separating failures to map, role or donor, amount, solver or own residual, reference residual, cutting, rematching and T2. Also retain IoU, pairing F1 and displacement. Cross-tabulate the **paired changes** from mode to emitted, including reversals and events without a cyclic change. Average the three fits within design. Use 10,000 bootstrap draws of whole contour groups and separately of designs, seed 1212. These are descriptive intervals conditional on fixed fits.
+
+If at least half the positive cyclic changes fail to become positive on the geometric request test, inspect correspondence and generated outlines before altering the projection. Otherwise prioritize the largest subsequent failure stage. Keep joint and independent verification separate. An emitted program can become more accurate while a previously verifiable design stops passing.
