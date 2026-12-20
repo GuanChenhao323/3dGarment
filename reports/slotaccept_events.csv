@@ -1,0 +1,13 @@
+support,event,n,supply,adaptive,keep,group,stitch,select,frequency,best_group,best_stitch,reassign
+all,new,11,11,5,0,5,4,0,3,6,6,11
+all,gained,5,5,5,0,5,4,0,3,5,5,5
+all,lost,5,5,0,3,1,2,5,2,3,3,3
+all,other,490,119,110,110,110,110,110,111,111,111,118
+unseen,new,0,0,0,0,0,0,0,0,0,0,0
+unseen,gained,0,0,0,0,0,0,0,0,0,0,0
+unseen,lost,0,0,0,0,0,0,0,0,0,0,0
+unseen,other,111,3,3,3,3,3,3,3,3,3,3
+novel,new,0,0,0,0,0,0,0,0,0,0,0
+novel,gained,0,0,0,0,0,0,0,0,0,0,0
+novel,lost,0,0,0,0,0,0,0,0,0,0,0
+novel,other,42,0,0,0,0,0,0,0,0,0,0
