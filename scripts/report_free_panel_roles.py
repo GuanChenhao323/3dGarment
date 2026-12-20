@@ -62,7 +62,9 @@ METRICS = (
 )
 
 
-def summaries(rows, first):
+def summaries(
+    rows, first, arms=ARMS, target="panel", compare=COMPARE, prefix="roleexec"
+):
     if first:
         return {}
     totals = []
@@ -74,11 +76,11 @@ def summaries(rows, first):
             raise ValueError("Population")
         x = np.array(
             [
-                [[[r["scores"][s][k][m] for m in FIELDS] for k in ARMS] for s in ALL]
+                [[[r["scores"][s][k][m] for m in FIELDS] for k in arms] for s in ALL]
                 for r in group
             ]
         )
-        for j, k in enumerate(ARMS):
+        for j, k in enumerate(arms):
             for h, s in enumerate(ALL):
                 totals.append(
                     {
@@ -89,12 +91,12 @@ def summaries(rows, first):
                         **dict(zip(FIELDS, x[:, h, j].sum(0).tolist(), strict=True)),
                     }
                 )
-        for m in COMPARE:
-            d = x[:, :, ARMS.index("panel")] - x[:, :, ARMS.index(m)]
+        for m in compare:
+            d = x[:, :, arms.index(target)] - x[:, :, arms.index(m)]
             y = d.mean(1)
             ng, (l, u) = interval(y, [v["group"] for v in group])
             if sub == "all":
-                for metric in METRICS:
+                for metric in ("full_rule", *METRICS):
                     j = FIELDS.index(metric)
                     scale = 100 if j >= FIELDS.index("over") else 1
                     effects.append(
@@ -120,7 +122,7 @@ def summaries(rows, first):
                 for i, r in enumerate(group):
                     for t, s in enumerate(ALL):
                         if a[i, t]:
-                            lose = r["scores"][s][m if a[i, t] > 0 else "panel"]
+                            lose = r["scores"][s][m if a[i, t] > 0 else target]
                             stage = next(
                                 (
                                     q
@@ -171,9 +173,9 @@ def summaries(rows, first):
                     }
                 )
     return {
-        "roleexec_counts.csv": totals,
-        "roleexec_effects.csv": effects,
-        "roleexec_changes.csv": stages,
+        f"{prefix}_counts.csv": totals,
+        f"{prefix}_effects.csv": effects,
+        f"{prefix}_changes.csv": stages,
     }
 
 
