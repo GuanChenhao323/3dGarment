@@ -1,0 +1,13 @@
+support,n,method,sum_missing,gaps,wrong_totals,wrong_graph,wrong_order,two,three,four,single,first_pair,first_single,tested,switch_pairs
+all,500,sum,0,13,8,5,0,12,1,0,12,0,0,31,24
+all,500,base,0,10,4,1,5,9,1,0,9,5,3,147,33
+all,500,new,0,48,28,8,12,43,5,0,42,9,7,723,104
+all,500,new,1,26,14,1,11,22,4,0,21,8,6,495,59
+unseen,111,sum,0,2,0,2,0,2,0,0,2,0,0,4,4
+unseen,111,base,0,4,1,0,3,4,0,0,4,3,2,56,8
+unseen,111,new,0,11,3,1,7,9,2,0,8,5,5,241,25
+unseen,111,new,1,8,2,0,6,6,2,0,5,4,4,206,18
+novel,42,sum,0,2,0,2,0,2,0,0,2,0,0,4,4
+novel,42,base,0,2,1,0,1,2,0,0,2,1,0,22,3
+novel,42,new,0,5,3,1,1,4,1,0,3,1,1,98,9
+novel,42,new,1,3,2,0,1,2,1,0,1,1,1,72,5
