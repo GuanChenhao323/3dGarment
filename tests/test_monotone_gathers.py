@@ -63,7 +63,7 @@ def test_all_small_cliques_by_brute_force():
         for i in range(4):
             for j in range(rng.randint(1, 2)):
                 a, b = sorted([rng.randint(2, 8), rng.randint(2, 8)])
-                records[i, j] = ((rng.randint(1, 4), a, b),)
+                records[i, j] = (((0, Fraction(rng.randint(1, 4))), a, b),)
         opts = [(i, None) for i in range(4)]
         groups = [[empty, *[k for k in records if k[0] == empty[0]]] for empty in opts]
         original = {0, 2}
