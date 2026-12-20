@@ -77,7 +77,7 @@ def test_swap_symmetry_and_isolate():
 
 def test_restore_stored_reversal_and_guard():
     keys = [("a",), ("b",), ("a", "b")]
-    options = [(0, 1), (1, 0), ((1, 0, 3),)]
+    options = [(0, 1, 0), (1, 0, 0), ((1, 0, 3),)]
     vocab = [[(), q] for q in options]
     acts = compile_actions(dict(zip(keys, options, strict=True)))
     case = {"actions": acts, "picks": [1, 1, 1]}
