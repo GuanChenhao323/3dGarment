@@ -57,3 +57,13 @@ def test_pairwise_cosines():
     pos = np.array([True, False, False, True])
     assert area(sim, pos) == 0.625
     assert area(-sim, pos) == 0.375
+
+
+def test_conditioning():
+    from conditional_box_ranking import contrast
+
+    v = np.array([0.5, 0.6, 0.7, 0.2])
+    a, b, c = np.eye(3, dtype=bool)[:, [0, 1, 1, 2]]
+    r = contrast(v, a, b, c)
+    assert r["amount"] == 0 and r["other"] == 1 and r["full"] == 1 / 3
+    assert contrast(v[:3], a[:3], b[:3], c[:3]) == {"amount": 0}
