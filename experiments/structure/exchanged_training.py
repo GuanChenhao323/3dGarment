@@ -114,6 +114,9 @@ def ridge(codes, x, n):
 
 
 def augmented(dec, y, t, parent, x):
+    if len(x) < len(y) or y.shape != t.shape:
+        raise ValueError("Training rows are not aligned")
+    x = x[: len(y)]
     y = y.numpy()
     t = t.numpy()
     u, v, swaps = exchange(dec, y, t, parent.numpy())
