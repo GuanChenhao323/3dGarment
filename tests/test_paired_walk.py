@@ -63,6 +63,8 @@ def test_split_and_mirror():
     g = make()
     h = deepcopy(g)
     h["panels"][2]["edges"].append(None)
+    # Inserting inside the free interval shifts the next sewn endpoint.
+    h["stitches"][2][1][1] = 3
 
     def keys(obj, m):
         return [q[m][0] for q in Walk(obj).queries()]
