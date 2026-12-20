@@ -70,3 +70,16 @@ def test_conflict_accounting():
     target[keys[-1]] = ((0, 0, 2),)
     a = analyze(dec, z, final, target)
     assert a["available"] == 0 and a["restored"] == 1
+
+
+def test_conflicts_can_change_at_fixed_solution():
+    from check_port_invariance import measure
+
+    dec = Decoder(
+        [("a",), ("b",), ("a", "b")],
+        [[(), (1, 0, 0)], [(), (1, 0, 0)], [(), ((0, 0, 0),)]],
+    )
+    z = torch.tensor([[0.0, 3.0, 0.0, 3.0, 0.2, 0.0]], dtype=torch.double)
+    result = measure(dec, z, [[1, 1, 1]])[0]
+    assert result["0"]["hard"] == 2 and result["20"]["hard"] == 0
+    assert result["0"]["gap_micro"] == 200000 and result["20"]["gap_micro"] == 0
