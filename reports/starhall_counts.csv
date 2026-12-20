@@ -1,0 +1,7 @@
+support,mode,n,capped,presence,degree,contacts,loose,strict,intact,one,two,more
+all,original,500,340,484,360,350,341,341,329,23,49,68
+all,expanded,500,340,490,419,411,402,402,381,21,27,33
+unseen,original,111,41,106,53,47,42,42,38,11,19,28
+unseen,expanded,111,41,108,69,65,60,60,55,11,14,17
+novel,original,42,6,38,11,7,6,6,6,7,8,16
+novel,expanded,42,6,40,20,17,16,16,14,7,6,9
