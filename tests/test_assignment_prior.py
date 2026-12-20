@@ -58,3 +58,14 @@ def test_deduplication_counts_distinct_controls():
         with pytest.raises(ValueError):
             programs(v, runs)
         assert programs(v, {**runs, "local": 1}) == [base, changed]
+
+
+def test_complete_filter_keeps_different_programs():
+    from transfer_assignment_prior import LEVELS, eligible
+
+    def item(arms):
+        return {"scores": {k: {"complete": int(k in arms)} for k in LEVELS}}
+
+    assert eligible(
+        {"results": [item(["adaptive"]), item([]), item(["role", "combined"])]}
+    ) == [(0, "adaptive"), (2, "role"), (2, "combined")]
