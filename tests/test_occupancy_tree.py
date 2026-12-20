@@ -57,3 +57,36 @@ def test_exact_optimum():
         v = cover.solve(z, w, u, options[0])
         assert tuple(v["picks"]) == max(options, key=score)
         assert np.isclose(v["gain"], score(v["picks"]) - score(options[0]))
+
+
+def test_distinct_contacts_exclude_loops_and_reversals():
+    from grade_occupancy_tree import count_external
+
+    assert (
+        count_external(
+            (
+                {"a": 4, "b": 4},
+                [
+                    (("a", 0), ("b", 2), 1),
+                    (("b", 3), ("a", 1), 0),
+                    (("a", 2), ("a", 3), 0),
+                ],
+            )
+        )
+        == 1
+    )
+
+
+def test_zero_information_is_not_a_link():
+    x = np.array(list(itertools.product(range(2), repeat=2)))
+    nodes, pairs = forest(x, [("a",), ("b",)])
+    assert nodes.tolist() == [0, 1] and pairs.shape == (0, 2)
+    assert not evidence(x, np.array([[0, 1]])).any()
+
+
+def test_missing_plan_counts_as_loss():
+    from grade_occupancy_tree import readers, tally
+
+    t = tally({"failure": 1}, ({}, []), [])
+    assert not t["valid"] and not t["incidence"] and not t["exact"]
+    assert not any(readers({}, {}, t).values())
