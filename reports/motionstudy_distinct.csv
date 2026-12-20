@@ -1,0 +1,10 @@
+policy,solver,drawings,full_rule,self_pass,self_bad,t2,t1_fail,cut_directed,stable_cut,post_complete,lost,reassigned,verified,joint,peak_um,panel_changed
+equal,previous,24,4,1,113,1,1,0,0,21,8,3,0,0,235000,2
+equal,boundary,24,4,1,113,1,1,0,0,21,8,3,0,0,235000,2
+equal,capped,24,4,1,113,1,1,0,0,21,8,3,0,0,231506,2
+mode,previous,24,12,1,105,2,1,1,1,21,8,5,1,0,235000,2
+mode,boundary,24,12,1,105,0,1,1,1,21,8,5,0,0,235000,2
+mode,capped,24,12,1,105,0,1,1,1,21,8,5,0,0,230582,2
+original,previous,24,14,2,90,2,1,1,0,19,15,7,0,0,235000,4
+original,boundary,24,14,2,91,0,1,1,0,19,16,7,0,0,235000,4
+original,capped,24,14,2,91,0,1,1,1,20,13,7,0,0,228077,3
