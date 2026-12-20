@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="416" viewBox="0 0 1040 416" role="img" aria-labelledby="title">
+<title id="title">A synthetic order conflict and measured upper bounds on complete programs</title>
+<rect width="1040" height="416" fill="white"/>
+<g font-family="Arial, sans-serif">
+<line x1="484" y1="15" x2="484" y2="401" stroke="#CFDDE5" stroke-width="1" stroke-dasharray="none"/>
+<text x="18" y="32" fill="#153045" font-size="20" font-weight="700" text-anchor="start">A   When a shared curve cannot work</text>
+<text x="18" y="61" fill="#516777" font-size="15" font-weight="400" text-anchor="start">Synthetic example with two 60 mm receivers</text>
+<text x="18" y="96" fill="#153045" font-size="14" font-weight="700" text-anchor="start">Acceptable gather multiplier</text>
+<line x1="67" y1="308.0" x2="442" y2="308.0" stroke="#DCE6EC" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="313.0" fill="#516777" font-size="14" font-weight="400" text-anchor="end">1.1</text>
+<line x1="67" y1="276.0" x2="442" y2="276.0" stroke="#DCE6EC" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="281.0" fill="#516777" font-size="14" font-weight="400" text-anchor="end">1.2</text>
+<line x1="67" y1="244.0" x2="442" y2="244.0" stroke="#DCE6EC" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="249.0" fill="#516777" font-size="14" font-weight="400" text-anchor="end">1.3</text>
+<line x1="67" y1="212.0" x2="442" y2="212.0" stroke="#DCE6EC" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="217.0" fill="#516777" font-size="14" font-weight="400" text-anchor="end">1.4</text>
+<line x1="67" y1="180.0" x2="442" y2="180.0" stroke="#DCE6EC" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="185.0" fill="#516777" font-size="14" font-weight="400" text-anchor="end">1.5</text>
+<line x1="67" y1="148.0" x2="442" y2="148.0" stroke="#DCE6EC" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="153.0" fill="#516777" font-size="14" font-weight="400" text-anchor="end">1.6</text>
+<line x1="150" y1="156.0" x2="150" y2="204.0" stroke="#007B72" stroke-width="5" stroke-dasharray="none"/>
+<line x1="138" y1="204.0" x2="162" y2="204.0" stroke="#007B72" stroke-width="3" stroke-dasharray="none"/>
+<line x1="138" y1="156.0" x2="162" y2="156.0" stroke="#007B72" stroke-width="3" stroke-dasharray="none"/>
+<text x="169" y="185.0" fill="#007B72" font-size="15" font-weight="700" text-anchor="start">1.50</text>
+<text x="150" y="331" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">1.2</text>
+<line x1="355" y1="240.0" x2="355" y2="280.0" stroke="#AE411D" stroke-width="5" stroke-dasharray="none"/>
+<line x1="343" y1="280.0" x2="367" y2="280.0" stroke="#AE411D" stroke-width="3" stroke-dasharray="none"/>
+<line x1="343" y1="240.0" x2="367" y2="240.0" stroke="#AE411D" stroke-width="3" stroke-dasharray="none"/>
+<text x="374" y="265.0" fill="#AE411D" font-size="15" font-weight="700" text-anchor="start">1.25</text>
+<text x="355" y="331" fill="#153045" font-size="15" font-weight="700" text-anchor="middle">1.6</text>
+<line x1="164" y1="204.0" x2="436" y2="204.0" stroke="#007B72" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="244" y="355" fill="#516777" font-size="14" font-weight="400" text-anchor="middle">Generated donor / receiver length</text>
+<text x="18" y="390" fill="#153045" font-size="15" font-weight="700" text-anchor="start">The larger input requires a smaller output.</text>
+<text x="508" y="32" fill="#153045" font-size="20" font-weight="700" text-anchor="start">B   How many designs can one curve fit?</text>
+<text x="508" y="61" fill="#516777" font-size="15" font-weight="400" text-anchor="start">303 designs with nonmodal gathers, fixed Shape roles</text>
+<text x="508" y="96" fill="#153045" font-size="14" font-weight="700" text-anchor="start">Input score</text>
+<text x="854" y="96" fill="#007B72" font-size="14" font-weight="700" text-anchor="end">Shared</text>
+<text x="1018" y="96" fill="#246298" font-size="14" font-weight="700" text-anchor="end">Per design</text>
+<text x="508" y="128" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Constant</text>
+<rect x="696" y="117" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="117" width="7.041" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="128" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">3</text>
+<rect x="860" y="117" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="117" width="21.122" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="128" fill="#246298" font-size="15" font-weight="700" text-anchor="end">9</text>
+<text x="508" y="158" fill="#153045" font-size="15" font-weight="700" text-anchor="start">Generated ratio</text>
+<rect x="696" y="147" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="147" width="14.082" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="158" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">6</text>
+<rect x="860" y="147" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="147" width="84.490" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="158" fill="#246298" font-size="15" font-weight="700" text-anchor="end">36</text>
+<text x="508" y="188" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Graph</text>
+<rect x="696" y="177" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="177" width="14.082" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="188" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">6</text>
+<rect x="860" y="177" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="177" width="42.245" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="188" fill="#246298" font-size="15" font-weight="700" text-anchor="end">18</text>
+<text x="508" y="218" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Shape</text>
+<rect x="696" y="207" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="207" width="23.469" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="218" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">10</text>
+<rect x="860" y="207" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="207" width="84.490" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="218" fill="#246298" font-size="15" font-weight="700" text-anchor="end">36</text>
+<text x="508" y="248" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Metric</text>
+<rect x="696" y="237" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="237" width="18.776" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="248" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">8</text>
+<rect x="860" y="237" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="237" width="86.837" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="248" fill="#246298" font-size="15" font-weight="700" text-anchor="end">37</text>
+<text x="508" y="278" fill="#153045" font-size="15" font-weight="400" text-anchor="start">No image</text>
+<rect x="696" y="267" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="267" width="14.082" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="278" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">6</text>
+<rect x="860" y="267" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="267" width="44.592" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="278" fill="#246298" font-size="15" font-weight="700" text-anchor="end">19</text>
+<text x="508" y="308" fill="#153045" font-size="15" font-weight="400" text-anchor="start">Shifted image</text>
+<rect x="696" y="297" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="297" width="16.429" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="308" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">7</text>
+<rect x="860" y="297" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="297" width="72.755" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="308" fill="#246298" font-size="15" font-weight="700" text-anchor="end">31</text>
+<line x1="508" y1="319" x2="1018" y2="319" stroke="#CFDDE5" stroke-width="1" stroke-dasharray="none"/>
+<text x="508" y="338" fill="#153045" font-size="15" font-weight="700" text-anchor="start">Reference ratio</text>
+<rect x="696" y="327" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="696" y="327" width="110.306" height="11.000" rx="2" fill="#007B72"/>
+<text x="854" y="338" fill="#007B72" font-size="15" font-weight="700" text-anchor="end">47</text>
+<rect x="860" y="327" width="115.000" height="11.000" rx="2" fill="#EDF2F5"/>
+<rect x="860" y="327" width="110.306" height="11.000" rx="2" fill="#246298"/>
+<text x="1018" y="338" fill="#246298" font-size="15" font-weight="700" text-anchor="end">47</text>
+<text x="508" y="385" fill="#516777" font-size="14" font-weight="400" text-anchor="start">All counts allow the evaluator to choose the curve.</text>
+<text x="508" y="405" fill="#516777" font-size="14" font-weight="400" text-anchor="start">49 designs have correct roles. Reference lengths are privileged.</text>
+</g></svg>
