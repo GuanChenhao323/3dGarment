@@ -1,0 +1,6 @@
+arm,method,n,complete,full_rule,before,after,either,interval,dual,both,upper,open
+program,emitted,500,126,67,64,64,64,3,3,3,64,0
+program,procedure,500,126,64,58,58,58,3,3,3,61,3
+program,equal,500,126,32,32,32,32,0,0,0,32,0
+geometry,procedure,500,141,70,63,65,65,2,2,2,68,3
+geometry,equal,500,141,34,34,34,34,0,0,0,34,0

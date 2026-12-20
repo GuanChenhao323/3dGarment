@@ -276,4 +276,10 @@ The middle row rules out an explanation based solely on poor ranking. On 32 desi
 
 For the same fixed panel selections under independent declarations, individual edge intervals excluded 25 of the 42 novel plans. A [joint bound](../docs/panel-shared-motion-results.md) excluded one more. Two requests at a shared vertex were separately feasible but together required a residual of at least 3.95 mm. We found feasible displacements for all 16 other plans. Recomputing the length derivatives with a cumulative movement limit added 14 successes to the original two. Only three of these additional solutions passed cutting checks. Ten of the 14 selections already had cutting defects before adjustment. These results assume the designer supplies the correct seam plan and declarations.
 
+## S13. Does better projection improve autonomous generation?
+
+On 500 paired development images, we [tested the same iterative solver](../docs/guarded-autonomous-results.md) on the models’ own drawings and seam assignments. We accepted a replacement only if it met all requested lengths within budget and passed cutting checks. Program satisfied 171 of its own instruction sets, up from 156. Thirteen of the 15 additional cases lacked a complete correspondence and two had instruction errors. T2 increased from 108 to 110. Independent verification remained at 76 and joint success at 64. On Geometry with procedure lookup, joint success increased from 63 to 65.
+
+A post hoc bound explains the unchanged joint count for Program. Only 67 outputs recovered all rules under the initial correspondence. On the three remaining failures, both independent edge intervals and replayed dual bounds exclude simultaneous satisfaction of the emitted commands. Holding the original drawing, requests, controls and 10 mm motion budget fixed, 64 is the maximum joint count attainable by endpoint projection on this development set.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
