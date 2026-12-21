@@ -1,0 +1,10 @@
+scope,rule,n,already,rejection,none,exhausted,accepted,tried,truncated,cut,residual,solver_failed,relation_rejected,max_raw_um
+all,program,500,220,0,228,42,10,359,41,22,327,0,0,66504
+all,mode,500,186,0,263,42,9,361,40,14,338,0,0,66504
+all,equal,500,182,0,291,24,3,187,22,16,168,0,0,66504
+unseen,program,111,14,0,85,11,1,96,11,6,89,0,0,32333
+unseen,mode,111,11,0,86,12,2,109,12,6,101,0,0,32333
+unseen,equal,111,13,0,92,6,0,48,6,0,48,0,0,0
+novel,program,42,2,0,36,4,0,32,4,0,32,0,0,0
+novel,mode,42,2,0,36,4,0,32,4,0,32,0,0,0
+novel,equal,42,3,0,39,0,0,0,0,0,0,0,0,0
