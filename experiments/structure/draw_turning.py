@@ -113,7 +113,6 @@ def run(root, paired, first, published):
         base.check(out, "all")
     part = "first" if first else "all"
     ids = PILOT if first else range(1, 501)
-    result = []
     files = {}
     for i, r in zip(ids, rows(root, paired, ids), strict=True):
         f = out / f"case_{i:03d}.json"
@@ -126,7 +125,6 @@ def run(root, paired, first, published):
         else:
             record_json(f, obj)
         files[f.name] = digest(f)
-        result.append(r)
         if i % 50 == 0:
             print(i, flush=True)
     if not published:
@@ -136,7 +134,7 @@ def run(root, paired, first, published):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for k in ("root", "paired", "refs"):
+    for k in ("root", "paired"):
         p.add_argument(k, type=Path)
     p.add_argument("--first", action="store_true")
     p.add_argument("--published", action="store_true")
