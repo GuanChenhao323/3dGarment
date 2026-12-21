@@ -408,4 +408,12 @@ The conditional predictor gained 28 signed orders and lost nine. Of those 28 gai
 
 On the same conditional drawings, predicted instructions yielded 77 verified full programs versus 65 for the training mode, a gain of 12 with no loss. Geometric verification alone favored the mode by three designs (85 versus 82). Relative to the earlier Coupled generator with the Partners layout, mean IoU and stitch F1 dropped by .0259 and .0243. Rejections accounted for .0225 and .0199 of these drops. The original generator remains the comparison method.
 
+## S28. Testing whether the stitched edges need to turn
+
+For the 78 Coupled designs with exact contours and instructions from S27, geometric matching lost ten before any projection. Fixing the panel assignment returned by the geometric matcher excluded the correct signed cyclic structure on all ten. Among the other 68, thirteen failed T2. In these thirteen cases, even reference declarations had no feasible solution under the original fixed-direction closure constraints within a 10 mm L1 displacement per vertex. Only three were excluded by the looser bound that lets the endpoints of each seam move independently and retains normalized curve shape.
+
+We allowed the chord of each stitched line or Bézier curve to rotate. A Bézier control stays at a fixed complex coordinate relative to its chord. Its displacement depends linearly on the endpoint displacements. Bounding the displacements of all controls bounds the entire curve. We linearized length at most five times, rechecked the nonlinear residuals and accepted only complete solutions of the predicted requests. Both the fixed-direction control and this alternative used the same initial drawings and the same total movement bound.
+
+The [rotation experiment](../docs/turning-seams-results.md) yielded 166 designs satisfying their own predictions, compared with 157 for the fixed-direction control and 152 for the original decoder. Only two of the thirteen T2 failures became verified full programs. Across all 500, verified full programs rose from 75 to 77 and cut failures rose from 67 to 68. The acceptance check guarded against a new defect relative to the raw drawing. A cut defect corrected by the original solver could persist in the alternative. We retained the original solver.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
