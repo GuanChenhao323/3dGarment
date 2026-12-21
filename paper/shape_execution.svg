@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="525" viewBox="0 0 944 525" role="img" aria-labelledby="title desc">
+<title id="title">How much does executing the predicted requests add?</title>
+<desc id="desc">Results for the same 500 designs. On the selected drawings the complete success count goes from 71 to 82 with new declarations and reaches 86 after solving. Geometric verification alone falls from 90 to 89. Free and Direct show the same small increment in full programs.</desc>
+<rect width="944" height="525" fill="white"/>
+<text x="24" y="36" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#153045">How much does executing the requests add?</text>
+<text x="24" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">500 development images per row. Bars show counts from 0 to 100.</text>
+<text x="24" y="103" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#153045">A    Drawings selected by predicted requests</text>
+<text x="24" y="136" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Solved with</text>
+<text x="209" y="136" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Reported list</text>
+<text x="410" y="136" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Geometry verified</text>
+<text x="672" y="136" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Full program verified</text>
+<text x="24" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">Mode</text>
+<text x="209" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">Mode</text>
+<rect x="410" y="155" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="410" y="155" width="171.90" height="14" fill="#246298"/>
+<text x="611" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">90</text>
+<rect x="672" y="155" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="672" y="155" width="135.61" height="14" fill="#246298"/>
+<text x="873" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">71</text>
+<text x="24" y="201" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">Mode</text>
+<text x="209" y="201" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">Predicted</text>
+<rect x="410" y="188" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="410" y="188" width="171.90" height="14" fill="#AE411D"/>
+<text x="611" y="201" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">90</text>
+<rect x="672" y="188" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="672" y="188" width="156.62" height="14" fill="#AE411D"/>
+<text x="873" y="201" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">82</text>
+<text x="24" y="234" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Predicted</text>
+<text x="209" y="234" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Predicted</text>
+<rect x="410" y="221" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="410" y="221" width="169.99" height="14" fill="#007B72"/>
+<text x="611" y="234" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">89</text>
+<rect x="672" y="221" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="672" y="221" width="164.26" height="14" fill="#007B72"/>
+<text x="873" y="234" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">86</text>
+<text x="24" y="267" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Predicted</text>
+<text x="209" y="267" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Mode</text>
+<rect x="410" y="254" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="410" y="254" width="169.99" height="14" fill="#516777"/>
+<text x="611" y="267" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">89</text>
+<rect x="672" y="254" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="672" y="254" width="135.61" height="14" fill="#516777"/>
+<text x="873" y="267" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">71</text>
+<path d="M24 290H920" stroke="#b9cdd6"/>
+<text x="24" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#153045">B    Full programs verified on each drawing source</text>
+<text x="181" y="356" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">Mode</text>
+<text x="433" y="356" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">Change list only</text>
+<text x="685" y="356" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Change list and solve</text>
+<text x="24" y="389" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">Free</text>
+<rect x="181" y="376" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="181" y="376" width="120.33" height="14" fill="#246298"/>
+<text x="382" y="389" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">63</text>
+<rect x="433" y="376" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="433" y="376" width="139.43" height="14" fill="#AE411D"/>
+<text x="634" y="389" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">73</text>
+<rect x="685" y="376" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="685" y="376" width="143.25" height="14" fill="#007B72"/>
+<text x="886" y="389" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">75</text>
+<text x="24" y="422" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">Direct</text>
+<rect x="181" y="409" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="181" y="409" width="129.88" height="14" fill="#246298"/>
+<text x="382" y="422" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">68</text>
+<rect x="433" y="409" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="433" y="409" width="150.89" height="14" fill="#AE411D"/>
+<text x="634" y="422" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">79</text>
+<rect x="685" y="409" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="685" y="409" width="158.53" height="14" fill="#007B72"/>
+<text x="886" y="422" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">83</text>
+<text x="24" y="455" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">Selected</text>
+<rect x="181" y="442" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="181" y="442" width="135.61" height="14" fill="#246298"/>
+<text x="382" y="455" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">71</text>
+<rect x="433" y="442" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="433" y="442" width="156.62" height="14" fill="#AE411D"/>
+<text x="634" y="455" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">82</text>
+<rect x="685" y="442" width="191.00" height="14" fill="#e7edf0"/>
+<rect x="685" y="442" width="164.26" height="14" fill="#007B72"/>
+<text x="886" y="455" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">86</text>
+<text x="24" y="501" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">Full verification requires the correct list, satisfaction of every request and independent geometric verification.</text>
+</svg>

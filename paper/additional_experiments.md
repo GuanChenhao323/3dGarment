@@ -426,4 +426,18 @@ The [choice experiment](../docs/placement-results.md) selected Direct on 70 of 5
 
 Choosing by equality and then executing the predictions recovered 85 verified full programs. Choosing by predicted instructions gave only one more. On the same drawings chosen by predicted instructions, switching execution from the mode to predictions increased the verified full-program count from 71 to 86. Independent geometric verification alone gained six and lost seven. The development evidence supports complementary coordinate predictions and better recovery of intended requests. It leaves the geometric benefit over the mode uncertain.
 
+## S30. Does joint shape prediction restore correspondence?
+
+For similar generated panels we estimated the covariance of their centered vertices using up to 64 neighboring training pairs. We held the predicted slots, edge masks, curve tokens, stitches and commands fixed. Over the 500 Direct drawings, complete matching rose from 176 to 191 using the paired covariance. Independent marginal updates yielded 178, and shuffling the pairing within each neighborhood yielded 174. The number with a complete match, correct commands and a feasible linear projection rose from 85 to 92. This screen starts the 10 mm budget at the newly predicted coordinates. A vertex could move by as much as 401.346 mm in L1 distance during prediction.
+
+Only one of the ten assignment failures from S29 recovered, below the required two. Greedy selection had already allocated a member of 16 of the 21 conflicting pairs. We stopped the [shape experiment](../docs/shape-execution-results.md#s30-jointly-drawing-similar-panels) before nonlinear verification.
+
+## S31. Does a correct program require a different drawing?
+
+We crossed the lists reported in S29 with the projected coordinates, keeping the original drawing choice and initial correspondence fixed. A full success requires independent geometric verification, a correct list and satisfaction of every reported request within 3 mm.
+
+![Mode and predicted requests crossed with their projected coordinates](shape_execution.svg)
+
+Eleven of the 15 additional verified programs in S29 already met the predicted requests on coordinates obtained with the mode. The remaining four needed both changes. The [increment from execution](../docs/shape-execution-results.md#s31-holding-the-commands-fixed-when-evaluating-execution) was +0.80 percentage points (95% contour-group interval +0.19 to +1.68), short of the prespecified five designs. Independent geometric verification fell by one. With the predicted list attached throughout, projecting for equality recovered 65 full programs, projecting for the mode recovered 82 and projecting for predicted requests recovered 86. The small difference against the stronger baseline limits the claim for unedited designs.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

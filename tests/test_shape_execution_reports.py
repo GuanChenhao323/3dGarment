@@ -137,3 +137,11 @@ def test_placement_execution():
         assert x["gain"] == sum(
             x[k] for k in ("attach_only", "verification", "residual", "both")
         )
+
+
+def test_execution_chart():
+    from experiments.structure.plot_shape_execution import ROOT, figure
+
+    assert (ROOT / "paper" / "shape_execution.svg").read_text(
+        encoding="utf8"
+    ) == figure()
