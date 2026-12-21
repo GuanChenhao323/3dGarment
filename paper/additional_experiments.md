@@ -496,4 +496,12 @@ Pooled recovered 90 more commands than the original predictor at matched pairs. 
 
 We then gave a diagnostic selector access to the reference on the same generated drawings. Choosing among 15 complete lists could not increase joint success above 84 on the fixed Program solution. Choosing instructions independently for every stitch raised the upper bound to 86. Only 87 of the drawings passed geometric verification. This limits selection on those fixed coordinates.
 
+## S44. Projecting the correct requests
+
+[Transfer the independent declarations](../docs/declared-projection-results.md) only on the 179 completely matched drawings. Keep the other 321 failures in the denominator. On the S42 raw predictions chosen with Mode, 84 of 500 passed jointly with Program. Substituting the reference on the existing solution raised this to 87. Solving again within 10 mm raised it to 115. All 15 recoveries on the 40 amount-only errors required new coordinates. This diagnostic uses privileged information.
+
+## S45. When independent edges cannot reach the intended lengths
+
+Of 64 remaining failures on fully matched drawings, two passed the linear screen. Of the other 62, [36 had a stitch outside the length bounds](../docs/declared-projection-results.md#s45-why-did-64-fully-assigned-drawings-still-fail) even with independent 10 mm motion of endpoints and controls. A different raw drawing could address errors beyond this local budget. No unfamiliar graph had complete correspondence.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

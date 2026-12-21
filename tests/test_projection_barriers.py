@@ -30,3 +30,23 @@ def test_corner_envelope(edge):
         v *= 10 * rng.random((len(v), 1)) / np.abs(v).sum(axis=1, keepdims=True)
         new = type(edge)(*(original + v))
         assert lo <= new.length() <= hi
+
+
+def test_category_partition():
+    from tests.test_plan_evidence_tables import read
+
+    causes = {r["scope"]: r for r in read("projection_causes")}
+    seams = {(r["scope"], r["kind"]): r for r in read("barrier_seams")}
+    for v in read("barrier_designs"):
+        k = v["scope"]
+        z = causes[k]
+        assert v["screen"] == z["screen"]
+        assert v["free"] + v["fixed"] + v["closure"] + v["coupled"] == z["outside"]
+        w = seams[k, "all"]
+        assert w["fixed_designs"] == v["free"] + v["fixed"]
+        assert w["free_designs"] == v["free"] and w["closure_designs"] == v["closure"]
+        for col in ("total_seams", "free_seams", "fixed_seams", "closure_seams"):
+            assert w[col] == sum(
+                seams[k, kind][col] for kind in ("seam_equal", "ease", "gather")
+            )
+        assert w["free_seams"] <= w["fixed_seams"] <= w["total_seams"]
