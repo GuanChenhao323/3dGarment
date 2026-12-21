@@ -1,0 +1,3 @@
+part,method,n,first_plan,first_graph,first_contour,ties,lead_tie,distinct_graphs,distinct_contours
+all,plain,500,500,500,500,198,0,1673,1833
+all,typed,500,500,500,500,185,0,1676,1843

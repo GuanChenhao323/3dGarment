@@ -81,3 +81,38 @@ def test_support_and_novelty_conservation():
             bound = r["supported"]
         assert support[tag, m, "shape"]["hits"] == v["positions"]
         assert support[tag, m, "full"]["hits"] == v["common"]
+
+
+def test_structure_lists_and_renaming():
+    for part, n in (("first", 16), ("all", 500)):
+        ties = table("port_graph_ties_" + part, ("part", "method"))
+        classes = table("port_classes_" + part, ("method",))
+        for method in ("plain", "typed"):
+            a, b = ties[part, method], classes[method,]
+            assert a["n"] == n == b["n"]
+            assert a["first_plan"] == a["first_graph"] == a["first_contour"] == n
+            assert 0 == a["lead_tie"] <= a["ties"] <= n
+            assert a["distinct_contours"] == b["named_contours"]
+            assert a["distinct_graphs"] == b["named_graphs"]
+            assert b["named_count"] == 4 * n
+            assert b["named_graphs"] <= b["named_contours"] <= 4 * n
+            assert b["lost_contours"] == b["named_contours"] - b["named_graphs"]
+            assert b["lost_variant"] <= b["duplicated"] <= n
+            assert b["unique_graphs"] == b["named_graphs"] + b["added_contours"]
+            assert b["unique_graphs"] <= 4 * n - b["incomplete"]
+            assert 4 * n <= b["used"] <= b["returned"] <= 64 * n
+            if part == "first":
+                assert a["different_graph"] == 0
+                assert a["different_contour"] <= a["changed"]
+
+
+def test_paired_graphic_uses_published_rows():
+    from experiments.structure.plot_port_contrasts import figure
+
+    assert (REPORTS.parent / "paper" / "port_contrasts.svg").read_text(
+        encoding="utf8"
+    ) == figure()
+    a = table("late_port_pairs", ("support", "method", "control", "metric"))
+    change = a["all", "typed", "late", "full"]
+    assert change["rise"] == change["fall"] == 2
+    assert change["lo_ppm"] < 0 < change["hi_ppm"]

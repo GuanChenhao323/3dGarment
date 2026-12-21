@@ -36,6 +36,45 @@ The [pilot comparison](../reports/port_certificates_first.csv) checks four propo
 
 Examining each position, 17 plans differed. All 17 paired graphs agreed up to renaming. Two positions disagreed on the oriented boundary. On one Plain input the fourth named graph in the original list had no copy in the independent four. Equal objective values therefore do not justify replacing even a whole list with another solver's output. The [follow-up](port-graph-classes.md) counts distinct graphs after renaming while retaining both original lists.
 
+## Ranking on the full development inputs
+
+The [integer search](../reports/port_graph_ties_all.csv) returned four distinct named graphs for every input in both arms. Every first plan, including instructions, matched the sealed S57 prediction. In Plain, 198 lists contained an exact integer tie. In Typed, 185 did. None included a tie at first place among named graphs. This does not rule out tied local options representing the same graph. The [pilot comparison by position](../reports/port_graph_ties_first.csv) is the available cross-solver check. The original S62 full comparison remains pending.
+
+For each input we counted unique predicted panel multigraphs and then unique oriented boundary layouts under panel renaming. The second test preserves free positions, flips and cyclic stitch order. We sum counts across inputs, so the same layout on two different inputs counts twice. We use no reference data for these numbers.
+
+| Planner | Named proposals | Distinct graphs | Additional boundary variants on those graphs | Repeated boundaries |
+|---|---:|---:|---:|---:|
+| Plain | 2,000 | 1,673 | 160 | 167 |
+| Typed | 2,000 | 1,676 | 167 | 157 |
+
+Filling the list only with different graphs removes 167 distinct Typed boundary alternatives. Removing repeated boundaries alone would free 157 positions. These operations can have different effects on missing contacts and misplaced free edges. Neither count measures correctness.
+
+## Reproduction
+
+Use the [server setup](port-panel-results.md#replay) with the existing S57 and S62 archives. The run does not require the reference path. Restrict the shell to one of the allowed CPU cores. On a fresh run, produce the S62 pilot with `port_menus.py` and `--first` before the following commands. To verify a completed archive in place, add `--published` to the appropriate stage after the corresponding report is committed.
+
+```bash
+s=experiments/structure
+call=("${cpu[@]}" "$s/certify_port_graphs.py" "$ft" "$star" "$paired" "$v/features" "$v/../features")
+"${call[@]}" --first
+"${call[@]}"
+# Wait for both independently generated lists to finish before comparing them.
+"${call[@]}" --check
+```
+
+The first command fits the 128-design check, fits 10,000 training rows and compares the two pilot lists. The second audits the pilot before generating all inputs and verifies that pilot predictions replay exactly. The third reads both complete archives and verifies all prediction hashes, the pilot subset, the input identities, the engine and protocol before comparing. The two prediction folders are separate. No choices are replaced using these comparisons.
+
+## S64. Holding four different multigraphs
+
+For each input, walk down the same ranking until four different multigraphs are available, preserving the first alternative for each. The [pilot](../reports/port_classes_first.csv) and [full generation](../reports/port_classes_all.csv) both reached the requested count without a node or list limit. We fetched prefixes in batches, so the number physically returned exceeds the number needed to reach a fourth graph. The initial four proposals were already available. All counts below describe the generated lists alone.
+
+| Planner | Inputs with a repeated graph | Mean rank of fourth distinct graph | Maximum rank | Inputs losing a distinct boundary | Boundary losses | Boundary additions |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain | 306 / 500 | 4.896 | 9 | 141 | 160 | 327 |
+| Typed | 301 / 500 | 4.910 | 9 | 148 | 167 | 324 |
+
+For example, two panels may be connected by exactly two stitches in both proposals, yet the proposals may differ in the number of free edges between the stitches. Counting only different multigraphs discards one such alternative. The increase in distinct structures cannot establish whether the discarded or added boundaries resemble the intended designs. Target-based comparisons wait for the sealed S62 results and independent ranking audit. The first plan is fixed throughout.
+
 ## Reproduction
 
 Use the [server setup](port-panel-results.md#replay) with the existing S57 and S62 archives. The run does not require the reference path. Restrict the shell to one of the allowed CPU cores. On a fresh run, produce the S62 pilot with `port_menus.py` and `--first` before the following commands. To verify a completed archive in place, add `--published` to the appropriate stage after the corresponding report is committed.

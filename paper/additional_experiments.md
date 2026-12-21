@@ -564,10 +564,16 @@ Both vocabularies can express 38 of the 42 unfamiliar panel graphs with every fr
 
 ## S60. Does joint selection explain the gain?
 
+![Paired effects of when and how each predictor uses the image](port_contrasts.svg)
+
 A [reader given the same image](../docs/late-port-reader.md) recovered 110 complete ordered lists after Plain had already fixed its layout. Typed gained two and lost two against this control. The 95% paired interval across contour groups was [−0.80, 0.81] percentage points. Shifting only the reader's image reduced the count from 110 to 91. The initial comparison confounded image access at the role decision with the order of prediction.
 
 ## S61. How often did the model select an unfamiliar graph?
 
 Among the 42 unfamiliar panel graphs, Typed [returned a familiar graph](../docs/port-panel-results.md#s61-what-did-the-model-actually-recombine) on 24 designs, a different unfamiliar graph on 15, and the intended graph on three. Just one preserved every boundary position.
+
+## S62–S64. What counts as a different proposal?
+
+The same connections may use different panel names. We [ranked distinct named graphs](../docs/port-certificates-results.md) and then checked for repeated graphs after renaming. Among 500 Typed lists with four proposals apiece, 301 contained a repeat. Following the ranking until four different multigraphs were present added 324 graph choices across inputs. It also discarded 167 different cyclic boundary layouts on the existing graphs. These are counts of generated alternatives. They do not measure target recovery.
 
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

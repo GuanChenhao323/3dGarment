@@ -1,0 +1,3 @@
+method,n,named_count,named_graphs,named_contours,unique_graphs,lost_contours,added_contours,duplicated,lost_variant,incomplete,node_limit,exhausted,name_limit,returned,used,nodes,gap_nano,max_used
+plain,500,2000,1673,1833,2000,160,327,306,141,0,0,0,0,3232,2448,137380,230165232492,9
+typed,500,2000,1676,1843,2000,167,324,301,148,0,0,0,0,3212,2455,342092,220289106359,9

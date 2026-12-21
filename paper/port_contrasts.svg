@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="384" viewBox="0 0 1060 384" role="img" aria-labelledby="title desc">
+<title id="title">Effect of access to the image when assigning seam roles</title>
+<desc id="desc">Joint prediction and late consensus each recovered 110 ordered programs. Their paired difference interval includes zero. Both improved over the training mode.</desc>
+<rect width="1060" height="384" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="22" y="32" font-size="24" fill="#153045" font-weight="700" text-anchor="start">Does choosing seam roles earlier improve the generated program?</text>
+<text x="22" y="60" font-size="16" fill="#516777" font-weight="400" text-anchor="start">500 development images. Each comparison counts complete ordered instruction lists, including numerical settings.</text>
+<text x="22" y="100" font-size="15" fill="#516777" font-weight="700" text-anchor="start">Methods compared</text>
+<text x="309" y="100" font-size="15" fill="#516777" font-weight="700" text-anchor="middle">Correct lists</text>
+<text x="411" y="100" font-size="15" fill="#516777" font-weight="700" text-anchor="middle">Gain / loss</text>
+<text x="737" y="88" font-size="15" fill="#516777" font-weight="700" text-anchor="middle">Paired difference in percentage points</text>
+<text x="1038" y="100" font-size="15" fill="#516777" font-weight="700" text-anchor="end">Net</text>
+<path d="M477 116L477 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="477" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">-2</text>
+<path d="M535 116L535 318" stroke="#9aaeb7" stroke-width="1.6"/>
+<text x="535" y="108" font-size="13" fill="#516777" font-weight="700" text-anchor="middle">0</text>
+<path d="M593 116L593 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="593" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">2</text>
+<path d="M651 116L651 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="651" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">4</text>
+<path d="M709 116L709 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="709" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">6</text>
+<path d="M767 116L767 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="767" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">8</text>
+<path d="M825 116L825 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="825" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">10</text>
+<path d="M883 116L883 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="883" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">12</text>
+<path d="M941 116L941 318" stroke="#e1eaee" stroke-width="1"/>
+<text x="941" y="108" font-size="13" fill="#516777" font-weight="400" text-anchor="middle">14</text>
+<text x="22" y="142" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Joint vs. training mode</text>
+<text x="309" y="142" font-size="16" fill="#153045" font-weight="400" text-anchor="middle">110 / 63</text>
+<text x="411" y="142" font-size="16" fill="#516777" font-weight="400" text-anchor="middle">47 / 0</text>
+<path d="M704.914 137L924.818 137" stroke="#007B72" stroke-width="3"/>
+<path d="M704.914 132L704.914 142" stroke="#007B72" stroke-width="2"/>
+<path d="M924.818 132L924.818 142" stroke="#007B72" stroke-width="2"/>
+<circle cx="807.6" cy="137" r="5" fill="#007B72"/>
+<text x="1038" y="142" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">+9.40</text>
+<text x="22" y="182" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Late consensus vs. mode</text>
+<text x="309" y="182" font-size="16" fill="#153045" font-weight="400" text-anchor="middle">110 / 63</text>
+<text x="411" y="182" font-size="16" fill="#516777" font-weight="400" text-anchor="middle">47 / 0</text>
+<path d="M702.864 177L925.024 177" stroke="#007B72" stroke-width="3"/>
+<path d="M702.864 172L702.864 182" stroke="#007B72" stroke-width="2"/>
+<path d="M925.024 172L925.024 182" stroke="#007B72" stroke-width="2"/>
+<circle cx="807.6" cy="177" r="5" fill="#007B72"/>
+<text x="1038" y="182" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">+9.40</text>
+<text x="22" y="222" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Late vs. shifted image</text>
+<text x="309" y="222" font-size="16" fill="#153045" font-weight="400" text-anchor="middle">110 / 91</text>
+<text x="411" y="222" font-size="16" fill="#516777" font-weight="400" text-anchor="middle">19 / 0</text>
+<path d="M586.098 217L715.006 217" stroke="#007B72" stroke-width="3"/>
+<path d="M586.098 212L586.098 222" stroke="#007B72" stroke-width="2"/>
+<path d="M715.006 212L715.006 222" stroke="#007B72" stroke-width="2"/>
+<circle cx="645.2" cy="217" r="5" fill="#007B72"/>
+<text x="1038" y="222" font-size="16" fill="#007B72" font-weight="700" text-anchor="end">+3.80</text>
+<text x="22" y="262" font-size="17" fill="#153045" font-weight="400" text-anchor="start">Joint vs. local reader</text>
+<text x="309" y="262" font-size="16" fill="#153045" font-weight="400" text-anchor="middle">110 / 109</text>
+<text x="411" y="262" font-size="16" fill="#516777" font-weight="400" text-anchor="middle">4 / 3</text>
+<path d="M516.489 257L567.222 257" stroke="#246298" stroke-width="3"/>
+<path d="M516.489 252L516.489 262" stroke="#246298" stroke-width="2"/>
+<path d="M567.222 252L567.222 262" stroke="#246298" stroke-width="2"/>
+<circle cx="540.8" cy="257" r="5" fill="#246298"/>
+<text x="1038" y="262" font-size="16" fill="#246298" font-weight="700" text-anchor="end">+0.20</text>
+<text x="22" y="302" font-size="17" fill="#153045" font-weight="700" text-anchor="start">Joint vs. late consensus</text>
+<text x="309" y="302" font-size="16" fill="#153045" font-weight="400" text-anchor="middle">110 / 110</text>
+<text x="411" y="302" font-size="16" fill="#516777" font-weight="400" text-anchor="middle">2 / 2</text>
+<path d="M511.661 297L558.577 297" stroke="#246298" stroke-width="3"/>
+<path d="M511.661 292L511.661 302" stroke="#246298" stroke-width="2"/>
+<path d="M558.577 292L558.577 302" stroke="#246298" stroke-width="2"/>
+<circle cx="535.0" cy="297" r="5" fill="#246298"/>
+<text x="1038" y="302" font-size="16" fill="#246298" font-weight="700" text-anchor="end">0.00</text>
+<path d="M22 322L1038 322" stroke="#bdcbd0" stroke-width="1"/>
+<text x="22" y="346" font-size="16" fill="#516777" font-weight="400" text-anchor="start">Positive values favor the first method. Bars show 95% percentile intervals from 10,000 resamples of 325 contour groups.</text>
+<text x="22" y="370" font-size="16" fill="#153045" font-weight="700" text-anchor="start">Joint and late consensus both succeeded on 108 designs. Each method also recovered two that the other missed.</text>
+</g></svg>

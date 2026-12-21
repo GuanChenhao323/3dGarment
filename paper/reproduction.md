@@ -2047,3 +2047,5 @@ The supplementary studies on [recurring structure](../docs/recurring-structures-
 The [visual reconstruction and learned edit selector](../docs/visual-residual-results.md#reproduction) reuse the original Typed predictions and the separate 8,000-image training planner. Both decisions use the same candidate pool. Regenerate the S21 figure with `python -B -m experiments.structure.plot_edit_pool`.
 
 The [joint boundary and late-reader experiments](../docs/port-panel-results.md#replay) include a training membership check for all generated structures. With only the published tables, run `python -B -m pytest -q -p no:cacheprovider tests/test_port_panel_aggregates.py` to check the denominators, fixed controls, paired transitions and representability bounds.
+
+The [independent ranking audit](../docs/port-certificates-results.md#reproduction) records integer ties separately from differences in the proposed graphs. Rebuild the S60 paired comparison with `python -B -m experiments.structure.plot_port_contrasts`.
