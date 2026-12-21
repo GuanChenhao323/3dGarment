@@ -8,7 +8,12 @@ def test_swap_preserves_marginal_estimate():
     x = np.hstack((z, z))
     q = np.r_[np.ones(8), -np.ones(8)]
     scores = study.update(x, q, 8)
-    assert np.linalg.norm(scores["joint"]) < 1e-8
+    # A common nonzero sample mean can shift both halves together.
+    np.testing.assert_allclose(scores["joint"][:8], scores["joint"][8:], atol=1e-10)
+    variance = 0.05**2 * np.square(z).sum(1).mean() / 4
+    cov = np.cov(z.T)
+    expected = variance * np.linalg.solve(2 * cov + variance * np.eye(8), z.mean(0))
+    np.testing.assert_allclose(scores["joint"][:8], expected, atol=1e-10)
     assert np.linalg.norm(scores["separate"]) > 3
     y = study.update(np.hstack((z, z[::-1])), q, 8)
     assert np.allclose(scores["separate"], y["separate"])
