@@ -1,0 +1,3 @@
+method,n,ordered,global,global_errors,contact,contact_errors,address,address_errors,mode_global,mode_global_errors,mode_contact,mode_contact_errors,mode_gain,mode_loss
+star,42,10,2,37,2,47,2,47,1,72,1,75,1,2
+keep,42,12,2,45,2,57,2,57,1,78,1,83,1,2
