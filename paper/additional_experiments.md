@@ -532,4 +532,26 @@ Where the roles matched under cyclic correspondence but the numbers failed, chan
 
 [Reprojection with correct numbers](../docs/bound-role-results.md#s51-can-an-actual-matched-drawing-execute-the-corrected-list) recovered 13 joint successes in each comparison. In each, ten required changes only to retained gather ratios. On the count-first graph, one of the 42 unfamiliar designs had complete geometric matches with every role correct. Correcting ten ratios on this design still left the raw drawing outside the solver's linear motion budget.
 
+## S52. Joint errors in estimated gather ratios
+
+Among 500 Mode-selected drawings the original image reader recovered 92 full instruction lists under independent assignment. On the same inputs, a [joint model of image regression errors](../docs/conditional-drawing-results.md) recovered 90, a marginal choice 89 and an empirical frequency control 94. The graph and roles were unchanged. No new reader passed the adoption criterion.
+
+## S53. Conditional vertices
+
+![Acceptance and independent verification of new drawings](conditional_drawings.svg)
+
+We [interpolated the two image predictions](../docs/condition-vertices.md) with one weight per panel. Program guidance and a simple midpoint both raised joint successes from 84 to 87, on identical cases. Joint ratio guidance yielded 55 accepted replacements, but 30 failed complete assignment and 22 failed the instruction test. All gains disappeared when final vertices had to stay within 10 mm of the original raw drawing.
+
+## S54. Inverting the edge assignment
+
+Under the original geometric assignment, 211 of 321 incomplete designs lacked a target panel or a required edge. On the 110 admitting [reference wiring](../docs/inverse-ports.md), equality and transferred declarations recovered the same three verified designs. The latter corrected 1,452 violations and introduced none. All wiring substitutions used target information.
+
+## S55. Limits on the rewired drawings
+
+On 99 of these 110, the [linear projection](../docs/inverse-limits.md) could not meet all declared requests within 10 mm. Among the 11 inside this screen, seven passed T2 and then lost one or more matches, one had residual violations and three passed verification.
+
+## S56. Checking stability with less motion
+
+The [least-motion choice](../docs/short-wiring.md) across two solver targets and shortened variants recovered one additional verified design. Even the union of all four proposals stopped at four of the 110. The [full results](../docs/conditional-drawing-results.md) include the two unfamiliar subsets and reproducibility instructions.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
