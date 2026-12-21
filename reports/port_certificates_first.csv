@@ -1,0 +1,3 @@
+method,n,certified,prior_complete,exact8,tol,graphs,plans,max_gap_1e8,nodes,max_nodes
+plain,16,16,16,16,16,10,10,0,1791,277
+typed,16,16,16,16,16,13,13,0,5121,846
