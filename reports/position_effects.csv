@@ -1,0 +1,13 @@
+contour_delta,metric,n,gain,loss
+-1,complete,15,1,1
+-1,t2,15,0,0
+-1,verified,15,0,0
+-1,joint,15,0,0
+0,complete,135,5,3
+0,t2,135,14,1
+0,verified,135,9,2
+0,joint,135,9,1
+1,complete,26,5,0
+1,t2,26,3,0
+1,verified,26,2,0
+1,joint,26,2,0
