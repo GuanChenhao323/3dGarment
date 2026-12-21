@@ -57,3 +57,18 @@ def test_fixed_panels():
     )
     with pytest.raises(ValueError):
         audit.mapped(g, {"a": "x", "b": "x"})
+
+
+def test_unknown_is_not_an_infeasibility_certificate(monkeypatch):
+    from types import SimpleNamespace
+
+    methods = []
+
+    def mock(**kwargs):
+        methods.append(kwargs["method"])
+        return SimpleNamespace(status=4, success=False, message="unknown")
+
+    monkeypatch.setattr(solver, "linprog", mock)
+    p, ops = sample()
+    assert solver.candidate(p, ops, True)["status"] == "unknown"
+    assert methods == ["highs-ds", "highs-ipm"]

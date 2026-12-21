@@ -19,7 +19,7 @@ from experiments.structure import evaluate_walk as base
 from experiments.structure import turning_seams as solver
 from sewable.gen.stitch_program import compact, expand
 
-STUDY = "turning_seams"
+STUDY = "turning_seams_retry"
 RULES = ("program", "mode", "equal")
 METHODS = ("fixed", "turn")
 SPEC = Path("docs/turning-seams.md")

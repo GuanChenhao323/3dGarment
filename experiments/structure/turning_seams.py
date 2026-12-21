@@ -121,18 +121,20 @@ def propose(p, ops, turn, at):
                 [(k, u * x) for k, x in va] + [(k, v * x) for k, x in vb],
                 TOL - u * a - v * b,
             )
-    sol = linprog(
-        np.ones(2 * n),
-        A_ub=matrix(rows, 2 * n),
-        b_ub=np.array(rhs),
-        A_eq=matrix(eq, 2 * n) if eq else None,
-        b_eq=np.zeros(len(eq)) if eq else None,
-        method="highs-ds",
-    )
+    lp = {
+        "c": np.ones(2 * n),
+        "A_ub": matrix(rows, 2 * n),
+        "b_ub": np.array(rhs),
+        "A_eq": matrix(eq, 2 * n) if eq else None,
+        "b_eq": np.zeros(len(eq)) if eq else None,
+    }
+    sol = linprog(**lp, method="highs-ds")
+    if not sol.success and sol.status != 2:
+        sol = linprog(**lp, method="highs-ipm", options={"presolve": False})
     if sol.status == 2:
         return None
     if not sol.success:
-        raise RuntimeError(sol.message)
+        raise ArithmeticError(sol.message)
     motion = sol.x[:n] - sol.x[n:]
     return {
         name: [
@@ -148,7 +150,11 @@ def candidate(p, ops, turn):
     history = []
     status = "iterations"
     for _ in range(5):
-        step = propose(p, ops, turn, q)
+        try:
+            step = propose(p, ops, turn, q)
+        except ArithmeticError:
+            status = "unknown"
+            break
         if step is None:
             status = "linear"
             break
