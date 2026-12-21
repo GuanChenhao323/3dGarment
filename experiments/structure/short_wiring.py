@@ -108,7 +108,8 @@ def evaluate(entry, r, ref):
     start, tr, _ = old.initial(
         {"status": "ok", "geometry": obj}, *old.reference(ref), None
     )
-    if tr != r["detail"]["initial"]:
+    # JSON archives turn the in-memory endpoint tuples into lists.
+    if json.loads(compact(tr)) != r["detail"]["initial"]:
         raise ValueError("Reference drift")
     issues = old.failures(p)
     scores = {}
