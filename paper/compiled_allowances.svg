@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="538" viewBox="0 0 952 538" role="img" aria-labelledby="title desc">
+<title id="title">Stored permissions help with edits but do not improve initial verification</title>
+<desc id="desc">An anonymous support check reduces missed valid edits from ten to four without new false approvals. On the same 500 generated drawings, it verifies 79 full programs whether attached to the mode solution or used during projection. Both the mode and anonymous solutions verify the same 90 geometries.</desc>
+<rect width="952" height="538" fill="#fff"/>
+<text x="23" y="36" font-family="Arial, sans-serif" font-size="25" fill="#153045" font-weight="700">Stored permissions and initial geometry</text>
+<text x="23" y="73" font-family="Arial, sans-serif" font-size="18" fill="#153045" font-weight="700">A    Errors on 1,812 edits of 90 verified drawings</text>
+<text x="23" y="99" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="400">Each bar spans 10 decisions. The independent check allowed 250 edits.</text>
+<text x="292" y="132" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="700">Missed valid edits</text>
+<text x="520" y="132" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="700">False approvals</text>
+<text x="750" y="132" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="700">Total errors</text>
+<text x="23" y="163" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">Training mode</text>
+<rect x="292" y="150" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="292" y="150" width="170.00" height="14" fill="#246298"/>
+<text x="472" y="163" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">10</text>
+<rect x="520" y="150" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="520" y="150" width="0.00" height="14" fill="#246298"/>
+<text x="700" y="163" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">0</text>
+<text x="750" y="163" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">10</text>
+<text x="23" y="192" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Original predictions</text>
+<rect x="292" y="179" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="292" y="179" width="136.00" height="14" fill="#516777"/>
+<text x="472" y="192" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">8</text>
+<rect x="520" y="179" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="520" y="179" width="102.00" height="14" fill="#516777"/>
+<text x="700" y="192" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">6</text>
+<text x="750" y="192" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">14</text>
+<text x="23" y="221" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">All proposed relaxations</text>
+<rect x="292" y="208" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="292" y="208" width="34.00" height="14" fill="#AE411D"/>
+<text x="472" y="221" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">2</text>
+<rect x="520" y="208" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="520" y="208" width="102.00" height="14" fill="#AE411D"/>
+<text x="700" y="221" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">6</text>
+<text x="750" y="221" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">8</text>
+<text x="23" y="250" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">Anonymous support</text>
+<rect x="292" y="237" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="292" y="237" width="68.00" height="14" fill="#007B72"/>
+<text x="472" y="250" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">4</text>
+<rect x="520" y="237" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="520" y="237" width="0.00" height="14" fill="#007B72"/>
+<text x="700" y="250" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">0</text>
+<text x="750" y="250" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">4</text>
+<path d="M23 273H925" stroke="#b8c8d2"/>
+<text x="23" y="306" font-family="Arial, sans-serif" font-size="18" fill="#153045" font-weight="700">B    Verification on all 500 generated drawings</text>
+<text x="23" y="332" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="400">Each bar spans 100 designs. Attachment keeps the mode coordinates. Execution solves from the raw drawing.</text>
+<text x="247" y="367" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="700">Verified after solve</text>
+<text x="475" y="367" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="700">Full after attachment</text>
+<text x="706" y="367" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="700">Full after execution</text>
+<text x="23" y="399" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">Training mode</text>
+<rect x="247" y="386" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="247" y="386" width="153.00" height="14" fill="#246298"/>
+<text x="427" y="399" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">90</text>
+<rect x="475" y="386" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="475" y="386" width="120.70" height="14" fill="#246298"/>
+<text x="655" y="399" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">71</text>
+<rect x="706" y="386" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="706" y="386" width="120.70" height="14" fill="#246298"/>
+<text x="886" y="399" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">71</text>
+<text x="23" y="428" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Original predictions</text>
+<rect x="247" y="415" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="247" y="415" width="147.90" height="14" fill="#516777"/>
+<text x="427" y="428" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">87</text>
+<rect x="475" y="415" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="475" y="415" width="139.40" height="14" fill="#516777"/>
+<text x="655" y="428" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">82</text>
+<rect x="706" y="415" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="706" y="415" width="142.80" height="14" fill="#516777"/>
+<text x="886" y="428" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">84</text>
+<text x="23" y="457" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">All proposed relaxations</text>
+<rect x="247" y="444" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="247" y="444" width="142.80" height="14" fill="#AE411D"/>
+<text x="427" y="457" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">84</text>
+<rect x="475" y="444" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="475" y="444" width="137.70" height="14" fill="#AE411D"/>
+<text x="655" y="457" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">81</text>
+<rect x="706" y="444" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="706" y="444" width="137.70" height="14" fill="#AE411D"/>
+<text x="886" y="457" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">81</text>
+<text x="23" y="486" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">Anonymous support</text>
+<rect x="247" y="473" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="247" y="473" width="153.00" height="14" fill="#007B72"/>
+<text x="427" y="486" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">90</text>
+<rect x="475" y="473" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="475" y="473" width="134.30" height="14" fill="#007B72"/>
+<text x="655" y="486" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">79</text>
+<rect x="706" y="473" width="170.00" height="14" fill="#e9eef1"/>
+<rect x="706" y="473" width="134.30" height="14" fill="#007B72"/>
+<text x="886" y="486" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">79</text>
+<text x="23" y="520" font-family="Arial, sans-serif" font-size="15" fill="#516777" font-weight="400">Full verification adds independent command recovery and satisfaction of the stored instructions.</text>
+</svg>

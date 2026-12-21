@@ -98,3 +98,17 @@ def test_relative_links():
     for link in re.findall(r"\]\(([^)]+)\)", TEXT):
         if not link.startswith("https://"):
             assert (PAPER.parent / link.split("#")[0]).is_file()
+
+
+def test_exemption_controls():
+    rows = {v["method"]: v["verified"] for v in read("exempt_scores")}
+    assert [rows[k] for k in ("mask", "add_ease", "add_gather", "emitted")] == [
+        71,
+        75,
+        72,
+        76,
+    ]
+    assert "verified 71 designs" in TEXT and "exact two-sided paired p = 0.0625" in TEXT
+    v = {r["change"]: r for r in read("exempt_effects") if r["metric"] == "verified"}
+    assert v["gain"]["n"] == 5 and v["loss"]["n"] == 0
+    assert (v["gain"]["ease"], v["gain"]["gather"]) == (4, 1)

@@ -81,3 +81,11 @@ def test_projection_published():
     for x in read("compiled_changes"):
         if x["parent"] == "mode" and x["method"] == "open":
             assert diag["correct" if x["correct"] else "wrong"] == x["conflict"]
+
+
+def test_permission_figure():
+    from experiments.structure.plot_compiled_allowances import ROOT, figure
+
+    assert (ROOT / "paper" / "compiled_allowances.svg").read_text(
+        encoding="utf8"
+    ) == figure()

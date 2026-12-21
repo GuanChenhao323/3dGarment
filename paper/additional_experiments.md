@@ -446,4 +446,16 @@ We tested four size changes per stitched panel on 90 independently verified draw
 
 In the [edit analysis](../docs/placement-edit-results.md), all six false approvals occurred on drawings that satisfied the predictions before the edit. They shared one contour group. Across these edits the predicted list permitted ease where the reference required equality nine times, gave the wrong direction six times and the wrong amount eleven times. Verifying an initial length cannot establish that the permission is valid for a later edit.
 
+## S33. Storing a supported allowance before the edit
+
+We compiled a single list of requests before evaluating any edits. Where the mode required equality and the model proposed ease, we compared the two cyclic boundary neighborhoods against 10,000 training programs, ignoring panel names. Each training design contributed its smallest matching allowance, with zero for a different kind or donor. We required at least 20 designs and capped the proposal at the largest amount supported by at least 95% of them. This retained 26 of 154 proposals. The upstream generator still uses predicted panel slots.
+
+![Error counts on the same edits and verification of the same initial drawings](compiled_allowances.svg)
+
+In the [edit test](../docs/compiled-allowance-results.md#primary-edit-test), the stored list recovered six additional valid edits over the mode, with no false approvals. Mean error fell from 1.06% to 0.23% (paired difference −0.83 percentage points, 95% contour-group interval −1.81 to −0.17). Five of 36 groups improved and 31 tied. The two-sided exact sign test on non-tied groups gave p = 0.0625. Keeping the full predicted amount after checking direction and kind gave the same decisions. The edit result therefore gives no evidence that clipping the numerical allowance helped.
+
+## S34. What changes when we execute the stored list?
+
+We fixed the S29 mode choice of drawing for all 500 images. The [compiled projection](../docs/compiled-allowance-results.md#s34-executing-the-same-stored-list) changed the mode list on 25 drawings and the final coordinates on 23. Independent verification passed on exactly the same 90 designs. Full programs rose from 71 to 79. All eight gains were also present when we attached the new list to the mode coordinates without solving. The original predicted list recovered 84 full programs with 87 verified geometries. A stored permission can matter when the user changes a panel even if executing that permission adds no verified design at generation time.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
