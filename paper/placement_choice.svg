@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="528" viewBox="0 0 950 528" role="img" aria-labelledby="title desc">
+<title id="title">Choosing a drawing and executing its sewing rules</title>
+<desc id="desc">Counts over 500 images. The top panel holds execution fixed. The bottom panel holds the drawings fixed. Columns show T2, geometric verification and verification with full program recovery and execution.</desc>
+<rect width="950" height="528" fill="white"/>
+<text x="24" y="35" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#153045">Which decision changes the outcome?</text>
+<text x="24" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">500 development images. Each bar starts at zero and spans up to 160 designs.</text>
+<text x="24" y="105" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">A   Execute predicted rules</text>
+<text x="304" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">T2</text>
+<text x="520" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">Verified</text>
+<text x="736" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045">With full program</text>
+<text x="24" y="140" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Free only</text>
+<rect x="304" y="128" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="128" width="99.76" height="13" fill="#516777"/>
+<text x="450" y="140" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">116</text>
+<rect x="520" y="128" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="128" width="67.08" height="13" fill="#516777"/>
+<text x="666" y="140" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">78</text>
+<rect x="736" y="128" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="128" width="64.50" height="13" fill="#516777"/>
+<text x="882" y="140" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">75</text>
+<text x="24" y="173" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Direct only</text>
+<rect x="304" y="161" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="161" width="126.42" height="13" fill="#516777"/>
+<text x="450" y="173" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">147</text>
+<rect x="520" y="161" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="161" width="76.54" height="13" fill="#516777"/>
+<text x="666" y="173" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">89</text>
+<rect x="736" y="161" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="161" width="71.38" height="13" fill="#516777"/>
+<text x="882" y="173" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">83</text>
+<text x="24" y="206" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">Shifted choices</text>
+<rect x="304" y="194" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="194" width="104.92" height="13" fill="#AE411D"/>
+<text x="450" y="206" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">122</text>
+<rect x="520" y="194" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="194" width="68.80" height="13" fill="#AE411D"/>
+<text x="666" y="206" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">80</text>
+<rect x="736" y="194" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="194" width="66.22" height="13" fill="#AE411D"/>
+<text x="882" y="206" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">77</text>
+<text x="24" y="239" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">Choose by equality</text>
+<rect x="304" y="227" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="227" width="122.98" height="13" fill="#246298"/>
+<text x="450" y="239" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">143</text>
+<rect x="520" y="227" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="227" width="75.68" height="13" fill="#246298"/>
+<text x="666" y="239" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">88</text>
+<rect x="736" y="227" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="227" width="73.10" height="13" fill="#246298"/>
+<text x="882" y="239" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">85</text>
+<text x="24" y="272" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">Choose by training mode</text>
+<rect x="304" y="260" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="260" width="120.40" height="13" fill="#246298"/>
+<text x="450" y="272" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">140</text>
+<rect x="520" y="260" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="260" width="74.82" height="13" fill="#246298"/>
+<text x="666" y="272" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">87</text>
+<rect x="736" y="260" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="260" width="72.24" height="13" fill="#246298"/>
+<text x="882" y="272" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">84</text>
+<text x="24" y="305" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Choose by predicted rules</text>
+<rect x="304" y="293" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="293" width="125.56" height="13" fill="#007B72"/>
+<text x="450" y="305" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">146</text>
+<rect x="520" y="293" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="293" width="76.54" height="13" fill="#007B72"/>
+<text x="666" y="305" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">89</text>
+<rect x="736" y="293" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="293" width="73.96" height="13" fill="#007B72"/>
+<text x="882" y="305" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">86</text>
+<path d="M24 327H926" stroke="#b9cdd6"/>
+<text x="24" y="359" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045">B   Keep the drawings chosen by predicted rules</text>
+<text x="24" y="395" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Execute equality</text>
+<rect x="304" y="383" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="383" width="111.80" height="13" fill="#516777"/>
+<text x="450" y="395" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">130</text>
+<rect x="520" y="383" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="383" width="67.94" height="13" fill="#516777"/>
+<text x="666" y="395" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">79</text>
+<rect x="736" y="383" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="383" width="33.54" height="13" fill="#516777"/>
+<text x="882" y="395" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">39</text>
+<text x="24" y="429" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">Execute training mode</text>
+<rect x="304" y="417" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="417" width="116.10" height="13" fill="#246298"/>
+<text x="450" y="429" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">135</text>
+<rect x="520" y="417" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="417" width="77.40" height="13" fill="#246298"/>
+<text x="666" y="429" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">90</text>
+<rect x="736" y="417" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="417" width="61.06" height="13" fill="#246298"/>
+<text x="882" y="429" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">71</text>
+<text x="24" y="463" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Execute predicted rules</text>
+<rect x="304" y="451" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="304" y="451" width="125.56" height="13" fill="#007B72"/>
+<text x="450" y="463" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">146</text>
+<rect x="520" y="451" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="520" y="451" width="76.54" height="13" fill="#007B72"/>
+<text x="666" y="463" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">89</text>
+<rect x="736" y="451" width="137.60" height="13" fill="#e7edf0"/>
+<rect x="736" y="451" width="73.96" height="13" fill="#007B72"/>
+<text x="882" y="463" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">86</text>
+<text x="24" y="506" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">The full program adds agreement with independent instructions and satisfaction of the executed requests.</text>
+</svg>
