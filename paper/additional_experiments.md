@@ -504,4 +504,10 @@ We then gave a diagnostic selector access to the reference on the same generated
 
 Of 64 remaining failures on fully matched drawings, two passed the linear screen. Of the other 62, [36 had a stitch outside the length bounds](../docs/declared-projection-results.md#s45-why-did-64-fully-assigned-drawings-still-fail) even with independent 10 mm motion of endpoints and controls. A different raw drawing could address errors beyond this local budget. No unfamiliar graph had complete correspondence.
 
+## S46. Selecting panel coordinates from predicted instructions
+
+![Privileged diagnostics and blind choices](projection_gap.svg)
+
+The [blind selector](../docs/panel-source-choice-results.md) chose between two image predictions independently for each panel under pairwise length restrictions. Program accepted ten mixtures. Seven lacked complete correspondence and two had wrong commands. Joint successes rose from 86 to 87. Even allowing the geometric assignment to change, increasing the eight-trial limit could recover at most three additional designs under these two sources. None of the 42 unfamiliar graphs allowed the right incident instructions on every panel under arbitrary edge permutations.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

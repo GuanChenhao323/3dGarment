@@ -100,3 +100,16 @@ def test_two_source_upper_bound():
     for v in bounds.values():
         assert v["joint"] <= v["mix"] <= v["sources"] <= v["arbitrary"] <= v["n"]
     assert bounds["all"]["joint"] + bounds["truncated"]["sources"] < 91
+
+
+def test_figure():
+    from pathlib import Path
+    from xml.etree import ElementTree
+
+    from experiments.structure.plot_projection_gap import figure
+
+    text = figure()
+    assert ElementTree.fromstring(text).tag.endswith("svg")
+    assert text == (
+        Path(__file__).resolve().parents[1] / "paper/projection_gap.svg"
+    ).read_text(encoding="utf8")

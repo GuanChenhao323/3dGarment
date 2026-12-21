@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="452" viewBox="0 0 930 452" role="img" aria-labelledby="title">
+<title id="title">Joint verification on 500 development images with and without reference instructions</title>
+<rect width="930" height="452" fill="white"/>
+<text x="22" y="35" font-family="Arial, sans-serif" font-size="25" fill="#153045" font-weight="700">How many generated patterns pass every check?</text>
+<text x="22" y="64" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="400">Joint successes out of 500 development images. Each comparison starts from its own selector.</text>
+<text x="22" y="104" font-family="Arial, sans-serif" font-size="18" fill="#153045" font-weight="700">A    Mode selects the drawing. Only the last two rows use reference instructions.</text>
+<text x="22" y="286" font-family="Arial, sans-serif" font-size="18" fill="#153045" font-weight="700">B    Program chooses the drawing and executes its own predictions.</text>
+<text x="23" y="140" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Emitted instructions</text>
+<rect x="267" y="126" width="386.4" height="16" fill="#246298"/>
+<text x="665" y="140" font-family="Arial, sans-serif" font-size="18" fill="#246298" font-weight="700">84</text>
+<text x="23" y="175" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Replace instructions only</text>
+<rect x="267" y="161" width="400.2" height="16" fill="#516777"/>
+<text x="679" y="175" font-family="Arial, sans-serif" font-size="18" fill="#516777" font-weight="700">87</text>
+<text x="23" y="210" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Replace and project</text>
+<rect x="267" y="196" width="529.0" height="16" fill="#007B72"/>
+<text x="808" y="210" font-family="Arial, sans-serif" font-size="18" fill="#007B72" font-weight="700">115</text>
+<text x="23" y="322" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Choose a whole drawing</text>
+<rect x="267" y="308" width="395.6" height="16" fill="#246298"/>
+<text x="675" y="322" font-family="Arial, sans-serif" font-size="18" fill="#246298" font-weight="700">86</text>
+<text x="23" y="357" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">Choose panel by panel</text>
+<rect x="267" y="343" width="400.2" height="16" fill="#007B72"/>
+<text x="679" y="357" font-family="Arial, sans-serif" font-size="18" fill="#007B72" font-weight="700">87</text>
+<text x="267" y="237" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">28 additional designs pass after solving the new instructions.</text>
+<text x="23" y="400" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="400">Of 10 newly accepted mixtures, 7 lacked a complete stitch match, 2 had incorrect commands</text>
+<text x="23" y="426" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">and 1 passed independent verification.</text>
+</svg>
