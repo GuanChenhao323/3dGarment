@@ -1,0 +1,9 @@
+# S40. Can a better classifier select the missing operation?
+
+S39 found a minimum of 57 wrong types when the signed orders were correct. Nine designs involved a gather error. Check whether the reference operation could have been emitted from the frozen atomic vocabulary, before investing in a new model. Restrict to the same 42 unfamiliar graphs, separately for Star and the post hoc list with Joint additions in unused slots. Use every order-correct candidate. Reference selection is explicit.
+
+Compare emitted commands to three progressively expanded menus. Exact uses the decoder's original panel names, edge indices, order and sewing flag. Flag drops the edge indices but preserves the ordered panel names and flag. Pair also drops the flag. Retain donor orientation relative to the ordered stitch. Keep the frozen median amount associated with each available option. Check that actual emitted commands belong to the exact menu. Use source addresses before free-edge placement because the decoder attaches operations at that point.
+
+For each menu, minimize unmatched commands under a single signed cyclic correspondence independently for type, type plus donor, and all fields including the original 3 mm tolerance. A reference may choose a different menu option at each stitch. Count zero-error designs and sum minimum errors over the order-correct designs. Validate emitted results against the previous independent checks. Omitting free positions here gives no bound on matching the actual continuous drawing.
+
+If fewer than half the order-correct designs can recover all types under Exact, prioritize expanding support. If Exact leaves at least half attainable, prioritize learning how to select among alternatives. If Pair cannot improve over Exact, do not propose removing address information as a remedy. This is a diagnostic on the development set.

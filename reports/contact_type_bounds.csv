@@ -1,0 +1,10 @@
+predicted,target,n,minimum,maximum,necessary,possible
+seam_equal,ease,12,7,7,2,2
+seam_equal,gather,12,9,9,2,2
+ease,seam_equal,12,9,9,2,2
+ease,gather,12,7,7,4,4
+gather,seam_equal,12,15,15,5,5
+gather,ease,12,10,10,4,4
+seam_equal,either,12,40,40,9,9
+ease,either,12,33,33,8,8
+gather,either,12,41,41,9,9
