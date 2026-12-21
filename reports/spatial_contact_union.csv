@@ -1,0 +1,7 @@
+input,support,n,size,panel_count,simple,graph,roster,core
+spatial,all,500,1771,468,411,398,442,436
+combined_pool,all,500,1931,468,413,400,442,438
+spatial,unseen,111,684,93,56,52,83,73
+combined_pool,unseen,111,760,93,57,53,83,74
+spatial,novel,42,324,33,13,10,29,21
+combined_pool,novel,42,367,33,13,10,29,21

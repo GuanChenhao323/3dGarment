@@ -1,0 +1,10 @@
+input,support,n,distinct,panel_count,simple,graph,roster,core
+cells,all,500,1271,446,391,378,417,426
+cells,unseen,111,431,82,52,48,71,70
+cells,novel,42,193,28,13,10,24,20
+quadrants,all,500,959,453,383,369,430,402
+quadrants,unseen,111,317,86,51,48,79,63
+quadrants,novel,42,141,30,11,9,28,15
+combined,all,500,963,455,397,384,431,413
+combined,unseen,111,333,87,53,50,77,64
+combined,novel,42,150,30,11,9,26,16
