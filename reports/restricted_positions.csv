@@ -1,0 +1,13 @@
+support,method,baseline,metric,n,same_as_joint,after,before,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm
+all,joint,restricted,exact,500,477,191,186,5,0,325,10000,2037,19881
+all,joint,restricted,common,500,477,82,80,2,0,325,4000,0,10184
+all,restricted,separate,exact,500,477,186,185,2,1,325,2000,-4202,9217
+all,restricted,separate,common,500,477,80,79,2,1,325,2000,-4202,9217
+outside,joint,restricted,exact,21,13,5,2,3,0,18,142857,0,285714
+outside,joint,restricted,common,21,13,4,2,2,0,18,95238,0,217391
+outside,restricted,separate,exact,21,13,2,1,2,1,18,47619,-90909,222222
+outside,restricted,separate,common,21,13,2,1,2,1,18,47619,-90909,222222
+inside,joint,restricted,exact,479,464,186,184,2,0,314,4175,0,10965
+inside,joint,restricted,common,479,464,78,78,0,0,314,0,0,0
+inside,restricted,separate,exact,479,464,184,184,0,0,314,0,0,0
+inside,restricted,separate,common,479,464,78,78,0,0,314,0,0,0
