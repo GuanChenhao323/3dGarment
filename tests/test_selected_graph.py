@@ -35,3 +35,61 @@ def test_selector_gate():
     assert g.decision(data)["advance"] == 1
     data[2]["graph"] = 8
     assert not g.decision(data)["advance"]
+
+
+def test_selected_graph_reports():
+    from tests.test_plan_evidence_tables import read
+
+    rows = read("selected_graphs")
+    s = {(r["support"], r["method"]): r for r in rows}
+    assert len(s) == len(rows) == 21 and read("selected_gate") == [g.decision(rows)]
+    earlier = {(r["support"], r["method"]): r for r in read("ranked_graphs")}
+    base = {
+        r["support"]: r for r in read("recombined_graphs") if r["method"] == "coupled"
+    }
+    for (tag, m), r in s.items():
+        assert r["n"] == g.SUPPORT[tag]
+        assert r["gain"] - r["loss"] == r["graph"] - base[tag]["graph"]
+        assert r["graph"] <= r["four"] <= r["sixteen"] <= r["available"] <= r["n"]
+        if m in ("coupled", "prior"):
+            other = base[tag] if m == "coupled" else earlier[tag, "star_first"]
+            assert r["available"] == r["graph"] == other["graph"]
+        else:
+            assert (
+                r["available"]
+                == earlier[tag, "original" if m == "original" else "star"]["graph"]
+            )
+    order = {(r["method"], r["budget"]): r for r in read("selected_order")}
+    union = next(r for r in read("ranked_order") if r["method"] == "star")
+    for (m, k), r in order.items():
+        assert (
+            r["common"]
+            <= r["full"]
+            <= r["direction"]
+            <= r["kind"]
+            <= r["oriented"]
+            <= r["graph"]
+        )
+        assert (
+            r["graph"]
+            == s["novel", m][{1: "graph", 4: "four", 16: "sixteen", 64: "available"}[k]]
+        )
+        if k == 64 and m in ("star", "degree", "pair", "shift"):
+            assert all(r[t] == union[t] for t in g.ORDER)
+        assert bool(r["common"]) == (0 < r["common_rank"] <= k)
+    geometry = read("selected_geometry")
+    assert len(geometry) == 72
+    for r in geometry:
+        assert r["n"] == 42 and 0 <= r["exact_joint"] <= r["joint"] <= min(
+            r["full_rule"], r["verified"], r["self_pass"]
+        )
+        assert r["complete"] <= r["valid"] <= r["matched_graph"] <= r["n"]
+        if r["selection"] == "all":
+            assert (
+                r["matched_graph"] == union["graph"]
+                and r["candidates"] == union["candidates"]
+            )
+        elif r["selection"] == "complete":
+            assert r["matched_graph"] == union["common"]
+        else:
+            assert r["matched_graph"] == s["novel", r["selection"]]["graph"]
