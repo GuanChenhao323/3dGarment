@@ -472,4 +472,14 @@ Within 64 candidates per image, prioritizing familiar local neighborhoods retain
 
 The image reader for whole panel neighborhoods improved first choices from 321 to 336 on all 500 but fell from six to two on the 42. We kept the original predictor. Both coordinate heads could execute the one complete program, which the reader ranked 13th. The training mode also passed the geometric check on that candidate. This [diagnostic](../docs/contact-recombination-results.md) uses the same procedural source across splits. It leaves generalization beyond the component library open.
 
+## S38. Changing missing stitch counts
+
+![Local changes under a fixed cap and at matched output counts](contact_substitutions.svg)
+
+The [local substitution test](../docs/contact-substitution-results.md) introduced counts absent from all previous predictions on the same image. On the 42 unfamiliar designs the new pool gained two correct graphs and lost one at a cap of 64 per design. Matching actual output counts erased the gains. A post hoc check kept every previous proposal and used only vacant slots. It recovered 17 graphs and 12 signed sewing orders, with no additional complete program.
+
+## S39–S41. Separating command assignment, selection and numerical coverage
+
+Among those 12 order-correct designs, keeping the existing types but allowing arbitrary reassignment left at least 45 errors. A reference selecting from the decoder's original options could recover all types and donors on nine designs, yet only one also met the numerical criterion. Pooling options across edge indices and allowing all training values plus their median raised that upper bound to 12. With seven quantiles per address and role, pooling reached only four. These [command diagnostics](../docs/contact-substitution-results.md#s39-can-a-different-seam-assignment-restore-the-intended-types) use reference selection twice and omit geometry. They establish neither blind prediction nor independent verification.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

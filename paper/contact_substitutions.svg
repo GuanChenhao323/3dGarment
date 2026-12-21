@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="498" viewBox="0 0 948 498" role="img" aria-labelledby="title desc">
+<title id="title">Substituting contacts under two output budgets</title>
+<desc id="desc">Out of 42 unfamiliar designs, the original pool covers ten signed orders. Joint covers eleven at a cap of 64, but nine when matched to the original output count on every image. All recover one full program with exact cyclic positions.</desc>
+<rect width="948" height="498" fill="#fff"/>
+<text x="24" y="37" font-family="Arial, sans-serif" font-size="25" fill="#153045" font-weight="700">How much does changing local stitch counts recover?</text>
+<text x="24" y="71" font-family="Arial, sans-serif" font-size="18" fill="#153045" font-weight="700">A    The 27 designs missing from the original Star pool</text>
+<rect x="24.0" y="93" width="298.0" height="41" fill="#516777"/>
+<text x="34" y="119" font-family="Arial, sans-serif" font-size="15" fill="#fff" font-weight="700">9   Wrong panel count</text>
+<rect x="324.0" y="93" width="464.7" height="41" fill="#AE411D"/>
+<text x="334" y="119" font-family="Arial, sans-serif" font-size="15" fill="#fff" font-weight="700">14   No local change suffices</text>
+<rect x="790.7" y="93" width="131.3" height="41" fill="#007B72"/>
+<text x="801" y="119" font-family="Arial, sans-serif" font-size="15" fill="#fff" font-weight="700">4   Reachable</text>
+<text x="24" y="165" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="400">Two of the four reachable designs enter the Joint pool. One earlier graph hit is displaced.</text>
+<path d="M24 191H924" stroke="#b8c8d2"/>
+<text x="24" y="225" font-family="Arial, sans-serif" font-size="18" fill="#153045" font-weight="700">B    Coverage on all 42 unfamiliar designs</text>
+<text x="24" y="264" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Pool</text>
+<text x="252" y="264" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Proposals</text>
+<text x="374" y="264" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Graph</text>
+<text x="565" y="264" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Signed order</text>
+<text x="754" y="264" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Full + positions</text>
+<text x="24" y="303" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">Original Star</text>
+<text x="252" y="303" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">2,060</text>
+<rect x="374" y="290" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="374" y="290" width="110.62" height="14" fill="#246298"/>
+<text x="500" y="303" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">15</text>
+<rect x="565" y="290" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="565" y="290" width="73.75" height="14" fill="#246298"/>
+<text x="691" y="303" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">10</text>
+<rect x="754" y="290" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="754" y="290" width="7.38" height="14" fill="#246298"/>
+<text x="880" y="303" font-family="Arial, sans-serif" font-size="16" fill="#246298" font-weight="700">1</text>
+<text x="24" y="341" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">Joint, matched count</text>
+<text x="252" y="341" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">2,060</text>
+<rect x="374" y="328" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="374" y="328" width="103.25" height="14" fill="#AE411D"/>
+<text x="500" y="341" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">14</text>
+<rect x="565" y="328" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="565" y="328" width="66.38" height="14" fill="#AE411D"/>
+<text x="691" y="341" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">9</text>
+<rect x="754" y="328" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="754" y="328" width="7.38" height="14" fill="#AE411D"/>
+<text x="880" y="341" font-family="Arial, sans-serif" font-size="16" fill="#AE411D" font-weight="700">1</text>
+<text x="24" y="379" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">Joint, up to 64</text>
+<text x="252" y="379" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">2,688</text>
+<rect x="374" y="366" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="374" y="366" width="118.00" height="14" fill="#007B72"/>
+<text x="500" y="379" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">16</text>
+<rect x="565" y="366" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="565" y="366" width="81.12" height="14" fill="#007B72"/>
+<text x="691" y="379" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">11</text>
+<rect x="754" y="366" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="754" y="366" width="7.38" height="14" fill="#007B72"/>
+<text x="880" y="379" font-family="Arial, sans-serif" font-size="16" fill="#007B72" font-weight="700">1</text>
+<text x="24" y="417" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">Shift, up to 64</text>
+<text x="252" y="417" font-family="Arial, sans-serif" font-size="16" fill="#153045" font-weight="400">2,688</text>
+<rect x="374" y="404" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="374" y="404" width="103.25" height="14" fill="#516777"/>
+<text x="500" y="417" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">14</text>
+<rect x="565" y="404" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="565" y="404" width="66.38" height="14" fill="#516777"/>
+<text x="691" y="417" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">9</text>
+<rect x="754" y="404" width="118.00" height="14" fill="#e9eef1"/>
+<rect x="754" y="404" width="7.38" height="14" fill="#516777"/>
+<text x="880" y="417" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="700">1</text>
+<text x="24" y="470" font-family="Arial, sans-serif" font-size="16" fill="#516777" font-weight="400">Each full bar spans 16 designs. Coverage uses reference selection and gives no single-output accuracy.</text>
+</svg>
