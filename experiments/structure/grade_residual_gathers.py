@@ -110,13 +110,16 @@ def rows(features, root, paired, refs, ids):
             z = cache[t].copy()
             z["changes"] = sum(u != v for u, v in zip(a, codes["program"], strict=True))
             z["changed"] = int(z["changes"] > 0)
-            if m in origin:
+            # Shift and Frequency denote different readers in S42 and S52.
+            if m == "program":
+                if a != entry["rules"]["program"]:
+                    raise ValueError("Program commands changed")
                 if (
                     any(z[k] != origin[m][k] for k in z.keys() & origin[m].keys())
                     or z["on_mode"] != origin[m]["attached"]
                 ):
                     raise ValueError("Original scoring drift")
-                if m == "program" and z["on_program"] != origin[m]["joint"]:
+                if z["on_program"] != origin[m]["joint"]:
                     raise ValueError("Changed execution")
             if m != "program" and any(
                 z[k] != scores["program"][k]
