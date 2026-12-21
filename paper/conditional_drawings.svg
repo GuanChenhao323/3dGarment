@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="964" height="446" viewBox="0 0 964 446" role="img" aria-labelledby="title desc">
+<title id="title">Which accepted drawings survive independent checks?</title>
+<desc id="desc">The midpoint and both predicted settings gain the same three designs. All three exceed 10 mm from the original vertices.</desc>
+<rect width="964" height="446" fill="white"/>
+<text x="24" y="37" font-family="Arial, sans-serif" text-anchor="start" font-size="25" font-weight="700" fill="#153045">Which accepted drawings survive independent checks?</text>
+<text x="24" y="65" font-family="Arial, sans-serif" text-anchor="start" font-size="16" font-weight="400" fill="#516777">Each policy tries a replacement on the same 302 of 500 designs. Only accepted replacements appear in the bars.</text>
+<rect x="24" y="90" width="15" height="15" fill="#637A92"/>
+<text x="47" y="103" font-family="Arial, sans-serif" text-anchor="start" font-size="15" font-weight="400" fill="#153045">Incomplete matching</text>
+<rect x="263" y="90" width="15" height="15" fill="#B7522B"/>
+<text x="286" y="103" font-family="Arial, sans-serif" text-anchor="start" font-size="15" font-weight="400" fill="#153045">Wrong instructions</text>
+<rect x="483" y="90" width="15" height="15" fill="#007B72"/>
+<text x="506" y="103" font-family="Arial, sans-serif" text-anchor="start" font-size="15" font-weight="400" fill="#153045">New joint pass</text>
+<text x="814" y="139" font-family="Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#516777">Accepted</text>
+<text x="904" y="139" font-family="Arial, sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#516777">Joint / 500</text>
+<text x="24" y="173" font-family="Arial, sans-serif" text-anchor="start" font-size="16" font-weight="400" fill="#153045">Midpoint</text>
+<rect x="206" y="153" width="550" height="30" fill="#EFF3F6"/>
+<rect x="206" y="153" width="160" height="30" fill="#637A92"/>
+<text x="286" y="173" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">16</text>
+<rect x="366" y="153" width="50" height="30" fill="#B7522B"/>
+<text x="391" y="173" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">5</text>
+<rect x="416" y="153" width="30" height="30" fill="#007B72"/>
+<text x="431" y="173" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">3</text>
+<text x="814" y="173" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#153045">24</text>
+<text x="904" y="173" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#007B72">87</text>
+<text x="24" y="219" font-family="Arial, sans-serif" text-anchor="start" font-size="16" font-weight="400" fill="#153045">Equality guidance</text>
+<rect x="206" y="199" width="550" height="30" fill="#EFF3F6"/>
+<rect x="206" y="199" width="100" height="30" fill="#637A92"/>
+<text x="256" y="219" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">10</text>
+<rect x="306" y="199" width="80" height="30" fill="#B7522B"/>
+<text x="346" y="219" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">8</text>
+<rect x="386" y="199" width="30" height="30" fill="#007B72"/>
+<text x="401" y="219" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">3</text>
+<text x="814" y="219" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#153045">21</text>
+<text x="904" y="219" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#007B72">87</text>
+<text x="24" y="265" font-family="Arial, sans-serif" text-anchor="start" font-size="16" font-weight="400" fill="#153045">Predicted guidance</text>
+<rect x="206" y="245" width="550" height="30" fill="#EFF3F6"/>
+<rect x="206" y="245" width="230" height="30" fill="#637A92"/>
+<text x="321" y="265" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">23</text>
+<rect x="436" y="245" width="110" height="30" fill="#B7522B"/>
+<text x="491" y="265" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">11</text>
+<rect x="546" y="245" width="30" height="30" fill="#007B72"/>
+<text x="561" y="265" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">3</text>
+<text x="814" y="265" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#153045">37</text>
+<text x="904" y="265" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#007B72">87</text>
+<text x="24" y="311" font-family="Arial, sans-serif" text-anchor="start" font-size="16" font-weight="400" fill="#153045">Joint ratios</text>
+<rect x="206" y="291" width="550" height="30" fill="#EFF3F6"/>
+<rect x="206" y="291" width="300" height="30" fill="#637A92"/>
+<text x="356" y="311" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">30</text>
+<rect x="506" y="291" width="220" height="30" fill="#B7522B"/>
+<text x="616" y="311" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">22</text>
+<rect x="726" y="291" width="30" height="30" fill="#007B72"/>
+<text x="741" y="311" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">3</text>
+<text x="814" y="311" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#153045">55</text>
+<text x="904" y="311" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#007B72">87</text>
+<text x="24" y="357" font-family="Arial, sans-serif" text-anchor="start" font-size="16" font-weight="400" fill="#153045">Frequency ratios</text>
+<rect x="206" y="337" width="550" height="30" fill="#EFF3F6"/>
+<rect x="206" y="337" width="200" height="30" fill="#637A92"/>
+<text x="306" y="357" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">20</text>
+<rect x="406" y="337" width="140" height="30" fill="#B7522B"/>
+<text x="476" y="357" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">14</text>
+<rect x="546" y="337" width="40" height="30" fill="#007B72"/>
+<text x="566" y="357" font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="white">4</text>
+<text x="814" y="357" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#153045">38</text>
+<text x="904" y="357" font-family="Arial, sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#007B72">88</text>
+<rect x="24" y="385" width="915" height="1" fill="#CFD8E1"/>
+<text x="24" y="416" font-family="Arial, sans-serif" text-anchor="start" font-size="15" font-weight="400" fill="#516777">The original policy passes 84 designs. Capping final vertex motion from the original drawing at 10 mm returns all five to 84.</text>
+</svg>

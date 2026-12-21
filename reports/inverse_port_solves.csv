@@ -1,0 +1,13 @@
+scope,stage,method,n,verified,t2,t1_fail,over,fixed,harmed,solver_failed,peak_um,iou_ppm,f1_ppm,lost,reassigned,exclusive
+all,membership,equal,59,0,3,16,740,744,24,0,576250,40433907,48992416,292,75,0
+all,membership,declared,59,0,4,17,682,778,0,0,565000,40825361,49263288,281,88,0
+all,partners,equal,51,3,3,3,429,584,16,0,497500,39805689,45788097,141,38,0
+all,partners,declared,51,3,6,3,323,674,0,0,494081,40214401,45002196,166,54,0
+unseen,membership,equal,17,0,0,7,289,274,8,0,165000,11801987,14129879,133,22,0
+unseen,membership,declared,17,0,0,8,303,252,0,0,150000,11940675,14445148,118,22,0
+unseen,partners,equal,7,1,1,1,62,130,0,0,70000,5648595,6818367,8,6,0
+unseen,partners,declared,7,1,1,1,54,138,0,0,70000,5739904,6611905,17,8,0
+novel,membership,equal,8,0,0,4,129,154,3,0,75000,5771520,5989629,97,9,0
+novel,membership,declared,8,0,0,5,146,134,0,0,67500,5810915,6074042,90,11,0
+novel,partners,equal,1,0,0,0,20,16,0,0,10000,638752,1000000,0,0,0
+novel,partners,declared,1,0,0,0,18,18,0,0,10000,642028,904762,4,4,0
