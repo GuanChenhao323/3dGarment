@@ -93,3 +93,68 @@ def test_selected_graph_reports():
             assert r["matched_graph"] == union["common"]
         else:
             assert r["matched_graph"] == s["novel", r["selection"]]["graph"]
+
+
+def test_joint_diagnosis_and_figure():
+    from xml.etree import ElementTree
+
+    from experiments.structure.plot_graph_selection import ROOT, figure
+    from tests.test_plan_evidence_tables import read
+
+    d = read("selected_diagnosis")
+    assert [r["head"] for r in d] == ["free", "direct"]
+    complete = {
+        (r["head"], r["method"]): r
+        for r in read("selected_geometry")
+        if r["selection"] == "complete"
+    }
+    for r in d:
+        assert r["matched"] == r["stitches"] == 53
+        assert (
+            r["same"] == r["replay"] == 1
+            and r["reassigned_panels"] == r["isolated"] == r["fixed"] == 0
+        )
+        assert r["f1_ppm"] == 1000000 and r["iou_ppm"] in (778736, 780333)
+        x = complete[r["head"], "program"]
+        assert all(
+            r[t] == x[t] == 1
+            for t in (
+                "valid",
+                "complete",
+                "verified",
+                "t2",
+                "joint",
+                "self_pass",
+                "full_rule",
+            )
+        )
+        assert (
+            not complete[r["head"], "raw"]["verified"]
+            and not complete[r["head"], "equal"]["verified"]
+        )
+        assert (
+            complete[r["head"], "mode"]["verified"]
+            and not complete[r["head"], "mode"]["joint"]
+        )
+    svg = figure()
+    ElementTree.fromstring(svg)
+    assert (ROOT / "paper" / "graph_selection.svg").read_text(encoding="utf8") == svg
+
+
+def test_selection_replay(monkeypatch):
+    import numpy as np
+
+    from experiments.structure import replay_contact_selection as replay
+
+    vals = [1.0, 1e-16, -1.0, 0.125]
+    cols = {(m, (i,), 1): i for m in range(3) for i in range(4)}
+    terms = list(cols)
+    monkeypatch.setattr(replay.s.x, "unpack", lambda v: ({}, {}))
+    monkeypatch.setattr(replay.s, "tokens", lambda *args: terms)
+    fit = cols, np.array(vals)[:, None]
+    x = replay.score({}, fit, 0)
+    terms.reverse()
+    assert x == replay.score({}, fit, 0) == [-3.875] * 3
+    new = {"graphs": [{"id": 1}], "extra": {"star": [0]}}
+    chosen = replay.predict(new, {"original": [{"id": 2}]}, fit, 0)
+    assert chosen["ranks"]["star"] == [1, 0] and chosen["ranks"]["original"] == [0]

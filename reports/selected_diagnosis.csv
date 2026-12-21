@@ -1,0 +1,3 @@
+head,valid,matched,complete,full_rule,t2,self_pass,cut,verified,joint,iou_ppm,f1_ppm,stitches,reassigned_panels,same,replay,isolated,fixed,level,broken
+free,1,53,1,1,1,1,0,1,1,778736,1000000,53,0,1,1,0,0,-1,-1
+direct,1,53,1,1,1,1,0,1,1,780333,1000000,53,0,1,1,0,0,-1,-1
