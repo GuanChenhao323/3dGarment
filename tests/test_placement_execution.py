@@ -6,7 +6,7 @@ from experiments.structure import placement_execution as study
 def test_loss_and_gain_attribution():
     for a, b, c, d, e, f in product((0, 1), repeat=6):
         mode = study.attach(a, b, [c, 0, 0])
-        attached = study.attach(a, d, [0, e, 0])
+        attached = {"verified": a, **study.attach(a, d, [0, e, 0])}
         program = study.attach(f, d, [0, 0, 0])
         result = study.decomposition(
             {
