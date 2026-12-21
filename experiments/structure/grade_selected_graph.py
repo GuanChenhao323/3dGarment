@@ -325,7 +325,7 @@ def run(
         raise ValueError("Full replay only")
     out = root / STUDY
     out.mkdir(exist_ok=True)
-    stamp = protocol(paired, refs)
+    stamp = protocol(features, paired, refs)
     if first:
         record_json(out / "protocol.json", stamp)
     else:
