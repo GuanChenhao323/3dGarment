@@ -458,4 +458,18 @@ In the [edit test](../docs/compiled-allowance-results.md#primary-edit-test), the
 
 We fixed the S29 mode choice of drawing for all 500 images. The [compiled projection](../docs/compiled-allowance-results.md#s34-executing-the-same-stored-list) changed the mode list on 25 drawings and the final coordinates on 23. Independent verification passed on exactly the same 90 designs. Full programs rose from 71 to 79. All eight gains were also present when we attached the new list to the mode coordinates without solving. The original predicted list recovered 84 full programs with 87 verified geometries. A stored permission can matter when the user changes a panel even if executing that permission adds no verified design at generation time.
 
+## S35. Can predicted connections be recombined?
+
+Among 500 development images, 42 have panel multigraphs absent from the training split. Ten of the 42 had a correct graph among the original proposals. An exact search allowing panel renaming found that 15 could be assembled from the predicted contact counts. The other 27 require additional choices even with perfect selection.
+
+## S36. Which combinations survive a fixed proposal budget?
+
+Within 64 candidates per image, prioritizing familiar local neighborhoods retained all 15 attainable graphs. Five were first choices. Decoding stitch order on all correct graphs gave ten designs with correct signed order, two with all operation types and one with a complete program and exact cyclic positions. The reference identified the graph hits for this diagnostic.
+
+## S37. Can an image choose the recovered program?
+
+![Graph selection and execution on 42 unfamiliar panel multigraphs](graph_selection.svg)
+
+The image reader for whole panel neighborhoods improved first choices from 321 to 336 on all 500 but fell from six to two on the 42. We kept the original predictor. Both coordinate heads could execute the one complete program, which the reader ranked 13th. The training mode also passed the geometric check on that candidate. This [diagnostic](../docs/contact-recombination-results.md) uses the same procedural source across splits. It leaves generalization beyond the component library open.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

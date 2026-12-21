@@ -158,3 +158,21 @@ def test_selection_replay(monkeypatch):
     new = {"graphs": [{"id": 1}], "extra": {"star": [0]}}
     chosen = replay.predict(new, {"original": [{"id": 2}]}, fit, 0)
     assert chosen["ranks"]["star"] == [1, 0] and chosen["ranks"]["original"] == [0]
+
+
+def test_canonical_choices():
+    from tests.test_plan_evidence_tables import read
+
+    rows = read("canonical_changes")
+    assert [r["method"] for r in rows] == [
+        "pair",
+        "degree",
+        "star",
+        "shift",
+        "original",
+    ]
+    assert sum(r["candidates"] for r in rows) == 43079
+    assert [r["first"] for r in rows] == [0, 1, 0, 1, 0]
+    for r in rows:
+        assert r["hits_changed"] == 0
+        assert max(r["first"], r["four"], r["sixteen"]) <= r["ranking"] <= 500
