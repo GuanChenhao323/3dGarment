@@ -1,0 +1,7 @@
+layout,method,n,endpoint,direction,coupled,feasible,clean,seam_equal,ease,gather
+coupled,predicted,13,3,1,9,0,0,2,0,1
+coupled,reference,13,3,1,9,0,0,2,0,1
+coupled,both,13,3,1,9,0,0,4,0,2
+local,predicted,13,4,1,8,0,0,4,0,1
+local,reference,13,4,1,8,0,0,4,0,1
+local,both,13,4,1,8,0,0,8,0,2
