@@ -129,3 +129,67 @@ def test_independent_role_accounting():
         (["gather", 1, 1.29], 0),
     ]:
         assert correctness(obj, [op], t, links)[pair(u, v)] == (ok, op)
+
+
+def test_votes_by_type():
+    from tests.test_plan_evidence_tables import read
+
+    rows = read("visual_vote_seams")
+    x = {(r["set"], r["method"], r["role"]): r for r in rows}
+    assert len(rows) == len(x) == 3 * len(g.sp.METHODS) * 4
+    top = {r["method"]: r for r in read("visual_votes") if r["support"] == "all"}
+    for (subset, method, kind), r in x.items():
+        prev = x[subset, "program", kind]
+        assert r["three"] - prev["three"] == r["gain"] - r["loss"]
+        assert r["three"] <= r["side"] <= r["kind"] <= r["match"] <= r["target"]
+        if subset == "complete":
+            assert r["n"] == top[method]["complete"] and r["match"] == r["target"]
+        if subset == "all":
+            assert r["n"] == 500
+            for k in (
+                "n",
+                "target",
+                "match",
+                "pred",
+                "kind",
+                "side",
+                "three",
+                "gain",
+                "loss",
+                "changed",
+            ):
+                assert r[k] == sum(
+                    x[t, method, kind][k] for t in ("complete", "partial")
+                )
+            hit = {
+                "all": "hits",
+                "seam_equal": "plain_hits",
+                "ease": "ease_hits",
+                "gather": "gather_hits",
+            }[kind]
+            assert r["three"] == top[method][hit]
+        if kind == "all":
+            for k in (
+                "target",
+                "match",
+                "pred",
+                "kind",
+                "side",
+                "three",
+                "gain",
+                "loss",
+                "changed",
+            ):
+                assert r[k] == sum(
+                    x[subset, method, t][k] for t in ("seam_equal", "ease", "gather")
+                )
+
+
+def test_vote_plot():
+    from xml.etree import ElementTree
+
+    from experiments.structure.plot_visual_seam_votes import ROOT, figure
+
+    svg = figure()
+    ElementTree.fromstring(svg)
+    assert (ROOT / "paper/visual_seam_votes.svg").read_text(encoding="utf8") == svg

@@ -482,4 +482,12 @@ The [local substitution test](../docs/contact-substitution-results.md) introduce
 
 Among those 12 order-correct designs, keeping the existing types but allowing arbitrary reassignment left at least 45 errors. A reference selecting from the decoder's original options could recover all types and donors on nine designs, yet only one also met the numerical criterion. Pooling options across edge indices and allowing all training values plus their median raised that upper bound to 12. With seven quantiles per address and role, pooling reached only four. These [command diagnostics](../docs/contact-substitution-results.md#s39-can-a-different-seam-assignment-restore-the-intended-types) use reference selection twice and omit geometry. They establish neither blind prediction nor independent verification.
 
+## S42. Blind selection from training values
+
+We [tested a single image-conditioned choice](../docs/visual-seam-vote-results.md) on every development design. Local neighborhoods weighted the votes of seams from visually similar designs. All readers used the same generated boundaries, addresses and starting coordinates.
+
+![Design-level verification with visual retrieval and controls](visual_seam_votes.svg)
+
+Pooled recovered 90 more commands than the original predictor at matched pairs. Of these net gains, 81 occurred on designs with incomplete correspondence. It recovered fewer gather instructions. Joint success changed from 84 to 85 designs, with four gains and three losses. The 95% paired contour-group interval was −0.66 to +1.07 percentage points. The new reader failed the replacement criterion. The original predictor remains the comparison method.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
