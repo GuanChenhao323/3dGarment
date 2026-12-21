@@ -1,0 +1,4 @@
+method,required_pairs,n,omitted_first,isolated_first,new_candidates,omitted,fresh,fresh_omitted,filtered_first,only_extra,displaced_hit,retained,keep_graph,keep_oriented,keep_exact,keep_kind,keep_common
+pair,110,42,27,12,1588,991,2,0,1,2,1,2688,17,12,7,2,1
+joint,110,42,24,7,1588,798,3,0,0,2,1,2688,17,12,7,2,1
+shift,110,42,31,9,1588,1320,0,0,0,0,1,2688,15,10,6,2,1
