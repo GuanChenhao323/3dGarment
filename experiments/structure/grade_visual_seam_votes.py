@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import audit_ordered_instructions as cyclic_checker
 import numpy as np
 import torch
 from audit_ordered_instructions import annotated, match, rings
@@ -67,7 +68,8 @@ def protocol(features, paired, refs):
         "code": digest(Path(__file__)),
         "reference": previous.old.grade.protocol(paired, refs),
         "checker": digest(Path(old.__file__)),
-        "cyclic": digest(Path(sp.model.stage.__file__)),
+        "rings": digest(Path(cyclic_checker.__file__)),
+        "cyclic": digest(Path(sp.model.image.stage.__file__)),
     }
 
 
