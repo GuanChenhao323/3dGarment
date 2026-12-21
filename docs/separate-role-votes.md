@@ -1,0 +1,11 @@
+# S43. Separate a discrete role from the amount it licenses
+
+S42 lost 503 correctly identified gather types despite increasing total numerical hits. A candidate representing a concentrated class can collect many 3 mm votes even when its class has little mass. Test this explanation by changing only the voting rule. Use all 500 Coupled plans and the same retrieved designs, local weights and amount candidates. Freeze choices before reading grades.
+
+**Separate** selects the most supported type and donor jointly, summing every training vote for the role regardless of scalar. Ties prefer lower role code. Within that role use the S42 maximum 3 mm support and its frequency and canonical tie breaks. Repeat with original addresses (Separate Exact), no image ranking (Separate Frequency) and next image (Separate Shift).
+
+**Locked** retains the original Program types and donors and reranks only amounts. If a role has no positive support among the retrieved examples, keep the original amount. Repeat on Exact, Frequency and Shift. Reproduce all four S42 predictions in the same pass and verify that the Locked outputs keep every original type and donor.
+
+Grade cyclic correctness and independent type, direction and 3 mm hits on the identical sealed geometric assignments. Also attach the commands to the archived Mode and Program solutions without moving either drawing. The latter test measures whether the new requests describe what the old solver produced and can never establish an execution gain. A passing request must satisfy the same joint conditions. Keep failures in all denominators. Use per-design paired contrasts and contour groups for uncertainty.
+
+The mechanism would explain at least half the Pooled gather type loss if Separate gains at least 252 of those 503 net hits over Pooled. Keep type and numerical effects distinct. Advance either primary reader to independent execution only if it gains at least five net complete geometrically matched command lists over Program, exceeds the corresponding no-image and shifted controls on that count, and loses no joint successes in net terms when attached to the Program solution versus the original commands. Otherwise retain Program. This is a development screen on the small generator.
