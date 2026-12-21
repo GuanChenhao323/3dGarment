@@ -1,0 +1,5 @@
+parent,support,parents,attempts,allow_gain,allow_loss,false_gain,false_loss
+mode,all,90,1812,8,6,6,0
+mode,attached,11,152,7,0,0,0
+equal,all,79,1668,44,10,3,1
+program,all,89,1804,38,0,1,0
