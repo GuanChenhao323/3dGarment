@@ -46,3 +46,49 @@ def test_zeros_mandatory_and_unknown():
     assert g.search(t, a, b)["status"] == "absent"
     a["c"] = [(1, 0.5), (0, 0.5)]
     assert g.search(t, a, b)["status"] == "found"
+
+
+def test_capacity_and_recall():
+    from tests.test_plan_evidence_tables import read
+
+    rows = {(v["support"], v["method"]): v for v in read("recombined_graphs")}
+    for a in read("spatial_contact_union"):
+        if a["input"] == "spatial":
+            z = rows[a["support"], "original"]
+            assert all(
+                a[t] == z[t]
+                for t in ("n", "size", "panel_count", "simple", "graph", "roster")
+            )
+    cap = {(v["support"], v["method"]): v for v in read("recombined_capacity")}
+    for (tag, m), z in cap.items():
+        assert z["n"] == z["found"] + z["absent"] + z["unknown"]
+        assert rows[tag, "original"]["graph"] <= rows[tag, m]["graph"] <= z["found"]
+        assert z["gain"] == z["found"] - rows[tag, "original"]["graph"]
+        assert z["truncated"] == z["unknown"] == 0
+        assert cap[tag, "fixed"]["found"] <= cap[tag, "free"]["found"]
+    prev = {
+        v["support"]: v
+        for v in read("contact_program_scores")
+        if v["method"] == "coupled"
+    }
+    for v in read("recombined_path"):
+        assert v["n"] == sum(
+            v[k] for k in ("panel_error", "partner_error", "repeat_error", "incidence")
+        )
+        assert all(
+            v[t] == prev[v["support"]][t]
+            for t in (
+                "n",
+                "incidence",
+                "oriented",
+                "exact",
+                "kind",
+                "direction",
+                "full",
+                "common",
+            )
+        )
+    for (tag, m), s in rows.items():
+        assert s["graph"] - rows[tag, "original"]["graph"] == s["gain"] - s["loss"]
+        assert s["named"] <= s["graph"] <= s["simple"] <= s["panel_count"] <= s["n"]
+        assert s["size"] <= 64 * s["n"]

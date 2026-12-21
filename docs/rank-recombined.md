@@ -1,0 +1,15 @@
+# Can local training support prioritize combinations?
+
+The [independent recombination](contact-recombination.md) audit found 15 reachable multigraphs in the 42 unfamiliar designs. Fixed found 12 with at most 64 proposals per image, including the ten already available. Free found ten. The opportunity exceeds the four additional designs required for a ranking experiment. All 15 can use an existing roster.
+
+## Produce candidates without references
+
+Freeze the distinct S35 predictions, the quality measure and the 64-entry output budget. For each original panel roster in sorted order, enumerate conditional count assignments in the same order as Fixed within that roster. Take one per roster per round until exhausted or reaching 4,096 nonempty proposals across rosters. Keep the originals first, then take the best distinct new proposals. Require the label-free 128-row training check and 16-image pilot before expanding. This changes internal search cost. Record the number examined. Do not infer a speed comparison.
+
+Compute support from the same 10,000 training geometries. A panel's star contains its name and the multiset of neighboring panel names with the number of stitches on each contact, including internal joins. Count an internal stitch twice for degree and once for the star. No order, position, operation or image of a target is used. Rank by the number of active panels without training support, then by decreasing conditional frequency product (without the roster prior), then by canonical graph text. Use Degree as a control, replacing each star by just the panel name and degree. Balanced uses only the conditional frequency product. Include the strongest single prediction for each, ranked by the same criteria among the enumerated assignments including the original graphs. The pool with retained originals may omit that first prediction only if the originals already exhaust the output budget.
+
+## Evaluate and trace the next gap
+
+Check all 500, the 111 unfamiliar contours and 42 unfamiliar graphs. Compare Star with Degree, Balanced, S35 Fixed and the original pool under the same anonymous multigraph test. Prioritize Star for further ranking only if it yields at least two additional unfamiliar graph hits over Fixed and beats both new controls on that subset. The primary endpoint is proposal coverage. Report separate single predictions to expose the difference.
+
+After scoring, send every distinct correct candidate from S35 Fixed and Free and the three new pools on the 42 to the frozen S27 order and operation decoder. Reuse previously decoded candidates exactly. Include one feasible assignment from the capacity proof for each reachable design as a separate diagnostic. These are reference-assisted checks. A proof can pick one of several equivalent embeddings and cannot upper-bound decoding on every embedding. Track correct multigraph, signed order, exact contour, types, direction, amount and rejection. If no new design reaches the full program, determine whether any of the newly correct ordered graphs has the right types. The reserved comparison remains separate.

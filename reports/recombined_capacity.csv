@@ -1,0 +1,7 @@
+support,method,n,found,absent,unknown,truncated,gain
+all,fixed,500,414,86,0,0,16
+all,free,500,420,80,0,0,22
+unseen,fixed,111,61,50,0,0,9
+unseen,free,111,65,46,0,0,13
+novel,fixed,42,15,27,0,0,5
+novel,free,42,15,27,0,0,5
