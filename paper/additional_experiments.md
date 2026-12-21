@@ -386,4 +386,16 @@ On 500 generated graphs the original model recovered 242 signed orders. Adding e
 
 In a follow-up we applied the frozen scorer to the panel graphs proposed by Coupled. The cyclic score raised the number of signed orders from 256 to 309 on those graphs. Coupled's original planner recovered 308. Against that planner we gained seven complete programs and lost ten. Of 89 transferred proposals using a new mask or new local stitch combination, 42 matched the signed order, ten matched all instructions and none recovered the complete discrete contour. We therefore retain the local finding about adjacency without claiming a broader range of correctly generated designs.
 
+## S26. Choosing free edges on correlated panels
+
+We held fixed the generated panels and the ordered stitches of S25, including flips and predicted operations. We changed the free edges between stitches and reassigned the absolute edge addresses by their rank in the sewing order. The [boundary experiment](../docs/free-positions-results.md) first used the frequency of each layout given the ordered partner names and flips. This recovered 182 exact contours on 500 images, compared with 170 for the original layout. Adding the direction and type of the predicted operations yielded 181. With reference answers, choosing a layout from the training dictionary for each panel could recover 295. Of the 114 additional recoveries relative to the role-conditioned layout, 87 would require changing multiple panels.
+
+![Free-edge decisions with image evidence and separate reference-assisted limits](free_positions.svg)
+
+For panel pairs with correlated layouts in training, we used identical image regression weights to score the two layouts independently or as a pair. Joint prediction recovered 191 contours versus 185 for independent prediction, with six gains and no losses. Restricting independent decisions to the same set of observed pairs gave 186. All six gains were on familiar contours. The 42 unfamiliar graphs yielded three exact contours under both visual rules and zero complete geometric matches after projection.
+
+Using the same coordinate model and predicted commands, joint prediction gained four verified designs over independent decisions and lost none (76 versus 72, +0.8 percentage points, 95% contour-group interval +0.19 to +1.67). Two of the six additional exact contours became verified full programs. The simpler partner-frequency layout verified 78 designs. This comparison supports a local role for pair scoring without establishing a better overall generator.
+
+On the joint layouts, projection to equality, a training mode or a predicted operation verified 62, 80 and 76 designs respectively. Requiring full instruction recovery and execution in addition gave 35, 62 and 74. Predicted operations gained 12 verified full programs over the mode without a loss, but gained only three verifications and lost seven when the instruction requirement was removed. These comparisons reuse development images and the same raw drawings within each layout. They cannot decide the reserved test of separately trained generators.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
