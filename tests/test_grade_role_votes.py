@@ -70,3 +70,12 @@ def test_vote_reports():
         assert r["lo_ppm"] <= r["hi_ppm"] and r["delta_ppm"] == round(
             r["net"] * 1e6 / d["n"]
         )
+
+
+def test_best_list_is_weaker_than_per_seam_selection():
+    from experiments.structure.role_vote_capacity import bounds
+
+    data = {"a": [[1, 1], [1, 0], [1, 0]], "b": [[1, 1], [0, 1], [0, 0]]}
+    z = bounds(data, ["a", "b"])
+    assert z["whole_side"] == 1 and not z["whole_rule"]
+    assert z["seam_rule"] == 1 and not z["seam_joint"] and z["gained"] == 1
