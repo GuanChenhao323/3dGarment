@@ -1,0 +1,7 @@
+scope,method,n,prior,incomplete,correct,role,eligible,passed,outside,residual,cut,rematch,other,rejected,edits,attached,inherited,rescued,inherited_outside,inherited_direction,inherited_edits,peak_um
+all,fixed,500,72,320,88,45,47,13,34,0,0,0,0,0,214,1,34,10,24,33,162,10000
+all,count,500,75,318,90,47,45,13,32,0,0,0,0,0,212,1,31,10,21,31,148,10000
+unseen,fixed,111,0,104,3,3,1,0,1,0,0,0,0,0,4,0,1,0,1,1,4,10000
+unseen,count,111,0,103,3,3,2,0,2,0,0,0,0,0,22,0,1,0,1,1,10,10000
+novel,fixed,42,0,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,count,42,0,41,0,0,1,0,1,0,0,0,0,0,10,0,1,0,1,1,10,10000
