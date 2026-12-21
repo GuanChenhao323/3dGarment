@@ -1,0 +1,5 @@
+# Does restricting combinations explain the contour gain?
+
+In the paired comparison 21 of 596 decisions selected by Separate never co-occurred in their training stratum. Joint always returns an observed pair. To distinguish joint scoring from restricting the output space, add the following secondary control after the original results. It cannot change either prior comparison.
+
+Reproduce the original training subset, ordering, selected pairs, regression weights and both decisions. Maximize the sum of the two marginal scores over observed pairs, breaking ties exactly as before. This must reproduce Separate whenever its pair has been seen. Compile and seal every output before using references. Compare Joint with this restricted rule and the restricted rule with Separate on all 500 images. Also report changes where Separate chose an unseen combination. Compare exact contours and full numerical instructions with a shared correspondence. If Joint fails to improve on the restricted rule in either metric, treat the observed effect as consistent with restricting support. Otherwise quantify the additional changes and losses. No change to the geometric study.
