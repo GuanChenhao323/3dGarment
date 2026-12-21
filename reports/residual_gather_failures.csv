@@ -1,0 +1,7 @@
+method,eligible,satisfied_after_relabel,seam_equal,ease,gather
+program,6,0,5,0,1
+center,5,0,5,0,0
+marginal,5,0,5,0,0
+joint,5,0,5,0,0
+shift,5,0,5,0,0
+frequency,8,0,6,0,3
