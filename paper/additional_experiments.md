@@ -416,4 +416,14 @@ We allowed the chord of each stitched line or Bézier curve to rotate. A Bézier
 
 The [rotation experiment](../docs/turning-seams-results.md) yielded 166 designs satisfying their own predictions, compared with 157 for the fixed-direction control and 152 for the original decoder. Only two of the thirteen T2 failures became verified full programs. Across all 500, verified full programs rose from 75 to 77 and cut failures rose from 67 to 68. The acceptance check guarded against a new defect relative to the raw drawing. A cut defect corrected by the original solver could persist in the alternative. We retained the original solver.
 
+## S29. Choosing between two drawings of one sewing program
+
+We held the Coupled panel graph, Partners layout, curve tokens, signed stitch addresses and commands fixed across two coordinate heads. Free balances outgoing edge vectors around each panel. Direct predicts vertices. Each head uses the original projection with 10 mm of motion from its own initial drawing. For a selected rule list we keep Free unless it fails its own instructions and Direct both satisfies them and passes the cut check. This selection uses no reference data.
+
+![Separate interventions on coordinate choice and rule execution](placement_choice.svg)
+
+The [choice experiment](../docs/placement-results.md) selected Direct on 70 of 500 images. Verified full programs rose from 75 for Free to 86 for the choice (+2.20 percentage points, 95% contour-group interval +0.88 to +3.84). The policy preserves existing full-program successes by construction. It recovered all eleven additional successes available from Direct, ten among the thirteen T2 failures in S28. Mean panel IoU changed by −.000232 and stitch F1 by +.000808. Neither head recovered complete correspondence on the ten geometric assignment failures. Only one of 111 unseen contours and none of the 42 unseen graphs yielded a verified full program.
+
+Choosing by equality and then executing the predictions recovered 85 verified full programs. Choosing by predicted instructions gave only one more. On the same drawings chosen by predicted instructions, switching execution from the mode to predictions increased the verified full-program count from 71 to 86. Independent geometric verification alone gained six and lost seven. The development evidence supports complementary coordinate predictions and better recovery of intended requests. It leaves the geometric benefit over the mode uncertain.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
