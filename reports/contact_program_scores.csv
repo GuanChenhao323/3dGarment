@@ -1,0 +1,10 @@
+support,method,n,graph,valid,incidence,oriented,initial,exact,kind,direction,full,common,empty,infeasible,live_limit,over_budget,node_limit
+all,coupled,500,321,500,321,309,170,182,202,188,113,78,0,0,0,0,0
+all,local,500,325,484,325,312,170,185,206,193,115,82,0,16,0,0,0
+all,unconditional,500,306,488,306,293,162,175,198,185,113,79,0,12,0,0,0
+unseen,coupled,111,33,111,33,28,5,7,6,6,2,0,0,0,0,0,0
+unseen,local,111,32,105,32,25,4,6,5,5,2,1,0,6,0,0,0
+unseen,unconditional,111,28,106,28,21,4,5,5,5,2,1,0,5,0,0,0
+novel,coupled,42,6,42,6,5,3,3,0,0,0,0,0,0,0,0,0
+novel,local,42,3,38,3,2,0,1,1,1,0,0,0,4,0,0,0
+novel,unconditional,42,3,38,3,2,0,1,1,1,0,0,0,4,0,0,0
