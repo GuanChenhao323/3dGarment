@@ -440,4 +440,10 @@ We crossed the lists reported in S29 with the projected coordinates, keeping the
 
 Eleven of the 15 additional verified programs in S29 already met the predicted requests on coordinates obtained with the mode. The remaining four needed both changes. The [increment from execution](../docs/shape-execution-results.md#s31-holding-the-commands-fixed-when-evaluating-execution) was +0.80 percentage points (95% contour-group interval +0.19 to +1.68), short of the prespecified five designs. Independent geometric verification fell by one. With the predicted list attached throughout, projecting for equality recovered 65 full programs, projecting for the mode recovered 82 and projecting for predicted requests recovered 86. The small difference against the stronger baseline limits the claim for unedited designs.
 
+## S32. Editing a drawing that already satisfies its instructions
+
+We tested four size changes per stitched panel on 90 independently verified drawings selected and projected with the mode. The remaining 410 images yielded no verified parent for this comparison. We fixed the correspondence, applied identical changes to each policy and checked 1,812 proposed edits against the original independent declarations. The mode approved 240 of 250 valid edits with no false approvals. Predicted commands approved 242 but also allowed six invalid edits. The mean paired change in error per parent was −0.23 percentage points (95% contour-group interval −1.49 to +1.04).
+
+In the [edit analysis](../docs/placement-edit-results.md), all six false approvals occurred on drawings that satisfied the predictions before the edit. They shared one contour group. Across these edits the predicted list permitted ease where the reference required equality nine times, gave the wrong direction six times and the wrong amount eleven times. Verifying an initial length cannot establish that the permission is valid for a later edit.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
