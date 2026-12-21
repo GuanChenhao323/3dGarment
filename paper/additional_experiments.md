@@ -554,4 +554,20 @@ On 99 of these 110, the [linear projection](../docs/inverse-limits.md) could not
 
 The [least-motion choice](../docs/short-wiring.md) across two solver targets and shortened variants recovered one additional verified design. Even the union of all four proposals stopped at four of the 110. The [full results](../docs/conditional-drawing-results.md) include the two unfamiliar subsets and reproducibility instructions.
 
+## S57–S58. Selecting local boundaries and drawing the panels
+
+We generate entire panel boundaries, with a shared ordinal for each contact between panels. A [joint optimizer](../docs/port-panel-results.md) selects compatible boundaries. Plain enforces agreement on the endpoints and sewing flip. Typed additionally requires agreement on the operation and its direction. Typed recovered 110 complete ordered command lists on 500 development images. Plain with a training mode recovered 63. Crossing both layouts with two coordinate regressors separates the selection step from drawing geometry.
+
+## S59. Can the local choices assemble unseen targets?
+
+Both vocabularies can express 38 of the 42 unfamiliar panel graphs with every free position and stitch in the correct cyclic order. Each predictor selected just one. Requiring the correct directed operation leaves 29 attainable targets for Typed. Requiring numerical agreement with its training medians leaves three. This [existence test](../docs/port-capacity.md) ignores curve classes and coordinates.
+
+## S60. Does joint selection explain the gain?
+
+A [reader given the same image](../docs/late-port-reader.md) recovered 110 complete ordered lists after Plain had already fixed its layout. Typed gained two and lost two against this control. The 95% paired interval across contour groups was [−0.80, 0.81] percentage points. Shifting only the reader's image reduced the count from 110 to 91. The initial comparison confounded image access at the role decision with the order of prediction.
+
+## S61. How often did the model select an unfamiliar graph?
+
+Among the 42 unfamiliar panel graphs, Typed [returned a familiar graph](../docs/port-panel-results.md#s61-what-did-the-model-actually-recombine) on 24 designs, a different unfamiliar graph on 15, and the intended graph on three. Just one preserved every boundary position.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
