@@ -239,13 +239,13 @@ def tables(data):
         "paired_drawings.csv": list(totals.values()),
         "paired_drawing_pairs.csv": pairs,
         "paired_effects.csv": effects,
-        "paired_drawing_gate.csv": [gate(totals)],
+        "paired_position_drawing_gate.csv": [gate(totals)],
     }
 
 
 def run(root, paired, refs, published):
     private(root)
-    out = root / study.STUDY / "comparison"
+    out = root / study.STUDY / "comparison_v2"
     out.mkdir(exist_ok=True)
     meta = {
         "code": digest(Path(__file__)),
