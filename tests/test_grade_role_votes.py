@@ -19,3 +19,54 @@ def test_screen():
     assert not decision(rows)["separate"]
     data["locked"].update(full_rule=96, on_program=77)
     assert not decision(rows)["locked"]
+
+
+def test_vote_reports():
+    from tests.test_plan_evidence_tables import read
+
+    rows = read("role_votes")
+    data = {(r["support"], r["method"]): r for r in rows}
+    assert len(data) == len(rows) == 30 and [decision(rows)] == read("role_vote_gate")
+    old = {(r["support"], r["method"]): r for r in read("visual_votes")}
+    for (tag, m), r in data.items():
+        if m in ("program", "pooled"):
+            z = old[tag, m]
+            assert all(r[k] == z[k] for k in r.keys() & z.keys())
+            assert r["on_mode"] == z["attached"]
+        if m.startswith("locked"):
+            assert all(
+                r[k] == data[tag, "program"][k]
+                for k in (
+                    "kind",
+                    "direction",
+                    "full_side",
+                    "gather_type",
+                    "gather_side",
+                    "plain_hits",
+                )
+            )
+        assert (
+            r["hits"]
+            == r["gather_hits"] + r["plain_hits"] + r["ease_hits"]
+            <= r["matched"]
+        )
+        assert r["on_mode"] <= min(r["self_mode"], r["full_rule"])
+        assert r["on_program"] <= min(r["self_program"], r["full_rule"])
+        assert r["full_rule"] <= r["full_side"] <= r["n"]
+    for r in read("role_vote_pairs"):
+        t, k = r["support"], r["metric"]
+        d = data[t, r["method"]]
+        assert r["net"] == d[k] - data[t, r["control"]][k]
+        if k in (
+            "on_mode",
+            "on_program",
+            "full_rule",
+            "full",
+            "full_side",
+            "kind",
+            "direction",
+        ):
+            assert r["net"] == r["rise"] - r["fall"]
+        assert r["lo_ppm"] <= r["hi_ppm"] and r["delta_ppm"] == round(
+            r["net"] * 1e6 / d["n"]
+        )
