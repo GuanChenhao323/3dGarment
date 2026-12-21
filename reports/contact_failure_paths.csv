@@ -1,0 +1,17 @@
+layout,subset,method,n,complete,aligned,t2_aligned,verified_aligned,joint,exact_joint,recovered
+coupled,all,fixed,500,180,92,77,75,75,54,0
+coupled,all,pool,500,186,96,79,77,77,57,2
+coupled,exact,fixed,78,68,68,55,54,54,54,0
+coupled,exact,pool,78,68,68,55,54,54,54,0
+coupled,miss,fixed,387,90,2,0,0,0,0,0
+coupled,miss,pool,387,92,2,1,1,1,0,1
+coupled,other,fixed,35,22,22,22,21,21,0,0
+coupled,other,pool,35,26,26,23,22,22,3,1
+local,all,fixed,500,182,93,78,77,77,56,0
+local,exact,fixed,82,70,70,57,56,56,56,0
+local,miss,fixed,385,91,2,0,0,0,0,0
+local,other,fixed,33,21,21,21,21,21,0,0
+unconditional,all,fixed,500,179,92,77,75,75,54,0
+unconditional,exact,fixed,79,68,68,55,54,54,54,0
+unconditional,miss,fixed,387,89,2,0,0,0,0,0
+unconditional,other,fixed,34,22,22,22,21,21,0,0

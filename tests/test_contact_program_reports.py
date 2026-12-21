@@ -192,3 +192,37 @@ def test_rejection_effects_keep_the_full_denominator():
             assert (
                 abs(difference * scale - sum(x["delta_ppm"] for x in v.values())) <= 2
             )
+
+
+def test_possible_layout_recoveries():
+    paths = read("contact_failure_paths")
+    assert len(paths) == 16
+    s = {(r["layout"], r["subset"], r["method"]): r for r in paths}
+    outputs = {
+        r["layout"]: r
+        for r in read("contact_drawings")
+        if r["support"] == "all" and r["method"] == "program"
+    }
+    orders = {
+        r["method"]: r for r in read("contact_program_scores") if r["support"] == "all"
+    }
+    for (arm, tag, m), r in s.items():
+        assert (
+            r["n"]
+            >= r["complete"]
+            >= r["aligned"]
+            >= r["t2_aligned"]
+            >= r["verified_aligned"]
+            >= r["joint"]
+            >= r["exact_joint"]
+        )
+        assert r["joint"] - s[arm, tag, "fixed"]["joint"] == r["recovered"] >= 0
+        if tag == "all":
+            for k in tuple(r)[3:]:
+                assert sum(s[arm, u, m][k] for u in ("miss", "other", "exact")) == r[k]
+            if m == "fixed":
+                for k in ("n", "complete", "joint", "exact_joint"):
+                    assert r[k] == outputs[arm][k]
+            assert s[arm, "exact", m]["n"] == orders[arm]["common"]
+            assert r["n"] - s[arm, "miss", m]["n"] == orders[arm]["full"]
+    assert s["coupled", "all", "pool"]["recovered"] == 2

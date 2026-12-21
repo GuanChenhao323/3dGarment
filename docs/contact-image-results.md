@@ -49,7 +49,13 @@ A [second reader](contact-instructions.md) predicts a vector for each panel pair
 
 [Swapping only amounts](contact-amount-cross.md) where the two readers agreed on operation and direction changed 2,234 entries in 387 designs. On 215 images with a direct panel-name and sewn-rank correspondence, it fixed 63 and harmed 44 of 4,417 stitches. Across all 500, it gained three full programs and lost five. At positions where all four candidate readers agreed on roles, transfer from Joint and frequency each produced 115 full programs. We retained the original reader. [Transfers](../reports/contact_cross_scores.csv) · [Changes](../reports/contact_cross_pairs.csv) · [Decision](../reports/contact_cross_gate.csv)
 
-The next comparison should condition both seam roles and geometric placement on the generated order. It should keep a matched independent reader and measure how often an order with a correct program fails correspondence. These observations reuse development images and the same coordinate predictor. The [reserved comparison](reserved-e1.md) evaluates separately trained generators.
+## Holding the program fixed across five layouts
+
+The [failure paths](../reports/contact_failure_paths.csv) follow a fixed sequence of checks. For Coupled with Partners, 113 designs recovered the full program under cyclic alignment. In 78 of those the same correspondence also gave an exact contour. Of these 78, only 68 obtained complete geometric correspondence. All 68 retained the full rule under that mapping, 55 passed T2 and 54 passed verification and execution. On the other 35 with a correct cyclic program, 22 obtained complete correspondence and 21 reached the final endpoint.
+
+We let the evaluator choose among Source, Roles, Partners, Separate and Joint drawings for each image. All preserve ranked stitches and instructions while changing free positions and regenerating coordinates. For each endpoint, a single drawing must meet all its conditions. The upper bound increased verified full programs from 75 to 77, with no recovery among the 78 initially exact programs. One additional success came from the other 35 and one from the 387 that failed the discrete program test. The latter success illustrates a difference between cyclic and geometric correspondence. Pooling cannot separate the contributions of continuous coordinates and free positions.
+
+For Local, 82 designs had both correct instructions and exact contours. Only 70 achieved complete geometric correspondence, 57 passed T2 and 56 reached verification with execution. The next diagnostic should hold the edge addresses and instructions fixed while changing continuous placement. These observations reuse development inputs. The [reserved comparison](reserved-e1.md) evaluates separately trained generators.
 
 ## Reproduction
 
@@ -82,6 +88,7 @@ grade grade_contact_drawings
 grade evaluate_contact_instructions
 grade cross_contact_amounts
 "${cpu[@]}" "$s/check_contact_drawings.py" "$star" "$paired" "$refs" --published
+"${cpu[@]}" "$s/trace_contact_failures.py" "$star" "$paired" "$refs" --published
 python -B -m experiments.structure.plot_contact_programs
 ```
 
