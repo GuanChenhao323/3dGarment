@@ -160,3 +160,35 @@ def test_geometry():
                 assert sum(x["n"] for x in v) == 500
                 assert sum(x["gain"] for x in v) == r["rise"]
                 assert sum(x["loss"] for x in v) == r["fall"]
+
+
+def test_rejection_effects_keep_the_full_denominator():
+    effects = read("contact_generation_effects")
+    scores = {
+        (r["support"], r["layout"], r["method"]): r for r in read("contact_drawings")
+    }
+    assert len(effects) == 120
+    for (t, m, p), r in scores.items():
+        if m == "coupled" or p not in ("raw", "program"):
+            continue
+        for k in ("iou_ppm", "f1_ppm", "t2", "verified", "joint"):
+            v = {
+                x["part"]: x
+                for x in effects
+                if (x["support"], x["layout"], x["method"], x["metric"]) == (t, m, p, k)
+            }
+            assert set(v) == {"rejected", "generated"}
+            assert (
+                v["rejected"]["rise"] == 0
+                and v["rejected"]["count"] == r["generation_rejected"]
+            )
+            assert sum(x["count"] for x in v.values()) == r["n"]
+            assert all(
+                x["n"] == r["n"] and x["rise"] + x["fall"] <= x["count"]
+                for x in v.values()
+            )
+            difference = r[k] - scores[t, "coupled", p][k]
+            scale = 1 if k.endswith("_ppm") else 1e6 / r["n"]
+            assert (
+                abs(difference * scale - sum(x["delta_ppm"] for x in v.values())) <= 2
+            )

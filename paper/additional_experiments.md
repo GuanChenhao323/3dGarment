@@ -398,4 +398,14 @@ Using the same coordinate model and predicted commands, joint prediction gained 
 
 On the joint layouts, projection to equality, a training mode or a predicted operation verified 62, 80 and 76 designs respectively. Requiring full instruction recovery and execution in addition gave 35, 62 and 74. Predicted operations gained 12 verified full programs over the mode without a loss, but gained only three verifications and lost seven when the instruction requirement was removed. These comparisons reuse development images and the same raw drawings within each layout. They cannot decide the reserved test of separately trained generators.
 
+## S27. Conditioning stitch counts on the presence of both panels
+
+When a garment has no sleeve, it supplies no observation of how a sleeve would attach. We trained an image predictor of stitch counts on examples containing both panels and compared it with one that treats missing operands as zero contacts. Both use the same generated panels. With combined image kernels, the conditional predictor recovered 325 complete multigraphs versus 306 on 500 development images. All 16 infeasible assignments remain in its denominator. The [study record](../docs/contact-image-results.md) separates the initial projected features from the corrected spatial inputs.
+
+![Instruction recovery for predicted contact graphs and two diagnostic subsets](contact_programs.svg)
+
+The conditional predictor gained 28 signed orders and lost nine. Of those 28 gains, three recovered all numerical instructions and two passed verification with the full program. Even with reference selection among 324 proposals on 42 unfamiliar graphs, the decoder recovered only eight orders and no full programs. Grouping operations by panel pair and transferring numerical values between readers did not improve whole-program recovery.
+
+On the same conditional drawings, predicted instructions yielded 77 verified full programs versus 65 for the training mode, a gain of 12 with no loss. Geometric verification alone favored the mode by three designs (85 versus 82). Relative to the earlier Coupled generator with the Partners layout, mean IoU and stitch F1 dropped by .0259 and .0243. Rejections accounted for .0225 and .0199 of these drops. The original generator remains the comparison method.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
