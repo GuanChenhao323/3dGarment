@@ -1,0 +1,16 @@
+parent,control,better,worse,improved,harmed,sign_ppm,significant,groups,delta_ppm,lo_ppm,hi_ppm
+mode,mode,5,0,5,0,62500,0,36,-8333,-18145,-1666
+mode,program,6,1,2,0,500000,0,36,-6019,-17157,0
+mode,open,5,1,1,0,1000000,0,36,-1852,-5618,0
+mode,direction,0,0,0,0,1000000,0,36,0,0,0
+mode,named,0,0,0,0,1000000,0,36,0,0,0
+equal,mode,5,0,5,0,62500,0,40,-9494,-20062,-1812
+equal,program,4,9,4,8,387695,0,40,7648,-6806,23501
+equal,open,0,0,0,0,1000000,0,40,0,0,0
+equal,direction,0,0,0,0,1000000,0,40,0,0,0
+equal,named,0,0,0,0,1000000,0,40,0,0,0
+program,mode,8,0,7,0,15625,1,41,-18258,-36184,-6410
+program,program,0,5,0,5,62500,0,41,9597,2155,21375
+program,open,0,0,0,0,1000000,0,41,0,0,0
+program,direction,0,0,0,0,1000000,0,41,0,0,0
+program,named,0,0,0,0,1000000,0,41,0,0,0

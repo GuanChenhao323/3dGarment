@@ -25,3 +25,61 @@ def test_which_request_failed():
         assert g.classify(ops, lens, {"0": {"anonymous": r}}) == expected
     ops["open"] = [["seam_equal", a, b]]
     assert g.classify(ops, lens, {}) == "unchanged"
+
+
+def test_published_resizes():
+    from tests.test_plan_evidence_tables import read
+
+    scores = read("compiled_scores")
+    idx = {(r["parent"], r["method"]): r for r in scores}
+    assert len(idx) == len(scores) == 18
+    earlier = {(r["parent"], r["method"]): r for r in read("placement_edits")}
+    program = {
+        (r["selector"], r["label"]): r
+        for r in read("placement_execution")
+        if r["support"] == "all" and r["selector"] == r["geometry"]
+    }
+    for (k, m), r in idx.items():
+        assert r["scheduled"] == 500 and r["parents"] == g.ed.N[k]
+        assert 0 <= r["joint"] <= min(r["self_pass"], r["full_rule"]) <= r["parents"]
+        assert r["error"] == r["false"] + r["miss"]
+        assert r["allowed"] == earlier[k, "mode"]["allowed"]
+        if m in ("mode", "program"):
+            assert all(v == r[t] for t, v in earlier[k, m].items() if t in r)
+            assert r["joint"] == program[k, m]["joint"]
+        if m in ("direction", "named", "anonymous"):
+            a, b = idx[k, "mode"], idx[k, "open"]
+            assert a["false"] <= r["false"] <= b["false"]
+            assert a["miss"] >= r["miss"] >= b["miss"]
+            assert a["self_pass"] <= r["self_pass"] <= b["self_pass"]
+    pairs = read("compiled_pairs")
+    assert len(pairs) == 15
+    assert read("compiled_gate") == [g.decision(scores, pairs)]
+    for x in pairs:
+        k = x["parent"]
+        assert (
+            abs(
+                idx[k, "anonymous"]["error_ppm"]
+                - idx[k, x["control"]]["error_ppm"]
+                - x["delta_ppm"]
+            )
+            <= 1
+        )
+        assert x["better"] + x["worse"] <= g.ed.N[k]
+        assert x["improved"] + x["harmed"] <= x["groups"]
+    for x in read("compiled_changes"):
+        k = x["parent"]
+        assert x["extra"] == sum(x[t] for t in g.TAGS)
+        if x["method"] == "open":
+            for t, m in (("extra", "open"), ("accepted", "anonymous")):
+                a, b = idx[k, "mode"], idx[k, m]
+                assert x[t] == (
+                    a["miss"] - b["miss"] if x["correct"] else b["false"] - a["false"]
+                )
+    (support,) = read("compiled_support")
+    for m in g.model.CONTEXT:
+        assert (
+            support[m + "_clipped"]
+            <= support[m + "_supported"]
+            <= support["candidates"] - support[m + "_sparse"]
+        )

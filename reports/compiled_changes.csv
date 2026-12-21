@@ -1,0 +1,13 @@
+parent,method,correct,extra,unchanged,sparse,conflict,clipped,accepted
+mode,program,1,8,0,0,2,0,6
+mode,program,0,6,0,0,6,0,0
+mode,open,1,8,0,0,2,0,6
+mode,open,0,6,0,0,6,0,0
+equal,program,1,44,38,0,0,0,6
+equal,program,0,3,3,0,0,0,0
+equal,open,1,6,0,0,0,0,6
+equal,open,0,0,0,0,0,0,0
+program,program,1,38,25,0,0,0,13
+program,program,0,1,1,0,0,0,0
+program,open,1,13,0,0,0,0,13
+program,open,0,0,0,0,0,0,0
