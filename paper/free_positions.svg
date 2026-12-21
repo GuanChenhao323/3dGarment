@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="524" viewBox="0 0 990 524" role="img" aria-labelledby="title desc">
+<title id="title">How free edges change contour recovery</title>
+<desc id="desc">Results for 500 image inputs. The top rows are model decisions. The lower rows use reference contours to test feasibility starting at Roles. Each bar runs from zero to 500.</desc>
+<rect width="990" height="524" fill="white"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#153045">Choosing free edges around a fixed sewing order</text>
+<text x="24" y="64" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Counts over 500 images. Both scores require the complete contour, including each free edge.</text>
+<text x="24" y="105" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#153045">Image predictions</text>
+<text x="295" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Exact contour</text>
+<text x="642" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Contour + all instructions</text>
+<text x="24" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Partner sequence</text>
+<rect x="295" y="126" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="126" width="96.46" height="14" fill="#516777"/>
+<text x="571" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">182</text>
+<rect x="642" y="126" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="126" width="41.34" height="14" fill="#516777"/>
+<text x="918" y="139" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">78</text>
+<text x="24" y="172" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Pair frequency</text>
+<rect x="295" y="159" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="159" width="96.46" height="14" fill="#516777"/>
+<text x="571" y="172" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">182</text>
+<rect x="642" y="159" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="159" width="41.34" height="14" fill="#516777"/>
+<text x="918" y="172" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">78</text>
+<text x="24" y="205" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#AE411D">Wrong image for pair</text>
+<rect x="295" y="192" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="192" width="92.22" height="14" fill="#AE411D"/>
+<text x="571" y="205" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">174</text>
+<rect x="642" y="192" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="192" width="39.75" height="14" fill="#AE411D"/>
+<text x="918" y="205" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AE411D">75</text>
+<text x="24" y="238" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#246298">Separate decisions</text>
+<rect x="295" y="225" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="225" width="98.05" height="14" fill="#246298"/>
+<text x="571" y="238" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">185</text>
+<rect x="642" y="225" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="225" width="41.87" height="14" fill="#246298"/>
+<text x="918" y="238" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#246298">79</text>
+<text x="24" y="271" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">Joint decision</text>
+<rect x="295" y="258" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="258" width="101.23" height="14" fill="#007B72"/>
+<text x="571" y="271" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">191</text>
+<rect x="642" y="258" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="258" width="43.46" height="14" fill="#007B72"/>
+<text x="918" y="271" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007B72">82</text>
+<path d="M24 292H963" stroke="#bfc9ce"/>
+<text x="24" y="324" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#153045">With reference answers</text>
+<text x="295" y="324" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Exact contour</text>
+<text x="642" y="324" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">Contour + all instructions</text>
+<text x="24" y="358" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Fixed Roles prediction</text>
+<rect x="295" y="345" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="345" width="95.93" height="14" fill="#516777"/>
+<text x="571" y="358" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">181</text>
+<rect x="642" y="345" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="345" width="40.81" height="14" fill="#516777"/>
+<text x="918" y="358" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">77</text>
+<text x="24" y="391" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Six local predictions</text>
+<rect x="295" y="378" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="378" width="106.53" height="14" fill="#516777"/>
+<text x="571" y="391" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">201</text>
+<rect x="642" y="378" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="378" width="41.87" height="14" fill="#516777"/>
+<text x="918" y="391" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">79</text>
+<text x="24" y="424" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Training dictionary</text>
+<rect x="295" y="411" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="411" width="156.35" height="14" fill="#516777"/>
+<text x="571" y="424" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">295</text>
+<rect x="642" y="411" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="411" width="59.36" height="14" fill="#516777"/>
+<text x="918" y="424" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">112</text>
+<text x="24" y="457" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777">Any free-edge positions</text>
+<rect x="295" y="444" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="295" y="444" width="163.77" height="14" fill="#516777"/>
+<text x="571" y="457" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">309</text>
+<rect x="642" y="444" width="265.00" height="14" fill="#e7edf0"/>
+<rect x="642" y="444" width="59.89" height="14" fill="#516777"/>
+<text x="918" y="457" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#516777">113</text>
+<text x="24" y="500" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#516777">The lower rows test reachability. A single cyclic correspondence must satisfy both requirements in the right column.</text>
+</svg>
