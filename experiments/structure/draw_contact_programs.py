@@ -53,9 +53,9 @@ def load(inputs, i):
         q = v["partners"]
         plans[m] = q
         codes[m] = {
-            "program": q["operations"],
             "equal": [0] * len(q["operations"]),
             "mode": v["source"]["mode"],
+            "program": q["operations"],
         }
         if m == "coupled" and codes[m] != original:
             raise ValueError("Prior instructions differ")
