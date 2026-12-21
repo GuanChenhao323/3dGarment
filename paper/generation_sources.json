@@ -132,6 +132,13 @@
     "source": "Journal of Manufacturing Systems 83, 822–838",
     "url": "https://doi.org/10.1016/j.jmsy.2025.11.005"
   },
+  "2612.24894": {
+    "authors": "Hikaru Suzuki, Takuya Igaue, Sarthak Pathak, Kazunori Umeda",
+    "title": "Multi-Part Sewing Pattern Generation from Garment Images for Practical Garment Fabrication",
+    "year": 2026,
+    "source": "arXiv preprint 2612.24894v1",
+    "url": "https://arxiv.org/abs/2612.24894v1"
+  },
   "casey": {
     "authors": "Evan Casey, Tianyu Zhang, Shu Ishida, William P. McCarthy, John R. Thompson, Amir Khasahmadi, Joseph George Lambourne, Pradeep Kumar Jayaraman, Karl D.D. Willis",
     "title": "Aligning Constraint Generation with Design Intent in Parametric CAD",

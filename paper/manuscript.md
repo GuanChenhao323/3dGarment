@@ -24,7 +24,7 @@ The second and third claims place stronger demands on the method. A system can s
 
 ## 2. Relation to prior work
 
-**Fabrication from images.** [Suzuki et al., §6](https://arxiv.org/html/2612.24894v1#S6) generate individual pieces from a photograph and a requested part name. They report making manual adjustments during sewing even after aligning panel heights. A curved seam can have different arc lengths at the same panel height. Our evaluation checks the two sewing lines themselves and asks whether their lengths agree with the intended operation. Suzuki et al. also note that the number of edges on a smooth outline can depend on where a person places a boundary. We report exact subdivision recovery separately from geometric overlap and seam verification.
+**Fabrication from images.** [Suzuki et al.](https://arxiv.org/html/2612.24894v1#S6) report manual adjustments to adjoining edges after aligning panel heights. Equal heights permit unequal arc lengths. We check the sewing lines directly and score subdivision separately, since smooth curves admit several segmentations.
 
 **Procedural and free-form patterns.** [GarmentCode](https://doi.org/10.1145/3618351) coordinates panel dimensions through reusable drafting components. [GarmentCodeData](https://arxiv.org/abs/2405.17609) provides a procedural setting for learning from pattern construction. [AIpparel](https://arxiv.org/abs/2412.03937) generates sewing patterns from images and text. In [PatternGSL](https://arxiv.org/html/2606.24564v1), the source and target of a stitch are panel and edge indices. These addresses identify the two operands. Our prediction adds the operation, which operand supplies extra length, and a numerical parameter for the length constraint. A single pair of addresses can therefore support several distinct drafting instructions.
 
@@ -191,6 +191,8 @@ All fourteen trials reached frame 239. In four designs every vertex of both garm
 The [additional experiments](additional_experiments.md) examine the numerical controls, alternative planners and the onset of cloth intersections. They separate estimates from autonomous generation, tests with a supplied structure and searches in which the evaluator can choose an answer using the reference.
 
 ## 6. Interpretation and confirmatory test
+
+[Jointly placing free edges](additional_experiments.md#s26-choosing-free-edges-on-correlated-panels) recovered six more contours than independent decisions on 500 images with fixed sewing orders. Only two of those six became verified designs with correctly executed programs.
 
 A stitch-indexed program gives a solver a way to preserve intended differences in cut length. On fixed drawings, the observed benefit over equality concentrates in a few recurring structures. The training lookup accounts for much of the benefit. On independently generated drawings the advantage over that lookup remains unresolved, stitch F1 falls relative to raw Geometry, and unfamiliar connectivity remains a major failure mode. A local, fixed-address solver cannot recover omitted stitches or correct a wrong partner. This limits the current claim to the seam relations that are actually represented.
 
