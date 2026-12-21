@@ -63,3 +63,53 @@ def test_exact_size():
         pools["star"]
     )
     assert a["shift"] == pools["shift"]
+
+
+def test_substitution_reports():
+    from tests.test_plan_evidence_tables import read
+
+    rows = read("substitute_graphs")
+    graphs = {(r["support"], r["method"]): r for r in rows}
+    assert len(graphs) == len(rows) == 30
+    earlier = {r["support"]: r for r in read("ranked_graphs") if r["method"] == "star"}
+    for search in read("substitute_search"):
+        tag = search["support"]
+        base = graphs[tag, "star"]
+        assert all(
+            base[k] == earlier[tag][k]
+            for k in ("graph", "n", "simple", "panel_count", "named", "size")
+        )
+        for m in g.model.METHODS:
+            new = graphs[tag, m]
+            same = graphs[tag, m + "_matched"]
+            assert (
+                new["size"]
+                == base["size"] + search["added"] - search["displaced"]
+                <= 64 * base["n"]
+            )
+            assert same["size"] == base["size"] and same["graph"] <= new["graph"]
+            assert graphs[tag, m + "_first"]["size"] + search["empty"] == base["n"]
+            for r in (new, same):
+                assert r["graph"] == base["graph"] + r["graph_gain"] - r["graph_loss"]
+    diag = read("substitute_order")
+    b = next(r for r in diag if r["method"] == "star")
+    for r in diag:
+        assert r["graph"] == graphs["novel", r["method"]]["graph"]
+        assert r["common"] <= min(r["full"], r["exact"]) <= r["oriented"] <= r["graph"]
+        for k in ("graph", "oriented", "kind", "common"):
+            assert r[k] == b[k] + r[k + "_gain"] - r[k + "_loss"]
+    assert read("substitute_gate") == [g.decision(rows, diag)]
+    cap = read("substitute_ceiling")[0]
+    assert cap["reachable"] <= cap["panel_count"] <= cap["missing"] == 42 - b["graph"]
+    for m in g.model.METHODS:
+        assert cap[m] == graphs["novel", m]["graph_gain"] <= cap["reachable"]
+
+
+def test_pair_omissions():
+    from experiments.structure.audit_substitutions import violation
+
+    req = [("a", "b")]
+    graph = g.x.pack(set("abc"), Counter({("a", "c"): 2}))
+    assert violation(graph, req) == (1, 1)
+    graph = g.x.pack(set("ac"), Counter({("a", "c"): 2}))
+    assert violation(graph, req) == (0, 0)

@@ -1,0 +1,11 @@
+method,n,candidates,rejected,graph,valid,incidence,oriented,initial,exact,kind,direction,full,common,graph_gain,graph_loss,oriented_gain,oriented_loss,kind_gain,kind_loss,common_gain,common_loss
+star,42,16,0,15,15,15,10,5,6,2,2,1,1,0,0,0,0,0,0,0,0
+pair,42,18,0,16,16,16,11,4,6,2,2,1,1,2,1,2,1,0,0,0,0
+pair_first,42,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,10,0,2,0,1
+joint,42,19,0,16,16,16,11,4,6,2,2,1,1,2,1,2,1,0,0,0,0
+joint_first,42,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,10,0,2,0,1
+shift,42,15,0,14,14,14,9,4,5,2,2,1,1,0,1,0,1,0,0,0,0
+shift_first,42,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,10,0,2,0,1
+pair_matched,42,15,0,14,14,14,9,4,5,2,2,1,1,0,1,0,1,0,0,0,0
+joint_matched,42,15,0,14,14,14,9,4,5,2,2,1,1,0,1,0,1,0,0,0,0
+shift_matched,42,15,0,14,14,14,9,4,5,2,2,1,1,0,1,0,1,0,0,0,0
