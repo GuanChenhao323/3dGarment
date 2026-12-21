@@ -21,7 +21,7 @@ from sewable.gen.stitch_program import compact
 
 r, g, s = cap.r, cap.g, cap.s
 base, old = g.base, g.old
-STUDY = r.STUDY + "/declared"
+STUDY = r.STUDY + "/declared_v2"
 SPEC = Path("docs/declared-projection.md")
 SPLITS = {"correct": 92, "amount": 40, "role": 47, "incomplete": 321}
 FAILS = ("passed", "rejected", "outside", "residual", "cut", "rematch", "t2_only")
@@ -209,11 +209,14 @@ def tables(result):
                 diff.astype(float) * np.array([1, 1, 1, 1, 1e-6, 1e-6]),
             )
             for k, x, ci in zip(METRICS, diff.T, stats, strict=True):
+                # These integer counts have no meaning for fractional IoU or F1.
+                for field in ("max_gain", "min_gain", "leave_min", "leave_max"):
+                    ci.pop(field)
                 pairs.append(
                     dict(
                         scope=scope,
                         metric=k,
-                        improved=int(sum(x > 0)),
+                        increased=int(sum(x > 0)),
                         decreased=int(sum(x < 0)),
                         **ci,
                     )
