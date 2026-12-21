@@ -71,3 +71,32 @@ def test_paired_differences():
         assert x["groups"] == 325
     (g,) = read("panel_source_gate")
     assert g["gain"] == rows["mix_program", "program"]["joint"] - 86
+
+
+def test_two_source_upper_bound():
+    from experiments.structure.panel_source_limit import perfect, unordered
+
+    kind = ("gather", True, 1.25, None)
+    gold = ("gather", True, 1.25, 200)
+    opposite = ("gather", False, 1.25, 200)
+    assert unordered({"a": {0: kind}}, {"other": {3: gold}})
+    assert not unordered({"a": {0: kind}}, {"other": {3: opposite}})
+    assert not unordered(
+        {"a": {0: kind, 1: kind}}, {"other": {3: gold}, "z": {0: gold}}
+    )
+    assert not perfect([1, 1], [1, 2], lambda a, b: a == b)
+    bounds = {r["scope"]: r for r in read("panel_source_limit")}
+    details = [r for r in read("panel_source_breakdown") if r["rule"] == "program"]
+    for r in details:
+        if not r["n"]:
+            continue
+        v = bounds[r["search"]]
+        assert (
+            v["n"]
+            == r["n"]
+            == sum(r[k] for k in ("unmatched", "commands", "geometry", "joint"))
+        )
+        assert v[r["stage"]] == r["geometry"] + r["joint"]
+    for v in bounds.values():
+        assert v["joint"] <= v["mix"] <= v["sources"] <= v["arbitrary"] <= v["n"]
+    assert bounds["all"]["joint"] + bounds["truncated"]["sources"] < 91

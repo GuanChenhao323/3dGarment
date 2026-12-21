@@ -1,0 +1,9 @@
+scope,n,whole,mix,joint,arbitrary,sources
+all,500,92,92,87,118,104
+already,220,87,87,86,110,99
+accepted,10,1,1,1,1,1
+none,228,1,1,0,2,1
+exhausted,42,3,3,0,5,3
+truncated,41,3,3,0,5,3
+unseen,111,2,2,2,4,3
+novel,42,0,0,0,0,0
