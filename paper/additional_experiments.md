@@ -510,4 +510,12 @@ Of 64 remaining failures on fully matched drawings, two passed the linear screen
 
 The [blind selector](../docs/panel-source-choice-results.md) chose between two image predictions independently for each panel under pairwise length restrictions. Program accepted ten mixtures. Seven lacked complete correspondence and two had wrong commands. Joint successes rose from 86 to 87. Even allowing the geometric assignment to change, increasing the eight-trial limit could recover at most three additional designs under these two sources. None of the 42 unfamiliar graphs allowed the right incident instructions on every panel under arbitrary edge permutations.
 
+## S47. What does the training vocabulary cover?
+
+For the 42 unseen multigraphs, training covered all 1,403 positive panel-pair multisets of directed operations. Requiring the whole neighborhood of each panel to occur in training covered only 32 designs. [These counts](../docs/typed-pair-results.md) use panel names and omit numerical settings, edge order and absent contacts.
+
+## S48. Predicting the operation multiset before ordering stitches
+
+Keeping Coupled's image-predicted graph and replacing its operation multiset for each pair raised directed graph recovery from 196 to 213 of 500. The gain was 31 designs with 14 losses (+3.40 percentage points, 95% paired interval +0.75 to +6.32). A consistent bijection must respect all pair multiplicities and donors between panels. With a separately predicted panel roster, first marginalizing over types to choose a count recovered 216 directed graphs. Taking the highest scoring bundle in a single step recovered 212. Both approaches recovered the same two [unfamiliar directed graphs](../docs/typed-pair-results.md#s48-what-does-the-image-tell-us-about-the-operations). These comparisons precede edge assignment.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

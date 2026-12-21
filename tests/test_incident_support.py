@@ -23,3 +23,27 @@ def test_joint_support():
     tag, z = score(a, b, bank)
     assert tag == "directed" and z["directed"]["supported"] == 1
     assert z["panel_directed"]["absent"] == 1 and not z["panel_directed"]["supported"]
+
+
+def test_published_support_counts_distinguish_missing_and_missed():
+    from experiments.structure.incident_support import FIRST
+    from tests.test_plan_evidence_tables import read
+
+    data = {(r["scope"], r["scale"]): r for r in read("incident_support")}
+    for r in data.values():
+        assert r["hit"] <= min(r["target"], r["pred"])
+        assert r["target"] == r["hit"] + r["miss_absent"] + r["miss_supported"]
+        assert r["miss_absent"] <= r["absent"] <= r["rare"]
+        assert r["common"] <= r["supported"] <= r["n"]
+    for r in read("incident_first"):
+        assert sum(r[k] for k in FIRST) == r["n"]
+        for field in ("pair", "count", "kind", "directed"):
+            assert (
+                data[r["scope"], field]["exact"]
+                == data[r["scope"], "panel_" + field]["exact"]
+            )
+            assert (
+                data[r["scope"], field]["supported"]
+                >= data[r["scope"], "panel_" + field]["supported"]
+            )
+        assert r["pass"] == data[r["scope"], "panel_directed"]["exact"]

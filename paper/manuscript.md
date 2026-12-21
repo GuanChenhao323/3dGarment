@@ -24,6 +24,8 @@ The second and third claims place stronger demands on the method. A system can s
 
 ## 2. Relation to prior work
 
+**Predicting structure before parameters.** [GarmentWeaver](https://arxiv.org/html/2608.30550v1) selects relevant branches of a garment specification and fills their parameters before conversion to GarmentCode. Our [pair experiment](../docs/typed-pair-results.md) separates the number of joins between generated panels from the operations on those joins. For example, a pair joined twice could require one equality and one gather. The decoder must still decide which particular edges carry each request.
+
 **Fabrication from images.** [Suzuki et al.](https://arxiv.org/html/2612.24894v1#S6) report manual adjustments to adjoining edges after aligning panel heights. Equal heights permit unequal arc lengths. We check the sewing lines directly and score subdivision separately, since smooth curves admit several segmentations.
 
 **Procedural and free-form patterns.** [GarmentCode](https://doi.org/10.1145/3618351) coordinates panel dimensions across reusable components. [GarmentCodeData](https://arxiv.org/abs/2405.17609) provides procedural training examples. [AIpparel](https://arxiv.org/abs/2412.03937) generates patterns from images and text. [PatternGSL](https://arxiv.org/html/2606.24564v1) addresses stitched edges by panel and edge indices. We add the operation, the side supplying extra length and the numerical parameter.

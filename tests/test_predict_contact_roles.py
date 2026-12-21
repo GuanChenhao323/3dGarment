@@ -20,3 +20,19 @@ def test_absence_conditioning():
     menu, frequency, values = fit["x", "y"]
     assert menu == [(), (0,)] and frequency[()] == 1 and np.allclose(values, 0.5)
     assert unpack(pack(*rows[0])) == rows[0]
+
+
+def test_marginal_fit_commutes_with_indicator_summation():
+    from experiments.structure.conditional_contact_images import ridge
+
+    rng = np.random.default_rng(48)
+    points = rng.normal(size=(30, 7))
+    kernel = points @ points.T
+    states = [(), (0,), (1,), (0, 0), (1, 4)]
+    indices = np.arange(25) % len(states)
+    samples = [(("a", "b"), {("a", "b"): states[i]} if i else {}) for i in indices]
+    menu, _, score = learn(kernel, samples)["a", "b"]
+    lengths = np.array([len(states[i]) for i in indices])
+    collapsed = ridge(kernel, len(indices), np.arange(len(indices)), np.eye(3)[lengths])
+    marginal = score @ np.eye(3)[[len(v) for v in menu]]
+    assert np.allclose(collapsed, marginal, atol=1e-10)
