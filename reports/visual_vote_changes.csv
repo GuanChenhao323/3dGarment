@@ -1,0 +1,13 @@
+support,method,n,attach_gain,attach_loss,verified_only,commands_only,both_not_self,gained_commands_verified,lost_commands_verified,more_hits_lost_joint
+all,pooled,500,2,0,4,6,0,4,3,0
+all,exact,500,4,2,3,7,0,4,3,0
+all,frequency,500,2,2,6,8,0,3,4,0
+all,shift,500,2,0,25,6,0,5,24,0
+unseen,pooled,111,1,0,0,1,0,1,0,0
+unseen,exact,111,1,0,0,1,0,1,0,0
+unseen,frequency,111,1,0,0,1,0,1,0,0
+unseen,shift,111,1,0,0,1,0,1,0,0
+novel,pooled,42,0,0,0,0,0,0,0,0
+novel,exact,42,0,0,0,0,0,0,0,0
+novel,frequency,42,0,0,0,0,0,0,0,0
+novel,shift,42,0,0,0,0,0,0,0,0
