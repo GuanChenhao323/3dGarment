@@ -75,10 +75,17 @@ def test_vote_reports():
 def test_best_list_is_weaker_than_per_seam_selection():
     from experiments.structure.role_vote_capacity import bounds
 
-    data = {"a": [[1, 1], [1, 0], [1, 0]], "b": [[1, 1], [0, 1], [0, 0]]}
-    z = bounds(data, ["a", "b"])
+    data = {"program": [[1, 1], [1, 0], [1, 0]], "b": [[1, 1], [0, 1], [0, 0]]}
+    z = bounds(data, ["program", "b"])
     assert z["whole_side"] == 1 and not z["whole_rule"]
     assert z["seam_rule"] == 1 and not z["seam_joint"] and z["gained"] == 1
+
+
+def test_gain_always_uses_program_even_when_it_is_not_first():
+    from experiments.structure.role_vote_capacity import bounds
+
+    data = {"mode": [[1, 1], [0, 0], [0, 0]], "program": [[1, 1], [1, 0], [1, 0]]}
+    assert bounds(data, ["mode", "program"])["gained"] == 0
 
 
 def test_choice_bounds():
@@ -103,6 +110,7 @@ def test_choice_bounds():
         for metric in ("side", "rule", "joint"):
             assert r["whole_" + metric] <= r["seam_" + metric]
         for k in ("whole_", "seam_"):
+            assert r[k + "rule"] <= r[k + "side"]
             assert (
                 r[k + "joint"]
                 <= min(r["verified"], r[k + "rule"])

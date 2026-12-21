@@ -36,7 +36,7 @@ def bounds(masks, keys):
         result["seam_" + name] = int(all(attainable))
         if j == 1:
             result["hits"] = sum(attainable)
-            result["gained"] = sum(attainable) - sum(rows[0])
+            result["gained"] = sum(attainable) - sum(masks["program"][j])
     return result
 
 
