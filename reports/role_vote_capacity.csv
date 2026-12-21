@@ -1,0 +1,5 @@
+pool,n,whole_side,seam_side,whole_rule,seam_rule,hits,gained,whole_joint,seam_joint,complete,verified,matched
+program,500,132,132,92,92,2806,0,84,84,179,87,3228
+plus,500,132,132,95,95,2849,43,84,84,179,87,3228
+locked,500,132,132,98,99,2886,80,84,84,179,87,3228
+all,500,155,160,104,111,2981,225,84,86,179,87,3228

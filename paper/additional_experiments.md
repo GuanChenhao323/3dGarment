@@ -490,4 +490,10 @@ We [tested a single image-conditioned choice](../docs/visual-seam-vote-results.m
 
 Pooled recovered 90 more commands than the original predictor at matched pairs. Of these net gains, 81 occurred on designs with incomplete correspondence. It recovered fewer gather instructions. Joint success changed from 84 to 85 designs, with four gains and three losses. The 95% paired contour-group interval was −0.66 to +1.07 percentage points. The new reader failed the replacement criterion. The original predictor remains the comparison method.
 
+## S43. Voting for the operation before its amount
+
+[Separate voting](../docs/separate-role-vote-results.md) correctly identified 878 of 1,300 matched gather types versus 552 for Pooled. Complete lists fell from 91 to 83 of 500. Retaining Program's roles and changing only amounts gained 55 correct commands but lost one complete list in net terms. Neither arm advanced to a new solve.
+
+We then gave a diagnostic selector access to the reference on the same generated drawings. Choosing among 15 complete lists could not increase joint success above 84 on the fixed Program solution. Choosing instructions independently for every stitch raised the upper bound to 86. Only 87 of the drawings passed geometric verification. This limits selection on those fixed coordinates.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

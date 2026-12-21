@@ -79,3 +79,36 @@ def test_best_list_is_weaker_than_per_seam_selection():
     z = bounds(data, ["a", "b"])
     assert z["whole_side"] == 1 and not z["whole_rule"]
     assert z["seam_rule"] == 1 and not z["seam_joint"] and z["gained"] == 1
+
+
+def test_choice_bounds():
+    from tests.test_plan_evidence_tables import read
+
+    rows = read("role_vote_capacity")
+    saved = next(
+        r
+        for r in read("visual_votes")
+        if r["support"] == "all" and r["method"] == "program"
+    )
+    assert [r["pool"] for r in rows] == ["program", "plus", "locked", "all"]
+    assert rows[0]["whole_joint"] == saved["joint"] == rows[0]["seam_joint"]
+    assert rows[0]["whole_rule"] == saved["full_rule"]
+    for j, r in enumerate(rows):
+        assert (
+            r["n"] == 500
+            and r["complete"] == saved["complete"]
+            and r["verified"] == saved["verified"]
+        )
+        assert r["gained"] == r["hits"] - rows[0]["hits"]
+        for metric in ("side", "rule", "joint"):
+            assert r["whole_" + metric] <= r["seam_" + metric]
+        for k in ("whole_", "seam_"):
+            assert (
+                r[k + "joint"]
+                <= min(r["verified"], r[k + "rule"])
+                <= r[k + "side"]
+                <= r["complete"]
+            )
+            if j:
+                for metric in ("side", "rule", "joint"):
+                    assert r[k + metric] >= rows[j - 1][k + metric]
