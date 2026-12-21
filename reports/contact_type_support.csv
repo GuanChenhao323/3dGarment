@@ -1,0 +1,9 @@
+pool,menu,n,ordered,kind,kind_errors,direction,direction_errors,full,full_errors
+star,emitted,42,10,2,47,2,56,1,128
+star,exact,42,10,8,5,8,5,1,104
+star,flag,42,10,10,0,10,0,2,55
+star,pair,42,10,10,0,10,0,2,55
+keep,emitted,42,12,2,57,2,66,1,144
+keep,exact,42,12,9,6,9,6,1,112
+keep,flag,42,12,12,0,12,0,3,60
+keep,pair,42,12,12,0,12,0,3,60
