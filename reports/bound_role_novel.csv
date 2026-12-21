@@ -1,0 +1,3 @@
+method,n,generation_rejected,ordered,kind,direction,full,positions,common,matched,complete,full_rule,self_pass,verified,joint,over,amount_errors
+local,2,0,1,1,1,0,1,0,63,1,0,0,0,0,18,-1
+count,2,0,1,1,1,0,1,0,63,1,0,0,0,0,19,10
