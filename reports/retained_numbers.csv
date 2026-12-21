@@ -1,0 +1,7 @@
+scope,method,n,direction,full,failed,only_new,only_retained,either,both,errors,after_new,after_retained,after_gather,after_new_gain,after_retained_gain,after_gather_gain
+all,fixed,500,201,109,92,6,73,0,13,519,452,67,32,6,73,80
+all,count,500,203,112,91,7,70,0,14,494,416,78,31,7,70,80
+unseen,fixed,111,9,2,7,0,6,0,1,45,40,5,0,0,6,7
+unseen,count,111,9,2,7,1,4,0,2,65,45,20,0,1,4,7
+novel,fixed,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,count,42,1,0,1,0,1,0,0,10,10,0,0,0,1,1
