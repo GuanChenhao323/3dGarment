@@ -78,6 +78,14 @@ def classify(sizes, pred, target, by_panel, inverse):
     return "complete", None
 
 
+def rewired(obj, wires):
+    return {
+        **obj,
+        "meta": {**obj["meta"], "n_stitches": len(wires)},
+        "stitches": [[list(a), list(b), f] for a, b, f in wires],
+    }
+
+
 def project(obj, ref, truth):
     start, tr, p = old.initial({"status": "ok", "geometry": obj}, *truth, None)
     if not start["complete"] or start["f1_ppm"] != 1000000:
@@ -130,7 +138,7 @@ def rows(features, root, paired, refs, ids):
         scores = {}
         detail = {}
         if wires is not None:
-            scores, detail = project({**obj, "stitches": wires}, ref, pair)
+            scores, detail = project(rewired(obj, wires), ref, pair)
         yield {
             "rank": i,
             "input": [earlier[1][f"case_{i:03d}.json"], *files],

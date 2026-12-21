@@ -1,6 +1,18 @@
 import pytest
 
-from experiments.structure.inverse_ports import classify, endpoints
+from experiments.structure.inverse_ports import classify, endpoints, rewired
+
+
+def test_rewire_updates_count_without_altering_source():
+    original = {
+        "meta": {"n_panels": 1, "n_stitches": 2},
+        "panels": [{}],
+        "stitches": [],
+    }
+    new = rewired(original, [(("x", 0), ("x", 1), 1)])
+    assert new["meta"]["n_stitches"] == 1 and original["meta"]["n_stitches"] == 2
+    assert new["panels"] is original["panels"]
+    assert new["stitches"] == [[["x", 0], ["x", 1], 1]]
 
 
 def test_pairing_or_membership():
