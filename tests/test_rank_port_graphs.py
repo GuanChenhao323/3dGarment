@@ -12,7 +12,7 @@ def cases():
     for p in slots:
         q, r = [x for x in slots if x != p]
         free = ("line", "", 0, 0, 0)
-        for u, v in product([None, 0, 3], [None, 0]):
+        for u, v in product([None, 0, 3], repeat=2):
             state = tuple(
                 ("line", a, 1, 0, t) if t is not None else free
                 for a, t in ((q, u), (r, v))
