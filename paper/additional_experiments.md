@@ -518,4 +518,18 @@ For the 42 unseen multigraphs, training covered all 1,403 positive panel-pair mu
 
 Keeping Coupled's image-predicted graph and replacing its operation multiset for each pair raised directed graph recovery from 196 to 213 of 500. The gain was 31 designs with 14 losses (+3.40 percentage points, 95% paired interval +0.75 to +6.32). A consistent bijection must respect all pair multiplicities and donors between panels. With a separately predicted panel roster, first marginalizing over types to choose a count recovered 216 directed graphs. Taking the highest scoring bundle in a single step recovered 212. Both approaches recovered the same two [unfamiliar directed graphs](../docs/typed-pair-results.md#s48-what-does-the-image-tell-us-about-the-operations). These comparisons precede edge assignment.
 
+## S49. Restoring the addresses and amounts
+
+![Binding the same two readers on generated panel graphs](bound_roles.svg)
+
+Using the Coupled graph, [binding the predicted multisets](../docs/bound-role-results.md) gave 201 complete cyclic role matches versus 188 before. Once amounts were included, we recovered 109 full programs versus 113. Independent verification with correct, satisfied instructions fell from 75 to 72. On the count-first graph, the corresponding changes were 193 to 203, 115 to 112 and 77 to 75. We retain the original reader.
+
+## S50. Which numbers need to change?
+
+Where the roles matched under cyclic correspondence but the numbers failed, changing only the newly assigned numbers could recover six of 92 designs on the Coupled graph and seven of 91 on the count-first graph. Changing only inherited values could recover 73 and 70. These are [reference-assisted cyclic bounds](../docs/bound-role-results.md#s50-which-numbers-are-still-wrong).
+
+## S51. Repeating the correction on geometric assignments
+
+[Reprojection with correct numbers](../docs/bound-role-results.md#s51-can-an-actual-matched-drawing-execute-the-corrected-list) recovered 13 joint successes in each comparison. In each, ten required changes only to retained gather ratios. On the count-first graph, one of the 42 unfamiliar designs had complete geometric matches with every role correct. Correcting ten ratios on this design still left the raw drawing outside the solver's linear motion budget.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

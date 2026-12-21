@@ -139,6 +139,13 @@
     "source": "arXiv preprint 2612.24894v1",
     "url": "https://arxiv.org/abs/2612.24894v1"
   },
+  "2608.30550": {
+    "authors": "Yinwen Lu, Weihao Luo, Yueqi Zhong",
+    "title": "GarmentWeaver: Schema-Aware Structured Synthesis for Multimodal Sewing Patterns",
+    "year": 2026,
+    "source": "arXiv preprint 2608.30550v1",
+    "url": "https://arxiv.org/abs/2608.30550v1"
+  },
   "casey": {
     "authors": "Evan Casey, Tianyu Zhang, Shu Ishida, William P. McCarthy, John R. Thompson, Amir Khasahmadi, Joseph George Lambourne, Pradeep Kumar Jayaraman, Karl D.D. Willis",
     "title": "Aligning Constraint Generation with Design Intent in Parametric CAD",
