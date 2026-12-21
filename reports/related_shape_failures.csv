@@ -1,0 +1,5 @@
+method,n,rejected,panel,far,sparse,taken,shape,edge,instruction,motion,feasible
+direct,10,0,10,0,0,0,0,0,0,0,0
+separate,10,0,0,0,0,6,3,0,0,1,0
+joint,10,0,0,0,0,7,2,0,0,0,1
+shuffled,10,0,0,0,0,7,3,0,0,0,0

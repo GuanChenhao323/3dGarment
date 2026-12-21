@@ -1,0 +1,16 @@
+support,selector,n,gain,loss,execution_gain,execution_loss,attach_only,verification,residual,both,fail_equal,fail_ease,fail_gather
+all,free,500,12,0,2,0,10,0,0,2,4,2,0
+all,direct,500,15,0,4,0,11,0,0,4,4,11,0
+all,program,500,15,0,4,0,11,0,0,4,4,10,0
+all,mode,500,13,0,2,0,11,0,0,2,4,2,0
+all,equal,500,15,0,4,0,11,0,0,4,4,10,0
+unseen,free,111,0,0,0,0,0,0,0,0,0,0,0
+unseen,direct,111,0,0,0,0,0,0,0,0,0,0,0
+unseen,program,111,0,0,0,0,0,0,0,0,0,0,0
+unseen,mode,111,0,0,0,0,0,0,0,0,0,0,0
+unseen,equal,111,0,0,0,0,0,0,0,0,0,0,0
+novel,free,42,0,0,0,0,0,0,0,0,0,0,0
+novel,direct,42,0,0,0,0,0,0,0,0,0,0,0
+novel,program,42,0,0,0,0,0,0,0,0,0,0,0
+novel,mode,42,0,0,0,0,0,0,0,0,0,0,0
+novel,equal,42,0,0,0,0,0,0,0,0,0,0,0
