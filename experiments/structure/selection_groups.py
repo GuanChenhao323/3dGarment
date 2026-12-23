@@ -167,7 +167,13 @@ def run(root, published):
         rows = []
         for i in range(1, n + 1):
             f = out / f"case_{i:03d}.json"
-            args = [checked(d, tab, i) for d, tab in archives]
+            args = [checked(d, tab, i) for d, tab in archives[:2]]
+            # The older grouped archive binds its source in the receipt only.
+            folder, hashes = archives[2]
+            group = folder / f.name
+            if digest(group) != hashes[f.name]:
+                raise ValueError("Changed target group")
+            args.append(read(group))
             if any(v["rank"] != i for v in args):
                 raise ValueError("Changed rank")
             obj = {"rank": i, "source": digest(out / "protocol.json"), **case(*args)}
