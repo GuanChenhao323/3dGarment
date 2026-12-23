@@ -733,3 +733,21 @@ In a [training-only comparison](../docs/detail-errors-results.md) with known gat
 ## S101. Why 76 verified designs differ from another 76
 
 Of the 30 [discordant verifications](../docs/verification-paths-results.md), 17 lacked a complete match on the losing drawing. Twelve of those 17 had the correct signed cyclic order of sewn edges. One of the twelve admitted a complete correspondence without extra geometric assignment cost. All official scores retain the original geometric assignment.
+
+## S102. Sensitivity to free-edge subdivision
+
+[Splitting only the generated free edges](../docs/free-competition-results.md) changed complete match decisions on 20 Geometry and 15 Program drawings. Neither the stitched curves nor the panel assignment changed.
+
+![Free-edge competition and initial correspondence](free_competition.svg)
+
+## S103. Verification under sewn-only matching
+
+[Matching only sewn edges](../docs/sewn-verification-results.md) added 11 complete Geometry matches and 13 Program matches. Five and eight of these passed verification under their respective primary policies. All four policies evaluated on Program drawings gained eight verifications each.
+
+## S104. Free interval locations
+
+[Tracing the actual signed matches](../docs/free-intervals-results.md) found no missing or extra unsewn intervals among those 13 verified outputs. Twelve subdivided corresponding free intervals differently. The cyclic presence test alone does not assess interval shape or length.
+
+## S105. Continuous free intervals
+
+[Retaining free geometry as piecewise curves](../docs/interval-matching-results.md) on both sides reproduced the 13 verification gains without losing an original verification. On the generated side alone, complete matching changed by −2 Geometry and +1 Program drawings. These secondary checks leave the registered evaluation unchanged.

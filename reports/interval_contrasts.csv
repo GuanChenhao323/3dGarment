@@ -1,0 +1,13 @@
+control,metric,mode,n,left,right,gain,loss
+geometry_procedure,verified,original,500,76,76,15,15
+geometry_procedure,verified,runs,500,84,81,14,11
+program_procedure,verified,original,500,76,73,5,2
+program_procedure,verified,runs,500,84,81,5,2
+program_equal,verified,original,500,76,59,20,3
+program_equal,verified,runs,500,84,67,20,3
+geometry_procedure,joint,original,500,64,63,11,10
+geometry_procedure,joint,runs,500,72,67,12,7
+program_procedure,joint,original,500,64,58,6,0
+program_procedure,joint,runs,500,72,64,8,0
+program_equal,joint,original,500,64,32,32,0
+program_equal,joint,runs,500,72,32,40,0
