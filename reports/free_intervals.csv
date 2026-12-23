@@ -1,0 +1,15 @@
+drawing,subset,n,same,subdivision,position,collapsed,exact,isolated,rescued_position,rescued_count,gaps_same,gaps_subdivision,gaps_missing,gaps_extra,gaps_short
+geometry,all_signed,152,103,49,0,152,103,0,0,0,4525,107,0,0,0
+geometry,original,141,103,38,0,141,103,0,0,0,4233,87,0,0,0
+geometry,new,11,0,11,0,11,0,0,0,0,292,20,0,0,0
+geometry,new_verified,5,0,5,0,5,0,0,0,0,102,10,0,0,0
+geometry,new_failed,6,0,6,0,6,0,0,0,0,190,10,0,0,0
+geometry,verified,81,57,24,0,81,57,0,0,0,2144,56,0,0,0
+geometry,intersection,81,57,24,0,81,57,0,0,0,2144,56,0,0,0
+program,all_signed,139,90,48,1,138,90,0,0,0,3928,102,0,2,0
+program,original,126,89,37,0,126,89,0,0,0,3631,77,0,0,0
+program,new,13,1,11,1,12,1,0,0,0,297,25,0,2,0
+program,new_verified,8,1,7,0,8,1,0,0,0,131,13,0,0,0
+program,new_failed,5,0,4,1,4,0,0,0,0,166,12,0,2,0
+program,verified,84,54,30,0,84,54,0,0,0,2210,62,0,0,0
+program,intersection,84,54,30,0,84,54,0,0,0,2210,62,0,0,0

@@ -1,0 +1,7 @@
+mode,metric,n,left,right,gain,loss
+old,verified,500,76,76,15,15
+old,joint,500,64,63,11,10
+new,verified,500,84,81,14,11
+new,joint,500,72,67,12,7
+intersection,verified,500,84,81,14,11
+intersection,joint,500,72,67,12,7

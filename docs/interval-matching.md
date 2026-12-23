@@ -1,0 +1,17 @@
+# S105. Matching continuous free intervals while retaining their geometry
+
+Of the 13 newly verified outputs in the [interval audit](free-intervals.md), 12 had different numbers of edges in corresponding free runs, with presence preserved. Test a contour representation in which an unsewn interval between consecutive sewn edges is a piecewise curve. Keep all of its component curves, in order. Keep each sewn edge separate. Construct each side from its own contour and occupied edge set. The assignment still sees every free interval. It can match a sewn edge to a free interval. No comparison of partner identities, flip or seam declarations enters its costs.
+
+## Matched controls
+
+Use the S102 raw panel assignments and the original 16 samples per sewn edge. Compare original, arc-length sampling of each free edge separately (Arc), merging only generated runs (Generated), merging only reference runs (Target), and merging on both sides (Runs). Each merged side uses 16 samples at equal distances on the polyline through 129 uniform parameter samples per constituent edge, including endpoints. Unmerged sides of the one-sided interventions keep original sampling. Use the centroid of the original full outline. Decompose runs cyclically, including those crossing index zero. If a panel has no sewn edges, no edge correspondence can contribute a stitch. Keep the original panel matching and isolated panels.
+
+For a numerical sensitivity check split all free curves on both sides at the parameter midpoint, with 129 samples on each half, recombine and assign (Dense). These give 257 polyline points per original free edge. Count changes in complete assignments and in maps of sewn endpoints versus Runs. Also test exact resplitting of lines and the effect of retaining an interior corner. Do not infer invariance for arbitrary reparameterization, panel rematching or finite sampling from this one subdivision.
+
+## Endpoints
+
+Keep the original 500 development images for both generators, and the 111 unfamiliar contours. Check raw complete correspondence and the signed cyclic condition. Rejections count as failures. A different total stitch count, or unequal sewn endpoint counts on any pair of matched panels, precludes a complete match. The latter screen must also check for unassigned sewn panels. Reproduce original complete and signed scores and identify gains and losses versus Arc and the original. Check whether all signed successes preserve free-interval presence under the actual mapping. Report original passes, the new S102 matches and the S104 newly verified subset separately.
+
+For Runs only, use the same evaluation of the original solved coordinates as [S103](sewn-verification.md), including assignment after projection. Check agreement of initial full matches independently. Report Independent Verification and Joint under each frozen policy, with original paired scores and comparisons. No alternative numbers replace official scores. This is a diagnostic using target segmentation and availability of stitches. It cannot demonstrate better learning or sewability.
+
+If Runs preserves every original verification on the two primary pipelines, changes no complete match under Dense and restores at least half the 13 new verifications, report it as a sensitivity check retaining unsewn geometry. Otherwise locate losses before recommending its use. If the symmetric change helps but the generator-only change does not, a generator intervention cannot be inferred from the result. No E1 access.
