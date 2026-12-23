@@ -1,0 +1,7 @@
+subset,alternative,n,extra,taken,missed,incomplete,cuts,other,complete_union,t2_union,verified_union,joint_union
+all,geometry,500,13,0,13,10,0,3,210,189,128,100
+all,program,500,8,0,8,8,0,0,203,187,123,97
+all,lookup,500,9,0,9,8,0,1,203,188,124,94
+unseen,geometry,111,0,0,0,0,0,0,10,16,7,7
+unseen,program,111,0,0,0,0,0,0,10,15,7,7
+unseen,lookup,111,0,0,0,0,0,0,10,15,7,7
