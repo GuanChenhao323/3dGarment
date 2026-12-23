@@ -1,0 +1,10 @@
+subset,method,n,budget,initial,kept,pruned,cap,empty,short,unknown,local,support,first_graph,four_graph,first_exact,four_exact,first_direction,four_direction,first_amount,four_amount
+all,balanced,500,12592,12592,10887,1705,0,0,32,0,334,319,315,349,187,234,138,164,75,82
+all,refill,500,12592,11758,11758,0,0,0,23,0,341,324,315,348,187,233,138,163,75,81
+all,bundle,500,12592,11967,11967,0,0,0,21,0,341,323,315,348,187,233,138,163,75,81
+unseen,balanced,111,4539,4539,3670,869,0,0,4,0,32,24,27,35,4,9,2,5,0,1
+unseen,refill,111,4539,4072,4072,0,0,0,1,0,36,26,27,35,4,9,2,5,0,1
+unseen,bundle,111,4539,4198,4198,0,0,0,0,0,36,25,27,35,4,9,2,5,0,1
+novel,balanced,42,2128,2128,1702,426,0,0,1,0,12,8,4,5,1,3,1,2,0,0
+novel,refill,42,2128,1893,1893,0,0,0,0,0,13,9,4,5,1,3,1,2,0,0
+novel,bundle,42,2128,1980,1980,0,0,0,0,0,13,8,4,5,1,3,1,2,0,0

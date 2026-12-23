@@ -639,3 +639,7 @@ Among the 42 unfamiliar graphs, [26 lists lacked the graph and nine others lacke
 ## S79. Which panel alternatives deserve a place?
 
 We [allocated the same 12,592 local choices](../docs/boundary-beam-results.md) across 500 images using either complete garments or scores balanced between the endpoints of each seam. A reference-guided search could recover 319 exact contours with balanced allocation versus 241 with whole garments. In the first four predictions the difference shrank to 234 versus 211. In the first prediction it was 187 versus 185, with the same 75 numerical programs recovered in each condition. Only eight unfamiliar graphs admitted an exact contour, below our threshold of ten.
+
+## S80. Adding reciprocal alternatives
+
+When an option lacked a partner, we [reserved the required panels together](../docs/beam-bundle-results.md) within the existing budget. This retained 1,080 additional states across 500 images but added just four feasible contours. All four new opportunities were on familiar graphs. None of the 500 first-output success indicators changed for structure, contour, direction or numerical instructions. On the 42 unfamiliar graphs, this left eight reachable contours, three in the first four predictions, one in first place and zero complete numerical programs in first place.
