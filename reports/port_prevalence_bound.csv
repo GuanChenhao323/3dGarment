@@ -1,0 +1,4 @@
+support,n,available,possible,s74_miss,reversal,recovered,s73_miss,prior_win,residual_win,neither,only_prior,only_residual,both
+all,500,428,317,125,16,13,111,51,40,34,37,26,14
+unseen,111,65,30,42,8,6,39,16,13,13,13,10,3
+novel,42,16,2,16,3,2,12,4,4,5,3,3,1

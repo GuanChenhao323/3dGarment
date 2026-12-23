@@ -1,0 +1,16 @@
+support,method,n,graph,contour,gain74,loss74,gain73,loss73,changed
+all,old,500,317,185,39,25,0,0,137
+all,neighborhood,500,303,175,0,0,25,39,0
+all,prior,500,118,75,11,196,13,212,354
+all,residual,500,306,176,13,10,25,36,56
+all,shift_residual,500,73,47,13,243,11,255,416
+unseen,old,111,26,3,9,6,0,0,59
+unseen,neighborhood,111,23,3,0,0,6,9,0
+unseen,prior,111,1,0,0,22,1,26,98
+unseen,residual,111,24,3,6,5,4,6,30
+unseen,shift_residual,111,5,0,3,21,2,23,102
+novel,old,42,4,1,4,0,0,0,28
+novel,neighborhood,42,0,0,0,0,0,4,0
+novel,prior,42,0,0,0,0,0,4,36
+novel,residual,42,2,0,2,0,1,3,14
+novel,shift_residual,42,0,0,0,0,0,4,39
