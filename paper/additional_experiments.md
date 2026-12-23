@@ -611,3 +611,7 @@ On 42 unfamiliar graphs the original four predictions contained six correct grap
 ## S72. Which constraints blocked recombination?
 
 We [kept the four predicted garments fixed](../docs/port-agreement-results.md) and varied reciprocal checks when recombining them. On the 42 unfamiliar graphs the Typed Named list contained a correct graph on three inputs. Combining its panels while requiring agreement on sewing operations admitted nine. Deferring operations admitted 16. Removing ordinal and flip agreement added none. Across 500 images the corresponding counts were 357, 399, 428 and 428. These are reference-assisted opportunities.
+
+## S73. Can the original image score choose these assemblies?
+
+[Single-output selection](../docs/port-assemble-late-results.md) recovered one of the seven newly possible unfamiliar graphs. Typed Named moved from three to four graph hits among 42 and from 315 to 317 among 500. The objective increased on 80 designs but changed only three multigraphs. Exact contour recovery stayed at 185 of 500. We retained the original generator because the intervention missed the two-hit requirement on unfamiliar graphs.

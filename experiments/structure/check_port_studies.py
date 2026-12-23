@@ -1,4 +1,4 @@
-"""Verify all S67–S71 case receipts, pilot identity, protocols and published totals."""
+"""Verify all S67–S73 case receipts, pilot identity, protocols and published totals."""
 
 import argparse
 from pathlib import Path
@@ -10,6 +10,7 @@ from plan_conditional_links import PILOT, private
 from predict_stitch_program import digest, read
 
 from experiments.structure import (
+    grade_assemble_late,
     grade_port_contraction,
     grade_port_peak,
     grade_port_profiles,
@@ -78,6 +79,12 @@ def run(features, root, paired, refs):
         (
             grade_port_profiles,
             "e4efc19eb6165fef9fbad00d2304dc7e829de7e3f8bcccb6577f78581fb3427f",
+        ),
+        (grade_assemble_late.prev, grade_assemble_late.PRIOR),
+        (grade_assemble_late.src, grade_assemble_late.PRED),
+        (
+            grade_assemble_late,
+            "48dff9aa6477a35542416a72708b158d742f6596abd13a7dfafe5fdcf914d706",
         ),
     ]:
         verify(mod, receipt, features, root, paired, refs)

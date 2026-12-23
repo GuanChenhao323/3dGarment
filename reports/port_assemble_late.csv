@@ -1,0 +1,7 @@
+support,policy,n,base_graph,graph,graph_gain,graph_loss,base_contour,contour,contour_gain,contour_loss,opportunity,recovered,changed_graph,changed_contour,higher_score,cap
+all,named,500,315,317,2,0,185,185,0,0,29,2,3,6,80,0
+all,profile,500,315,317,2,0,185,185,0,0,30,2,3,6,80,0
+unseen,named,111,24,26,2,0,3,3,0,0,15,2,2,3,32,0
+unseen,profile,111,24,26,2,0,3,3,0,0,18,2,2,3,32,0
+novel,named,42,3,4,1,0,1,1,0,0,7,1,1,1,10,0
+novel,profile,42,3,4,1,0,1,1,0,0,7,1,1,1,13,0
