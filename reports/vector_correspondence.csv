@@ -1,0 +1,11 @@
+subset,n,both,incidence,sewn_order,oriented,collapsed,exact,complete,verified,joint,oriented_incomplete,exact_incomplete
+all,500,325,316,314,301,298,177,184,115,91,124,59
+unseen,111,41,37,37,29,28,6,10,7,7,23,5
+novel,42,8,6,6,4,4,4,0,0,0,4,4
+legacy,34,5,3,3,2,2,2,0,0,0,2,2
+incomplete,316,141,132,130,124,124,59,0,0,0,124,59
+verified,115,115,115,115,111,110,76,115,115,91,0,0
+program,8,6,6,6,6,6,1,0,0,0,6,1
+geometry,13,11,11,11,11,11,3,3,0,0,8,1
+either,16,13,13,13,13,13,3,3,0,0,10,1
+lookup,9,7,7,7,7,7,1,1,0,0,6,1
