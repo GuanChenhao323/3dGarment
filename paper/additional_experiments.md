@@ -697,3 +697,13 @@ We [separated graph generation from cyclic placement](../docs/split-assembly-res
 ## S93. A limit on improving the layout alone
 
 With [reference assistance over all local states](../docs/full-readout-results.md), the current reader admitted 486 exact discrete layouts, 298 programs with the correct operation types, 272 with the correct directions and 130 with acceptable numerical values on 500 development inputs. Among the 42 unfamiliar graphs the corresponding counts were 38, five, five and one. With reference access to training-supported directed operations and values, 35 numerical programs were feasible on that subset. In 28 cases neither changing only the values nor selecting another role at its median sufficed. These are feasibility bounds under supplied references.
+
+## S94. Conditioning on neighbors of a generated seam
+
+We [predicted image residuals above a structural prior](../docs/adjacent-roles-results.md) while preserving every proposed layout. On the first Flat predictions, all 500 inputs included, the number with every seam type correct rose from 147 to 148. The adjacent-edge reader gained three designs and lost two. Using only panel edge counts and seam multiplicity in addition to the address gave exactly the same successful designs for types, directions and values. Removing the direct image term reduced type successes to 108, and shifting only that term to another image gave 106. We retained the original reader. The experiment supports a contribution from aligned image evidence within this model and provides no evidence of an additional advantage from local neighbors.
+
+## S95. Supplying correct partners and positions
+
+Giving the same readers [the intended edge layout](../docs/supplied-roles-results.md) raised the Adjacent type count to 305 of 500, compared with 294 for Original and 301 for Size under this condition. On 42 unfamiliar graphs the Adjacent reader recovered all types on eight and all numerical requests on two. Every target type was present in the training records at its seam address. Of 122 ease seams, 59 were predicted as gathers. Of 518 gathers, 422 had the correct type and only 103 passed the numerical check. These counts use the supplied edge identities.
+
+![Seam confusion with the intended layout supplied](supplied_roles.svg)

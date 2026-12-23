@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="450" viewBox="0 0 1060 450" role="img" aria-labelledby="t d">
+<title id="t">Which seam types are confused on 42 unfamiliar graphs?</title>
+<desc id="d">Rows are true seam types. Each cell shows the number predicted and the percentage of its row. The last column counts numerical matches under a fixed edge identity.</desc>
+<rect width="1060" height="450" fill="white"/>
+<text x="24" y="35" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#153045" text-anchor="start">Which seam types are confused on unfamiliar graphs?</text>
+<text x="24" y="65" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#516777" text-anchor="start">42 designs with the correct layout supplied. Each row uses all seams of one reference type.</text>
+<text x="24" y="117" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777" text-anchor="start">Reference</text>
+<text x="295" y="117" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777" text-anchor="middle">Predict equal</text>
+<text x="475" y="117" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777" text-anchor="middle">Predict ease</text>
+<text x="655" y="117" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777" text-anchor="middle">Predict gather</text>
+<text x="902" y="117" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#516777" text-anchor="middle">Numerical hit</text>
+<text x="24" y="161" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#153045" text-anchor="start">Equal</text>
+<text x="24" y="185" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777" text-anchor="start">1,554 seams</text>
+<rect x="208" y="130" width="174" height="74" fill="#E5F4F1"/>
+<text x="295" y="162" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#007B72" text-anchor="middle">1,493</text>
+<text x="295" y="186" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#007B72" text-anchor="middle">96.1%</text>
+<rect x="208" y="200" width="167.17" height="4" fill="#007B72"/>
+<rect x="388" y="130" width="174" height="74" fill="#F2F5F7"/>
+<text x="475" y="162" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#153045" text-anchor="middle">5</text>
+<text x="475" y="186" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045" text-anchor="middle">0.3%</text>
+<rect x="388" y="200" width="0.56" height="4" fill="#153045"/>
+<rect x="568" y="130" width="174" height="74" fill="#F2F5F7"/>
+<text x="655" y="162" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#153045" text-anchor="middle">56</text>
+<text x="655" y="186" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045" text-anchor="middle">3.6%</text>
+<rect x="568" y="200" width="6.27" height="4" fill="#153045"/>
+<text x="902" y="162" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#246298" text-anchor="middle">1,493 / 1,554</text>
+<text x="902" y="186" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#246298" text-anchor="middle">96.1%</text>
+<text x="24" y="241" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#153045" text-anchor="start">Ease</text>
+<text x="24" y="265" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777" text-anchor="start">122 seams</text>
+<rect x="208" y="210" width="174" height="74" fill="#F2F5F7"/>
+<text x="295" y="242" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#153045" text-anchor="middle">21</text>
+<text x="295" y="266" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045" text-anchor="middle">17.2%</text>
+<rect x="208" y="280" width="29.95" height="4" fill="#153045"/>
+<rect x="388" y="210" width="174" height="74" fill="#E5F4F1"/>
+<text x="475" y="242" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#007B72" text-anchor="middle">42</text>
+<text x="475" y="266" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#007B72" text-anchor="middle">34.4%</text>
+<rect x="388" y="280" width="59.9" height="4" fill="#007B72"/>
+<rect x="568" y="210" width="174" height="74" fill="#FFF0E9"/>
+<text x="655" y="242" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#AE411D" text-anchor="middle">59</text>
+<text x="655" y="266" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#AE411D" text-anchor="middle">48.4%</text>
+<rect x="568" y="280" width="84.15" height="4" fill="#AE411D"/>
+<text x="902" y="242" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#246298" text-anchor="middle">26 / 122</text>
+<text x="902" y="266" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#246298" text-anchor="middle">21.3%</text>
+<text x="24" y="321" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#153045" text-anchor="start">Gather</text>
+<text x="24" y="345" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777" text-anchor="start">518 seams</text>
+<rect x="208" y="290" width="174" height="74" fill="#F2F5F7"/>
+<text x="295" y="322" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#153045" text-anchor="middle">75</text>
+<text x="295" y="346" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045" text-anchor="middle">14.5%</text>
+<rect x="208" y="360" width="25.19" height="4" fill="#153045"/>
+<rect x="388" y="290" width="174" height="74" fill="#F2F5F7"/>
+<text x="475" y="322" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#153045" text-anchor="middle">21</text>
+<text x="475" y="346" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045" text-anchor="middle">4.1%</text>
+<rect x="388" y="360" width="7.05" height="4" fill="#153045"/>
+<rect x="568" y="290" width="174" height="74" fill="#E5F4F1"/>
+<text x="655" y="322" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#007B72" text-anchor="middle">422</text>
+<text x="655" y="346" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#007B72" text-anchor="middle">81.5%</text>
+<rect x="568" y="360" width="141.75" height="4" fill="#007B72"/>
+<text x="902" y="322" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#246298" text-anchor="middle">103 / 518</text>
+<text x="902" y="346" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#246298" text-anchor="middle">19.9%</text>
+<text x="24" y="399" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#516777" text-anchor="start">A numerical hit requires the correct type, direction and request at the 3 mm tolerance.</text>
+<text x="24" y="426" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Counts are per seam. The Adjacent reader recovered every numerical request on 2 of the 42 designs.</text>
+</svg>
