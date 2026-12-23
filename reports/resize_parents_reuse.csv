@@ -1,0 +1,9 @@
+subset,parent,parents,earlier,reused,fresh,seams,equal,emitted,lookup
+verified,equal,59,59,0,0,724,4,0,0
+verified,raw,58,0,23,35,744,86,0,0
+verified,emitted,76,0,68,8,1064,116,0,1
+verified,procedure,73,0,71,2,982,96,2,0
+common,equal,43,43,0,0,470,0,0,0
+common,raw,43,0,23,20,470,56,0,0
+common,emitted,43,0,43,0,470,56,0,0
+common,procedure,43,0,43,0,470,56,0,0
