@@ -619,3 +619,7 @@ We [kept the four predicted garments fixed](../docs/port-agreement-results.md) a
 ## S74. Anonymous neighborhood scores
 
 We trained the image kernel to predict [panel neighborhood histograms](../docs/port-neighborhood-results.md) and scored the same feasible assemblies. On 500 inputs Neighborhood selected 303 correct graphs versus 110 when the scoring image was shifted by 250 positions. It gained 25 graphs and lost 39 against S73. On the 42 unfamiliar graphs, none of the 16 reachable graphs won. Of the 12 that S73 missed, four scored higher than the S73 choice but lost to other candidates. The other eight scored below the S73 choice.
+
+## S75. Can subtracting training prevalence repair the ranking?
+
+Using the same lists and image scores, we [subtracted each graph's mean similarity to the training set](../docs/port-prevalence-results.md). The selected graph was correct on 306 of 500 inputs and two of 42 unfamiliar graphs. Among those 42, 26 lists lacked the target. In 14 more a single rival scored strictly higher than the target both before and after subtraction. The difference is linear, so even a coefficient chosen separately per design in [0,1] cannot recover these 14. The other two were recovered at full subtraction. We checked the bound by independent interval intersection and line-crossing enumeration. This bound is specific to the neighborhood score.
