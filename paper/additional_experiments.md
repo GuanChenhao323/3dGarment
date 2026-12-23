@@ -725,3 +725,7 @@ We [split the five directed operations into three decisions](../docs/role-tree-r
 ## S99. Which failures could better values prevent?
 
 [Choosing complete outputs using the reference](../docs/visual-stages-results.md) raised the count from 75 to 82. Five of those seven gains required only a different layout predictor, one required only a different reader and one required both. With the original Mean predictions fixed, ignoring only the numerical tolerance on gathers raised the count to 128. All 53 additional designs had the correct operation types and donor directions. This diagnostic locates failures without establishing that the ratios can be inferred from the input. It recovered no additional design among the 42 unfamiliar graphs.
+
+## S100. Predicting errors in gather amount from image detail
+
+In a [training-only comparison](../docs/detail-errors-results.md) with known gather addresses and directions, the multiscale correction increased individual 3 mm hits from 1,591 to 1,665 of 9,197. Among 1,001 designs with every gather covered, full recovery declined from 24 to 21. We did not advance this correction to generation.
