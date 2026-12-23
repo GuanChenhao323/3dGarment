@@ -1,0 +1,13 @@
+# S84. Is the improvement in the proposal bank or in the objective?
+
+[S83](ring-credit-results.md) changed allocation and selection together. Cross the three existing banks Old, Plain and Pair with those same three scoring rules. Do not generate new local options or change the command readout. The Single comparison remains reported in S83. Use the original order, anchor, pilot, score precision, search and limits. Actionable primary proposal is Plain bank with Old scoring. Plain supplied the most target contours in the budget and Old won the original instruction comparison in S81. This choice follows development inspections. No E1 case enters any comparison.
+
+## Controls
+
+Replay each diagonal exactly against the S83 archive before scoring. Regenerate objective scores from the 10,000 training examples and the input image, then decode each cross cell on precisely the same eligible states as its row diagonal. Seal a 16-image pilot and verify it within the full 500. Require the same search cap, command readout, first and first-four indicators and 500, 111 and 42 denominators. The controls measure whether changing only one factor affects performance. Reuse sealed reference witnesses for every layout bank, independent of its scoring rule. Verify each predicted layout by cyclic comparison, including the direction and numerical amount. Count all failures.
+
+For each cross cell report gains and losses against Old/Old, against changing only its bank from Old and against changing only its scorer from Old. Keep the full pair table and grouped intervals. For first exact contours, decompose each gain against Old/Old into a previously missing target and a previously available target that now wins. Split losses the same way using availability after the change. Confirm the diagonal scores. Also measure the union of correct first outputs over the nine policies as a reference-only bound, never a selection policy.
+
+## Decision
+
+Advance Plain/Old only if it adds at least five exact first contours and five numerical programs over Old/Old, retains at least ten supported unfamiliar graphs as exact contours and does not reduce first exact boundaries on unfamiliar graphs. No post hoc substitution. If changing the bank alone rarely changes a winner and nearly all first-choice gains use a previously available contour, stop modifying local banks. If even a perfect reference selector among all nine first outputs cannot improve numerical recovery by five, stop this scoring family. Otherwise use the split and the union to judge whether a different objective warrants a new learning experiment. These tests do not measure coordinates or T2.
