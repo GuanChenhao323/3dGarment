@@ -1,0 +1,16 @@
+support,method,n,available,role,graph,contour,changed,recovered
+all,old,500,428,29,317,185,0,2
+all,base,500,428,29,311,175,176,10
+all,local,500,428,29,328,184,180,13
+all,shift,500,428,29,97,62,400,1
+all,shuffle,500,428,29,7,5,500,1
+unseen,old,111,65,15,26,3,0,2
+unseen,base,111,65,15,26,1,75,3
+unseen,local,111,65,15,32,4,76,6
+unseen,shift,111,65,15,5,1,103,1
+unseen,shuffle,111,65,15,1,0,111,0
+novel,old,42,16,7,4,1,0,1
+novel,base,42,16,7,4,1,33,1
+novel,local,42,16,7,3,2,33,1
+novel,shift,42,16,7,1,1,41,1
+novel,shuffle,42,16,7,0,0,42,0

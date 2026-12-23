@@ -627,3 +627,7 @@ Using the same lists and image scores, we [subtracted each graph's mean similari
 ## S76. Training on actual alternatives
 
 We fitted the proposal generator to the first 8,000 training images and [generated alternatives](../docs/port-shadow.md) for the remaining 2,000. We retained 81,447 named assemblies. Search reached its node limit 21 times on 19 images. Eight images had fewer than four proposals, one reached the assembly cap, and none had an empty list. We sealed all lists before reading their targets. The 2,000 queries belong to the training set and contribute no evaluation examples.
+
+## S77. Learning to select panel contacts
+
+We [trained a pairwise selector](../docs/contact-preference-results.md) on 1,650 lists containing both a correct graph and an error. Only 48 lists offered a chance to correct the incumbent on a graph unseen during proposal fitting. On 500 development images, the selector corrected 54 incumbent errors and introduced 43. Its 328 graph hits exceeded the 311 obtained without local image comparisons. Relative to the incumbent's 317 hits, the 95% group bootstrap interval for the difference spanned −1.81 to +6.11 percentage points. All net gains came from familiar graphs. Unfamiliar graph hits dropped from four to three of 42, and exact contours fell from 185 to 184 overall. This missed our preset criteria for generating coordinates.
