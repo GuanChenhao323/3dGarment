@@ -689,3 +689,11 @@ Using the full local vocabulary, we [learned a mixture of three spatial regressi
 We [changed the exclusions during search](../docs/graph-reserve-results.md) while retaining the first output on each image. Reserving two of four slots for previously unseen multigraphs raised graph coverage on 42 unfamiliar targets from three to eight. It raised coverage across 500 from 342 to 367, while correct discrete boundaries fell from 232 to 214 and complete numerical programs fell from 85 to 75. Even a reference choice over 32 named graphs could recover only 17 of 42 unfamiliar targets. None of the four policies returned a complete numerical program on this subset.
 
 ![The effect of distinct graph proposals on four-candidate coverage](graph_reserve.svg)
+
+## S92. Generating connections before edge positions
+
+We [separated graph generation from cyclic placement](../docs/split-assembly-results.md). Allowing four placements per selected graph restored all 35 previous boundary losses where the correct graph was still available. Under a common maximum of 16 outputs, directly ranking cyclic layouts recovered 304 boundaries and 104 numerical programs. Taking four placements on each of the four best graphs recovered 261 and 86. Scoring the neighbor multiset of each panel directly also failed to improve unfamiliar graph coverage at 32, reaching 17 of 42 with one gain and one loss.
+
+## S93. A limit on improving the layout alone
+
+With [reference assistance over all local states](../docs/full-readout-results.md), the current reader admitted 486 exact discrete layouts, 298 programs with the correct operation types, 272 with the correct directions and 130 with acceptable numerical values on 500 development inputs. Among the 42 unfamiliar graphs the corresponding counts were 38, five, five and one. With reference access to training-supported directed operations and values, 35 numerical programs were feasible on that subset. In 28 cases neither changing only the values nor selecting another role at its median sufficed. These are feasibility bounds under supplied references.

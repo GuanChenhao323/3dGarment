@@ -1,0 +1,4 @@
+subset,n,shape,kind,direction,fixed,values,roles,medians,both,unknown,decision
+all,500,486,298,272,130,272,486,162,477,0,roles
+unseen,111,97,23,22,7,22,97,14,90,0,roles
+novel,42,38,5,5,1,5,38,3,35,0,roles
