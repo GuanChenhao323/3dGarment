@@ -1,0 +1,13 @@
+drawing,subset,n,rejected,order,panel,positive,tied,signed,gap_above_two
+geometry,all,500,26,285,34,3,0,152,3
+geometry,unseen,111,10,101,0,0,0,0,0
+geometry,one_sided,13,1,3,4,1,0,4,1
+geometry,lost,7,0,1,2,1,0,3,1
+geometry,lost_order,6,0,0,2,1,0,3,1
+geometry,miss_order,48,0,0,34,3,0,11,3
+program,all,500,32,286,40,3,0,139,3
+program,unseen,111,7,102,1,1,0,0,1
+program,one_sided,28,3,9,7,1,0,8,1
+program,lost,10,0,4,0,0,0,6,0
+program,lost_order,6,0,0,0,0,0,6,0
+program,miss_order,56,0,0,40,3,0,13,3
