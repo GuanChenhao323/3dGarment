@@ -1,0 +1,21 @@
+# S86. Can incomplete training programs vote for one complete command list?
+
+[S85](bank-readout-results.md) separates 115 amount-only opportunities and 114 joint opportunities among 500 designs. We test an image-conditioned decision over a **single list of directed commands**. All panel geometry identifiers, contact order and stitch addresses come from previously sealed image predictions. No reference choices or S85 witnesses are available during prediction.
+
+## Partial observations
+
+Use Old/Old first outputs from S84 as primary and repeat on Pair/Pair. Both generator variants are frozen. For each image use the nonempty intersection of the predicted address set with each of the original 10,000 training charts. Use the S85 address convention. Rank charts by Jaccard overlap times the original cell/quadrant image kernel. Break ties by training order and keep at most 64. Use positive integer weights equal to one plus the rounded product of one million and exp(16 times the difference from the highest similarity). For the structure-only control replace image similarity by one before selection and weighting. For Shift use the image 250 positions away but the original generated layout, fallback and tie choices.
+
+A training chart accepts a command when the role and donor agree and the receiver discrepancy on that training example is at most 3 mm, using the same ease convention as evaluation. The action space contains all training values plus the role median at that address. Missing addresses abstain. A chart votes for a program if **every shared address** accepts its command. A chart missing one seam may still inform others. This is different from [grouped numerical optimization](coincident-amounts.md), which held roles fixed and intersected training IDs within separate groups.
+
+## Optimization and controls
+
+For each address, represent an action by the subset of charts accepting it, including abstainers. A program's score is the weight of the intersection across addresses. Coalesce identical subsets and remove strict subsets, which cannot improve this monotone objective. When all remaining charts can simultaneously agree on an action at every address, complete the solution by independent choices covering those charts. Otherwise select a conflicting address and branch over maximal feasible intersections. The weight of surviving charts bounds each branch. Use positive weights, a deterministic order, and a maximum of 20,000 visited subsets per solve. A capped solve falls back to the original reader and remains in the denominator.
+
+Break tied primary scores by total individual hit weight. At each address prefer the original command, then the original role, numerical proximity to the original for that role, then smaller role and value. Retain the original at addresses with no informative votes. A positive chart can be satisfied on its shared subset without supplying all commands. Record selected chart IDs, vote counts, shared coverage, search states, caps and chosen commands privately.
+
+Compare Original, Joint, Marginal (individual weighted hits on identical training evidence), Numbers (Joint restricted to the original roles), Shift and Structure. Seal the pilot and then all outputs before independent grading. Verify each optimized score by direct training-receiver replay. Test the search against brute force on small instances and at the interval endpoints.
+
+## Decision
+
+Score exact cyclic contour, kind, direction and complete numerical agreement on all 500, the 111 unfamiliar contours and 42 unfamiliar graphs. Include paired gains, losses and intervals from 10,000 reference-group bootstrap draws. Report group-level training objective improvement separately. Advance Joint to coordinate testing only if on Old/Old it gains at least five complete numerical programs, preserves direction, beats Marginal, Numbers, Shift and Structure on complete programs, and does not reduce numerical successes on Pair/Pair. Require no unresolved searches for an optimizer claim. If training votes improve without complete-program gains, stop optimizing this partial-chart criterion and test which information about the receiver or intended operation is missing. This is a development experiment with no change to E1.

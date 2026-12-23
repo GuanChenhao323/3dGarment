@@ -1,0 +1,16 @@
+subset,method,control,n,gain,loss,unknown,groups,lo_ppm,hi_ppm
+all,fixed,first_amount,500,26,0,0,325,29978,78947
+all,values,fixed,500,115,0,0,325,173361,286185
+all,medians,fixed,500,20,0,0,325,19840,64936
+all,both,fixed,500,249,0,0,325,418692,577265
+all,values,medians,500,115,20,0,325,131047,248657
+unseen,fixed,first_amount,111,2,0,0,111,0,45045
+unseen,values,fixed,111,11,0,0,111,45045,162162
+unseen,medians,fixed,111,4,0,0,111,9009,72072
+unseen,both,fixed,111,40,0,0,111,270270,450450
+unseen,values,medians,111,11,4,0,111,0,135135
+novel,fixed,first_amount,42,1,0,0,42,0,71429
+novel,values,fixed,42,3,0,0,42,0,166667
+novel,medians,fixed,42,2,0,0,42,0,119048
+novel,both,fixed,42,15,0,0,42,214286,500000
+novel,values,medians,42,3,2,0,42,-71429,119048
