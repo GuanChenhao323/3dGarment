@@ -1,0 +1,4 @@
+subset,n,own_kind,own_direction,own_amount,cross_kind,cross_direction,cross_amount,layout_kind,layout_direction,layout_amount,reader_kind,reader_direction,reader_amount,supplied_kind,supplied_direction,supplied_amount,seam_kind,previous_kind,union_kind,recovered_kind,seam_direction,previous_direction,union_direction,recovered_direction,seam_amount,previous_amount,union_amount,recovered_amount,shared_seams,rescued_seams,mean_rescued,cells_rescued,vision_rescued,product_rescued,square_rescued
+all,500,177,168,82,183,173,82,170,157,80,157,147,76,344,322,138,347,319,353,34,323,291,328,37,138,136,139,3,835,205,0,147,65,22,17
+unseen,111,3,3,2,5,5,2,4,4,2,3,3,1,46,41,13,47,37,48,11,41,34,42,8,13,12,13,1,377,94,0,57,38,9,5
+novel,42,1,1,1,1,1,1,1,1,1,0,0,0,12,9,2,12,9,12,3,9,7,9,2,2,2,2,0,213,46,0,23,22,3,1
