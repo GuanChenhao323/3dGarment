@@ -1,0 +1,4 @@
+subset,n,support,first_graph,first_exact,first_direction,first_amount
+all,500,362,345,212,150,80
+unseen,111,46,36,8,4,1
+novel,42,16,5,3,2,0
