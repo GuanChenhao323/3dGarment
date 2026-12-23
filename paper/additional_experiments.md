@@ -587,3 +587,11 @@ Returning the raw drawing unless every requested relation passed the solver tole
 Of the 13 cases in which Late Complete changed F1, 12 showed no F1 change when the original panel assignment was held fixed. In the [ordered decomposition](../reports/port_drift_components.csv), whole-panel reassignment contributed −.002563 of the −.002643 mean difference. A prediction-only veto based on similar panel shapes cost four joint successes. We did not adopt it.
 
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)
+
+## S67. Were the new matches tied?
+
+We [exchanged the two assignments](../docs/port-switch-results.md) while holding coordinates fixed at each endpoint. Of eight Late Complete F1 losses, three were tied after projection. Seven had a margin of at most 1 mm per replaced pair at both endpoints. Changing panel assignment first reproduced the net F1 change, while changing it last accounted for 97% of that change. This dependence on order limits attribution. We retain the independent scores.
+
+## S68. How much movement was dispensable?
+
+We [minimized movement along the original edit directions](../docs/port-contraction-results.md) under the predicted relations. A shared scalar shortened ten drawings and left F1 unchanged. Separate scalars shortened 49, with one T2 gain and five losses. Joint success fell from 68 to 65. Neither policy preserved both fidelity measures within .002 of raw. All 42 unfamiliar graphs still failed.
