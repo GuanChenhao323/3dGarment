@@ -1,0 +1,4 @@
+subset,n,graph,exact,kind,direction,amount
+all,500,77,81,82,82,82
+unseen,111,2,2,2,2,2
+novel,42,1,1,1,1,1

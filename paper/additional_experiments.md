@@ -715,3 +715,13 @@ We [split the five directed operations into three decisions](../docs/role-tree-r
 ## S97. Errors shared across readers
 
 [Reference selection across five readers](../docs/reader-overlap-results.md) added no complete numerical program to either first generator compared with Direct. On the 42 unfamiliar graphs with correct layouts supplied, allowing independent choices at every seam recovered all types on nine designs. Each of the remaining 33 contained a seam whose type all five readers missed. Correcting every ease-to-gather error in Tree could restore all types on just three of the 35 failing designs.
+
+## S98. Do the two image channels give complementary evidence?
+
+[Crossing five visual comparisons](../docs/visual-cross-results.md) produced 25 combinations of layout generation and instruction prediction. Mean and Product each passed the numerical checks on 75 of 500 first predictions, with four gains and four losses. On 42 unfamiliar graphs with the correct boundaries supplied, at least one new reader predicted the right type on 46 of the 213 seams missed by every prior reader. This made complete type recovery possible for just three more of the 33 previously missed designs.
+
+![Numerical recovery by image comparison and stage](visual_cross.svg)
+
+## S99. Which failures could better values prevent?
+
+[Choosing complete outputs using the reference](../docs/visual-stages-results.md) raised the count from 75 to 82. Five of those seven gains required only a different layout predictor, one required only a different reader and one required both. With the original Mean predictions fixed, ignoring only the numerical tolerance on gathers raised the count to 128. All 53 additional designs had the correct operation types and donor directions. This diagnostic locates failures without establishing that the ratios can be inferred from the input. It recovered no additional design among the 42 unfamiliar graphs.
