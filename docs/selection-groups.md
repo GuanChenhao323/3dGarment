@@ -1,0 +1,5 @@
+# S109. Which pairs change the outcome in S108?
+
+Follow up [the sealed selections](choose-drawing-results.md) without changing any choices. Analyze all 500 images, including the 30 original discordances. Separate neither, one or two parseable drawings. Where both drawings exist, trace the first deciding term of the lexicographic rule for Mixed, Equal and Lookup selection. Count verified winners and losses on disagreements under Mixed execution. The decision term is descriptive. It need not be the cause of success.
+
+For Mixed selection against each fixed drawing, Lookup and Equal, and Lookup against Equal, keep Mixed execution constant. Include the execution-only comparison at Mixed selection as well. Compute Verified and Joint changes grouped by the original reference [contour and sewn order](grouped-generation.md) with the same 10,000 replicates, leave-one-group range and equal group weights. No new selector or tuning. Repeat the first eight records before producing the full tables. Counts previously observed on development motivate this audit.
