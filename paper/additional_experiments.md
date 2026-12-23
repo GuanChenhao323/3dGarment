@@ -643,3 +643,7 @@ We [allocated the same 12,592 local choices](../docs/boundary-beam-results.md) a
 ## S80. Adding reciprocal alternatives
 
 When an option lacked a partner, we [reserved the required panels together](../docs/beam-bundle-results.md) within the existing budget. This retained 1,080 additional states across 500 images but added just four feasible contours. All four new opportunities were on familiar graphs. None of the 500 first-output success indicators changed for structure, contour, direction or numerical instructions. On the 42 unfamiliar graphs, this left eight reachable contours, three in the first four predictions, one in first place and zero complete numerical programs in first place.
+
+## S81. Image evidence on a fixed candidate set
+
+Holding local options fixed, [shifting only the scoring image](../docs/cyclic-evidence-results.md) reduced first-choice exact boundaries from 187 to 86 of 500. With the correct image, pooling score mass over cyclically equivalent training boundaries gained 16 and lost 23 against the original objective. Numerical instruction recovery fell from 75 to 71. In 91 of the 132 reachable failures of the original objective, a valid reference witness occupied exactly the same panel slots as the winning layout. The two differed in which boundaries occupied those slots.

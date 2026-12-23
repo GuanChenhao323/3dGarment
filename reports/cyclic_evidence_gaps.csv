@@ -1,0 +1,4 @@
+subset,n,old_tie,same_slots,shared_loss,exclusive_loss,only_shared,only_exclusive,both_loss,old_help,old_hurt,cycle_help,cycle_hurt,cycle_ahead,cycle_tie,changed,won,lost,tied
+all,132,0,91,124,39,93,8,31,34,98,44,88,16,0,552,84,468,0
+unseen,20,0,12,19,8,12,1,7,6,14,10,10,2,0,108,20,88,0
+novel,7,0,4,6,3,4,1,2,3,4,5,2,0,0,36,10,26,0
