@@ -83,6 +83,28 @@ A [training membership check](selected-structures.md) found 1,814 panel multigra
 
 [Full counts](../reports/selected_structures.csv) include 92 Typed outputs with contours absent from training. Only three matched an unfamiliar target contour. Producing an unfamiliar combination and preserving the intended design are distinct outcomes. These counts establish novelty relative to the training split only. We did not check the complete GarmentCode library.
 
+## S58 and S60. Execution on 500 development images
+
+The [drawing experiment](../reports/port_drawings.csv) and [late reader](../reports/late_port_drawings.csv) use the same independent verification. Each value in the first five result columns counts designs. T2 alone permits incomplete correspondence. Verified additionally requires a correct, stable assignment and the cut checks. Joint additionally requires every proposed instruction to be correct and satisfied. For the raw and equalized rows the proposed list consists only of equalities.
+
+| Geometry and instruction source | T2 | Verified | Joint | Cutting failure | Raw complete assignment | Mean IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Plain raw | 11 | 10 | 5 | 38 | 197 | .75696 | .81226 |
+| Plain equalized | 100 | 62 | 36 | 36 | 197 | .75172 | .80427 |
+| Plain with mode | 94 | 67 | 50 | 36 | 197 | .75156 | .80164 |
+| Plain with late consensus | 112 | 76 | 68 | 36 | 197 | .75348 | .79834 |
+| Readout | 94 | 66 | 50 | 36 | 168 | .73555 | .75947 |
+| Structure | 113 | 75 | 69 | 38 | 195 | .75069 | .79785 |
+| Typed | 109 | 74 | 68 | 41 | 188 | .74490 | .79090 |
+
+**Typed failed the [predeclared fidelity requirement](../reports/port_drawing_gate.csv).** Relative to Plain with mode it gained 18 joint successes without losing any. Mean IoU fell by .00666 and stitch F1 by .01074, both exceeding the .002 allowance. It also finished 18 below the earlier 86. [Paired changes](../reports/port_drawing_pairs.csv)
+
+**The stronger control explains the count gain.** Late consensus gained the same 18 net successes over the mode, using the original Plain panel geometry and pairings. Typed and Late each succeeded on one design that the other missed. Their paired joint difference was 0.0 percentage points [−0.59, 0.59]. Typed reduced mean overlap by .00858 [−.01145, −.00561] relative to Late. Late retains access to the image after the geometry decision. Neither comparison establishes a benefit of predicting the roles earlier. [Paired changes and contour bootstrap](../reports/late_port_drawing_pairs.csv)
+
+**Separate the list from the motion.** The same Late instructions pass jointly on 50 of the 500 equality-projected drawings. Their own projection raises that count to 68. Using equalities as both the label and solver control gives 36. Relative to equality, Late gains 20 independently verified drawings but loses six, a net +2.8 points [−1.14, 8.20]. The interval includes zero. Late also lowers stitch F1 by .00593. As the solver leaves the stitches unchanged, changes in geometric correspondence must be considered when interpreting this metric.
+
+No arm verified a whole program on the 42 unfamiliar panel multigraphs. On the 111 unfamiliar contours, Late, Typed and Structure each verified one whole program. There were no generation rejections or solver exceptions. These are development comparisons, separate from the reserved evaluation.
+
 ## Replay
 
 Use the private server paths and the six-element argument array in the [server setup](heldout-choice-replay.md#commands-on-the-research-server). This study reuses the [S42 development group assignments](visual-seam-vote-results.md). For fresh runs use a new study directory with the same upstream archives. Call each stage with `--first` and then without a flag. Replay uses `--published` to compare the archived predictions and reports. To keep the optimization library within a single core, bind the process to one allowed CPU. The expensive steps use the sealed image features and private program files. Only aggregate results are versioned.

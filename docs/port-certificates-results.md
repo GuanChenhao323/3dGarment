@@ -38,7 +38,7 @@ Examining each position, 17 plans differed. All 17 paired graphs agreed up to re
 
 ## Ranking on the full development inputs
 
-The [integer search](../reports/port_graph_ties_all.csv) returned four distinct named graphs for every input in both arms. Every first plan, including instructions, matched the sealed S57 prediction. In Plain, 198 lists contained an exact integer tie. In Typed, 185 did. None included a tie at first place among named graphs. This does not rule out tied local options representing the same graph. The [pilot comparison by position](../reports/port_graph_ties_first.csv) is the available cross-solver check. The original S62 full comparison remains pending.
+The [integer search](../reports/port_graph_ties_all.csv) returned four distinct named graphs for every input in both arms. Every first plan, including instructions, matched the sealed S57 prediction. In Plain, 198 lists contained an exact integer tie. In Typed, 185 did. None included a tie at first place among named graphs. This does not rule out tied local options representing the same graph. The [full comparison](../reports/port_certificates_all.csv) reproduced all 4,000 objective values to eight decimals. Entire ordered lists of named plans agreed for 330 of 500 Plain inputs and 383 of 500 Typed inputs. The S62 evaluation retains its original lists.
 
 For each input we counted unique predicted panel multigraphs and then unique oriented boundary layouts under panel renaming. The second test preserves free positions, flips and cyclic stitch order. We sum counts across inputs, so the same layout on two different inputs counts twice. We use no reference data for these numbers.
 
@@ -73,7 +73,17 @@ For each input, walk down the same ranking until four different multigraphs are 
 | Plain | 306 / 500 | 4.896 | 9 | 141 | 160 | 327 |
 | Typed | 301 / 500 | 4.910 | 9 | 148 | 167 | 324 |
 
-For example, two panels may be connected by exactly two stitches in both proposals, yet the proposals may differ in the number of free edges between the stitches. Counting only different multigraphs discards one such alternative. The increase in distinct structures cannot establish whether the discarded or added boundaries resemble the intended designs. Target-based comparisons wait for the sealed S62 results and independent ranking audit. The first plan is fixed throughout.
+For example, two panels may be connected by exactly two stitches in both proposals, yet the proposals may differ in the number of free edges between the stitches. Counting only different multigraphs discards one such alternative. The increase in distinct structures cannot establish whether the discarded or added boundaries resemble the intended designs.
+
+### Target coverage
+
+On the [original S62 lists](../reports/port_menu_scores.csv), the correct multigraph was present in the first four proposals on 368 Plain and 365 Typed inputs, compared with 320 and 315 at rank one. On the 42 unfamiliar graphs, both lists contained six target graphs. Only two Plain and three Typed lists included the exact oriented boundary. Even with access to the answer during selection neither list met the thresholds of ten graphs and five contours.
+
+Selecting the first graph absent from training when available gained one unfamiliar graph per arm. It lost 298 Plain and 281 Typed hits among the 458 familiar targets. We reject this rule.
+
+The [controlled comparison](../reports/port_class_hits.csv) changes only which alternatives survive from the same integer ranking. Filtering repeated graphs yielded four additional graph hits for Plain and three for Typed. None came from the unfamiliar subset. Neither arm lost an exact boundary hit. With or without filtering, only one Typed list among the 42 contained the complete instruction sequence with all free positions correct. These are upper bounds for choosing from these lists. The [decision rule](../reports/port_class_gate.csv) favors changing proposal generation over reranking these four proposals.
+
+Run `port_menus.py` with the same five inputs as the independent search for the original S62 pilot and full lists. Use `grade_port_menus.py` with the four grading inputs to reproduce the training membership policy and target coverage.
 
 ## Reproduction
 
