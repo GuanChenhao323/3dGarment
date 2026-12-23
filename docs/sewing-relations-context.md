@@ -1,0 +1,9 @@
+# What is being predicted and what is being solved?
+
+[PatternGSL, §3 and §4](https://arxiv.org/html/2606.24564v1) describes generation from an image with explicit panel and edge identifiers for each stitch. Its stitch record answers which edges to connect. The distinction tested here is a rule on those edges whose satisfaction can be checked separately from recognizing them. Explicit stitching alone is already established. A valid claim requires a control with actual predicted stitches and identical input information.
+
+[Wang et al.](https://arxiv.org/abs/2607.21213) reconstruct coarse panel connectivity and fine seam correspondence from supplied 2D panels. The distinction motivates separating assignment errors at the two levels. Their input assumption differs from generating all panel coordinates. In [S67](port-switch-results.md) both matches belong to the evaluator. The generated stitch identifiers remain unchanged.
+
+[EASE, §3](https://arxiv.org/html/2606.29419v1) uses local ease on a body and explicitly couples the two sides of seams through length compatibility and regularization. Its local-global solve updates directional targets and solves for vertex positions. The body-to-garment allowance there differs from the permitted length difference between two sewn edges here. This is a useful precedent for separating an objective that changes shape from the target sewing constraints. We have not reproduced its implementation. The linked repository README was unavailable on this check.
+
+For the current diagnostic the affine chord model permits testing motion direction without retraining. Once directions are fixed, an accepted drawing can have almost no slack even if a different displacement field satisfies the same instructions with less peak motion. The existing [minimum-motion procedure](assignment-ease.md) offers a controlled way to measure this. Any result is conditional on the current image generator and development inputs.
