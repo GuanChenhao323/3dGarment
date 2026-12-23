@@ -683,3 +683,9 @@ We [allowed reference-assisted selection](../docs/gather-mixtures-results.md) am
 ## S90. Learning a different image region for each panel
 
 Using the full local vocabulary, we [learned a mixture of three spatial regressions](../docs/regional-panels-results.md) for each panel slot. Holding out graph families in calibration yielded 333 correct first multigraphs, compared with 328 for a global regression and 333 for random folds. Grouped calibration and the global regression recovered the same two of 42 unfamiliar graphs. Even a reference choice among the first four cyclic predictions from all four aligned methods could recover only three. The four positions in a list can differ in boundary detail while retaining the same connectivity.
+
+## S91. More different graphs, fewer correct boundaries
+
+We [changed the exclusions during search](../docs/graph-reserve-results.md) while retaining the first output on each image. Reserving two of four slots for previously unseen multigraphs raised graph coverage on 42 unfamiliar targets from three to eight. It raised coverage across 500 from 342 to 367, while correct discrete boundaries fell from 232 to 214 and complete numerical programs fell from 85 to 75. Even a reference choice over 32 named graphs could recover only 17 of 42 unfamiliar targets. None of the four policies returned a complete numerical program on this subset.
+
+![The effect of distinct graph proposals on four-candidate coverage](graph_reserve.svg)

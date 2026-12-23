@@ -1,0 +1,4 @@
+subset,n,enumerated,cap,exhausted,distinct,foreign,pool_hit,rank_1_4,rank_5_8,rank_9_16,rank_17_32
+all,500,16000,0,0,11263,8672,438,376,24,20,18
+unseen,111,3552,0,0,2852,2342,70,45,8,7,10
+novel,42,1344,0,0,1078,960,17,7,3,3,4
