@@ -615,3 +615,7 @@ We [kept the four predicted garments fixed](../docs/port-agreement-results.md) a
 ## S73. Can the original image score choose these assemblies?
 
 [Single-output selection](../docs/port-assemble-late-results.md) recovered one of the seven newly possible unfamiliar graphs. Typed Named moved from three to four graph hits among 42 and from 315 to 317 among 500. The objective increased on 80 designs but changed only three multigraphs. Exact contour recovery stayed at 185 of 500. We retained the original generator because the intervention missed the two-hit requirement on unfamiliar graphs.
+
+## S74. Anonymous neighborhood scores
+
+We trained the image kernel to predict [panel neighborhood histograms](../docs/port-neighborhood-results.md) and scored the same feasible assemblies. On 500 inputs Neighborhood selected 303 correct graphs versus 110 when the scoring image was shifted by 250 positions. It gained 25 graphs and lost 39 against S73. On the 42 unfamiliar graphs, none of the 16 reachable graphs won. Of the 12 that S73 missed, four scored higher than the S73 choice but lost to other candidates. The other eight scored below the S73 choice.
