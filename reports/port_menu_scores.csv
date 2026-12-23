@@ -1,0 +1,9 @@
+support,n,method,candidates,distinct,changed,has_new,graph_1,graph_2,graph_4,graph_chosen,graph_rise,graph_fall,contour_1,contour_2,contour_4,contour_chosen,contour_rise,contour_fall,exhausted,failed
+all,500,plain,2000,1673,425,455,320,349,368,23,1,298,189,202,211,11,0,178,0,0
+all,500,typed,2000,1676,412,440,315,343,365,35,1,281,185,196,210,18,1,168,0,0
+unseen,111,plain,444,412,75,98,30,36,41,7,1,24,5,7,8,1,0,4,0,0
+unseen,111,typed,444,411,75,97,24,35,41,7,1,18,3,6,10,2,1,2,0,0
+novel,42,plain,168,151,19,37,4,4,6,5,1,0,1,1,2,1,0,0,0,0
+novel,42,typed,168,152,18,36,3,4,6,4,1,0,1,1,3,2,1,0,0,0
+familiar,458,plain,1832,1522,406,418,316,345,362,18,0,298,188,201,209,10,0,178,0,0
+familiar,458,typed,1832,1524,394,404,312,339,359,31,0,281,184,195,207,16,0,168,0,0
