@@ -11,7 +11,10 @@ def test_design_vs_seam_selection():
     proofs["cells"] = [3, 1, 1]
     proofs["shift"] = [4, 4, 4]
     z = s.bounds(scores, proofs, [1, 4, 2])
-    assert z["shared_seams"] == 2 and z["rescued_seams"] == 1
+    assert z["shared_seams"] == 1 and z["rescued_seams"] == 1
+    partial = s.bounds(scores, proofs, [1, 4, 1])
+    assert partial["shared_seams"] == 2 and partial["rescued_seams"] == 1
+    assert partial["recovered_kind"] == 0
     assert z["cells_rescued"] == 1 and z["vision_rescued"] == 0
     assert z["seam_kind"] == 0 and z["recovered_kind"] == 1
     assert z["own_kind"] == z["layout_kind"] == z["reader_kind"] == 0
