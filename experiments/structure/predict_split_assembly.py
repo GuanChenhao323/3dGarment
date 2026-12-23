@@ -70,10 +70,16 @@ def fixed(opts, groups, g, scores, anchor=None):
     if any(s[-1] != len(small) + i for i, s in enumerate(states)):
         raise ValueError("Absent index")
     # All cross-panel pairs here carry nonempty demands on both sides.
+    # factorize assigns the empty message label zero. Removing the
+    # absence state also removes that label, so pack the rest from zero.
+    if any(
+        l[-1] or r[-1] or not l[:-1].all() or not r[:-1].all() for _, _, l, r in pairs
+    ):
+        raise ValueError("Nonconstant adjacency")
     required = (
         [s[:-1] for s in states],
         [beam.cycle(v) for _, v in small],
-        [(a, b, l[:-1], r[:-1]) for a, b, l, r in pairs],
+        [(a, b, l[:-1] - 1, r[:-1] - 1) for a, b, l, r in pairs],
     )
     x = scores[ids]
     prices = search.prices(x[None, :], required)[0]
