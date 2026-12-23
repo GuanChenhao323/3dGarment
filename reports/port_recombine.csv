@@ -1,0 +1,7 @@
+support,method,n,original,both_counts,profile_bound,missing,missing_one,full,full_upper,full_truncated,full_nodes,full_graphs,relaxed,relaxed_upper,relaxed_truncated,relaxed_nodes,relaxed_graphs
+all,plain,500,368,376,379,548,3,378,378,0,13877,3177,378,378,0,13864,3178
+all,typed,500,365,372,378,557,4,376,376,0,14408,3106,376,376,0,13886,3134
+unseen,plain,111,41,45,46,327,1,45,45,0,3510,609,45,45,0,3502,610
+unseen,typed,111,41,43,48,329,2,46,46,0,3743,594,46,46,0,3578,607
+novel,plain,42,6,8,7,193,1,7,7,0,1466,219,7,7,0,1465,220
+novel,typed,42,6,7,8,193,1,8,8,0,1571,210,8,8,0,1502,215
