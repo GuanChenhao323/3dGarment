@@ -1,0 +1,15 @@
+# S92 · Generate the graph before placing the seams
+
+Freeze before prediction on the reused 500 development images. S91 selected graphs by their best boundary. A connection can have several plausible boundaries. Test if scoring the graph directly improves coverage, and separately how much is lost when only one boundary survives per graph.
+
+## Information and procedure
+
+Use the same 10,000 training programs, S90 Global kernel weights, 3,318 untyped states, reciprocal message constraints and S85 image reader as S91. Star predicts the multiset of neighbors for each named panel, keeping parallel seams, both loop ends and isolated panels. The reward for proposing a present star equals the regression mass of exactly that multiset plus the mass of presence minus one. Absence has zero reward after centering. This estimates slot accuracy relative to always predicting absence. Kernel weights may be signed. Neither curve nor cyclic order enters this reward. Require a feasible boundary realization, so vocabulary bias remains.
+
+Search the full state space for 32 distinct named graphs with Star. Compare to Joint, S91's sealed 32 from the Plain boundary objective. Count correct anonymous graphs newly reachable and lost at 32. Keep the first four named graphs for each. Shift takes Star graphs from the image 250 places away modulo 500. Reserve uses S91's four diversity selections to diagnose the 35 correct-graph boundary losses. All use the true query's Plain scores to generate up to four cyclic placements per graph, fixing every present panel and excluding absence. Preserve S91's first representative on an exact score tie for Joint and Reserve. Flat takes 16 distinct named cyclic placements under Plain without fixing graphs. Use the same integer scale, deterministic enumeration and 20,000 node cap per call. Report truncations and short lists. Match output budgets, not search time.
+
+## Readout
+
+Compare Flat4 and Flat16 with G graphs times B boundaries in {4×1, 2×2, 1×4, 4×4}. Count any hits for anonymous graph, signed cyclic layout, direction and numerical instruction under the same witness as S91, plus the first prediction. Count all failures as misses. No truth used for selection. Recheck Flat4, Joint4×1, Reserve4×1 against sealed grades. Report all 500, 111 unseen layouts and 42 unseen graphs with group bootstrap paired differences. These subsets overlap. No component-library, metric geometry or drape claim.
+
+Advance Star's graph objective only if it adds at least three novel graph hits at four over Joint, beats Shift on novel graphs, loses at most five full graph hits and has no caps. Advance a split list at 16 only if it adds at least three novel exact hits over Flat16, loses at most five full exact hits and five full numerical hits and has no caps. Shift is a negative control. Check if Reserve at 4×4 recovers at least half the 35 historical losses with correct graph. If no split qualifies, use the best available reference ceiling and failure counts to decide whether to improve the training representation or the image signal before spending more search budget. These are engineering screens on development data.
