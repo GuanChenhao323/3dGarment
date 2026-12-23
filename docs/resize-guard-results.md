@@ -30,7 +30,7 @@ Relative to Lookup, Emitted gains 15 and loses two. Replacing whole commands on 
 
 ## Independent diagnostic
 
-After sealing, the same solver with the original independent requests passed 753 edits. Of the 135 failures, 20 had zero span, 114 left a residual outside tolerance and one failed cutting alone. Each successful Emitted or Guarded Equal response was on an edit that passed this diagnostic as well. An evaluator that could choose the right one after grading would get 748, leaving five other diagnostic successes. A real selector would need to distinguish the 50 disagreements without access to the reference. No blind method here attains the union, and the local diagnostic cannot certify infeasibility.
+After sealing, the same solver with the original independent requests passed 753 edits. Of the 135 failures, 20 had zero span, 114 left a residual outside tolerance and one failed cutting alone. Each successful Emitted or Guarded Equal response was on an edit that passed this diagnostic as well. An evaluator that could choose the right one after grading would get 748, leaving five other diagnostic successes. A real selector would need to distinguish the 50 disagreements without access to the reference. S112 tested only fixed responses. The [subsequent two-response study](resize-choice-results.md) reached this union without referring to per-edit scores. The local diagnostic cannot certify infeasibility.
 
 ## Reproduction
 
