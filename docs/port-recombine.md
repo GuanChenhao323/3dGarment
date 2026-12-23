@@ -1,0 +1,12 @@
+# S70. Can the four predicted garments supply one another's missing panels?
+
+S59 found that 38 of 42 development targets with unfamiliar multigraphs could be assembled at the unsigned boundary level from the full local vocabulary. S62 found only six correct graphs in either arm's four candidates. Use the frozen S62 lists separately for Plain and Typed. Test graph support, with neither editing nor reranking by the target. Keep all 500 inputs and report the two overlapping unfamiliar subsets.
+
+Take the union of options seen at each named slot in its four proposals, allowing absence only when observed. Enumerate consistent assignments without access to the target, ignoring curve positions and order beyond what the chosen options require. A self stitch contributes two incidences to the same slot. Collapse options with identical incident messages. Discard combinations without stitches. Check both restrictions:
+
+1. Full agreement on partner, contact ordinal and flip. Typed additionally agrees on operation and donor. Self stitches are internal. This permits recombination of complete local panels as produced by the original model.
+2. An optimistic relaxation requiring only multiplicities between named slots. This can admit assignments without any consistent pair of directed commands.
+
+Compare the resulting multigraphs after arbitrary renaming with independent graph isomorphism, preserving isolated panels and loops. Count a target only once. Require exact agreement with S62 hits on the original lists. Use at most 100,000 search nodes per design and arm per test. Count any unresolved negatives separately and bound the possible hits. For an additional upper bound ignore reciprocal partners and check whether target local multiplicity profiles including self loops can be assigned injectively to observed slots. This deliberately permits unused occupied slots. Record the minimum number of missing profiles and how often the counts alone are available in a single proposal.
+
+If full agreement adds at least four hits on the 42 under either arm, pursue recombining the short lists. If even the profile bound cannot add four, prioritize generation of new panel types or counts. Otherwise use gaps between the bounds to distinguish fixed slot coupling from missing local proposals. This is a reference-assisted opportunity analysis. It gives no stitch amounts, geometry, T2 or deployable gains.
