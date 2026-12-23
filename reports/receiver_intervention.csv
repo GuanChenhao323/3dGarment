@@ -1,0 +1,7 @@
+subset,plan,n,original,frequency,receiver,rotated,gather,ease,both
+all,old_old,500,75,72,79,73,130,82,138
+all,pair_pair,500,76,73,80,74,127,83,135
+unseen,old_old,111,0,0,0,0,2,0,2
+unseen,pair_pair,111,1,1,1,1,3,1,3
+novel,old_old,42,0,0,0,0,1,0,1
+novel,pair_pair,42,0,0,0,0,1,0,1
