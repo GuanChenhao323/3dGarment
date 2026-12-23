@@ -647,3 +647,7 @@ When an option lacked a partner, we [reserved the required panels together](../d
 ## S81. Image evidence on a fixed candidate set
 
 Holding local options fixed, [shifting only the scoring image](../docs/cyclic-evidence-results.md) reduced first-choice exact boundaries from 187 to 86 of 500. With the correct image, pooling score mass over cyclically equivalent training boundaries gained 16 and lost 23 against the original objective. Numerical instruction recovery fell from 75 to 71. In 91 of the 132 reachable failures of the original objective, a valid reference witness occupied exactly the same panel slots as the winning layout. The two differed in which boundaries occupied those slots.
+
+## S82. Which limit excludes correct local boundaries?
+
+A [reference-assisted search](../docs/slot-ceiling-results.md) on the 42 unfamiliar graphs recovered eight exact contours under the original budget. Removing the total budget while keeping four states per panel slot raised this to ten. Allowing sixteen per slot recovered 27 and the complete training-local alphabet recovered 38. All witnesses passed independent cyclic comparison. These are upper bounds on boundary availability. They give no credit for predicting the correct assembly or the commands it needs.

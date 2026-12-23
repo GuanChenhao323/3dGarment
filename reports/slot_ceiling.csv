@@ -1,0 +1,16 @@
+subset,method,n,states,local,yes,unknown,max_nodes
+all,budget,500,10887,334,319,0,39
+all,four,500,118000,353,335,0,50
+all,sixteen,500,272000,449,432,0,89
+all,full,500,1659000,493,486,0,89
+all,shift,500,118000,229,204,0,81
+unseen,budget,111,3670,32,24,0,33
+unseen,four,111,26196,37,29,0,25
+unseen,sixteen,111,60384,74,66,0,37
+unseen,full,111,368298,104,97,0,51
+unseen,shift,111,26196,12,5,0,21
+novel,budget,42,1702,12,8,0,25
+novel,four,42,9912,15,10,0,25
+novel,sixteen,42,22848,28,27,0,37
+novel,full,42,139356,39,38,0,51
+novel,shift,42,9912,5,2,0,17

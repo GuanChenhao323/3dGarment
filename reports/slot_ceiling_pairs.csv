@@ -1,0 +1,13 @@
+subset,method,control,n,gain,loss,unknown,min_delta,max_delta,groups,lo_ppm,hi_ppm
+all,four,shift,500,134,3,0,131,131,325,214421,314688
+all,four,budget,500,16,0,0,16,16,325,17476,49356
+all,sixteen,four,500,97,0,0,97,97,325,151042,242222
+all,full,sixteen,500,54,0,0,54,54,325,78671,142222
+unseen,four,shift,111,24,0,0,24,24,111,144144,297297
+unseen,four,budget,111,5,0,0,5,5,111,9009,90090
+unseen,sixteen,four,111,37,0,0,37,37,111,252252,423423
+unseen,full,sixteen,111,31,0,0,31,31,111,198198,369369
+novel,four,shift,42,8,0,0,8,8,42,71429,309524
+novel,four,budget,42,2,0,0,2,2,42,0,119048
+novel,sixteen,four,42,17,0,0,17,17,42,261905,547619
+novel,full,sixteen,42,11,0,0,11,11,42,142857,404762

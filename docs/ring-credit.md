@@ -1,0 +1,17 @@
+# S83. Credit for adjacent sewing decisions
+
+In [S82](slot-ceiling-results.md), 28 of 42 unfamiliar targets were absent with four states per slot but possible with a larger alphabet. [S81](cyclic-evidence-results.md) found many scoring failures at shared slots. Test whether giving only exact-match credit to entire contact strings hides relevant local evidence. The experiment is exploratory. Use the original 10,000 training queries and 500 development images. No E1 queries or development labels enter prediction.
+
+## Score
+
+At a given slot compare candidate and training panel states by the histogram intersection of their circular sequences of adjacent contacts, divided by the geometric mean of the two edge counts. Multiplicities contribute the minimum of the two counts. Count the closing pair and include free edges. Each contact contains the partner, signed ordinal and flip, optionally the operation with donor direction. Score one for self-similarity. Two boundaries with the same contact histogram may still have different adjacent pairs. Adjacent pairs need not identify an entire cycle.
+
+Keep the S79 presence and curve-sequence terms unchanged. Replace the exact contact-list match with the untyped similarity and the exact typed option match with the typed similarity. Apply the same signed image kernel weights and maximize over available role variants of a given option before assembling. Call this Pair. Single uses the marginal histograms of individual contacts for both terms. Plain doubles the untyped adjacent term and ignores predicted roles when scoring. The opening anchor and budget for all arms still derive from the same S71 Typed Named proposal. Plain is a scoring ablation with a common typed anchor. The final command readout is shared and image conditioned.
+
+## Equal budget and ranking checks
+
+Reproduce S79 Balanced and S81 four-per-slot lists, then use each new objective for both allocation and final ranking with the same original budget, anchor, price sweeps, four-state cap, search and command readout. Store the proposed alternatives and top four complete garments before grading. Save separate four-per-slot banks without a total cap for diagnostic support only. Also store a bank using the original image scores before dual redistribution. This last comparison distinguishes image score failures from changes of rank caused by enforcing reciprocal consistency. Never select a garment with the reference search.
+
+Grade all three overlapping populations as in S79, including first and first-four graph, contour, direction, amount, search failures, caps, support and grouped paired intervals. Check the large-bank endpoints against S82. Keep the 16-case pilot and validate again in the full run. Report how often missing targets in the old four-per-slot bank can be reached before redistribution and with each new control.
+
+Require Pair to improve first-choice exact contours by at least five over Old, improve first numerical hits by at least five, beat Single and Plain on first numerical hits, and retain at least ten supported unfamiliar contours under the actual budget for a new coordinate experiment. If adjacent scores expand the larger bank but fail under the real budget, distinguish global allocation from a changed ranking. If only the role-blind ablation succeeds, check whether role supervision belongs downstream. If none helps, stop local overlap scoring. Do not use the development results as a reserved comparison.
