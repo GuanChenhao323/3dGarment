@@ -623,3 +623,7 @@ We trained the image kernel to predict [panel neighborhood histograms](../docs/p
 ## S75. Can subtracting training prevalence repair the ranking?
 
 Using the same lists and image scores, we [subtracted each graph's mean similarity to the training set](../docs/port-prevalence-results.md). The selected graph was correct on 306 of 500 inputs and two of 42 unfamiliar graphs. Among those 42, 26 lists lacked the target. In 14 more a single rival scored strictly higher than the target both before and after subtraction. The difference is linear, so even a coefficient chosen separately per design in [0,1] cannot recover these 14. The other two were recovered at full subtraction. We checked the bound by independent interval intersection and line-crossing enumeration. This bound is specific to the neighborhood score.
+
+## S76. Training on actual alternatives
+
+We fitted the proposal generator to the first 8,000 training images and [generated alternatives](../docs/port-shadow.md) for the remaining 2,000. We retained 81,447 named assemblies. Search reached its node limit 21 times on 19 images. Eight images had fewer than four proposals, one reached the assembly cap, and none had an empty list. We sealed all lists before reading their targets. The 2,000 queries belong to the training set and contribute no evaluation examples.
