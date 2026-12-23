@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="446" viewBox="0 0 1100 446" role="img" aria-labelledby="title desc">
+<title id="title">An extra free endpoint can change which edge gets matched</title>
+<desc id="desc">The same generated seam wins the match before subdivision and loses to the adjacent free segment afterwards. Complete design counts are reported separately.</desc>
+<rect width="1100" height="446" fill="white"/>
+<text x="24" y="36" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#153045" text-anchor="start">Same seam, different geometric assignment</text>
+<text x="24" y="67" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#516777" text-anchor="start">Illustration   /   100 mm boundary</text>
+<text x="24" y="137" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Target</text>
+<rect x="151" y="115" width="178" height="32" fill="#D6E0E7"/>
+<text x="240.0" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#153045" text-anchor="middle">Free</text>
+<rect x="331" y="115" width="218" height="32" fill="#007B72"/>
+<text x="440.0" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sewn</text>
+<text x="150" y="107" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">0</text>
+<text x="330" y="107" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">45</text>
+<text x="550" y="107" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">100</text>
+<text x="24" y="221" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Generated</text>
+<rect x="151" y="199" width="318" height="32" fill="#D6E0E7"/>
+<text x="310.0" y="220" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#153045" text-anchor="middle">Free</text>
+<rect x="471" y="199" width="78" height="32" fill="#007B72"/>
+<text x="510.0" y="220" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sewn</text>
+<rect x="471" y="233" width="78" height="4" fill="#AF461C"/>
+<text x="150" y="191" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">0</text>
+<text x="470" y="191" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">80</text>
+<text x="550" y="191" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">100</text>
+<text x="24" y="305" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045" text-anchor="start">After split</text>
+<rect x="151" y="283" width="158" height="32" fill="#D6E0E7"/>
+<text x="230.0" y="304" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#153045" text-anchor="middle">Free</text>
+<rect x="311" y="283" width="158" height="32" fill="#D6E0E7"/>
+<text x="390.0" y="304" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#153045" text-anchor="middle">Free</text>
+<rect x="311" y="317" width="158" height="4" fill="#AF461C"/>
+<rect x="471" y="283" width="78" height="32" fill="#007B72"/>
+<text x="510.0" y="304" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sewn</text>
+<text x="150" y="275" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">0</text>
+<text x="310" y="275" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">40</text>
+<text x="470" y="275" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">80</text>
+<text x="550" y="275" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#516777" text-anchor="middle">100</text>
+<rect x="24" y="350" width="22" height="4" fill="#AF461C"/>
+<text x="55" y="357" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#AF461C" text-anchor="start">Assigned to the target sewn edge</text>
+<text x="24" y="391" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045" text-anchor="start">Edge cost falls from 6.28 to 2.85 mm when the new free</text>
+<text x="24" y="414" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#153045" text-anchor="start">segment takes the match. No point on the seam moved.</text>
+<rect x="585" y="60" width="1" height="360" fill="#D6E0E7"/>
+<text x="614" y="67" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#516777" text-anchor="start">Complete matches   /   500 images</text>
+<text x="614" y="110" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045" text-anchor="start">Subdivision</text>
+<text x="895" y="110" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045" text-anchor="middle">Geometry</text>
+<text x="1020" y="110" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#153045" text-anchor="middle">Program</text>
+<rect x="614" y="123" width="454" height="1" fill="#D6E0E7"/>
+<text x="614" y="151" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#153045" text-anchor="start">Original</text>
+<text x="895" y="151" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298" text-anchor="middle">141</text>
+<text x="1020" y="151" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#246298" text-anchor="middle">126</text>
+<rect x="614" y="169" width="454" height="1" fill="#D6E0E7"/>
+<text x="614" y="197" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Generated side</text>
+<text x="895" y="197" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AF461C" text-anchor="middle">123 (-18)</text>
+<text x="1020" y="197" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AF461C" text-anchor="middle">119 (-7)</text>
+<rect x="614" y="215" width="454" height="1" fill="#D6E0E7"/>
+<text x="614" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Target side</text>
+<text x="895" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AF461C" text-anchor="middle">121 (-20)</text>
+<text x="1020" y="243" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AF461C" text-anchor="middle">113 (-13)</text>
+<rect x="614" y="261" width="454" height="1" fill="#D6E0E7"/>
+<text x="614" y="289" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Both sides</text>
+<text x="895" y="289" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AF461C" text-anchor="middle">137 (-4)</text>
+<text x="1020" y="289" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#AF461C" text-anchor="middle">125 (-1)</text>
+<rect x="614" y="307" width="454" height="1" fill="#D6E0E7"/>
+<text x="614" y="335" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#153045" text-anchor="start">Sewn edges only</text>
+<text x="895" y="335" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#007B72" text-anchor="middle">152 (+11)</text>
+<text x="1020" y="335" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#007B72" text-anchor="middle">139 (+13)</text>
+<text x="614" y="391" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777" text-anchor="start">Last row uses target sewing status. These are</text>
+<text x="614" y="414" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#516777" text-anchor="start">matching outcomes before checking seam lengths.</text>
+</svg>

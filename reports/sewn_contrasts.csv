@@ -1,0 +1,13 @@
+matching,control,metric,n,left,right,gain,loss
+original,geometry_procedure,verified,500,76,76,15,15
+original,geometry_procedure,joint,500,64,63,11,10
+original,program_procedure,verified,500,76,73,5,2
+original,program_procedure,joint,500,64,58,6,0
+original,program_equal,verified,500,76,59,20,3
+original,program_equal,joint,500,64,32,32,0
+sewn,geometry_procedure,verified,500,84,81,14,11
+sewn,geometry_procedure,joint,500,72,67,12,7
+sewn,program_procedure,verified,500,84,81,5,2
+sewn,program_procedure,joint,500,72,64,8,0
+sewn,program_equal,verified,500,84,67,20,3
+sewn,program_equal,joint,500,72,32,40,0
