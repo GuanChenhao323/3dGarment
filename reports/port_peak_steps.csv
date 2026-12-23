@@ -1,0 +1,13 @@
+support,n,arm,replanned,peak_change_um,larger,fallback
+all,500,equal_reserve,120,-429114,0,0
+all,500,equal_uniform,120,-429114,0,0
+all,500,program_reserve,145,-448623,0,0
+all,500,program_uniform,145,-455468,0,0
+unseen,111,equal_reserve,7,-31374,0,0
+unseen,111,equal_uniform,7,-31374,0,0
+unseen,111,program_reserve,10,-34037,0,0
+unseen,111,program_uniform,10,-34093,0,0
+novel,42,equal_reserve,0,0,0,0
+novel,42,equal_uniform,0,0,0,0
+novel,42,program_reserve,0,0,0,0
+novel,42,program_uniform,0,0,0,0

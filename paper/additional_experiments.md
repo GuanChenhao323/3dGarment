@@ -595,3 +595,11 @@ We [exchanged the two assignments](../docs/port-switch-results.md) while holding
 ## S68. How much movement was dispensable?
 
 We [minimized movement along the original edit directions](../docs/port-contraction-results.md) under the predicted relations. A shared scalar shortened ten drawings and left F1 unchanged. Separate scalars shortened 49, with one T2 gain and five losses. Joint success fell from 68 to 65. Neither policy preserved both fidelity measures within .002 of raw. All 42 unfamiliar graphs still failed.
+
+## S69. Does a smaller peak motion protect the matches?
+
+[Reallocating displacement](../docs/port-peak-results.md) with a 2.99 mm internal allowance on every seam gave 64 complete programs. Reserving 0.99 mm on ease recovered two programs and six T2 passes. The resulting 66 successes remained below Complete's 68. The mean stitch F1 loss relative to the original drawing was .00300, outside the .002 criterion.
+
+## S70. Can local choices be recombined?
+
+On 42 unfamiliar graphs the original four predictions contained six correct graphs in each arm. [Exhaustive recombination](../docs/port-recombine-results.md) raised coverage to seven for Plain and eight for Typed. Ignoring partner consistency and checking only the availability of the target multiplicities on distinct slots gave the same upper bounds. The complete training vocabulary could supply 38 of these boundaries in S59. The short lists typically lacked the local panels needed to take advantage of this support.
