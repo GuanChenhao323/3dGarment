@@ -671,3 +671,7 @@ We held each predicted assembly fixed and [maximized agreement with training pro
 ## S87. Which numerical information is missing?
 
 We [masked lengths and amounts during alignment](../docs/receiver-intervention-results.md), leaving the original first plans and roles fixed. A training lookup with access to the actual receiving length raised complete numerical programs from 75 to 79 of 500 on Old/Old. It missed our five-design threshold. Copying only the declared gather ratios instead raised the count to 130. Copying only ease limits reached 82, and supplying both reached 138. Pair/Pair showed 76, 80, 127, 83 and 135 respectively. These privileged comparisons locate an opportunity for estimating gather ratios. Neither generator recovered more than one complete program among 42 unfamiliar graphs even with both kinds of numerical request supplied.
+
+## S88. Signed error transfer on generated gathers
+
+The [image reader](../docs/deleted-gathers-results.md) fit log ratios on training images at each directed address and transferred signed residuals obtained by omitting each training observation. On 78 Old/Old designs with correct directions and gathers, receiver discrepancy fell from 22.55 to 15.11 mm, and 3 mm hits rose from 105 to 135 of 410. The number with all gathers correct remained 22. Across all 500 images the method corrected one complete program and lost one. Regressing numerical hit indicators directly gained three net designs on both generators. No reader met the registered requirement for coordinate testing.
