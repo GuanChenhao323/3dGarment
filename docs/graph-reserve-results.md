@@ -27,3 +27,24 @@ Start with the [S90 setup](regional-panels-results.md#reproduction). Prediction 
 "${cpu[@]}" "$s/grade_graph_reserve.py" "$ft" "$star" "$paired" "$refs" --published
 python -B -m experiments.structure.plot_graph_reserve
 ```
+
+## What changed on the same designs?
+
+This [post hoc audit](../reports/graph_reserve_changes.csv) tracks transitions between consecutive checks, comparing each graph policy to Cyclic on the same inputs. Rows with event *kept* mean both lists contain a match at the specified stage. The last four columns split those cases by what happens at the next stage. Each input contributes once per transition. Matching a directed program already requires an exact boundary, which in turn requires a correct graph.
+
+| Transition for Reserve against Cyclic | Newly covered | Previously covered but lost |
+|---|---:|---:|
+| Multigraph | 26 | 1 |
+| Whole boundary | 18 | 36 |
+| Operation types and directions | 7 | 22 |
+| Full numerical agreement | 0 | 10 |
+
+All 18 new boundary matches came from the 26 graph gains. Seven of these 18 gained a direction match and none gained a full numerical program. On the 42 unfamiliar graphs the corresponding sequence was five, four, one and zero. In the other direction, **35 of the 36 lost boundaries were on designs where both lists still contained a correct graph**. The remaining design lost the graph too. All 22 lost direction matches coincided with lost boundaries, and all ten lost numerical matches coincided with lost directions.
+
+The paired changes point to two different problems. On missed graphs, many targets are absent even among 32 ranked options. On correctly connected panels, keeping one high-scoring boundary per graph can remove useful alternatives for choosing the stitched edges. A follow-up should distinguish these sources explicitly.
+
+The audit uses only sealed grades. For a fresh audit run with `--first` and then with no flag. Replay using
+
+```bash
+"${cpu[@]}" "$s/audit_graph_reserve.py" "$ft" "$star" "$paired" "$refs" --published
+```
