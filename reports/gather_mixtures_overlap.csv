@@ -1,0 +1,7 @@
+subset,plan,n,total,union,shared,original,frequency,point,direct,fitted,deleted
+all,old_old,500,410,228,163,15,12,1,29,2,6
+all,pair_pair,500,390,213,149,16,11,3,24,2,8
+unseen,old_old,111,14,10,7,0,1,0,2,0,0
+unseen,pair_pair,111,16,6,3,0,0,0,3,0,0
+novel,old_old,42,12,8,7,0,1,0,0,0,0
+novel,pair_pair,42,14,4,3,0,0,0,1,0,0

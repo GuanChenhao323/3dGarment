@@ -1,0 +1,7 @@
+subset,plan,n,direct,original,single,select,blend,free,direction
+all,old_old,500,78,75,81,84,98,130,138
+all,pair_pair,500,79,76,82,86,97,127,135
+unseen,old_old,111,1,0,1,1,1,2,2
+unseen,pair_pair,111,2,1,2,2,2,3,3
+novel,old_old,42,0,0,0,0,0,1,1
+novel,pair_pair,42,0,0,0,0,0,1,1
