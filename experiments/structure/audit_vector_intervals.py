@@ -1,6 +1,7 @@
 """Compare signed stitch correspondences before and after projection on Vector drawings."""
 
 import argparse
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -218,7 +219,7 @@ def run(root, paired, refs, published):
             obj = {"rank": i, "source": digest(out / "protocol.json"), **payload}
             if not published and (part == "first" or i > 8):
                 record_json(f, obj)
-            if read(f) != obj:
+            if read(f) != json.loads(compact(obj)):
                 raise ValueError("Changed grade")
             files[f.name] = digest(f)
             rows.append(obj)
