@@ -1,0 +1,7 @@
+# S101 follow-up. Can geometric ties explain an incomplete correspondence?
+
+The [first failure counts](discordant-contacts.md) split the 17 cases into one shortage, eight assignment failures and eight later failures. Reuse the [assignment witness](edge-assignment-gap.md) on all 41 designs with exactly one complete match. Pilot the first eight of the 41 in frozen order. Inspect only the incomplete drawing and retain the subset of 17 where the other endpoint verified.
+
+Separate rejection, mismatched panel or stitch counts, and mismatched multigraphs. For equal counts and isomorphic incidence, check the initial match against the archived result. Enumerate up to 20,000 panel isomorphisms. At minimum panel cost, solve the constrained edge problem retaining every seam. Count designs requiring higher panel cost, then higher edge cost among panel ties, then designs admitting a tie on both (tolerance 1e−8). Record whether both extra assignment costs are within 2 mm and whether signed cyclic order was already correct. These are sums of assignment costs, not vertex displacement bounds. Separate all count failures, including possible isolated panels. Never substitute target matches into verification.
+
+If at least half the 17 have exact ties, investigate score sensitivity to tie handling. Otherwise distinguish incompatible structures from geometric discrepancies in the discussion. Do not change official scores.
