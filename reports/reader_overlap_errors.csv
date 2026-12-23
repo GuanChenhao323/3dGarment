@@ -1,0 +1,7 @@
+subset,n,method,fail,multi_class,flip,sole_flip,flip_and_false_slack,missed_by_all,mask0,mask1,mask2,mask3,mask4,mask5,mask6,mask7
+all,500,direct,195,36,85,46,14,181,305,40,61,11,58,6,16,3
+all,500,tree,197,34,85,49,15,181,303,48,63,12,52,6,13,3
+unseen,111,direct,77,22,38,13,11,74,34,13,23,8,19,3,8,3
+unseen,111,tree,79,22,39,15,12,74,32,16,24,9,17,3,7,3
+novel,42,direct,34,15,17,4,10,33,8,4,4,8,11,2,3,2
+novel,42,tree,35,16,17,3,11,33,7,5,3,9,11,2,3,2

@@ -707,3 +707,11 @@ We [predicted image residuals above a structural prior](../docs/adjacent-roles-r
 Giving the same readers [the intended edge layout](../docs/supplied-roles-results.md) raised the Adjacent type count to 305 of 500, compared with 294 for Original and 301 for Size under this condition. On 42 unfamiliar graphs the Adjacent reader recovered all types on eight and all numerical requests on two. Every target type was present in the training records at its seam address. Of 122 ease seams, 59 were predicted as gathers. Of 518 gathers, 422 had the correct type and only 103 passed the numerical check. These counts use the supplied edge identities.
 
 ![Seam confusion with the intended layout supplied](supplied_roles.svg)
+
+## S96. Does a separate decision about slack preserve equality?
+
+We [split the five directed operations into three decisions](../docs/role-tree-results.md). On 42 unfamiliar graphs with the intended partners supplied, the number of ease seams labelled as gathers decreased from 59 to 54. Equal seams incorrectly assigned slack increased from 61 to 84. On all 500 first Flat outputs, type-complete designs fell from 148 to 146 and numerical successes from 75 to 74. Neither the proposed mechanism nor the screen for drawing was supported.
+
+## S97. Errors shared across readers
+
+[Reference selection across five readers](../docs/reader-overlap-results.md) added no complete numerical program to either first generator compared with Direct. On the 42 unfamiliar graphs with correct layouts supplied, allowing independent choices at every seam recovered all types on nine designs. Each of the remaining 33 contained a seam whose type all five readers missed. Correcting every ease-to-gather error in Tree could restore all types on just three of the 35 failing designs.
