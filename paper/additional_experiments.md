@@ -603,3 +603,11 @@ We [minimized movement along the original edit directions](../docs/port-contract
 ## S70. Can local choices be recombined?
 
 On 42 unfamiliar graphs the original four predictions contained six correct graphs in each arm. [Exhaustive recombination](../docs/port-recombine-results.md) raised coverage to seven for Plain and eight for Typed. Ignoring partner consistency and checking only the availability of the target multiplicities on distinct slots gave the same upper bounds. The complete training vocabulary could supply 38 of these boundaries in S59. The short lists typically lacked the local panels needed to take advantage of this support.
+
+## S71. Changing the candidate panels
+
+[New local connection patterns](../docs/port-profiles-results.md) helped cover the multiplicities of unfamiliar target panels. When the reward ignored partner names, the necessary profile test admitted 17 instead of seven designs under Plain and 18 instead of eight under Typed on the 42 unfamiliar graphs. Yet four complete proposals contained only four and three correct graphs respectively, down from six each. Rewarding new named neighborhoods under Plain made 14 targets possible by recombination, with no improvement in direct hits.
+
+## S72. Which constraints blocked recombination?
+
+We [kept the four predicted garments fixed](../docs/port-agreement-results.md) and varied reciprocal checks when recombining them. On the 42 unfamiliar graphs the Typed Named list contained a correct graph on three inputs. Combining its panels while requiring agreement on sewing operations admitted nine. Deferring operations admitted 16. Removing ordinal and flip agreement added none. Across 500 images the corresponding counts were 357, 399, 428 and 428. These are reference-assisted opportunities.
