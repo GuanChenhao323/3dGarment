@@ -1,0 +1,4 @@
+subset,n,joint32,star32,new32,lost32,distinct32,returned32,lost_boundary,recovered,cap32
+all,500,438,429,3,12,10815,15999,35,35,1
+unseen,111,70,66,2,6,2679,3552,3,3,0
+novel,42,17,17,1,1,1030,1344,0,0,0
