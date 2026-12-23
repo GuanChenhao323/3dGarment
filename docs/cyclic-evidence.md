@@ -1,0 +1,19 @@
+# S81. Does the scoring image choose the right boundary?
+
+[Balanced](boundary-beam-results.md) supported 319 exact boundaries but predicted 187 first. Filling empty places in [S80](beam-bundle-results.md) changed none of the first-output successes. This development study separates information in the score from information in the candidate set. Use the same 10,000 training charts and the 500 development images, never E1.
+
+## Intervention
+
+The S79 score combines three times slot presence minus three with curve sequence, indexed contact sequence and the best typed variant. These terms reward different details even when multiple variants give the same cyclic contour. Cycle predicts one indicator per slot and cyclic contact sequence, pooling training examples across command labels, curve types and rotations of the start. A contact retains partner, ordinal sign and flip. Every free position is retained. The absent state is a separate outcome. With the original linear kernel weights, its score is one minus predicted presence. Subtract the absent score from every occupied choice. This makes the sum estimate the number of correct slot states up to an image-dependent constant. The scores are signed regression estimates, not probabilities. Named slots, ordinal indices and anonymous evaluation remain distinct.
+
+On the same retained Balanced options, compare Old, OldShift, Cycle and CycleShift. Shift only the objective image by 250 modulo 500, preserving the anchor, the allowed states and the true-image command readout. The controls test additional visual evidence conditional on correct-image proposals. Cycle is the primary change. Rebuild uses Cycle at both allocation and selection, preserving the first S71 proposal, actual per-image budget, four distinct cyclic states per slot and all other search settings. It is a separate generation experiment. Break ties by existing index. Use the same final search limit of 20,000 nodes for up to four outputs. Verify Old against S79 before grading.
+
+## How to interpret a loss
+
+Use one pre-existing S79 reference witness per reachable target, never as a prediction. For every Old miss with such a witness compare that fixed assignment to the actual Old winner under both images. Record whether the correct image increases the witness margin and whether changing the score to Cycle reverses the pair. Decompose the Old deficit into slots used on both sides and slots present on one side only. Record the number of differing slots where the witness wins, ties or loses. The witness need not maximize any score. Its comparison cannot establish an upper bound. Use the separate reference-independent predictions for performance.
+
+## Before grading
+
+Seal a 16-case pilot and replay it inside 500. Store the local score vectors for all retained states and the chosen layouts with instructions. Additionally retain four and sixteen alternatives per slot without the total budget, using Old dual scores and the same anchor, and a shifted four-state list. These larger lists are only for a later support audit. The complete vocabulary remains on the server.
+
+Verify S79 support, first through fourth outputs, operation scores and grouping. Include all search caps and failures. Use the S79 metrics and design-group paired intervals for all 500, 111 unfamiliar contours and 42 unfamiliar graphs. Consider changing the selection rule only if Cycle adds at least five first exact boundaries and five first numerical programs over Old, preserves unfamiliar first exact hits and beats CycleShift on all first exact boundaries. Consider changing allocation only if Rebuild also supports ten or more unfamiliar contours and preserves overall first exact and numerical counts relative to Old. If the image helps on fixed pools but the intervention fails, distinguish local score ranking from overall budget loss before fitting another model.
