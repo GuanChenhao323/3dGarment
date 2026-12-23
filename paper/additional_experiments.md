@@ -576,4 +576,14 @@ Among the 42 unfamiliar panel graphs, Typed [returned a familiar graph](../docs/
 
 The same connections may use different panel names. We [ranked distinct named graphs](../docs/port-certificates-results.md) and then checked for repeated graphs after renaming. Among 500 Typed lists with four proposals apiece, 301 contained a repeat. Following the ranking until four different multigraphs were present added 324 graph choices across inputs. It also discarded 167 different cyclic boundary layouts on the existing graphs. These are counts of generated alternatives. They do not measure target recovery.
 
+The [original four candidates](../reports/port_menu_scores.csv) contained a correct graph on just six of the 42 unfamiliar graphs in each arm. Removing isomorphic proposals added no correct graph on that subset. All 4,000 scores matched across two solvers at eight decimals. Ordered lists of named plans could differ at tied scores. We preserved each original list for its registered comparison.
+
+## S65. When should a projection be kept?
+
+Returning the raw drawing unless every requested relation passed the solver tolerance retained all 68 Late joint successes. It reduced T2 passes from 112 to 111 and increased mean stitch F1 from .79834 to .80961. The [execution study](../docs/port-acceptance-results.md) compares this with partial repairs, equalization and attaching the same commands to unchanged geometry. Independent verification rose by 18 over similarly filtered equality, with a grouped interval that includes zero.
+
+## S66. What caused the remaining loss in stitch F1?
+
+Of the 13 cases in which Late Complete changed F1, 12 showed no F1 change when the original panel assignment was held fixed. In the [ordered decomposition](../reports/port_drift_components.csv), whole-panel reassignment contributed −.002563 of the −.002643 mean difference. A prediction-only veto based on similar panel shapes cost four joint successes. We did not adopt it.
+
 [Main article](manuscript.md) · [Full reproduction guide](reproduction.md) · [Structural diagnostics](structural_diagnostics.md)

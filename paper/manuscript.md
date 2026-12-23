@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 21 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 23 December 2026 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -195,6 +195,10 @@ All fourteen trials reached frame 239. In four designs every vertex of both garm
 The [additional experiments](additional_experiments.md) examine the numerical controls, alternative planners and the onset of cloth intersections. They separate estimates from autonomous generation, tests with a supplied structure and searches in which the evaluator can choose an answer using the reference.
 
 ## 6. Interpretation and confirmatory test
+
+**When should a predictor choose the relation?** In a [separate development study](additional_experiments.md#s60-does-joint-selection-explain-the-gain), we selected compatible local panel boundaries by maximizing image scores under shared stitch indices. Choosing the roles jointly gave 68 verified programs on 500 designs. Reading the same image after fixing the untyped panel layout also gave 68. Each method gained one and lost one. Joint selection reduced mean panel IoU by .00858 relative to the late reader. Restricting the late reader to a training mode reduced its count to 50.
+
+**Which movements help?** We then [kept a projection](additional_experiments.md#s65-when-should-a-projection-be-kept) only when every predicted request passed its own tolerance. Otherwise we returned the original drawing and kept the requested list. Attaching the late reader's instructions to this policy's equality outputs gave 49 joint successes. Executing those instructions gave 68. Of the 19 gains, 15 repaired a failing input and four avoided damaging a passing one. Independent verification alone rose from 58 to 76, with a paired interval of [-0.23, 8.93] percentage points. Relative to the original drawing, mean stitch F1 still fell by .00264, exceeding our .002 margin. In all 13 designs with a change in F1, at least one panel was matched to a different reference panel or changed its matched status. No stitch endpoint was relabeled during projection.
 
 **Correct roles can conceal wrong amounts.** On the Coupled graph, an [image-conditioned operation classifier](additional_experiments.md#s49-restoring-the-addresses-and-amounts) increased complete cyclic role matches from 188 to 201. Full numerical agreement fell from 113 to 109. Of 26 newly correct role lists, two passed the numerical test and none passed jointly. Of 13 lost role lists, three had passed jointly. The classifier retained the previous amounts at unchanged addresses. Under independent geometric assignment, replacing incorrect retained gather ratios with reference values in cases where these were the only instruction errors recovered ten joint successes. This last intervention measures the effect of supplying hidden information.
 

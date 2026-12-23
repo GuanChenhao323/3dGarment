@@ -116,3 +116,76 @@ def test_paired_graphic_uses_published_rows():
     change = a["all", "typed", "late", "full"]
     assert change["rise"] == change["fall"] == 2
     assert change["lo_ppm"] < 0 < change["hi_ppm"]
+
+
+def test_s58_to_s60_controls():
+    keys = ("support", "method")
+    early = table("port_drawings", keys)
+    late = table("late_port_drawings", keys)
+    for (tag, m), r in late.items():
+        if m != "late":
+            assert r == early[tag, m]
+        else:
+            for k, v in r.items():
+                if k.startswith(("raw_", "equal_")) and not k.endswith("attached"):
+                    assert v == early[tag, "plain"][k]
+        assert not r["rejected"]
+        assert r["program_joint"] <= r["program_verified"] <= r["program_t2"]
+    assert (
+        early["all", "typed"]["program_joint"]
+        == late["all", "late"]["program_joint"]
+        == 68
+    )
+    assert early["all", "plain"]["program_joint"] == 50
+    assert all(
+        early["novel", m]["program_joint"] == 0
+        for m in ("plain", "structure", "typed", "readout")
+    )
+
+
+def test_independent_graph_replay_and_diversity():
+    solved = table("port_certificates_all", ("method",))
+    choices = table("port_menu_scores", ("support", "method"))
+    hits = table("port_class_hits", ("support", "method", "metric"))
+    for (m,), r in solved.items():
+        assert r["n"] == r["certified"] == r["prior_complete"] == r["exact8"] == 500
+        assert r["max_gap_1e8"] == 0
+        assert (
+            choices["novel", m]["graph_4"] == hits["novel", m, "graph"]["distinct"] == 6
+        )
+        for tag in ("all", "novel", "unseen"):
+            z = choices[tag, m]
+            assert z["graph_1"] + z["graph_rise"] - z["graph_fall"] == z["graph_chosen"]
+            assert z["graph_1"] <= z["graph_2"] <= z["graph_4"]
+            assert z["candidates"] == 4 * z["n"]
+            for metric in ("positions", "graph", "full", "common"):
+                row = hits[tag, m, metric]
+                assert row["distinct"] - row["named"] == row["rise"] - row["fall"]
+
+
+def test_acceptance_and_rematching():
+    early = table("late_port_drawings", ("support", "method"))
+    scores = table("port_acceptance", ("support", "method", "policy"))
+    drift = table("port_drift", ("support", "policy"))
+    components = table("port_drift_components", ("support", "arm", "sign"))
+    for tag, n in (("all", 500), ("unseen", 111), ("novel", 42)):
+        for name in ("raw", "always_program", "complete_program", "complete_equal"):
+            v = drift[tag, name]
+            assert scores[tag, "late", name] == v and v["n"] == n
+            if name == "always_program":
+                for k in ("t2", "iou_ppm", "f1_ppm", "joint", "verified"):
+                    assert v[k] == early[tag, "late"]["program_" + k]
+        for arm in ("program", "equal"):
+            v = [components[tag, arm, s] for s in ("1", "-1")]
+            assert all(r["edge"] + r["panel"] == r["net"] for r in v)
+            assert (
+                sum(r["net"] for r in v)
+                == drift[tag, "complete_" + arm]["f1_ppm"] - drift[tag, "raw"]["f1_ppm"]
+            )
+    a = [components["all", "program", s] for s in ("1", "-1")]
+    assert sum(r["panel_swap"] for r in a) == sum(r["changed"] for r in a) == 13
+    assert sum(r["edge_changed"] for r in a) == 1
+    assert drift["all", "guard_program"]["joint"] == 64
+    assert not any(
+        r["passed"] for r in table("port_acceptance_gate", ("policy",)).values()
+    )
