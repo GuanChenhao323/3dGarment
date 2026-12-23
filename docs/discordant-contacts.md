@@ -1,0 +1,5 @@
+# S101 follow-up. Which operands are missing?
+
+After observing 17 incomplete losing drawings in [S101](verification-paths.md), use the original frozen [capacity classification](../scripts/grade_generated_geometry.py) on every development case. Start with eight cases and then process 500. Preserve the first applicable reason in its original order. Compare each generator's incomplete outputs, its subset with the other generator complete and the further subset where the other endpoint verified (G or E). These subsets overlap. Count unmatched reference and generated seams and designs missing exactly one target match. Keep rejections. The analysis is descriptive.
+
+A panel or edge shortage rules out a complete transfer within the available slots. A failure of the geometric assignment need not. If at least nine of the 17 have structural shortages, prioritize variable panel and boundary size. If at least nine reach the last three stages, prioritize count, occupancy or partner choice on retained panels. Otherwise report the mixture and assess assignment ambiguity before attributing the failure to a generator.
