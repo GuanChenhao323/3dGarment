@@ -651,3 +651,7 @@ Holding local options fixed, [shifting only the scoring image](../docs/cyclic-ev
 ## S82. Which limit excludes correct local boundaries?
 
 A [reference-assisted search](../docs/slot-ceiling-results.md) on the 42 unfamiliar graphs recovered eight exact contours under the original budget. Removing the total budget while keeping four states per panel slot raised this to ten. Allowing sixteen per slot recovered 27 and the complete training-local alphabet recovered 38. All witnesses passed independent cyclic comparison. These are upper bounds on boundary availability. They give no credit for predicting the correct assembly or the commands it needs.
+
+## S83. Partial credit for neighboring contacts
+
+At the same panel budget we [scored adjacent pairs of cyclic contacts](../docs/ring-credit-results.md), preserving multiplicity, free edges and the closing transition. This increased the number of available target boundaries from 319 to 345 of 500. First-choice exact contours rose from 187 to 189, with 22 gains and 20 losses. The change in complete numerical programs was one net gain, with five gains and four losses. Among 42 unfamiliar graphs, 13 targets were available, two were selected and none recovered all numerical instructions. Using adjacent contacts without operation labels made 15 of these boundaries available. The experiment supports a distinction between supplying a correct local option and learning to select it.

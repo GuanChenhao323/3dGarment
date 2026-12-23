@@ -1,0 +1,16 @@
+subset,method,n,supported,unknown,gain,loss,lo_ppm,hi_ppm
+all,old,500,335,0,0,0,0,0
+all,single,500,364,0,40,11,30181,89131
+all,plain,500,378,0,52,9,54688,121954
+all,pair,500,378,0,50,7,55877,120691
+all,before,500,299,0,9,45,-103522,-44316
+unseen,old,111,29,0,0,0,0,0
+unseen,single,111,43,0,18,4,45045,207207
+unseen,plain,111,50,0,24,3,108108,279279
+unseen,pair,111,48,0,22,3,90090,252252
+unseen,before,111,19,0,3,13,-162162,-27027
+novel,old,42,10,0,0,0,0,0
+novel,single,42,17,0,8,1,47619,309524
+novel,plain,42,20,0,10,0,119048,380952
+novel,pair,42,18,0,8,0,71429,309524
+novel,before,42,8,0,1,3,-142857,47619
