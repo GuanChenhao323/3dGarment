@@ -631,3 +631,7 @@ We fitted the proposal generator to the first 8,000 training images and [generat
 ## S77. Learning to select panel contacts
 
 We [trained a pairwise selector](../docs/contact-preference-results.md) on 1,650 lists containing both a correct graph and an error. Only 48 lists offered a chance to correct the incumbent on a graph unseen during proposal fitting. On 500 development images, the selector corrected 54 incumbent errors and introduced 43. Its 328 graph hits exceeded the 311 obtained without local image comparisons. Relative to the incumbent's 317 hits, the 95% group bootstrap interval for the difference spanned −1.81 to +6.11 percentage points. All net gains came from familiar graphs. Unfamiliar graph hits dropped from four to three of 42, and exact contours fell from 185 to 184 overall. This missed our preset criteria for generating coordinates.
+
+## S78. How much can an ideal selector recover?
+
+Among the 42 unfamiliar graphs, [26 lists lacked the graph and nine others lacked its cyclic boundary](../docs/shadow-contour-support-results.md). All seven remaining exact contours survived graph merging. Local selected two. Even a reference-informed selector could add only five exact contours to these predictions. Across all 500 images, merging removed just one of 239 available contours. Of 54 graph corrections only 25 restored an exact boundary, while 26 of 43 graph regressions lost one. These measurements concern the candidates that survived the earlier named assembly search.

@@ -1,0 +1,4 @@
+support,n,no_graph,wrong_boundary,discarded,choice,hit,exact_available,retained,gain_graph,gain_exact,loss_graph,loss_exact
+all,500,72,189,1,54,184,239,238,54,25,43,26
+unseen,111,46,49,0,12,4,16,16,15,4,9,3
+novel,42,26,9,0,5,2,7,7,2,2,3,1
