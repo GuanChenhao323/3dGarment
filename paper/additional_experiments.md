@@ -679,3 +679,7 @@ The [image reader](../docs/deleted-gathers-results.md) fit log ratios on trainin
 ## S89. Is the correct ratio among the predicted values?
 
 We [allowed reference-assisted selection](../docs/gather-mixtures-results.md) among the six aligned readers in S88. A single reader selected per design could recover 81 complete lists on Old/Old. Choosing independently for each gather reached 84 and interpolating per gather reached 98. With no restriction on ratios, 130 would be possible. The 32 remaining designs required at least one ratio outside the six predictions' range under every feasible assignment. Pair/Pair yielded 82, 86, 97 and 127 respectively. No selector or interpolation could recover any of the 42 unfamiliar graphs. These bounds concern this fixed set of outputs before geometric execution.
+
+## S90. Learning a different image region for each panel
+
+Using the full local vocabulary, we [learned a mixture of three spatial regressions](../docs/regional-panels-results.md) for each panel slot. Holding out graph families in calibration yielded 333 correct first multigraphs, compared with 328 for a global regression and 333 for random folds. Grouped calibration and the global regression recovered the same two of 42 unfamiliar graphs. Even a reference choice among the first four cyclic predictions from all four aligned methods could recover only three. The four positions in a list can differ in boundary detail while retaining the same connectivity.
