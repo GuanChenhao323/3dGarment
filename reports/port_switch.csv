@@ -1,0 +1,5 @@
+arm,sign,n,changed,replaced,set_change,target_duplicate,raw_tie,post_tie,small,raw_excess_um,post_excess_um,raw_per_um,post_per_um,net,edge_first,panel_last,panel_first,edge_last,min_post_um,max_post_um
+program,-1,500,8,24,2,2,4,3,7,7453,3993,3421,1934,-2100833,-40000,-2060833,-2100833,0,0,1067
+program,1,500,5,14,0,1,3,1,5,1346,5131,450,1291,779398,0,779398,779398,0,0,637
+equal,-1,500,3,10,1,2,2,2,3,440,1373,220,687,-913333,-40000,-873333,-913333,0,0,687
+equal,1,500,3,10,0,0,1,0,3,1346,5620,450,1536,531046,0,531046,531046,0,8,891
