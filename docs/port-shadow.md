@@ -1,0 +1,13 @@
+# S76. Generate wrong alternatives for the same training image
+
+The S74 histogram readout could not rank unfamiliar assemblies even when S72 showed them to be reachable. To learn the difference between two competing assemblies for the same image, first collect realistic lists from a disjoint predictor. Earlier [edit choice](learning-edit-choice.md) used a different candidate family and global list summaries. Here the disagreements are local contacts in the S73 deferred search.
+
+## Independence
+
+Only the canonical 10,000 training images are used. Fit the image standardization, ridge predictor, Typed panel vocabulary, stitch tables and role reader on positions 1–8,000. Generate a list for each position 8,001–10,000. Never include a query in the fitting block. Do not use any query's target panels, contacts, stitch types, source design identifier as a feature, or target counts. The input files contain the same frozen image features as S57. Read and verify only training batches, and standardize the concatenated queries with statistics of the first 8,000. No raw shared data, development images, development targets or reserved images enter this stage.
+
+## Generation
+
+Run the S71 Typed Named search. Obtain a first proposal and up to three additional proposals, adding one unit per previously unseen named neighborhood at an occupied slot. Keep the same integer score, stopping rules and cap. For all these proposals collect separate panel options. Use S73 deferred assembly, preserving reciprocal partner, ordinal and flip, followed by the local image-conditioned command readout. Retain the best panel layout per named multigraph under the original score. Record the S73 winner, scores, graph histogram readouts and search limits. The first and all subsequent choices are computed before accessing targets. Empty proposed lists or short lists count in the denominator. Cases with no alternatives cannot contribute a ranking pair. Keep 1-based ranks in the list archive and the corresponding positions in the training manifest.
+
+Use a small synthetic unit test for isolation and a 16-query pilot. Replay the pilot inside the full 2,000 and require equality. Test the batched implementation against the S71 search on pilot lists. Seal the complete output before producing labels. Use a single low-priority CPU worker. The eventual learned selector must operate on the original 500 S74 lists with no test-time change to their proposals. Comparing against the unchanged S73 winner and a control without image differences is mandatory. Account for the additional fitting cost. No result on these training images counts toward development or E1.
