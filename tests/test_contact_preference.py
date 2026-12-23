@@ -45,3 +45,14 @@ def test_representative_collapse_prefers_previous():
     row = {"old": 2, "items": [entry("ab"), entry("abc"), entry("dc")]}
     ids, _ = s.representatives(row)
     assert ids == [2, 1]
+
+
+def test_layout_to_competition():
+    plan = {
+        "slots": {"a": ["line"], "b": ["line"]},
+        "stitches": [[["a", 0], ["b", 0], 1]],
+        "operations": [["gather", 0, 1.2]],
+    }
+    e = s.from_plan(plan)
+    assert e["total", 0] == (2, 1)
+    assert e["roles", ("a", "b")] == (3,)

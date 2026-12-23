@@ -54,7 +54,7 @@ def events(d):
 
 
 def from_plan(plan):
-    panels, _ = model.extract(shadow.reader.drawing.skeleton(plan))
+    panels, _ = model.extract(shadow.src.reader.drawing.skeleton(plan))
     return events(panels)
 
 
