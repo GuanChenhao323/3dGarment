@@ -41,3 +41,12 @@ def test_self_seam_and_free_edge():
 def test_unknown_is_not_impossibility():
     assert g.combine([0, 0, -1]) == -1 and g.combine([0, -1, 1]) == 1
     assert g.categories(dict.fromkeys(t.LEVEL, -1)) == "unresolved"
+
+
+def test_relaxations_are_supersets():
+    z = dict.fromkeys(t.LEVEL, 1)
+    z.update(fixed=0, direction=0, values=0)
+    t.check(z)
+    assert g.categories(z) == "role_only"
+    with pytest.raises(ValueError):
+        t.check({**z, "both": 0})

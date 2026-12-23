@@ -21,11 +21,10 @@ LEVEL = {
     "both": 4,
 }
 CHAINS = (
-    ("shape", "kind", "direction", "fixed"),
-    ("direction", "values", "both"),
-    ("fixed", "values"),
-    ("direction", "roles", "medians", "both"),
-    ("fixed", "medians"),
+    ("shape", "kind", "direction", "values", "fixed"),
+    ("shape", "roles", "direction"),
+    ("roles", "both", "values", "fixed"),
+    ("roles", "both", "medians", "fixed"),
 )
 
 
