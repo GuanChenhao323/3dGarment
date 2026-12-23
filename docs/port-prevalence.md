@@ -1,0 +1,11 @@
+# S75. Does training prevalence explain the preference for other graphs?
+
+[S74](port-neighborhood-results.md) chose none of the 16 reachable unfamiliar graphs. Reuse every output candidate and score. Do not fit a new image predictor or introduce new local options. For the same anonymous two-level graph kernel compute each candidate's average similarity to all 10,000 training graphs with equal weight. This prevalence score measures feature overlap with the training distribution. It is not a graph probability. Use the exact same nine-decimal score units and tie policy as S74.
+
+Before accessing references select one assembly with (a) prevalence alone, (b) Neighborhood minus prevalence and (c) Shift minus prevalence. Keep S74 Neighborhood for comparison. The residual represents the part of a score above or below mean training similarity. Shift changes the readout image only. Check the fixed lists, frozen S73 index and S74 choices. Test the dot product against brute force on a toy graph multiset. Seal 16 inputs then 500.
+
+Score against the same independent multigraph and cyclic contour keys. Among S73 misses that can be assembled, count how often the target beats the S73 choice by prevalence and by the residual. Among the 16 reachable unfamiliar graphs also compare the target against the S74 winner. Count when subtracting prevalence reverses that ordering and when that reversal yields an actual correct choice.
+
+As a separate optimistic bound for each target, test whether any subtraction strength in [0,1] can make its score at least as high as every competitor. Solve the one-dimensional inequalities exactly in integer score units. Include ties and allow a different strength for each design. Never use this information in selection. This bounds all shared scalar corrections of this particular score.
+
+Advance the residual only if it beats Shift minus prevalence, gains at least two unfamiliar graphs over S73 and preserves S73 total graph and contour hits. If even the per-design bound cannot reach six of the 42, stop exploring scalar prevalence corrections. Otherwise, if residual fails, distinguish an unattainable target from targets requiring different corrections. No tuning the coefficient on this split.
