@@ -729,3 +729,7 @@ We [split the five directed operations into three decisions](../docs/role-tree-r
 ## S100. Predicting errors in gather amount from image detail
 
 In a [training-only comparison](../docs/detail-errors-results.md) with known gather addresses and directions, the multiscale correction increased individual 3 mm hits from 1,591 to 1,665 of 9,197. Among 1,001 designs with every gather covered, full recovery declined from 24 to 21. We did not advance this correction to generation.
+
+## S101. Why 76 verified designs differ from another 76
+
+Of the 30 [discordant verifications](../docs/verification-paths-results.md), 17 lacked a complete match on the losing drawing. Twelve of those 17 had the correct signed cyclic order of sewn edges. One of the twelve admitted a complete correspondence without extra geometric assignment cost. All official scores retain the original geometric assignment.
