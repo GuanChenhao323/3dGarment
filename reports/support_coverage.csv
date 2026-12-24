@@ -1,0 +1,5 @@
+group,n,links,graph_changed,symmetric,identical,eligible_links,one,three,any_one,all_one,any_three,all_three,witness,swap,tie
+eligible,177,171,58,0,57,114,76,105,47,24,48,32,56,58,0
+miss,59,171,58,0,57,114,76,105,47,24,48,32,56,58,0
+positive,58,169,58,0,57,112,75,103,46,24,47,31,56,56,0
+complete,118,0,0,0,0,0,0,0,0,0,0,0,0,0,0
