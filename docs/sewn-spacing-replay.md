@@ -36,3 +36,11 @@ taskset -c 27 "${cpu[@]}" -m experiments.structure.grade_sewn_spacing "$star" "$
 The three new scripts use the original Free training order, image plans and paired validation set. Pilot training replays the control weights, checks 3,971 stitches per epoch and locks the target loss configuration before full training. Full training verifies 301,662 stitches per epoch. The raw training loss log stores the four parent terms followed by the Chord and Spacing penalties. The generated predictions are sealed independently of their reference scores. Use `--published` on the last two commands to verify existing archives after exporting the approved aggregate tables. Do not launch duplicate training while a fit is active.
 
 The fixed-map analysis compares the same sewn endpoints in each arm. If a drawing fails, we record an obstruction and sort its RMS after all finite values for the median. The ordinary geometric assignment remains independent of this diagnostic. Paired binary contrasts use the mean of within-image differences. RMS contrasts use a difference of medians and the same resampled image indices in both arms. Use `python -B -m paper.plot_seam_spacing` to regenerate the example and observed obstruction counts from the public S204 table.
+
+## Control checks
+
+Run `python -B -m pytest -p no:cacheprovider -q tests/test_seam_spacing_reports.py` to check consistency of the S201–S204 aggregate tables without server data. To check the generation and grading interfaces with the same archived Free head in both slots, use the variable definitions above and run the following separately. It keeps all control draws in memory. It does not evaluate a new head.
+
+```bash
+taskset -c 27 "${cpu[@]}" -m experiments.structure.replay_spacing_control "$ft" "$data" "$serial" "$plain" "$relations" "$receiver/full" "$vectors/full" "$vectors/signed_a9dc136e/full" "$star" "$paired" "$refs"
+```
