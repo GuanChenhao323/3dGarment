@@ -1,0 +1,10 @@
+arm,stage,n,missing,seams,over,excess_um,pass,single_block,joint_block,witness
+free,neutral,500,0,13992,10076,147010874,0,283,59,158
+free,linked,500,0,13992,337,11187280,415,22,2,476
+free,projected,500,0,13992,120,7532216,475,0,0,0
+independent,neutral,500,0,13992,9886,130691108,0,265,50,185
+independent,linked,500,0,13992,324,10956989,422,22,1,477
+independent,projected,500,0,13992,120,7470254,476,0,0,0
+shared,neutral,500,0,13992,9632,128445515,0,264,54,182
+shared,linked,500,0,13992,304,10994804,422,21,1,478
+shared,projected,500,0,13992,119,7701305,478,0,0,0

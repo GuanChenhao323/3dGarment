@@ -1,0 +1,10 @@
+stage,metric,a,b,gain,loss,diff_ppm,lo,hi
+neutral,witness,shared,independent,17,20,-6000,-30000,18000
+neutral,witness,shared,free,34,10,48000,22000,74000
+neutral,witness,independent,free,36,9,54000,28000,80050
+linked,witness,shared,independent,1,0,2000,0,6000
+linked,witness,shared,free,2,0,4000,0,10000
+linked,witness,independent,free,2,1,2000,-4000,10000
+projected,pass,shared,independent,2,0,4000,0,10000
+projected,pass,shared,free,3,0,6000,0,14000
+projected,pass,independent,free,2,1,2000,-4000,10000
