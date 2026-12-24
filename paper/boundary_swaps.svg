@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="588" viewBox="0 0 1500 588" role="img" aria-labelledby="title desc">
+<title id="title">Where does an exact discrete contour lose its geometric match?</title>
+<desc id="desc">Each bar shows the signed match count after a reference substitution. The filled part also passes the cut and length checks. On the right the plan received the true degree histogram.</desc>
+<rect width="1500" height="588" fill="white"/>
+<text x="17" y="38" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#143346">Boundary change</text>
+<text x="328" y="38" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#143346">Image-only plan   /   59 misses</text>
+<text x="920" y="38" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#143346">Supplied degrees   /   9 new graphs</text>
+<rect x="16" y="61" width="1460.00" height="1" rx="2" fill="#D3DEE1"/>
+<text x="17" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#143346">Generated</text>
+<rect x="328" y="79" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<text x="792" y="97" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">0</text>
+<text x="816" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="97" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="920" y="79" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<text x="1384" y="97" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">0</text>
+<text x="1408" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="97" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="16" y="110" width="1460.00" height="1" rx="2" fill="#D3DEE1"/>
+<text x="17" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#143346">Panel scale</text>
+<rect x="328" y="128" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="128" width="96.81" height="20" rx="2" fill="#8BCBC4"/>
+<text x="792" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">14</text>
+<text x="816" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="920" y="128" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="920" y="128" width="45.33" height="20" rx="2" fill="#8BCBC4"/>
+<text x="1384" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">1</text>
+<text x="1408" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<text x="17" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#143346">Panel rotation</text>
+<rect x="328" y="177" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="177" width="20.75" height="20" rx="2" fill="#8BCBC4"/>
+<text x="792" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">3</text>
+<text x="816" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="920" y="177" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<text x="1384" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">0</text>
+<text x="1408" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<text x="17" y="243" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#143346">Scale + rotation</text>
+<rect x="328" y="226" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="226" width="110.64" height="20" rx="2" fill="#8BCBC4"/>
+<text x="792" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">16</text>
+<text x="816" y="243" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="920" y="226" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="920" y="226" width="45.33" height="20" rx="2" fill="#8BCBC4"/>
+<text x="1384" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">1</text>
+<text x="1408" y="243" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="16" y="257" width="1460.00" height="1" rx="2" fill="#D3DEE1"/>
+<text x="17" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#143346">Chord lengths</text>
+<rect x="328" y="275" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="275" width="138.31" height="20" rx="2" fill="#8BCBC4"/>
+<text x="792" y="293" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">20</text>
+<text x="816" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="293" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="920" y="275" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="920" y="275" width="45.33" height="20" rx="2" fill="#8BCBC4"/>
+<text x="1384" y="293" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">1</text>
+<text x="1408" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="293" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<text x="17" y="341" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#143346">Chord directions</text>
+<rect x="328" y="324" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="324" width="55.32" height="20" rx="2" fill="#8BCBC4"/>
+<text x="792" y="342" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">8</text>
+<text x="816" y="341" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="342" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="920" y="324" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<text x="1384" y="342" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">0</text>
+<text x="1408" y="341" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="342" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<text x="17" y="390" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#143346">Curve shapes</text>
+<rect x="328" y="373" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="373" width="27.66" height="20" rx="2" fill="#8BCBC4"/>
+<text x="792" y="391" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">4</text>
+<text x="816" y="390" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="391" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="920" y="373" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<text x="1384" y="391" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">0</text>
+<text x="1408" y="390" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="391" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<rect x="16" y="404" width="1460.00" height="1" rx="2" fill="#D3DEE1"/>
+<text x="17" y="439" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#143346">Vertices</text>
+<rect x="328" y="422" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="422" width="325.02" height="20" rx="2" fill="#8BCBC4"/>
+<rect x="328" y="422" width="48.41" height="20" rx="2" fill="#007471"/>
+<text x="792" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">47</text>
+<text x="816" y="439" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">7</text>
+<rect x="920" y="422" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="920" y="422" width="226.67" height="20" rx="2" fill="#8BCBC4"/>
+<text x="1384" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">5</text>
+<text x="1408" y="439" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">0</text>
+<text x="17" y="488" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#143346">Vertices + curves</text>
+<rect x="328" y="471" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="328" y="471" width="408.00" height="20" rx="2" fill="#8BCBC4"/>
+<rect x="328" y="471" width="179.80" height="20" rx="2" fill="#007471"/>
+<text x="792" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">59</text>
+<text x="816" y="488" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="865" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">26</text>
+<rect x="920" y="471" width="408.00" height="20" rx="2" fill="#EDF2F3"/>
+<rect x="920" y="471" width="408.00" height="20" rx="2" fill="#8BCBC4"/>
+<rect x="920" y="471" width="90.67" height="20" rx="2" fill="#007471"/>
+<text x="1384" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#143346">9</text>
+<text x="1408" y="488" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#506877">|</text>
+<text x="1457" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007471">2</text>
+<rect x="16" y="511" width="1460.00" height="1" rx="2" fill="#D3DEE1"/>
+<rect x="18" y="539" width="29.00" height="19" rx="2" fill="#8BCBC4"/>
+<text x="60" y="557" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#143346">Signed matches</text>
+<rect x="328" y="539" width="29.00" height="19" rx="2" fill="#007471"/>
+<text x="371" y="557" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#007471">Also pass cutting and all matched length checks</text>
+<text x="1475" y="557" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="end" fill="#506877">Counts before solving</text>
+</svg>
