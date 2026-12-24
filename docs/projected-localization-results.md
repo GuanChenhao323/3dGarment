@@ -31,3 +31,41 @@ The [stronger construction controls](closure-lookup-location-results.md) came cl
 ## Private receipts
 
 The blind projection receipts were `85f669df1b75d64abff1610a210f67ad07d1fe5dccaf63942d25c1528d9ac8c2` for eight and `ec37ec4ea6ed65798c75d069d37cb58c9b9ee64f01fafdbf38d2f1da2ccd3d55` for all 500. Of 2,500 solutions, 2,113 matched stored inputs and commands exactly. We computed 49 new Equal and 338 new Shift projections. The fixed-map receipts were `21c4428d73b903252bf91b5b5e82e8223cd3f73862eb436d6b9119bf5ab3b3bc` and `3cb5581c2b691a630a3dba3e162ba10bbf438abee6c82c1430d52cd7007c2314`. Per-image checks reproduced the four pre-projection grades. All file hashes were verified.
+
+## Independent matching after projection
+
+[Scores](../reports/projected_closure_scores.csv) · [Pairs](../reports/projected_closure_pairs.csv) · [Screen transfer](../reports/projected_closure_transfer.csv) · [Decision](../reports/projected_closure_gate.csv)
+
+| Arm, n = 500 | Complete | Signed verified | Signed Joint | T2 | Cut failures | IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Predicted |184|111|58|181|80|.7410|.7694|
+| Equal |186|92|39|229|93|.7277|.7681|
+| Shift |170|85|38|148|98|.7212|.7411|
+| Late |181|85|52|123|73|.7428|.7688|
+| Late Equal |181|64|35|101|76|.7407|.7688|
+
+Predicted met the [registered criterion](projected-localization.md) against Equal. It added 26 signed verifications and lost seven, a gain of 3.8 percentage points. The 95% interval was [1.6, 6.0] by image and [−0.75, 10.0] by signed order. For signed Joint the change was also 3.8 points with 20 gains and one loss. The intervals were [2.2, 5.6] and [0.46, 8.99]. Cut failures fell by 13. The point changes in IoU and stitch F1 were +0.0133 and +0.0013. The signed-order interval for the F1 change included zero. These differences compare entire construction policies with different displacement from a common draft. They do not isolate the effect of a final projection on identical coordinates.
+
+Of 60 Predicted passes on the fixed 20 mm screen, three lacked complete geometric correspondence and 15 failed command recovery. The remaining 42 also passed signed Joint. Another 16 passed signed Joint without passing the fixed screen, which additionally checks position. On 111 unfamiliar contours, both Predicted and Equal had three signed verifications and two signed Joint passes. Neither recovered any of the 42 novel graphs under either signed test.
+
+### Why did T2 fall?
+
+Predicted lost 81 T2 passes and gained 33 against Equal. The change was −9.6 percentage points with intervals [−13.8, −5.6] by image and [−16.80, −1.63] by signed order. This outcome was outside the gate and matters for the overall hypothesis. T2 permits incomplete reference coverage and assigns equality to unmatched generated stitches. Verified requires complete initial correspondence.
+
+We [partitioned the pairs after grading](../reports/projected_match_effects.csv) by whether each geometric matcher initially covered the full pattern. This split can depend on the construction policy. It locates the divergent outcomes without establishing their cause.
+
+| Complete match | Designs | T2 gains | T2 losses | Signed verification gains | Signed verification losses |
+|---|---:|---:|---:|---:|---:|
+| Both |178|26|8|26|7|
+| Predicted only |6|0|3|0|0|
+| Equal only |8|0|0|0|0|
+| Neither |308|7|70|0|0|
+
+The 63 net T2 losses with incomplete correspondence in both arms outweighed the 18 net gains with complete correspondence in both. A method that triggers different construction based on these reference matches would leak the answer. The next diagnostic should separate checker fallback from incorrect commands on matched joins before proposing a policy that uses only generated information. The 500 development images cannot resolve reserved E1.
+
+[Replay](projected-localization-replay.md) the independent grade (first eight `3302a554`, all `af528f4c`), then verify the post-hoc partition and the published arithmetic.
+
+```bash
+taskset -c 27 "${cpu[@]}" -m experiments.structure.projected_match_effects "$star" | diff -u reports/projected_match_effects.csv -
+python -B -m pytest -q -p no:cacheprovider tests/test_projected_closure_reports.py
+```

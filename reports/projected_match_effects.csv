@@ -1,0 +1,5 @@
+initial_match,n,t2_both,t2_gain,t2_loss,signed_verified_both,signed_verified_gain,signed_verified_loss,signed_joint_both,signed_joint_gain,signed_joint_loss
+both,178,92,26,8,85,26,7,38,20,1
+predicted,6,0,0,3,0,0,0,0,0,0
+equal,8,0,0,0,0,0,0,0,0,0
+neither,308,56,7,70,0,0,0,0,0,0

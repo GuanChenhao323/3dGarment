@@ -91,3 +91,30 @@ def test_paired_effects_and_gate():
         assert a[m] - b[m] != -1000
         ok &= a[m] >= b[m] - 1000
     assert read("projected_closure_gate") == [{"benefit": str(int(ok))}]
+
+
+def test_coverage_partition():
+    z = lookup("projected_closure_scores")
+    a, b = z["all", "predicted"], z["all", "equal"]
+    t = {
+        r["initial_match"]: {k: int(v) for k, v in r.items() if k != "initial_match"}
+        for r in read("projected_match_effects")
+    }
+    assert sum(r["n"] for r in t.values()) == 500
+    assert t["both"]["n"] + t["equal"]["n"] == b["complete"]
+    assert t["both"]["n"] + t["predicted"]["n"] == a["complete"]
+    for r in read("projected_closure_pairs"):
+        k = r["metric"]
+        if (
+            r["group"] != "all"
+            or r["arm"] != "predicted"
+            or r["control"] != "equal"
+            or k not in ("t2", "signed_joint", "signed_verified")
+        ):
+            continue
+        total, gain, loss = [
+            sum(s[k + "_" + name] for s in t.values())
+            for name in ("both", "gain", "loss")
+        ]
+        assert (gain, loss) == (int(r["gain"]), int(r["loss"]))
+        assert (total + gain, total + loss) == (a[k], b[k])
