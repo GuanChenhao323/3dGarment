@@ -2076,3 +2076,10 @@ python -B -m pytest -q -p no:cacheprovider tests/test_localized_closure_reports.
 python -B -m paper.plot_gather_separation
 python -B -m paper.plot_pair_magnitude
 ```
+
+Use the [S211 fit and drawing replay](../docs/learn-seam-size-replay.md) and the [S212 amount intervention](../docs/amount-stratum-results.md#decision-and-replay) for S136 and S137. Use the [S213 matched descriptor comparison](../docs/conditional-image-amount-replay.md) and [S214 candidate coverage test](../docs/conditional-amount-coverage-results.md) for S138 and S139. The estimator tests freeze each model's predictions before grading. The coverage bounds use reference programs to select values. Reproduce the public tables' arithmetic and the conditional error figure in the repository root.
+
+```bash
+python -B -m pytest -q -p no:cacheprovider tests/test_seam_size_reports.py tests/test_conditional_amount_reports.py
+python -B -m paper.plot_conditional_amount
+```

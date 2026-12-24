@@ -939,3 +939,15 @@ The shared estimate reduced mean norm error on 169 of 301 compatible images. All
 ## S137. How much of the direction effect requires only a better amount?
 
 Among the 296 images in S135, 70 had the correct sites and donor sides for every gather. [Replacing only their ratios](../docs/amount-stratum-results.md), with the original norm at each seam, raised combined passes from one to 14. Twelve of the 13 additional draws already met the location criterion. The gain was 4.39 percentage points (95% interval by signed order 1.12 to 7.78). Supplying directions on the remaining matched designs raised the count to 24. These results identify a possible benefit of precise numerical instructions on familiar structures. They rely on knowing both where to intervene and the correct multiplier.
+
+## S138. What can the image add to a local geometry estimate?
+
+![Paired request error and changes of hit status](conditional_amount.svg)
+
+We [matched each predicted gather](../docs/conditional-image-amount-results.md) to at most 64 training designs with the same local structure and donor orientation, using distance in predicted geometry. A local ridge regression estimated the log ratio. A second regression used the image features left unexplained by the first fit to predict the remaining log-ratio error. On the 70 designs in S137, mean error was 30.41 mm for Geometry and 28.89 mm after adding brightness, contrast and gradient features. Rotating the residual features among the training neighbors gave 30.42 mm. The signed-order intervals favored the aligned features against both controls. They did not establish improvement against Original (28.56 mm).
+
+The two image representations have the same width. The first run used projected vision tokens. We [identified the mismatch](../docs/conditional-image-source.md) before inspecting scores, retained it as a supplementary comparison and replayed the registered features. Projected gave 27.75 mm. Neither image regression recovered an entire gather program on the 296 separated images. Original recovered two.
+
+## S139. Are the required numbers already available?
+
+In a [reference-assisted test](../docs/conditional-amount-coverage-results.md), a selector could choose Original, Fixed, Lookup, Geometry or either image regression independently per gather. It could recover four complete gather programs on the 296 designs. Choosing any value inside the interval of estimates raised this bound to 33. Of the 13 designs that gained under amount correction in S137, the two bounds covered one and ten. Removing both visual regressions left the counts unchanged. Even with both, 113 of 374 gathers on the 70 correct-direction designs required a higher value than the interval could provide. No additional access to the reference was available during autonomous prediction.

@@ -1,0 +1,9 @@
+group,bank,n,directed,requests,original,fixed,lookup,geometry,cells,projected,source,exact,interval,missed,below,above
+all,base,500,212,426,144,142,144,142,0,0,145,146,175,252,0,118
+all,full,500,212,426,144,142,144,142,142,142,145,146,175,237,0,113
+separated,base,296,70,374,2,0,2,0,0,0,3,4,33,252,0,118
+separated,full,296,70,374,2,0,2,0,0,0,3,4,33,237,0,113
+directed,base,70,70,374,2,0,2,0,0,0,3,4,33,252,0,118
+directed,full,70,70,374,2,0,2,0,0,0,3,4,33,237,0,113
+gain,base,13,13,54,0,0,1,0,0,0,1,1,10,40,0,6
+gain,full,13,13,54,0,0,1,0,0,0,1,1,10,34,0,4

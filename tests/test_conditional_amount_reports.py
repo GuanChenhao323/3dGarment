@@ -3,6 +3,8 @@
 import csv
 from pathlib import Path
 
+import pytest
+
 
 def rows(name):
     path = Path(__file__).resolve().parents[1] / "reports" / (name + ".csv")
@@ -10,8 +12,8 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
-def counts():
-    table = rows("conditional_amount_counts")
+def counts(stem="conditional_amount"):
+    table = rows(stem + "_counts")
     data = {
         (r["group"], r["arm"]): {
             k: int(v) for k, v in r.items() if k not in ("group", "arm")
@@ -22,8 +24,9 @@ def counts():
     return data
 
 
-def test_counts():
-    data = counts()
+@pytest.mark.parametrize("stem", ["conditional_amount", "conditional_cells"])
+def test_counts(stem):
+    data = counts(stem)
     prev = {r["group"]: r for r in rows("gather_separation_counts")}
     for (g, k), v in data.items():
         n, e, d = {
@@ -48,11 +51,12 @@ def test_counts():
             assert ctrl["complete"] == int(prev[g]["amounts"])
 
 
-def test_means_and_gate():
-    effects = rows("conditional_amount_errors")
+@pytest.mark.parametrize("stem", ["conditional_amount", "conditional_cells"])
+def test_means_and_gate(stem):
+    effects = rows(stem + "_errors")
     err = {r["control"]: r for r in effects}
     assert len(err) == len(effects) == 5
-    data = counts()
+    data = counts(stem)
     assert len({r["image_mm"] for r in effects}) == 1
     for r in effects:
         assert int(r["n"]) == 70 and 1 < int(r["orders"]) <= 70
@@ -77,14 +81,15 @@ def test_means_and_gate():
     )
     tests["signal"] = tests["geometry"] * tests["rotated"]
     tests["execute"] = int(all(tests.values()))
-    assert rows("conditional_amount_gate") == [{k: str(v) for k, v in tests.items()}]
+    assert rows(stem + "_gate") == [{k: str(v) for k, v in tests.items()}]
 
 
-def test_receiver_diagnostic():
-    cases = rows("conditional_amount_support")
+@pytest.mark.parametrize("stem", ["conditional_amount", "conditional_cells"])
+def test_receiver_diagnostic(stem):
+    cases = rows(stem + "_support")
     table = {(r["group"], r["arm"]): r for r in cases}
     assert len(table) == len(cases) == 6
-    q = rows("conditional_amount_errors")[0]
+    q = rows(stem + "_errors")[0]
     for arm in ("image", "rotated"):
         all_rows, ok, missing = [
             table[k, arm] for k in ("all", "supported", "fallback")
@@ -107,3 +112,77 @@ def test_receiver_diagnostic():
         assert int(ok["better"]) >= int(ok["gained"]) and int(ok["worse"]) >= int(
             ok["lost"]
         )
+
+
+def test_nonvisual_estimates_match():
+    p = counts()
+    c = counts("conditional_cells")
+    for (group, arm), d in p.items():
+        v = c[group, arm]
+        for k, value in d.items():
+            if arm not in ("image", "rotated") or k not in (
+                "hits",
+                "complete",
+                "gain",
+                "loss",
+            ):
+                assert value == v[k]
+    for stem in ("errors", "support"):
+        a, b = [
+            rows(k + "_" + stem) for k in ("conditional_amount", "conditional_cells")
+        ]
+        for x, y in zip(a, b, strict=True):
+            if stem == "errors":
+                for k in ("n", "seams", "supported", "orders", "control"):
+                    assert x[k] == y[k]
+                if x["control"] != "rotated":
+                    assert x["control_mm"] == y["control_mm"]
+            else:
+                assert x["n"] == y["n"] and x["full64"] == y["full64"]
+
+
+def test_envelope():
+    z = rows("amount_coverage_bounds")
+    table = {
+        (r["group"], r["bank"]): {
+            k: int(v) for k, v in r.items() if k not in ("group", "bank")
+        }
+        for r in z
+    }
+    assert len(z) == len(table) == 8
+    p = counts()
+    c = counts("conditional_cells")
+    for (g, b), r in table.items():
+        assert r["n"] == {"all": 500, "separated": 296, "directed": 70, "gain": 13}[g]
+        assert (
+            r["directed"]
+            == {"all": 212, "separated": 70, "directed": 70, "gain": 13}[g]
+        )
+        assert 0 <= r["source"] <= r["exact"] <= r["interval"] <= r["directed"]
+        assert r["below"] + r["above"] <= r["missed"] <= r["requests"]
+        if b == "base":
+            f = table[g, "full"]
+            assert all(f[k] >= r[k] for k in ("source", "exact", "interval"))
+            assert all(f[k] <= r[k] for k in ("missed", "below", "above"))
+            assert f["requests"] == r["requests"]
+        if g in ("all", "separated"):
+            for k in ("fixed", "geometry", "lookup", "original"):
+                assert r[k] == p[g, k]["complete"]
+            if b == "full":
+                assert (
+                    r["projected"] == p[g, "image"]["complete"]
+                    and r["cells"] == c[g, "image"]["complete"]
+                )
+        if g == "directed":
+            assert r["requests"] == 374
+            assert all(v == table["separated", b][k] for k, v in r.items() if k != "n")
+    sep, gain = table["separated", "full"], table["gain", "full"]
+    exact = sep["exact"] >= 10 and gain["exact"] >= 7
+    mix = not exact and sep["interval"] >= 10 and gain["interval"] >= 7
+    assert rows("amount_coverage_gate") == [
+        {
+            "select": str(int(exact)),
+            "interpolate": str(int(mix)),
+            "new": str(int(not exact and not mix)),
+        }
+    ]
