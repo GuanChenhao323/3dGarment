@@ -1,0 +1,7 @@
+subset,kind,n,drawings,requested,initial,final,pass,degenerate,both,turn45,median_initial_um,max_initial_um,refinement_changes
+all,all,500,48,96,69,0,27,0,69,69,18518,211624,0
+all,merge,500,23,42,42,0,0,0,42,42,19934,211624,0
+all,split,500,31,54,27,0,27,0,27,27,17918,46366,0
+edges,all,10,7,12,11,0,1,0,11,11,16188,169291,0
+edges,merge,10,2,2,2,0,0,0,2,2,123280,169291,0
+edges,split,10,5,10,9,0,1,0,9,9,15792,22378,0
