@@ -1,0 +1,5 @@
+group,unit,total,support_large,segment_large,outline_only,small,negligible,chamfer_large,chamfer_visible,phase
+collision,links,57,5,4,0,4,49,5,37,29
+collision,designs,25,5,4,0,4,19,5,22,16
+other,links,112,99,98,4,14,0,102,112,0
+other,designs,47,43,42,2,9,0,42,47,0
