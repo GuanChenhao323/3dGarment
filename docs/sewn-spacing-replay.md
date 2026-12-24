@@ -55,3 +55,7 @@ The matched pilot (128 drawings and two epochs) reproduced the original Free wei
 | Spacing | `e9205e2cad1e78208e8db651c2fa42215e01fdcb2171741dd9abb8aa02d5dbe6` |
 
 The control replay in 6083d45f reproduced the first eight archived drawings and their score vectors. Four of the eight had signed maps and also reproduced the location measures. The first eight images for the new heads produced 16 projections. The prediction receipt `ad3a3491de5a590c5111116e7913c342c29bcddd623bd80ffc00a1c349cc7af7` links to the full fit. Training checks alone cannot establish a change in design fidelity or sewing outcomes.
+
+## Reproducing the 17-image subgroup
+
+The first grading run reached 500 but stopped before writing aggregate results. Its subgroup filter counted all 21 between-only cases among 301 mapped images. The [registered 17](intrinsic-seam-spacing-results.md) also had to pass the earlier Joint test. We verified the original records directly. Intersecting the 21 with either the 109 diagnostic passes or the 87 original passes returns exactly the same 17 designs. Commit 83a3ba58 checks these memberships before scoring, saves individual records and writes a new archive under `grade_sewn_spacing_joint`. Use the same grading command above. The first pilot and log remain separate. The frozen predictions, scoring criteria, cohorts and decision rule are unchanged.

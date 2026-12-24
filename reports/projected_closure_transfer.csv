@@ -1,0 +1,16 @@
+group,arm,n,outside,unmatched,unverified,unsigned,command,self_fail,both,joint_only
+all,predicted,500,440,3,0,0,15,0,42,16
+all,equal,500,462,2,0,0,11,0,25,14
+all,shift,500,463,2,0,0,10,0,25,13
+all,late,500,445,3,0,0,13,0,39,13
+all,late_equal,500,465,2,0,0,9,0,24,11
+unseen,predicted,111,110,0,0,0,0,0,1,1
+unseen,equal,111,110,0,0,0,0,0,1,1
+unseen,shift,111,110,0,0,0,0,0,1,1
+unseen,late,111,110,1,0,0,0,0,0,0
+unseen,late_equal,111,110,1,0,0,0,0,0,0
+novel,predicted,42,42,0,0,0,0,0,0,0
+novel,equal,42,42,0,0,0,0,0,0,0
+novel,shift,42,42,0,0,0,0,0,0,0
+novel,late,42,42,0,0,0,0,0,0,0
+novel,late_equal,42,42,0,0,0,0,0,0,0
