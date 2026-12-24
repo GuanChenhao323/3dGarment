@@ -973,3 +973,11 @@ T2 fell from 229 to 181, a difference of −9.6 percentage points [−16.80, −
 ## S143. Number of gathers or location of gathers?
 
 Of the 143 compatible orders in the separated population, the [original neural reader](../docs/neural-gather-count-results.md) recovered the right number of gathers in 77, all sites in 76 and the correct sites and donors in 70. We ranked stitches by the probability of the preferred donor divided by the probability of a flat seam. Selecting the original count from this list reproduced every original prediction. Selecting the mode of the count distribution under independent site probabilities reduced directed successes to 42. Supplying only the true count raised them to 104. The latter diagnostic recovered 34 of 67 initial site errors with the right donors, yet gave the same two complete gather programs. Numerical instructions remain a separate obstacle.
+
+## S144. Does the rule for unmatched seams explain the loss?
+
+We [rechecked T2](../docs/projected-fallback-results.md) on the 1,000 projected drawings of S142. Of the 81 losses against Equal, 39 failed only on unmatched seams checked under equality, 18 only on matched seams and 24 on both. All 328 failed unmatched seams in these losses carried predicted gather instructions. Their intended operations remain unknown. Granting credit to failures confined to unmatched seams on both sides would change the net T2 difference from −48 to +6. Registered T2 remains unchanged. Forty-two of the losses still have failures at known addresses.
+
+## S145. Does planner confidence predict correspondence?
+
+We [paired designs by generated size](../docs/plan-confidence-results.md), matching panel, stitch and gather counts. Of 137 pairs, only the higher-scoring image recovered the signed order in 26 pairs, and only the lower in seven. Requiring both Predicted and Equal to have complete geometric correspondence gave 31 versus 18 (two-sided sign test, p = 0.085). Among 87 pairs where both orders were correct it gave 14 versus 17. The 226 images without a size-matched partner accounted for 40 of the 48 net T2 losses. These observations do not support using competition among plans to choose the drawing method.

@@ -2091,3 +2091,5 @@ For S141, follow [the candidate-coverage replay](../docs/gather-proposal-coverag
 For S142 reproduce [the S207 independent assignment and match partition](../docs/projected-localization-results.md#independent-matching-after-projection). For S143 use [the S217 neural count replay](../docs/neural-gather-count-results.md#replay), keeping the reference count confined to grading.
 
 Regenerate the paired S142 figure with `python -B -m paper.plot_projected_match_effects`. Its test checks equality with the committed SVG.
+
+For S144, replay [the two T2 transfers](../docs/projected-fallback-results.md#reproduction). For S145, first seal [the score-based pairings](../docs/plan-confidence-results.md#replay), then verify both the sign tests and the full denominator of policy differences.

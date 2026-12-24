@@ -1,0 +1,13 @@
+# S221. Which matched seams explain the construction losses?
+
+[S219](projected-fallback-results.md) recorded matched failures on 116 seams in 42 of the 81 Predicted losses and 66 seams in all 33 Equal losses. These counts are known. A competing assignment and a different outline may each change the verdict on a proposed stitch. Separate them without refitting an assignment or changing the original score.
+
+## Crossing two drawings on one request
+
+Use the S207 post-projection coordinates, identical ordered generated stitch addresses and each arm's archived initial transfer. For every T2 discordance, reproduce the original sets of matched and fallback failures by measuring final arc lengths and checking the seam-line residual. Retain the aggregate controls (500 images) and all discordances, including designs without a matched failure. Restrict the crossing to failed **matched** stitches. Keep the failing arm's transferred relation and addresses fixed. Would the other arm's final coordinates also fail that relation? If yes, its T2 success on that stitch needs the change of transfer, possibly to an unmatched fallback. If no, the change in geometry suffices for that local check. Compare the actual reference endpoints, preserving direction. A change of reference address alone is insufficient to demonstrate dependence on assignment.
+
+Independently ask whether the losing drawing honored its own command on that seam to 3 mm. Record whether the instructions request a gather against plain or ease, omit a gather, reverse it, choose another ratio, substitute equality for ease or agree. Use direct equality to 1e-6 for comparing ratio parameters in this taxonomy. This is a parameter comparison, distinct from the receiver-based 3 mm program score. Split the paired totals into seams and designs. A design with several failures contributes once to an exclusive category based on whether none, some or all of its matched failures need the change of transfer. Count the subset with identical initial assignments separately. All conclusions concern these discordant images only.
+
+## Decision
+
+Among the 42 affected Predicted losses, first check whether more than half require a change of transfer for at least one failed matched seam. If so, prioritize assignment stability on the generated graph. Otherwise check whether more than half have every matched failure obeying the emitted command while violating the transferred one. If so, prioritize identifying which assembly operations the model confuses. Otherwise inspect local execution and shared vertices. Report both decisions' counts even if the first condition passes. Never use the transferred relation to choose an output.

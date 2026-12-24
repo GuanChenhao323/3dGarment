@@ -1,0 +1,7 @@
+group,metric,n,predicted,equal,gain,loss,net
+all,t2,500,181,229,33,81,-48
+all,strict,500,118,100,26,8,18
+all,sensitivity,500,236,230,49,43,6
+same,t2,317,181,185,33,37,-4
+same,strict,317,118,100,26,8,18
+same,sensitivity,317,204,185,33,14,19
