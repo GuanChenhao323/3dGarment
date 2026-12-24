@@ -1,0 +1,5 @@
+group,n,four,port,shared,either,four_signed,local_two,local_full,outside,slot_four,slot_full,cost_totals,cost_profile,first_incidence,first_oriented,first_exact,totals_incidence,totals_oriented,totals_exact,profile_incidence,profile_oriented,profile_exact
+all,42,14,17,9,22,8,23,42,20,10,38,34,25,6,4,4,17,11,6,36,22,9
+miss,34,8,12,6,14,4,16,34,20,4,30,34,23,0,0,0,11,7,2,28,16,5
+totals_only,2,0,2,0,2,0,1,2,0,1,2,0,2,0,0,0,0,0,0,2,2,0
+graph,6,6,3,3,6,4,6,6,0,5,6,0,0,6,4,4,6,4,4,6,4,4
