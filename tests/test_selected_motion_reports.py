@@ -70,3 +70,20 @@ def test_advice():
             <= rounding
         )
         assert int(r["up"]) + int(r["down"]) <= 500
+
+
+def test_connected_figure():
+    from paper.plot_connected_motion import OUT, render
+
+    assert render().encode() == OUT.read_bytes()
+    scores = {(r["arm"], r["policy"]): unpack(r) for r in read("connected_scores")}
+    for a in ("program", "geometry"):
+        x, y = scores[a, "connected"], scores[a, "projected"]
+        assert x["fixed"] - x["broken"] == x["directed"]
+        assert x["repair"] - x["harm"] == x["net"]
+        assert 4 * x["saved_um"] >= 3 * y["saved_um"]
+        assert x["cut"] < y["cut"] and x["f1_ppm"] >= y["f1_ppm"]
+        assert x["extra"] >= x["mixed"] + x["veto"]
+    for r in read("connected_pairs"):
+        if r["metric"] in ("verified", "joint", "own"):
+            assert int(r["up"]) == int(r["down"]) == 0

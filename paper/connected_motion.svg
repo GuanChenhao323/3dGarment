@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="824" viewBox="0 0 1320 824" role="img" aria-labelledby="title desc">
+<title id="title">Sewing errors on 500 paired images</title>
+<desc id="desc">For each of two generators, compare the number of newly failing seams with the fraction of the full projection’s reduction in excess length retained by each method.</desc>
+<rect width="1320" height="824" fill="white"/>
+<text x="32" y="48" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700">How much sewing error remains after selective correction?</text>
+<text x="32" y="85" fill="#506877" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">500 development images   /   Original independent matches   /   Directed tolerance of 3 mm</text>
+<text x="32" y="145" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Program</text>
+<text x="260" y="145" fill="#B24424" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700">New failures ↓</text>
+<text x="615" y="145" fill="#007471" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700">Excess reduction retained ↑</text>
+<text x="1106" y="145" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="700">Net repairs</text>
+<text x="1282" y="145" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="700">Cut failures</text>
+<text x="32" y="194" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Full projection</text>
+<rect x="260" y="181" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="181" width="237.03" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="194" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">136</text>
+<rect x="615" y="181" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="181" width="260.00" height="14" rx="3" fill="#007471"/>
+<text x="963" y="194" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">100.0%</text>
+<text x="1106" y="194" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">192</text>
+<text x="1282" y="194" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">38</text>
+<text x="32" y="240" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Minimum</text>
+<rect x="260" y="227" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="227" width="80.17" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="240" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">46</text>
+<rect x="615" y="227" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="227" width="68.29" height="14" rx="3" fill="#007471"/>
+<text x="963" y="240" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">26.3%</text>
+<text x="1106" y="240" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">254</text>
+<text x="1282" y="240" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">12</text>
+<text x="32" y="286" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Cut</text>
+<rect x="260" y="273" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="273" width="231.80" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="286" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">133</text>
+<rect x="615" y="273" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="273" width="245.82" height="14" rx="3" fill="#007471"/>
+<text x="963" y="286" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">94.5%</text>
+<text x="1106" y="286" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">188</text>
+<text x="1282" y="286" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">12</text>
+<text x="32" y="332" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Advice</text>
+<rect x="260" y="319" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="319" width="78.43" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="332" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">45</text>
+<rect x="615" y="319" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="319" width="212.84" height="14" rx="3" fill="#007471"/>
+<text x="963" y="332" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">81.9%</text>
+<text x="1106" y="332" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">264</text>
+<text x="1282" y="332" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">12</text>
+<rect x="20" y="351" width="1280" height="42" rx="5" fill="#EDF6F5"/>
+<text x="32" y="378" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700">Connected</text>
+<rect x="260" y="365" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="365" width="78.43" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="378" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">45</text>
+<rect x="615" y="365" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="365" width="235.30" height="14" rx="3" fill="#007471"/>
+<text x="963" y="378" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">90.5%</text>
+<text x="1106" y="378" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">266</text>
+<text x="1282" y="378" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">12</text>
+<path d="M810 168v214" stroke="#143346" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="615" y="412" fill="#506877" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400">100% = 6,136.5 mm saved against raw</text>
+<text x="32" y="467" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Geometry</text>
+<text x="260" y="467" fill="#B24424" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700">New failures ↓</text>
+<text x="615" y="467" fill="#007471" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700">Excess reduction retained ↑</text>
+<text x="1106" y="467" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="700">Net repairs</text>
+<text x="1282" y="467" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="700">Cut failures</text>
+<text x="32" y="516" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Full projection</text>
+<rect x="260" y="503" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="503" width="92.37" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="516" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">53</text>
+<rect x="615" y="503" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="503" width="260.00" height="14" rx="3" fill="#007471"/>
+<text x="963" y="516" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">100.0%</text>
+<text x="1106" y="516" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">222</text>
+<text x="1282" y="516" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">28</text>
+<text x="32" y="562" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Minimum</text>
+<rect x="260" y="549" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="549" width="38.34" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="562" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">22</text>
+<rect x="615" y="549" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="549" width="39.78" height="14" rx="3" fill="#007471"/>
+<text x="963" y="562" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">15.3%</text>
+<text x="1106" y="562" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">216</text>
+<text x="1282" y="562" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">16</text>
+<text x="32" y="608" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Cut</text>
+<rect x="260" y="595" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="595" width="90.63" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="608" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">52</text>
+<rect x="615" y="595" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="595" width="251.40" height="14" rx="3" fill="#007471"/>
+<text x="963" y="608" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">96.7%</text>
+<text x="1106" y="608" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">211</text>
+<text x="1282" y="608" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">15</text>
+<text x="32" y="654" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400">Advice</text>
+<rect x="260" y="641" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="641" width="90.63" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="654" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">52</text>
+<rect x="615" y="641" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="641" width="180.27" height="14" rx="3" fill="#007471"/>
+<text x="963" y="654" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">69.3%</text>
+<text x="1106" y="654" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">211</text>
+<text x="1282" y="654" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">16</text>
+<rect x="20" y="673" width="1280" height="42" rx="5" fill="#EDF6F5"/>
+<text x="32" y="700" fill="#143346" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700">Connected</text>
+<rect x="260" y="687" width="244.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="260" y="687" width="90.63" height="14" rx="3" fill="#B24424"/>
+<text x="562" y="700" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">52</text>
+<rect x="615" y="687" width="260.00" height="14" rx="3" fill="#D3DEE1"/>
+<rect x="615" y="687" width="198.59" height="14" rx="3" fill="#007471"/>
+<text x="963" y="700" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">76.4%</text>
+<text x="1106" y="700" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">211</text>
+<text x="1282" y="700" fill="#143346" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="400">15</text>
+<path d="M810 490v214" stroke="#143346" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="615" y="734" fill="#506877" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400">100% = 1,206.8 mm saved against raw</text>
+<text x="32" y="799" fill="#506877" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400">Dashed line = 75% retention criterion. Net repairs subtract new failures. Cut failures count drawings.</text>
+</svg>

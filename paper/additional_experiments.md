@@ -837,3 +837,11 @@ On 500 paired 8B development images the F1 difference between Program with Emitt
 ## S120. How much improvement remains on seams that still fail?
 
 We [selected individual endpoint positions](../docs/partial-projection-results.md) from each generated drawing and its projection. On drawings with unmet requests we minimized travel while protecting requests satisfied by the projection, then checked mixed drawings for cutting failures. On Program, net repairs under the standard checker rose from 192 to 247, cutting failures fell from 38 to 12 and stitch F1 rose by .00472. Verified and Joint outcomes stayed unchanged. Under the independent directed test, total reduction of excess beyond 3 mm fell from 6,136 to 1,612 mm. Seams still above tolerance in both positions accounted for 5,327 and 464 mm of the respective savings. Geometry with Procedure retained just 15% of its excess reduction. Both policies studied, minimum travel and acceptance by connected group, failed the continuous safeguard.
+
+## S121. Which movements does a second reader protect?
+
+A [second reader](../docs/second-estimate-results.md) flagged violations of previously satisfied requests on the same generated drawing. On Program the reader retrieved training declarations. On Geometry, which already used that lookup, the reader retrieved estimates fitted to measured lengths. Switching a whole drawing to Minimum whenever it created fewer such violations retained only 69.3% of the original excess reduction on Geometry.
+
+We then [restricted the switch](../docs/connected-correction-results.md) to rescued requests and neighbors sharing changed vertices. We kept the common cutting screen. Over 500 development images, Program retained 90.5% of its excess reduction. It had 311 directed repairs and 45 new violations against 328 and 136 under full projection. Of the 87 violations avoided directly on triggering seams, 85 had an incorrect primary instruction and a correct second estimate. Geometry retained 76.4% of excess reduction and lost 11 net directed repairs. No Verified or Joint outcome changed. The two sources use different second readers, limiting attribution to the generator.
+
+![Selective correction at fixed generated addresses](connected_motion.svg)
