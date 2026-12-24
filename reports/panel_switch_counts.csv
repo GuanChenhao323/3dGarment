@@ -1,0 +1,17 @@
+arm,mode,subset,n,changed,different,up,down,effect,unchanged_map_loss
+program,plain,all,500,133,106,39,67,104,1
+program,plain,gain,27,0,0,0,0,0,0
+program,plain,loss,2,0,0,0,0,0,0
+program,plain,verified,76,0,0,0,0,0,0
+program,flip,all,500,133,105,38,67,103,1
+program,flip,gain,27,0,0,0,0,0,0
+program,flip,loss,2,0,0,0,0,0,0
+program,flip,verified,76,0,0,0,0,0,0
+geometry,plain,all,500,129,90,30,60,91,1
+geometry,plain,gain,30,0,0,0,0,0,0
+geometry,plain,loss,1,0,0,0,0,0,0
+geometry,plain,verified,76,0,0,0,0,0,0
+geometry,flip,all,500,129,91,30,61,92,1
+geometry,flip,gain,30,0,0,0,0,0,0
+geometry,flip,loss,1,0,0,0,0,0,0
+geometry,flip,verified,76,0,0,0,0,0,0

@@ -829,3 +829,7 @@ On [six matched source replays](../docs/edge-substep-results.md) with the body, 
 ## S118. Does the delay survive online sewing?
 
 We removed access to the failure time and [detected contacts at each integration](../docs/edge-prefix-results.md) until the first failed substep. Across six original garments with the body, both interventions delayed failure on five, but only two per method gained at least ten substeps. One of those two in each arm exceeded the allowed 0.1 mm rise in mean seam separation at frame 39. No garment stayed clear throughout. Of 240 frame ends, the original had 167 with intersections, restoration 144 and projection 160. We stopped interventions confined to integration.
+
+## S119. Why can F1 decline when projection leaves the stitch list unchanged?
+
+On 500 paired 8B development images the F1 difference between Program with Emitted and raw Geometry was −.02382. The [difference between raw drawings](../docs/stitch-f1-loss-results.md) was −.01700. The remaining −.00682 arose during projection on Program. We [crossed the initial and final panel assignments](../docs/paired8-panel-switch-results.md) with both sets of edge coordinates. Averaging the effects in the two orders attributed −.00796 to panel reassignment and +.00114 to the remaining edge changes. Geometry with Procedure had a similar panel contribution of −.00710 against its own raw drawing. These are sensitivities of the geometric evaluator. Either assignment can be wrong.
