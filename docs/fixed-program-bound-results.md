@@ -1,5 +1,7 @@
 # What remains possible on the original assignment?
 
+The fixed E result independently reproduces the [earlier projection bound](guarded-autonomous-results.md). Here we also vary the reader at each seam and separate errors in the role from errors in the number.
+
 [Protocol](fixed-program-bound.md) · [Reader counts](../reports/fixed_command_counts.csv) · [First failures](../reports/fixed_command_stages.csv) · [Interventions](../reports/fixed_command_options.csv)
 
 Joint requires a complete initial match, correct instructions on that match and successful execution under independent and predicted checks. On 500 development inputs, only 126 Program and 141 Geometry drawings have a complete initial match. All counts keep the original 500 inputs.
