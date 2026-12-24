@@ -6,7 +6,17 @@
 
 [Paired 8B results](docs/paired8-results.md) · [Reserved protocol](docs/reserved-e1.md) · [Drawing with a supplied plan](docs/exact-witness-results.md) · [Research log](reports/daily/)
 
-On 500 development images the program model passed T2 on 108 designs. Raw geometry passed on 80 and geometry with a training-only lookup passed on 109. The [fixed drawing comparison](docs/context-results.md) shows why verification alone can miss a change in the requested instruction. The reserved 2,000-design comparison remains pending.
+### What has been demonstrated?
+
+Each development comparison includes 500 images. The [reserved 2,000-image test](docs/reserved-e1.md) has no reported outcome.
+
+| Question | Comparison | Finding |
+|---|---|---|
+| Can the generator produce its own panels, pairs and instructions? | [Independent 8B adapters](docs/paired8-results.md) | Executing Program's instructions passed T2 on 108 images. Raw Geometry passed on 80. Geometry with a training lookup passed on 109. Stitch F1 fell from .6343 for raw Geometry to .6105 for Program. |
+| Do the instructions help on a common predicted layout? | [Vector construction and projection](docs/projected-localization-results.md) | Switching from equality to predicted gathers raised signed verification from 92 to 111 and reduced T2 passes from 229 to 181. Neither policy achieved complete correspondence on any of the 42 unfamiliar graphs. |
+| Why can those outcomes disagree? | [Unmatched seams](docs/projected-fallback-results.md) and [matched failures](docs/projected-match-cross-results.md) | Of 81 T2 losses for predicted gathers, 39 came solely from checking unmatched joins as equal. In the other 42, all 116 failed matched seams met the model's own requests. |
+
+The [fixed drawing comparison](docs/context-results.md) separates satisfying a reference seam from recovering its intended operation. The [stronger Vector controls](docs/projected-lookup.md) test which gains require predicted locations or learned gather ratios. [Replay the controls](docs/projected-lookup-replay.md) using the sealed server inputs.
 
 ### Draw from one local image
 
