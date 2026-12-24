@@ -1,5 +1,5 @@
 # Additional experiments on executable sewing instructions
-
+Companion to [Learning executable seam relations for free-form sewing patterns](manuscript.md). Sections S1–S3 examine the independent generators. Later sections study planners, readers, projection and assembly. [S106](#s106-where-does-the-cutting-trade-off-enter) covers the cutting trade-off and [S107](#s107-how-much-evidence-comes-from-distinct-structures) examines repeated structures. Unless stated otherwise, these analyses reuse the development cohort. Compare methods within the same planner and level of reference access.
 Companion to [Beyond stitch pairing](manuscript.md). Sections S1–S3 examine scoring and the independent generators. Sections S4–S8 study alternative planners, readers and drawing algorithms. Section S9 examines the seven source garments. Section S10 asks how much a short list can recover. Counts from different planners or different levels of reference access should be interpreted within their experiment. Unless stated otherwise, these analyses reuse the development cohort. A reference-assisted optimum measures potential coverage.
 
 ## S1. Changing the parameter while keeping the original role
@@ -767,3 +767,17 @@ How much could a better predictor gain by changing only the instructions? In a [
 [Request-guided interpolation](additional_experiments.md#s53-conditional-vertices) and a fixed midpoint recovered the same three additional designs. Of 321 incomplete assignments, 110 had all required edges. Supplying the reference wiring and declarations on those 110 yielded only three verifications. For 99, satisfying all requests exceeded the linear solver's 10 mm budget.
 
 [Jointly placing free edges](additional_experiments.md#s26-choosing-free-edges-on-correlated-panels) recovered six more contours than independent decisions on 500 images with fixed sewing orders. Only two of those six became verified designs with correctly executed programs.
+
+## S106. Where does the cutting trade-off enter?
+
+In the [500-image comparison](../docs/blind-radius-results.md), the neutral draft failed cutting on 77 designs and the draft closed with predicted gathers on 83. Projection within 10 mm of the conditioned draft left 80 failures. Giving the neutral draft the larger of 10 mm and the early result's peak displacement from neutral left 64. Eighteen designs failed only under early execution. Two failed only under late execution. On ten of those 18, early execution had a failure signature absent from the neutral draft. Eight retained only existing signatures. Nine of the 18 neutral drafts initially failed and passed after late projection. Self-intersection affected 12 of the 18 and spikes ten, with overlap.
+
+A [single projection](../docs/cut-route-results.md) following a pre-check of both drafts reduced early failures to 71 and retained all 111 signed verifications. The matched late-priority control had 70 failures and mean IoU higher by .001620. The primary rule failed. When the decision followed both projections, prioritizing early execution gained 16 signed verifications and lost two compared with prioritizing late execution. Both priorities had 62 cutting failures by construction. The comparison passed its secondary threshold. The [conditional replay](../docs/cut-cascade-results.md) reproduced every early-priority result in 580 calls. It gained one verified design over always taking Early.
+
+In a separate [training comparison](../docs/chord-frame-results.md), supervising both components of edge direction and length reduced cutting failures from 80 to 65. Signed verification improved by only one. On 111 unfamiliar signed contours it fell from three to one. Neither the added supervision nor the priority rules yielded a complete assignment on any of the 42 new panel multigraphs.
+
+## S107. How much evidence comes from distinct structures?
+
+On the fixed neutral drafts, [both budgets](../docs/route-clusters-results.md) favored predicted gathers over equality on the same 22 designs and favored equality on the same one. Of 325 signed target structures, four had a net gain and one had a loss. A single structure contributed 11 of the 21 net gains. The 4.2-point design-weighted gain shrank to 0.77 points with equal weight per structure. Omitting any single group left a positive count, but the structure-resampled interval reached zero. These repeated comparisons support a benefit within this cohort. They do not establish transfer to new structures.
+
+A separate [sampling check](../docs/sampling-phase-results.md) varied the reference sampling phase on 177 exact structures. Of 39 designs with changed panel assignments, 15 changed whether all panel connections agreed. Of the 19 designs with at least one [near-coincident pair](../docs/support-collision-results.md), all 19 changed assignment but 14 kept incompatible graphs throughout. The original evaluator remains fixed.

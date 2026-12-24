@@ -1,0 +1,16 @@
+a,b,metric,groups,largest,positive,negative,max_gain,min_gain,leave_min,leave_max,equal_ppm,delta_ppm,lo_ppm,hi_ppm
+late,equal10,signed_verified,325,23,4,1,11,-1,10,22,7672,42000,0,97276
+late,equal10,signed_joint,325,23,18,0,11,0,26,37,36695,74000,34274,127312
+late,equal10,t1_fail,325,23,0,3,0,-1,-3,-2,-9231,-6000,-13667,0
+wide,equalwide,signed_verified,325,23,4,1,11,-1,10,22,7672,42000,0,97276
+wide,equalwide,signed_joint,325,23,24,0,11,0,33,44,54234,88000,46904,141374
+wide,equalwide,t1_fail,325,23,1,8,1,-1,-8,-6,-15897,-14000,-26639,-3697
+early,wide,signed_verified,325,23,12,3,3,-1,10,14,16634,26000,6652,45369
+early,wide,signed_joint,325,23,10,3,2,-1,6,9,12540,16000,1866,31746
+early,wide,t1_fail,325,23,18,2,1,-1,15,17,42051,32000,15504,50944
+pre_early,pre_late,signed_verified,325,23,23,2,3,-1,23,27,41864,52000,29724,74247
+pre_early,pre_late,signed_joint,325,23,16,2,2,-1,13,16,30078,30000,13461,48043
+pre_early,pre_late,t1_fail,325,23,2,1,1,-1,0,2,3077,2000,-4367,9259
+post_early,post_wide,signed_verified,325,23,12,2,3,-1,11,15,19711,28000,9746,46876
+post_early,post_wide,signed_joint,325,23,10,2,2,-1,7,10,15617,18000,3976,33273
+post_early,post_wide,t1_fail,325,23,0,0,0,0,0,0,0,0,0,0
