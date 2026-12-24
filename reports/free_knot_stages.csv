@@ -1,0 +1,16 @@
+subset,method,n,changed,merge,guard,unsafe,accepted,added,peak_um
+all,donor,500,30,42,0,2,52,89,2
+all,uniform,500,31,42,0,0,54,95,1
+all,longest,500,31,42,0,0,54,95,1
+unseen,donor,111,0,0,0,0,0,0,0
+unseen,uniform,111,0,0,0,0,0,0,0
+unseen,longest,111,0,0,0,0,0,0,0
+novel,donor,42,0,0,0,0,0,0,0
+novel,uniform,42,0,0,0,0,0,0,0
+novel,longest,42,0,0,0,0,0,0,0
+edges,donor,10,5,2,0,0,10,10,0
+edges,uniform,10,5,2,0,0,10,10,0
+edges,longest,10,5,2,0,0,10,10,0
+gain,donor,14,7,5,0,0,13,15,0
+gain,uniform,14,7,5,0,0,13,15,0
+gain,longest,14,7,5,0,0,13,15,0
