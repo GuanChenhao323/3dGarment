@@ -29,3 +29,5 @@ Use the private S189 archives and the original development environment. Append `
 python -B -m experiments.structure.protect_raw "$val" "$addr" "$star"
 python -B -m experiments.structure.grade_protect_raw "$val" "$addr" "$refs" "$star"
 ```
+
+For inference with a generated answer and a training table, see [the solver entry point and feasibility argument](protected-execution.md).
