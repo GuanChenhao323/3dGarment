@@ -51,3 +51,10 @@ def test_subgroup_keeps_other_columns():
     z = study.summarize("one", [[r]], "sides")
     assert z["aligned"] == 1 and z["expected"] == "0.500000" and float(z["other"]) == 0
     assert z["lo"] == z["hi"] == 500000
+
+
+def test_no_map_is_an_incompatible_order():
+    assert not study.address_map({"scores": {}}, 0)
+    assert not any(study.recover(None, []).values())
+    with pytest.raises(ValueError, match="addresses"):
+        study.address_map({"scores": {}}, 1)

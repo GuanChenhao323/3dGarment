@@ -16,7 +16,7 @@ old = grade.old
 model = grade.model
 sep = grade.sep
 pred = grade.pred
-STUDY = "plan_matched_exchange"
+STUDY = "plan_matched_exchange_checked"
 SPEC = Path("docs/plan-matched-exchange.md")
 ARCHIVES = {
     "plans": pred.src.ARCHIVES["plans"],
@@ -147,6 +147,12 @@ def recover(t, codes):
     }
 
 
+def address_map(loc, ordered):
+    if bool(ordered) != ("addresses" in loc):
+        raise ValueError("Missing or unexpected addresses")
+    return {tuple(a): tuple(b) for a, b in loc.get("addresses", [])}
+
+
 def evaluate(i, items, sig, ref, candidates):
     raw, loc, g, previous = items
     if (
@@ -160,7 +166,7 @@ def evaluate(i, items, sig, ref, candidates):
     obj = e["drawing"]["geometry"]
     if e["rules"] != candidates[i] or g["order"] != previous["order"]:
         raise ValueError("Original decision drift")
-    m = {tuple(a): tuple(b) for a, b in loc["addresses"]}
+    m = address_map(loc, g["order"])
     if bool(m) != bool(g["order"]):
         raise ValueError("Map drift")
     truth = sep.base.expected(*sep.base.reference(ref))
