@@ -1,0 +1,16 @@
+subset,mode,n,complete,signed,post_signed,verified,joint,signed_verified,signed_joint
+all,original,500,184,176,176,115,91,111,87
+all,runs,500,210,201,201,129,101,125,97
+all,dense,500,210,201,201,129,101,125,97
+unseen,original,111,10,6,6,7,7,3,3
+unseen,runs,111,11,7,7,7,7,3,3
+unseen,dense,111,11,7,7,7,7,3,3
+novel,original,42,0,0,0,0,0,0,0
+novel,runs,42,0,0,0,0,0,0,0
+novel,dense,42,0,0,0,0,0,0,0
+either,original,16,3,3,3,0,0,0,0
+either,runs,16,12,12,12,9,8,9,8
+either,dense,16,12,12,12,9,8,9,8
+edges,original,10,0,0,0,0,0,0,0
+edges,runs,10,9,9,9,9,8,9,8
+edges,dense,10,9,9,9,9,8,9,8
