@@ -197,6 +197,7 @@ def tables(rows):
             "n": len(rows),
             "calls": sum(r["calls"] for r in rows),
             "node_limit": sum(r["stop"] == "node_limit" for r in rows),
+            "solution_limit": sum(r["stop"] == "solution_limit" for r in rows),
             "exhausted": sum(r["stop"] == "exhausted" for r in rows),
             "pass": decision(index),
         }

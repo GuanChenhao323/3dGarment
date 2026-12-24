@@ -43,3 +43,26 @@ def test_exact_cover_intervals():
     assert [x[0] for x in r] == [3, 4, 1, 5]
     assert status == "width" and len(h) <= 6
     assert s.lo[s.start - 1] == 1 and np.isinf(s.hi[s.start - 1])
+
+    def limit(*args):
+        raise RuntimeError("HiGHS Status 16: Solution limit reached")
+
+    s.next_plan = limit
+    r, h, status = m.generate(s, z, initial)
+    assert len(r) == 1 and status == h[0]["status"] == "solution_limit"
+
+    def error(*args):
+        raise RuntimeError("Unknown")
+
+    s.next_plan = error
+    with pytest.raises(RuntimeError, match="Unknown"):
+        m.generate(s, z, initial)
+
+
+def test_resume(tmp_path):
+    p = tmp_path / "row.json"
+    m.old.record_json(p, {"source": "a", "rank": 7, "input": ["b"]})
+    assert m.resume(p, "a", 7, ["b"])["rank"] == 7
+    for args in (("a", 6, ["b"]), ("z", 7, ["b"]), ("a", 7, ["x"])):
+        with pytest.raises(ValueError):
+            m.resume(p, *args)

@@ -132,7 +132,14 @@ def tables(rows):
             losses = sum(v for (a, b), v in cells.items() if a == 7 and b != 7)
             kinds = {
                 k: loss[k]
-                for k in ("width", "node_limit", "exhausted", "tie", "strict")
+                for k in (
+                    "width",
+                    "node_limit",
+                    "solution_limit",
+                    "exhausted",
+                    "tie",
+                    "strict",
+                )
             }
             if sum(kinds.values()) != losses:
                 raise ValueError("Unexplained displacement")

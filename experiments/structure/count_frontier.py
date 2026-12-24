@@ -16,7 +16,7 @@ from experiments.structure import degree_coverage as dc
 from experiments.structure import draw_novel_counts as model
 
 SPEC = Path("docs/count-frontier.md")
-STUDY = "count_frontier"
+STUDY = "count_frontier_checked"
 ARCHIVES = {
     "edge_budget_plans": dc.PLANS,
     "degree_coverage/predict": "97341b795ba6b7b5e63e443a8aed1844adb3610a6d22421ecab7f60096b71cb3",
@@ -39,8 +39,8 @@ def distinct(first, query, maximum=LIMIT // 2, width=4):
             reply, status = query(a, b, score)
             entry = {"lo": a, "hi": b, "status": status}
             history.append(entry)
-            if status == "node_limit":
-                return selected, history, "node_limit"
+            if status in ("node_limit", "solution_limit"):
+                return selected, history, status
             if status == "exhausted":
                 continue
             if status is not None:
@@ -94,7 +94,12 @@ def generate(search, z, original):
     def query(lo, hi, lower):
         restricted.lo[row] = lo
         restricted.hi[row] = hi
-        ids, err = restricted.next_plan(fine, masks, lower)
+        try:
+            ids, err = restricted.next_plan(fine, masks, lower)
+        except RuntimeError as exc:
+            if "HiGHS Status 16: Solution limit reached" not in str(exc):
+                raise
+            return None, "solution_limit"
         if err:
             return None, err
         return checked_path(search, ids, fine, broad), None
@@ -120,6 +125,13 @@ def verify(selected, history, initial):
                 or (r["status"] is None and r["cost"] > c + 1e-5)
             ):
                 raise ValueError("Interval certificate violated")
+
+
+def resume(path, source, rank, sig):
+    data = old.read(path)
+    if data.pop("source") != source or data["rank"] != rank or data["input"] != sig:
+        raise ValueError("Invalid search checkpoint")
+    return data
 
 
 @torch.no_grad()
@@ -157,10 +169,15 @@ def run(features, data, serial, plain, root, paired, published, full):
         old.record_json(out / "protocol.json", stamp)
     if old.read(out / "protocol.json") != stamp:
         raise ValueError("Changed inputs")
+    source = old.digest(out / "protocol.json")
     for part, n in (("first", 8), ("all", 500)):
         rows = []
         for i in range(1, n + 1):
             sig = [idx[f"case_{i:03d}.json"] for _, idx in arc]
+            dest = out / f"case_{i:03d}.json"
+            if part == "all" and not published and dest.is_file():
+                rows.append(resume(dest, source, i, sig))
+                continue
             entry, prev = [old.checked(p, idx, i) for p, idx in arc]
             if (
                 prev["plan"] != sig[0]
@@ -190,7 +207,21 @@ def run(features, data, serial, plain, root, paired, published, full):
                     "stop": stop,
                 }
             )
-            if i % 25 == 0 or n == 8:
+            if not published:
+                # Install only complete cases. Published replay always recomputes.
+                tmp = dest.with_suffix(".pending")
+                try:
+                    old.record_json(
+                        tmp, json.loads(dc.compact({"source": source, **rows[-1]}))
+                    )
+                    if dest.exists():
+                        if resume(dest, source, i, sig) != resume(tmp, source, i, sig):
+                            raise ValueError("Pilot changed")
+                    else:
+                        tmp.replace(dest)
+                finally:
+                    tmp.unlink(missing_ok=True)
+            if i % 25 == 0 or n == 8 or stop != "width":
                 print(i, len(history), stop, flush=True)
         model.save(out, part, rows, published)
         if not (published or full):
