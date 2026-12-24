@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="584" viewBox="0 0 1300 584" role="img" aria-labelledby="t d">
+<title id="t">When are two gathering ratios distinguishable?</title>
+<desc id="d">Allowed donor lengths for three ratios, then counts passing successive checks on designs requiring a different amount from 1.10 at their target receiver length.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="46" font-family="Arial, sans-serif" font-size="28" fill="#143346" font-weight="700" text-anchor="start">A   Acceptable donor lengths</text>
+<text x="28" y="86" font-family="Arial, sans-serif" font-size="20" fill="#506877" font-weight="400" text-anchor="start">Example with a 100 mm receiver and 3 mm tolerance</text>
+<text x="678" y="46" font-family="Arial, sans-serif" font-size="28" fill="#143346" font-weight="700" text-anchor="start">B   Designs separated from 1.10</text>
+<text x="678" y="86" font-family="Arial, sans-serif" font-size="20" fill="#506877" font-weight="400" text-anchor="start">Remaining designs after each check, in order</text>
+<rect x="645.00" y="20" width="1.50" height="444" fill="#D3DEE1"/>
+<rect x="125.00" y="127" width="1.00" height="224" fill="#D3DEE1"/>
+<text x="125" y="382" font-family="Arial, sans-serif" font-size="18" fill="#506877" font-weight="400" text-anchor="middle">100</text>
+<rect x="200.00" y="127" width="1.00" height="224" fill="#D3DEE1"/>
+<text x="200" y="382" font-family="Arial, sans-serif" font-size="18" fill="#506877" font-weight="400" text-anchor="middle">105</text>
+<rect x="275.00" y="127" width="1.00" height="224" fill="#D3DEE1"/>
+<text x="275" y="382" font-family="Arial, sans-serif" font-size="18" fill="#506877" font-weight="400" text-anchor="middle">110</text>
+<rect x="350.00" y="127" width="1.00" height="224" fill="#D3DEE1"/>
+<text x="350" y="382" font-family="Arial, sans-serif" font-size="18" fill="#506877" font-weight="400" text-anchor="middle">115</text>
+<rect x="425.00" y="127" width="1.00" height="224" fill="#D3DEE1"/>
+<text x="425" y="382" font-family="Arial, sans-serif" font-size="18" fill="#506877" font-weight="400" text-anchor="middle">120</text>
+<rect x="500.00" y="127" width="1.00" height="224" fill="#D3DEE1"/>
+<text x="500" y="382" font-family="Arial, sans-serif" font-size="18" fill="#506877" font-weight="400" text-anchor="middle">125</text>
+<rect x="575.00" y="127" width="1.00" height="224" fill="#D3DEE1"/>
+<text x="575" y="382" font-family="Arial, sans-serif" font-size="18" fill="#506877" font-weight="400" text-anchor="middle">130</text>
+<rect x="283.70" y="169" width="40.80" height="56" fill="#D7EEEB"/>
+<text x="28" y="165" font-family="Arial, sans-serif" font-size="22" fill="#143346" font-weight="700" text-anchor="start">1.10</text>
+<rect x="225.50" y="147" width="99.00" height="22" fill="#143346"/>
+<text x="275.0000000000001" y="138" font-family="Arial, sans-serif" font-size="17" fill="#143346" font-weight="700" text-anchor="middle">106.70 – 113.30</text>
+<text x="28" y="243" font-family="Arial, sans-serif" font-size="22" fill="#007471" font-weight="700" text-anchor="start">1.14</text>
+<rect x="283.70" y="225" width="102.60" height="22" fill="#007471"/>
+<text x="334.9999999999998" y="216" font-family="Arial, sans-serif" font-size="17" fill="#007471" font-weight="700" text-anchor="middle">110.58 – 117.42</text>
+<text x="28" y="321" font-family="Arial, sans-serif" font-size="22" fill="#B24424" font-weight="700" text-anchor="start">1.25</text>
+<rect x="443.75" y="303" width="112.50" height="22" fill="#B24424"/>
+<text x="500.0" y="294" font-family="Arial, sans-serif" font-size="17" fill="#B24424" font-weight="700" text-anchor="middle">121.25 – 128.75</text>
+<text x="350" y="421" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="middle">Donor length (mm)</text>
+<text x="28" y="460" font-family="Arial, sans-serif" font-size="19" fill="#506877" font-weight="400" text-anchor="start">1.14 overlaps 1.10. The 1.25 interval is disjoint.</text>
+<text x="678" y="145" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">Designs</text>
+<rect x="844.00" y="127" width="339.00" height="22" fill="#EDF2F3"/>
+<rect x="844.00" y="127" width="339.00" height="22" fill="#143346"/>
+<text x="1260" y="145" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">296</text>
+<text x="678" y="195" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">Sewn order</text>
+<rect x="844.00" y="177" width="339.00" height="22" fill="#EDF2F3"/>
+<rect x="844.00" y="177" width="163.77" height="22" fill="#007471"/>
+<text x="1260" y="195" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">143</text>
+<text x="678" y="245" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">Placement</text>
+<rect x="844.00" y="227" width="339.00" height="22" fill="#EDF2F3"/>
+<rect x="844.00" y="227" width="25.20" height="22" fill="#007471"/>
+<text x="1260" y="245" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">22</text>
+<text x="678" y="295" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">Gather sites</text>
+<rect x="844.00" y="277" width="339.00" height="22" fill="#EDF2F3"/>
+<rect x="844.00" y="277" width="18.32" height="22" fill="#007471"/>
+<text x="1260" y="295" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">16</text>
+<text x="678" y="345" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">Donor sides</text>
+<rect x="844.00" y="327" width="339.00" height="22" fill="#EDF2F3"/>
+<rect x="844.00" y="327" width="18.32" height="22" fill="#007471"/>
+<text x="1260" y="345" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">16</text>
+<text x="678" y="395" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">Amounts</text>
+<rect x="844.00" y="377" width="339.00" height="22" fill="#EDF2F3"/>
+<rect x="844.00" y="377" width="1.15" height="22" fill="#007471"/>
+<text x="1260" y="395" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">1</text>
+<text x="678" y="445" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">All checks</text>
+<rect x="844.00" y="427" width="339.00" height="22" fill="#EDF2F3"/>
+<rect x="844.00" y="427" width="1.15" height="22" fill="#007471"/>
+<text x="1260" y="445" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">1</text>
+<rect x="28.00" y="489" width="1240.00" height="1.5" fill="#D3DEE1"/>
+<text x="28" y="525" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">B uses each target receiver length. Placement requires an overall sewn endpoint RMS of at most 20 mm.</text>
+<text x="28" y="559" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">The final check also requires passing cuts and target residuals on the same drawing before projection.</text>
+</svg>

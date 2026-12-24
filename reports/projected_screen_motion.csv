@@ -1,0 +1,16 @@
+group,arm,n,valid,total_over10,local_um,total_um
+all,predicted,500,500,401,1304,27073
+all,equal,500,500,426,1021,37785
+all,shift,500,500,438,1978,61883
+all,late,500,500,0,9374,9374
+all,late_equal,500,500,0,9391,9391
+unseen,predicted,111,111,111,2677,44348
+unseen,equal,111,111,111,2184,55711
+unseen,shift,111,111,111,3593,90993
+unseen,late,111,111,0,9572,9572
+unseen,late_equal,111,111,0,9459,9459
+novel,predicted,42,42,42,3532,48003
+novel,equal,42,42,42,2981,62432
+novel,shift,42,42,42,5120,96130
+novel,late,42,42,0,9286,9286
+novel,late_equal,42,42,0,9464,9464

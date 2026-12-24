@@ -1,0 +1,6 @@
+group,n,order_lost,located_lost,sites_lost,sides_lost,amounts_lost,combined_lost,pass_all
+all,500,199,217,8,0,15,1,60
+none,162,37,87,0,0,0,1,37
+separated,296,153,121,6,0,15,0,1
+equality_only,42,9,9,2,0,0,0,22
+overlap,0,0,0,0,0,0,0,0

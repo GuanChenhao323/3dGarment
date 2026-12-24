@@ -903,3 +903,19 @@ Two points each within a distance h of their targets can differ in separation by
 ## S131. Does enforcing the predicted relation displace the seam?
 
 We [fixed one signed correspondence](../docs/closure-localization-results.md) per compatible image using only its uncoupled drawing and the target. We checked the actual reference residuals, cutting and the RMS of sewn endpoint positions after a separate rigid alignment per panel. Before final adjustment, 60 of 500 drawings using predicted relations passed all checks at 20 mm RMS, compared with 38 using equality and 37 with the same requests shifted by one address. Against equality there were 23 wins and one loss. The gain was 4.4 percentage points with a paired 95% interval of 0.39 to 9.75 points when resampling the 262 target orders. All three arms passed on only one of 111 unfamiliar contours and none of 42 new graphs. Target topology enters this diagnostic at scoring time.
+
+## S132. Can simpler requests preserve the same seam locations?
+
+For [the preceding comparison](../docs/closure-lookup-location-results.md) we also reconstructed each outline using two stronger alternatives. Local retrieved gather sites, donors and amounts from a training table. Fixed kept the predicted sites and donors and supplied 1.10. Local passed the 20 mm test on 58 designs and Fixed on 59, compared with 60 for Predicted. Each reproduced 22 of the 23 gains over Equal. The signed-order bootstrap intervals for Predicted minus Local and Fixed were 0 to 1.05 and 0 to 0.67 percentage points. Only Predicted and Fixed retained the one unfamiliar contour that passed under equality. The result gives little evidence that learned numerical amounts explain the gains.
+
+## S133. Does the effect persist after final projection?
+
+We [projected the same five construction and timing controls](../docs/projected-localization-results.md). The final 10 mm adjustment left the sets of successful designs unchanged for Predicted, Equal and Shift at 20 mm RMS. Using the same unclosed coordinates in both arms, late prediction gave 55 successes and late equality 35, with 20 gains and no losses. Predicted gained five over late prediction. Its mean peak displacement relative to the common draft was 27.07 mm versus 9.37 mm for late prediction. Construction changes the available movement as well as the timing of the request.
+
+## S134. Can the acceptance test distinguish another amount?
+
+![An example of overlapping length tolerances and the separated subgroup](gather_separation.svg)
+
+On [the 23 wins before projection](../docs/gather-separation-results.md) all measured lengths were incompatible with at least one counterfactual equality, but only one drawing excluded setting every gather to 1.10. At the target receiving length y, a gather ratio r excludes a joint solution with 1.10 under both 3 mm residual tests when |r − 1.10| y > 3(r + 1.10). Among 296 images with at least one such gather, 143 matched the signed order, 22 also met the location threshold, 16 also recovered all sites and donors, and one passed the remaining amount and geometry checks. Without the location threshold only two of 143 recovered every gather command. Geometry and numerical recovery both limit performance.
+
+The 23 initial gains and the 22 independent neutral verification gains shared 19 images. The largest single full contour contributed ten net gains on the first endpoint and eleven on the second. Weighting each full contour equally reduced the effects to 1.33 and 0.77 percentage points, respectively.

@@ -1,0 +1,6 @@
+group,n,order,free,located,sites,sides,amounts,predicted,equal,exclude_fixed,exclude_equal,gain,loss,win_gathers_correct,win_correct_excludes_fixed
+all,500,301,87,84,220,212,144,60,38,1,23,23,1,23,1
+none,162,125,36,38,116,116,116,37,38,0,0,0,1,0,0
+separated,296,143,26,22,76,70,2,1,0,1,1,1,0,1,1
+equality_only,42,33,25,24,28,26,26,22,0,0,22,22,0,22,0
+overlap,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
