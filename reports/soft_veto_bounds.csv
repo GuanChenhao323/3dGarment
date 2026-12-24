@@ -1,0 +1,4 @@
+arm,n,eligible,low,high
+soft,500,301,15,19
+weak,500,301,2,14
+within,500,301,13,17

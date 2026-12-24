@@ -1,0 +1,4 @@
+arm,n,rule_error,self_error,both,shared_all,prior_complete,unseen
+soft,3,3,0,0,2,3,0
+weak,3,3,0,0,2,3,0
+within,3,3,0,0,2,3,0
