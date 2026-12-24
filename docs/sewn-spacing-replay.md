@@ -44,3 +44,14 @@ Run `python -B -m pytest -p no:cacheprovider -q tests/test_seam_spacing_reports.
 ```bash
 taskset -c 27 "${cpu[@]}" -m experiments.structure.replay_spacing_control "$ft" "$data" "$serial" "$plain" "$relations" "$receiver/full" "$vectors/full" "$vectors/signed_a9dc136e/full" "$star" "$paired" "$refs"
 ```
+
+## Training receipts
+
+The matched pilot (128 drawings and two epochs) reproduced the original Free weights. Its receipt is `b1d5e9c045106115da26371f18f644eb93636f2990689ccbaea59b99f0f13087`. The [trainer](../experiments/structure/train_sewn_spacing.py) then completed 18 full epochs on 10,000 designs. In every epoch the archive contains 301,662 stitches and 2,084,378 unordered pairs of sewn edges within panels. All six tracked loss terms remained finite. The full receipt is `46246542a9d42b9df2f929a74040aeba5911565a32acba1f066cc944b210c2e9`.
+
+| Final head | SHA-256 of private weights |
+|---|---|
+| Chord | `029ff8ca9536a4117789f5271541b064f348bff4ea59a8ca430929fc284785fe` |
+| Spacing | `e9205e2cad1e78208e8db651c2fa42215e01fdcb2171741dd9abb8aa02d5dbe6` |
+
+The control replay in 6083d45f reproduced the first eight archived drawings and their score vectors. Four of the eight had signed maps and also reproduced the location measures. The first eight images for the new heads produced 16 projections. The prediction receipt `ad3a3491de5a590c5111116e7913c342c29bcddd623bd80ffc00a1c349cc7af7` links to the full fit. Training checks alone cannot establish a change in design fidelity or sewing outcomes.
