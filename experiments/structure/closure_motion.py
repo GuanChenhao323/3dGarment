@@ -15,7 +15,7 @@ from sewable.eval import metrics
 from sewable.gen.stitch_program import compact
 
 SPEC = Path("docs/closure-motion.md")
-STUDY = "closure_motion"
+STUDY = "timing_motion"
 ARCHIVES = {
     src.STUDY: "564448a33ddd1559bd785abc364a988fac40732fd533a6b8433217234ec77b30",
     "boundary_swaps": src.ARCHIVES["boundary_swaps"],
@@ -160,7 +160,7 @@ def tables(rows):
             ("full", "baseline"),
         ):
             changes.append(contrasts(sub, a, b, head))
-    return {"closure_motion.csv": totals, "closure_motion_pairs.csv": changes}
+    return {"timing_motion.csv": totals, "timing_motion_pairs.csv": changes}
 
 
 def run(root, paired, refs, published):
