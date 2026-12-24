@@ -1,0 +1,21 @@
+# Can the model preserve differences between similar panels?
+
+The [panel choice diagnosis](timing-assignment-results.md) motivates a training loss on pairs of panels. The earlier [orbit margin](orbit-results.md) differentiated an assignment cost and gained some matches at a cost in cut failures and IoU. Here we supervise the difference of two support functions directly. No assignment search is needed at training or inference.
+
+## Related design choices
+
+[SewFusion](https://arxiv.org/html/2609.23548v1) generates discrete topology autoregressively and conditions continuous panel geometry on it. Its Panel-Forcing procedure exposes training to predicted topology. Holding our image plans fixed isolates the coordinate model, so this study cannot measure a change in topology robustness. [Wang et al.](https://arxiv.org/html/2607.21213v1) infer seams on supplied panels. Their graph includes scale descriptors and geometric relationships between candidate panels. We ask whether relative geometry can instead supervise drawing a panel when its neighbors have already been predicted. [Son and Nam](https://www.iacst.org/iacst/Conferences/icct2026/program_paper_view.php?submitno=1721) relate an edge's function to panel type, partner and position. Here a generated edge has only its address and predicted partner. We use no reference role names in the generator or the evaluator.
+
+## Frozen training comparison
+
+For each panel take the supports of its vertices in 16 equally spaced unit directions starting at positive x. Subtract the support contribution from the center of its axis-aligned bounding box. This descriptor ignores translation, cyclic indexing, concavities and curve interiors. Do not normalize away size, mirror or rotate the panel.
+
+In each training garment construct the undirected matrix of stitch multiplicities including loops. A candidate pair must change this matrix under the transposition of just those two panels. This excludes exact two-panel exchange symmetries. More general automorphisms are possible. For each anchor choose the closest candidate by root mean squared target support difference, ignoring differences under 0.001 mm and resolving equal costs by panel order. Keep directed choices, including mutual choices. Never pair across garments.
+
+Let e_i be the predicted support vector minus the target one, and s the larger of 20 mm and the pair's target descriptor distance. Solo averages smooth L1 on e_i / s and e_j / s separately. Relative uses (e_i − e_j) / (2s), giving the same penalty as Solo on opposite errors and zero for a shared error. Average over directions and selected pairs, beta 0.1. Use zero for a batch without pairs. Both add 0.125 times the loss to the original Free objective. Keep the original coordinate and seam terms. Evaluate supports on the integrated Free vertices used by the [chord comparison](chord-frame.md).
+
+Use the same optimizer, seed, step order, architecture, cached training inputs and 18 epochs over 10,000 designs as Free. First replay the 128-design two-epoch pilot, require identical control weights, finite gradients and at least one informative pair. Record pair coverage. No target pairing or support data are available at inference. No tuning by validation scores.
+
+## Image-only evaluation
+
+Hold Joint plans, predicted curves, Separate gather instructions, Interval attachment, construction and 10 mm projection fixed. Preserve all 500 generated designs including failures. Verify the early Free replay, then independently score every arm on initial and final geometry after sealing the predictions. Use the prior 111 unseen contours, 42 new multigraphs, 177 exact structures and 59 initial misses. The primary test is Relative versus Solo on complete initial correspondence. Include Free, signed verification and signed Joint, T1 failures, T2, panel IoU and stitch F1. Use paired design intervals with 10,000 resamples and seed 1212. Require more complete matches than both Solo and Free, more signed verified and signed Joint passes than Free, no additional cut failures and mean IoU and F1 no more than .001 below Free before considering replacement. A gain restricted to a previously diagnosed subset is exploratory. Keep all reserved tests separate.
