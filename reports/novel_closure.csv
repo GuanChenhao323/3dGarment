@@ -1,0 +1,13 @@
+group,arm,eligible,seams,excluded,over,rejected,cut,no_exclusions
+all,predicted,22,1230,121,310,0,13,1
+all,free,22,1230,172,956,0,11,0
+all,equal,22,1230,162,279,0,14,2
+all,shift,22,1230,259,481,0,13,1
+exact,predicted,9,518,59,136,0,5,0
+exact,free,9,518,77,401,0,4,0
+exact,equal,9,518,76,132,0,6,0
+exact,shift,9,518,109,216,0,5,0
+other,predicted,13,712,62,174,0,8,1
+other,free,13,712,95,555,0,7,0
+other,equal,13,712,86,147,0,8,2
+other,shift,13,712,150,265,0,8,1
