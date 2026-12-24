@@ -918,4 +918,6 @@ We [projected the same five construction and timing controls](../docs/projected-
 
 On [the 23 wins before projection](../docs/gather-separation-results.md) all measured lengths were incompatible with at least one counterfactual equality, but only one drawing excluded setting every gather to 1.10. At the target receiving length y, a gather ratio r excludes a joint solution with 1.10 under both 3 mm residual tests when |r − 1.10| y > 3(r + 1.10). Among 296 images with at least one such gather, 143 matched the signed order, 22 also met the location threshold, 16 also recovered all sites and donors, and one passed the remaining amount and geometry checks. Without the location threshold only two of 143 recovered every gather command. Geometry and numerical recovery both limit performance.
 
+On [joining the archives by drawing](../reports/gather_win_identity.csv), the single win that excluded 1.10 was also the only one of the 23 missed by both the constant and training lookup controls during construction. The remaining 22 wins passed under both controls.
+
 The 23 initial gains and the 22 independent neutral verification gains shared 19 images. The largest single full contour contributed ten net gains on the first endpoint and eleven on the second. Weighting each full contour equally reduced the effects to 1.33 and 0.77 percentage points, respectively.

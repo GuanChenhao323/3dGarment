@@ -2,7 +2,9 @@
 
 [Protocol](gather-separation.md) · [Counts](../reports/gather_separation_counts.csv) · [Ordered checks](../reports/gather_separation_flow.csv) · [Overlap](../reports/gather_separation_overlap.csv) · [Clusters](../reports/gather_separation_groups.csv) · [Decision](../reports/gather_separation_gate.csv)
 
-All 23 Predicted wins over equality on the [initial 20 mm screen](closure-localization-results.md) recovered the reference gather sites, donors and amounts within the existing instruction tolerance. Regrading the same measured seam lengths under equality ruled out all 23. Replacing the target gather ratios by 1.10 ruled out only **one**. This intervention leaves the drawings unchanged. The [separate reconstruction experiment](closure-lookup-location-results.md) actually ran construction with 1.10 and reproduced 22 wins. Those totals alone do not identify the same exceptional image.
+All 23 Predicted wins over equality on the [initial 20 mm screen](closure-localization-results.md) recovered the reference gather sites, donors and amounts within the existing instruction tolerance. Regrading the same measured seam lengths under equality ruled out all 23. Replacing the target gather ratios by 1.10 ruled out only **one**. This intervention leaves the drawings unchanged. The [separate reconstruction experiment](closure-lookup-location-results.md) actually ran construction with 1.10 and reproduced 22 wins.
+
+We [joined the two interventions by the initial drawing receipt](../reports/gather_win_identity.csv). The single win that ruled out 1.10 was exactly the case missed by both Local and Fixed during reconstruction. The remaining 22 passed under both controls, and 19 of these also won under neutral projection. Thus the exceptional win supplies evidence about the amount on one design. It did not win under the independent neutral comparison. Run `python -B -m experiments.structure.compare_gather_wins "$star"` on the server to print the aggregate table.
 
 ## Distinguishing a ratio from 1.10
 

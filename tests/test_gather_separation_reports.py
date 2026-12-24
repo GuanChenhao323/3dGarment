@@ -98,3 +98,19 @@ def test_endpoints():
         assert x["groups"] == (325 if key == "contour" else 262)
         assert x["delta_ppm"] == 2000 * net
         assert x["leave_min"] == net - x["max_gain"]
+
+
+def test_identity_of_exception():
+    data = [numeric(x) for x in read("gather_win_identity")]
+    assert len(data) == 8
+    assert (
+        len({(x["excludes_fixed"], x["fixed_pass"], x["local_pass"]) for x in data})
+        == 8
+    )
+    assert sum(x["wins"] for x in data) == 23
+    assert sum(x["also_neutral_win"] for x in data) == 19
+    assert all(0 <= x["also_neutral_win"] <= x["wins"] for x in data)
+    assert sum(x["wins"] for x in data if x["excludes_fixed"]) == 1
+    for x in data:
+        if x["wins"]:
+            assert x["fixed_pass"] == x["local_pass"] == 1 - x["excludes_fixed"]
