@@ -1,0 +1,38 @@
+# Reproducing the sewn-edge spacing comparison
+
+[Registered development protocol](sewn-spacing-training.md) · [Training](../experiments/structure/train_sewn_spacing.py) · [Generation](../experiments/structure/draw_sewn_spacing.py) · [Evaluation](../experiments/structure/grade_sewn_spacing.py)
+
+The [S201](vector-seam-location-results.md) through [S204](intrinsic-seam-spacing-results.md) scripts each take the same three arguments in the order ROOT, PAIRED, REFS. The original sealed inputs must remain available on the research server. Use the existing environment with the repository, scripts and GarmentCode on PYTHONPATH, one CPU thread per math library and the same training cache. Use an empty study output for a new fit. The original replay command requires exact parent hashes. Compute only on the server. Do not relocate private inputs or export weights, images or case records.
+
+```bash
+set -euo pipefail
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PWD:$PWD/scripts:$HOME/GarmentCode"
+cpu=(nice -n19 "$HOME/venvs/sewable/bin/python" -B)
+refs="$HOME/sim_outputs/sft/freeze_v2_len/sft.val.jsonl"
+star="$HOME/sim_outputs/anonymous_e786812/boundary_projected_99f89d8a/conditional_131e9c7c"
+v="$HOME/sim_outputs/visual_a15c70a/frozen_e127656"
+pr="$v/project_6eb8869/full"
+ft="$pr/features"
+data="$pr/data"
+serial="$pr/fit"
+plain="$v/plain_fb1ddfe/full/fit"
+paired="$HOME/sim_outputs/stitch_program_0f9e492/paired"
+tr="$v/plain_fb1ddfe/transfer_e1629c4"
+relations="$tr/full/relations"
+vertex="$tr/vertex_d795ce8"
+receiver="$vertex/receiver_7aedf34"
+vectors="$receiver/inverse_4ea3e58/prefix_7cc0a1b6/address_855d7633/plan_9a7eafd1/check_78a3613/order_89582e3/assign_d5dd1276/parts_1e4b200b/blind_c33a0efc/verify_41557e29/pool_8aca902a/vectors_81af82e1"
+args=("$ft" "$data" "$serial" "$plain" "$relations")
+for part in small full;do
+ extra=()
+ if [[ "$part" == small ]];then extra=(--small);fi
+ taskset -c 27 "${cpu[@]}" -m experiments.structure.train_sewn_spacing "${args[@]}" "$receiver/$part" "$vectors/$part" "$star" "${extra[@]}"
+done
+taskset -c 27 "${cpu[@]}" -m experiments.structure.draw_sewn_spacing "$ft" "$data" "$serial" "$plain" "$relations" "$receiver/full" "$vectors/full" "$vectors/signed_a9dc136e/full" "$star" "$paired"
+taskset -c 27 "${cpu[@]}" -m experiments.structure.grade_sewn_spacing "$star" "$paired" "$refs"
+```
+
+The three new scripts use the original Free training order, image plans and paired validation set. Pilot training replays the control weights, checks 3,971 stitches per epoch and locks the target loss configuration before full training. Full training verifies 301,662 stitches per epoch. The raw training loss log stores the four parent terms followed by the Chord and Spacing penalties. The generated predictions are sealed independently of their reference scores. Use `--published` on the last two commands to verify existing archives after exporting the approved aggregate tables. Do not launch duplicate training while a fit is active.
+
+The fixed-map analysis compares the same sewn endpoints in each arm. If a drawing fails, we record an obstruction and sort its RMS after all finite values for the median. The ordinary geometric assignment remains independent of this diagnostic. Paired binary contrasts use the mean of within-image differences. RMS contrasts use a difference of medians and the same resampled image indices in both arms. Use `python -B -m paper.plot_seam_spacing` to regenerate the example and observed obstruction counts from the public S204 table.

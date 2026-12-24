@@ -887,3 +887,15 @@ Allowing a reference-informed choice between Program's own instructions and the 
 ## S128. Estimating continuous amounts before execution
 
 We [searched numerical intervals](../docs/robust-amount-results.md) for the amount supported by the largest training weight under the original instruction tolerance. Among equally supported numbers we also tried favoring those that would satisfy a training example's reference residual if the predicted residual were at most 0.99 mm. Both searches used the same roles, length-conditioned weights, solver and refinement. On 500 images each, both selected the same set of Joint successes, 66 Program and 69 Geometry. The observed-number control achieved 68 and 71. Each generator lost one case to an incorrect number and one to a final reference length violation. All four losses exceeded the threshold by more than 0.01 mm.
+
+## S129. Locating sewn edges on a correctly connected drawing
+
+The Vector generator reproduced the signed sewing order of 301 out of 500 targets. We [restricted correspondence to signed maps](../docs/vector-seam-location-results.md) and selected the map minimizing the sum over panels of outline Chamfer and mean sewn-edge Chamfer. All 301 maps stayed fixed after projection. Of 113 drawings with complete instruction recovery, every one passed the directed reference residual test and four failed cutting. This gave 109 diagnostic successes compared with 87 under the original signed evaluator. The extra 22 depend on supplying the reference sewing graph at evaluation time.
+
+An [independent enumeration](../docs/vector-location-scale-results.md) checked the maps and minimized the worst location error over them. Only ten of the 301 drawings placed every sewn endpoint within 20 mm of its target before and after solving under a common signed map. Fitting one global scale per drawing removed a median 9.6% of the squared error on the original 87. Midpoint displacement accounted for a median 66.4% of the error. A [rigid edit of consecutive sewn edges](../docs/sewn-run-slide-results.md) preserved the original lengths and cut checks on all 99 drawings admitting a change. Even with target coordinates supplied, translating each run toward its target removed only 3.38% of pooled squared error over the 109 after recentering.
+
+## S130. An intrinsic check on seam placement
+
+![Single-edge and between-edge obstructions at fixed correspondence](seam_spacing.svg)
+
+Two points each within a distance h of their targets can differ in separation by at most 2h. This necessary condition survives any rotation and translation of a panel. At h = 20 mm, [67 of 109 diagnostic successes](../docs/intrinsic-seam-spacing-results.md) failed this test on a single sewn chord. Seventeen more failed between two different edges. We also checked the least possible panel RMS under proper rigid motions. The union of all obstructions was 84. Of the remaining 25, fourteen had an observed alignment placing every endpoint within the limit and eleven remained unresolved. All tests use the same signed correspondence. Changing the correspondence and rotating the panels jointly remains untested.

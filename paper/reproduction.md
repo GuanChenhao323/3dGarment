@@ -2062,3 +2062,5 @@ The [joint boundary and late-reader experiments](../docs/port-panel-results.md#r
 The [independent ranking audit](../docs/port-certificates-results.md#reproduction) records integer ties separately from differences in the proposed graphs. Rebuild the S60 paired comparison with `python -B -m experiments.structure.plot_port_contrasts`.
 
 For S126–S128, follow the [signed correspondence replay](../docs/signed-panel-reach-results.md), [fixed command bound](../docs/fixed-program-bound-results.md) and [continuous amount comparison](../docs/robust-amount-results.md#replay) on the server. Regenerate the S127 graphic from public counts with `python -B -m paper.plot_fixed_commands`.
+
+For S129–S130 and the paired geometry training experiment, follow the [spacing replay](../docs/sewn-spacing-replay.md). The [figure generator](plot_seam_spacing.py) uses an illustrative panel and anonymous counts. No research drawing is embedded in the figure.

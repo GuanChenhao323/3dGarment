@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="660" viewBox="0 0 1260 660" role="img" aria-labelledby="t d">
+<title id="t">Two sewn edges can retain their lengths while their separation changes</title>
+<desc id="d">Schematic of two 60 mm edges with a gap error of 60 mm. On 109 signed diagnostic successes, 67 have a single chord obstruction and 17 more have a distance obstruction between different edges.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="46" font-family="Arial, sans-serif" font-size="33" fill="#143346" font-weight="700" text-anchor="start">A correct seam length leaves its location open</text>
+<text x="34" y="82" font-family="Arial, sans-serif" font-size="21" fill="#506877" font-weight="400" text-anchor="start">The same panel can place two sewn edges at different distances from one another.</text>
+<path d="M622 130 L622 535" stroke="#D3DEE1" stroke-width="2" fill="none"/>
+<text x="34" y="145" font-family="Arial, sans-serif" font-size="23" fill="#143346" font-weight="700" text-anchor="start">A    Two 60 mm sewn edges</text>
+<text x="655" y="145" font-family="Arial, sans-serif" font-size="23" fill="#143346" font-weight="700" text-anchor="start">B    Fixed correspondence after solving</text>
+<text x="655" y="181" font-family="Arial, sans-serif" font-size="19" fill="#506877" font-weight="400" text-anchor="start">109 drawings passed the signed diagnostic on 500 images.</text>
+<text x="38" y="195" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="700" text-anchor="start">Target</text>
+<path d="M40 260 H580 L562 339 Q310 318 58 339 Z" fill="#F0F5F6" stroke="#506877" stroke-width="2"/>
+<path d="M100 260 L190 260" stroke="#007471" stroke-width="9" fill="none"/>
+<text x="145.0" y="297" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="middle">60</text>
+<circle cx="100" cy="260" r="6" fill="#007471"/>
+<circle cx="190" cy="260" r="6" fill="#007471"/>
+<path d="M430.0 260 L520.0 260" stroke="#007471" stroke-width="9" fill="none"/>
+<text x="475.0" y="297" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="middle">60</text>
+<circle cx="430.0" cy="260" r="6" fill="#007471"/>
+<circle cx="520.0" cy="260" r="6" fill="#007471"/>
+<path d="M190 221 L190 250" stroke="#506877" stroke-width="1.5" fill="none"/>
+<path d="M430.0 221 L430.0 250" stroke="#506877" stroke-width="1.5" fill="none"/>
+<path d="M190 230 L430.0 230" stroke="#506877" stroke-width="1.5" fill="none"/>
+<text x="310.0" y="219" font-family="Arial, sans-serif" font-size="19" fill="#506877" font-weight="700" text-anchor="middle">160 mm</text>
+<text x="38" y="379" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="700" text-anchor="start">Shifted edge</text>
+<path d="M40 444 H580 L562 523 Q310 502 58 523 Z" fill="#F0F5F6" stroke="#506877" stroke-width="2"/>
+<path d="M100 444 L190 444" stroke="#B24424" stroke-width="9" fill="none"/>
+<text x="145.0" y="481" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="middle">60</text>
+<circle cx="100" cy="444" r="6" fill="#B24424"/>
+<circle cx="190" cy="444" r="6" fill="#B24424"/>
+<path d="M340.0 444 L430.0 444" stroke="#B24424" stroke-width="9" fill="none"/>
+<text x="385.0" y="481" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="middle">60</text>
+<circle cx="340.0" cy="444" r="6" fill="#B24424"/>
+<circle cx="430.0" cy="444" r="6" fill="#B24424"/>
+<path d="M190 405 L190 434" stroke="#506877" stroke-width="1.5" fill="none"/>
+<path d="M340.0 405 L340.0 434" stroke="#506877" stroke-width="1.5" fill="none"/>
+<path d="M190 414 L340.0 414" stroke="#506877" stroke-width="1.5" fill="none"/>
+<text x="265.0" y="403" font-family="Arial, sans-serif" font-size="19" fill="#506877" font-weight="700" text-anchor="middle">100 mm</text>
+<text x="657" y="230" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="700" text-anchor="start">Single edge exceeds the limit</text>
+<text x="1207" y="230" font-family="Arial, sans-serif" font-size="21" fill="#143346" font-weight="700" text-anchor="end">67</text>
+<rect x="657" y="242" width="550" height="14" fill="#EDF2F4"/>
+<rect x="657" y="242" width="338.07339449541286" height="14" fill="#143346"/>
+<text x="657" y="306" font-family="Arial, sans-serif" font-size="19" fill="#B24424" font-weight="700" text-anchor="start">Only between edges</text>
+<text x="1207" y="306" font-family="Arial, sans-serif" font-size="21" fill="#B24424" font-weight="700" text-anchor="end">17</text>
+<rect x="657" y="318" width="550" height="14" fill="#EDF2F4"/>
+<rect x="657" y="318" width="85.77981651376147" height="14" fill="#B24424"/>
+<text x="657" y="382" font-family="Arial, sans-serif" font-size="19" fill="#506877" font-weight="700" text-anchor="start">Unresolved</text>
+<text x="1207" y="382" font-family="Arial, sans-serif" font-size="21" fill="#506877" font-weight="700" text-anchor="end">11</text>
+<rect x="657" y="394" width="550" height="14" fill="#EDF2F4"/>
+<rect x="657" y="394" width="55.5045871559633" height="14" fill="#506877"/>
+<text x="657" y="458" font-family="Arial, sans-serif" font-size="19" fill="#007471" font-weight="700" text-anchor="start">A feasible alignment was found</text>
+<text x="1207" y="458" font-family="Arial, sans-serif" font-size="21" fill="#007471" font-weight="700" text-anchor="end">14</text>
+<rect x="657" y="470" width="550" height="14" fill="#EDF2F4"/>
+<rect x="657" y="470" width="70.64220183486239" height="14" fill="#007471"/>
+<path d="M34 561 L1220 561" stroke="#D3DEE1" stroke-width="2" fill="none"/>
+<text x="34" y="599" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">If every endpoint is within 20 mm of its target, any two endpoints on the same panel must be within 40 mm</text>
+<text x="34" y="627" font-family="Arial, sans-serif" font-size="20" fill="#143346" font-weight="400" text-anchor="start">of their target separation. In A the gap differs by 60 mm. No translation or rotation can remove that difference.</text>
+</svg>
