@@ -1,0 +1,7 @@
+arm,mode,n,ee,vf,uncertain,edges,removed,added,end,clear,target,immediate_left,immediate_new,recurrence,left,other_left,seam_over,clean,max_gap_change_um,max_motion_um,eligible
+both,base,6,13,0,0,8,0,0,14,0,9,9,0,0,9,5,0,0,0.0,0.0,0
+both,restore,6,13,0,0,8,9,0,5,4,9,0,0,1,1,4,1,3,214.17,4707.447,1
+both,project,6,13,0,0,8,10,0,4,5,9,0,0,0,0,4,0,5,0.0,4002.662,1
+sew,base,6,16,0,0,9,0,0,12,0,7,7,0,0,7,5,0,0,0.0,0.0,0
+sew,restore,6,16,0,0,9,7,0,5,5,7,0,0,0,0,5,1,4,214.17,4707.447,1
+sew,project,6,16,0,0,9,7,0,5,5,7,0,0,0,0,5,0,5,1.476,4002.662,1

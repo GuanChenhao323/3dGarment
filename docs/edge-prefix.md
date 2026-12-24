@@ -1,0 +1,11 @@
+# Does online edge projection delay the first failure?
+
+The [one-step intervention](edge-substep-results.md) knew when a failure was about to occur. Remove that information. Reuse the six initially clear source garments on the same CPU at 25 mm. Use sewing with body, the primary condition. At every integration from the first substep onward, while the previous substep ended clear, find all nonlocal intersecting face pairs at the integrated positions. Classify each first contact from the two endpoints, merge duplicate edges and apply the same capped projection once. Make no correction to non-edge or ambiguous contacts. Test restoration independently using its own trajectory. Run the unmodified original as the paired baseline.
+
+Use the same 40 gravity-free frames, ten substeps each. Stop interventions at the first substep that ends with a nonlocal intersection, and complete all remaining frames under the original solver. This avoids applying an incoming-side projection to already tangled cloth. No future positions, reference onset times or later pair identities may enter the intervention. Verify all baseline frames against their saved positions and the first failure against the earlier substep trace. Require identical histories before the first intervention. Repeat the first garment before all six.
+
+## Decision
+
+Report the number of clear substeps before first failure, right-censored at 400. Count a meaningful delay as at least ten more clear substeps (one frame), with no more than 0.1 mm extra mean seam separation at frame 39. Count earlier failures, new failures before one frame of improvement, and no change separately. At the first failing step distinguish terminal pairs already present immediately after the intervention from later pairs. Count affected frames and final intersecting pairs. Retain all designs even if intervention ends early.
+
+Require at least three meaningful delays, zero earlier failures, no increase in total affected frames and no increase in the number of intersecting garments at frame 39 before further testing. If both pass, prefer restoration unless projection gives more meaningful delays. If neither passes, keep the original simulator and stop the integration-only branch. This checks whether an early local fix lasts through sewing. It provides no evidence for final drape or a generated pattern comparison.

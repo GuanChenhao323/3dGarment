@@ -821,3 +821,7 @@ Among 159 self-compliant Shared projections with incomplete matching and an inco
 ## S116. Which primitives touch first on the source controls?
 
 On five initially clear source garments with persistent integration crossings, all nine affected face pairs first touched along two edges under [linear interpolation of the integration step](../docs/crossing-update-results.md). With the body present, five additional pairs entered during vertex correction, all through vertex–face contact. Without the body, all seven persistent integration pairs began with edge contacts. These counts identify a candidate intervention on six fixed trajectories per condition. They do not measure detector recall.
+
+## S117. Does an edge correction help in the affected substep?
+
+On [six matched source replays](../docs/edge-substep-results.md) with the body, we selected the time from the archived failure but chose edge contacts using only the integration endpoints. A single inverse-mass-weighted normal projection cleared all nine persistent integration pairs with no new terminal intersections. Restoring the same endpoints left one. Five of six garments ended the substep clear after projection, four after restoration and none without intervention. The only garment still intersecting after projection retained four pairs from the original vertex correction group.
