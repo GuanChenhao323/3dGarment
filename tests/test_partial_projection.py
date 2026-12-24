@@ -27,7 +27,9 @@ def fixture():
         v = np.array([[0.0, 0.0], [w, 0.0], [w, 100.0], [0.0, 100.0]])
         e = [(0, 1), (1, 2), (2, 3), (3, 0)]
         panels[name] = Panel(name, v, e, [Line(v[i], v[j]) for i, j in e])
-    p = Pattern("trial", panels, [])
+    from sewable.core.pattern import Stitch
+
+    p = Pattern("trial", panels, [Stitch((a, 0), (b, 0)) for a, b in ("ab", "cd")])
     q = p.copy()
     for k in "ac":
         q.panels[k].vertices[1, 0] += 7
