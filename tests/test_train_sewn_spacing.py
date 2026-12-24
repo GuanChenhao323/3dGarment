@@ -4,7 +4,7 @@ from experiments.structure.train_sewn_spacing import base, pair_indices, penalti
 
 
 def test_panel_membership_and_shared_corner():
-    idx = torch.tensor([[0, 1], [1, 2], [3, 4], [5, 6], [6, 7], [7, 4]])
+    idx = torch.tensor([[0, 1], [1, 2], [3, 0], [5, 6], [6, 7], [7, 4]])
     pairs = pair_indices(base.topology([4, 4], idx, 8))
     assert len(pairs) == 6
     assert {tuple(r) for r in pairs[:, :, 0].tolist()} == {
