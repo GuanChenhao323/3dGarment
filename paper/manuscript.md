@@ -210,6 +210,10 @@ We then ranked all 2,477 predicted gathers by the [probability of equality or ea
 
 ### 5.4 Editing, export and assembly
 
+**Do correct instructions suffice for an edit?** On the 111 signed verified Vector drawings, all 24 failures of full program recovery involved ease. We [changed either end of every stitch by ±6 mm](../docs/verified-edit-results.md), giving 7,656 edits. A pass requires the requested length, a valid cut and all independent seams within tolerance at their original addresses. Allowing incident arcs to keep their sweep while scaling their radius with the chord unlocked 588 previously blocked edits. The original 7,068 responses stayed fixed. Whole-design success with the predicted instructions rose from 81.47% to 91.53%, weighting designs equally.
+
+With this retry, replacing incorrect instructions by independent declarations recovered 79 of 368 affected edits without a loss. On the other 7,288 edits, moving to the nearest permitted length passed the edited seam six more times than transporting the observed length ratio, yet damaged a neighbor 76 more times. Across all 111 drawings the ratio response led the predicted program by 1.71 percentage points (paired 95% interval 1.14 to 2.32). A permitted interval leaves a choice of length. The nearest choice can propagate poorly to adjacent seams.
+
 **Should an edit preserve the observed proportion?** Where the emitted and lookup roles disagreed, we [changed either edge by ±6 mm](../docs/locked-edge-results.md), pinned it and updated the opposite edge within a 10 mm per-vertex budget. A local pass requires the intended length change, a passing independent target, no newly broken matched neighbor and no cutting failure. Of 1,589 Program disagreements, 572 matched a reference and 226 passed before editing. On these 226, the mean success rate over 73 designs was 39.96% for emitted roles, 51.51% for lookup and 71.96% for propagating the measured ratio. The latter reuses lengths already known to satisfy the check.
 
 ![Local edits before and after separating initially passing seams](locked_response.svg)

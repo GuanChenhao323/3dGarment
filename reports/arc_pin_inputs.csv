@@ -1,0 +1,5 @@
+arm,edge,blocks,pinned
+keep,arc,340,340
+keep,line,248,248
+soft,arc,12,12
+soft,line,24,24
