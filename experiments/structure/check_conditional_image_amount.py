@@ -46,8 +46,9 @@ def summary(items):
     return rows
 
 
-def run(root, paired, refs, receipt):
-    folder = root / grade.STUDY
+def run(root, paired, refs, receipt, cells=False):
+    folder = root / ("grade_conditional_cells" if cells else grade.STUDY)
+    inputs = "conditional_cells/full" if cells else "conditional_image_amount/full"
     idx = old.bind(folder, receipt)
     tag = old.read(folder / "protocol.json")
     if tag["paired"] != old.digest(paired / "paired.json") or tag["refs"] != old.digest(
@@ -65,7 +66,7 @@ def run(root, paired, refs, receipt):
             ("draw", 1),
             ("closure_localization", 2),
             ("gather_separation", 3),
-            ("conditional_image_amount/full", 4),
+            (inputs, 4),
         ):
             if sources[k][f] != row["input"][j]:
                 raise ValueError("Source order")
@@ -77,8 +78,8 @@ def run(root, paired, refs, receipt):
         )
         raw = old.checked(root / "draw", sources["draw"], i)
         pred = old.checked(
-            root / "conditional_image_amount/full",
-            sources["conditional_image_amount/full"],
+            root / inputs,
+            sources[inputs],
             i,
         )["pred"]
         gt, decl = grade.src.base.reference(database[i - 1])
@@ -138,4 +139,5 @@ if __name__ == "__main__":
     for k in ("root", "paired", "refs"):
         p.add_argument(k, type=Path)
     p.add_argument("receipt")
+    p.add_argument("--cells", action="store_true")
     run(**vars(p.parse_args()))
