@@ -1,0 +1,3 @@
+a,b,lower_ppm,counts_and_fidelity,retain,pass
+pre_early,pre_late,32000,0,1,0
+post_early,post_wide,12000,1,1,1

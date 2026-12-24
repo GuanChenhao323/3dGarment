@@ -1,0 +1,7 @@
+# Conditional projection replay
+
+The [post-projection priority comparison](cut-route-results.md) computed both outcomes to evaluate both priorities. For deployment of PostEarly alone, a clean Early output is final whatever Wide would do. Only an Early T1 failure can change this decision. Verify exact execution equivalence on the sealed 500 image inputs before claiming a reduction in projection calls.
+
+Supply the neutral and conditioned drafts, their common stitch operands and predicted gather list. The Interval attachment is unchanged. Recompute Early at 10 mm, restore the solved drawing and check T1. Return immediately if it passes. Otherwise solve the neutral draft at max(10 mm, peak displacement of Early from neutral), adopting Wide only if clean. Keep the Early result with a failure flag if both fail. Reject missing inputs and solver errors explicitly. Preserve the entire original archive and denominator. No reference or score enters the procedure.
+
+On eight pilot designs and then all 500 compare each attempted solution record exactly with its original and each chosen branch with the sealed PostEarly choice. Compare the live output against the expected final geometry and T1 flag. Count actual calls to the projection API. The expected schedule given S160 is 500 initial calls and 80 fallbacks rather than 1,000 calls for always evaluating both. Projection calls need not correspond one-to-one with optimizer invocations. No wall-clock speedup or additional independent success is claimed. A mismatch invalidates reuse of grades.
