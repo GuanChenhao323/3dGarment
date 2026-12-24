@@ -1,0 +1,16 @@
+group,n,metric,full0_wide0,full0_wide1,full1_wide0,full1_wide1
+eligible,177,complete,52,4,7,114
+eligible,177,signed_verified,61,1,12,103
+eligible,177,signed_joint,61,1,12,103
+miss,59,complete,52,0,7,0
+miss,59,signed_verified,54,0,5,0
+miss,59,signed_joint,54,0,5,0
+image,4,complete,3,0,1,0
+image,4,signed_verified,3,0,1,0
+image,4,signed_joint,3,0,1,0
+gain,57,complete,28,4,4,21
+gain,57,signed_verified,31,1,11,14
+gain,57,signed_joint,31,1,11,14
+shared,48,complete,24,4,3,17
+shared,48,signed_verified,27,1,6,14
+shared,48,signed_joint,27,1,6,14
