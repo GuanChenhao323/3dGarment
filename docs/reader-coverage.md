@@ -1,0 +1,15 @@
+# Where can better instructions affect a whole drawing?
+
+The [paired development study](paired8-results.md) observed a small Joint advantage on fixed Program drawings and a smaller one against Geometry with a training lookup. The [group analysis](protection-groups-results.md) did not resolve whole-drawing superiority. Quantify how much depends on recovering the complete drawing. Use the existing 500 images, fixed initial matches, archived ratings and the original 8B adapters. No reranking or new predictions. This is a descriptive decomposition with target-defined strata, never a selection policy.
+
+## Accounting
+
+Let E and P denote Emitted and Procedure on Program, C and G denote Continued and Procedure on Geometry. For T2, Strict, Verified, Joint, mean IoU and mean F1 report both full projection and the frozen protection policy. Decompose the mean E minus G into E minus P (reader at Program addresses) and P minus G (same lookup across drawings). Also check the other path E minus C plus C minus G. Require both identities separately on every image. In protected comparisons the auxiliary changes across drawings, so P minus G includes a change of auxiliary. Report the two-reader interaction (E minus P) minus (C minus G).
+
+The deployable single-image contrast is protected E versus **full** G, which needs no second pass. Include full E versus full G and both E variants versus Geometry Equality. Give the single-pass geometry controls their actual full projection and identify the added optimization work in the protected variant. Do not call C or protected G a same-cost control. Rejected outputs stay at zero. Never interpret raw totals of repaired stitches under different address coverage as matched stitch outcomes.
+
+Partition every contrast into both initially complete, Program only, Geometry only and neither. Strict requires T2 and complete initial correspondence. Verified and Joint stay zero outside a method's complete set. Include all 500 in each overall effect, measure signed contributions by stratum using the same denominator, and give positive and negative image counts. Report paired intervals on whole images and by whole target sewn order (seed 1212, 10,000 draws). Check that control totals reproduce published scores. Use the eight-image prefix before all 500.
+
+## Decision
+
+Count complete drawings missed by Program and verified by single-pass G, and the reverse under protected E. Compare the former count with the **entire** number of non-Joint protected E designs that already verify. If the former is larger, even perfect instruction recovery on currently verified drawings cannot cover this particular set of lost successes in count. Prioritize recovering missing panels and pairings. Otherwise compare the remaining failure sets before choosing between better correspondence and better instructions. The two sets are disjoint by construction. The comparison is a bound on relabeling fixed verified outputs only. A solver or generator can change verification.
