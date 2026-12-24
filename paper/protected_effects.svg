@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="878" viewBox="0 0 1300 878" role="img" aria-labelledby="t d">
+<title id="t">Protecting seams and exchanging readers on the same Program drawings</title>
+<desc id="d">Two paired comparisons with percentile intervals from resampling images and whole target sewing orders. The safeguard improves net repairs but leaves every whole-drawing decision unchanged. The Joint interval touches zero after clustering.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="49" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#143346" text-anchor="start">What changes when we protect the original seams?</text>
+<text x="34" y="87" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#506877" text-anchor="start">Differences per 100 input images on the same Program drawings. Positive values favor the first method.</text>
+<text x="34" y="145" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#143346" text-anchor="start">Least rollback versus connected correction, both with Emitted primary</text>
+<text x="860" y="184" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#506877" text-anchor="middle">Change</text>
+<text x="996" y="184" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#007471" text-anchor="middle">500 images</text>
+<text x="1176" y="184" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B24424" text-anchor="middle">262 sewn orders</text>
+<text x="295" y="184" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">−4</text>
+<path d="M295.00 196.00L295.00 432.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="395" y="184" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">0</text>
+<path d="M395.00 196.00L395.00 432.00" stroke="#506877" stroke-width="1.7" />
+<text x="495" y="184" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">4</text>
+<path d="M495.00 196.00L495.00 432.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="595" y="184" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">8</text>
+<path d="M595.00 196.00L595.00 432.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="695" y="184" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">12</text>
+<path d="M695.00 196.00L695.00 432.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="795" y="184" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">16</text>
+<path d="M795.00 196.00L795.00 432.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="34" y="231" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">New failures avoided</text>
+<text x="860" y="231" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">+5.20</text>
+<path d="M450.00 216.00L620.00 216.00" stroke="#007471" stroke-width="3" />
+<path d="M450.00 211.00L450.00 221.00" stroke="#007471" stroke-width="2" />
+<path d="M620.00 211.00L620.00 221.00" stroke="#007471" stroke-width="2" />
+<circle cx="525.00" cy="216" r="5" fill="#007471"/>
+<text x="996" y="231" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[+2.20, +9.00]</text>
+<path d="M446.55 232.00L628.86 232.00" stroke="#B24424" stroke-width="3" />
+<path d="M446.55 227.00L446.55 237.00" stroke="#B24424" stroke-width="2" />
+<path d="M628.86 227.00L628.86 237.00" stroke="#B24424" stroke-width="2" />
+<circle cx="525.00" cy="232" r="5" fill="#B24424"/>
+<text x="1176" y="231" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[+2.06, +9.35]</text>
+<text x="34" y="291" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">Net seam repairs</text>
+<text x="860" y="291" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">+4.60</text>
+<path d="M430.00 276.00L605.00 276.00" stroke="#007471" stroke-width="3" />
+<path d="M430.00 271.00L430.00 281.00" stroke="#007471" stroke-width="2" />
+<path d="M605.00 271.00L605.00 281.00" stroke="#007471" stroke-width="2" />
+<circle cx="510.00" cy="276" r="5" fill="#007471"/>
+<text x="996" y="291" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[+1.40, +8.40]</text>
+<path d="M427.29 292.00L617.11 292.00" stroke="#B24424" stroke-width="3" />
+<path d="M427.29 287.00L427.29 297.00" stroke="#B24424" stroke-width="2" />
+<path d="M617.11 287.00L617.11 297.00" stroke="#B24424" stroke-width="2" />
+<circle cx="510.00" cy="292" r="5" fill="#B24424"/>
+<text x="1176" y="291" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[+1.29, +8.88]</text>
+<text x="34" y="351" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">Verified drawings</text>
+<text x="860" y="351" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">0</text>
+<path d="M395.00 336.00L395.00 336.00" stroke="#007471" stroke-width="3" />
+<path d="M395.00 331.00L395.00 341.00" stroke="#007471" stroke-width="2" />
+<path d="M395.00 331.00L395.00 341.00" stroke="#007471" stroke-width="2" />
+<circle cx="395.00" cy="336" r="5" fill="#007471"/>
+<text x="996" y="351" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[0, 0]</text>
+<path d="M395.00 352.00L395.00 352.00" stroke="#B24424" stroke-width="3" />
+<path d="M395.00 347.00L395.00 357.00" stroke="#B24424" stroke-width="2" />
+<path d="M395.00 347.00L395.00 357.00" stroke="#B24424" stroke-width="2" />
+<circle cx="395.00" cy="352" r="5" fill="#B24424"/>
+<text x="1176" y="351" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[0, 0]</text>
+<text x="34" y="411" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">Joint passes</text>
+<text x="860" y="411" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">0</text>
+<path d="M395.00 396.00L395.00 396.00" stroke="#007471" stroke-width="3" />
+<path d="M395.00 391.00L395.00 401.00" stroke="#007471" stroke-width="2" />
+<path d="M395.00 391.00L395.00 401.00" stroke="#007471" stroke-width="2" />
+<circle cx="395.00" cy="396" r="5" fill="#007471"/>
+<text x="996" y="411" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[0, 0]</text>
+<path d="M395.00 412.00L395.00 412.00" stroke="#B24424" stroke-width="3" />
+<path d="M395.00 407.00L395.00 417.00" stroke="#B24424" stroke-width="2" />
+<path d="M395.00 407.00L395.00 417.00" stroke="#B24424" stroke-width="2" />
+<circle cx="395.00" cy="412" r="5" fill="#B24424"/>
+<text x="1176" y="411" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[0, 0]</text>
+<path d="M34.00 443.00L1264.00 443.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="34" y="483" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#143346" text-anchor="start">Emitted versus Procedure as primary, both with Least rollback</text>
+<text x="860" y="522" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#506877" text-anchor="middle">Change</text>
+<text x="996" y="522" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#007471" text-anchor="middle">500 images</text>
+<text x="1176" y="522" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B24424" text-anchor="middle">262 sewn orders</text>
+<text x="295" y="522" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">−4</text>
+<path d="M295.00 534.00L295.00 770.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="395" y="522" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">0</text>
+<path d="M395.00 534.00L395.00 770.00" stroke="#506877" stroke-width="1.7" />
+<text x="495" y="522" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">4</text>
+<path d="M495.00 534.00L495.00 770.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="595" y="522" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">8</text>
+<path d="M595.00 534.00L595.00 770.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="695" y="522" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">12</text>
+<path d="M695.00 534.00L695.00 770.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="795" y="522" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#506877" text-anchor="middle">16</text>
+<path d="M795.00 534.00L795.00 770.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="34" y="569" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">New failures avoided</text>
+<text x="860" y="569" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">+2.00</text>
+<path d="M400.00 554.00L500.00 554.00" stroke="#007471" stroke-width="3" />
+<path d="M400.00 549.00L400.00 559.00" stroke="#007471" stroke-width="2" />
+<path d="M500.00 549.00L500.00 559.00" stroke="#007471" stroke-width="2" />
+<circle cx="445.00" cy="554" r="5" fill="#007471"/>
+<text x="996" y="569" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[+0.20, +4.20]</text>
+<path d="M395.00 570.00L512.33 570.00" stroke="#B24424" stroke-width="3" />
+<path d="M395.00 565.00L395.00 575.00" stroke="#B24424" stroke-width="2" />
+<path d="M512.33 565.00L512.33 575.00" stroke="#B24424" stroke-width="2" />
+<circle cx="445.00" cy="570" r="5" fill="#B24424"/>
+<text x="1176" y="569" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[0, +4.69]</text>
+<text x="34" y="629" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">Net seam repairs</text>
+<text x="860" y="629" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">+6.80</text>
+<path d="M340.00 614.00L765.00 614.00" stroke="#007471" stroke-width="3" />
+<path d="M340.00 609.00L340.00 619.00" stroke="#007471" stroke-width="2" />
+<path d="M765.00 609.00L765.00 619.00" stroke="#007471" stroke-width="2" />
+<circle cx="565.00" cy="614" r="5" fill="#007471"/>
+<text x="996" y="629" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[−2.20, +14.80]</text>
+<path d="M343.72 630.00L752.97 630.00" stroke="#B24424" stroke-width="3" />
+<path d="M343.72 625.00L343.72 635.00" stroke="#B24424" stroke-width="2" />
+<path d="M752.97 625.00L752.97 635.00" stroke="#B24424" stroke-width="2" />
+<circle cx="565.00" cy="630" r="5" fill="#B24424"/>
+<text x="1176" y="629" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[−2.05, +14.32]</text>
+<text x="34" y="689" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">Verified drawings</text>
+<text x="860" y="689" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">+0.60</text>
+<path d="M385.00 674.00L435.00 674.00" stroke="#007471" stroke-width="3" />
+<path d="M385.00 669.00L385.00 679.00" stroke="#007471" stroke-width="2" />
+<path d="M435.00 669.00L435.00 679.00" stroke="#007471" stroke-width="2" />
+<circle cx="410.00" cy="674" r="5" fill="#007471"/>
+<text x="996" y="689" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[−0.40, +1.60]</text>
+<path d="M385.14 690.00L446.60 690.00" stroke="#B24424" stroke-width="3" />
+<path d="M385.14 685.00L385.14 695.00" stroke="#B24424" stroke-width="2" />
+<path d="M446.60 685.00L446.60 695.00" stroke="#B24424" stroke-width="2" />
+<circle cx="410.00" cy="690" r="5" fill="#B24424"/>
+<text x="1176" y="689" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[−0.39, +2.06]</text>
+<text x="34" y="749" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#143346" text-anchor="start">Joint passes</text>
+<text x="860" y="749" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#143346" text-anchor="middle">+1.20</text>
+<path d="M405.00 734.00L450.00 734.00" stroke="#007471" stroke-width="3" />
+<path d="M405.00 729.00L405.00 739.00" stroke="#007471" stroke-width="2" />
+<path d="M450.00 729.00L450.00 739.00" stroke="#007471" stroke-width="2" />
+<circle cx="425.00" cy="734" r="5" fill="#007471"/>
+<text x="996" y="749" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#007471" text-anchor="middle">[+0.40, +2.20]</text>
+<path d="M395.00 750.00L465.75 750.00" stroke="#B24424" stroke-width="3" />
+<path d="M395.00 745.00L395.00 755.00" stroke="#B24424" stroke-width="2" />
+<path d="M465.75 745.00L465.75 755.00" stroke="#B24424" stroke-width="2" />
+<circle cx="425.00" cy="750" r="5" fill="#B24424"/>
+<text x="1176" y="749" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#B24424" text-anchor="middle">[0, +2.83]</text>
+<path d="M34.00 781.00L1264.00 781.00" stroke="#D3DEE1" stroke-width="1" />
+<text x="34" y="820" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#506877" text-anchor="start">95% paired bootstrap intervals, 10,000 resamples. A sewn order groups targets with the same ordered connections.</text>
+<text x="34" y="852" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#506877" text-anchor="start">Net repairs subtract new failures. Joint requires verification, instruction recovery and satisfaction of the primary requests.</text>
+</svg>
