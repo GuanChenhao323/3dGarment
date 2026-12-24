@@ -20,6 +20,7 @@ ARCHIVES = {
         k: legacy.PARENTS[k]
         for k in ("neutral_grade", "grade_soft_veto", "audit_vector_correspondence")
     },
+    "typed_construction_grade": model.BASE,
 }
 FIELDS = (
     "valid",
@@ -69,14 +70,15 @@ def executed(e, original, trace, gt, exact):
 
 def grade(items, sig, ref, pilot):
     entries = screen.reconstruct(items[:4], sig)
-    loc, screened, previous, neutral, early, v = items[4:]
+    loc, screened, previous, neutral, early, v, typed = items[4:]
     if (
         screened["input"] != sig[:5]
         or previous["input"][1:3] != sig[2:4]
-        or previous["input"][4:] != sig[7:]
+        or previous["input"][4:] != sig[7:10]
         or neutral["input"]["draw"] != sig[2]
         or neutral["input"]["neutral_joint"] != sig[3]
         or early["input"][2] != sig[2]
+        or early["input"][3] != sig[10]
     ):
         raise ValueError("Unpaired evaluations")
     top = v["levels"]
@@ -93,7 +95,17 @@ def grade(items, sig, ref, pilot):
         e = entries[k]
         key = compact(e)
         if k in CONTROLS:
-            source = early["proof"]["keep"] if k == "predicted" else neutral["proof"]
+            # The veto archive only stores its own control trace in the pilot.
+            source = (
+                typed["proof"]["separate"] if k == "predicted" else neutral["proof"]
+            )
+            if (
+                k == "predicted"
+                and pilot
+                and source["initial"]["correspondence"]
+                != early["proof"]["keep"]["initial"]["correspondence"]
+            ):
+                raise ValueError("Pilot and full initial assignments differ")
             z = executed(
                 e,
                 previous["scores"][CONTROLS[k]],
