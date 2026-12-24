@@ -1,0 +1,9 @@
+# S127 • Is the excess outside gathers local to the request?
+
+[S125](image-closure-results.md) found a loss against equality on reference plain and ease seams. Reuse its sealed outputs with no prediction change or new weights. Retain all 500 images and check the same 301 compatible signed orders. Estimate how often the harmed non-gather seam itself has a gather request. Predeclare three mutually exclusive categories based solely on predicted geometry and requests. Direct receives a gather request. Adjacent has no such request but shares a boundary vertex with at least one requested gather side. Other has neither. Include wraparound and both sides of every stitch.
+
+For each combination of category and reference family, bound the seam count, new exclusions, rescues and net harm over the same legal order maps. Here the sign is **Predicted minus Equal** for harm. Include the union of plain and ease as its own marginal. Reproduce the S125 family intervals per image after reversing their sign. Components can exchange, so use an offset of the component seam count and solve both directions independently. Compare exclusion events on the same address before and after changing closure. Categories diagnose location, they cannot by themselves attribute causal responsibility to an individual relation.
+
+If the lower bound for new non-gather exclusions receiving a direct gather exceeds the upper bound for new non-gather exclusions everywhere else combined, prioritize testing a more selective gather reader. Otherwise examine how closure propagates a requested change to other edges. This is a development diagnosis. No reference family is available for routing or prediction.
+
+Run `python -B experiments/structure/audit_gather_locations.py "$star" "$paired" "$refs"`. First eight ranks and then all 500. Use `--published` to verify results.
