@@ -1,0 +1,8 @@
+group,n,edge,same,different,mid_same,mid_different,panel_rms,between_only,blocked,unresolved
+matched,301,251,248,117,208,87,247,21,272,15
+success,109,67,61,64,42,42,64,17,84,11
+original,87,46,43,50,24,28,43,17,63,11
+merged_only,10,9,9,7,9,7,9,0,9,0
+extra,12,12,9,7,9,7,12,0,12,0
+unseen,29,29,29,12,28,11,28,0,29,0
+novel,4,4,4,0,4,0,4,0,4,0
