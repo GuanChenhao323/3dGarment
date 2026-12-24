@@ -1,0 +1,9 @@
+group,mode,n,active,reject,accepted,gain,loss,better1,worse1,median_um,removed_ppm,fixed_center_ppm,pass_share,pass_pooled
+all,slide,109,99,0,99,82,13,36,1,489,23069,49135,0,0
+all,translate,109,99,0,99,85,9,53,0,973,33841,90195,0,0
+original,slide,87,79,0,79,64,12,28,1,570,33111,62055,0,0
+original,translate,87,79,0,79,68,7,45,0,1152,47940,117622,1,0
+merged_only,slide,10,9,0,9,9,0,6,0,1331,20144,40757,1,0
+merged_only,translate,10,9,0,9,9,0,5,0,1274,24877,51016,1,0
+extra,slide,12,11,0,11,9,1,2,0,0,8626,36627,0,0
+extra,translate,12,11,0,11,8,2,3,0,85,19960,91809,0,0
