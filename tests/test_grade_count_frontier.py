@@ -52,4 +52,5 @@ def test_counts_and_orders_are_separate():
         if z["against"] == "original" and z["group"] == "miss" and z["metric"] == "sewn"
     )
     assert r["gain"] == 10 and r["gain_new_total"] == 4 and r["loss"] == 0
-    assert not d["count_frontier_gate.csv"][0]["pass"]
+    # Ten new orders in all three groups, with unchanged program coverage.
+    assert d["count_frontier_gate.csv"][0]["pass"] == 1
