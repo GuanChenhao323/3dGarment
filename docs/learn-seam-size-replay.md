@@ -21,3 +21,7 @@ The small training receipt is `4fe5fd7223efac7a1125da5868751c0783bae2aab32424063
 The counts table reports medians across eligible images in millimetres. Goal and Drawn first take the mean absolute error in the pair norm across all stitches of each image. RMS measures both endpoints of each sewn edge after a rigid fit per panel. Invalid drawings carry infinite errors. Each paired count difference uses the full population of the row as denominator. All subgroup counts come from the same 500 images.
 
 The flow table successively requires lower requested norm error than Original, lower realized norm error, lower rigid RMS, location within 20 mm, acceptable cuts, all reference residuals within 3 mm and complete gather commands at the target receiving lengths. Each column retains only images passing all previous columns. The last column tests an additional requirement beyond combined success. These counts describe one path through the results and cannot identify the effect of changing a command on their own.
+
+## Training receipt
+
+Both models completed 5,634 updates on 301,662 pairs per epoch over 18 epochs. Each epoch visited the 10,000 training examples once. The full receipt was `4d126db7e7ebbc6fe830fede4f8ec5e82c76dddd56b4634b7177f55323920806`. The mean training loss for Side changed from 0.18446 in epoch 1 to 0.18065 in epoch 18. Pair went from 0.17460 to 0.17163. The losses use different targets and cannot rank the two predictors.
