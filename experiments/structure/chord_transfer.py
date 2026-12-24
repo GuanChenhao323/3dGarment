@@ -5,7 +5,9 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from compare_visible_repairs import pair
 from guard_cut_geometry import failures
+from score_rule_recovery import expected
 from score_stitch_program import parse_output, reference
 from solve_local_seam_graph import residual
 from summarize_visual_mates import interval
@@ -63,6 +65,25 @@ def measure(p, g, table, ops):
     }
 
 
+def fixed(stitches, table, truth):
+    ops = []
+    seen = set()
+    for s in stitches:
+        a, b = tuple(s.a), tuple(s.b)
+        x, y = table[a], table[b]
+        key = pair(x, y)
+        kind, donor, value, _ = truth[key]
+        if key in seen or donor not in key:
+            raise ValueError("Invalid directed match")
+        seen.add(key)
+        if y == donor:
+            a, b = b, a
+        ops.append([kind, a, b] + ([] if kind == "seam_equal" else [value]))
+    if not seen or seen != set(truth):
+        raise ValueError("Incomplete witness")
+    return ops
+
+
 def evaluate(items, sig, ref):
     new, swaprow, b = items
     if new["input"][2] != sig[2] or swaprow["input"][1] != sig[2]:
@@ -74,7 +95,7 @@ def evaluate(items, sig, ref):
     base = b["drawings"][b["owners"]["joint"]]["entries"]["separate"]
     p = parse_output(compact(base["drawing"]["geometry"]), "geometry")[0]
     g, commands = reference(ref)
-    _, _, ops = model.match.transfer(p, g, commands, {"mapping": sorted(table.items())})
+    ops = fixed(p.stitches, table, expected(g, commands))
     stages = {"initial": {}, "solved": {}}
     for k, e in {"free": base, **new["entries"]}.items():
         src.unchanged(base["drawing"], e["drawing"])

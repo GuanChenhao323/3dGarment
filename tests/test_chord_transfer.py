@@ -1,7 +1,20 @@
 import numpy as np
 import pytest
 
-from experiments.structure.chord_transfer import errors
+from experiments.structure.chord_transfer import errors, fixed
+from sewable.core.pattern import Stitch
+
+
+def test_fixed_witness_may_override_panel_identity():
+    a, b = ("x", 0), ("y", 0)
+    u, v = ("x", 2), ("y", 3)
+    truth = {(u, v): ("gather", u, 1.2, 100.0)}
+    table = {a: v, b: u}
+    assert fixed([Stitch(a, b)], table, truth) == [["gather", b, a, 1.2]]
+    with pytest.raises(ValueError):
+        fixed([Stitch(a, b), Stitch(a, b)], table, truth)
+
+
 from sewable.core.geometry import Line
 from sewable.core.pattern import Panel, Pattern
 
