@@ -36,6 +36,8 @@ The second and third claims place stronger demands on the method. A system can s
 
 **What a seam specifies.** [Son and Nam](https://www.iacst.org/iacst/Conferences/icct2026/program_paper_view.php?submitno=1721) label boundary intervals by function, including partial and one-to-many joins. Identifying a sleeve cap and its armhole still leaves their admissible length difference open. We call the operation and donor of a single edge pair its *role*.
 
+[Towards automatic digital garment assembly](https://arxiv.org/html/2610.20651v1#S4.SS5) predicts categorical and numerical properties on segments of supplied panels and combines them across each reconstructed seam. Seam allowance and ease answer different questions. The former specifies material beyond the sewing line. The latter bounds how much extra length one side can contribute along that line. Our solver uses a directed length relation to move vertices shared with neighboring edges, so enforcing one prediction can invalidate another.
+
 [EASE](https://arxiv.org/abs/2606.29419) controls body-relative allowance through directional scale fields. Bartol et al. disable seam length compatibility for gathers. We ask what enforcing a directed ratio adds once a solver knows which edges to exempt from equality.
 
 [EasyFashion](https://arxiv.org/html/2609.18483v1) maps predicted garment attributes into a predefined specification for parametric drafting. [Refashion Studio](https://arxiv.org/html/2510.11941v1) lets a user gather an edge by doubling its length and propagates the edit to adjacent seams. We ask whether an image-conditioned model can identify the two edges on its own generated outlines, select the operation and donor, and estimate how much extra length to allow.

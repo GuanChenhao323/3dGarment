@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="624" viewBox="0 0 1320 624" role="img" aria-labelledby="title desc">
+<title id="title">Separating the length ratio of a sewn pair from its size</title>
+<desc id="desc">Two rays change the ratio while circular arcs hold size fixed. Six conditions show counts among 296 designs whose target lengths can distinguish a ratio from 1.10.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="45" fill="#143346" font-size="28" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">A   Two quantities per stitch</text>
+<text x="30" y="80" fill="#506877" font-size="20" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">Each point specifies two material lengths.</text>
+<text x="616" y="45" fill="#143346" font-size="27" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">B   What passes when given target information?</text>
+<text x="616" y="80" fill="#506877" font-size="20" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">296 designs with a gather distinguishable from 1.10</text>
+<path d="M587 21 L587 510" stroke="#D3DEE1" stroke-width="1.3"/>
+<path d="M102.0 449 L102.0 125" stroke="#D3DEE1" stroke-width="1.3"/>
+<path d="M102 449.0 L432 449.0" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="102.0" y="474" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">0</text>
+<text x="88" y="455.0" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="end">0</text>
+<path d="M176.5 449 L176.5 125" stroke="#D3DEE1" stroke-width="1.3"/>
+<path d="M102 374.5 L432 374.5" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="176.5" y="474" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">50</text>
+<text x="88" y="380.5" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="end">50</text>
+<path d="M251.0 449 L251.0 125" stroke="#D3DEE1" stroke-width="1.3"/>
+<path d="M102 300.0 L432 300.0" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="251.0" y="474" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">100</text>
+<text x="88" y="306.0" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="end">100</text>
+<path d="M325.5 449 L325.5 125" stroke="#D3DEE1" stroke-width="1.3"/>
+<path d="M102 225.5 L432 225.5" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="325.5" y="474" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">150</text>
+<text x="88" y="231.5" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="end">150</text>
+<path d="M400.0 449 L400.0 125" stroke="#D3DEE1" stroke-width="1.3"/>
+<path d="M102 151.0 L432 151.0" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="400.0" y="474" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">200</text>
+<text x="88" y="157.0" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="end">200</text>
+<text x="95" y="113" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">Second edge (mm)</text>
+<text x="266" y="505" fill="#506877" font-size="17" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">First edge (mm)</text>
+<path d="M102 449 L436 449" stroke="#506877" stroke-width="2"/>
+<path d="M102 449 L102 125" stroke="#506877" stroke-width="2"/>
+<path d="M102 449 L422.35 128.64999999999998" stroke="#143346" stroke-width="2.6"/>
+<path d="M102 449 L262.175 128.64999999999998" stroke="#007471" stroke-width="2.6"/>
+<path d="M236.1 314.9 A189.64603871423205 189.64603871423205 0 0 0 186.81228684571593 279.37542630856814" fill="none" stroke="#B24424" stroke-dasharray="6 4" stroke-width="2.6"/>
+<path d="M337.5896856825442 213.41031431745577 A333.17412864746865 333.17412864746865 0 0 0 251.0 151.0" fill="none" stroke="#B24424" stroke-dasharray="6 4" stroke-width="2.6"/>
+<circle cx="236.1" cy="314.9" r="7" fill="#143346" stroke="white" stroke-width="2"/>
+<text x="250.1" y="329.9" fill="#143346" font-size="19" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Predicted</text>
+<circle cx="186.81228684571593" cy="279.37542630856814" r="7" fill="#007471" stroke="white" stroke-width="2"/>
+<text x="205.81228684571593" y="257.37542630856814" fill="#007471" font-size="19" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Direction</text>
+<circle cx="337.5896856825443" cy="213.41031431745571" r="7" fill="#143346" stroke="white" stroke-width="2"/>
+<text x="354.5896856825443" y="219.41031431745571" fill="#143346" font-size="19" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Magnitude</text>
+<circle cx="251.0" cy="151.0" r="7" fill="#007471" stroke="white" stroke-width="2"/>
+<text x="233.0" y="151.0" fill="#007471" font-size="19" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">Both</text>
+<text x="616" y="136" fill="#506877" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Condition</text>
+<text x="832" y="136" fill="#506877" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Cut</text>
+<text x="927" y="136" fill="#506877" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Length</text>
+<text x="1022" y="136" fill="#506877" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Location</text>
+<text x="1120" y="136" fill="#506877" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">All</text>
+<path d="M616 149 L1288 149" stroke="#506877" stroke-width="1.3"/>
+<text x="620" y="185" fill="#143346" font-size="20" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Predicted</text>
+<text x="832" y="185" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">122</text>
+<text x="927" y="185" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">2</text>
+<text x="1022" y="185" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">22</text>
+<text x="1120" y="185" fill="#007471" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">1</text>
+<rect x="1150" y="169" width="2.6530612244897958" height="15" fill="#007471"/>
+<path d="M616 200 L1288 200" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="620" y="234" fill="#143346" font-size="20" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Direction</text>
+<text x="832" y="234" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">122</text>
+<text x="927" y="234" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">106</text>
+<text x="1022" y="234" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">30</text>
+<text x="1120" y="234" fill="#007471" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">24</text>
+<rect x="1150" y="218" width="63.673469387755105" height="15" fill="#007471"/>
+<path d="M616 249 L1288 249" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="620" y="283" fill="#143346" font-size="20" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Magnitude</text>
+<text x="832" y="283" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">115</text>
+<text x="927" y="283" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">2</text>
+<text x="1022" y="283" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">51</text>
+<text x="1120" y="283" fill="#007471" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">2</text>
+<rect x="1150" y="267" width="5.3061224489795915" height="15" fill="#007471"/>
+<path d="M616 298 L1288 298" stroke="#D3DEE1" stroke-width="1.3"/>
+<rect x="612" y="301" width="676" height="45" fill="#EAF5F4"/>
+<text x="620" y="332" fill="#007471" font-size="20" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Both</text>
+<text x="832" y="332" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">118</text>
+<text x="927" y="332" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">114</text>
+<text x="1022" y="332" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">67</text>
+<text x="1120" y="332" fill="#007471" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">49</text>
+<rect x="1150" y="316" width="130.0" height="15" fill="#007471"/>
+<path d="M616 347 L1288 347" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="620" y="381" fill="#143346" font-size="20" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Global</text>
+<text x="832" y="381" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">122</text>
+<text x="927" y="381" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">110</text>
+<text x="1022" y="381" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">31</text>
+<text x="1120" y="381" fill="#007471" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">28</text>
+<rect x="1150" y="365" width="74.28571428571429" height="15" fill="#007471"/>
+<path d="M616 396 L1288 396" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="620" y="430" fill="#143346" font-size="20" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Project</text>
+<text x="832" y="430" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">122</text>
+<text x="927" y="430" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">106</text>
+<text x="1022" y="430" fill="#143346" font-size="21" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">30</text>
+<text x="1120" y="430" fill="#007471" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">24</text>
+<rect x="1150" y="414" width="63.673469387755105" height="15" fill="#007471"/>
+<path d="M616 445 L1288 445" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="616" y="475" fill="#506877" font-size="18" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">The 153 images with incompatible orders fail every check.</text>
+<text x="616" y="504" fill="#506877" font-size="18" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">All requires the three tests to pass on one signed map.</text>
+<path d="M28 530 L1292 530" stroke="#D3DEE1" stroke-width="1.3"/>
+<text x="28" y="565" fill="#143346" font-size="19" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">A   Rays fix the ratio. Each arc holds the length norm constant. The example changes (90, 90) to (100, 200) mm.</text>
+<text x="28" y="598" fill="#143346" font-size="19" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">B   Location uses a 20 mm endpoint RMS. Length requires all reference residuals within 3 mm before final projection.</text>
+</svg>

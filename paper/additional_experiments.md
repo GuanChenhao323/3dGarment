@@ -921,3 +921,11 @@ On [the 23 wins before projection](../docs/gather-separation-results.md) all mea
 On [joining the archives by drawing](../reports/gather_win_identity.csv), the single win that excluded 1.10 was also the only one of the 23 missed by both the constant and training lookup controls during construction. The remaining 22 wins passed under both controls.
 
 The 23 initial gains and the 22 independent neutral verification gains shared 19 images. The largest single full contour contributed ten net gains on the first endpoint and eleven on the second. Weighting each full contour equally reduced the effects to 1.33 and 0.77 percentage points, respectively.
+
+## S135. Which seam measurements help when supplied?
+
+![Changing the ratio and norm of each pair of lengths](pair_magnitude.svg)
+
+[We factorized the requested lengths](../docs/pair-magnitude-results.md) into a unit vector specifying ratio and donor, and a norm specifying size. We intervened before the two closure steps and reused the original signed map. Among the 296 designs above, supplying the declared gather directions and ratios raised combined passes from one to 24. Supplying only the measured norm of each seam raised location passes from 22 to 51, yet only two drawings passed the length test.
+
+Supplying both quantities yielded 49 combined passes, gaining 25 and losing none against supplying directions alone. The paired change was 8.45 percentage points (95% interval by signed order 4.46 to 12.83). A single fitted scale with correct directions yielded 28. Per-seam size can therefore help beyond a whole-garment correction. Cut passes fell from 122 with directions alone to 118 with both. Even with both, no new graph passed all checks in the 42-image subgroup. This intervention uses reference measurements on all sewn pairs, including ordinary joins. It measures sensitivity to information that a generator would have to infer.

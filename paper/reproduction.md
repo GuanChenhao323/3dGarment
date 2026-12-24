@@ -2064,3 +2064,15 @@ The [independent ranking audit](../docs/port-certificates-results.md#reproductio
 For S126–S128, follow the [signed correspondence replay](../docs/signed-panel-reach-results.md), [fixed command bound](../docs/fixed-program-bound-results.md) and [continuous amount comparison](../docs/robust-amount-results.md#replay) on the server. Regenerate the S127 graphic from public counts with `python -B -m paper.plot_fixed_commands`.
 
 For S129–S130 and the paired geometry training experiment, follow the [spacing replay](../docs/sewn-spacing-replay.md). The [figure generator](plot_seam_spacing.py) uses an illustrative panel and anonymous counts. No research drawing is embedded in the figure.
+
+For S131–S134, use the [S206 original map](../docs/closure-localization-results.md#replay), [S207 projection](../docs/projected-localization-replay.md), [S208 stronger controls](../docs/closure-lookup-replay.md) and [S209 threshold partition](../docs/gather-separation-results.md#decision-and-replay). S131, S132 and S134 share the pre-projection drawing and the same signed scoring map. S133 adds a local solve and keeps this map. The comparison against late independent verification uses another endpoint and a full-contour grouping. The public tests check both choices of grouping and the overlap of the gain sets.
+
+Use [S210](../docs/pair-magnitude-replay.md) to verify the reference-assisted direction and length factors. These measurements use privileged inputs and should stay separate from the held-out 8B comparison.
+
+Run the following in the repository root with only the public tables to check the aggregate arithmetic and reproduce the explanatory figures.
+
+```bash
+python -B -m pytest -q -p no:cacheprovider tests/test_localized_closure_reports.py tests/test_projected_screen_reports.py tests/test_gather_separation_reports.py tests/test_pair_magnitude_reports.py tests/test_pair_magnitude_sensitivity.py
+python -B -m paper.plot_gather_separation
+python -B -m paper.plot_pair_magnitude
+```
