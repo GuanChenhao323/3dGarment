@@ -22,3 +22,5 @@ Use the [8B paths](paired8-direction-results.md). First eight d9d2bb72dbcd02decf
 ```bash
 "${cpu[@]}" -m experiments.structure.paired8_panel_switch "$val" "$addr" "$refs" "$star" --published
 ```
+
+The [blind comparison results](blind-panel-retention-results.md) quantify changes in correspondence, cutting failures and individual seam repairs.

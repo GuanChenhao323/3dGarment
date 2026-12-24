@@ -1,0 +1,9 @@
+arm,policy,n,total,diff_ppm,lo,hi
+geometry,projected,500,0,0,0,0
+geometry,assignment,500,-20,-40000,-72000,-14000
+geometry,nearest,500,-66,-132000,-188000,-78000
+geometry,own,500,-130,-260000,-354000,-170000
+program,projected,500,0,0,0,0
+program,assignment,500,4,8000,-64000,82000
+program,nearest,500,-5,-10000,-104000,90000
+program,own,500,-88,-176000,-326000,-34000
