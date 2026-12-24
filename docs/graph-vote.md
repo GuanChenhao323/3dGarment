@@ -1,0 +1,15 @@
+# Do votes for a stitch graph transfer to verified neutral drawings?
+
+[The gather audit](gather-opportunity-results.md) found a complete signed initial correspondence in only 31/247 gather-bearing structures. In [the graph selection study](graph-ridge-results.md), voting improved multigraph accuracy over one fit. This experiment tests transfer to a whole garment with the independent shape matcher unchanged. The graph results are known. The new endpoints on the same 500 development inputs are exploratory.
+
+## Blind choices
+
+Recover the nine archived image predictions in the original order of seeds and Typed, Marginal, Shuffled. First uses the first Typed stream. Vote counts equal vectors of named panel degrees and partner multiplicities. Select the first stream with maximal count, including all its boundary actions. Verify every choice against the sealed selector. Joint is the earlier image planner and a third reference for comparison. Vote uses nine correlated fits. No training-budget or fresh-test claim follows from a comparison with Joint or First.
+
+For each selected stream regenerate the neutral Free drawing, predicted partners and Separate gather commands from the same image. Use the original Interval attachment on non-gathers for declaration scoring only. Apply Equal and Late separately to the identical neutral drawing with the same 10 mm projection limit, retaining any rejection. Equal uses equality throughout. Late executes only the Separate commands with equality elsewhere. Reuse the Joint archives for identical streams and share identical First and Vote actions within an image. Replay Joint and both selected policies on the first eight inputs. Seal all predictions before loading validation declarations. Save raw drawings, actions, commands, solver outcomes and parent checksums privately.
+
+## Outcomes and decision
+
+Count all 500 images and separately the 338 needing gathers, 111 unfamiliar contours and 42 novel panel multigraphs. On each arm report graph, complete and signed initial matching, signed verification, signed Joint, cutting failures, T2, IoU and stitch F1. Count distinct reference contours reaching signed matching and benefiting from Late relative to Equal. Keep losses. Report paired design changes and 10,000 resamples using the existing seed 1212. Report the first obstruction for images where Vote alone gets the graph right compared with First.
+
+Primary endpoint is signed initial matching on gather-bearing designs, Vote versus First. For further consideration require a strict increase there and in the number of gather-bearing structures reached, more signed verified and signed Joint passes under Late over all 500, no more cutting failures and neither mean IoU nor F1 lower by more than .001. Check these criteria separately against Joint before recommending a change to that pipeline. If additional graph hits stall before signed matching, inspect whether sewn order or geometric matching blocks them. If they reach signed matching but fail verification, prioritize geometry and projection.
