@@ -1,0 +1,4 @@
+control,gain,loss,lo_ppm,pass
+local,22,3,46693,1
+fixed,20,3,89583,1
+equal10,22,0,111106,1

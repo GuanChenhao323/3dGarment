@@ -1,0 +1,5 @@
+arm,metric,groups,largest,positive,negative,max_gain,min_gain,leave_min,leave_max,equal_ppm,delta_ppm,lo_ppm,hi_ppm
+local,signed_verified,325,23,1,1,1,-1,-1,1,251,0,-5445,5941
+local,signed_joint,325,23,1,0,1,0,0,1,385,2000,0,6303
+fixed,signed_verified,325,23,1,0,1,0,0,1,385,2000,0,6303
+fixed,signed_joint,325,23,1,0,1,0,0,1,385,2000,0,6303

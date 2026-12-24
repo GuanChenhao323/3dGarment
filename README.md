@@ -29,6 +29,8 @@ Run `python -B paper/build_generation.py generation.pdf` with PyMuPDF, pdfLaTeX 
 
 [Where those gains were possible](docs/gather-opportunity-results.md). Of 338 designs requiring gathers, 78 retained complete signed matches on the neutral draft. The solver verified 22 of these with predicted gathers and 34 with the reference gathers. Only one of 95 gather-bearing designs with unfamiliar contours reached this comparison.
 
+[Do learned amounts matter?](docs/neutral-lookup-results.md) On 500 neutral Vector drafts at 10 mm, predicted commands and a local lookup both verified 85 garments. Fixing predicted gathers to 1.10 verified 84. For the 2,463 reference gathers at other ratios, [strict local passes](docs/stable-gather-results.md) were 86, 35 and 11 respectively. The denominator includes 1,314 missing matches.
+
 [Instruction recovery and digital transfer](docs/role-capacity-results.md). On 500 shared image-generated drawings, increasing the vertex limit from 10 to 30 mm added ten joint successes. Staging the same 30 mm did not change those successes. Three of the ten survived both DXF and mesh conversion. A follow-up correction retained eight on this selected group. The same-design XPBD reference did not remain on the body.
 
 [Regional counts and panel graphs](docs/design-cues-results.md). On 42 development images with unseen graphs, supplying 32 reference counts raised graph matches from six to 34. Only nine had exact signed contours. The automatic predictor identified two correct missing values on 18 selected failures. Neither value alone corrected the graph.

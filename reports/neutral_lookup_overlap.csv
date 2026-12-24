@@ -1,0 +1,3 @@
+arm,shared,late_only,control_only,late_wins_outside,control_wins_outside
+local,21,1,0,0,1
+fixed,21,1,0,0,0

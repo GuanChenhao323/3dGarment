@@ -216,6 +216,10 @@ All 57 gains exceeded the original 10 mm vertex envelope. [Enlarging late projec
 
 On fixed neutral drafts, predicted gathers beat equality on [the same 22 designs](../docs/route-clusters-results.md) and lost on the same one at both budgets. Four structures gained, one by 11. Resampling structures gave a 95% interval of 0 to 9.73 points for the 4.2-point difference.
 
+**Which gains require learned amounts?** On the 500 neutral Vector drafts at 10 mm, [a local lookup](../docs/neutral-lookup-results.md) and predicted commands each achieved 85 signed verifications. Setting every predicted gather to 1.10 yielded 84. Each control reproduced 21 of the 22 gains over equality.
+
+Of 2,463 reference gathers at other ratios, 1,314 lacked an initial match. A [strict local pass](../docs/stable-gather-results.md) requires a correct instruction and flip, the same ordered correspondence after projection and compliance with both target and predicted operations. Of 159 correct learned instructions, 86 passed every check. Lookup passed 35 and the fixed ratio 11. The gain over lookup was .102 passes per design (95% structure interval .047 to .160). On the 129 gathers at 1.10, learned amounts gained one and lost eight against the fixed ratio.
+
 **Can outlines identify panels?** On 58 of 177 late drawings, preserving connectivity raised assignment cost. Of [169 disputed panel pairs](../docs/support-coverage-results.md), 57 had similar extents along 16 directions. For [49 pairs in 19 designs](../docs/support-collision-results.md), mean distance to the opposite polyline was at most $10^{-6}$ mm. Sampled Chamfer exceeded 0.1 mm on 29 pairs.
 
 [Shifting only the reference samples](../docs/sampling-phase-results.md) in quarter steps changed assignments on 39 of 177 designs and graph compatibility on 15. Among the 19 with near-identical outlines, these counts were 19 and five. We kept the original grid.
