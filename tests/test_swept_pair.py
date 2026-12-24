@@ -37,6 +37,10 @@ def test_coplanar_and_boundary():
     assert s.classify(x, y, contact.intersects)["type"] == "uncertain"
     a, b = transition("ee")
     a[:, 2] = b[:, 2] = 0
+    # Keep the coplanar triangles nondegenerate after dropping height.
+    a[4, 1] = b[4, 1] = 2.5
+    for z in (a, b):
+        assert np.linalg.norm(np.cross(z[4] - z[3], z[5] - z[3])) > 0
     assert s.classify(a, b, contact.intersects)["type"] == "uncertain"
 
 
