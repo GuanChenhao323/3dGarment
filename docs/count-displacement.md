@@ -1,0 +1,13 @@
+# Can a score depending only on stitch count recover a displaced order?
+
+[Distinct-count search](count-frontier.md) keeps the lowest cost proposal it finds at each selected count. We know from the [novel graph audit](novel-counts-results.md) that even granting both totals can leave a more costly correct graph. Here we ask whether the same obstruction applies to concrete signed orders retained or displaced when enforcing count diversity. This diagnostic runs only after prediction and independent grading are sealed. It cannot change the decision to test a selector.
+
+## Compare complete lists
+
+Use all 500 images and report the overlapping 111 unfamiliar contours, 42 novel graphs and 159 selected misses separately. For each Original, Degree and Distinct list record the deepest stage attained by one proposal. Require the target stitch count, then both counts, the sorted multiset of panel degrees, the multiset of panel neighborhoods, graph isomorphism, cyclic sewn order, and finally signed sewn order. Count each self stitch twice toward degree. For each panel the neighborhood retains its degree, loop count and sorted list of (neighbor degree, parallel multiplicity) pairs for distinct other neighbors. This is a necessary test for graph isomorphism. It discards names, free edges, cyclic order and instruction content. Recheck every recorded structural score. Report when new count hits relative to each control reach a signed order.
+
+## Losing a signed order
+
+For each control separately, take designs with a signed hit in the control and none in Distinct. Separate cases with no selected target stitch count, reporting search stops. Otherwise identify the unique Distinct proposal at that count. Compare its cost with the cheapest signed witness from the control under the **original** image score, the archived `fine` value evaluated without diversity bonuses by both generators. Record ties within 1e-5 and strict gaps. Treat a cheaper signed witness than the chosen count minimum beyond tolerance as a failed check. Reconcile wins and losses exactly with the published grade.
+
+A strict gap certifies that adding an arbitrary function of the stitch count to this fixed image cost leaves the wrong candidate cheaper than that particular witness. The certificate says nothing about unobserved witnesses or a retrained model. A tie gives no such certificate. If a majority of losses to Original have strict gaps, prioritize variation within counts over additional count bonuses in any further proposal search. With no losses this test gives no recommendation. Only aggregate transition counts leave the server.
