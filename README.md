@@ -8,6 +8,10 @@
 
 On 500 development images the program model passed T2 on 108 designs. Raw geometry passed on 80 and geometry with a training-only lookup passed on 109. The [fixed drawing comparison](docs/context-results.md) shows why verification alone can miss a change in the requested instruction. The reserved 2,000-design comparison remains pending.
 
+### Draw from one local image
+
+Use the [single-image command](docs/image-to-stitch.md) with the local Qwen3-VL-8B backbone and one trained adapter. It runs the development grammar, saves rejected prefixes and exports initial and projected patterns with the corresponding constraints. The CPU input check does not require an assigned GPU. The repository contains no trained weights.
+
 ### Run a seam program on CPU
 
 From the checkout root with Python 3.10+, NumPy, SciPy and PyYAML installed, choose a new output directory and run
