@@ -1,0 +1,5 @@
+arm,reader,n,complete,verified,joint,role,correct,possible,headroom
+program,least_E,500,126,76,64,96,67,64,0
+program,least_P,500,126,73,58,83,64,61,3
+geometry,full_G,500,141,76,63,97,70,68,5
+geometry,full_C,500,141,78,69,111,72,71,2
