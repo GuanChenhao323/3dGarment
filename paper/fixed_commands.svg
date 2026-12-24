@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="638" viewBox="0 0 1240 638" role="img" aria-labelledby="t d">
+<title id="t">Where do the two generators lose Joint successes?</title>
+<desc id="d">Of 500 images, 126 Program and 141 Geometry drawings have complete matches. With fixed commands the length upper bounds are 64 and 68. Program already achieves its bound.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="32" y="43" font-family="Arial, sans-serif" font-size="31" fill="#143346" font-weight="700" text-anchor="start">Which failures can a better solver address?</text>
+<text x="32" y="78" font-family="Arial, sans-serif" font-size="21" fill="#506877" font-weight="400" text-anchor="start">500 development images per generator   /   Original stitch correspondence   /   10 mm vertex budget</text>
+<text x="32" y="134" font-family="Arial, sans-serif" font-size="23" fill="#143346" font-weight="700" text-anchor="start">A    Surviving drawings</text>
+<text x="648" y="134" font-family="Arial, sans-serif" font-size="23" fill="#143346" font-weight="700" text-anchor="start">B    Upper bounds by intervention</text>
+<rect x="617" y="114" width="1" height="402" fill="#D3DEE1"/>
+<rect x="849" y="28" width="17" height="17" fill="#007471"/>
+<text x="875" y="44" font-family="Arial, sans-serif" font-size="20" fill="#007471" font-weight="700" text-anchor="start">Program</text>
+<rect x="1027" y="28" width="17" height="17" fill="#B24424"/>
+<text x="1053" y="44" font-family="Arial, sans-serif" font-size="20" fill="#B24424" font-weight="700" text-anchor="start">Geometry</text>
+<text x="32" y="207" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Complete match</text>
+<rect x="238" y="181" width="267.12" height="16" fill="#007471"/>
+<text x="514.12" y="195" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">126</text>
+<text x="32" y="275" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Correct roles</text>
+<rect x="238" y="249" width="203.52" height="16" fill="#007471"/>
+<text x="450.52" y="263" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">96</text>
+<text x="32" y="343" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Correct numbers too</text>
+<rect x="238" y="317" width="142.04000000000002" height="16" fill="#007471"/>
+<text x="389.04" y="331" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">67</text>
+<text x="32" y="411" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Feasible length boxes</text>
+<rect x="238" y="385" width="135.68" height="16" fill="#007471"/>
+<text x="382.68" y="399" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">64</text>
+<text x="32" y="479" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Observed Joint</text>
+<rect x="238" y="453" width="135.68" height="16" fill="#007471"/>
+<text x="382.68" y="467" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">64</text>
+<text x="648" y="207" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Observed Joint</text>
+<rect x="858" y="181" width="135.68" height="16" fill="#007471"/>
+<text x="1002.6800000000001" y="195" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">64</text>
+<text x="648" y="275" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Change solver only</text>
+<rect x="858" y="249" width="135.68" height="16" fill="#007471"/>
+<text x="1002.6800000000001" y="263" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">64</text>
+<text x="648" y="343" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Choose either reader</text>
+<rect x="858" y="317" width="142.04000000000002" height="16" fill="#007471"/>
+<text x="1009.04" y="331" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">67</text>
+<text x="648" y="411" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Perfect numbers</text>
+<rect x="858" y="385" width="167.48000000000002" height="16" fill="#007471"/>
+<text x="1034.48" y="399" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">79</text>
+<text x="648" y="479" font-family="Arial, sans-serif" font-size="19" fill="#143346" font-weight="400" text-anchor="start">Perfect instructions</text>
+<rect x="858" y="453" width="199.28" height="16" fill="#007471"/>
+<text x="1066.28" y="467" font-family="Arial, sans-serif" font-size="18" fill="#007471" font-weight="700" text-anchor="start">94</text>
+<rect x="238" y="202" width="298.92" height="16" fill="#B24424"/>
+<text x="545.9200000000001" y="216" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">141</text>
+<rect x="238" y="270" width="205.64000000000001" height="16" fill="#B24424"/>
+<text x="452.64" y="284" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">97</text>
+<rect x="238" y="338" width="148.4" height="16" fill="#B24424"/>
+<text x="395.4" y="352" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">70</text>
+<rect x="238" y="406" width="144.16" height="16" fill="#B24424"/>
+<text x="391.15999999999997" y="420" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">68</text>
+<rect x="238" y="474" width="133.56" height="16" fill="#B24424"/>
+<text x="380.56" y="488" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">63</text>
+<rect x="858" y="202" width="133.56" height="16" fill="#B24424"/>
+<text x="1000.56" y="216" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">63</text>
+<rect x="858" y="270" width="144.16" height="16" fill="#B24424"/>
+<text x="1011.16" y="284" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">68</text>
+<rect x="858" y="338" width="159.0" height="16" fill="#B24424"/>
+<text x="1026.0" y="352" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">75</text>
+<rect x="858" y="406" width="173.84" height="16" fill="#B24424"/>
+<text x="1040.84" y="420" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">82</text>
+<rect x="858" y="474" width="220.48000000000002" height="16" fill="#B24424"/>
+<text x="1087.48" y="488" font-family="Arial, sans-serif" font-size="18" fill="#B24424" font-weight="700" text-anchor="start">104</text>
+<rect x="32" y="525" width="1176" height="1" fill="#D3DEE1"/>
+<text x="32" y="559" font-family="Arial, sans-serif" font-size="19" fill="#506877" font-weight="400" text-anchor="start">A   Each row requires all previous checks. The independent length boxes ignore coupling at shared vertices.</text>
+<text x="32" y="593" font-family="Arial, sans-serif" font-size="19" fill="#506877" font-weight="400" text-anchor="start">B   Each bound uses the original drawing. Reader choice may differ per seam. Perfect numbers retain predicted roles.</text>
+</svg>

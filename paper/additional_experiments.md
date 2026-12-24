@@ -881,3 +881,5 @@ We then [supplied target declarations](../docs/signed-panel-reach-results.md) an
 We [fixed the initial correspondence](../docs/fixed-program-bound-results.md) and intersected each pair's length box with the two sets of inequalities from predicted and reference commands. Of 126 initially complete Program drawings, 30 had a wrong type or donor, 29 more missed a numerical target and another three lacked length support. The remaining 64 all passed Joint. With these drawings, assignments, commands and motion constraints, improving the endpoint solver alone cannot add a Joint success. Geometry with the training reader passed 63 with an upper bound of 68.
 
 Allowing a reference-informed choice between Program's own instructions and the training reader at every stitch increased the ceiling to 67. Allowing perfect numbers with unchanged Program roles gave an upper bound of 79. The comparable observed result with contour-conditioned amounts and a tighter execution target was 68. The bounds give priority to numerical prediction over reader selection on these drawings.
+
+![Observed attrition and upper bounds on the original correspondence](fixed_commands.svg)
