@@ -125,3 +125,29 @@ def test_command_partition():
         else:
             assert s == "improved_placed_cut"
             assert r["n"] == flow[g]["cut"] and success == int(flow[g]["length"])
+
+
+def test_amount_strata():
+    rows1 = rows("amount_stratum")
+    t = {(r["group"], r["metric"], r["step"]): r for r in rows1}
+    assert len(t) == len(rows1) == 32
+    c = {(r["group"], r["arm"]): r for r in rows("pair_magnitude_counts")}
+    p = {
+        (r["group"], r["metric"]): r
+        for r in rows("pair_magnitude_pairs")
+        if r["arm"] == "direction" and r["control"] == "predicted"
+    }
+    for (g, f, s), a in t.items():
+        assert int(a["after"]) - int(a["before"]) == int(a["gain"]) - int(a["loss"])
+        assert 0 <= int(a["already_located"]) <= int(a["gain"])
+        assert int(a["delta_ppm"]) == round(
+            1e6 * (int(a["gain"]) - int(a["loss"])) / int(a["n"])
+        )
+        if s == "amount":
+            b = t[g, f, "remaining"]
+            assert a["after"] == b["before"]
+            assert a["before"] == c[g, "predicted"][f]
+            assert b["after"] == c[g, "direction"][f]
+            if (g, f) in p:
+                for k in ("gain", "loss"):
+                    assert int(a[k]) + int(b[k]) == int(p[g, f][k])
