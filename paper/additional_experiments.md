@@ -951,3 +951,9 @@ The two image representations have the same width. The first run used projected 
 ## S139. Are the required numbers already available?
 
 In a [reference-assisted test](../docs/conditional-amount-coverage-results.md), a selector could choose Original, Fixed, Lookup, Geometry or either image regression independently per gather. It could recover four complete gather programs on the 296 designs. Choosing any value inside the interval of estimates raised this bound to 33. Of the 13 designs that gained under amount correction in S137, the two bounds covered one and ten. Removing both visual regressions left the counts unchanged. Even with both, 113 of 374 gathers on the 70 correct-direction designs required a higher value than the interval could provide. No additional access to the reference was available during autonomous prediction.
+
+## S140. Learning a ratio within the available range
+
+We [trained four small networks](../docs/learn-amount-interval-results.md) to combine candidate ratios. They saw 8,748 correctly directed training requests under target action prefixes. At inference we kept every predicted request. Minimizing a smooth approximation to the 3 mm miss rate increased individual hits from 128 to 149 on 740 matched gathers in the 296 separated designs. It added only one complete gather program, from two to three. Removing the two additional image estimates gave 153 hits and the same three programs. The paired 95% interval for the gain over Original included zero under both image and signed-order resampling.
+
+Of the 33 designs with feasible intervals in S139, 26 still missed multiple amounts. Even a reference-selected common multiplier on all predicted ratios in a design could cover only seven of these 33 within the legal range. The learned models did not reach the five-program threshold for testing construction. No improvement in downstream feasibility follows from the individual hits.

@@ -2083,3 +2083,5 @@ Use the [S211 fit and drawing replay](../docs/learn-seam-size-replay.md) and the
 python -B -m pytest -q -p no:cacheprovider tests/test_seam_size_reports.py tests/test_conditional_amount_reports.py
 python -B -m paper.plot_conditional_amount
 ```
+
+For S140 use the [training, grading and independent replay](../docs/learn-amount-interval-replay.md). Calibration, training and prediction receipts begin with `644ffe70`, `2940d491` and `1c809913`. Grading and the independent calculation gave `a1043653` and `eb11d396`. Check the anonymous tables with `python -B -m pytest -q -p no:cacheprovider tests/test_amount_interval_reports.py`.
