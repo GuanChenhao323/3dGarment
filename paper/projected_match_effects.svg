@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="564" viewBox="0 0 1340 564" role="img" aria-labelledby="title desc">
+<title id="title">Independent checks disagree after projection</title>
+<desc id="desc">Predicted versus Equal on 500 images. Verification improves, but T2 falls. Most T2 losses occur when neither drawing completely matches the target.</desc>
+<rect width="1340" height="564" fill="white"/>
+<text x="35" y="47" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="30" font-weight="700">Predicted gathers versus equal lengths</text>
+<text x="35" y="80" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="19" font-weight="400">500 development images    /    Full construction and projection    /    Paired differences</text>
+<path d="M35 101 L1305 101" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="35" y="140" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="23" font-weight="700">A    Change in pass rate</text>
+<text x="35" y="170" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="18" font-weight="400">Percentage points with 95% bootstrap intervals</text>
+<path d="M729 129 L729 465" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="760" y="140" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="23" font-weight="700">B    T2 outcomes by complete match</text>
+<text x="760" y="170" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="18" font-weight="400">Number of images with a change in T2 status</text>
+<path d="M220 203 L220 425" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="220" y="451" text-anchor="middle" fill="#506877" font-family="Arial, sans-serif" font-size="16" font-weight="400">−20</text>
+<path d="M290 203 L290 425" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="290" y="451" text-anchor="middle" fill="#506877" font-family="Arial, sans-serif" font-size="16" font-weight="400">−15</text>
+<path d="M360 203 L360 425" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="360" y="451" text-anchor="middle" fill="#506877" font-family="Arial, sans-serif" font-size="16" font-weight="400">−10</text>
+<path d="M430 203 L430 425" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="430" y="451" text-anchor="middle" fill="#506877" font-family="Arial, sans-serif" font-size="16" font-weight="400">−5</text>
+<path d="M500 203 L500 425" stroke="#143346" stroke-width="1.4" fill="none"/>
+<text x="500" y="451" text-anchor="middle" fill="#506877" font-family="Arial, sans-serif" font-size="16" font-weight="400">0</text>
+<path d="M570 203 L570 425" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="570" y="451" text-anchor="middle" fill="#506877" font-family="Arial, sans-serif" font-size="16" font-weight="400">5</text>
+<path d="M640 203 L640 425" stroke="#D3DEE1" stroke-width="1" fill="none"/>
+<text x="640" y="451" text-anchor="middle" fill="#506877" font-family="Arial, sans-serif" font-size="16" font-weight="400">10</text>
+<text x="35" y="235" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="19" font-weight="700">Signed verified</text>
+<text x="35" y="259" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="18" font-weight="400">+3.8 pp</text>
+<path d="M522.4 229 L584.0 229" stroke="#007471" stroke-width="3" fill="none"/>
+<path d="M522.4 224 L522.4 234" stroke="#007471" stroke-width="2" fill="none"/>
+<path d="M584.0 224 L584.0 234" stroke="#007471" stroke-width="2" fill="none"/>
+<circle cx="553.2" cy="229" r="5" fill="#007471"/>
+<path d="M489.4734 247 L640.0 247" stroke="#B24424" stroke-width="3" fill="none"/>
+<path d="M489.4734 242 L489.4734 252" stroke="#B24424" stroke-width="2" fill="none"/>
+<path d="M640.0 242 L640.0 252" stroke="#B24424" stroke-width="2" fill="none"/>
+<circle cx="553.2" cy="247" r="5" fill="#B24424"/>
+<text x="35" y="309" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="19" font-weight="700">Signed Joint</text>
+<text x="35" y="333" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="18" font-weight="400">+3.8 pp</text>
+<path d="M530.8 303 L578.4 303" stroke="#007471" stroke-width="3" fill="none"/>
+<path d="M530.8 298 L530.8 308" stroke="#007471" stroke-width="2" fill="none"/>
+<path d="M578.4 298 L578.4 308" stroke="#007471" stroke-width="2" fill="none"/>
+<circle cx="553.2" cy="303" r="5" fill="#007471"/>
+<path d="M506.3924 321 L625.9006 321" stroke="#B24424" stroke-width="3" fill="none"/>
+<path d="M506.3924 316 L506.3924 326" stroke="#B24424" stroke-width="2" fill="none"/>
+<path d="M625.9006 316 L625.9006 326" stroke="#B24424" stroke-width="2" fill="none"/>
+<circle cx="553.2" cy="321" r="5" fill="#B24424"/>
+<text x="35" y="383" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="19" font-weight="700">T2</text>
+<text x="35" y="407" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="18" font-weight="400">−9.6 pp</text>
+<path d="M306.79999999999995 377 L421.6 377" stroke="#007471" stroke-width="3" fill="none"/>
+<path d="M306.79999999999995 372 L306.79999999999995 382" stroke="#007471" stroke-width="2" fill="none"/>
+<path d="M421.6 372 L421.6 382" stroke="#007471" stroke-width="2" fill="none"/>
+<circle cx="365.6" cy="377" r="5" fill="#007471"/>
+<path d="M264.842 395 L477.1604 395" stroke="#B24424" stroke-width="3" fill="none"/>
+<path d="M264.842 390 L264.842 400" stroke="#B24424" stroke-width="2" fill="none"/>
+<path d="M477.1604 390 L477.1604 400" stroke="#B24424" stroke-width="2" fill="none"/>
+<circle cx="365.6" cy="395" r="5" fill="#B24424"/>
+<path d="M1143 203 L1143 425" stroke="#143346" stroke-width="1.4" fill="none"/>
+<text x="760" y="235" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="19" font-weight="700">Both</text>
+<text x="760" y="258" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="17" font-weight="400">n = 178</text>
+<rect x="1117.8" y="227" width="25.2" height="22" fill="#B24424"/>
+<rect x="1143" y="227" width="81.89999999999999" height="22" fill="#007471"/>
+<text x="1108.8" y="244" text-anchor="end" fill="#B24424" font-family="Arial, sans-serif" font-size="18" font-weight="700">8</text>
+<text x="1233.9" y="244" text-anchor="start" fill="#007471" font-family="Arial, sans-serif" font-size="18" font-weight="700">26</text>
+<text x="760" y="309" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="19" font-weight="700">Only one</text>
+<text x="760" y="332" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="17" font-weight="400">n = 14</text>
+<rect x="1133.55" y="301" width="9.45" height="22" fill="#B24424"/>
+<text x="1124.55" y="318" text-anchor="end" fill="#B24424" font-family="Arial, sans-serif" font-size="18" font-weight="700">3</text>
+<text x="1152.0" y="318" text-anchor="start" fill="#007471" font-family="Arial, sans-serif" font-size="18" font-weight="700">0</text>
+<text x="760" y="383" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="19" font-weight="700">Neither</text>
+<text x="760" y="406" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="17" font-weight="400">n = 308</text>
+<rect x="922.5" y="375" width="220.5" height="22" fill="#B24424"/>
+<rect x="1143" y="375" width="22.05" height="22" fill="#007471"/>
+<text x="913.5" y="392" text-anchor="end" fill="#B24424" font-family="Arial, sans-serif" font-size="18" font-weight="700">70</text>
+<text x="1174.05" y="392" text-anchor="start" fill="#007471" font-family="Arial, sans-serif" font-size="18" font-weight="700">7</text>
+<text x="760" y="451" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="17" font-weight="400">Groups depend on both generated drawings.</text>
+<rect x="35" y="483" width="15" height="15" fill="#007471"/>
+<text x="58" y="497" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="17" font-weight="400">By image</text>
+<rect x="187" y="483" width="15" height="15" fill="#B24424"/>
+<text x="210" y="497" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="17" font-weight="400">By signed order</text>
+<rect x="760" y="483" width="15" height="15" fill="#B24424"/>
+<text x="783" y="497" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="17" font-weight="400">Losses</text>
+<rect x="899" y="483" width="15" height="15" fill="#007471"/>
+<text x="922" y="497" text-anchor="start" fill="#143346" font-family="Arial, sans-serif" font-size="17" font-weight="400">Gains</text>
+<text x="35" y="540" text-anchor="start" fill="#506877" font-family="Arial, sans-serif" font-size="18" font-weight="400">Signed verification requires complete initial correspondence. T2 also scores drawings with missing reference stitches.</text>
+</svg>

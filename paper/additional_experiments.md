@@ -964,6 +964,8 @@ We [rechecked the archived four-plan lists](../docs/gather-proposal-coverage-res
 
 ## S142. Agreement between independent measures after projection
 
+![Paired changes in verification and T2 with the initial correspondence breakdown](projected_match_effects.svg)
+
 On the 500 images of S133 the [independent geometric matcher](../docs/projected-localization-results.md#independent-matching-after-projection) gave 111 signed verifications for Predicted and 92 for Equal. Signed Joint was 58 versus 39. The signed-order intervals for the differences in percentage points were [−0.75, 10.00] and [0.46, 8.99]. Both policies had two signed Joint passes on the 111 unfamiliar contours and none on the 42 novel graphs.
 
 T2 fell from 229 to 181, a difference of −9.6 percentage points [−16.80, −1.63] by signed order. Among 178 images with complete initial geometric matches under both policies the net T2 change was +18. Among 308 with incomplete matches under both it was −63. The other 14 accounted for −3. This post-hoc partition depends on the two predictions. The stricter verification endpoint excludes incomplete matches by definition. Neither the fixed-map gains nor the independent verification gains establish a T2 improvement.

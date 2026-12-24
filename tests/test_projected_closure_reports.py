@@ -118,3 +118,9 @@ def test_coverage_partition():
         ]
         assert (gain, loss) == (int(r["gain"]), int(r["loss"]))
         assert (total + gain, total + loss) == (a[k], b[k])
+
+
+def test_figure_replays():
+    from paper.plot_projected_match_effects import OUT, render
+
+    assert OUT.read_text(encoding="utf-8") == render()
