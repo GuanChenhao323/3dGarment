@@ -80,8 +80,25 @@ def verify(root):
             ):
                 raise ValueError("Report drift")
             print(name, len(rows))
+    from collections import Counter
+
+    from experiments.structure.audit_vector_correspondence import mismatch
+
+    name = "audit_vector_correspondence"
+    base = root / name
+    idx = old.bind(base, grade.BASE[name])
+    top = {}
+    for r in data[grade]:
+        i = r["rank"]
+        if r["input"][-1] != idx[f"case_{i:03d}.json"]:
+            raise ValueError("Changed topology parent")
+        t = old.checked(base, idx, i)
+        if t["failure"] != mismatch(t["levels"]) or t["levels"]["exact"] != r["exact"]:
+            raise ValueError("Changed topology classification")
+        top[i] = t["failure"]
     for k in draw.ARMS:
         tab = []
+        failures = Counter()
         for a, b in zip(data[grade], data[stages], strict=True):
             s = a["scores"][k]
             v = b["scores"][k]["projected"]["pass"]
@@ -93,6 +110,9 @@ def verify(root):
                 raise ValueError("Different prediction or self-compliance")
             if v:
                 tab.append(s)
+                if not s["complete"]:
+                    failures[top[a["rank"]]] += 1
+        print(k, "first structural difference", dict(sorted(failures.items())))
         print(
             k,
             "own",
