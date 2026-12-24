@@ -1,0 +1,17 @@
+subset,method,n,rejected,order,panels,presence,same,proposed,changed,requested,accepted,metadata,guard,unsafe,peak_um
+all,geometry,500,26,280,36,3,107,48,16,96,25,0,69,2,0
+all,uniform,500,26,280,36,3,107,48,17,96,27,0,69,0,0
+all,program,500,32,287,31,5,107,38,16,79,23,0,52,4,3
+all,shift,500,26,474,0,0,0,0,0,0,0,0,0,0,0
+unseen,geometry,111,10,99,2,0,0,0,0,0,0,0,0,0,0
+unseen,uniform,111,10,99,2,0,0,0,0,0,0,0,0,0,0
+unseen,program,111,7,102,2,0,0,0,0,0,0,0,0,0,0
+unseen,shift,111,6,105,0,0,0,0,0,0,0,0,0,0,0
+novel,geometry,42,6,35,1,0,0,0,0,0,0,0,0,0,0
+novel,uniform,42,6,35,1,0,0,0,0,0,0,0,0,0,0
+novel,program,42,3,39,0,0,0,0,0,0,0,0,0,0,0
+novel,shift,42,1,41,0,0,0,0,0,0,0,0,0,0,0
+edges,geometry,10,0,0,0,0,3,7,1,12,1,0,11,0,0
+edges,uniform,10,0,0,0,0,3,7,1,12,1,0,11,0,0
+edges,program,10,0,0,0,0,3,7,1,13,1,0,12,0,0
+edges,shift,10,1,9,0,0,0,0,0,0,0,0,0,0,0
