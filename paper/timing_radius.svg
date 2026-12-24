@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="414" viewBox="0 0 1280 414" role="img" aria-labelledby="title desc">
+<title id="title">How much does a wider late projection recover?</title>
+<desc id="desc">Reference interventions with fixed panel correspondence. The enlarged radius covers the final early vertices, with a minimum of ten millimeters.</desc>
+<rect width="1280" height="414" fill="white"/>
+<text x="20" y="40" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#143346" text-anchor="start">Passing both cutting and seam checks</text>
+<text x="20" y="81" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#506877" text-anchor="start">Reference instructions with fixed correspondence</text>
+<text x="266" y="142" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#143346" text-anchor="start">All exact image plans</text>
+<text x="20" y="202" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#506877" text-anchor="start">Late, 10 mm</text>
+<rect x="266" y="181" width="360" height="24" fill="#eaf0f1"/>
+<rect x="266" y="181" width="207.458" height="24" fill="#506877"/>
+<text x="741" y="202" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#506877" text-anchor="end">102 / 177</text>
+<text x="20" y="270" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#B24424" text-anchor="start">Late, enlarged</text>
+<rect x="266" y="249" width="360" height="24" fill="#eaf0f1"/>
+<rect x="266" y="249" width="309.153" height="24" fill="#B24424"/>
+<text x="741" y="270" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#B24424" text-anchor="end">152 / 177</text>
+<text x="20" y="338" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#007471" text-anchor="start">Early, then 10 mm</text>
+<rect x="266" y="317" width="360" height="24" fill="#eaf0f1"/>
+<rect x="266" y="317" width="323.39" height="24" fill="#007471"/>
+<text x="741" y="338" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#007471" text-anchor="end">159 / 177</text>
+<text x="778" y="142" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#143346" text-anchor="start">Gains of Early over Late at 10 mm</text>
+<rect x="778" y="181" width="360" height="24" fill="#eaf0f1"/>
+<rect x="778" y="181" width="0" height="24" fill="#506877"/>
+<text x="1253" y="202" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#506877" text-anchor="end">0 / 57</text>
+<rect x="778" y="249" width="360" height="24" fill="#eaf0f1"/>
+<rect x="778" y="249" width="303.158" height="24" fill="#B24424"/>
+<text x="1253" y="270" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#B24424" text-anchor="end">48 / 57</text>
+<rect x="778" y="317" width="360" height="24" fill="#eaf0f1"/>
+<rect x="778" y="317" width="360" height="24" fill="#007471"/>
+<text x="1253" y="338" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#007471" text-anchor="end">57 / 57</text>
+<rect x="20" y="364" width="1234" height="2" fill="#D3DEE1"/>
+<text x="20" y="399" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#506877" text-anchor="start">Enlarged radius per design = the greater of 10 mm and the largest final vertex shift under Early.</text>
+</svg>

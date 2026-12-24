@@ -1,0 +1,7 @@
+group,n,a,b,length_gain,length_loss,ready_gain,ready_loss,paired_seams,fixed,broken
+eligible,177,wide,late,55,0,50,0,3927,259,5
+eligible,177,wide,full,3,11,2,9,3927,17,54
+miss,59,wide,late,34,0,29,0,1694,191,1
+miss,59,wide,full,3,6,2,5,1694,17,24
+gain,57,wide,late,48,0,48,0,1352,203,4
+gain,57,wide,full,0,9,0,9,1352,0,34
