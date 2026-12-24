@@ -2099,3 +2099,5 @@ For S146, use the [S218 model replay](../docs/learn-gather-count-replay.md) and 
 For S147 replay [the fixed transfer crossing](../docs/projected-match-cross-results.md#decision-and-replay).
 
 For S222 use [the independent projection replay](../docs/projected-lookup-replay.md) with the stored drawing and command archives from S207 and S208.
+
+For S148 replay the [conditional assignment test](../docs/plan-matched-exchange-results.md#reproduction).
