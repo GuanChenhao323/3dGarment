@@ -985,3 +985,7 @@ We [paired designs by generated size](../docs/plan-confidence-results.md), match
 ## S146. Can a model predict how many sites to take?
 
 The [learned count scorer](../docs/learn-gather-count-results.md) kept the site ordering, preferred donors and conditional median ratios from S143. It increased correct counts from 77 to 85 and directed successes from 70 to 77 on the 296 separated images. The directed change of +2.36 points had a paired interval of [−0.58, 5.54] by signed order. Shifting the additional image inputs also gave 77 directed successes. Both models lost one of the two complete gather programs and added none. These results do not warrant changing construction.
+
+## S147. Was the instruction wrong or did the solver miss it?
+
+We [crossed the final coordinates](../docs/projected-match-cross-results.md) on the same generated stitches, retaining the reference transfer of the arm that lost T2. Every failed matched seam in either arm satisfied the losing arm's own request to 3 mm. In 73 of 116 such Predicted failures, the generator requested gathering on a plain or ease seam. Equal's coordinates passed all 73 at the same transferred targets. On the other 43, Equal still failed when checked against the same request. In its own scoring all 43 had lost their match and were checked as equal. The reverse comparison found 66 failures of Equal on reference gathers. Predicted passed all 66 with unchanged assignments. These observations localize the failures on discordant images and cannot estimate overall accuracy.

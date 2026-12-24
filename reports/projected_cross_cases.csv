@@ -1,0 +1,5 @@
+group,failed,losses,affected,none,some,all,all_self
+all,predicted,81,42,23,2,17,42
+all,equal,33,33,33,0,0,33
+same,predicted,37,14,14,0,0,14
+same,equal,33,33,33,0,0,33
