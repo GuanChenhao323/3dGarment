@@ -34,7 +34,8 @@ def test_assignment_and_outline_only():
 
 def test_endpoint_metric():
     x = np.array([[0.0, 0.0], [4.0, 0.0], [6.0, 8.0]])
-    assert peak([(0, 1)], (None, {0: x}), (None, {1: x[::-1]})) == 10.0
+    u, v = ("p", 0), ("q", 1)
+    assert peak([(u, v)], (None, {u: x}), (None, {v: x[::-1]})) == 10.0
 
 
 def test_first_loss():
