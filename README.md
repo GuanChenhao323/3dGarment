@@ -8,7 +8,20 @@
 
 On 500 development images the program model passed T2 on 108 designs. Raw geometry passed on 80 and geometry with a training-only lookup passed on 109. The [fixed drawing comparison](docs/context-results.md) shows why verification alone can miss a change in the requested instruction. The reserved 2,000-design comparison remains pending.
 
-The six-page generation draft uses the repository's aggregate tables. From the repository root, with ReportLab 4.4.9 installed, run `python -B scripts/build_seam_paper.py output/pdf/Freeform_Seam_Programs.pdf`. See the [extended manuscript](paper/stitch_program.md) for the experiments behind it.
+### Run a seam program on CPU
+
+From the checkout root with Python 3.10+, NumPy, SciPy and PyYAML installed, choose a new output directory and run
+
+```sh
+python -B scripts/project_stitch_program.py examples/stitch_program/program.json --reference examples/stitch_program/reference.json --out replay
+python -B -m sewable.cli check replay/predicted.pattern.json
+```
+
+Both projections satisfy their own requests on this synthetic curved sleeve. Only the directed gather passes the independent reference. The [walkthrough](docs/stitch-program-replay.md) explains the native patterns, sidecars, tolerances and warnings. This runs the paired 8B study's postprocessor from a decoded output. It requires no weights or private data.
+
+### Rebuild the paper
+
+Run `python -B paper/build_generation.py generation.pdf` with PyMuPDF, pdfLaTeX and the acmart class installed. See the [reproduction guide](paper/reproduction.md), [timing comparison](docs/timing-rematch-results.md) and [panel correspondence diagnosis](docs/timing-assignment-results.md). The [earlier study](paper/stitch_program.md) has a separate six-page build in `scripts/build_seam_paper.py`.
 
 ## Development experiments
 

@@ -1,0 +1,17 @@
+{
+  "meta": {"units": "mm", "n_panels": 2, "n_stitches": 1, "compact_mirror": 0},
+  "panels": [
+    {
+      "name": "sleeve",
+      "verts": [[0, 0], [205, 0], [238, 140], [107, 202], [-28, 142]],
+      "edges": [["quad", [0, -9]], ["line"], ["quad", [4, 33]], ["quad", [-8, 34]], ["line"]]
+    },
+    {
+      "name": "cuff",
+      "verts": [[0, 0], [180, 0], [180, 40], [0, 40]],
+      "edges": [["line"], ["line"], ["line"], ["line"]]
+    }
+  ],
+  "stitches": [[["sleeve", 0], ["cuff", 0], 1]],
+  "relations": [["gather", 0, 1.25]]
+}

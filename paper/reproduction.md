@@ -1,4 +1,14 @@
 # Reproducing the validation experiments
+
+## Image generation and seam execution
+
+Start with the [CPU replay](../docs/stitch-program-replay.md) for an executable example and the [current manuscript](manuscript.md) for definitions. From the repository root, run `python -B paper/build_generation.py generation.pdf` with PyMuPDF and pdfLaTeX with acmart installed. Use a fresh PDF path. This builds from published material without running training.
+
+- [Paired image generation](../docs/paired-validation.md) and [8B development comparison](../docs/paired8-results.md) cover the two adapters and fixed-drawing interventions. [Reserved E1](../docs/reserved-e1.md) is separate.
+- [Rematching after projection](../docs/timing-rematch-results.md) and [panel assignment](../docs/timing-assignment-results.md) use privileged information for diagnosis. [Blind displacement limits](../docs/blind-radius.md) and [panel support training](../docs/panel-extent.md) specify the image-only follow-ups.
+
+The source-record experiments below rely on different inputs and denominators.
+
 ## Checking the source-record results
 
 Run these commands from the research checkout with Python 3.10 or later. They read the published scalar evidence. Native re-drafting and cloth simulation use the server environments described below.
