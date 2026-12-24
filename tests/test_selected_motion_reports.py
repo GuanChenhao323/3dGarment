@@ -59,11 +59,14 @@ def test_advice():
     for r in contrasts:
         a, b, m, k = r["arm"], r["base"], r["policy"], r["metric"]
         key, scale = {
-            "saved": ("saved_um", 0.002),
+            # Total micrometres to millionths of mean millimetres per image.
+            "saved": ("saved_um", 1000 // 500),
             "f1": ("f1_ppm", 1),
             "iou": ("iou_ppm", 1),
         }.get(k, (k, 2000))
+        rounding = 2 if k == "saved" else int(k in ("iou", "f1"))
         assert (
-            abs(int(r["diff_millionths"]) - (z[a, m][key] - z[a, b][key]) * scale) <= 1
+            abs(int(r["diff_millionths"]) - (z[a, m][key] - z[a, b][key]) * scale)
+            <= rounding
         )
         assert int(r["up"]) + int(r["down"]) <= 500
