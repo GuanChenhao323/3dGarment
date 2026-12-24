@@ -2097,3 +2097,5 @@ For S144, replay [the two T2 transfers](../docs/projected-fallback-results.md#re
 For S146, use the [S218 model replay](../docs/learn-gather-count-replay.md) and the [paired count tables](../docs/learn-gather-count-results.md). The count threshold and the construction threshold test different outcomes.
 
 For S147 replay [the fixed transfer crossing](../docs/projected-match-cross-results.md#decision-and-replay).
+
+For S222 use [the independent projection replay](../docs/projected-lookup-replay.md) with the stored drawing and command archives from S207 and S208.
