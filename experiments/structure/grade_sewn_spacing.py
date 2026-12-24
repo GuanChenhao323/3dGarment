@@ -17,7 +17,7 @@ from experiments.structure.predict_ease_veto import attach
 from sewable.gen.stitch_program import compact
 
 SPEC = src.SPEC
-STUDY = "grade_sewn_spacing"
+STUDY = "grade_sewn_spacing_joint"
 BASE = {
     "grade_soft_veto": "22b5521c688baea7ec0037eb983bd8228bf644e42f5241e5b814887c1ae3445e",
     "predict_ease_veto": src.ARCHIVES["predict_ease_veto"],
@@ -232,6 +232,22 @@ def medians(seq, group):
     return out
 
 
+def diagnostic_groups(location, archive):
+    ordered = bool(location["oriented"])
+    original = bool(location["original"])
+    if ordered != (archive["result"] is not None) or (original and not ordered):
+        raise ValueError("Inconsistent signed map")
+    between = ordered and archive["result"]["flags"]["between_only"]
+    # S204's 17 are conditional on Joint success, not all 301 signed maps.
+    if bool(between and original) != bool(between and archive["groups"]["success"]):
+        raise ValueError("Changed S204 between-only subset")
+    return {
+        "matched": int(ordered),
+        "original": int(original),
+        "between_only": int(between and original),
+    }
+
+
 def tables(rows):
     if [z["rank"] for z in rows] != list(range(1, 501)):
         raise ValueError("Wrong population")
@@ -312,6 +328,16 @@ def run(root, paired, refs, published):
         raise ValueError("Changed predictions")
     archives = {src.STUDY: old.digest(pred / "all/done.json"), **BASE, **SUPPORT}
     arc = [(root / k, old.bind(root / k, h)) for k, h in archives.items()]
+    groups = [
+        diagnostic_groups(old.checked(*arc[5], i), old.checked(*arc[6], i))
+        for i in range(1, 501)
+    ]
+    population = [
+        sum(row[k] for row in groups) for k in ("matched", "original", "between_only")
+    ]
+    if population != [301, 87, 17]:
+        raise ValueError("Wrong frozen S204 groups")
+    print("S204 groups", population, flush=True)
     out = root / STUDY
     stamp = {
         "code": old.digest(Path(__file__)),
@@ -345,15 +371,13 @@ def run(root, paired, refs, published):
             result = locations(
                 items, location, archive, reference(cohort[i - 1])[0], z["scores"]
             )
-            z.update(
-                location=result,
-                matched=location["oriented"],
-                original=location["original"],
-                between_only=int(
-                    bool(result) and archive["result"]["flags"]["between_only"]
-                ),
-            )
+            z.update(location=result, **groups[i - 1])
             rows.append({"rank": i, "input": sig, **z})
+            if not published:
+                record = json.loads(
+                    compact({"source": old.digest(out / "protocol.json"), **rows[-1]})
+                )
+                old.record_json(out / f"case_{i:03d}.json", record)
             if i % 25 == 0:
                 print(i, flush=True)
         model.save(out, part, rows, published, tables(rows) if n == 500 else None)

@@ -1,6 +1,23 @@
 import copy
 
-from experiments.structure.grade_sewn_spacing import ARMS, gate, measure, medians
+from experiments.structure.grade_sewn_spacing import (
+    ARMS,
+    diagnostic_groups,
+    gate,
+    measure,
+    medians,
+)
+
+
+def test_conditional_between_only():
+    row = {"result": {"flags": {"between_only": 1}}, "groups": {"success": 0}}
+    source = {"oriented": 1, "original": 0}
+    assert diagnostic_groups(source, row)["between_only"] == 0
+    row["groups"]["success"] = 1
+    source["original"] = 1
+    assert diagnostic_groups(source, row)["between_only"] == 1
+    row["result"]["flags"]["between_only"] = 0
+    assert diagnostic_groups(source, row)["between_only"] == 0
 
 
 def test_gate():
