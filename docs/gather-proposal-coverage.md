@@ -1,0 +1,15 @@
+# S216. Can another proposed order carry the required gather sites?
+
+[S215](learn-amount-interval-results.md) kept the first generated order. In 153 of the 296 separated images no assignment on that order could satisfy the target sewn structure. Test a necessary condition for using other proposals to recover these designs. Use only the completed [degree coverage archives](degree-coverage-results.md). Leave the separate distinct-count search and its decisions untouched.
+
+## Comparisons
+
+The primary contrast compares the first Joint proposal to its full Original list of four. Repeat on the four Presence and Degree proposals as controls. All three share their first entry. Keep the training-table decisions already attached to each proposal, using the named address version. Do not substitute the neural reader on the first proposal. These controls include no new network, target-side proposal or reranking. Freeze the same signed sewn order criterion, which retains each panel's cyclic sequence of stitched edges, flip and partner, ignoring the number of free edges in between. Check every published list and proposal against its archived grade.
+
+For each proposal keep one consistent correspondence across all joins and test three nested refinements after order compatibility. Require the exact set of gather locations, then all donors correct, then all ratios within 3 mm using the reference receiving length. Ignore ease versus equality throughout this gather-only score. Separately retain the original all-instruction test. Allow the best signed correspondence per level. This gives an upper bound, distinct from S215's fixed geometric map. For each list ask if **any** proposal passes each level. Also measure a necessary condition for exact sites, having a compatible order and the right number of gathers on the same proposal.
+
+## Decomposition and decision
+
+Use the 500 images, the frozen 296 separated, 111 unfamiliar contours and 42 new graphs. Keep every failure. For each list report new orders among first-order misses, how far those new orders get on the same design, and site and donor gains when the first order already matched. Split missed sites after a compatible order into those without the right count and those failing despite it. Assert that no list loses a first hit. Report the 13 previous amount gains only in S215.
+
+The follow-up question is whether sampling more orders with the present lookup provides enough new directed examples to examine their drawings. For Original require at least ten new directed hits among the 153 order misses, at least one third of its newly compatible orders to reach that level and at least one newly directed unfamiliar contour with a previously absent order. If it passes, next examine how many of those opportunities survive generated geometry. Otherwise determine whether count or placement accounts for more missed sites on compatible orders and address that limitation first. A tie gives no preference. This decision concerns a mechanism test. It cannot approve a learned selector, compare single-output accuracy, or establish numerical or construction success.
