@@ -1,0 +1,9 @@
+group,winner,n,generation,order,matching,orientation,verification,verified
+all,vote,30,0,5,22,0,2,1
+all,first,8,0,0,5,0,2,1
+required,vote,26,0,5,20,0,1,0
+required,first,6,0,0,4,0,2,0
+unseen,vote,9,0,2,6,0,1,0
+unseen,first,3,0,0,2,0,1,0
+novel,vote,3,0,1,2,0,0,0
+novel,first,0,0,0,0,0,0,0
