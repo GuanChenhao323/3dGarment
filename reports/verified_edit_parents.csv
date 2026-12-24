@@ -1,0 +1,3 @@
+arm,inputs,verified,joint,rule_only_fail,own_only_fail,both_fail,type,side,amount
+keep,500,111,87,24,0,0,8,5,12
+soft,500,3,0,3,0,0,2,2,1

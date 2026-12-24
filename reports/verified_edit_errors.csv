@@ -1,0 +1,13 @@
+arm,truth,pred,error,self_fail,stitches
+keep,ease,ease,amount,0,26
+keep,ease,ease,correct,0,158
+keep,ease,ease,side,0,30
+keep,ease,seam_equal,type,0,4
+keep,gather,gather,correct,0,52
+keep,seam_equal,ease,type,0,32
+keep,seam_equal,seam_equal,correct,0,1612
+soft,ease,ease,amount,0,1
+soft,ease,ease,correct,0,1
+soft,ease,ease,side,0,2
+soft,ease,seam_equal,type,0,2
+soft,seam_equal,seam_equal,correct,0,12
