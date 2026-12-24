@@ -883,3 +883,7 @@ We [fixed the initial correspondence](../docs/fixed-program-bound-results.md) an
 Allowing a reference-informed choice between Program's own instructions and the training reader at every stitch increased the ceiling to 67. Allowing perfect numbers with unchanged Program roles gave an upper bound of 79. The comparable observed result with contour-conditioned amounts and a tighter execution target was 68. The bounds give priority to numerical prediction over reader selection on these drawings.
 
 ![Observed attrition and upper bounds on the original correspondence](fixed_commands.svg)
+
+## S128. Estimating continuous amounts before execution
+
+We [searched numerical intervals](../docs/robust-amount-results.md) for the amount supported by the largest training weight under the original instruction tolerance. Among equally supported numbers we also tried favoring those that would satisfy a training example's reference residual if the predicted residual were at most 0.99 mm. Both searches used the same roles, length-conditioned weights, solver and refinement. On 500 images each, both selected the same set of Joint successes, 66 Program and 69 Geometry. The observed-number control achieved 68 and 71. Each generator lost one case to an incorrect number and one to a final reference length violation. All four losses exceeded the threshold by more than 0.01 mm.

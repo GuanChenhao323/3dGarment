@@ -1,0 +1,7 @@
+arm,method,n,correct,full_rule,joint,solver_failed,changed
+program,contour,500,6585,72,68,0,0
+program,semantic,500,6588,71,66,0,301
+program,protected,500,6587,71,66,0,318
+geometry,contour,500,6698,75,71,0,0
+geometry,semantic,500,6700,74,69,0,309
+geometry,protected,500,6697,73,69,0,334

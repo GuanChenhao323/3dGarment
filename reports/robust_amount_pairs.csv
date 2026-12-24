@@ -1,0 +1,9 @@
+arm,key,control,n,gain,loss,both
+program,full_rule,contour,500,0,1,71
+program,full_rule,semantic,500,0,0,71
+program,joint,contour,500,0,2,66
+program,joint,semantic,500,0,0,66
+geometry,full_rule,contour,500,0,2,73
+geometry,full_rule,semantic,500,0,1,73
+geometry,joint,contour,500,0,2,69
+geometry,joint,semantic,500,0,0,69

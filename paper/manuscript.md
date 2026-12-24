@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 24 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 25 December 2026 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -152,6 +152,8 @@ Grouping more coarsely by the cyclic order of sewn edges and their oriented conn
 **Do the predictions distinguish designs that share a graph?** We grouped the generated drawings by named panels, boundary sizes and stitch addresses with flips. On 110 complete matches in repeated groups, Emitted recovered every type and donor on 86 designs. A [fixed answer per graph](../docs/paired-program-peer-results.md#beyond-the-best-discrete-lookup) could recover at most 84, even with access to all reference answers when building the table. With numerical tolerances included, the comparison reversed to 61 versus a ceiling of 74. The first contrast is specific to this subset. Including the 16 singleton matches gives 96 type-and-side successes versus a ceiling of 100.
 
 **Can placement disambiguate panels?** When we allowed [reference placement in the matcher](../docs/panel-pose-results.md), complete initial correspondence increased from 141 to 172 on Geometry and from 126 to 161 on Program. The drawings did not change. We then restored the original matcher and tested a [contour prior](../docs/pose-prior-results.md) using only generated placement and training shapes. Moving vertices toward five neighboring contours by at most 3 mm per vertex reduced complete matches to 137 and 123. Among seams retaining the same target and direction, this repaired 34 and 32 violations while introducing 174 and 147. Placement helped assign an identity in the diagnostic. Drawing each panel closer to a training neighborhood could still spoil the length relation with its partner.
+
+**Can a stronger solver close the gap?** With the original assignment and emitted commands, [independent length intervals](../docs/fixed-program-bound-results.md) admit at most 64 Joint successes on the Program drawings. The solver already achieves 64. With perfect numerical predictions on those same roles the upper bound rises to 79. Estimating numbers from the generated contour and tightening the solve achieved 68. [Searching continuous values](../docs/robust-amount-results.md) reduced this to 66. These bounds assume the original 10 mm motion budget, fixed arc endpoints and fixed Bézier controls.
 
 ### 5.2 Where does generation lose the intended structure?
 
