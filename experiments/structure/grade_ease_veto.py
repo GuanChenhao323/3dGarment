@@ -197,9 +197,15 @@ def grade(items, sig, ref, pilot):
                 trace = proofs[k]["initial"]["correspondence"]
                 p = parse_output(compact(item), "geometry")[0]
                 q = model.match.restore(p, **entry["solution"]["step"])
+                bare = evaluate(truth, item, trace, a, q, rules)
+                if any(bare[f] != a[f] for f in ("full_rule", "self_pass", "joint")):
+                    raise ValueError("Changed Separate check")
                 extra = evaluate(truth, item, trace, a, q, attached)
                 scored = metrics(
-                    a, extra, a["signed_verified"], nonmodal(item, rules, truth, trace)
+                    {**a, **bare},
+                    extra,
+                    a["signed_verified"],
+                    nonmodal(item, rules, truth, trace),
                 )
                 if top["oriented"] and k != "keep":
                     bounds = changes([obj, item], target, truth)
