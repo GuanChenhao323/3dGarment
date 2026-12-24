@@ -1,0 +1,5 @@
+group,n,panel,edge,tied,endpoint,gather,other,direction,feasible,program,compatible,projected,both,coordinates
+all,22,22,0,0,4,5,8,4,2,2,1,1,1,1
+required,20,20,0,0,3,3,7,3,1,0,0,0,0,1
+unseen,6,6,0,0,0,1,0,0,0,1,0,0,0,1
+novel,2,2,0,0,0,0,0,0,0,0,0,0,0,1
