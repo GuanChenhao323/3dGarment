@@ -1,0 +1,7 @@
+arm,group,n,length0,length10,both0,both10,excluded,failed,raw,generated,supplied,supplied_gain,supplied_loss,complete,same,pass_complete,pass_same,priority
+program,complete,126,59,95,50,64,31,0,58,76,94,18,0,94,93,93,92,execution
+program,panel,40,6,8,5,6,32,0,6,7,7,0,0,0,0,0,0,geometry
+program,edge,16,8,11,8,8,5,0,8,8,11,3,0,0,0,0,0,assignment
+geometry,complete,141,59,106,50,68,35,0,59,78,104,26,0,106,104,104,102,execution
+geometry,panel,34,6,13,5,8,21,0,6,9,11,2,0,0,0,0,0,geometry
+geometry,edge,14,2,9,2,4,5,0,2,5,9,4,0,0,0,0,0,assignment
