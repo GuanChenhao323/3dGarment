@@ -1,0 +1,203 @@
+"""Grade blind count corrections against fixed S209 geometry and S217 outcomes."""
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+
+from experiments.structure import grade_amount_interval as paired_effects
+from experiments.structure import grade_neural_gather_count as base
+from experiments.structure import predict_learned_gather_count as pred
+
+old = pred.old
+model = pred.model
+sep = base.sep
+STUDY = "grade_learned_gather_count"
+CONTROL = "e14fdf2eb2d98e74c1698569a0d6ea4fccf83fc9819f8efca28dd66c8b82fdc8"
+ARMS = ("original", *pred.fit.ARMS)
+FIELDS = ("count", "sites", "sides", "amounts")
+
+
+def evaluate(items, sig, ref):
+    orig, raw, loc, proposal, learned = items
+    if (
+        orig["input"][:2] != sig[1:3]
+        or orig["input"][-1] != sig[3]
+        or learned["input"] != sig[3]
+    ):
+        raise ValueError("Pairing drift")
+    scores = learned["scores"]
+    amounts = {k: scores[k].index(max(scores[k])) for k in pred.fit.ARMS}
+    if pred.decisions(proposal, amounts) != learned["decisions"]:
+        raise ValueError("Different donor ranking")
+    item = raw["drawings"][raw["owners"]["joint"]]["entries"]["separate"]
+    if item["rules"] != learned["decisions"]["original"]:
+        raise ValueError("Changed original")
+    record = {k: orig[k] for k in ("order", "separated", "novel", "unseen")}
+    truth = sep.base.expected(*sep.base.reference(ref))
+    count = sum(k == "gather" for k, *_ in truth.values())
+    mapping = (
+        {tuple(a): tuple(b) for a, b in loc["addresses"]} if record["order"] else {}
+    )
+    result = {}
+    for k in ARMS:
+        v = learned["decisions"][k]
+        s = (
+            sep.recovery(item["drawing"]["geometry"], v, mapping, truth)
+            if mapping
+            else dict.fromkeys(FIELDS, 0)
+        )
+        s["count"] = int(record["order"] and count == sum(bool(t) for t in v))
+        if k == "original" and any(s[f] != orig["scores"][k][f] for f in FIELDS):
+            raise ValueError("Original drift")
+        if (
+            not 0
+            <= s["amounts"]
+            <= s["sides"]
+            <= s["sites"]
+            <= s["count"]
+            <= record["order"]
+        ):
+            raise ValueError("Bad grades")
+        result[k] = s
+    return {**record, "scores": result, "key": loc["key"]}
+
+
+def gate(z):
+    s = z["separated"]
+    t = z["all"]
+    ok = (
+        all(s["aligned"][k] >= s["original"][k] + 5 for k in ("count", "sides"))
+        and t["aligned"]["sides"] >= t["original"]["sides"]
+    )
+    aligned = all(s["aligned"]["sides"] > s[k]["sides"] for k in ("context", "shift"))
+    amount = (
+        s["aligned"]["amounts"] > s["original"]["amounts"]
+        and t["aligned"]["amounts"] >= t["original"]["amounts"]
+    )
+    return {
+        "count_gain": int(ok),
+        "aligned_gain": int(ok and aligned),
+        "amount": int(amount),
+        "draw": int(ok and amount),
+    }
+
+
+def tables(rows):
+    totals = {}
+    results = []
+    effects = []
+    for g, n in (("all", 500), ("separated", 296), ("unseen", 111), ("novel", 42)):
+        seq = [r for r in rows if g == "all" or r[g]]
+        if len(seq) != n:
+            raise ValueError("Population")
+        totals[g] = {}
+        for k in ARMS:
+            z = {"group": g, "arm": k, "n": n, "order": sum(r["order"] for r in seq)}
+            for f in FIELDS:
+                pairs = [(r["scores"][k][f], r["scores"]["original"][f]) for r in seq]
+                z[f] = sum(a for a, b in pairs)
+                z[f + "_gain"] = sum(a > b for a, b in pairs)
+                z[f + "_loss"] = sum(a < b for a, b in pairs)
+            totals[g][k] = z
+            results.append(z)
+        delta = np.array(
+            [
+                [r["scores"]["aligned"][f] - r["scores"]["original"][f] for f in FIELDS]
+                for r in seq
+            ]
+        )
+        clusters = paired_effects.prior.cluster([r["key"] for r in seq], delta.tolist())
+        for f, (mean, lo, hi), t in zip(
+            FIELDS, paired_effects.prior.interval(delta), clusters, strict=True
+        ):
+            if mean != t["delta_ppm"]:
+                raise ValueError("Mean change")
+            effects.append(
+                {
+                    "group": g,
+                    "metric": f,
+                    "n": n,
+                    "delta_ppm": int(mean),
+                    "lo": int(lo),
+                    "hi": int(hi),
+                    "orders": t["groups"],
+                    "cluster_lo": t["lo_ppm"],
+                    "cluster_hi": t["hi_ppm"],
+                }
+            )
+    return {
+        "learned_count_scores.csv": results,
+        "learned_count_pairs.csv": effects,
+        "learned_count_gate.csv": [gate(totals)],
+    }
+
+
+def run(root, paired, refs, archive, published):
+    old.private(root)
+    tag = old.read(root / base.STUDY / "protocol.json")
+    p = old.read(root / pred.STUDY / "protocol.json")
+    if (
+        tag["paired"] != old.digest(paired / "paired.json")
+        or tag["refs"] != old.digest(refs)
+        or p["paired"] != tag["paired"]
+        or p["code"] != old.digest(Path(pred.__file__))
+        or p["spec"] != old.digest(pred.fit.SPEC)
+        or p["archive"] != tag["archives"][base.pred.STUDY]
+    ):
+        raise ValueError("Wrong source")
+    sources = {
+        base.STUDY: CONTROL,
+        **{
+            k: tag["archives"][k]
+            for k in ("draw", base.mag.prior.STUDY, base.pred.STUDY)
+        },
+        pred.STUDY: archive,
+    }
+    arc = [(root / k, old.bind(root / k, h)) for k, h in sources.items()]
+    out = root / STUDY
+    stamp = {
+        "code": old.digest(Path(__file__)),
+        "spec": p["spec"],
+        "archives": sources,
+        "paired": p["paired"],
+        "refs": tag["refs"],
+        "modules": [
+            old.digest(Path(m.__file__))
+            for m in (pred, sep, model, old, base, paired_effects.prior)
+        ],
+        "helpers": model.signature(
+            (
+                "score_rule_recovery",
+                "score_stitch_program",
+                "summarize_visual_mates",
+                "cluster_plan_rules",
+            )
+        ),
+    }
+    if not published:
+        out.mkdir(exist_ok=True)
+        old.record_json(out / "protocol.json", stamp)
+    if old.read(out / "protocol.json") != stamp:
+        raise ValueError("Protocol drift")
+    cohort = old.cohort(paired, refs)
+    for part, n in (("first", 8), ("all", 500)):
+        rows = []
+        for i in range(1, n + 1):
+            sig = [idx[f"case_{i:03d}.json"] for _, idx in arc]
+            items = [old.checked(p, idx, i) for p, idx in arc]
+            rows.append(
+                {"rank": i, "input": sig, **evaluate(items, sig, cohort[i - 1])}
+            )
+            if i % 100 == 0:
+                print(i, flush=True)
+        model.save(out, part, rows, published, tables(rows) if n == 500 else None)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "paired", "refs"):
+        p.add_argument(name, type=Path)
+    p.add_argument("archive")
+    p.add_argument("--published", action="store_true")
+    run(**vars(p.parse_args()))
