@@ -47,3 +47,5 @@ Use the same CPU environment as above. The fresh sequence uses the same flags as
 "${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_direct_response.py
 "${cpu[@]}" experiments/assembly/direct_response.py "$val" "$addr" "$refs" "$star" --published
 ```
+
+The [continuous contact check](crossing-update-results.md) separates first edge and vertex contacts within those updates.

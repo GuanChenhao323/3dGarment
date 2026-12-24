@@ -817,3 +817,7 @@ We trained two drawing heads with the same per-seam supervision and 10 mm endpoi
 ## S115. Can different seam subdivisions explain the count errors?
 
 Among 159 self-compliant Shared projections with incomplete matching and an incorrect stitch count, 80 also differed in panel count. [Contracting contiguous pairs](../docs/interface-split-results.md) on both sides of a seam and collapsing free runs gave a common contour on 13 of the remaining 79. This generous test ignores changes of command. Of the 159 cases, a reference could find the right stitch count on 87 using four Original and nine typed-family proposals. Both counts matched on 84. Only 64 had a candidate with the correct signed order. We kept the original scoring convention.
+
+## S116. Which primitives touch first on the source controls?
+
+On five initially clear source garments with persistent integration crossings, all nine affected face pairs first touched along two edges under [linear interpolation of the integration step](../docs/crossing-update-results.md). With the body present, five additional pairs entered during vertex correction, all through vertex–face contact. Without the body, all seven persistent integration pairs began with edge contacts. These counts identify a candidate intervention on six fixed trajectories per condition. They do not measure detector recall.

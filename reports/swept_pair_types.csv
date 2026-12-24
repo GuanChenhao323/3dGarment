@@ -1,0 +1,15 @@
+arm,terminal,update,response,contact,n
+both,0,body,sufficient,ee,4
+both,0,integrate,none,ee,2
+both,0,shear,sufficient,vf,1
+both,1,integrate,insufficient,ee,4
+both,1,integrate,none,ee,4
+both,1,integrate,sufficient,ee,1
+both,1,vt,not_entry,vf,5
+sew,0,integrate,none,ee,1
+sew,0,integrate,sufficient,ee,3
+sew,0,shear,sufficient,ee,1
+sew,1,integrate,insufficient,ee,3
+sew,1,integrate,none,ee,4
+sew,1,vt,not_entry,ee,4
+sew,1,vt,not_entry,vf,1
