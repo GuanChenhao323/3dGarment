@@ -1,0 +1,9 @@
+outcome,group,reader,n,designs,same,complete,stable,stable_both,shared,neighbor,raw,own,both_type,primary_ok,aux_ok,alert,valid_alert
+harm,emitted,emitted,29,13,0,3,26,24,29,7,3,29,1,0,26,26,26
+harm,procedure,procedure,14,8,0,4,14,14,13,9,6,11,1,6,10,7,6
+harm,both,emitted,16,7,2,10,16,16,16,6,2,15,10,0,0,0,0
+harm,both,procedure,16,7,2,10,16,16,16,3,2,5,10,0,0,0,0
+repair,emitted,emitted,82,41,45,23,79,79,78,39,0,70,2,63,45,3,0
+repair,procedure,procedure,56,27,36,7,50,50,53,37,1,48,3,39,37,1,0
+repair,both,emitted,229,89,200,67,208,208,180,114,6,225,12,206,209,2,0
+repair,both,procedure,229,89,200,67,209,208,173,115,6,223,12,209,206,2,0
