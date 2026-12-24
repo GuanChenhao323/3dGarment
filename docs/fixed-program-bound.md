@@ -1,0 +1,13 @@
+# Does a stronger endpoint solver have room at fixed predicted commands?
+
+Use the original assignments from the 500-image paired 8B development set. A Joint success requires the initial correspondence to be complete, independent command recovery on every stitch, and both the independent reference and primary predicted residuals to pass on the same final drawing. Use the [original common-length relaxation](fixed-reader-limit.md) at 10 mm L1, arc endpoints pinned and Bézier controls fixed. Unlike the previous role intervention, hold the actual emitted commands including their numbers fixed. Match all full-recovery and initial complete flags to the original evaluator. A credited success violating any necessary condition invalidates the analysis.
+
+Compare the protected Program output E, its Procedure alternative P, and full Geometry Procedure G with the Continued alternative C. C uses an additional pass. At every address measure which of the two readers has the right role (type and physical donor), and which recovers the number within the original tolerance. Among recovering requests require existence of one pair of lengths in the relaxed endpoint intervals satisfying both predicted and reference residuals. Verify the analytic test with an independent two-variable feasibility calculation, including equality and coincident bounds.
+
+Report per arm, keeping rejections and all incomplete inputs in the denominator of 500.
+
+* Number with all rules recovered, with reference length support, with joint length support under each fixed command sequence, and with actual Joint success. For Program E list the first failing condition among the 126 complete designs, and split wrong commands by role versus numerical failures.
+* Upper bounds if allowed to choose either whole sequence or choose individually per seam. Also report the effect of perfect scalar prediction holding primary roles, and of perfect predictions everywhere. The latter two use the reference length bound. Require consistency with the S198 all-map ceilings for E and G.
+* Count per-stitch selection opportunities among the verified but non-Joint cases from S195. Record any fixed-command survivor that still fails in practice. Test eight cases before running all 500.
+
+If E's actual and fixed-command upper counts coincide, stop seeking gains in its Joint score from changes to the endpoint solver alone. Pursue selection among current readers only if per-stitch choice has room for at least five more successes than E. Otherwise assess whether adjusting numbers on the same roles leaves at least five opportunities. These are development priorities and optimistic bounds. Nothing here establishes a deployable gain or changes E1.
