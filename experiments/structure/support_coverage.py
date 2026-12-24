@@ -44,7 +44,7 @@ def coverage(x, h, adj, perm):
     different = train.conflicts(adj)
     dist = (h[:, None, :] - h[None, :, :]).square().mean(2).sqrt()
     eligible = different & (dist >= 0.001)
-    order = dist.masked_fill(~eligible, torch.inf).argsort(1, stable=True)
+    order = dist.masked_fill(~eligible, torch.inf).argsort(dim=1, stable=True)
     three = {
         tuple(sorted((i, j)))
         for i, row in enumerate(order.tolist())
@@ -158,7 +158,7 @@ def run(root, paired, refs, published, full):
         "metrics": old.digest(Path(metrics.__file__)),
         "selector": old.digest(Path(train.__file__)),
         "assignment": old.digest(Path(src.__file__)),
-        "source": old.digest(Path(src.__file__)),
+        "source": old.digest(Path(src.src.__file__)),
     }
     if not published:
         out.mkdir(exist_ok=True)
