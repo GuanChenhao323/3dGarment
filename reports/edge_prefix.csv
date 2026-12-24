@@ -1,0 +1,4 @@
+mode,n,clear_steps,delay,censored,earlier,same,short,gap,meaningful,moves,present,later,affected,final,final_pairs,gap_over,eligible
+base,6,289,0,0,0,6,0,0,0,0,10,4,167,4,409,0,0
+restore,6,324,35,0,0,1,3,1,1,35,0,15,144,3,283,1,0
+project,6,340,51,0,0,1,3,1,1,41,0,16,160,4,381,1,0

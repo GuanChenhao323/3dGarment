@@ -25,3 +25,5 @@ Use the environment in [the substep study](assembly-substeps-results.md) and the
 "${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_edge_substep.py tests/test_edge_substep_reports.py
 "${cpu[@]}" -m experiments.assembly.edge_substep "$val" "$addr" "$refs" "$star" --published
 ```
+
+The [online follow-up](edge-prefix-results.md) tests the same responses from the start of sewing through frame 39.

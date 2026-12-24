@@ -825,3 +825,7 @@ On five initially clear source garments with persistent integration crossings, a
 ## S117. Does an edge correction help in the affected substep?
 
 On [six matched source replays](../docs/edge-substep-results.md) with the body, we selected the time from the archived failure but chose edge contacts using only the integration endpoints. A single inverse-mass-weighted normal projection cleared all nine persistent integration pairs with no new terminal intersections. Restoring the same endpoints left one. Five of six garments ended the substep clear after projection, four after restoration and none without intervention. The only garment still intersecting after projection retained four pairs from the original vertex correction group.
+
+## S118. Does the delay survive online sewing?
+
+We removed access to the failure time and [detected contacts at each integration](../docs/edge-prefix-results.md) until the first failed substep. Across six original garments with the body, both interventions delayed failure on five, but only two per method gained at least ten substeps. One of those two in each arm exceeded the allowed 0.1 mm rise in mean seam separation at frame 39. No garment stayed clear throughout. Of 240 frame ends, the original had 167 with intersections, restoration 144 and projection 160. We stopped interventions confined to integration.
