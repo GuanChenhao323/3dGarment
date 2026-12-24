@@ -1,0 +1,17 @@
+# Which contact occurs first inside a crossing update?
+
+[The original substep study](assembly-substeps-results.md) identified discrete changes in triangle intersection. We now ask what geometric contact would occur if the six vertices moved linearly between the endpoints of the particular position update. The cloth is treated as having zero thickness for this question. This is a diagnostic of the saved numerical motion, neither a continuous simulation of cloth forces nor a claim that these are the first contacts elsewhere on the cloth.
+
+## Population and evidence
+
+Use the same six initially clear source placements, original virtual adjacency exclusions, fixed CPU solver and 25 mm meshing. Reproduce the first substep ending in a nonlocal intersection under sewing with body (primary) and sewing alone (control). Include the union of face pairs intersecting at entry to vertex–triangle correction and at substep end. For each terminal pair, use the last recorded update changing it from clear to intersecting. For an entry pair resolved by substep end, use the last such update up to entry. Retain the isolated direct contact outcome for each entry pair. Do not pool garments, conditions, or onsets when deciding the next intervention. Replay the first design before running all six. Check the parent traces including every stage, and the previous saved coordinates. Publish aggregate counts only.
+
+## Contact test
+
+[Bridson, Fedkiw and Anderson](https://graphics.stanford.edu/papers/cloth-sig02/) distinguish point–triangle and edge–edge contacts in cloth. [Tight Inclusion](https://github.com/Continuous-Collision-Detection/Tight-Inclusion) addresses conservative continuous collision detection with minimum separation. Our narrower diagnostic checks only selected piecewise-linear, zero-thickness transitions. It does not implement either paper's contact solver.
+
+Consider all six vertex–face and nine edge–edge primitive pairs per transition. Reject nonoverlapping swept boxes. Form the scalar triple product polynomial of the moving points from their stored binary coordinates, isolate real roots on [0,1] with rational endpoints, and check the finite triangle or segments at those roots. Use strict interior tests for unique classification. Preserve unresolved coplanarity, parallel or degenerate cases, boundary contacts and ties as ambiguous if they can precede or coincide with the first classified contact. Independently check that the pair starts clear and ends intersecting. For a unique candidate require an independent static triangle test to go from clear to intersecting across a narrow bracket. Report a failed bracket as uncertain. Never choose a later contact in place of an ambiguous first event.
+
+## Decision
+
+Primary cases are the five designs with terminal pairs last entering on integration with the body. Count one vote per design. A vote for edge–edge requires all these pairs to be classified as edge–edge. Likewise for vertex–face. Mark mixed or uncertain separately. Three or more edge–edge votes warrant a targeted test of missing edge contacts. Three or more vertex–face votes warrant testing the response to a crossing vertex. Otherwise retain both and report the split. Report separately which pairs had no direct vertex–triangle correction, a direct response insufficient even in isolation, or an isolated response that separated the pair. Additional pairs appearing in the contact update are a separate diagnostic. Changing a simulator requires evidence of improved assembly without preventing closure on source controls.
