@@ -1,0 +1,7 @@
+# Paired uncertainty for the autonomous closure comparison
+
+Keep the S125 image-only plans and the comparison with equality. Use all 500 images. Incompatible signed orders contribute zero **difference** because neither closure can change them. They cannot pass as unblocked. For each compatible image take the minimum and maximum reduction in excluded seams and current violations using a common map. Count cutting failures avoided and the gain in garments with at least one map escaping all independent exclusions. Split exclusions by family using marginal shared-map bounds.
+
+Reuse the existing 10,000-draw cluster bootstrap with seed 1212. Resample entire target contour groups with replacement, first preserving the full edge structure and then collapsing consecutive free edges. Divide each draw by its resampled design count. Group labels and all per-image rows stay on the server. The suffix ppm denotes a mean multiplied by one million, including for effects measured in seam counts per input. Use the 2.5th percentile of the lower endpoint and 97.5th of the upper endpoint for a descriptive range. These are pointwise development summaries conditional on a single trained model. They exclude training uncertainty and do not adjust for repeated development experiments.
+
+Run `python -B experiments/structure/cluster_image_closure.py "$star" "$paired" "$refs"` after S125. Append `--published` for replay.
