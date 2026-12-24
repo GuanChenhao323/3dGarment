@@ -19,7 +19,7 @@ The net gain in complete matches did not carry through to signed verification or
 Use [the same private inputs](redraw-replay.md). Training code `78aa083e`. Drawing and grading code `c6c0d3da`. Use the original small Free fit in place of the full vector fit in the pilot. The two prediction heads are fitted without validation selection.
 
 ```bash
-python -B -m experiments.structure.train_panel_extent "${d[@]}" "${heads[0]}" "${heads[1]}" "$vec/small" "$star" --small
+python -B -m experiments.structure.train_panel_extent "${d[@]}" "${heads[0]}" "$rc/small" "$vec/small" "$star" --small
 python -B -m experiments.structure.train_panel_extent "${d[@]}" "${heads[0]}" "${heads[1]}" "${heads[2]}" "$star"
 python -B -m experiments.structure.draw_panel_extent "${d[@]}" "${heads[@]}" "$star" "$paired" --published
 python -B -m experiments.structure.grade_panel_extent "$star" "$paired" "$refs" --published
