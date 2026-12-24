@@ -22,10 +22,11 @@ def test_supplement_files_and_cross_references():
         for link in re.findall(r"\]\(([^)]+)\)", text):
             if link.startswith("https://"):
                 continue
-            name = link.partition("#")[0]
+            name = link.partition("#")[0] or f
             assert (ROOT / name).is_file(), link
-    for text in paths.values():
-        for f, anchor in re.findall(r"\]\((\w+\.md)#([^)]+)\)", text):
+    for source, text in paths.items():
+        for target, anchor in re.findall(r"\]\((\w+\.md)?#([^)]+)\)", text):
+            f = target or source
             if f in paths:
                 slugs = [
                     re.sub(r"[^\w -]", "", t.lower()).replace(" ", "-")
