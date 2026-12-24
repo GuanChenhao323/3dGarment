@@ -1,0 +1,5 @@
+group,n,oriented,rules,length,both,chosen_stable,chosen_role,chosen_correct,chosen_length,chosen_joint
+all,500,301,113,144,113,301,190,113,144,109
+unseen,111,29,3,4,3,29,5,3,4,3
+novel,42,4,0,0,0,4,0,0,0,0
+remaining,100,100,14,17,14,100,39,14,17,12
