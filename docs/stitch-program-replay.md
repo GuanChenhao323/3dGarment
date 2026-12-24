@@ -32,3 +32,9 @@ The independent score appears only in `report.json` when a reference is supplied
 - Use `--arm geometry` with a geometry-only file without the relations field for raw and equal alone. Omit `--reference` for blind use. A reference must be a separate full program. An invalid instruction in program mode stops the export. For batch research use the paired scorer, which counts failed generations in the denominator.
 - Each `*.pattern.json` stores native geometry. Solved files also carry the requested stitch metadata and matching `*.constraints.json` sidecars. The raw output is unlabelled. Native serialization rounds coordinates to four decimals in millimetres. The requests section includes per-seam residuals before solving, after solving and after reading the rounded geometry. The independent evaluation uses full solver precision.
 - The [paired protocol](paired-validation.md) documents how to obtain the actual predictions. This synthetic run tests the interface and has no bearing on model accuracy or the reserved test.
+
+## Private archive check
+
+With the original server archive, run `python -B scripts/verify_stitch_replay.py ROOT REFS` where ROOT contains `validation8` and `score_validation8` and REFS is the frozen validation JSONL. This checks the input and score hashes, generated texts, validation identity, rejection status, decoded geometry, sidecar validity and individual grade fields. It writes no archive files.
+
+In the eight-image development pilot the two generators each had six rejected outputs and two accepted ones. The four accepted outputs yield ten records across raw and solved variants, including the unmatched case. All ten agreed with the archived geometry and score fields. All six solved sidecars validated after loading. These are implementation checks on existing cases.

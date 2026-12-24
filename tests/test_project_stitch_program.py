@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 
@@ -18,7 +19,14 @@ SOURCE = EXAMPLE / "program.json"
 REF = EXAMPLE / "reference.json"
 
 
-def test_independent_grade_and_export(tmp_path):
+@pytest.fixture
+def scratch():
+    with TemporaryDirectory() as d:
+        yield Path(d)
+
+
+def test_independent_grade_and_export(scratch):
+    tmp_path = scratch
     out = tmp_path / "graded"
     result = execute(SOURCE, out, REF)
     checks = result["reference"]
@@ -40,7 +48,8 @@ def test_independent_grade_and_export(tmp_path):
         execute(SOURCE, out)
 
 
-def test_reference_changes_grade_only(tmp_path):
+def test_reference_changes_grade_only(scratch):
+    tmp_path = scratch
     alt = tmp_path / "plain.json"
     alt.write_text(json.dumps(dict(json.loads(REF.read_text()), relations=[0])))
     expected = tmp_path / "without"
@@ -56,7 +65,8 @@ def test_reference_changes_grade_only(tmp_path):
 
 
 @pytest.mark.parametrize("rel", [[], [False], [["gather", 2, 1.25]], [["ease", 0, -1]]])
-def test_invalid_program_leaves_no_output(tmp_path, rel):
+def test_invalid_program_leaves_no_output(scratch, rel):
+    tmp_path = scratch
     source = tmp_path / "invalid.json"
     source.write_text(json.dumps(dict(json.loads(SOURCE.read_text()), relations=rel)))
     with pytest.raises(ValueError):

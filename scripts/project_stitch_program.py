@@ -55,7 +55,11 @@ def project(text, arm="program"):
             compact({"constraints": ops, "quantities": []}), geometry_text=geometry
         )
         native = out.to_json()
-        native["stitches"] = annotated.to_json()["stitches"]
+        labelled = annotated.to_json()["stitches"]
+        for blind, requested in zip(native["stitches"], labelled, strict=True):
+            if any(blind[k] != requested[k] for k in ("a", "b", "flip")):
+                raise ValueError("Annotation changed a sewing edge or its direction")
+        native["stitches"] = labelled
         saved = Pattern.from_json(native)
         if len(graph.constraints) != len(keys) or graph.validate_against(saved):
             raise ValueError("Invalid constraint sidecar")
