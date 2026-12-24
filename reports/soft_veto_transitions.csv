@@ -1,0 +1,16 @@
+arm,stage,gained,lost
+soft,invalid,0,0
+soft,incomplete,0,0
+soft,verification,0,0
+soft,rule,0,0
+soft,execution,0,0
+weak,invalid,0,0
+weak,incomplete,0,0
+weak,verification,0,0
+weak,rule,0,0
+weak,execution,0,0
+within,invalid,0,0
+within,incomplete,0,0
+within,verification,0,0
+within,rule,0,0
+within,execution,0,0

@@ -1,0 +1,5 @@
+arm,n,changes,removed,shared_soft,new_solves
+keep,500,0,0,0,0
+soft,500,126,247,247,126
+weak,500,125,247,130,93
+within,500,126,247,185,41
