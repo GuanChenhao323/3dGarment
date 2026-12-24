@@ -2087,3 +2087,5 @@ python -B -m paper.plot_conditional_amount
 For S140 use the [training, grading and independent replay](../docs/learn-amount-interval-replay.md). Calibration, training and prediction receipts begin with `644ffe70`, `2940d491` and `1c809913`. Grading and the independent calculation gave `a1043653` and `eb11d396`. Check the anonymous tables with `python -B -m pytest -q -p no:cacheprovider tests/test_amount_interval_reports.py`.
 
 For S141, follow [the candidate-coverage replay](../docs/gather-proposal-coverage-results.md#replay). The prediction lists remain unchanged. The complete receipt starts with `b7b358d4`.
+
+For S142 reproduce [the S207 independent assignment and match partition](../docs/projected-localization-results.md#independent-matching-after-projection). For S143 use [the S217 neural count replay](../docs/neural-gather-count-results.md#replay), keeping the reference count confined to grading.

@@ -1,0 +1,17 @@
+# S218. A learned score over possible gather counts
+
+[S217](neural-gather-count-results.md) found that the right count alone let the frozen ordering recover 34 additional directed sets on the 296 separated images. The independent count mode unexpectedly lost 28 net hits. Test whether training a correction to the original joint decision helps.
+
+## Data and comparisons
+
+Use the 10,000 training images, original training action prefixes and freeze the trained Separate head. The count target is the number of target stitches whose program calls for gathering. Gather labels supply the loss only. Build features from predicted probabilities only, plus the same 1,440 projected image features for the visual branch. At evaluation use only the sealed S217 blind decisions and aligned image features. Keep the 500 drawings, ordered partner predictions, donor ranking and both conditional median ratios unchanged. Count zero is legal.
+
+For each stitch take the better donor's log probability minus the log probability of flat. Sort decreasingly. For each k from zero to n sum the first k margins and subtract the maximum sum. At zero correction, the smallest maximizing k reproduces the original independent three-way prediction. Learn an additive scalar correction at each k. Normalize the corrected scores jointly with softmax and minimize categorical cross entropy on the target count, giving each garment equal weight.
+
+The count features use the clipped margins around the cut (two before and two after, sentinel ±20, scale 5), flags for either end, k, n, original count m, their difference k−m, expected count, standard deviation under independent marginals, and sine and cosine of k times pi/2. Scale counts by 10, n by 50, and the standard deviation by 3. Apply asinh to scaled counts and differences. This exposes the neighboring score gaps and possible parity preferences without specifying which counts to prefer.
+
+Use a 32-dimensional SiLU projection of the context and a separate 16-dimensional SiLU projection of the image, concatenated before a 32-unit SiLU layer and scalar output. The count-only version receives a zero image. A negative control receives images cyclically shifted by one within its own split at both training and inference. All three retain indirect image information through the seam logits. The aligned image model is primary. Keep the initial output layer zero. Use seed 1212, AdamW at 0.003 with weight decay 0.01, cosine schedule to 0.0003, gradient clipping at 1, the same shuffled batches of 64 designs and 18 epochs. Retain final weights. First verify a 128-image, two-epoch pilot including deterministic fit replay. Cache only the frozen per-design inputs and weights under the private output root.
+
+## Decision
+
+Replay all S217 original outcomes with the same independent fixed addresses. Report count, site, directed and amount totals and paired gains and losses on 500, 296 separated, 111 unfamiliar and 42 novel. For the primary versus Original give paired 95% intervals by image and signed order, 10,000 draws and seed 1212. Test improved count prediction only if aligned gains at least five net counts and five net directed sets on the 296 without losing directed sets in total on the 500. Attribute benefit to aligned images only if it also exceeds both other corrections on the 296 for directed sets. Require an additional strict increase in complete amounts on the 296 and no loss in total amounts on the 500 before testing construction. Failure leaves Original in place. Do not use a reference count to pick a model.
