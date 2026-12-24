@@ -1,0 +1,8 @@
+method,n,rejected,complete,entry_panel,entry_cycle,entry_flip,entry_signed,alternative,verified,signed_verified,joint,signed_joint,matched,wrong_flip,f1_ppm,flip_f1_ppm,lost_cycle,lost_flip,lost_panel
+geometry_raw,500,26,141,141,141,141,141,0,59,59,0,0,7823,24,634299,632880,0,0,0
+geometry_equal,500,26,141,141,141,141,141,0,65,65,34,34,7657,22,626414,625017,0,0,0
+geometry_procedure,500,26,141,141,141,141,141,0,76,76,63,63,7680,24,626655,625196,0,0,0
+program_raw,500,32,126,126,126,126,126,0,58,58,0,0,7632,17,617298,616261,0,0,0
+program_equal,500,32,126,126,126,126,126,0,59,59,32,32,7500,19,612879,611717,0,0,0
+program_procedure,500,32,126,126,126,126,126,0,73,73,58,58,7472,19,609740,608588,0,0,0
+program_emitted,500,32,126,126,126,126,126,0,76,76,64,64,7485,19,610480,609318,0,0,0
