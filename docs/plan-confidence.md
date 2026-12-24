@@ -1,0 +1,17 @@
+# S220. Does the planner recognize an unreliable sewing graph?
+
+A [paired comparison](projected-localization-results.md#why-did-t2-fall) found that T2 and signed verification changed in different directions. We already know that the two arms both matched completely on 178 of 500 images and that the first plan has the right signed order on 301. Test whether there is an image-only signal about this correspondence. This is an exploratory diagnostic on existing predictions. It cannot choose a solver using reference information.
+
+## Predictions and size control
+
+Use the original four distinct named graphs from [S216](gather-proposal-coverage-results.md). Require the same first action stream as S217 for every image and reuse the original predicted requests. The cost of each plan is the original additive fine cost. Form a score for the first plan by dividing its exponential negative cost by the sum over the four plans. Subtract the minimum cost for numerical stability. Larger values indicate that the first plan faces less competition on the list. This is a score on a truncated set of proposals, without a calibration claim.
+
+Freeze the score for all 500 inputs before reading reference outcomes. Pair designs with identical generated panel count, stitched-pair count and number of predicted gather commands. Within each stratum, sort by score then input rank. Pair lowest with highest, second lowest with second highest and so on. Leave a middle observation or an exact within-pair tie unpaired. Every design enters at most one comparison. Show the total unavailable to this test. Also report a separate calculation restricted to designs with at least one predicted gather. The matching and sorting use only generated data. This design tests association, not the effect of changing an input.
+
+## Endpoints
+
+The primary endpoint requires both S207 policies to obtain complete initial correspondence. This guards against relying on a single treatment's geometry. Secondary endpoints are first signed order, each policy's complete correspondence, and both-complete restricted to pairs where both designs have a correct signed order. Record the high-only and low-only successes and an exact two-sided sign test among discordant pairs. For each outcome compare to the same calculation ignoring size (all 500 together). Report the number of strata and signed target orders that contribute to discordance. Repeated structures mean the sign test alone cannot establish generalization.
+
+Compare Predicted minus Equal within each side of the size-matched pairs for T2, signed verification, signed Joint, cut failures, IoU and stitch F1. These exploratory contrasts use no retraining or new solver calls. Keep all excluded designs visible in a separate row. Count complete gain and loss flows. The difference in these contrasts is descriptive. Do not select a threshold or report a new autonomous policy from these scores.
+
+Study the score as an input to a future correspondence model only if the primary size-matched endpoint has at least 20 discordances, high wins at least two thirds of discordances, the exact two-sided sign test is below 0.05 and the gather subset favors high. Otherwise, if signed order favors high but the conditional comparison does not, prioritize geometric evidence given the graph. Failure to separate within strata cannot establish absence of signal in the original images.
