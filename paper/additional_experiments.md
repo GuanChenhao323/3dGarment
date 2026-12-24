@@ -849,3 +849,9 @@ We then [restricted the switch](../docs/connected-correction-results.md) to resc
 ## S122. Does the choice of primary instruction matter?
 
 We [exchanged the two readers](../docs/exchange-primary-results.md) on identical Program drawings, giving both methods the same information and movement limit. When the model supplied the primary instruction, 64 of 500 drawings passed Joint and 76 verified, compared with 58 and 73 when Procedure supplied it. Neither primary gained a Verified or Joint outcome from the connected correction. Both finished with 12 cutting failures. Emitted primary achieved 311 directed repairs against 285 and broke 45 previously passing seams against 30. Neither primary met all selection criteria. The drawing is common to the two hybrids, so this test isolates the choice of instruction source after generation.
+
+## S123. Preserving requests that the drawing already satisfies
+
+[Least rollback](../docs/protect-raw-results.md) selects a subset of moved vertices to return to their initial positions. When the primary still fails and the other reader detects a new violation, we minimize the distance returned while retaining every initially feasible request under both readings. We enumerate the endpoint choices of each protected seam and exclude combinations whose nonlinear residual exceeds 3 mm. Returning all vertices is feasible.
+
+With Emitted primary this changed 30 of 500 generated drawings. Directed repairs fell from 311 to 308, new directed failures fell from 45 to 19, and we kept 97.6% of the reduction in excess error. With Procedure primary 11 drawings changed and net repairs stayed at 255. Neither order changed a single Verified or Joint decision. The gain concerns seam quality on partial outputs. The six additional Joint successes with Emitted primary predate the safeguard.
