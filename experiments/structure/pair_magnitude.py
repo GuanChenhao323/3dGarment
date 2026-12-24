@@ -13,7 +13,7 @@ prior = screen.prior
 old = screen.old
 model = screen.model
 base = prior.base
-STUDY = "pair_magnitude"
+STUDY = "pair_magnitude_checked"
 SPEC = Path("docs/pair-magnitude.md")
 ARCHIVES = {
     **base.ARCHIVES,
@@ -39,8 +39,10 @@ def goals(before, rules, ray, material):
         raise ValueError("Different pairs")
     norm = original.norm(dim=1, keepdim=True)
     target = material.norm(dim=1, keepdim=True)
-    if any(
-        not torch.isfinite(z).all() or torch.any(z <= 0) for z in (norm, ray, material)
+    # Only the joint magnitude is used. One reference edge can be zero
+    # without making its pair's magnitude zero or its direction undefined.
+    if torch.any(material < 0) or any(
+        not torch.isfinite(z).all() or torch.any(z <= 0) for z in (norm, ray, target)
     ):
         raise ValueError("Degenerate length")
     direction = ray / ray.norm(dim=1, keepdim=True)
@@ -123,6 +125,7 @@ def evaluate(net, image, items, sig, ref):
     if raw["input"] != sig[0] or sep["input"][0] != sig[2] or sep["input"][2] != sig[1]:
         raise ValueError("Unpaired inputs")
     row = {
+        "zero_sides": 0,
         **{k: loc[k] for k in ("key", "unseen", "novel")},
         "separated": int(sep["group"] == "separated"),
         "eligible": sep["order"],
@@ -145,6 +148,7 @@ def evaluate(net, image, items, sig, ref):
     gt, decl = base.reference(ref)
     truth = base.expected(gt, decl)
     ray, material = transfer(draft["drawing"]["geometry"]["stitches"], m, truth, gt)
+    row["zero_sides"] = int((material == 0).sum())
     cache = {}
     for k, goal in goals(before, entry["rules"], ray, material).items():
         key = goal.numpy().tobytes()

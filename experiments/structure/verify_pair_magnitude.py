@@ -113,6 +113,7 @@ def run(root, paired, refs, archive):
     cohort = old.cohort(paired, refs)
     worst = 0.0
     matched = seams = checked = 0
+    zeros = affected = 0
     for i in range(1, 501):
         row = old.checked(folder, idx, i)
         if row["input"] != [f[f"case_{i:03d}.json"] for _, f in parents]:
@@ -133,6 +134,7 @@ def run(root, paired, refs, archive):
         m = {tuple(a): tuple(b) for a, b in location["addresses"]}
         gt, constraints = reference(cohort[i - 1])
         expected = []
+        zero = 0
         for (a, b, _), code, (x, y) in zip(
             obj["stitches"],
             item["entries"]["separate"]["rules"],
@@ -140,15 +142,25 @@ def run(root, paired, refs, archive):
             strict=True,
         ):
             u, v = m[tuple(a)], m[tuple(b)]
-            r = target_ratio(constraints.seam_relation_for_stitch(u, v), u, v)
-            target = math.hypot(gt.edge(u).length(), gt.edge(v).length())
+            rel = constraints.seam_relation_for_stitch(u, v)
+            r = target_ratio(rel, u, v)
+            lengths = (gt.edge(u).length(), gt.edge(v).length())
+            if min(lengths) == 0:
+                if max(lengths) <= 0 or rel.type != "seam_equal":
+                    raise ValueError("Unexpected degenerate reference")
+                zero += 1
+            target = math.hypot(*lengths)
             expected.append(goals(x, y, predicted_ratio(code), r, target))
         worst = max(worst, check(row["entries"], expected))
+        if zero != row["zero_sides"]:
+            raise ValueError("Lost a zero-length reference")
+        zeros += zero
+        affected += int(zero > 0)
         matched += 1
         seams += len(expected)
         if i == 8:
             print("Pilot verified", matched, seams, flush=True)
-    if (matched, seams) != (301, 6452):
+    if (matched, seams, zeros, affected) != (301, 6452, 5, 3):
         raise ValueError("Changed comparable cohort")
     print(
         "Checked images, generated pairs, compatible images, mapped pairs, scalar lengths, max error in mm",

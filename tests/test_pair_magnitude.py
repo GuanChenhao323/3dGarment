@@ -32,6 +32,18 @@ def test_factor_cross():
         s.goals(raw, [0, 0], ray, actual * 0)
 
 
+@pytest.mark.parametrize("pair", [[0.0, 12.0], [12.0, 0.0]])
+def test_one_zero_length_retains_pair(pair):
+    raw = torch.tensor([[7.0, 4.0]])
+    ray = torch.ones_like(raw)
+    z = s.goals(raw, [0], ray, torch.tensor([pair]))
+    assert z["both"].norm().item() == pytest.approx(12.0)
+    assert z["both"][0, 0] == z["both"][0, 1]
+    torch.testing.assert_close(z["predicted"], torch.full_like(raw, 5.5))
+    with pytest.raises(ValueError):
+        s.goals(raw, [0], ray, torch.tensor([[-1.0, 12.0]]))
+
+
 def test_reference_order():
     a, b = ("a", 0), ("b", 0)
     mapping = {a: b, b: a}
