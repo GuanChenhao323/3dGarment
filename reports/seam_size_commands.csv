@@ -1,0 +1,13 @@
+group,subset,n,length_fail,wrong_site,wrong_donor,wrong_amount,correct_but_failed,incorrect_but_passed,correct_and_passed
+all,eligible,301,160,81,8,68,3,0,141
+all,placed_cut,85,24,8,0,16,0,0,61
+all,improved_placed_cut,37,8,3,0,5,0,0,29
+separated,eligible,143,141,67,6,68,0,0,2
+separated,placed_cut,23,22,6,0,16,0,0,1
+separated,improved_placed_cut,7,6,1,0,5,0,0,1
+unseen,eligible,29,26,21,1,3,1,0,3
+unseen,placed_cut,4,3,2,0,1,0,0,1
+unseen,improved_placed_cut,1,0,0,0,0,0,0,1
+novel,eligible,4,4,4,0,0,0,0,0
+novel,placed_cut,0,0,0,0,0,0,0,0
+novel,improved_placed_cut,0,0,0,0,0,0,0,0
