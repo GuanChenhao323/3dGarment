@@ -813,3 +813,7 @@ We trained two drawing heads with the same per-seam supervision and 10 mm endpoi
 ## S114. Do the same drawings pass independent verification?
 
 [Both new heads](../docs/shared-budget-results.md) verified 112 of 500 designs with the signed test and achieved 88 signed Joint passes. Shared gained three and lost three signed verifications versus Independent (0 points, paired 95% interval −1.0 to +1.0). Against Free it gained three and lost two (+0.2 points, −0.6 to +1.0). Shared had 78 cutting failures versus 83 with Independent and 80 with Free. Of 478 Shared projections meeting the model's own length requests, 292 lacked complete initial correspondence. All three methods failed to recover a complete match on any of 42 unfamiliar panel graphs. We retained Free.
+
+## S115. Can different seam subdivisions explain the count errors?
+
+Among 159 self-compliant Shared projections with incomplete matching and an incorrect stitch count, 80 also differed in panel count. [Contracting contiguous pairs](../docs/interface-split-results.md) on both sides of a seam and collapsing free runs gave a common contour on 13 of the remaining 79. This generous test ignores changes of command. Of the 159 cases, a reference could find the right stitch count on 87 using four Original and nine typed-family proposals. Both counts matched on 84. Only 64 had a candidate with the correct signed order. We kept the original scoring convention.
