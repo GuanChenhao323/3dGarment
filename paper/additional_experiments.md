@@ -981,3 +981,7 @@ We [rechecked T2](../docs/projected-fallback-results.md) on the 1,000 projected 
 ## S145. Does planner confidence predict correspondence?
 
 We [paired designs by generated size](../docs/plan-confidence-results.md), matching panel, stitch and gather counts. Of 137 pairs, only the higher-scoring image recovered the signed order in 26 pairs, and only the lower in seven. Requiring both Predicted and Equal to have complete geometric correspondence gave 31 versus 18 (two-sided sign test, p = 0.085). Among 87 pairs where both orders were correct it gave 14 versus 17. The 226 images without a size-matched partner accounted for 40 of the 48 net T2 losses. These observations do not support using competition among plans to choose the drawing method.
+
+## S146. Can a model predict how many sites to take?
+
+The [learned count scorer](../docs/learn-gather-count-results.md) kept the site ordering, preferred donors and conditional median ratios from S143. It increased correct counts from 77 to 85 and directed successes from 70 to 77 on the 296 separated images. The directed change of +2.36 points had a paired interval of [−0.58, 5.54] by signed order. Shifting the additional image inputs also gave 77 directed successes. Both models lost one of the two complete gather programs and added none. These results do not warrant changing construction.

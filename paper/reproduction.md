@@ -2093,3 +2093,5 @@ For S142 reproduce [the S207 independent assignment and match partition](../docs
 Regenerate the paired S142 figure with `python -B -m paper.plot_projected_match_effects`. Its test checks equality with the committed SVG.
 
 For S144, replay [the two T2 transfers](../docs/projected-fallback-results.md#reproduction). For S145, first seal [the score-based pairings](../docs/plan-confidence-results.md#replay), then verify both the sign tests and the full denominator of policy differences.
+
+For S146, use the [S218 model replay](../docs/learn-gather-count-replay.md) and the [paired count tables](../docs/learn-gather-count-results.md). The count threshold and the construction threshold test different outcomes.

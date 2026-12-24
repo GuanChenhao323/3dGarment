@@ -1,0 +1,17 @@
+group,arm,n,order,count,count_gain,count_loss,sites,sites_gain,sites_loss,sides,sides_gain,sides_loss,amounts,amounts_gain,amounts_loss
+all,original,500,301,221,0,0,220,0,0,212,0,0,144,0,0
+all,context,500,301,226,14,9,224,12,8,218,11,5,143,1,2
+all,shift,500,301,227,17,11,225,15,10,220,14,6,144,2,2
+all,aligned,500,301,229,20,12,226,17,11,220,17,9,144,3,3
+separated,original,296,143,77,0,0,76,0,0,70,0,0,2,0,0
+separated,context,296,143,83,13,7,81,11,6,76,10,4,1,0,1
+separated,shift,296,143,83,15,9,81,13,8,77,12,5,1,0,1
+separated,aligned,296,143,85,17,9,82,14,8,77,14,7,1,0,1
+unseen,original,111,29,9,0,0,8,0,0,7,0,0,4,0,0
+unseen,context,111,29,14,6,1,12,4,0,11,4,0,4,0,0
+unseen,shift,111,29,13,6,2,11,4,1,11,4,0,4,0,0
+unseen,aligned,111,29,12,4,1,11,3,0,10,3,0,5,1,0
+novel,original,42,4,0,0,0,0,0,0,0,0,0,0,0,0
+novel,context,42,4,0,0,0,0,0,0,0,0,0,0,0,0
+novel,shift,42,4,0,0,0,0,0,0,0,0,0,0,0,0
+novel,aligned,42,4,0,0,0,0,0,0,0,0,0,0,0,0
