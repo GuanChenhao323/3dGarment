@@ -22,7 +22,13 @@ HEADER = r"""\documentclass[sigconf,nonacm,balance=true]{acmart}
 \setlength{\emergencystretch}{2em}
 """
 PATTERN = re.compile(r"(\$[^\n$]+\$|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)")
-FIGURES = ("one_stitch", "free_competition", "locked_response", "discordant_assembly")
+FIGURES = (
+    "one_stitch",
+    "free_competition",
+    "closure_transfer",
+    "locked_response",
+    "discordant_assembly",
+)
 
 
 def clean(s):
@@ -175,7 +181,7 @@ class Paper:
                             p, next(it).removeprefix("*Figure 1. ").removesuffix("*")
                         )
                     )
-                elif "free_competition.svg" in p:
+                elif "free_competition.svg" in p or "closure_transfer.svg" in p:
                     body.append(self.figure(p, next(it).strip("*")))
                 elif "locked_response.svg" in p:
                     body.append(

@@ -57,10 +57,11 @@ def test_article_rendering_source():
     assert tex.count(r"\bibitem{") == len(article.refs) == 22
     assert r"\cite{r2608.30550}" in tex and "Yinwen Lu" in tex
     assert r"\cite{r2612.24894}" in tex and "Hikaru Suzuki" in tex
-    assert tex.count(r"\includegraphics") == 4 and tex.count(r"\begin{tabular*}") == 2
+    assert tex.count(r"\includegraphics") == 5 and tex.count(r"\begin{tabular*}") == 2
     for name in (
         "one_stitch",
         "free_competition",
+        "closure_transfer",
         "locked_response",
         "discordant_assembly",
     ):
