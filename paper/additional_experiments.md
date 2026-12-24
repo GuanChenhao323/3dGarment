@@ -859,3 +859,13 @@ With Emitted primary this changed 30 of 500 generated drawings. Directed repairs
 We [resampled complete target structures](../docs/protection-groups-results.md) to check dependence on recurrent designs. Deleting any one contour or sewn order retained at least 19 additional net repairs. The reader contrast was more sensitive. Four of the six additional Joint passes under Emitted belonged to one sewn order. Giving each order equal weight reduced the difference from 1.20 to 0.10 percentage points. The bootstrap interval from resampling orders for the original image-weighted contrast included zero.
 
 ![Seam and whole-drawing differences under image and sewn-order resampling](protected_effects.svg)
+
+## S124. Transferring protection to the other generator
+
+The [Geometry transfer](../docs/protection-transfer-results.md) supplied the Program adapter with the same image and the complete Geometry prefix to generate the missing instructions. The pipeline used both trained adapters. With this continuation as primary, Least changed 33 connected outputs. New directed violations fell from 77 to 38 and net repairs rose from 241 to 269. Resampling target sewn orders gave an improvement of .056 net repairs per image [.004, .122]. Reversing the reader roles lost two net repairs under the same intervention. Neither policy changed a Verified or Joint decision on either reader.
+
+## S125. Initial coverage and independent generation
+
+At fixed addresses, making the neural reader primary added six Joint passes on each generator under protection. Changing the drawing source cost five passes in the opposite direction with either primary. The [one-pass comparison](../docs/reader-coverage-results.md) of protected Program with Geometry followed by a training lookup gave 64 versus 63 Joint passes, 76 versus 76 Verified and 110 versus 109 T2. Geometry had higher mean IoU and stitch F1 by .0079 and .0125. Both drawings had complete initial matches for only 113 of 500 images.
+
+Among these 113 cases Program gained six Joint successes and lost two. It gained five more on drawings complete only under Program and lost eight on drawings complete only under Geometry. [Four of these eight](../docs/reader-failures-results.md) had the correct stitch count. Twelve other Program designs verified with incorrect instructions. Switching between the two protected readers on these same drawings recovered none of the twelve. This comparison tests two specific predicted programs per drawing. It leaves open a reader that proposes different instructions.
