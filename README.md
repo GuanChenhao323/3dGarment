@@ -27,6 +27,8 @@ Run `python -B paper/build_generation.py generation.pdf` with PyMuPDF, pdfLaTeX 
 
 [Cutting before and after projection](docs/cut-route-results.md) · [Conditional execution](docs/cut-cascade-results.md) · [Boundary supervision](docs/chord-frame-results.md) · [Structure sensitivity](docs/route-clusters-results.md). On 500 Vector drafts, using a second projection only after a cutting failure reproduced every early-priority result in 580 calls. The two budgets favored predicted gathers over equality on the same 22 designs and lost on the same one. Four of 325 target structures showed net gains.
 
+[Where those gains were possible](docs/gather-opportunity-results.md). Of 338 designs requiring gathers, 78 retained complete signed matches on the neutral draft. The solver verified 22 of these with predicted gathers and 34 with the reference gathers. Only one of 95 gather-bearing designs with unfamiliar contours reached this comparison.
+
 [Instruction recovery and digital transfer](docs/role-capacity-results.md). On 500 shared image-generated drawings, increasing the vertex limit from 10 to 30 mm added ten joint successes. Staging the same 30 mm did not change those successes. Three of the ten survived both DXF and mesh conversion. A follow-up correction retained eight on this selected group. The same-design XPBD reference did not remain on the body.
 
 [Regional counts and panel graphs](docs/design-cues-results.md). On 42 development images with unseen graphs, supplying 32 reference counts raised graph matches from six to 34. Only nine had exact signed contours. The automatic predictor identified two correct missing values on 18 selected failures. Neither value alone corrected the graph.
