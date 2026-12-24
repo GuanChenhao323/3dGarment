@@ -1,0 +1,5 @@
+arm,n,gathers,images,removed,shared_ease,different_images
+keep,500,2477,0,0,0,7
+ease,500,2477,7,8,8,0
+weak,500,2477,7,8,6,2
+random,500,2477,7,8,2,5
