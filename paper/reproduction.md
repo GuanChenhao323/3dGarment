@@ -2105,3 +2105,5 @@ For S148 replay the [conditional assignment test](../docs/plan-matched-exchange-
 The [matched role loss replay](../docs/paired-role-replay.md) specifies the three fitting runs and the separate prediction and grading stages.
 
 For S149 follow the [paired role comparison](../docs/paired-role-replay.md) with the [assignment decomposition](../docs/paired-role-advantages-results.md#replay).
+
+The [layout-only count bound](../docs/layout-count-bound-results.md#replay) can be checked from reference counts without transferring labels to generated edges.
