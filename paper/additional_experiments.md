@@ -1043,3 +1043,7 @@ The [transition table](../docs/donor-transition-results.md) attributes 11 of the
 ## S159. Local consequences of mistaken instructions
 
 We trained on the hypothetical 3 mm tolerance violation incurred by redistributing the combined length of two stitched edges for each possible command. [Seam-specific costs](../docs/action-consequence-results.md) gave 91 false gathers on 763 matched ease seams, compared with 108 for cross entropy and 89 when shuffling costs within each declaration class. Missed gathers increased from 182 to 228 relative to cross entropy. Complete signed roles fell from 231 to 222 of 500. These fixed-plan results did not justify redrawing.
+
+## S160. Is ordering the limiting factor?
+
+On 296 designs distinguishable from a fixed gather ratio of 1.10, Original predicted 70 complete sets of sites and donors but only two complete amounts. A [reference-selected monotone function](../docs/amount-order-test-results.md) of the median bin could recover 13 complete sets across designs, or 51 with a separate function per garment. Comparing the same donor and stitch between images with identical generated layouts, ordering accuracy averaged 66.7% over 16 layouts with disjoint target intervals (95% interval 48.5% to 83.1%). This does not establish reliable ordering across images.
