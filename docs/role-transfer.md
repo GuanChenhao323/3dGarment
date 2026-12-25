@@ -1,0 +1,13 @@
+# S233. Do independent assignments agree about extra gathers?
+
+In [S221](projected-match-cross-results.md) Predicted failed T2 on 81 designs that passed under Equal. Among the 116 failed matched seams, 73 attached gathering to a transferred plain or ease seam. Equal and Predicted used identical initial assignments across every stitch on 41 of these 73 observations. Unchanged geometric assignments can still disagree with the signed order fixed before construction. Do not treat fallback equality as a reference operation.
+
+## Frozen comparison
+
+Replay the matched failures in both directions using the sealed S219 and S221 evidence. Recover the original stitch indices and verify every failure category, match change and self-check. Keep the 73 extra gathers (21 plain, 52 ease) and the 66 reference gathers that failed when drawn under Equal. Check each of these sites against the signed gather mask from S223. Classify the mask as absent for incompatible orders, non-gather, gather with the Original donor, or gather with the other donor. The mask folds plain and ease together. Report all 500 and restrict separately to the identical-assignment cases. Do not generalize from T2 disagreements to all designs.
+
+Evaluate the existing [S224 CE reader](paired-role-results.md) at those fixed indices. It has already been selected on development outcomes. Report how often CE removes each extra gather or reverses the side without removing it. For the 66 useful gathers require the same directed request, checking the original donor against the reference. If a useful request already used a different donor, retain the mismatch explicitly. On all 500 also count false gathers, missed gathers and donor errors on all **matched** Predicted addresses under both readers. Report recovered and damaged addresses and the change in fully correct directed assignments when every stitch is matched. Count the 199 incompatible orders and unmatched addresses separately. Keep directions fixed by the actual transfer, without searching for a more favorable correspondence.
+
+## Decision
+
+If the signed mask calls for gathering on a majority of the 73 where available, prioritize assignment disagreement. Otherwise regard agreement on the non-gather role as evidence for a real operation-selection problem on those addresses. If there is no signed coverage, leave this unresolved. Consider a fresh CE geometry comparison only if CE removes at least half of the 73, preserves the correct direction on at least 95% of the 66, reduces false gathers on all matched addresses and does not reduce complete directed matches. Otherwise keep the original drawing policy. This frozen-address check cannot predict changes in correspondence or a net change in T2.
