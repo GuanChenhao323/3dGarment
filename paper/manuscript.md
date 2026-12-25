@@ -197,6 +197,12 @@ We also [replayed the source declarations](../docs/harvest-roundtrip-results.md)
 
 **Sensitivity to the meaning of ease.** Of 1,089 ease labels, [1,000](../reports/ease_origins.csv) came from explicit coefficient pairs. At those matched addresses we additionally required $|a/(1+e)-b|\leq 3$ mm, keeping the correspondence, prediction and solved coordinates fixed. This asks whether the drawing also realizes the full allowed excess. Of the 76 verified designs in each arm, [69 remained](../reports/ease_scenarios.csv) under Program with Emitted and 73 under Geometry with Procedure. The [paired comparison](../reports/ease_scenario_pairs.csv) changed from 15 gains and 15 losses to 11 gains and 15 losses (−0.8 points [−2.8, +1.2]). The added condition probes a stricter interpretation of the label. It supplies no physical ground truth.
 
+**Does the design require a numerical prediction?** We [traced each first proposal](../docs/joint-attrition-results.md) from Joint through two gather readers on the same signed layout. Correcting the original reader with a cross-entropy loss (CE) raised complete gather sets from 144 to 147 of 500. The net gain came entirely from predicting no gathers on designs requiring none (116 to 119 of 162). Both readers recovered all requested sites, donors and amounts on 28 of the 338 designs requiring gathers. Neither succeeded on any of the 95 such designs with unfamiliar contours.
+
+![Cumulative gather recovery on designs requiring at least one gather](gather_attrition.svg)
+
+*Each stage requires every preceding check. The last stage checks ratios at the reference receiving lengths before construction. Among 42 novel graphs, 32 first proposals had the wrong stitch count. Just four matched the signed layout, and both readers missed the gather count on all four.*
+
 ### 5.3 How much does correspondence matter?
 
 Changing a panel's shape can change which reference edge the evaluator assigns to a generated stitch. We examine this confound in a separate [controlled image experiment](../docs/curve-assignment-results.md). Two coordinate heads receive the same generated sewing plans and instructions. Shape adds a sampled contour loss. Graph adds the difference between minimum assignment costs with and without a sewing-incidence constraint. Let $S_{ij}$ count passing matched stitches after projection using geometry $i$ and the pre-projection reference assignment from drawing $j$. The evaluator can cross these inputs because the generated stitch addresses are identical.
