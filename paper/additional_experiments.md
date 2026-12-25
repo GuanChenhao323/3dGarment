@@ -1019,3 +1019,7 @@ The left panel retains all 296 separated designs. The right panel includes only 
 ## S153. Search at distinct stitch counts
 
 A [four-proposal search](../docs/count-frontier-results.md) restricted each proposal to a distinct stitch count. In 366 of 500 designs at least one proposal matched the oriented sewn order, compared with 350 for the original search and 353 for degree diversity. The gain of 20 over the original search came entirely from previously missing counts. For each of the four losses, the original list had a correct proposal at the same count as a cheaper, incorrect proposal in the new list. Coverage of complete instructions rose only from 106 to 108. On 42 novel graphs both lists covered eight signed orders and zero complete programs. This comparison uses reference selection.
+
+## S154. Selection from the count-diverse lists
+
+With [votes for the stitch count](../docs/count-vote-results.md), a single selected proposal matched the signed order on 311 of 500 designs for both the original and count-diverse lists. Two designs changed each way. The count-diverse list had 366 possible hits. Of these, 343 had a vote for their count. Voting recovered 100 complete programs compared with 101 on the original list.

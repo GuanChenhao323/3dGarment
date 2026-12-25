@@ -1,0 +1,17 @@
+group,arm,n,stitches,both,graph,sewn,exact,program,changed,within,available,supported
+all,first,500,327,325,316,301,177,100,0,301,301,300
+all,original,500,339,338,327,311,186,101,48,314,350,337
+all,degree,500,340,338,327,310,185,101,54,314,353,339
+all,distinct,500,339,338,328,311,188,100,58,311,366,343
+unseen,first,111,43,41,37,29,6,2,0,29,29,28
+unseen,original,111,43,42,37,28,7,2,21,29,39,36
+unseen,degree,111,44,42,37,28,8,2,23,29,40,36
+unseen,distinct,111,43,42,37,28,8,1,25,28,41,36
+novel,first,42,10,8,6,4,4,0,0,4,4,4
+novel,original,42,12,11,8,5,4,0,9,6,8,7
+novel,degree,42,13,11,8,5,4,0,8,6,8,6
+novel,distinct,42,12,11,8,5,4,0,9,5,8,6
+miss,first,159,0,0,0,0,0,0,0,0,0,0
+miss,original,159,19,19,17,17,10,2,36,18,44,32
+miss,degree,159,19,19,17,16,8,2,41,18,47,34
+miss,distinct,159,21,21,19,18,11,2,42,18,60,38

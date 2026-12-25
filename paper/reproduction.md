@@ -2117,3 +2117,5 @@ For S152 use the [panel readout training and grading commands](../docs/panel-amo
 Regenerate the S152 figure with `python -B -m paper.plot_panel_amounts`. For S153 see the [distinct-count search and displacement audit](../docs/count-frontier-replay.md).
 
 For the placement loss in Section 5.2 see the [spacing replay](../docs/sewn-spacing-replay.md). For the simple policy controls in Section 5.3 use the [independent rematching replay](../docs/projected-lookup-replay.md).
+
+For S154 follow the [blind voting and evaluation sequence](../docs/count-vote-results.md#replay).
