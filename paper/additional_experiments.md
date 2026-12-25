@@ -1011,3 +1011,11 @@ In the [sewing-call audit](../docs/gather-call-bound-results.md) we allowed an e
 ## S152. Grouping without construction records
 
 We [trained matched readouts](../docs/panel-amount-results.md) using the same 55,096 training requests. Grouping by the two generated panel addresses and direction, without a call identifier, admits a feasible amount for each group on all 70 directed separated cases. Only 22 contained a group with multiple requests. The learned group model recovered 80 of the 374 requests compared with 72 under Original and 77 after averaging the individual readout's logits at inference. Against each control it gained one complete design and lost another. All methods passed two of the 296 separated designs. We found no benefit to complete programs from this form of sharing.
+
+![Whole-design counts and reference-assisted ceilings for panel-level amounts](panel_amounts.svg)
+
+The left panel retains all 296 separated designs. The right panel includes only the 70 with correct directions. Orange bars count the two already correct designs together with any reference-assisted recoveries.
+
+## S153. Search at distinct stitch counts
+
+A [four-proposal search](../docs/count-frontier-results.md) restricted each proposal to a distinct stitch count. In 366 of 500 designs at least one proposal matched the oriented sewn order, compared with 350 for the original search and 353 for degree diversity. The gain of 20 over the original search came entirely from previously missing counts. For each of the four losses, the original list had a correct proposal at the same count as a cheaper, incorrect proposal in the new list. Coverage of complete instructions rose only from 106 to 108. On 42 novel graphs both lists covered eight signed orders and zero complete programs. This comparison uses reference selection.

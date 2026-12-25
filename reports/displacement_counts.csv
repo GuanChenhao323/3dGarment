@@ -1,0 +1,9 @@
+group,against,n,gain,loss,gain_new_total,lost_total,new_count,width,node_limit,solution_limit,exhausted,tie,strict,majority
+all,original,500,20,4,20,0,31,0,0,0,0,0,4,1
+all,degree,500,19,6,19,1,32,1,0,0,0,0,5,1
+unseen,original,111,4,2,4,0,10,0,0,0,0,0,2,1
+unseen,degree,111,3,2,3,0,10,0,0,0,0,0,2,1
+novel,original,42,1,1,1,0,4,0,0,0,0,0,1,1
+novel,degree,42,1,1,1,0,4,0,0,0,0,0,1,1
+miss,original,159,18,2,18,0,28,0,0,0,0,0,2,1
+miss,degree,159,17,4,17,1,29,1,0,0,0,0,3,1

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="510" viewBox="0 0 1380 510" role="img" aria-labelledby="title desc">
+<title id="title">Numerical accuracy on separated gather requests</title>
+<desc id="desc">Of 296 designs, 70 have every donor correct. Panel predicts all amounts for 2. Choosing values from the reference could satisfy 70 at those addresses.</desc>
+<rect width="1380" height="510" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="47" fill="#143346" font-size="28" font-weight="700" text-anchor="start">A   Complete designs at each step</text>
+<text x="32" y="85" fill="#506877" font-size="21" font-weight="400" text-anchor="start">Original predictions on separated designs</text>
+<rect x="662" y="29" width="2.00" height="448" fill="#D3DEE1"/>
+<text x="32" y="145" fill="#143346" font-size="22" font-weight="400" text-anchor="start">All inputs</text>
+<rect x="217" y="128" width="349.00" height="18" fill="#eaf0f2"/>
+<rect x="217" y="128" width="349.00" height="18" fill="#007471"/>
+<text x="620" y="145" fill="#007471" font-size="23" font-weight="700" text-anchor="end">296</text>
+<text x="32" y="194" fill="#143346" font-size="22" font-weight="400" text-anchor="start">Sewn order</text>
+<rect x="217" y="177" width="349.00" height="18" fill="#eaf0f2"/>
+<rect x="217" y="177" width="168.60" height="18" fill="#007471"/>
+<text x="620" y="194" fill="#007471" font-size="23" font-weight="700" text-anchor="end">143</text>
+<text x="32" y="243" fill="#143346" font-size="22" font-weight="400" text-anchor="start">Gather count</text>
+<rect x="217" y="226" width="349.00" height="18" fill="#eaf0f2"/>
+<rect x="217" y="226" width="90.79" height="18" fill="#007471"/>
+<text x="620" y="243" fill="#007471" font-size="23" font-weight="700" text-anchor="end">77</text>
+<text x="32" y="292" fill="#143346" font-size="22" font-weight="400" text-anchor="start">Gather sites</text>
+<rect x="217" y="275" width="349.00" height="18" fill="#eaf0f2"/>
+<rect x="217" y="275" width="89.61" height="18" fill="#007471"/>
+<text x="620" y="292" fill="#007471" font-size="23" font-weight="700" text-anchor="end">76</text>
+<text x="32" y="341" fill="#143346" font-size="22" font-weight="400" text-anchor="start">Donor sides</text>
+<rect x="217" y="324" width="349.00" height="18" fill="#eaf0f2"/>
+<rect x="217" y="324" width="82.53" height="18" fill="#007471"/>
+<text x="620" y="341" fill="#007471" font-size="23" font-weight="700" text-anchor="end">70</text>
+<text x="32" y="390" fill="#143346" font-size="22" font-weight="400" text-anchor="start">All amounts</text>
+<rect x="217" y="373" width="349.00" height="18" fill="#eaf0f2"/>
+<rect x="217" y="373" width="2.36" height="18" fill="#B24424"/>
+<text x="620" y="390" fill="#B24424" font-size="23" font-weight="700" text-anchor="end">2</text>
+<text x="32" y="444" fill="#506877" font-size="19" font-weight="400" text-anchor="start">Each step retains all preceding requirements.</text>
+<text x="32" y="474" fill="#506877" font-size="19" font-weight="400" text-anchor="start">The last step checks every amount within 3 mm.</text>
+<text x="699" y="47" fill="#143346" font-size="28" font-weight="700" text-anchor="start">B   Complete amounts on fixed donors</text>
+<text x="699" y="85" fill="#506877" font-size="21" font-weight="400" text-anchor="start">Only the 70 designs with every donor correct</text>
+<text x="699" y="132" fill="#007471" font-size="20" font-weight="700" text-anchor="start">Predictions from the image</text>
+<text x="699" y="176" fill="#143346" font-size="21" font-weight="400" text-anchor="start">Original</text>
+<rect x="1003" y="159" width="282.00" height="18" fill="#eaf0f2"/>
+<rect x="1003" y="159" width="8.06" height="18" fill="#007471"/>
+<text x="1339" y="176" fill="#007471" font-size="23" font-weight="700" text-anchor="end">2</text>
+<text x="699" y="216" fill="#143346" font-size="21" font-weight="400" text-anchor="start">Panel model</text>
+<rect x="1003" y="199" width="282.00" height="18" fill="#eaf0f2"/>
+<rect x="1003" y="199" width="8.06" height="18" fill="#007471"/>
+<text x="1339" y="216" fill="#007471" font-size="23" font-weight="700" text-anchor="end">2</text>
+<text x="699" y="268" fill="#B24424" font-size="20" font-weight="700" text-anchor="start">Upper bounds using reference amounts</text>
+<text x="699" y="309" fill="#143346" font-size="21" font-weight="400" text-anchor="start">Join calls</text>
+<rect x="1003" y="292" width="282.00" height="18" fill="#eaf0f2"/>
+<rect x="1003" y="292" width="64.46" height="18" fill="#B24424"/>
+<text x="1339" y="309" fill="#B24424" font-size="23" font-weight="700" text-anchor="end">16</text>
+<text x="699" y="347" fill="#143346" font-size="21" font-weight="400" text-anchor="start">Join calls split by pair</text>
+<rect x="1003" y="330" width="282.00" height="18" fill="#eaf0f2"/>
+<rect x="1003" y="330" width="221.57" height="18" fill="#B24424"/>
+<text x="1339" y="347" fill="#B24424" font-size="23" font-weight="700" text-anchor="end">55</text>
+<text x="699" y="385" fill="#143346" font-size="21" font-weight="400" text-anchor="start">All predicted panel pairs</text>
+<rect x="1003" y="368" width="282.00" height="18" fill="#eaf0f2"/>
+<rect x="1003" y="368" width="282.00" height="18" fill="#B24424"/>
+<text x="1339" y="385" fill="#B24424" font-size="23" font-weight="700" text-anchor="end">70</text>
+<text x="699" y="444" fill="#506877" font-size="19" font-weight="400" text-anchor="start">Panel gained 1 design and lost 1 relative to Original.</text>
+<text x="699" y="474" fill="#506877" font-size="19" font-weight="400" text-anchor="start">The first two bounds change only component joins.</text>
+</g>
+</svg>

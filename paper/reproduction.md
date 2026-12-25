@@ -2113,3 +2113,5 @@ For S150 use the [parameter source replay](../docs/gather-parameter-bound-result
 For S151 replay the [sewing-call audit](../docs/gather-call-bound-results.md#reproduction).
 
 For S152 use the [panel readout training and grading commands](../docs/panel-amount-replay.md).
+
+Regenerate the S152 figure with `python -B -m paper.plot_panel_amounts`. For S153 see the [distinct-count search and displacement audit](../docs/count-frontier-replay.md).
