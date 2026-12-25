@@ -4,6 +4,8 @@
 
 Can a reader identify which of two images needs a gather when the predicted panel and stitch sequence is the same? We held every generated action, ordered stitch address and target assignment fixed. Only the command vector varied. The 500 images had 308 different generated streams. Of these, 67 streams each appeared on at least two images. There were 259 such images, of which 197 had compatible signed sewing orders. The 241 singletons cannot inform this exchange.
 
+![Distribution of whole-program exchanges and the paired gain at each stage](../paper/plan_exchange.svg)
+
 ## Where image-specific information helps
 
 The entries below count designs, including failures. Random assignment permits fixed points. Other excludes the original image from each row's average. The last two columns allow access to the answers. Constant chooses the best single command vector per layout, with arbitrary continuous gather ratios. Pool picks a vector separately for each image but can only reuse one already predicted in the same group. Their different restrictions explain why neither column bounds the other.
@@ -26,6 +28,8 @@ On all 500, original directed hits were 212 against 195.20 expected, with all of
 The registered primary comparison passes all three conditions. Test whether a matched-layout training loss can improve directed requests. Keep amounts and the original directions available as controls. Require evidence on full programs before considering a new drawing policy.
 
 ## Reproduction
+
+The [figure script](../experiments/structure/plot_plan_exchange.py) takes only the three public CSVs. Run `python -B -m experiments.structure.plot_plan_exchange` at the repository root.
 
 Under the [server setup](sewn-spacing-replay.md), keep the archived S217 predictions and grades, S209 groups, S206 assignments and Joint action streams in place. The held layout includes the ordered action prefix and stitch addresses. The [reader](../scripts/draw_signed_feed.py) receives a fixed action stream and the image representation. The frozen commands therefore permit exact exchange within these groups without rerunning the network. Use `--published` on the second command to verify existing results.
 

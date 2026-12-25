@@ -81,3 +81,11 @@ def test_nested_and_original():
             else:
                 assert r["n"] == base[g]["n"] and r["order"] == base[g]["order"]
                 assert r["aligned"] == base[g][r["metric"]]
+
+
+def test_public_figure():
+    from experiments.structure.plot_plan_exchange import figure
+
+    assert figure() == (
+        Path(__file__).resolve().parents[1] / "paper" / "plan_exchange.svg"
+    ).read_text(encoding="utf8")

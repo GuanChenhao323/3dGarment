@@ -2101,3 +2101,5 @@ For S147 replay [the fixed transfer crossing](../docs/projected-match-cross-resu
 For S222 use [the independent projection replay](../docs/projected-lookup-replay.md) with the stored drawing and command archives from S207 and S208.
 
 For S148 replay the [conditional assignment test](../docs/plan-matched-exchange-results.md#reproduction).
+
+The [matched role loss replay](../docs/paired-role-replay.md) specifies the three fitting runs and the separate prediction and grading stages.

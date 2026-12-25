@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="532" viewBox="0 0 1360 532" role="img" aria-labelledby="title desc">
+<title id="title">Exchanging predicted gather instructions on identical plans</title>
+<desc id="desc">On 259 images sharing a plan with another image, 157 have all directed sites correct, compared with 140.20 expected after a random within-plan permutation. The second panel shows the differences and 95% intervals.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="24.00" y="38.00" font-family="Arial, sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#173349">A   Complete directed sets under exchange</text>
+<text x="24.00" y="75.00" font-family="Arial, sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#496476">259 images in 67 groups with identical generated actions</text>
+<text x="700.00" y="38.00" font-family="Arial, sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#173349">B   Gain with the original image</text>
+<text x="700.00" y="75.00" font-family="Arial, sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#496476">Aligned minus random assignment, in percentage points</text>
+<line x1="674.00" y1="20.00" x2="674.00" y2="459.00" stroke="#d2dfe4" stroke-width="1"/>
+<line x1="75.00" y1="376.00" x2="637.00" y2="376.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="63.00" y="382.00" font-family="Arial, sans-serif" font-size="17" text-anchor="end" font-weight="400" fill="#496476">0%</text>
+<line x1="75.00" y1="296.00" x2="637.00" y2="296.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="63.00" y="302.00" font-family="Arial, sans-serif" font-size="17" text-anchor="end" font-weight="400" fill="#496476">4%</text>
+<line x1="75.00" y1="216.00" x2="637.00" y2="216.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="63.00" y="222.00" font-family="Arial, sans-serif" font-size="17" text-anchor="end" font-weight="400" fill="#496476">8%</text>
+<line x1="75.00" y1="136.00" x2="637.00" y2="136.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="63.00" y="142.00" font-family="Arial, sans-serif" font-size="17" text-anchor="end" font-weight="400" fill="#496476">12%</text>
+<text x="95.40" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">125</text>
+<text x="219.40" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">135</text>
+<text x="343.40" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">145</text>
+<text x="467.40" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">155</text>
+<text x="591.40" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">165</text>
+<rect x="78.00" y="375.999954" width="10" height="0.000046" fill="#3f718f"/>
+<rect x="90.40" y="375.999180" width="10" height="0.000820" fill="#3f718f"/>
+<rect x="102.80" y="375.992644" width="10" height="0.007356" fill="#3f718f"/>
+<rect x="115.20" y="375.955617" width="10" height="0.044383" fill="#3f718f"/>
+<rect x="127.60" y="375.797944" width="10" height="0.202056" fill="#3f718f"/>
+<rect x="140.00" y="375.261480" width="10" height="0.738520" fill="#3f718f"/>
+<rect x="152.40" y="373.747735" width="10" height="2.252265" fill="#3f718f"/>
+<rect x="164.80" y="370.117839" width="10" height="5.882161" fill="#3f718f"/>
+<rect x="177.20" y="362.598269" width="10" height="13.401731" fill="#3f718f"/>
+<rect x="189.60" y="348.994513" width="10" height="27.005487" fill="#3f718f"/>
+<rect x="202.00" y="327.363994" width="10" height="48.636006" fill="#3f718f"/>
+<rect x="214.40" y="297.071773" width="10" height="78.928227" fill="#3f718f"/>
+<rect x="226.80" y="259.826064" width="10" height="116.173936" fill="#3f718f"/>
+<rect x="239.20" y="220.086257" width="10" height="155.913743" fill="#3f718f"/>
+<rect x="251.60" y="184.376878" width="10" height="191.623122" fill="#3f718f"/>
+<rect x="264.00" y="159.545078" width="10" height="216.454922" fill="#3f718f"/>
+<rect x="276.40" y="150.600286" width="10" height="225.399714" fill="#3f718f"/>
+<rect x="288.80" y="159.078766" width="10" height="216.921234" fill="#3f718f"/>
+<rect x="301.20" y="182.657471" width="10" height="193.342529" fill="#3f718f"/>
+<rect x="313.60" y="216.124269" width="10" height="159.875731" fill="#3f718f"/>
+<rect x="326.00" y="253.178203" width="10" height="122.821797" fill="#3f718f"/>
+<rect x="338.40" y="288.243523" width="10" height="87.756477" fill="#3f718f"/>
+<rect x="350.80" y="317.636885" width="10" height="58.363115" fill="#3f718f"/>
+<rect x="363.20" y="339.852943" width="10" height="36.147057" fill="#3f718f"/>
+<rect x="375.60" y="355.146566" width="10" height="20.853434" fill="#3f718f"/>
+<rect x="388.00" y="364.794786" width="10" height="11.205214" fill="#3f718f"/>
+<rect x="400.40" y="370.394224" width="10" height="5.605776" fill="#3f718f"/>
+<rect x="412.80" y="373.390736" width="10" height="2.609264" fill="#3f718f"/>
+<rect x="425.20" y="374.871229" width="10" height="1.128771" fill="#3f718f"/>
+<rect x="437.60" y="375.546825" width="10" height="0.453175" fill="#3f718f"/>
+<rect x="450.00" y="375.831474" width="10" height="0.168526" fill="#3f718f"/>
+<rect x="462.40" y="375.942091" width="10" height="0.057909" fill="#3f718f"/>
+<rect x="474.80" y="375.981670" width="10" height="0.018330" fill="#3f718f"/>
+<rect x="487.20" y="375.994676" width="10" height="0.005324" fill="#9b411c"/>
+<rect x="499.60" y="375.998588" width="10" height="0.001412" fill="#9b411c"/>
+<rect x="512.00" y="375.999660" width="10" height="0.000340" fill="#9b411c"/>
+<rect x="524.40" y="375.999926" width="10" height="0.000074" fill="#9b411c"/>
+<rect x="536.80" y="375.999986" width="10" height="0.000014" fill="#9b411c"/>
+<rect x="549.20" y="375.999998" width="10" height="0.000002" fill="#9b411c"/>
+<rect x="561.60" y="376.000000" width="10" height="0.000000" fill="#9b411c"/>
+<rect x="574.00" y="376.000000" width="10" height="0.000000" fill="#9b411c"/>
+<rect x="586.40" y="376.000000" width="10" height="0.000000" fill="#9b411c"/>
+<rect x="598.80" y="376.000000" width="10" height="0.000000" fill="#9b411c"/>
+<rect x="611.20" y="376.000000" width="10" height="0.000000" fill="#9b411c"/>
+<rect x="623.60" y="376.000000" width="10" height="0.000000" fill="#9b411c"/>
+<text x="283.82" y="119.00" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#3f718f">Mean 140.20</text>
+<line x1="492.20" y1="144.00" x2="492.20" y2="376.00" stroke="#9b411c" stroke-width="3"/>
+<text x="492.20" y="120.00" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#9b411c">Observed 157</text>
+<text x="482.20" y="241.00" font-family="Arial, sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#9b411c">Upper tail</text>
+<text x="482.20" y="267.00" font-family="Arial, sans-serif" font-size="19" text-anchor="end" font-weight="700" fill="#9b411c">0.00000358</text>
+<text x="357.00" y="445.00" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="400" fill="#173349">Designs with all gather sites and donors correct</text>
+<line x1="872.00" y1="122.00" x2="872.00" y2="376.00" stroke="#496476" stroke-width="1"/>
+<text x="872.00" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">0</text>
+<line x1="962.00" y1="122.00" x2="962.00" y2="376.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="962.00" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">3</text>
+<line x1="1052.00" y1="122.00" x2="1052.00" y2="376.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="1052.00" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">6</text>
+<line x1="1142.00" y1="122.00" x2="1142.00" y2="376.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="1142.00" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">9</text>
+<line x1="1232.00" y1="122.00" x2="1232.00" y2="376.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="1232.00" y="405.00" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="400" fill="#496476">12</text>
+<text x="700.00" y="157.00" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#173349">Count</text>
+<line x1="942.71" y1="151.00" x2="1179.95" y2="151.00" stroke="#3f718f" stroke-width="4"/>
+<line x1="942.71" y1="143.00" x2="942.71" y2="159.00" stroke="#3f718f" stroke-width="2"/>
+<line x1="1179.95" y1="143.00" x2="1179.95" y2="159.00" stroke="#3f718f" stroke-width="2"/>
+<circle cx="1057.48" cy="151" r="8" fill="#3f718f" stroke="white" stroke-width="1.5"/>
+<text x="1330.00" y="157.00" font-family="Arial, sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#3f718f">+6.18</text>
+<text x="700.00" y="222.00" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#173349">All sites</text>
+<line x1="945.19" y1="216.00" x2="1184.61" y2="216.00" stroke="#3f718f" stroke-width="4"/>
+<line x1="945.19" y1="208.00" x2="945.19" y2="224.00" stroke="#3f718f" stroke-width="2"/>
+<line x1="1184.61" y1="208.00" x2="1184.61" y2="224.00" stroke="#3f718f" stroke-width="2"/>
+<circle cx="1060.86" cy="216" r="8" fill="#3f718f" stroke="white" stroke-width="1.5"/>
+<text x="1330.00" y="222.00" font-family="Arial, sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#3f718f">+6.30</text>
+<text x="700.00" y="287.00" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="700" fill="#173349">All donors</text>
+<line x1="950.14" y1="281.00" x2="1190.05" y2="281.00" stroke="#087665" stroke-width="4"/>
+<line x1="950.14" y1="273.00" x2="950.14" y2="289.00" stroke="#087665" stroke-width="2"/>
+<line x1="1190.05" y1="273.00" x2="1190.05" y2="289.00" stroke="#087665" stroke-width="2"/>
+<circle cx="1066.65" cy="281" r="8" fill="#087665" stroke="white" stroke-width="1.5"/>
+<text x="1330.00" y="287.00" font-family="Arial, sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#087665">+6.49</text>
+<text x="700.00" y="352.00" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#173349">All amounts</text>
+<line x1="919.73" y1="346.00" x2="1024.53" y2="346.00" stroke="#3f718f" stroke-width="4"/>
+<line x1="919.73" y1="338.00" x2="919.73" y2="354.00" stroke="#3f718f" stroke-width="2"/>
+<line x1="1024.53" y1="338.00" x2="1024.53" y2="354.00" stroke="#3f718f" stroke-width="2"/>
+<circle cx="970.33" cy="346" r="8" fill="#3f718f" stroke="white" stroke-width="1.5"/>
+<text x="1330.00" y="352.00" font-family="Arial, sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#3f718f">+3.28</text>
+<text x="1010.00" y="445.00" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="400" fill="#173349">95% intervals resample entire generated plans</text>
+<line x1="24.00" y1="471.00" x2="1330.00" y2="471.00" stroke="#d2dfe4" stroke-width="1"/>
+<text x="24.00" y="506.00" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#496476">The test exchanges complete command vectors within each plan. Every incompatible order remains a failure.</text>
+</svg>
