@@ -993,3 +993,9 @@ We [crossed the final coordinates](../docs/projected-match-cross-results.md) on 
 ## S148. Image exchange under identical generated actions
 
 The [conditional test](../docs/plan-matched-exchange-results.md) crossed 1,734 target and command combinations within 308 plans. With 241 singleton plans removed, exact assignment counting gives a one-sided conditional probability of 0.00000358 for 157 or more complete directed sets. Across the 67 repeated plans, 20 needed different directed vectors to satisfy every compatible target. Choosing the best constant vector separately for each plan with reference access could reach 163 successes. Choosing one of the observed vectors separately for each image could reach 170. Neither is an inference result. On targets separated from 1.10, just two of 296 images recovered every amount. Even reference selection from the observed vectors reached only five.
+
+## S149. A matched loss can prefer the right assignment while misreading one image
+
+In [the training comparison](../docs/paired-role-results.md), ordinary cross entropy recovered 231 complete directed sets, the paired loss recovered 224 and the independent loss on the same contested roles also recovered 224. The two augmented readers traded 13 successes each. Ordinary cross entropy raised the original 70 directed successes on the 296 separated designs to 86, while the same two drawings passed all amount checks. We retained the original reader for geometry.
+
+A [decomposition of the paired score](../docs/paired-role-advantages-results.md) compared two supplied role vectors at the stitches where they differed. Of 138 comparable pairs across 20 generated layouts, the paired model preferred the correct assignment on 115. Only 78 also preferred the correct vector for each image separately, and only 56 recovered every role on both images. The joint preference cancels the layout bias but does not by itself identify the correct decision for a single input.

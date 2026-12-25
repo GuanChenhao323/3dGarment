@@ -1,0 +1,9 @@
+control,stage,gain,loss,delta_ppm,lo,hi
+independent,assignment,2,9,-50379,-168182,31818
+original,assignment,7,7,-18561,-86364,39773
+independent,individual,8,10,-11364,-161364,131818
+original,individual,22,6,87904,-89773,263137
+independent,disputed,5,7,18182,-77273,143182
+original,disputed,17,5,184899,40909,353345
+independent,complete,1,9,9091,-90909,134091
+original,complete,15,2,190455,45455,365455
