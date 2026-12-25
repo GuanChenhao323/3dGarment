@@ -1,0 +1,11 @@
+group,map,designs,miss_miss,miss_correct,miss_reverse,correct_miss,correct_correct,correct_reverse,reverse_miss,reverse_correct,reverse_reverse,n,original,ce,gain,loss,tie_o,tie_c
+all,geometry,500,133,120,12,48,904,8,1,2,34,1262,1198,1197,9,10,0,0
+all,signed,500,88,95,3,37,754,5,3,1,42,1028,967,970,9,6,0,0
+order,geometry,301,65,68,2,19,491,3,0,1,21,670,635,638,7,4,0,0
+order,signed,301,88,95,3,37,754,5,3,1,42,1028,967,970,9,6,0,0
+incompatible,geometry,199,68,52,10,29,413,5,1,1,13,592,563,559,2,6,0,0
+incompatible,signed,199,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,geometry,111,57,39,2,27,219,1,0,0,12,357,342,341,0,1,0,0
+unseen,signed,111,21,30,2,12,108,2,0,0,7,182,171,169,0,2,0,0
+novel,geometry,42,35,7,0,21,104,0,0,0,6,173,167,167,0,0,0,0
+novel,signed,42,3,2,0,5,22,0,0,0,2,34,31,31,0,0,0,0

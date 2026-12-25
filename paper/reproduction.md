@@ -2125,3 +2125,5 @@ For S155 see the [contact-count readout training, selection and verification com
 For S156 see the [exact interpolation sweep](../docs/count-score-bound-results.md#replay).
 
 For S157 replay the [role comparisons under the two assignments](../docs/role-transfer-results.md#replay).
+
+For S158 use the [paired donor transitions and crossed decisions](../docs/donor-transition-results.md#replay).

@@ -1035,3 +1035,7 @@ We [enumerated the exact score crossings](../docs/count-score-bound-results.md) 
 ## S157. Two assignments on the same generated stitches
 
 Of the 73 excess gathers in S147, [a second signed assignment](../docs/role-transfer-results.md) could check 38 and confirmed the non-gather label on 37. The CE reader from S149 removed 16 of 73 and preserved the correct donor on all 66 useful gathers from the opposite T2 disagreements. Across all 10,158 geometrically matched addresses it reduced missed gathers from 265 to 182, while wrong donors rose from 37 to 54. We kept the original drawing policy.
+
+## S158. Donor choice conditional on identical requests
+
+The [transition table](../docs/donor-transition-results.md) attributes 11 of the 17 extra reversals in S157 to a net change from missed gathers to reversed gathers. Forcing both readers to choose a donor on the same 1,262 matched reference gathers gave 1,198 and 1,197 correct choices. CE reduced false gathers by 19 on 763 matched ease seams and by one on 8,133 plain seams. Exchanging only donor preferences did not improve the count of complete numerical programs.

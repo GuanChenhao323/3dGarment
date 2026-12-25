@@ -1,0 +1,11 @@
+group,kind,n,original,ce,fixed,added
+all,seam_equal,8133,86,85,35,34
+all,ease,763,127,108,37,18
+order,seam_equal,4340,37,28,17,8
+order,ease,491,63,47,19,3
+incompatible,seam_equal,3793,49,57,18,26
+incompatible,ease,272,64,61,18,15
+unseen,seam_equal,2282,30,38,12,20
+unseen,ease,182,37,41,9,13
+novel,seam_equal,948,17,22,5,10
+novel,ease,46,17,16,3,2
