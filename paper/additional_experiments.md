@@ -1023,3 +1023,7 @@ A [four-proposal search](../docs/count-frontier-results.md) restricted each prop
 ## S154. Selection from the count-diverse lists
 
 With [votes for the stitch count](../docs/count-vote-results.md), a single selected proposal matched the signed order on 311 of 500 designs for both the original and count-diverse lists. Two designs changed each way. The count-diverse list had 366 possible hits. Of these, 343 had a vote for their count. Voting recovered 100 complete programs compared with 101 on the original list.
+
+## S155. Scoring a plan by the number of contacts and extra stitches
+
+An [additional image readout](../docs/contact-count-selector-results.md) estimated the number of unordered panel pairs in contact and the number of additional stitches across those pairs. Scoring by both predicted quantities selected five of the eleven newly available orders that received no votes in S154. A training prior alone selected three. Over all 500 designs this readout reversed 23 errors but introduced 42 new ones relative to the first proposal (−3.8 percentage points, 95% paired interval −7.0 to −0.8). The vote remained stronger overall.

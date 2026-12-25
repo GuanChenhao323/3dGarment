@@ -2119,3 +2119,5 @@ Regenerate the S152 figure with `python -B -m paper.plot_panel_amounts`. For S15
 For the placement loss in Section 5.2 see the [spacing replay](../docs/sewn-spacing-replay.md). For the simple policy controls in Section 5.3 use the [independent rematching replay](../docs/projected-lookup-replay.md).
 
 For S154 follow the [blind voting and evaluation sequence](../docs/count-vote-results.md#replay).
+
+For S155 see the [contact-count readout training, selection and verification commands](../docs/contact-count-selector-results.md#replay).
