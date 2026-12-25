@@ -2123,3 +2123,5 @@ For S154 follow the [blind voting and evaluation sequence](../docs/count-vote-re
 For S155 see the [contact-count readout training, selection and verification commands](../docs/contact-count-selector-results.md#replay).
 
 For S156 see the [exact interpolation sweep](../docs/count-score-bound-results.md#replay).
+
+For S157 replay the [role comparisons under the two assignments](../docs/role-transfer-results.md#replay).

@@ -1,0 +1,4 @@
+group,n,matched,unmatched,fixed,damaged,gathers,unmatched_original,unmatched_ce,original_correct,original_false,original_miss,original_reverse,ce_correct,ce_false,ce_miss,ce_reverse,original_full,ce_full
+all,500,10158,3834,194,108,1262,1267,1252,9643,213,265,37,9729,193,182,54,165,173
+order,301,5501,951,105,33,670,359,362,5244,100,135,22,5316,75,84,26,151,159
+incompatible,199,4657,2883,89,75,592,908,890,4399,113,130,15,4413,118,98,28,14,14

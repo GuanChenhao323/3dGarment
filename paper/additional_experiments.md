@@ -1031,3 +1031,7 @@ An [additional image readout](../docs/contact-count-selector-results.md) estimat
 ## S156. Can global weighting preserve more of the correct plans?
 
 We [enumerated the exact score crossings](../docs/count-score-bound-results.md) for each pairing of planner cost or votes with Direct or Parts. The best shared weight in each family could reach 312, 309, 311 and 313 signed orders respectively. With a separately chosen weight for each image the corresponding upper bounds were 335, 332, 332 and 330. These bounds use the answers to select weights.
+
+## S157. Two assignments on the same generated stitches
+
+Of the 73 excess gathers in S147, [a second signed assignment](../docs/role-transfer-results.md) could check 38 and confirmed the non-gather label on 37. The CE reader from S149 removed 16 of 73 and preserved the correct donor on all 66 useful gathers from the opposite T2 disagreements. Across all 10,158 geometrically matched addresses it reduced missed gathers from 265 to 182, while wrong donors rose from 37 to 54. We kept the original drawing policy.
