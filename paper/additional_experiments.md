@@ -1003,3 +1003,7 @@ A [decomposition of the paired score](../docs/paired-role-advantages-results.md)
 ## S150. Limits of using the recorded parameter name
 
 For each design, the [lineage audit](../docs/gather-parameter-bound-results.md) grouped gathers with one identified ruffle parameter and allowed the reference to choose the best common amount. Among separated designs with correct directions, only two of 68 missed Original programs and six of 84 missed CE programs could be repaired this way. Respectively 64 and 77 designs required a correction outside these groups. The audit measures how far the available annotations reach. A calculation may depend on unrecorded parameters.
+
+## S151. How many amounts does a component join need?
+
+In the [sewing-call audit](../docs/gather-call-bound-results.md) we allowed an evaluator to correct the amounts only where the original construction program joined adjacent components. Independent corrections recovered 53 of the 68 remaining Original misses and 59 of the 84 CE misses. Requiring a single value per changed call reduced recoveries to 14 and 19. A separate amount for each ordered panel pair within the call restored all 53 and 59. These are upper bounds with reference information. A panel pair is visible to the generator, while a source call identifier is not.

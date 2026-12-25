@@ -2109,3 +2109,5 @@ For S149 follow the [paired role comparison](../docs/paired-role-replay.md) with
 The [layout-only count bound](../docs/layout-count-bound-results.md#replay) can be checked from reference counts without transferring labels to generated edges.
 
 For S150 use the [parameter source replay](../docs/gather-parameter-bound-results.md#reproduction).
+
+For S151 replay the [sewing-call audit](../docs/gather-call-bound-results.md#reproduction).
