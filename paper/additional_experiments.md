@@ -1047,3 +1047,7 @@ We trained on the hypothetical 3 mm tolerance violation incurred by redistributi
 ## S160. Is ordering the limiting factor?
 
 On 296 designs distinguishable from a fixed gather ratio of 1.10, Original predicted 70 complete sets of sites and donors but only two complete amounts. A [reference-selected monotone function](../docs/amount-order-test-results.md) of the median bin could recover 13 complete sets across designs, or 51 with a separate function per garment. Comparing the same donor and stitch between images with identical generated layouts, ordering accuracy averaged 66.7% over 16 layouts with disjoint target intervals (95% interval 48.5% to 83.1%). This does not establish reliable ordering across images.
+
+## S161. Can an image determine the curve?
+
+A [garment-specific piecewise linear curve](../docs/garment-curve-results.md) reduced mean request error from 28.57 to 25.80 mm on the 70 directed successes in S160. Complete numerical sets fell from two to one of 296. An edge-conditioned control recovered two. Removing the direct image input or shuffling it during training each gave one. We obtained passing coefficients for at least 46 designs with reference access and replayed them through the same floating-point decoder. The curve can express substantially more valid outputs than the learned predictor recovered.

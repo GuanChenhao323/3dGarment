@@ -2133,3 +2133,5 @@ For S159 replay the [four command cost fits and shared-plan comparison](../docs/
 For the first failures and the gather-only figure in §5.2 use the [joined structure and command archives](../docs/joint-attrition-results.md#replay).
 
 For S160 use the [amount comparisons and calibration certificates](../docs/amount-order-test-results.md#replay).
+
+For S161 use the [four matched curve fits, blind prediction and numerical witnesses](../docs/garment-curve-results.md#replay).
