@@ -1,0 +1,10 @@
+group,arm,n,invalid,rms_um,between,blocked
+matched,free,301,0,29574,272,272
+matched,chord,301,0,29553,274,274
+matched,spacing,301,0,29599,273,274
+original,free,87,0,14688,63,63
+original,chord,87,0,14794,64,64
+original,spacing,87,0,14552,63,64
+between_only,free,17,0,16796,17,17
+between_only,chord,17,0,15993,16,16
+between_only,spacing,17,0,16772,15,16

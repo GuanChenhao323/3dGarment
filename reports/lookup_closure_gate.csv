@@ -1,0 +1,3 @@
+control,signed_verified,signed_joint,order,cut,t2,iou_ppm,f1_ppm,pass
+local,0,1,1,1,0,1,1,0
+fixed,1,1,0,1,1,1,1,0

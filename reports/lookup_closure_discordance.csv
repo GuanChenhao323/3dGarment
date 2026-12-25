@@ -1,0 +1,5 @@
+arm,wins,preserved,losses,recovered
+predicted,33,33,81,0
+equal,33,0,81,81
+local,33,26,81,17
+fixed,33,31,81,1

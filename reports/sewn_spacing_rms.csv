@@ -1,0 +1,10 @@
+group,n,arm,control,higher,lower,diff_um,lo_um,hi_um
+matched,301,spacing,free,135,166,26,-724,498
+matched,301,spacing,chord,141,160,47,-919,772
+matched,301,chord,free,145,156,-21,-784,548
+original,87,spacing,free,40,47,-136,-648,349
+original,87,spacing,chord,40,47,-242,-713,780
+original,87,chord,free,37,50,105,-804,782
+between_only,17,spacing,free,7,10,-24,-648,842
+between_only,17,spacing,chord,8,9,780,-781,780
+between_only,17,chord,free,5,12,-804,-804,488
