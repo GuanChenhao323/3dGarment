@@ -1039,3 +1039,7 @@ Of the 73 excess gathers in S147, [a second signed assignment](../docs/role-tran
 ## S158. Donor choice conditional on identical requests
 
 The [transition table](../docs/donor-transition-results.md) attributes 11 of the 17 extra reversals in S157 to a net change from missed gathers to reversed gathers. Forcing both readers to choose a donor on the same 1,262 matched reference gathers gave 1,198 and 1,197 correct choices. CE reduced false gathers by 19 on 763 matched ease seams and by one on 8,133 plain seams. Exchanging only donor preferences did not improve the count of complete numerical programs.
+
+## S159. Local consequences of mistaken instructions
+
+We trained on the hypothetical 3 mm tolerance violation incurred by redistributing the combined length of two stitched edges for each possible command. [Seam-specific costs](../docs/action-consequence-results.md) gave 91 false gathers on 763 matched ease seams, compared with 108 for cross entropy and 89 when shuffling costs within each declaration class. Missed gathers increased from 182 to 228 relative to cross entropy. Complete signed roles fell from 231 to 222 of 500. These fixed-plan results did not justify redrawing.
