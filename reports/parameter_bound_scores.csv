@@ -1,0 +1,11 @@
+group,arm,n,order,directed,base,member,tied,free,one,several,outside,conflict,range,leaves,multi,compatible
+all,original,500,301,212,144,144,146,148,2,0,64,2,0,12,12,9
+all,ce,500,301,231,147,149,153,154,5,1,77,1,0,28,27,26
+separated,original,296,143,70,2,2,4,6,2,0,64,2,0,12,12,9
+separated,ce,296,143,86,2,4,8,9,5,1,77,1,0,28,27,26
+unseen,original,111,29,7,4,4,4,4,0,0,3,0,0,0,0,0
+unseen,ce,111,29,12,5,5,6,6,0,1,6,0,0,7,7,7
+novel,original,42,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,ce,42,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+new,original,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0
+new,ce,20,20,20,0,2,4,4,3,1,16,0,0,18,17,17
