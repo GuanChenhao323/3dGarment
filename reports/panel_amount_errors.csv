@@ -1,0 +1,13 @@
+arm,subset,designs,requests,hits,mean_um
+original,all,70,374,72,28565
+original,single,67,226,38,34856
+original,shared,22,148,34,9418
+edge,all,70,374,76,27293
+edge,single,67,226,40,33328
+edge,shared,22,148,36,7996
+post,all,70,374,77,27263
+post,single,67,226,40,33328
+post,shared,22,148,37,7845
+panel,all,70,374,80,27241
+panel,single,67,226,43,33448
+panel,shared,22,148,37,8114

@@ -1007,3 +1007,7 @@ For each design, the [lineage audit](../docs/gather-parameter-bound-results.md) 
 ## S151. How many amounts does a component join need?
 
 In the [sewing-call audit](../docs/gather-call-bound-results.md) we allowed an evaluator to correct the amounts only where the original construction program joined adjacent components. Independent corrections recovered 53 of the 68 remaining Original misses and 59 of the 84 CE misses. Requiring a single value per changed call reduced recoveries to 14 and 19. A separate amount for each ordered panel pair within the call restored all 53 and 59. These are upper bounds with reference information. A panel pair is visible to the generator, while a source call identifier is not.
+
+## S152. Grouping without construction records
+
+We [trained matched readouts](../docs/panel-amount-results.md) using the same 55,096 training requests. Grouping by the two generated panel addresses and direction, without a call identifier, admits a feasible amount for each group on all 70 directed separated cases. Only 22 contained a group with multiple requests. The learned group model recovered 80 of the 374 requests compared with 72 under Original and 77 after averaging the individual readout's logits at inference. Against each control it gained one complete design and lost another. All methods passed two of the 296 separated designs. We found no benefit to complete programs from this form of sharing.

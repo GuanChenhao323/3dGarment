@@ -2111,3 +2111,5 @@ The [layout-only count bound](../docs/layout-count-bound-results.md#replay) can 
 For S150 use the [parameter source replay](../docs/gather-parameter-bound-results.md#reproduction).
 
 For S151 replay the [sewing-call audit](../docs/gather-call-bound-results.md#reproduction).
+
+For S152 use the [panel readout training and grading commands](../docs/panel-amount-replay.md).
