@@ -1,0 +1,15 @@
+# S234. Is CE worse at choosing the donor, or predicting more gathers?
+
+[S233](role-transfer-results.md) reported 37 donor errors with Original and 54 with CE. Those counts are conditional on different predicted sets. Separately test the ability to choose a donor on the same seams. No fitting, relabelling, changes to projected coordinates or new assignments.
+
+## Paired transitions and controlled comparisons
+
+On the 1,262 geometrically matched reference gathers enumerate every transition among missed gather, correct donor and reversed donor. Split the change in reversals into net inflow from misses and net inflow from previously correct directions. Expose both directional flows even when they cancel. Also count transitions at matched reference plain and ease seams separately. Keep unmatched addresses out of the local role comparisons, count them and exclude their designs from complete geometric passes. Repeat the gather analysis on the fixed preconstruction signed maps from S223. Retain all 500 designs, including failed matches. Separate the 301 compatible orders, 199 incompatible orders, 111 unfamiliar contours and 42 novel graphs.
+
+For each stitch, Original and CE choose among three classes by argmax. The site prediction is whether the winner is a gather. The donor preference is the larger of the two gather scores, even if neither won. Ties take the first index. Evaluate donor preferences on every reference gather with an address in the relevant assignment. Separately report exact ties. Use the same cached scores for each crossed combination of site and donor readers. Count complete directed designs in both assignments. On the signed map also recover the conditional numerical median from the selected donor and score all amounts under the original 3 mm test. Replay S233 counts on each image and reproduce the S224 endpoints. Do not supply a reference site to a proposal. Reference-conditioned direction is a diagnostic only.
+
+Bootstrap the change in forced donor accuracy by resampling whole generated plans (S223, 10,000 draws, seed 1212), retaining the ratio of total correct to total eligible requests. Require nonzero denominators. Report both unweighted directional flows and cluster uncertainty.
+
+## Decision
+
+If more than half the 17 extra reversals are accounted for by the net inflow from missed gathers, distinguish expansion of the selected set from changes in directional discrimination. Only describe a deterioration of discrimination across assignments if both conditional accuracy differences have upper endpoints below zero. Otherwise retain uncertainty. If the old donor preference on the CE sites increases complete directed passes by at least five on both maps over CE without losing any complete signed amount programs in total, evaluate preserving direction separately in a later trained model. Otherwise do not implement a donor substitution. Identify whether any net change in matched false gathers concentrates on plain or ease before choosing new supervision. The S233 decision against drawing CE remains in force.
