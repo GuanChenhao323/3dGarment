@@ -1027,3 +1027,7 @@ With [votes for the stitch count](../docs/count-vote-results.md), a single selec
 ## S155. Scoring a plan by the number of contacts and extra stitches
 
 An [additional image readout](../docs/contact-count-selector-results.md) estimated the number of unordered panel pairs in contact and the number of additional stitches across those pairs. Scoring by both predicted quantities selected five of the eleven newly available orders that received no votes in S154. A training prior alone selected three. Over all 500 designs this readout reversed 23 errors but introduced 42 new ones relative to the first proposal (−3.8 percentage points, 95% paired interval −7.0 to −0.8). The vote remained stronger overall.
+
+## S156. Can global weighting preserve more of the correct plans?
+
+We [enumerated the exact score crossings](../docs/count-score-bound-results.md) for each pairing of planner cost or votes with Direct or Parts. The best shared weight in each family could reach 312, 309, 311 and 313 signed orders respectively. With a separately chosen weight for each image the corresponding upper bounds were 335, 332, 332 and 330. These bounds use the answers to select weights.

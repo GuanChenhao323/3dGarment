@@ -1,0 +1,5 @@
+base,reader,n,points,clamped,start,end,best,independent,safe,unsupported,advance
+planner,direct,500,918,0,301,289,312,335,-1,1,0
+planner,parts,500,865,0,301,282,309,332,-1,-1,0
+vote,direct,500,290,0,311,289,311,332,-1,0,0
+vote,parts,500,352,0,311,282,313,330,313,1,0

@@ -2121,3 +2121,5 @@ For the placement loss in Section 5.2 see the [spacing replay](../docs/sewn-spac
 For S154 follow the [blind voting and evaluation sequence](../docs/count-vote-results.md#replay).
 
 For S155 see the [contact-count readout training, selection and verification commands](../docs/contact-count-selector-results.md#replay).
+
+For S156 see the [exact interpolation sweep](../docs/count-score-bound-results.md#replay).
