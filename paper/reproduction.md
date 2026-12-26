@@ -2143,3 +2143,5 @@ For S163 [cut the target](../docs/retained-remainder-results.md#replay), then [v
 For S164 [replay the five banks and both blind choices](../docs/mixed-replacement-results.md#replay). The figure is generated from the published S163 and S164 totals.
 
 For S165 [train the three height readers and replay the four generation conditions](../docs/height-routing-results.md#replay).
+
+For S166 [replay the command substitutions, projections and geometric audit](../docs/height-execution-results.md#replay) after S165.

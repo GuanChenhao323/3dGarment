@@ -1083,3 +1083,9 @@ We used the median height of each panel or seam bundle in the placed training dr
 Routing by height recovered 323 signed orders on 500 designs. Reading the average of four windows recovered 306 and reversing their assignment recovered 298. The paired advantages were 3.4 percentage points (95% interval 0.20 to 6.77) and 5.0 points (1.79 to 8.39), resampling 325 reference contours. The original regional model without an added local branch recovered 313 (difference 2.0 points, −1.27 to 5.41).
 
 The height model recovered all named commands on 77 designs, compared with 75 using the mean. On 42 new graphs it recovered six signed orders but only one complete set of named addresses and no complete command set. An improvement in cyclic order can leave the numerical program unresolved.
+
+## S166. Does spatial assignment help execute instructions on a fixed drawing?
+
+We [froze the same 500 image-generated drawings](../docs/height-execution-results.md) and allowed each of the readers in S165 to choose the operation, direction and amount for the selected edges. Relative to taking the most frequent training vector for each bundle, Height recovered 193 additional commands among 10,138 matched stitches. It gained five complete instruction sets with no losses. Geometric verification gained four designs and lost five. Requiring verification, full command recovery and satisfaction of the issued program gave 77 passes for Height and 74 for lookup. All three differences favored Height, but the 95% paired interval by reference contour included zero (0 to +1.54 percentage points).
+
+Height and Mean passed this joint check on precisely the same 77 images. Reverse also passed 77, with one success unique to each side of its comparison with Height. The ordering effect in S165 did not produce a comparable advantage from changing the instructions alone.
