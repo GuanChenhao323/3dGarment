@@ -2147,3 +2147,5 @@ For S165 [train the three height readers and replay the four generation conditio
 For S166 [replay the command substitutions, projections and geometric audit](../docs/height-execution-results.md#replay) after S165.
 
 For S167 [fit the three training controls and seal their predictions before independent structure scoring](../docs/height-study-replay.md#s246-compare-supervision). Check the tables with `python -B -m pytest -q -p no:cacheprovider tests/test_supervision_reports.py`.
+
+For the S167 breakdown, [check the named addresses and paired changes](../docs/height-supervision-results.md#where-do-correct-instructions-accumulate).

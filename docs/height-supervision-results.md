@@ -55,3 +55,22 @@ The next comparison retains these exact plans and evaluates their generated geom
 ## Receipts
 
 SHA-256 prefixes are `5e85bdf9e56cfbb1` and `dfe98cd42d92655d` for the pilot and full fits, `a0ec37f3534adac8` and `5617c4381745c18d` for the eight and 500 predictions, and `cd04705dab8bef8d` and `cfef3f9ae65dd3b6` for their independent scores. The [report tests](../tests/test_supervision_reports.py) compare the Height rows with S243, recompute the paired differences and verify the decision from the aggregate tables.
+
+## Where do correct instructions accumulate?
+
+We [partitioned the frozen plans](../reports/height_named_changes.csv) after the structural comparison. On Height's own 500 layouts, 223 command lists were identical to lookup. Among the other 277, only 68 had a complete set of named stitch addresses. On those 68 images Height recovered 1,363 of 1,763 commands, compared with 1,272 for lookup. Five lists became fully correct and none were lost. The other 209 images contributed 191 of the 282 net additional correct instructions. Their missing or extra named addresses prevent complete recovery even if all their matched instructions are right.
+
+| Support | Changed lists | Complete addresses on changed lists | Net extra correct instructions | Of these, on complete addresses | Net extra complete programs |
+|---|---:|---:|---:|---:|---:|
+| 500 | 277 | 68 | 282 | 91 | 5 |
+| 111 unfamiliar contours | 88 | 4 | 90 | 6 | 1 |
+| 42 new graphs | 38 | 1 | 45 | 0 | 0 |
+
+There were 273 common action streams between Height and Direct. Of these, 151 had identical slots and commands. Three had different slot names. On the remaining 119 the same named layouts received different instructions. Height gained three complete programs there and lost none. On the 227 images with different action streams it gained five and lost six. The sum recovers the original paired difference of two. This grouping depends on the generated plans. It cannot identify the effect of training on a randomly assigned subset.
+
+The geometric evaluator can match equivalent edges after renaming. Its notion of completeness differs from the one used here. For the aggregate replay, use the same server environment as above and compare standard output against the checked-in table.
+
+```bash
+set -o pipefail
+taskset -c 27 "${cpu[@]}" -m experiments.structure.audit_height_addresses "$star" | cmp - reports/height_named_changes.csv
+```
