@@ -46,6 +46,16 @@ We examined the [independent target types](../reports/bundle_choice_types.csv) a
 
 The net increase of 66 came entirely from equal-length seams. Among larger gathers, equality predictions rose from 121 to 276 and ease predictions rose from 110 to 178. This loss of 223 correct gather labels outweighed the type gains elsewhere. Changing only the amounts in Fixed preserved the types and raised valid larger gathers from 171 to 181. The comparison reveals a conflict between two objectives. Maximizing the estimated probability of meeting a tight tolerance may discard a likely gather if its amount is uncertain. The distinction matters when editing a design that must retain its fullness.
 
+## Why a lower-probability operation can win
+
+Consider a single 180 mm receiver. Suppose the conditional probabilities are 0.40 for equality, 0.30 for a gather at 1.20 and 0.30 for a gather at 1.40 with the same donor. Both gathers fall in the same larger-gather refinement. Predicting the most probable operation selects gathering with probability 0.60.
+
+For a request of ratio *r*, a predicted ratio *q* passes the numerical test when 180 |*q* − *r*| / *r* ≤ 3. The two allowable intervals are [1.18, 1.22] and approximately [1.377, 1.423]. They are disjoint. Even with a continuous choice, a single gather ratio succeeds with probability at most 0.30. A predictor maximizing complete command success selects equality, which passes with probability 0.40. It would remove the requested fullness whenever the intended operation was gathering. This example assumes exact probabilities. No calibration failure is needed.
+
+![A hypothetical choice between equal length and two gather amounts, followed by observed changes in operation and numerical accuracy](../paper/bundle_choice.svg)
+
+The illustration explains a possible mechanism. The development counts establish the trade between the metrics. They do not show that the model estimates the true probabilities. Regenerate the figure with `python -B -m experiments.structure.plot_bundle_choice`.
+
 ## Reproduction
 
 Use the [Height setup](height-study-replay.md) and the [compact training menus](ordered-dictionary-results.md#reproduction). Revision `50e8ad34` decodes. Revision `f12e088d` grades. Prediction support starts with `e9cb3ef20ab428ec`. First eight and full predictions start with `898b1fc20c344ca4` and `86f58781f5f5456c`. Append `--published` to each full invocation to verify against the per-image archives and corresponding public tables.

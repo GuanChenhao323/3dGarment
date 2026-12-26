@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="398" viewBox="0 0 1000 398" role="img" aria-labelledby="title desc">
+<title id="title">A numerical tolerance can favor the wrong sewing operation</title>
+<desc id="desc">Illustration at left. Equality has probability 0.4. Two disjoint gather intervals each have probability 0.3. At right, observed differences in correct counts on 10,159 matched stitches. The 66 additional hits all come from equal-length seams in net terms.</desc>
+<rect width="1000" height="398" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="32" fill="#162e42" font-size="24" font-weight="700" text-anchor="start">A tight numerical test can favor equality</text>
+<rect x="20" y="49" width="960" height="1" fill="#cad5dc"/>
+<rect x="451" y="66" width="1" height="302" fill="#cad5dc"/>
+<text x="20" y="84" fill="#162e42" font-size="19" font-weight="700" text-anchor="start">A   One uncertain seam</text>
+<text x="20" y="109" fill="#495d6c" font-size="15" font-weight="400" text-anchor="start">Illustration with a 180 mm receiver</text>
+<text x="20" y="148" fill="#495d6c" font-size="14" font-weight="600" text-anchor="start">Request</text>
+<text x="172" y="148" fill="#495d6c" font-size="14" font-weight="600" text-anchor="start">Probability</text>
+<text x="20" y="180" fill="#162e42" font-size="16" font-weight="400" text-anchor="start">Equal length</text>
+<rect x="172" y="166" width="188" height="16" fill="#006c68"/>
+<text x="371" y="180" fill="#006c68" font-size="16" font-weight="700" text-anchor="start">40%</text>
+<text x="20" y="222" fill="#162e42" font-size="16" font-weight="400" text-anchor="start">Gather ×1.20</text>
+<rect x="172" y="208" width="141" height="16" fill="#a04113"/>
+<text x="324" y="222" fill="#a04113" font-size="16" font-weight="700" text-anchor="start">30%</text>
+<text x="20" y="264" fill="#162e42" font-size="16" font-weight="400" text-anchor="start">Gather ×1.40</text>
+<rect x="172" y="250" width="141" height="16" fill="#a04113"/>
+<text x="324" y="264" fill="#a04113" font-size="16" font-weight="700" text-anchor="start">30%</text>
+<text x="20" y="310" fill="#162e42" font-size="16" font-weight="600" text-anchor="start">Gather is more likely overall (60%).</text>
+<text x="20" y="336" fill="#495d6c" font-size="15" font-weight="400" text-anchor="start">One ratio can satisfy only one of its two targets.</text>
+<text x="20" y="360" fill="#495d6c" font-size="15" font-weight="400" text-anchor="start">Equality wins the 3 mm decision, 40% to 30%.</text>
+<text x="475" y="84" fill="#162e42" font-size="19" font-weight="700" text-anchor="start">B   Changes on 10,159 matched stitches</text>
+<text x="475" y="109" fill="#495d6c" font-size="15" font-weight="400" text-anchor="start">Observed counts, Joint minus Height on 500 images</text>
+<rect x="477" y="137" width="14" height="11" fill="#a04113"/>
+<text x="499" y="148" fill="#495d6c" font-size="14" font-weight="600" text-anchor="start">Correct operation</text>
+<rect x="710" y="137" width="14" height="11" fill="#006c68"/>
+<text x="732" y="148" fill="#495d6c" font-size="14" font-weight="600" text-anchor="start">Correct within 3 mm</text>
+<rect x="862" y="159" width="1" height="190" fill="#99a9b3"/>
+<text x="475" y="186" fill="#162e42" font-size="15" font-weight="400" text-anchor="start">Equal length</text>
+<rect x="862.0" y="166" width="53.46" height="12" fill="#a04113"/>
+<text x="921" y="177" fill="#a04113" font-size="14" font-weight="600" text-anchor="start">+66</text>
+<rect x="862.0" y="184" width="53.46" height="12" fill="#006c68"/>
+<text x="921" y="195" fill="#006c68" font-size="14" font-weight="600" text-anchor="start">+66</text>
+<text x="475" y="233" fill="#162e42" font-size="15" font-weight="400" text-anchor="start">Ease</text>
+<rect x="862.0" y="213" width="4.050000000000001" height="12" fill="#a04113"/>
+<text x="872" y="224" fill="#a04113" font-size="14" font-weight="600" text-anchor="start">+5</text>
+<rect x="862.0" y="231" width="4.86" height="12" fill="#006c68"/>
+<text x="873" y="242" fill="#006c68" font-size="14" font-weight="600" text-anchor="start">+6</text>
+<text x="475" y="280" fill="#162e42" font-size="15" font-weight="400" text-anchor="start">Gather at 1.1</text>
+<text x="868" y="271" fill="#a04113" font-size="14" font-weight="600" text-anchor="start">0</text>
+<text x="868" y="289" fill="#006c68" font-size="14" font-weight="600" text-anchor="start">0</text>
+<text x="475" y="327" fill="#162e42" font-size="15" font-weight="400" text-anchor="start">Gather above 1.1</text>
+<rect x="681.37" y="307" width="180.63000000000002" height="12" fill="#a04113"/>
+<text x="675" y="318" fill="#a04113" font-size="14" font-weight="600" text-anchor="end">−223</text>
+<rect x="857.14" y="325" width="4.86" height="12" fill="#006c68"/>
+<text x="851" y="336" fill="#006c68" font-size="14" font-weight="600" text-anchor="end">−6</text>
+<text x="475" y="378" fill="#162e42" font-size="15" font-weight="600" text-anchor="start">Net change</text>
+<text x="620" y="378" fill="#a04113" font-size="15" font-weight="600" text-anchor="start">−152 correct operations</text>
+<text x="818" y="378" fill="#006c68" font-size="15" font-weight="600" text-anchor="start">+66 within 3 mm</text>
+</g></svg>

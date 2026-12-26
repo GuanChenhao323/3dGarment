@@ -334,6 +334,8 @@ The [additional experiments](additional_experiments.md) examine the numerical co
 
 On fixed layouts, [reducing mean gather error](../docs/deleted-gathers-results.md) from 22.55 to 15.11 mm left 75 of 500 numerical programs complete. An oracle choosing [intermediate ratios](../docs/gather-mixtures-results.md) among six readers recovered at most 98 programs, versus 130 with unrestricted ratios.
 
+**Can a numerical target discourage gathering?** A separate [bundle decoder](../docs/height-bundle-choice-results.md#why-a-lower-probability-operation-can-win) illustrates a risk. If several incompatible gather ratios are plausible, their combined probability can exceed that of equality while each individual ratio has lower probability. Choosing the command most likely to pass a 3 mm check can then favor equality. On 10,159 matched stitches this decision gained 66 correct commands in aggregate while losing 223 correct type predictions on gathers above 1.1. We kept the original reader and report operation accuracy separately.
+
 **Do better instructions require new coordinates?** Another model matched 179 of 500 designs completely. [True requests](../docs/declared-projection-results.md) raised joint successes from 84 to 87 on unchanged drawings and to 115 after projection. Moving vertices accounted for 28 of the 31 net gains.
 
 A stitch-indexed program lets the solver preserve intended length differences. On fixed drawings, gains over equality concentrate in a few recurring structures. A training lookup accounts for much of the benefit. On independently generated drawings the advantage over that lookup remains unresolved. Stitch F1 falls relative to raw Geometry, and unfamiliar connectivity remains a major failure mode.
