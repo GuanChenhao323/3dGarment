@@ -1127,3 +1127,7 @@ On the [same 500 drawings](../docs/height-interventions-results.md) we replaced 
 ## S173. Hard movement limits with correct commands
 
 We [minimized required motion](../docs/height-motion-results.md) on the 189 initial matches in S172. Of 85 failures after exact execution, 38 had a seam excluded even with independent endpoint and control motion. Another 23 had an isolated exclusion only with fixed directions, three failed single requests under closure and 14 failed only under multiple requests. Seven remained within the linear screen. All seven initially matched drawings with unfamiliar contours exceeded the 10 mm limit in the original geometric family.
+
+## S174. Rotating chords and changing normalized curve shapes
+
+We [retried failed requests](../docs/height-curve-motion-results.md) without reference labels. Of 500 image-generated Height drafts, 143 already satisfied their own commands and 265 had an isolated seam outside the relaxed 10 mm motion bound. Of the remaining 92, rotating the stitched chords with fixed normalized curve shapes gave 14 accepted replacements. Independently moving the interior Bézier controls gave 13. Both methods verified the same 86 drawings, including the same 80 joint successes. Relative to the original projection each gained two joint passes. Neither produced an accepted replacement on the 111 unfamiliar contours.

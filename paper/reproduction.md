@@ -2161,3 +2161,5 @@ For S171 use the [drawing and execution sequence](../docs/height-study-replay.md
 For S172 run the Height block of the [intervention replay](../docs/height-intervention-replay.md). Compare the original and raw rows with S171 before interpreting any reference intervention. The retained incomplete designs still contribute to every denominator.
 
 S173 uses the [motion replay](../docs/height-motion-results.md#replay) after the Height interventions in S172. The radius tests do not produce replacement outputs.
+
+For S174 use the [curve trial and grading commands](../docs/height-curve-motion-results.md#reproduction). The trial archive depends on the original blind S245 drafts. It does not consume the privileged S172 or S173 records.
