@@ -2157,3 +2157,5 @@ For S169 follow the [search and replay](../docs/height-vocabulary-results.md#rep
 For S170 use the [command prediction and independent scoring steps](../docs/height-bundle-choice-results.md#reproduction). The extra type breakdown compares matched stitches with the reference type and is exploratory. The three decision tables are independent of that breakdown.
 
 For S171 use the [drawing and execution sequence](../docs/height-study-replay.md), then run the [two independent reconciliations](../docs/height-drawings-results.md#checking-the-five-additional-opportunities) on the sealed spatial grades. The tests in `tests/test_height_drawing_reports.py` check coverage, differences and stage counts.
+
+For S172 run the Height block of the [intervention replay](../docs/height-intervention-replay.md). Compare the original and raw rows with S171 before interpreting any reference intervention. The retained incomplete designs still contribute to every denominator.
