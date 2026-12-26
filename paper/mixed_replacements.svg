@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="424" viewBox="0 0 980 424" role="img" aria-labelledby="title desc">
+<title id="title">Signed sewing orders recovered</title>
+<desc id="desc">Each row compares the number selected by the degree vote, present in the list and attainable by exhaustive replacement. The vertical dashed line marks the unmodified host.</desc>
+<rect width="980" height="424" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="15">
+<text x="20" y="30" fill="#152e3a" font-size="23" font-weight="700" text-anchor="start">Correct signed sewing orders</text>
+<text x="20" y="56" fill="#506470" font-size="16" font-weight="400" text-anchor="start">Image counts at each stage, with up to 64 replacements per design</text>
+<text x="20" y="101" fill="#506470" font-size="15" font-weight="600" text-anchor="start">Replacement bank</text>
+<text x="20" y="155" fill="#152e3a" font-size="16" font-weight="400" text-anchor="start">Serial</text>
+<text x="20" y="199" fill="#152e3a" font-size="16" font-weight="400" text-anchor="start">Connected</text>
+<text x="20" y="243" fill="#152e3a" font-size="16" font-weight="400" text-anchor="start">Alternating</text>
+<text x="20" y="287" fill="#152e3a" font-size="16" font-weight="400" text-anchor="start">Stitch count</text>
+<text x="20" y="331" fill="#152e3a" font-size="16" font-weight="400" text-anchor="start">Panel degrees</text>
+<text x="184" y="101" fill="#152e3a" font-size="18" font-weight="700" text-anchor="start">111 unfamiliar contours</text>
+<line x1="184.0" y1="132" x2="184.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="184.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">0</text>
+<line x1="222.0" y1="132" x2="222.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="222.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">10</text>
+<line x1="260.0" y1="132" x2="260.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="260.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">20</text>
+<line x1="298.0" y1="132" x2="298.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="298.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">30</text>
+<line x1="336.0" y1="132" x2="336.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="336.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">40</text>
+<line x1="374.0" y1="132" x2="374.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="374.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">50</text>
+<line x1="412.0" y1="132" x2="412.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="412.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">60</text>
+<line x1="450.0" y1="132" x2="450.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="450.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">70</text>
+<line x1="294.2" y1="133" x2="294.2" y2="347" stroke="#ad4500" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="298.0" y1="150" x2="400.6" y2="150" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="298.0" y1="150" x2="351.2" y2="150" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="400.6" y1="142" x2="400.6" y2="158" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="351.2" cy="150" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="298.0" cy="150" r="5" fill="#006f70"/>
+<text x="475" y="155" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">30</text>
+<text x="506" y="155" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">44</text>
+<text x="537" y="155" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">57</text>
+<line x1="286.6" y1="194" x2="400.6" y2="194" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="286.6" y1="194" x2="336.0" y2="194" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="400.6" y1="186" x2="400.6" y2="202" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="336.0" cy="194" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="286.6" cy="194" r="5" fill="#006f70"/>
+<text x="475" y="199" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">27</text>
+<text x="506" y="199" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">40</text>
+<text x="537" y="199" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">57</text>
+<line x1="290.4" y1="238" x2="434.8" y2="238" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="290.4" y1="238" x2="343.6" y2="238" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="434.8" y1="230" x2="434.8" y2="246" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="343.6" cy="238" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="290.4" cy="238" r="5" fill="#006f70"/>
+<text x="475" y="243" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">28</text>
+<text x="506" y="243" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">42</text>
+<text x="537" y="243" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">66</text>
+<line x1="290.4" y1="282" x2="434.8" y2="282" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="290.4" y1="282" x2="328.4" y2="282" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="434.8" y1="274" x2="434.8" y2="290" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="328.4" cy="282" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="290.4" cy="282" r="5" fill="#006f70"/>
+<text x="475" y="287" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">28</text>
+<text x="506" y="287" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">38</text>
+<text x="537" y="287" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">66</text>
+<line x1="294.2" y1="326" x2="434.8" y2="326" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="294.2" y1="326" x2="336.0" y2="326" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="434.8" y1="318" x2="434.8" y2="334" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="336.0" cy="326" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="294.2" cy="326" r="5" fill="#006f70"/>
+<text x="475" y="331" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">29</text>
+<text x="506" y="331" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">40</text>
+<text x="537" y="331" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">66</text>
+<text x="184" y="368" fill="#ad4500" font-size="14" font-weight="600" text-anchor="start">Original proposal   29</text>
+<text x="582" y="101" fill="#152e3a" font-size="18" font-weight="700" text-anchor="start">42 new graphs</text>
+<line x1="582.0" y1="132" x2="582.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="582.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">0</text>
+<line x1="635.2" y1="132" x2="635.2" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="635.2" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">4</text>
+<line x1="688.4" y1="132" x2="688.4" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="688.4" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">8</text>
+<line x1="741.6" y1="132" x2="741.6" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="741.6" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">12</text>
+<line x1="794.8" y1="132" x2="794.8" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="794.8" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">16</text>
+<line x1="848.0" y1="132" x2="848.0" y2="347" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="848.0" y="124" fill="#506470" font-size="13" font-weight="400" text-anchor="middle">20</text>
+<line x1="635.2" y1="133" x2="635.2" y2="347" stroke="#ad4500" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="648.5" y1="150" x2="741.6" y2="150" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="648.5" y1="150" x2="688.4" y2="150" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="741.6" y1="142" x2="741.6" y2="158" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="688.4" cy="150" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="648.5" cy="150" r="5" fill="#006f70"/>
+<text x="873" y="155" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">5</text>
+<text x="904" y="155" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="935" y="155" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">12</text>
+<line x1="635.2" y1="194" x2="754.9" y2="194" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="635.2" y1="194" x2="648.5" y2="194" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="754.9" y1="186" x2="754.9" y2="202" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="648.5" cy="194" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="635.2" cy="194" r="5" fill="#006f70"/>
+<text x="873" y="199" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<text x="904" y="199" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">5</text>
+<text x="935" y="199" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">13</text>
+<line x1="635.2" y1="238" x2="808.1" y2="238" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="635.2" y1="238" x2="661.8" y2="238" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="808.1" y1="230" x2="808.1" y2="246" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="661.8" cy="238" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="635.2" cy="238" r="5" fill="#006f70"/>
+<text x="873" y="243" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<text x="904" y="243" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">6</text>
+<text x="935" y="243" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">17</text>
+<line x1="635.2" y1="282" x2="808.1" y2="282" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="635.2" y1="282" x2="635.2" y2="282" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="808.1" y1="274" x2="808.1" y2="290" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="635.2" cy="282" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="635.2" cy="282" r="5" fill="#006f70"/>
+<text x="873" y="287" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<text x="904" y="287" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<text x="935" y="287" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">17</text>
+<line x1="648.5" y1="326" x2="808.1" y2="326" stroke="#b2c1c7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="648.5" y1="326" x2="648.5" y2="326" stroke="#006f70" stroke-width="4" stroke-dasharray="none"/>
+<line x1="808.1" y1="318" x2="808.1" y2="334" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="648.5" cy="326" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<circle cx="648.5" cy="326" r="5" fill="#006f70"/>
+<text x="873" y="331" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">5</text>
+<text x="904" y="331" fill="#006f70" font-size="15" font-weight="400" text-anchor="middle">5</text>
+<text x="935" y="331" fill="#152e3a" font-size="15" font-weight="400" text-anchor="middle">17</text>
+<text x="582" y="368" fill="#ad4500" font-size="14" font-weight="600" text-anchor="start">Original proposal   4</text>
+<line x1="20" y1="382" x2="956" y2="382" stroke="#d9e3e7" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="28" cy="403" r="5" fill="#006f70"/>
+<circle cx="269" cy="403" r="5" fill="white" stroke="#006f70" stroke-width="2.5"/>
+<line x1="545" y1="395" x2="545" y2="411" stroke="#152e3a" stroke-width="2" stroke-dasharray="none"/>
+<text x="43" y="408" fill="#152e3a" font-size="15" font-weight="400" text-anchor="start">Chosen by degree vote</text>
+<text x="284" y="408" fill="#152e3a" font-size="15" font-weight="400" text-anchor="start">Available in the finite list</text>
+<text x="562" y="408" fill="#152e3a" font-size="15" font-weight="400" text-anchor="start">Attainable with exhaustive reference search</text>
+</g>
+</svg>

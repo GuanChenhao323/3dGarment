@@ -2139,3 +2139,5 @@ For S161 use the [four matched curve fits, blind prediction and numerical witnes
 For S162 use the [connected panel replacement replay](../docs/connected-replacement-results.md#replay). Verify the example with `PYTHONPATH=.:scripts python -B -m pytest -q -p no:cacheprovider tests/test_connected_figure.py`.
 
 For S163 [cut the target](../docs/retained-remainder-results.md#replay), then [verify the two searches](../docs/exhaustive-joins-results.md#replay).
+
+For S164 [replay the five banks and both blind choices](../docs/mixed-replacement-results.md#replay). The figure is generated from the published S163 and S164 totals.

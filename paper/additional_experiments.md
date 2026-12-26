@@ -1065,3 +1065,13 @@ With the original proposal and up to 64 replacements, the connected method offer
 ## S163. How many missing layouts can one replacement reach?
 
 We [cut each target](../docs/retained-remainder-results.md) to check which parts could have survived from the image-generated host. We then [searched the joins independently](../docs/exhaustive-joins-results.md) using the same 32 training neighbors. The two checks agreed on every connected-replacement outcome for 111 unfamiliar contours. On the 42 new graphs, five of the 38 signed misses were already incompatible with the retained portion. Another 24 lacked a suitable donor block. Nine had legal replacements, but only one appeared in the finite list. Exhaustive connected search therefore reached 13 designs including the four original hits. Exhaustive serial search reached 12, with eight shared. Even choosing between both families with the reference leaves 25 of 42 without a signed match.
+
+## S164. Can nine image predictions choose a replacement?
+
+![Selection, finite coverage and exhaustive bounds](mixed_replacements.svg)
+
+*Each row shows three counts. The filled dot marks a single blind choice. The circle marks the best result among the original proposal and up to 64 replacements. The end tick marks the exhaustive bound from S163. Overlapping dots indicate equal counts. The last three rows use both families of edits. The same 42 new graphs are included in the left panel.*
+
+We [varied the allocation of replacement slots](../docs/mixed-replacement-results.md) across the same attempts. On 42 new graphs, grouping by panel degree increased the sum of per-image distinct degree profiles from 1,914 to 2,691 out of 2,730 slots relative to alternating the two edit families. The number of images with a correct signed order in the list fell from six to five.
+
+Across all 500 images, 70 initially incorrect orders became available in the degree-grouped lists. On 36 of these images none of the nine frozen predictions supported the correct degree profile. Selecting by degree votes, with signed and exact votes as tie breakers, corrected 15 designs and broke nine. The change was +1.20 percentage points (95% interval −0.67 to +3.12, resampling 308 initial plans). We retained the original single proposal.
