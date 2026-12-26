@@ -1,0 +1,16 @@
+stitches,policy,n,feasible,impossible,unresolved,upper
+miss,image,34,1,33,0,1
+miss,mode,34,0,34,0,0
+miss,any,34,3,31,0,3
+miss,image_roles,34,11,23,0,11
+miss,any_roles,34,33,1,0,33
+hit,image,8,0,8,0,0
+hit,mode,8,0,8,0,0
+hit,any,8,1,7,0,1
+hit,image_roles,8,2,6,0,2
+hit,any_roles,8,8,0,0,8
+total,image,42,1,41,0,1
+total,mode,42,0,42,0,0
+total,any,42,4,38,0,4
+total,image_roles,42,13,29,0,13
+total,any_roles,42,41,1,0,41
