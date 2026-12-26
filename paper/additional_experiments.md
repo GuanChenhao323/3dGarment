@@ -1107,3 +1107,9 @@ On 500 images, 121 admitted a correspondence satisfying the emitted commands, 11
 ## S169. Can a better layout rescue the current reader?
 
 On the 34 new graphs with the wrong stitch total, we let the reference [choose any legal combination of local structures](../docs/height-vocabulary-results.md). We dropped cyclic order and flip requirements and kept exact port conservation. One design admitted a complete program with the original image-conditioned decisions. Three did with any training vector and its numerical medians. Ignoring amounts increased these counts to 11 and 33. All searches resolved. These are necessary conditions before drawing. A new layout alone cannot clear the registered target of 17.
+
+## S170. Whole-bundle agreement favors equality when amounts are uncertain
+
+We [selected entire command vectors](../docs/height-bundle-choice-results.md) using the probability that all parallel stitches agree on the same training example. Height's image probabilities weighted the training refinements. Holding the 500 generated layouts fixed, the new decision raised complete named programs from 77 to 81 (five gained, one lost). The 95% interval for the paired increase was 0.00 to 2.15 percentage points. Correct operation types fell by 152. We retained the original model.
+
+A breakdown by independent reference type accounted for the change. Equal-length requests contributed 66 extra correct commands, ease contributed six and larger gathers lost six. Of 1,423 larger gathers, the original reader identified 1,192 as gathers and the new decision identified 969. An objective that rewards tight numerical agreement can favor equality on an uncertain gather.

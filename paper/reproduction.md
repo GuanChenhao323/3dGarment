@@ -2153,3 +2153,5 @@ For the S167 breakdown, [check the named addresses and paired changes](../docs/h
 For S168 [replay the shared assignment search](../docs/height-common-maps-results.md#replay), then run `python -B -m pytest -q -p no:cacheprovider tests/test_height_map_reports.py`.
 
 For S169 follow the [search and replay](../docs/height-vocabulary-results.md#reproduction) using the archived Height reader and supervision grades. Prefix verification covers 57 images through the fourth new graph. Do not use the reference-selected witnesses for inference.
+
+For S170 use the [command prediction and independent scoring steps](../docs/height-bundle-choice-results.md#reproduction). The extra type breakdown compares matched stitches with the reference type and is exploratory. The three decision tables are independent of that breakdown.
