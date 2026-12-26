@@ -1,5 +1,7 @@
 """End-to-end check with an independent gathering declaration."""
 
+from math import dist
+
 from experiments.structure import grade_height_programs as m
 from sewable.gen.stitch_program import compact
 from tests.test_stitch_program import panels, record
@@ -41,11 +43,11 @@ def score_gather(side=1):
         m.audit.reference(ref),
         {},
     )
-    return ans["height"]
+    return ans["height"], draft["solutions"]["height_predicted"]["step"], obj["panels"]
 
 
 def test_equal_projection_can_destroy_valid_gather():
-    scores = score_gather()
+    scores, _, _ = score_gather()
     assert scores["raw"]["peak_um"] == 0
     assert scores["raw"]["verified"] == 1
     assert scores["mode"] == scores["equal"]
@@ -61,7 +63,22 @@ def test_equal_projection_can_destroy_valid_gather():
 
 
 def test_reversing_gather_cannot_pass_by_self_consistency():
-    wrong = score_gather(side=0)["predicted"]
+    scores, step, original = score_gather(side=0)
+    wrong = scores["predicted"]
+    lengths = []
+    for panel in original:
+        first, second = panel["verts"][:2]
+        delta = step["solution"]["panels"][panel["name"]]["shift"]
+        moved = [
+            [x + step["factor"] * dx for x, dx in zip(point, shift, strict=True)]
+            for point, shift in zip((first, second), delta[:2], strict=True)
+        ]
+        lengths.append(dist(*moved))
+    receiver, donor = lengths
+    assert round(receiver, 2) == 100 and round(donor, 2) == 90.91
+    assert round(abs(donor / 1.1 - receiver), 2) == 17.36
     assert 0 < wrong["peak_um"] <= 10000
     assert wrong["self_pass"] == wrong["complete"] == 1
+    assert wrong["t2"] == wrong["strict"] == wrong["harmed"] == 1
+    assert wrong["f1_ppm"] == 1000000 and wrong["directed"] == 0
     assert wrong["full_rule"] == wrong["verified"] == wrong["joint"] == 0
