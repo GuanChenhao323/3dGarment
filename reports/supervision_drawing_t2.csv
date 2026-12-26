@@ -1,0 +1,13 @@
+group,metric,higher,lower,groups,delta,lo,hi
+all,layout,0,0,325,0,0,0
+all,lookup,105,0,325,210000,143790,279618
+all,reader,10,4,325,12000,-5546,31776
+all,total,111,0,325,222000,158009,289829
+unseen,layout,0,0,111,0,0,0
+unseen,lookup,2,0,111,18018,0,45045
+unseen,reader,1,1,111,0,-27027,27027
+unseen,total,2,0,111,18018,0,45045
+novel,layout,0,0,42,0,0,0
+novel,lookup,0,0,42,0,0,0
+novel,reader,0,0,42,0,0,0
+novel,total,0,0,42,0,0,0

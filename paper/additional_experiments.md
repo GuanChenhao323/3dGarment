@@ -1131,3 +1131,7 @@ We [minimized required motion](../docs/height-motion-results.md) on the 189 init
 ## S174. Rotating chords and changing normalized curve shapes
 
 We [retried failed requests](../docs/height-curve-motion-results.md) without reference labels. Of 500 image-generated Height drafts, 143 already satisfied their own commands and 265 had an isolated seam outside the relaxed 10 mm motion bound. Of the remaining 92, rotating the stitched chords with fixed normalized curve shapes gave 14 accepted replacements. Independently moving the interior Bézier controls gave 13. Both methods verified the same 86 drawings, including the same 80 joint successes. Relative to the original projection each gained two joint passes. Neither produced an accepted replacement on the 111 unfamiliar contours.
+
+## S175. A matched comparison with layout supervision and training lookup
+
+The [autonomous drawing comparison](../docs/height-supervision-drawings.md) used the four planners from S167. Height emitted achieved 78 joint passes against 75 for Direct lookup, 77 for Marginal lookup and 68 for Shuffled emitted. Only the interval against Shuffled excluded zero. All ten net gains against Shuffled came from identical layouts with different command lists. Both Direct and Marginal lookup verified 86 drawings against Height's 83. Relative to unprojected Direct geometry, Height's mean IoU fell by 0.002636. None of the four arms passed jointly on a new panel graph.
