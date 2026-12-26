@@ -1,0 +1,16 @@
+group,obstacle,n,matched,hits,mode_hits,height,mode,height_only,extra_length
+all,missing,0,0,0,0,0,0,0,0
+all,count,160,3894,3220,3124,0,0,0,0
+all,graph,9,199,155,141,0,0,0,0
+all,unmatched_names,176,2682,2245,2164,44,40,5,5
+all,complete_names,155,3384,2915,2824,77,72,5,0
+unseen,missing,0,0,0,0,0,0,0,0
+unseen,count,70,1896,1551,1500,0,0,0,0
+unseen,graph,3,63,51,45,0,0,0,0
+unseen,unmatched_names,30,697,542,515,3,1,2,2
+unseen,complete_names,8,286,256,250,4,3,1,0
+novel,missing,0,0,0,0,0,0,0,0
+novel,count,34,1123,913,878,0,0,0,0
+novel,graph,0,0,0,0,0,0,0,0
+novel,unmatched_names,7,225,170,160,0,0,0,0
+novel,complete_names,1,62,54,54,0,0,0,0

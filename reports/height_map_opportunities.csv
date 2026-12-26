@@ -1,0 +1,4 @@
+group,n,groups,src_isolated,dst_isolated,height,mode,both,height_only,mode_only,height_length,mode_length,both_length,height_length_only,mode_length_only,length_and_advantage,named_complete,named_gain,named_loss,extra,extra_length,hits,mode_hits,matched,height_self,mode_self,height_only_groups,extra_groups,extra_length_groups,named_gain_groups
+all,500,325,23,38,121,112,111,10,1,93,85,85,8,0,8,155,5,0,5,5,8535,8253,10159,143,135,9,5,5,4
+unseen,111,111,5,16,7,4,4,3,0,2,0,0,2,0,2,8,1,0,2,2,2400,2310,2942,6,4,3,2,2,1
+novel,42,42,2,10,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1137,1092,1410,0,0,0,0,0,0

@@ -2149,3 +2149,5 @@ For S166 [replay the command substitutions, projections and geometric audit](../
 For S167 [fit the three training controls and seal their predictions before independent structure scoring](../docs/height-study-replay.md#s246-compare-supervision). Check the tables with `python -B -m pytest -q -p no:cacheprovider tests/test_supervision_reports.py`.
 
 For the S167 breakdown, [check the named addresses and paired changes](../docs/height-supervision-results.md#where-do-correct-instructions-accumulate).
+
+For S168 [replay the shared assignment search](../docs/height-common-maps-results.md#replay), then run `python -B -m pytest -q -p no:cacheprovider tests/test_height_map_reports.py`.
