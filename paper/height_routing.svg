@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 362" width="956" height="362" role="img" aria-labelledby="title descr">
+<title id="title">Effect of assigning image windows by panel and seam height</title>
+<desc id="descr">Differences in success rates against three controls. The 95% intervals are above zero for signed order compared with reverse and mean routing. Every interval for complete commands includes zero.</desc>
+<rect width="956" height="362" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="29" fill="#162e42" font-size="23" font-weight="700" text-anchor="start">Effect of matching image windows to sewing height</text>
+<text x="20" y="55" fill="#495d6c" font-size="16" font-weight="400" text-anchor="start">Height minus each control, percentage points across 500 images</text>
+<text x="20" y="99" fill="#495d6c" font-size="15" font-weight="600" text-anchor="start">Compared with</text>
+<text x="20" y="157" fill="#162e42" font-size="16" font-weight="600" text-anchor="start">Reversed windows</text>
+<text x="20" y="176" fill="#495d6c" font-size="13" font-weight="400" text-anchor="start">Same architecture</text>
+<text x="20" y="221" fill="#162e42" font-size="16" font-weight="600" text-anchor="start">Window mean</text>
+<text x="20" y="240" fill="#495d6c" font-size="13" font-weight="400" text-anchor="start">Same architecture</text>
+<text x="20" y="285" fill="#162e42" font-size="16" font-weight="600" text-anchor="start">Regional model</text>
+<text x="20" y="304" fill="#495d6c" font-size="13" font-weight="400" text-anchor="start">No extra branch</text>
+<text x="204" y="99" fill="#006c68" font-size="18" font-weight="700" text-anchor="start">Signed sewing order</text>
+<line x1="204" y1="130" x2="204" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="204" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">-2</text>
+<line x1="252" y1="130" x2="252" y2="303" stroke="#495d6c" stroke-width="1.5"/>
+<text x="252" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="300" y1="130" x2="300" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="300" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+2</text>
+<line x1="348" y1="130" x2="348" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="348" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+4</text>
+<line x1="396" y1="130" x2="396" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="396" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+6</text>
+<line x1="444" y1="130" x2="444" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="444" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+8</text>
+<line x1="295.01" y1="152" x2="453.33" y2="152" stroke="#006c68" stroke-width="2.5"/>
+<line x1="295.01" y1="146" x2="295.01" y2="158" stroke="#006c68" stroke-width="2"/>
+<line x1="453.33" y1="146" x2="453.33" y2="158" stroke="#006c68" stroke-width="2"/>
+<circle cx="372.0" cy="152" r="5.5" fill="#006c68"/>
+<text x="500" y="158" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">+5.0</text>
+<text x="500" y="176" fill="#495d6c" font-size="13" font-weight="400" text-anchor="middle">44 / 19</text>
+<line x1="256.82" y1="216" x2="414.37" y2="216" stroke="#006c68" stroke-width="2.5"/>
+<line x1="256.82" y1="210" x2="256.82" y2="222" stroke="#006c68" stroke-width="2"/>
+<line x1="414.37" y1="210" x2="414.37" y2="222" stroke="#006c68" stroke-width="2"/>
+<circle cx="333.6" cy="216" r="5.5" fill="#006c68"/>
+<text x="500" y="222" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">+3.4</text>
+<text x="500" y="240" fill="#495d6c" font-size="13" font-weight="400" text-anchor="middle">40 / 23</text>
+<line x1="221.62" y1="280" x2="381.86" y2="280" stroke="#006c68" stroke-width="2.5"/>
+<line x1="221.62" y1="274" x2="221.62" y2="286" stroke="#006c68" stroke-width="2"/>
+<line x1="381.86" y1="274" x2="381.86" y2="286" stroke="#006c68" stroke-width="2"/>
+<circle cx="300.0" cy="280" r="5.5" fill="#006c68"/>
+<text x="500" y="286" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">+2.0</text>
+<text x="500" y="304" fill="#495d6c" font-size="13" font-weight="400" text-anchor="middle">39 / 29</text>
+<text x="584" y="99" fill="#914400" font-size="18" font-weight="700" text-anchor="start">Complete command set</text>
+<line x1="584" y1="130" x2="584" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="584" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">-2</text>
+<line x1="632" y1="130" x2="632" y2="303" stroke="#495d6c" stroke-width="1.5"/>
+<text x="632" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="680" y1="130" x2="680" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="680" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+2</text>
+<line x1="728" y1="130" x2="728" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="728" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+4</text>
+<line x1="776" y1="130" x2="776" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="776" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+6</text>
+<line x1="824" y1="130" x2="824" y2="303" stroke="#dce3e6" stroke-width="1"/>
+<text x="824" y="122" fill="#495d6c" font-size="14" font-weight="400" text-anchor="middle">+8</text>
+<line x1="617.0" y1="152" x2="709.11" y2="152" stroke="#914400" stroke-width="2.5"/>
+<line x1="617.0" y1="146" x2="617.0" y2="158" stroke="#914400" stroke-width="2"/>
+<line x1="709.11" y1="146" x2="709.11" y2="158" stroke="#914400" stroke-width="2"/>
+<circle cx="660.8" cy="152" r="5.5" fill="#914400"/>
+<text x="880" y="158" fill="#914400" font-size="17" font-weight="700" text-anchor="middle">+1.2</text>
+<text x="880" y="176" fill="#495d6c" font-size="13" font-weight="400" text-anchor="middle">11 / 5</text>
+<line x1="603.98" y1="216" x2="681.54" y2="216" stroke="#914400" stroke-width="2.5"/>
+<line x1="603.98" y1="210" x2="603.98" y2="222" stroke="#914400" stroke-width="2"/>
+<line x1="681.54" y1="210" x2="681.54" y2="222" stroke="#914400" stroke-width="2"/>
+<circle cx="641.6" cy="216" r="5.5" fill="#914400"/>
+<text x="880" y="222" fill="#914400" font-size="17" font-weight="700" text-anchor="middle">+0.4</text>
+<text x="880" y="240" fill="#495d6c" font-size="13" font-weight="400" text-anchor="middle">8 / 6</text>
+<line x1="616.58" y1="280" x2="708.92" y2="280" stroke="#914400" stroke-width="2.5"/>
+<line x1="616.58" y1="274" x2="616.58" y2="286" stroke="#914400" stroke-width="2"/>
+<line x1="708.92" y1="274" x2="708.92" y2="286" stroke="#914400" stroke-width="2"/>
+<circle cx="660.8" cy="280" r="5.5" fill="#914400"/>
+<text x="880" y="286" fill="#914400" font-size="17" font-weight="700" text-anchor="middle">+1.2</text>
+<text x="880" y="304" fill="#495d6c" font-size="13" font-weight="400" text-anchor="middle">12 / 6</text>
+<line x1="20" y1="317" x2="930" y2="317" stroke="#dce3e6" stroke-width="1"/>
+<text x="20" y="343" fill="#495d6c" font-size="15" font-weight="400" text-anchor="start">Bars show 95% intervals across 325 reference contour groups. Counts below each estimate show gains / losses.</text>
+</g>
+</svg>

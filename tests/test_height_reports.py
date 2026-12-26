@@ -86,3 +86,13 @@ def test_matched_decisions():
         ),
     }
     assert read("height_gate") == [{**flags, "draw": int(all(flags.values()))}]
+
+
+def test_height_forest_plot():
+    import xml.etree.ElementTree as xml
+
+    from experiments.structure import plot_height_routing as chart
+
+    svg = chart.TARGET.read_text(encoding="utf-8")
+    assert chart.plot() == svg
+    assert len(xml.fromstring(svg).findall(".//{*}circle")) == 6

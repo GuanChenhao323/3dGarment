@@ -12,6 +12,8 @@ The 128-image training check covered 3,971 stitches. Each full fit used 2,035,16
 
 ## Independent measurement
 
+![Counts of paired gains and losses and intervals by reference contour](../paper/height_routing.svg)
+
 Graph allows panel renaming and preserves edge multiplicity. Signed also requires cyclic sewing order and flip bits. Exact includes free-edge placement. The final two tests compare the original named stitch addresses, first for complete correspondence and then for all independent instructions including direction and amount within 3 mm. These tests do not require a particular cyclic arrangement of free edges or check the flip bit. This is a vocabulary-based generator and a diagnostic before running a geometry solver.
 
 | Images | Model | Graph | Signed | Exact | All addresses | All commands |
@@ -54,6 +56,7 @@ taskset -c 27 "${cpu[@]}" -m experiments.structure.predict_height_routing "$ft" 
 taskset -c 27 "${cpu[@]}" -m experiments.structure.predict_height_routing "$ft" "$data" "$serial" "$plain" "$star" "$v/features" "$v/../features" "$(sha256sum "$star/height_fit/all/done.json" |cut -d' ' -f1)" --full
 taskset -c 27 "${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_grade_height_routing.py --tb=short
 taskset -c 27 "${cpu[@]}" -m experiments.structure.grade_height_routing "$star" "$paired" "$refs" "$(sha256sum "$star/height_draw/all/done.json" |cut -d' ' -f1)"
+python -B -m experiments.structure.plot_height_routing
 python -B -m pytest -q -p no:cacheprovider tests/test_height_reports.py
 ```
 

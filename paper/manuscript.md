@@ -161,6 +161,14 @@ Grouping more coarsely by the cyclic order of sewn edges and their oriented conn
 
 ### 5.2 Where does generation lose the intended structure?
 
+**Does the image tell us where to look?** In a separate planner with a fixed vocabulary of panel roles, we used the initial 3D placement of the training panels to [assign each output a vertical image window](../docs/height-routing-results.md). At inference a panel and its absence are scored from the same window. Every model also receives the whole image. Height recovered the cyclic sewing order, partners and flips on 323 of 500 designs. Reading the average window recovered 306 and reversing the window assignment recovered 298. The advantage over the original regional model was inconclusive.
+
+![Paired effects of height assignment on signed order and complete command recovery](height_routing.svg)
+
+*The three contrasts use the same 500 images and resample whole reference contours. A complete command set requires all named addresses and all operations, directions and amounts within tolerance. It does not test the projected coordinates. The two matched controls isolate the way the added branch uses the image. Regional omits the branch.*
+
+Height recovered 77 full command sets and the average window recovered 75. Within 42 new graphs, Height recovered six signed orders but only one complete set of named addresses. That design had an incorrect instruction. These results separate a gain in ordering from the remaining difficulty of predicting executable commands.
+
 **Can a better list yield a better drawing plan?** Keeping up to four [distinct stitch counts](../docs/count-frontier-results.md) raised the number of images with a correct signed order somewhere in the list from 350 to 366 out of 500. When [nine frozen predictors voted](../docs/count-vote-results.md) for a count, both lists selected 311 correct orders. Eleven of the 20 newly available correct orders received no vote for their count. Only two were selected. On the 42 novel graphs both lists selected five correct orders and no complete programs.
 
 An [image readout of contact and stitch counts](../docs/contact-count-selector-results.md) selected five of the eleven previously unsupported orders, but lost 42 correct orders while gaining 23 against the first proposal. An [exhaustive interpolation test](../docs/count-score-bound-results.md) placed an upper bound of 313 correct orders on the four tested combinations of a shared linear weight, the planner or vote score, and an image count score. We retained the original drawing policy.
