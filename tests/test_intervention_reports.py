@@ -119,3 +119,7 @@ def reconcile(arm, history, method):
 
 def test_height():
     reconcile("height", "height_drawing_scores", "predicted")
+
+
+def test_direct():
+    reconcile("direct", "supervision_drawing_scores", "mode")

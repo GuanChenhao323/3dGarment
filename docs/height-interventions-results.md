@@ -38,4 +38,23 @@ Repairing role sites alone added 10 passes (+2.0 points, 0.42 to 4.01). Repairin
 
 Of 111 unfamiliar contours, 104 were missing a complete initial correspondence. Of the seven remaining designs, four had correct commands and three needed both repairs. No design passed all directed length requirements after exact execution. Just one of the 42 new panel graphs received an intervention. It needed one role and 13 amount changes. The zero joint count on this group cannot show whether a new solver would suffice because the intervention reached so few drawings.
 
-First-eight and full Height receipts start with `d872cf923305fe77` and `af1e2106d8742ee8`. The Direct control uses independently generated drawings and requires its own completed grade.
+First-eight and full Height receipts start with `d872cf923305fe77` and `af1e2106d8742ee8`.
+
+## Transfer to Direct with training lookup
+
+[Direct scores](../reports/direct_intervention_scores.csv) · [Categories](../reports/direct_intervention_cases.csv) · [Paired changes](../reports/direct_intervention_pairs.csv) · [Decision](../reports/direct_intervention_gate.csv)
+
+We repeated the intervention on the [Direct planner's own drawings](height-supervision-drawings.md). Direct trained only on layout and retrieved its command list after decoding. The same independent matching rule admitted 192 of 500 drawings. The other 308 retained their original failures. Before intervention, 93 lists were correct, 53 had only role errors, 22 had only amount errors and 24 had both. Role and amount errors occur on different distributions of drawings here and in Height.
+
+| Joint passes on the same 500 images | Original | Attach | Role | Amount | Both | Exact |
+|---|---:|---:|---:|---:|---:|---:|
+| Height, predicted | 78 | 83 | 88 | 91 | 104 | 104 |
+| Direct, lookup | 75 | 86 | 92 | 82 | 102 | 102 |
+
+On Direct, changing only the command list on the existing projection gained 11 joint passes. Executing exact instructions gained another 16 (+3.2 points over attachment, 95% interval 1.30 to 5.35). Relative to the original output, exact execution gained 27 with no losses (+5.4 points, 2.13 to 9.36). The extra role intervention gains over amount repair were uncertain (+2.0 points, −0.95 to +6.20). Correcting both sets gave three additional passes beyond their sum, all on mixed errors. In both planners the exact and both policies passed the same designs.
+
+Exact execution on Direct reduced mean IoU from 0.747146 raw to 0.745385 and increased stitch F1 from 0.766288 to 0.769987. Cutting failures fell from 78 raw to 72, one more than with the original projection. T2 increased from 107 under lookup to 123 under exact execution. Corrected and newly broken seam counts moved from 4,665 and 112 to 4,787 and 73 respectively. Rematching lost 424 matches and reassigned 274.
+
+On the 111 unfamiliar contours Direct had ten complete initial assignments. One joint success with lookup rose to two with exact attachment and stayed at two after projection. The 42 new panel graphs again had only one complete match and zero joint successes. The diagnostics support the value of executing correct commands on familiar drawings. They do not show how to infer missing commands or generate unfamiliar connectivity.
+
+The [Direct replay](height-intervention-replay.md#direct-with-instructions-from-the-training-lookup) starts with the sealed S246 score archive. The first-eight and full Direct receipt hashes begin with `9d058c7ede16695c` and `f195def3e20b8831`.

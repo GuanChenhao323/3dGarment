@@ -342,6 +342,8 @@ On fixed layouts, [reducing mean gather error](../docs/deleted-gathers-results.m
 
 **Do better instructions require new coordinates?** Another model matched 179 of 500 designs completely. [True requests](../docs/declared-projection-results.md) raised joint successes from 84 to 87 on unchanged drawings and to 115 after projection. Moving vertices accounted for 28 of the 31 net gains.
 
+The [same intervention on two other planners](../docs/height-interventions-results.md#transfer-to-direct-with-training-lookup) raised joint passes from 78 to 83 to 104 on the jointly trained drawings and from 75 to 86 to 102 on the geometry-only planner's drawings. We supplied target declarations only for the 189 and 192 complete assignments respectively. On the 42 new panel graphs only one drawing per planner qualified, and neither passed with the reference commands. These results distinguish a benefit of executing correct instructions from the open problem of predicting them on a usable drawing.
+
 A stitch-indexed program lets the solver preserve intended length differences. On fixed drawings, gains over equality concentrate in a few recurring structures. A training lookup accounts for much of the benefit. On independently generated drawings the advantage over that lookup remains unresolved. Stitch F1 falls relative to raw Geometry, and unfamiliar connectivity remains a major failure mode.
 
 A local solver cannot recover omitted stitches or fix a wrong partner. Even on a correct pair it may satisfy the wrong instruction. We therefore report the target relation, predicted command and resulting geometry together. Source discrepancies and selected assembly trials limit conclusions about manufacturability. We have no physical validation of the generated patterns.

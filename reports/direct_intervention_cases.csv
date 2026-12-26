@@ -1,0 +1,16 @@
+group,category,n,role_sites,amount_sites,original,attach,role,amount,both,exact
+all,incomplete,308,0,0,0,0,0,0,0,0
+all,correct,93,0,0,75,75,75,75,75,75
+all,role,53,282,0,0,10,17,0,17,17
+all,amount,22,0,78,0,1,0,7,7,7
+all,mixed,24,77,57,0,0,0,0,3,3
+unseen,incomplete,101,0,0,0,0,0,0,0,0
+unseen,correct,4,0,0,1,1,1,1,1,1
+unseen,role,2,14,0,0,1,1,0,1,1
+unseen,amount,2,0,16,0,0,0,0,0,0
+unseen,mixed,2,10,8,0,0,0,0,0,0
+novel,incomplete,41,0,0,0,0,0,0,0,0
+novel,correct,0,0,0,0,0,0,0,0,0
+novel,role,0,0,0,0,0,0,0,0,0
+novel,amount,1,0,12,0,0,0,0,0,0
+novel,mixed,0,0,0,0,0,0,0,0,0

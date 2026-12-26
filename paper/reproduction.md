@@ -2165,3 +2165,5 @@ S173 uses the [motion replay](../docs/height-motion-results.md#replay) after the
 For S174 use the [curve trial and grading commands](../docs/height-curve-motion-results.md#reproduction). The trial archive depends on the original blind S245 drafts. It does not consume the privileged S172 or S173 records.
 
 For S175 follow the [supervision replay](../docs/height-study-replay.md), then run the [post-seal partition](../docs/height-supervision-drawings.md#reproduction). `tests/test_supervision_drawing_reports.py` verifies the 42 scores, 354 paired differences, T2 contributions and 12 paired layout groups.
+
+For S176 use the [Direct intervention commands](../docs/height-intervention-replay.md#direct-with-instructions-from-the-training-lookup) after sealing S175. The tests in `tests/test_intervention_reports.py` check both arms against their own source drawings.

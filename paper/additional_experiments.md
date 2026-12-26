@@ -1135,3 +1135,7 @@ We [retried failed requests](../docs/height-curve-motion-results.md) without ref
 ## S175. A matched comparison with layout supervision and training lookup
 
 The [autonomous drawing comparison](../docs/height-supervision-drawings.md) used the four planners from S167. Height emitted achieved 78 joint passes against 75 for Direct lookup, 77 for Marginal lookup and 68 for Shuffled emitted. Only the interval against Shuffled excluded zero. All ten net gains against Shuffled came from identical layouts with different command lists. Both Direct and Marginal lookup verified 86 drawings against Height's 83. Relative to unprojected Direct geometry, Height's mean IoU fell by 0.002636. None of the four arms passed jointly on a new panel graph.
+
+## S176. Reference intervention on the independently trained layout control
+
+[Direct with lookup](../docs/height-interventions-results.md#transfer-to-direct-with-training-lookup) had 192 complete initial assignments. Attaching exact declarations increased joint passes from 75 to 86 and executing them raised the count to 102. The paired gain over attachment was 3.2 points (95% interval 1.30 to 5.35). Correcting role sites alone added 17, correcting amount sites alone added seven and correcting both gained three beyond their sum. The interval comparing individual repairs again included zero. We saw no joint success on new graphs.
