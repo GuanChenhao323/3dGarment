@@ -1113,3 +1113,9 @@ On the 34 new graphs with the wrong stitch total, we let the reference [choose a
 We [selected entire command vectors](../docs/height-bundle-choice-results.md) using the probability that all parallel stitches agree on the same training example. Height's image probabilities weighted the training refinements. Holding the 500 generated layouts fixed, the new decision raised complete named programs from 77 to 81 (five gained, one lost). The 95% interval for the paired increase was 0.00 to 2.15 percentage points. Correct operation types fell by 152. We retained the original model.
 
 A breakdown by independent reference type accounted for the change. Equal-length requests contributed 66 extra correct commands, ease contributed six and larger gathers lost six. Of 1,423 larger gathers, the original reader identified 1,192 as gathers and the new decision identified 969. An objective that rewards tight numerical agreement can favor equality on an uncertain gather.
+
+## S171. Do correct sewing orders survive coordinate generation?
+
+Height's [independent drawings](../docs/height-drawings-results.md) recovered 323 signed orders, compared with 306 for Mean and 298 for Reverse. Joint passes were 78, 74 and 79. All seven gains and three losses against Mean occurred where the two models generated different action streams. The paired difference was +0.8 points (95% interval −0.46 to +2.24). Replacing Height's commands by training lookup on the same drawing reduced joint passes to 74 but increased verified designs from 83 to 84. Height did not meet the criteria for promotion.
+
+Of Height's 323 correct orders, 137 lacked a complete geometric assignment, 92 more failed instruction recovery and 16 more failed downstream checks. None of the 111 unfamiliar contours passed jointly. Of the five additional opportunities in S168, two yielded actual joint gains and three lacked a complete match.

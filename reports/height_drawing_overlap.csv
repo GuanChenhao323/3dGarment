@@ -1,0 +1,13 @@
+control,comparison,n,t2_gain,t2_loss,verified_gain,verified_loss,joint_gain,joint_loss,full_rule_gain,full_rule_loss,self_pass_gain,self_pass_loss
+mean,identical,181,0,0,0,0,0,0,0,0,0,0
+mean,different_command,70,0,1,0,0,0,0,1,0,3,6
+mean,different_plan,249,13,11,8,5,7,3,6,1,15,13
+mean,failure,0,0,0,0,0,0,0,0,0,0,0
+reverse,identical,179,0,0,0,0,0,0,0,0,0,0
+reverse,different_command,58,1,1,1,1,1,1,1,1,1,3
+reverse,different_plan,263,7,16,5,6,4,5,5,3,9,16
+reverse,failure,0,0,0,0,0,0,0,0,0,0,0
+regional,identical,171,0,0,0,0,0,0,0,0,0,0
+regional,different_command,66,4,0,3,0,3,0,4,0,2,6
+regional,different_plan,263,7,12,4,4,3,3,5,4,13,11
+regional,failure,0,0,0,0,0,0,0,0,0,0,0

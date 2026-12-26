@@ -1,0 +1,13 @@
+group,block,n,height,mode,both,height_only,mode_only,height_length,mode_length,both_length,height_length_only,mode_length_only,length_and_advantage,complete,height_joint,mode_joint,joint_gain,joint_loss,verified_gain,verified_loss,h_missing,h_assignment,h_instruction,h_solver,h_own,h_reference,h_cut,h_t2,h_rematch,h_pass,m_missing,m_assignment,m_instruction,m_solver,m_own,m_reference,m_cut,m_t2,m_rematch,m_pass
+all,all,500,96,92,91,5,1,79,75,75,4,0,4,189,78,74,4,0,4,5,0,311,93,0,17,0,1,0,0,78,0,311,97,0,17,0,1,0,0,74
+all,named_gain,5,3,0,0,3,0,2,0,0,2,0,2,3,2,0,2,0,0,0,0,2,0,0,1,0,0,0,0,2,0,2,3,0,0,0,0,0,0,0
+all,extra_length,5,2,0,0,2,0,2,0,0,2,0,2,2,2,0,2,0,2,0,0,3,0,0,0,0,0,0,0,2,0,3,2,0,0,0,0,0,0,0
+all,remaining,490,91,92,91,0,1,75,75,75,0,0,0,184,74,74,0,0,2,5,0,306,93,0,16,0,1,0,0,74,0,306,92,0,17,0,1,0,0,74
+unseen,all,111,4,4,4,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,104,3,0,4,0,0,0,0,0,0,104,3,0,4,0,0,0,0,0
+unseen,named_gain,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+unseen,extra_length,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+unseen,remaining,108,4,4,4,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,101,3,0,4,0,0,0,0,0,0,101,3,0,4,0,0,0,0,0
+novel,all,42,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,41,1,0,0,0,0,0,0,0,0,41,1,0,0,0,0,0,0,0
+novel,named_gain,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,extra_length,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,remaining,42,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,41,1,0,0,0,0,0,0,0,0,41,1,0,0,0,0,0,0,0
