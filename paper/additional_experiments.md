@@ -1075,3 +1075,11 @@ We [cut each target](../docs/retained-remainder-results.md) to check which parts
 We [varied the allocation of replacement slots](../docs/mixed-replacement-results.md) across the same attempts. On 42 new graphs, grouping by panel degree increased the sum of per-image distinct degree profiles from 1,914 to 2,691 out of 2,730 slots relative to alternating the two edit families. The number of images with a correct signed order in the list fell from six to five.
 
 Across all 500 images, 70 initially incorrect orders became available in the degree-grouped lists. On 36 of these images none of the nine frozen predictions supported the correct degree profile. Selecting by degree votes, with signed and exact votes as tie breakers, corrected 15 designs and broke nine. The change was +1.20 percentage points (95% interval −0.67 to +3.12, resampling 308 initial plans). We retained the original single proposal.
+
+## S165. Can the initial placement of each training panel guide image reading?
+
+We used the median height of each panel or seam bundle in the placed training drawings to [assign it a window](../docs/height-routing-results.md) in a front render. The window does not depend on the test drawing. All alternatives for the same key, including absence, share the window. All three models also see the entire image.
+
+Routing by height recovered 323 signed orders on 500 designs. Reading the average of four windows recovered 306 and reversing their assignment recovered 298. The paired advantages were 3.4 percentage points (95% interval 0.20 to 6.77) and 5.0 points (1.79 to 8.39), resampling 325 reference contours. The original regional model without an added local branch recovered 313 (difference 2.0 points, −1.27 to 5.41).
+
+The height model recovered all named commands on 77 designs, compared with 75 using the mean. On 42 new graphs it recovered six signed orders but only one complete set of named addresses and no complete command set. An improvement in cyclic order can leave the numerical program unresolved.

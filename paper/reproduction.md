@@ -2141,3 +2141,5 @@ For S162 use the [connected panel replacement replay](../docs/connected-replacem
 For S163 [cut the target](../docs/retained-remainder-results.md#replay), then [verify the two searches](../docs/exhaustive-joins-results.md#replay).
 
 For S164 [replay the five banks and both blind choices](../docs/mixed-replacement-results.md#replay). The figure is generated from the published S163 and S164 totals.
+
+For S165 [train the three height readers and replay the four generation conditions](../docs/height-routing-results.md#replay).
