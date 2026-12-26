@@ -18,7 +18,7 @@ from experiments.structure import paired_assignment as maps
 from sewable.check.seamline import seam_line_residual
 from sewable.gen.stitch_program import compact, expand
 
-STUDY = "height_common_maps"
+STUDY = "height_common_maps_v2"
 SPEC = Path("docs/height-common-maps.md")
 ARCHIVES = {
     "draw_height_programs": "b78431e620a1f460d239ab21b70d7a18a8ac986b700f94e964c993071b839fd9",

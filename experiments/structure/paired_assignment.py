@@ -130,23 +130,26 @@ def search(source, target, test):
         return pairs if not miss or failed else None
 
     out = {}
+    # Equivalent maps can arrive in different orders across processes. Retain
+    # the least feasible image of the sorted core for each question separately.
+    order = sorted(src)
+    best = {}
+    questions = {"graph": (0, 0), **ASK}
     candidates = nx.algorithms.isomorphism.MultiGraphMatcher(
         src, dst, node_match=lambda a, b: a["profile"] == b["profile"]
     )
     for mapping in candidates.isomorphisms_iter():
-        if "graph" not in out:
-            out["graph"] = solve(mapping, 0, 0)
-            if out["graph"] is None:
-                raise ValueError("Invalid graph extension")
-        for name, (need, miss) in ASK.items():
-            if name in out:
+        key = tuple(mapping[v] for v in order)
+        for name, (need, miss) in questions.items():
+            if name in best and key >= best[name]:
                 continue
             w = solve(mapping, need, miss)
+            if name == "graph" and w is None:
+                raise ValueError("Invalid graph extension")
             if w is not None:
                 out[name] = w
-        if len(out) == len(ASK) + 1:
-            break
+                best[name] = key
     for k, witness in out.items():
         if not accepts(verify(source, target, witness, test), *ASK.get(k, (0, 0))):
             raise ValueError("Failed witness replay")
-    return out
+    return {k: out[k] for k in questions if k in out}

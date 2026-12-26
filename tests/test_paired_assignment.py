@@ -88,3 +88,29 @@ def test_no_compatible_graph_and_invalid_assignment():
         p.verify(a, b, dict(zip(a, b, strict=True)), lambda x, y: 15)
     with pytest.raises(ValueError, match="Repeated"):
         p.search([a[0], a[0]], b, lambda x, y: 15)
+
+
+def test_certificate_is_independent_of_graph_search_order(monkeypatch):
+    a, b = edges(["ab", "bc", "ca"]), edges(["xy", "yz", "zx"])
+    cls = p.nx.algorithms.isomorphism.MultiGraphMatcher
+    original = cls.isomorphisms_iter
+
+    def run(reverse):
+        def enumerate_maps(self):
+            candidates = sorted(
+                original(self),
+                key=lambda m: tuple(m[k] for k in sorted(m)),
+                reverse=reverse,
+            )
+            yield from candidates
+
+        monkeypatch.setattr(cls, "isomorphisms_iter", enumerate_maps)
+        return p.search(
+            a, b, lambda s, t: 5 if s[0][0] == "a" and t[0][0] == "y" else 15
+        )
+
+    forward = run(False)
+    backward = run(True)
+    assert forward == backward
+    assert "height_only" in forward and "both" in forward
+    assert forward["graph"] != forward["height_only"]
