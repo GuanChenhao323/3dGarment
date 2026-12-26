@@ -1123,3 +1123,7 @@ Of Height's 323 correct orders, 137 lacked a complete geometric assignment, 92 m
 ## S172. Correcting role and amount errors separately on Height drawings
 
 On the [same 500 drawings](../docs/height-interventions-results.md) we replaced instructions only where the initial map was complete. Attaching every reference command to the original projection raised joint passes from 78 to 83. Solving with those commands gave 104. The 21 additional passes over attachment correspond to 4.2 points (95% interval 1.58 to 7.35). Repairing wrong types or donors alone gained 10 passes, correcting numerical errors alone gained 13 and repairing both added three beyond their sum. The paired contrast between the single repairs included zero. Among 111 unfamiliar contours only seven had complete matches. None passed jointly with the privileged intervention.
+
+## S173. Hard movement limits with correct commands
+
+We [minimized required motion](../docs/height-motion-results.md) on the 189 initial matches in S172. Of 85 failures after exact execution, 38 had a seam excluded even with independent endpoint and control motion. Another 23 had an isolated exclusion only with fixed directions, three failed single requests under closure and 14 failed only under multiple requests. Seven remained within the linear screen. All seven initially matched drawings with unfamiliar contours exceeded the 10 mm limit in the original geometric family.

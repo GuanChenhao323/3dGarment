@@ -2159,3 +2159,5 @@ For S170 use the [command prediction and independent scoring steps](../docs/heig
 For S171 use the [drawing and execution sequence](../docs/height-study-replay.md), then run the [two independent reconciliations](../docs/height-drawings-results.md#checking-the-five-additional-opportunities) on the sealed spatial grades. The tests in `tests/test_height_drawing_reports.py` check coverage, differences and stage counts.
 
 For S172 run the Height block of the [intervention replay](../docs/height-intervention-replay.md). Compare the original and raw rows with S171 before interpreting any reference intervention. The retained incomplete designs still contribute to every denominator.
+
+S173 uses the [motion replay](../docs/height-motion-results.md#replay) after the Height interventions in S172. The radius tests do not produce replacement outputs.
