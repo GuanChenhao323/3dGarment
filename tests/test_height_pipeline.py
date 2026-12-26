@@ -7,7 +7,7 @@ from sewable.gen.stitch_program import compact
 from tests.test_stitch_program import panels, record
 
 
-def score_gather(side=1):
+def gather_case(side=1):
     obj = panels()
     obj["meta"]["n_stitches"] = 1
     obj["stitches"] = obj["stitches"][:1]
@@ -43,7 +43,16 @@ def score_gather(side=1):
         m.audit.reference(ref),
         {},
     )
-    return ans["height"], draft["solutions"]["height_predicted"]["step"], obj["panels"]
+    return ans["height"], draft, ref
+
+
+def score_gather(side=1):
+    scores, draft, _ = gather_case(side)
+    return (
+        scores,
+        draft["solutions"]["height_predicted"]["step"],
+        draft["drawing"]["geometry"]["panels"],
+    )
 
 
 def test_equal_projection_can_destroy_valid_gather():

@@ -103,6 +103,8 @@ We report mean panel intersection over union (IoU) and stitch F1 over all inputs
 
 The 3 mm tolerance in the projection and the [T2 checker](../sewable/check/t2_seams.py) serve different purposes. For example, the [ease check](../docs/paired-validation.md) first uses a 1 mm allowance and then applies a ratio and deficit test for warnings. Meeting the projection tolerance alone does not guarantee a T2 pass. Stitch F1 ignores the sewing flip, which the ordered graph test preserves.
 
+**Projection in the spatial reader experiments.** The 8B comparison uses the endpoint solver above. The spatial readers in the supplement and the following two-panel example use a [shared-length solver](../scripts/free_boundary_lengths.py). Each sewn edge retains its chord direction. Unstitched straight edges may rotate. The solver targets 2.99 mm for equality and zero excess for ease and gathering, with a slack penalty and the same 10 mm displacement limit. It checks the restored curves and rejects steps that introduce cutting failures. All spatial readers use this solver under the same settings.
+
 **When the wrong panel gathers.** In a [two-panel test](../tests/test_height_pipeline.py), a 110 mm edge should gather onto a 100 mm receiver at 1.1 to 1. Reversing the side bit made the solver shorten the 110 mm edge to 90.91 mm. The new ratio $100/90.91$ satisfies the reversed instruction. The T2 gather check warns about the reversed sides and then uses the longer edge as the numerator. T2 passes and stitch F1 is 1. The prescribed direction gives a residual of $|100/1.1^2-100|\approx17.36$ mm, so verification fails.
 
 ## 5. Results
