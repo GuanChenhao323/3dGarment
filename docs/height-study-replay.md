@@ -43,3 +43,13 @@ taskset -c 27 "${cpu[@]}" -m experiments.structure.grade_supervision "$star" "$p
 The commands above assume fresh study outputs. For an existing sealed drawing, prediction or grade, append `--published` to its command to recompute the rows and check them against the archive. Keep `--full` for the 500-image drawing and prediction stages. The fit command checks and reuses existing checkpoints, so it does not measure variability across fresh fits. Confirm the SHA-256 digests of parent archives before replay. The shell computes the digests of newly produced archives to bind each child to its exact inputs.
 
 Keep signed structural order, complete named addresses, geometric correspondence and joint success separate. The geometric matcher can recover equivalent stitches after renaming. Raw drawings receive no instructions. Disregard their placeholder rule and self-check fields. Pairwise differences and confidence limits use parts per million. The table for the change in T2 separates layout, lookup with projection and image-specific instructions with projection. The paired totals add on each image. Interval endpoints need not add.
+
+## Distinguishing plan changes from instruction changes
+
+The [overlap audit](../experiments/structure/audit_height_overlap.py) uses only the completed drawing archives unless given the digest of a sealed grade. It compares Height with each control on the same image. Identical plans have the same complete action stream. An identical result also requires the same commands and projection. The command-only group holds the geometry fixed. Failure includes any missing drawing. The partition is descriptive, since the generators themselves determine which images have equal plans. The full comparison retains all 500 images.
+
+```bash
+taskset -c 27 "${cpu[@]}" -m experiments.structure.audit_height_overlap "$star" b78431e620a1f460d239ab21b70d7a18a8ac986b700f94e964c993071b839fd9
+```
+
+For S245 add `--grade` with the SHA-256 digest of `grade_height_programs/all/done.json` to count gains and losses. For S246 supply `--extra` with the digest of `draw_supervision/all/done.json` and use the grade digest from `grade_supervision/all/done.json`. The S246 comparisons use the operation lookup for Direct and Marginal and emitted operations for Shuffled.
