@@ -2137,3 +2137,5 @@ For S160 use the [amount comparisons and calibration certificates](../docs/amoun
 For S161 use the [four matched curve fits, blind prediction and numerical witnesses](../docs/garment-curve-results.md#replay).
 
 For S162 use the [connected panel replacement replay](../docs/connected-replacement-results.md#replay). Verify the example with `PYTHONPATH=.:scripts python -B -m pytest -q -p no:cacheprovider tests/test_connected_figure.py`.
+
+For S163 [cut the target](../docs/retained-remainder-results.md#replay), then [verify the two searches](../docs/exhaustive-joins-results.md#replay).

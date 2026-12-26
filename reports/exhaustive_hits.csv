@@ -1,0 +1,5 @@
+group,metric,n,serial_64,two_64,both,serial,two,neither,blocked_serial
+unseen,sewn,111,44,40,48,9,9,45,1
+unseen,exact,111,13,8,19,4,9,79,0
+novel,sewn,42,8,5,8,4,5,25,0
+novel,exact,42,7,5,6,2,4,30,0
