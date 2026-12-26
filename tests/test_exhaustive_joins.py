@@ -44,3 +44,14 @@ def test_recovery():
         assert not m.enumerate_hits(
             a, [(1, b)], m.blocks.incidence(m.blocks.layout(ring(7))), k
         )
+
+
+def test_separate_prediction_inputs():
+    import pytest
+
+    case = {"input": ["entry", "plan", "scores"], "key": [1], "unseen": False}
+    data = [case, {"input": "plan"}, {"plans": {"joint": {"actions": [1]}}}]
+    hashes = ["case", "entry", "plan", "diagnosis"]
+    assert m.evaluate(data, hashes[:3], [], None) == {"unseen": 0, "novel": 0}
+    with pytest.raises(ValueError, match="Changed plans"):
+        m.evaluate(data, hashes, [], None)

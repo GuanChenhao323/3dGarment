@@ -18,7 +18,7 @@ blocks = prev.blocks
 sf = prev.sf
 old = prev.old
 model = prev.model
-STUDY = "exhaustive_joins"
+STUDY = "exhaustive_joins_checked"
 SPEC = Path("docs/exhaustive-joins.md")
 
 
@@ -249,7 +249,7 @@ def run(root, data, paired, refs, archive, published):
     for i, ref in enumerate(old.cohort(paired, refs), 1):
         sig = [idx[f"case_{i:03d}.json"] for _, idx in arc]
         items = [old.checked(p, idx, i) for p, idx in arc[:3]]
-        row = evaluate(items, sig, bank, ref)
+        row = evaluate(items, sig[:3], bank, ref)
         other = old.checked(*arc[3], i)
         if (
             other["input"] != sig[:3]
