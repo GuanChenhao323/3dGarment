@@ -7,7 +7,7 @@ from pathlib import Path
 
 from experiments.structure.audit_height_overlap import rows
 
-MAPS = "c718e5730f91b550665b13f4415b16b34088f5577eb3f26913aba599f7402e4a"
+MAPS = "bc3170d241661a4665bd85d1efd5ad874711c2bd12bf6e21c6939666148dd68d"
 STAGES = (
     "missing",
     "assignment",
@@ -95,7 +95,7 @@ def reconcile(bounds, scores):
 
 
 def audit(root, grade):
-    archives = rows(root, "height_common_maps", MAPS)
+    archives = rows(root, "height_common_maps_v2", MAPS)
     checks = rows(root, "grade_height_programs", grade)
     support = {"all": 500, "unseen": 111, "novel": 42}
     blocks = ("all", "named_gain", "extra_length", "remaining")

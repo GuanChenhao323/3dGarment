@@ -41,21 +41,37 @@ Take a proposed stitch and a candidate reference stitch. The assignment specifie
 
 For each query, require selected bits at every stitch. To find a win, also require the other reader to fail somewhere. Disallow pairs that miss a required bit. Give a feasible pair a reward of one if it defeats the other reader and zero otherwise. Within a self seam the endpoint ordering is a single shared choice. Choose a feasible ordering that maximizes this reward. A maximum-weight perfect assignment over each set of parallel stitches now gives the greatest number of defeated sites for that panel pairing. An exclusive win requires at least one. A simultaneous win instead requires both positive bits everywhere.
 
-We use the [earlier reduction for repeated panels](program-relabeling-results.md#repeated-panels). A pendant panel has one neighbor, no self join and a neighbor with at least two distinct adjacency entries. Group these leaves by neighbor and stitch multiplicity, carrying their counts into the remaining panel graph. For each profile-preserving isomorphism of the remaining graph, assign each leaf group by the same maximum-weight matching, using the parallel-stitch optima as weights. Distinct groups and panel pairs share no stitch endpoints. Their optimal assignments therefore extend the core map independently. The search finishes when it finds all requested witnesses or exhausts the core maps.
+We use the [earlier reduction for repeated panels](program-relabeling-results.md#repeated-panels). A pendant panel has one neighbor, no self join and a neighbor with at least two distinct adjacency entries. Group these leaves by neighbor and stitch multiplicity, carrying their counts into the remaining panel graph. For each profile-preserving isomorphism of the remaining graph, assign each leaf group by the same maximum-weight matching, using the parallel-stitch optima as weights. Distinct groups and panel pairs share no stitch endpoints. Their optimal assignments therefore extend the core map independently. The canonical search enumerates all core maps and skips a query whenever its existing witness has a smaller core map.
 
 Each saved witness lists the two ordered reference edges for every generated stitch. The checker replays the bijection, panel assignments and acceptance bits. The [unit tests](../tests/test_paired_assignment.py) independently enumerate stitch permutations and endpoint flips on small multigraphs. Different columns of the report may have different witnesses. In particular, a design can admit both a shared success and an exclusive success. The columns cannot be added as disjoint counts.
 
 ## Replay
 
-Use the [height study environment](height-study-replay.md) and the original sealed Height drawing and S246 structure archives. No geometric grade archive is required. For a fresh server-side study run
+Apply the [height study environment](height-study-replay.md). The search uses the sealed S245 proposals and S246 structural scores. It does not require the S245 geometric grades. The first eight cases check pilot repeatability. The full set is scored once and replayed in another interpreter with a different hash seed. For an existing full archive, only the last command with its environment setting is necessary.
 
 ```bash
 taskset -c 27 "${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_paired_assignment.py tests/test_height_common_maps.py --tb=short
+export PYTHONHASHSEED=1212
 taskset -c 27 "${cpu[@]}" -m experiments.structure.height_common_maps "$star" "$paired" "$refs"
+export PYTHONHASHSEED=1213
 taskset -c 27 "${cpu[@]}" -m experiments.structure.height_common_maps "$star" "$paired" "$refs" --published
 taskset -c 27 "${cpu[@]}" -m experiments.structure.height_common_maps "$star" "$paired" "$refs" --full
+export PYTHONHASHSEED=1214
+taskset -c 27 "${cpu[@]}" -m experiments.structure.height_common_maps "$star" "$paired" "$refs" --full --published
 ```
 
-Append `--published` to the full command to compare the replay with the sealed archive and all three published tables. Only the aggregate tables leave the server.
+## Equivalent correspondences
 
-The first eight cases reproduced receipt `4723adede4df7c3c`. The full receipt `c718e5730f91b550` binds all 500 cases and three tables.
+The initial archive `height_common_maps` had receipts `4723adede4df7c3c` and `c718e5730f91b550`. Its first-eight check succeeded. On a full rerun, 15 designs returned different representatives of equivalent assignments. None changed the questions admitting a solution, any per-design outcome or any aggregate table. The earlier implementation kept the first witness found, which depended on graph traversal order.
+
+Revision `4ed186f8` retains a canonical witness in `height_common_maps_v2`. For each query it selects the lexicographically least feasible core panel map in sorted source-panel order. The ordering of parallel stitches and leaves is fixed. A regression test reverses the order of the graph isomorphisms and checks all witnesses. The original archive remains available on the server.
+
+The new pilot receipt is `f81c546bd62b7069` and the full receipt is `bc3170d241661a46`. Comparing the two stored archives, 13 of the 500 designs have a different representative in at least one column. Replaying both versions of every changed assignment validated all 44 witnesses. All per-image decisions and the three aggregate tables match exactly. The 13 differences compare the two stored versions, while the 15 above describe a separate replay of the original search.
+
+## Geometric comparison
+
+After all 500 geometric grades are sealed, use the following command to check that every actual complete outcome has an admissible witness. Report the five additional opportunities separately. The original matcher, projected coordinates, commands and denominators stay fixed. The reported stages give the first failing check in the order of assignment, command recovery, solver status, self-compliance, directed reference lengths, cutting, T2 and stable rematching. The joint gain and loss columns use the actual checks, including the ones omitted in the relaxation.
+
+```bash
+taskset -c 27 "${cpu[@]}" -m experiments.structure.check_height_witnesses "$star" "$(sha256sum "$star/grade_height_programs/all/done.json"|cut -d' ' -f1)"
+```
