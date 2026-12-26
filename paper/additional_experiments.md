@@ -1051,3 +1051,13 @@ On 296 designs distinguishable from a fixed gather ratio of 1.10, Original predi
 ## S161. Can an image determine the curve?
 
 A [garment-specific piecewise linear curve](../docs/garment-curve-results.md) reduced mean request error from 28.57 to 25.80 mm on the 70 directed successes in S160. Complete numerical sets fell from two to one of 296. An edge-conditioned control recovered two. Removing the direct image input or shuffling it during training each gave one. We obtained passing coefficients for at least 46 designs with reference access and replayed them through the same floating-point decoder. The curve can express substantially more valid outputs than the learned predictor recovered.
+
+## S162. Replacement across a cyclic attachment
+
+We kept part of the image generator's first proposal and replaced a connected group of panels with a training fragment. A legal replacement preserves the cyclic order and flip bits of the exposed seams on each retained anchor. A [matched control](../docs/connected-replacement-results.md) exchanges prefixes and suffixes with the same image neighbors whenever both cuts have the same number of unfinished seams.
+
+![Three stages of a connected replacement across two retained panels](connected_replacement.svg)
+
+*The [synthetic example](../tests/test_connected_figure.py) keeps panels H1 and H2. The first anchor's flip sequence (0, 0, 1) matches (1, 0, 0) after rotating the start by one. The transferred group adds one panel and one internal stitch. The labels distinguish the illustrated panels and are unavailable to the matcher.*
+
+With the original proposal and up to 64 replacements, the connected method offered correct signed order on 369 of 500 images and the serial control on 366. Exact contour counts were 255 and 269. Among the 42 training-novel graphs, the unmodified generator matched four signed orders. Connected replacement reached five and serial exchange eight. These counts allow the reference to choose a candidate separately for each endpoint. Neither method added a signed hit on those 42 at four edits.

@@ -2135,3 +2135,5 @@ For the first failures and the gather-only figure in §5.2 use the [joined struc
 For S160 use the [amount comparisons and calibration certificates](../docs/amount-order-test-results.md#replay).
 
 For S161 use the [four matched curve fits, blind prediction and numerical witnesses](../docs/garment-curve-results.md#replay).
+
+For S162 use the [connected panel replacement replay](../docs/connected-replacement-results.md#replay). Verify the example with `PYTHONPATH=.:scripts python -B -m pytest -q -p no:cacheprovider tests/test_connected_figure.py`.
