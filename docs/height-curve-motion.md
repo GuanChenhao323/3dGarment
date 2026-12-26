@@ -1,0 +1,17 @@
+# S252. Can independent Bézier controls repair more generated patterns?
+
+The [motion analysis](height-motion-results.md) found 40 complete assignments whose failures could be sensitive to direction or coupling constraints. Those diagnoses used the correct requests. Here the optimizer will see only the [generated Height drawings](height-drawings-results.md) and their own instructions. It receives neither reference coordinates nor eligibility labels.
+
+## Geometry and controls
+
+Freeze the 500 original proposals and operate separately under predicted commands, training mode and equality. Keep the archived projection wherever it already satisfies all of its own requests. Otherwise try two matched optimizers from the same raw drawing. Turn allows rotations and preserves normalized Bézier shape using the [earlier complex chord map](turning-seams-results.md). Flex uses the same endpoint variables and allows every nondegenerate Bézier control to move independently. Both preserve edge families, stitches, panel closure and exact shared vertices. Freeze the chords of circular arcs and degenerate edges. Keep every control and vertex within 10 mm L1 of the raw drawing. By convexity this also bounds the motion of each point along a Bézier at the same parameter. No second movement allowance.
+
+For each method minimize the total L1 displacement of all vertices and interior Bézier controls subject to length constraints linearized at the current iterate, measuring every displacement from the raw origin. Use the original chord projection floor, retain positive projection of nonzero Bézier control polygon segments onto their original direction, and penalize nonnegative residual slacks at weight 100,000 per mm. Update the length gradients for at most five steps. Both methods use a 2.98 mm linear target and a 3 mm true acceptance threshold. An optimistic isolated length rejection may skip both. Neither an infeasible tangent nor exhausting the iterations proves impossibility.
+
+Accept only a measured solution meeting every requested length without degeneracy or any cutting defect absent from either the raw drawing or its archived projection. Otherwise keep the archived solution. Check actual movements at replay. Save candidate steps, failures and the accepted decision before grading. Reuse within one drawing only on identical requests and archived steps. Pilot eight, replay them, then seal all 500 before independent grading.
+
+## Evaluation
+
+Use the same initial assignment, target rule checks and independent geometric verification as S245. Recheck commands, address counts and all baseline totals. Rematch every changed drawing. Report all 500, 111 unfamiliar contours and 42 new graphs. Include rejected or missing proposals. Report attempts, accepted replacements, self satisfaction, joint gains and losses, verified designs, cuts, T2, matching changes, fixed and introduced violations, IoU and stitch F1. Use paired resampling of contour groups, seed 1212 with 10,000 draws. Compare Flex predicted with Turn predicted and archived predicted, and against mode and equality under Flex.
+
+Advance independent curve motion only if Flex predicted gains at least five net joint passes over each of Turn and archive, retains at least the archived verification count, has no more cutting failures and loses at most 0.002 mean IoU and stitch F1 versus the archive. Otherwise keep the baseline and distinguish missing geometric freedom from command or correspondence limitations. No change to the reserved comparison.
