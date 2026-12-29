@@ -2,10 +2,10 @@ import pytest
 from free_boundary_lengths import restore
 from guard_cut_geometry import failures
 from solve_local_seam_graph import residual
-from test_free_boundary_lengths import sample
-from test_independent_controls import curved
 
 from experiments.structure import relative_drift as d
+from tests.test_free_boundary_lengths import sample
+from tests.test_independent_controls import curved
 
 
 @pytest.mark.parametrize("example", [sample, curved])
