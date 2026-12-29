@@ -1,0 +1,13 @@
+group,layout,n,metric,complete,extra,role,amount,mixed,mode,image,whole,pair,edge
+all,height,500,command,189,3908,20,55,17,92,96,97,97,97
+all,height,500,joint,189,3908,20,55,17,74,76,76,76,76
+all,marginal,500,command,193,3930,25,52,19,93,97,97,97,97
+all,marginal,500,joint,193,3930,25,52,19,77,79,79,79,79
+unseen,height,111,command,7,1729,0,2,1,4,4,4,4,4
+unseen,height,111,joint,7,1729,0,2,1,0,0,0,0,0
+unseen,marginal,111,command,7,1761,1,1,1,4,4,4,4,4
+unseen,marginal,111,joint,7,1761,1,1,1,0,0,0,0,0
+novel,height,42,command,1,937,0,1,0,0,0,0,0,0
+novel,height,42,joint,1,937,0,1,0,0,0,0,0,0
+novel,marginal,42,command,1,942,1,0,0,0,0,0,0,0
+novel,marginal,42,joint,1,942,1,0,0,0,0,0,0,0
