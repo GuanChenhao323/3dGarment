@@ -1,0 +1,16 @@
+group,policy,n,missing,one,two,three,four_plus,max,free,exchange,lost_complement
+all,structure,500,5,352,128,14,1,4,495,480,0
+all,role,500,14,288,158,35,5,4,486,446,0
+all,copy,500,93,180,114,65,48,7,407,294,0
+all,median,500,329,144,25,1,1,4,171,169,0
+all,shared,500,41,280,145,31,3,4,459,425,0
+unseen,structure,111,5,0,92,13,1,4,106,92,0
+unseen,role,111,11,0,64,31,5,4,100,64,0
+unseen,copy,111,42,0,21,18,30,7,69,21,0
+unseen,median,111,96,0,14,0,1,4,15,14,0
+unseen,shared,111,22,0,59,27,3,4,89,59,0
+novel,structure,42,2,0,31,8,1,4,40,31,0
+novel,role,42,6,0,17,15,4,4,36,17,0
+novel,copy,42,18,0,3,3,18,7,24,3,0
+novel,median,42,39,0,2,0,1,4,3,2,0
+novel,shared,42,13,0,14,13,2,4,29,14,0
