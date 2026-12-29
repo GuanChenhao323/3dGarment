@@ -2187,3 +2187,5 @@ For S189 follow the [generated panel graph test](../docs/panel-gather-sharing-re
 For S190 run the [training interval, prediction and grading stages](../docs/local-gather-vote-results.md#reproduction) in order. Check `tests/test_gather_vote.py` and `tests/test_local_gather_reports.py`.
 
 For S191 reproduce the [crossed layout experiment](../docs/crossed-reader-replay.md) with the unchanged S245 and S246 outputs. For S192 follow the [fixed correspondence analysis](../docs/cross-reader-opportunity-results.md#reproduction). Run `tests/test_crossed_gains_figure.py` to check the figure against the command counts.
+
+For S193 follow the [motion check with moving controls](../docs/cross-motion-results.md#reproduction). Check aggregate support, paired overlap and the outcome partitions with `tests/test_cross_motion_reports.py`.
