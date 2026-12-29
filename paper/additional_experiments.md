@@ -1217,3 +1217,9 @@ On the [same assignments](../docs/cross-reader-opportunity-results.md), 147 of 1
 ## S193. A motion bound with mobile curve controls
 
 On the image policies of S191, 17 Height and 16 Marginal drawings had complete correct instructions and residual errors. We [bounded maximum directed error from below](../docs/cross-motion-results.md) while allowing each shared vertex and Bézier control to move independently by 10 mm in L1. Circular arcs could translate. Replaying the dual variables excluded 13 and 12 drawings respectively at 3 mm tolerance. The exclusions agreed for predicted commands alone and for the independent declarations. Each layout had two verified solutions and two unresolved cases. The recovered images coincided between layouts. The Marginal search used independent declarations, so its witnesses have diagnostic value only. This limits the scope for a new optimizer on these drawings. It leaves open how well a different generator could place the original curves.
+
+## S194. Exchanging predictions within one sewing layout
+
+In 53 repeated Height layouts we [exchanged predictions between all distinct images](../docs/layout-exchange-results.md). We averaged over donors for each of 214 targets and resampled layouts. On the original drawing, target instructions improved joint success over donor instructions by 1.60 percentage points [−0.23, 3.45]. On a donor drawing this fell to 0.02. The interaction was 1.59 [0.48, 3.00]. With instructions fixed, target geometry improved joint success by 3.65 [1.63, 5.71] and panel IoU by 19.93 [16.38, 23.26]. Only one of 42 new graphs had an eligible donor. The result is conditional on predicted layouts that recur.
+
+![Effects of replacing only geometry or only instructions on repeated layouts](layout_exchange.svg)

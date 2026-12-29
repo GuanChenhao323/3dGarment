@@ -37,3 +37,14 @@ For target i and distinct source j, each row of the private paths contains (draw
 Binary outcomes are probabilities in millionths. Divide by 10,000 for percentages or percentage points. Contour distance is in micrometers. For binary outcomes the positive and negative columns report the probability of the two discordant directions. For other quantities they give the average positive and negative parts of the difference. They are computed before averaging donors. Positive always means a larger number for the original. For failures and distances a smaller number is preferable.
 
 The paired bootstrap draws 53 whole layout groups with replacement and divides each resampled sum by its actual number of targets. All metrics, arms and interaction terms share the same draws. Repeated layouts are identified from predictions. Membership can depend on design difficulty. This comparison does not estimate the effect of changing topology on singleton layouts.
+
+## Verify the release
+
+The full grading receipt is `36b04867dc9a130f31bb9fa65dbdbee328e24fc7eb92fe363802afd6cbc21a44`. The [reciprocal audit](../experiments/structure/audit_layout_exchange.py) checks intrinsic metrics in reversed target pairs, computes exact rational target averages on the repeated layouts and compares the three regenerated tables.
+
+```bash
+taskset -c 27 "${cpu[@]}" -m experiments.structure.audit_layout_exchange "$star" 36b04867dc9a130f31bb9fa65dbdbee328e24fc7eb92fe363802afd6cbc21a44
+taskset -c 27 "${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_exchange_stats.py tests/test_layout_reciprocity.py tests/test_layout_exchange_reports.py tests/test_layout_exchange_plot.py
+```
+
+Regenerate the figure using `python -B -m experiments.structure.plot_layout_exchange`. The [results](layout-exchange-results.md) and aggregate tables require no private cases to read.

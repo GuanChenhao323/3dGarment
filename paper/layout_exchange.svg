@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560" role="img" aria-labelledby="title desc">
+<title id="title">Image information within a fixed sewing layout</title>
+<desc id="desc">Each estimate compares the original design to replacing its drawing or instructions with another prediction of identical connectivity. Dots and diamonds show differences in percentage points. Lines show bootstrap intervals.</desc>
+<rect width="1020" height="560" fill="#fff"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="32" fill="#132E41" text-anchor="start" font-size="24" font-weight="700">What does the image add once the sewing layout is fixed?</text>
+<text x="20" y="61" fill="#425D6F" text-anchor="start" font-size="16" font-weight="400">Original minus replacement, in percentage points. Positive values favor the original prediction.</text>
+<circle cx="238" cy="92" r="5" fill="#006d69"/>
+<text x="252" y="97" fill="#006d69" text-anchor="start" font-size="16" font-weight="700">Replace drawing</text>
+<path d="M 448 86 l 6 6 -6 6 -6 -6 Z" fill="#a24813"/>
+<text x="462" y="97" fill="#a24813" text-anchor="start" font-size="16" font-weight="700">Replace instructions</text>
+<text x="1000" y="97" fill="#425D6F" text-anchor="end" font-size="16" font-weight="700">Difference [95% interval]</text>
+<path d="M 237.0 114 L 237.0 477" stroke="#dae2e7" stroke-width="1"/>
+<text x="237.0" y="497" fill="#425D6F" text-anchor="middle" font-size="14" font-weight="400">-5</text>
+<path d="M 318.0 114 L 318.0 477" stroke="#7793a0" stroke-width="1.6"/>
+<text x="318.0" y="497" fill="#425D6F" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<path d="M 399.0 114 L 399.0 477" stroke="#dae2e7" stroke-width="1"/>
+<text x="399.0" y="497" fill="#425D6F" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<path d="M 480.0 114 L 480.0 477" stroke="#dae2e7" stroke-width="1"/>
+<text x="480.0" y="497" fill="#425D6F" text-anchor="middle" font-size="14" font-weight="400">10</text>
+<path d="M 561.0 114 L 561.0 477" stroke="#dae2e7" stroke-width="1"/>
+<text x="561.0" y="497" fill="#425D6F" text-anchor="middle" font-size="14" font-weight="400">15</text>
+<path d="M 642.0 114 L 642.0 477" stroke="#dae2e7" stroke-width="1"/>
+<text x="642.0" y="497" fill="#425D6F" text-anchor="middle" font-size="14" font-weight="400">20</text>
+<path d="M 723.0 114 L 723.0 477" stroke="#dae2e7" stroke-width="1"/>
+<text x="723.0" y="497" fill="#425D6F" text-anchor="middle" font-size="14" font-weight="400">25</text>
+<text x="20" y="150" fill="#132E41" text-anchor="start" font-size="16" font-weight="400">Complete assignment</text>
+<path d="M 412.64 135 L 586.14 135" stroke="#006d69" stroke-width="2"/>
+<path d="M 412.64 131 L 412.64 139" stroke="#006d69" stroke-width="1.5"/>
+<path d="M 586.14 131 L 586.14 139" stroke="#006d69" stroke-width="1.5"/>
+<circle cx="497.43" cy="135" r="5" fill="#006d69"/>
+<text x="1000" y="140" fill="#006d69" text-anchor="end" font-size="16" font-weight="400">+11.08  [+5.84, +16.55]</text>
+<path d="M 318.0 155 L 318.0 155" stroke="#a24813" stroke-width="2"/>
+<path d="M 318.0 151 L 318.0 159" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 318.0 151 L 318.0 159" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 318.0 149 l 6 6 -6 6 -6 -6 Z" fill="#a24813"/>
+<text x="1000" y="160" fill="#a24813" text-anchor="end" font-size="16" font-weight="400">0.00  [0.00, 0.00]</text>
+<text x="20" y="210" fill="#132E41" text-anchor="start" font-size="16" font-weight="400">Correct commands</text>
+<path d="M 20 175 L 1000 175" stroke="#e4ebef" stroke-width="1"/>
+<path d="M 313.57 195 L 393.58 195" stroke="#006d69" stroke-width="2"/>
+<path d="M 313.57 191 L 313.57 199" stroke="#006d69" stroke-width="1.5"/>
+<path d="M 393.58 191 L 393.58 199" stroke="#006d69" stroke-width="1.5"/>
+<circle cx="353.28" cy="195" r="5" fill="#006d69"/>
+<text x="1000" y="200" fill="#006d69" text-anchor="end" font-size="16" font-weight="400">+2.18  [-0.27, +4.67]</text>
+<path d="M 319.97 215 L 381.23 215" stroke="#a24813" stroke-width="2"/>
+<path d="M 319.97 211 L 319.97 219" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 381.23 211 L 381.23 219" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 350.8 209 l 6 6 -6 6 -6 -6 Z" fill="#a24813"/>
+<text x="1000" y="220" fill="#a24813" text-anchor="end" font-size="16" font-weight="400">+2.02  [+0.12, +3.90]</text>
+<text x="20" y="270" fill="#132E41" text-anchor="start" font-size="16" font-weight="400">Verified geometry</text>
+<path d="M 20 235 L 1000 235" stroke="#e4ebef" stroke-width="1"/>
+<path d="M 330.5 255 L 422.45 255" stroke="#006d69" stroke-width="2"/>
+<path d="M 330.5 251 L 330.5 259" stroke="#006d69" stroke-width="1.5"/>
+<path d="M 422.45 251 L 422.45 259" stroke="#006d69" stroke-width="1.5"/>
+<circle cx="377.63" cy="255" r="5" fill="#006d69"/>
+<text x="1000" y="260" fill="#006d69" text-anchor="end" font-size="16" font-weight="400">+3.68  [+0.77, +6.45]</text>
+<path d="M 323.96 275 L 377.09 275" stroke="#a24813" stroke-width="2"/>
+<path d="M 323.96 271 L 323.96 279" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 377.09 271 L 377.09 279" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 348.78 269 l 6 6 -6 6 -6 -6 Z" fill="#a24813"/>
+<text x="1000" y="280" fill="#a24813" text-anchor="end" font-size="16" font-weight="400">+1.90  [+0.37, +3.65]</text>
+<text x="20" y="330" fill="#132E41" text-anchor="start" font-size="16" font-weight="700">Joint success</text>
+<path d="M 20 295 L 1000 295" stroke="#e4ebef" stroke-width="1"/>
+<path d="M 344.4 315 L 410.46 315" stroke="#006d69" stroke-width="2"/>
+<path d="M 344.4 311 L 344.4 319" stroke="#006d69" stroke-width="1.5"/>
+<path d="M 410.46 311 L 410.46 319" stroke="#006d69" stroke-width="1.5"/>
+<circle cx="377.12" cy="315" r="5" fill="#006d69"/>
+<text x="1000" y="320" fill="#006d69" text-anchor="end" font-size="16" font-weight="700">+3.65  [+1.63, +5.71]</text>
+<path d="M 314.25 335 L 373.92 335" stroke="#a24813" stroke-width="2"/>
+<path d="M 314.25 331 L 314.25 339" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 373.92 331 L 373.92 339" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 343.99 329 l 6 6 -6 6 -6 -6 Z" fill="#a24813"/>
+<text x="1000" y="340" fill="#a24813" text-anchor="end" font-size="16" font-weight="700">+1.60  [-0.23, +3.45]</text>
+<text x="20" y="390" fill="#132E41" text-anchor="start" font-size="16" font-weight="400">Mean panel IoU</text>
+<path d="M 20 355 L 1000 355" stroke="#e4ebef" stroke-width="1"/>
+<path d="M 583.41 375 L 694.79 375" stroke="#006d69" stroke-width="2"/>
+<path d="M 583.41 371 L 583.41 379" stroke="#006d69" stroke-width="1.5"/>
+<path d="M 694.79 371 L 694.79 379" stroke="#006d69" stroke-width="1.5"/>
+<circle cx="640.88" cy="375" r="5" fill="#006d69"/>
+<text x="1000" y="380" fill="#006d69" text-anchor="end" font-size="16" font-weight="400">+19.93  [+16.38, +23.26]</text>
+<path d="M 320.14 395 L 324.78 395" stroke="#a24813" stroke-width="2"/>
+<path d="M 320.14 391 L 320.14 399" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 324.78 391 L 324.78 399" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 322.31 389 l 6 6 -6 6 -6 -6 Z" fill="#a24813"/>
+<text x="1000" y="400" fill="#a24813" text-anchor="end" font-size="16" font-weight="400">+0.27  [+0.13, +0.42]</text>
+<text x="20" y="450" fill="#132E41" text-anchor="start" font-size="16" font-weight="400">Stitch F1</text>
+<path d="M 20 415 L 1000 415" stroke="#e4ebef" stroke-width="1"/>
+<path d="M 413.81 435 L 521.37 435" stroke="#006d69" stroke-width="2"/>
+<path d="M 413.81 431 L 413.81 439" stroke="#006d69" stroke-width="1.5"/>
+<path d="M 521.37 431 L 521.37 439" stroke="#006d69" stroke-width="1.5"/>
+<circle cx="464.48" cy="435" r="5" fill="#006d69"/>
+<text x="1000" y="440" fill="#006d69" text-anchor="end" font-size="16" font-weight="400">+9.04  [+5.91, +12.55]</text>
+<path d="M 313.18 455 L 333.4 455" stroke="#a24813" stroke-width="2"/>
+<path d="M 313.18 451 L 313.18 459" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 333.4 451 L 333.4 459" stroke="#a24813" stroke-width="1.5"/>
+<path d="M 322.96 449 l 6 6 -6 6 -6 -6 Z" fill="#a24813"/>
+<text x="1000" y="460" fill="#a24813" text-anchor="end" font-size="16" font-weight="400">+0.31  [-0.30, +0.95]</text>
+<text x="20" y="528" fill="#425D6F" text-anchor="start" font-size="15" font-weight="400">214 targets in 53 repeated layouts. Each target has equal weight after averaging all other members.</text>
+<text x="20" y="549" fill="#425D6F" text-anchor="start" font-size="15" font-weight="400">Intervals use 10,000 resamples of whole layouts. IoU and F1 are expressed on a 0–100 scale.</text>
+</g></svg>

@@ -2189,3 +2189,5 @@ For S190 run the [training interval, prediction and grading stages](../docs/loca
 For S191 reproduce the [crossed layout experiment](../docs/crossed-reader-replay.md) with the unchanged S245 and S246 outputs. For S192 follow the [fixed correspondence analysis](../docs/cross-reader-opportunity-results.md#reproduction). Run `tests/test_crossed_gains_figure.py` to check the figure against the command counts.
 
 For S193 follow the [motion check with moving controls](../docs/cross-motion-results.md#reproduction). Check aggregate support, paired overlap and the outcome partitions with `tests/test_cross_motion_reports.py`.
+
+For S194 follow the [within-layout exchange](../docs/layout-exchange-replay.md), including the reciprocal checks on all 1,034 ordered pairs and the aggregate figure test.
