@@ -157,20 +157,14 @@ def summary(seq, arm, model, base, kind):
     }
 
 
-def tables(rows):
-    seq = [r for r in rows if r["novel"]]
-    if len(rows) != 500 or len(seq) != 42:
-        raise ValueError("Count")
-    changes = sorted([x for r in seq for x in r["changes"]], key=compact)
-    if len(changes) != 16:
-        raise ValueError("Changed paired effects")
+def cut_totals(seq):
     totals = []
     for arm in check.stats.ARMS:
         kinds = sorted(
             {
                 z[1]
                 for r in seq
-                for lst in list(r[arm].values()) + r["target"]
+                for lst in list(r[arm].values()) + [r["target"]]
                 for z in lst
             }
         )
@@ -178,6 +172,17 @@ def tables(rows):
             for b in ("coupled", "target") if arm == "supplied" else ("coupled",):
                 for k in ("all", *kinds):
                     totals.append(summary(seq, arm, model, b, k))
+    return totals
+
+
+def tables(rows):
+    seq = [r for r in rows if r["novel"]]
+    if len(rows) != 500 or len(seq) != 42:
+        raise ValueError("Count")
+    changes = sorted([x for r in seq for x in r["changes"]], key=compact)
+    if len(changes) != 16:
+        raise ValueError("Changed paired effects")
+    totals = cut_totals(seq)
     pooled = []
     for event in ("gain", "loss"):
         for panels in (0, 1):
