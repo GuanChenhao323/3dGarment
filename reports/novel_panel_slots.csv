@@ -1,0 +1,9 @@
+group,mode,n,valid,seams,cut,joint,hits,complete,extra_um,shifted,gains,tied_gains,losses,over_2mm
+novel,shape,42,42,2194,25,3,1652,5,0,260,0,0,0,0
+novel,size,42,42,2194,25,3,1777,10,77910,178,5,0,0,1
+novel,degree,42,42,2194,25,3,1806,10,154196,169,5,0,0,1
+novel,slot,42,42,2194,25,3,2169,33,249244,0,28,1,0,8
+miss,shape,14,14,775,0,0,610,0,0,67,0,0,0,0
+miss,size,14,14,775,0,0,633,3,8685,57,3,0,0,1
+miss,degree,14,14,775,0,0,643,3,37751,52,3,0,0,1
+miss,slot,14,14,775,0,0,775,14,68402,0,14,0,0,4
