@@ -1,0 +1,13 @@
+group,n,method,groups,feasible,pass
+all,26,response,43,33,16
+all,26,bundle,130,130,26
+all,26,call,61,51,16
+all,26,single,26,13,13
+multiple,20,response,37,28,11
+multiple,20,bundle,122,122,20
+multiple,20,call,55,46,11
+multiple,20,single,20,8,8
+linked,22,response,39,29,12
+linked,22,bundle,126,126,22
+linked,22,call,57,47,12
+linked,22,single,22,9,9
