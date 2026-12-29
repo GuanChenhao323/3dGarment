@@ -1269,3 +1269,7 @@ We [allowed rigid arc motion and then changes in sweep](../docs/arc-cut-results.
 ## S204. Do different segment counts account for missing graphs?
 
 Among the 42 unfamiliar graphs, 18 proposals had a different panel count and 16 more had the right number of panels but a different number of stitches. We [merged neighboring stitches](../docs/seam-subdivision-results.md) only when they continued through a common partner vertex with consistent direction on two distinct panels. Just two of the 16 agreed on cyclic runs and free intervals after this relaxation. The other 14 differed even in which panels touched, including self joins. This rules out subdivision alone on these 14 without assigning manufacturing equivalence to the remaining two.
+
+## S205. How far are the 14 incorrect contact graphs from the reference?
+
+We [enumerated single contact changes](../docs/single-contact-results.md) under arbitrary panel relabeling. Keeping self joins fixed, only two of the 14 could be recovered, both by adding a missing contact between distinct panels. Ignoring self joins entirely accounted for two other cases. Even under that relaxation ten required more than one inter-panel change. Together with the 18 incorrect panel counts, these ten account for 28 of 42 designs beyond the reach of a single cross-panel edit on a fixed set of panels. This diagnostic uses reference graphs and gives no new generation successes.
