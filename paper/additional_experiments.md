@@ -1187,3 +1187,11 @@ We selected Global for [a follow-up after seeing S184](../docs/branch-amount-res
 ## S186. Transferring and selecting numerical predictions
 
 A [frozen image regression](../docs/branch-axis-results.md) applied to Global's directed choices yielded 114 complete signed programs against 118 with training medians. Within the 32 newly directed cases, every individual numerical reader passed two. Even with the reference selecting the best complete vector [for each panel pair](../docs/reader-cover-results.md), only two could pass. Of the remaining thirty, twenty needed changes on at least three panel pairs and 26 required a gather correction at every minimum-error assignment. This limit applies to the current menu of predictions.
+
+## S187. Local dependence of failed gather amounts
+
+We [replayed 26 native designs](../docs/gather-response-results.md) from S186 and perturbed 22 control values per design at two step sizes. Of 572 pairs of interventions, 571 preserved the tracked declarations and layout with stable responses. All 177 failed gathers responded to a tested control, including 65 with no recorded parameter path. In the 20 designs with three or more failing gather bundles the local ranks summed to 40 for 122 bundles. Every design in this subset had lower rank than its bundle count at both steps.
+
+## S188. Sharing an amount through local edits
+
+[Grouping by response signs](../docs/gather-sharing-results.md) produced 37 groups across the same 20 designs. Eleven admitted one continuous ratio per group within 3 mm that remained compatible under shared multiplicative changes across all tested edits. Eight admitted one value per garment at baseline. All nine failures of the response grouping already occurred before any edit. Native response signs are privileged evidence. These checks concern only selected failed declarations and do not establish recovery from pixels.
