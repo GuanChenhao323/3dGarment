@@ -1,0 +1,13 @@
+group,arm,n,structure,role,copy,median,shared
+all,greedy,500,289,233,118,120,230
+all,prefix,500,204,165,95,95,164
+all,top,500,173,147,90,82,145
+all,shift,500,4,4,2,3,4
+unseen,greedy,111,19,10,4,5,10
+unseen,prefix,111,5,4,1,1,4
+unseen,top,111,2,1,1,1,1
+unseen,shift,111,0,0,0,0,0
+novel,greedy,42,6,4,1,1,4
+novel,prefix,42,2,2,0,0,2
+novel,top,42,0,0,0,0,0
+novel,shift,42,0,0,0,0,0
