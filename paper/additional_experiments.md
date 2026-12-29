@@ -1227,3 +1227,9 @@ In 53 repeated Height layouts we [exchanged predictions between all distinct ima
 ## S195. Sharing a length target while learning corner vectors
 
 The [corner-conditioned generator](../docs/corner-requests-results.md) used the image planner of S191. Each vertex received both incident requests and the signed length changes needed on the sides touching it. All variants used the same frozen plan and 10 mm final projection. Their raw drawings could differ. Relative to Free, the mean over designs of the maximum vertex displacement before projection was 57.73 mm for Coupled. The fully trained head gained 19 joint successes and lost one against Free (+3.60 percentage points, 95% interval +1.78 to +5.61). The interval included zero against both the frozen allocation and training lookup. Every completely matched and correct Coupled image program passed jointly. That condition held on just 96 of 500 inputs and none of the 42 new graphs. Stitch F1 fell by .00735 relative to Free.
+
+## S196. Checking the cut before choosing coordinates
+
+After observing the cutting failures in S195 we [selected Free coordinates whenever the proposed drawing failed T1](../docs/cut-before-solving-results.md). The selected coordinates retained the same commands. On Coupled image we used Free 87 times. Cut failures fell from 86 to 60 with six fewer T2 passes. No joint or verified outcome changed. Against the original Free generator the joint gain was 18 and stitch F1 fell by .00123. Applying the same selection to lookup yielded 92 joint successes and 58 cut failures against 96 and 60 for the image policy. The difference in joint success remained uncertain. Only one of the 97 completely correct image programs failed joint verification.
+
+![Matched T2 results and exploratory cut intervention](corner_outcomes.svg)

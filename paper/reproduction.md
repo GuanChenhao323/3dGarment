@@ -2193,3 +2193,5 @@ For S193 follow the [motion check with moving controls](../docs/cross-motion-res
 For S194 follow the [within-layout exchange](../docs/layout-exchange-replay.md), including the reciprocal checks on all 1,034 ordered pairs and the aggregate figure test.
 
 For S195 follow the [corner generation and evaluation procedure](../docs/corner-requests-replay.md). Compare the program at vector prediction, after allocation, after closure, in the serialized drawing and after solving. Use the same archived assignment to audit final outcomes.
+
+For S196 use the [sealed initial cut selections](../docs/cut-before-solving-results.md#reproduction) and verify that the fallback never changes an instruction or pairing. The intervention was motivated by S195 results.

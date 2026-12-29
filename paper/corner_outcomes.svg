@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 520" width="1050" height="520" role="img" aria-labelledby="t desc">
+<title id="t">How matching and cutting affect the choice of generator</title>
+<desc id="desc">T2 counts include incomplete assignments. Checking cuts before the final solve preserves joint counts on these images.</desc>
+<rect width="1050" height="520" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="31" fill="#112f46" font-size="24" font-weight="700" text-anchor="start">Why T2 and joint success rank the generators differently</text>
+<text x="20" y="60" fill="#4a6274" font-size="16" font-weight="400" text-anchor="start">Same predicted layout per image, 500 images. Lookup and Equality change the commands in Coupled.</text>
+<rect x="20" y="79" width="1010" height="1" fill="#cad5dd"/>
+<text x="20" y="113" fill="#112f46" font-size="19" font-weight="700" text-anchor="start">A   T2 passes by initial assignment</text>
+<text x="630" y="113" fill="#112f46" font-size="19" font-weight="700" text-anchor="start">B   Checking cuts before solving</text>
+<rect x="609" y="97" width="1" height="343" fill="#cad5dd"/>
+<rect x="20" y="136" width="13" height="13" fill="#006e68"/>
+<text x="42" y="148" fill="#4a6274" font-size="16" font-weight="400" text-anchor="start">Complete</text>
+<rect x="141" y="136" width="13" height="13" fill="#dca044"/>
+<text x="162" y="148" fill="#4a6274" font-size="16" font-weight="400" text-anchor="start">Partial</text>
+<text x="630" y="148" fill="#4a6274" font-size="16" font-weight="400" text-anchor="start">Original → with fallback</text>
+<text x="583" y="181" fill="#4a6274" font-size="15" font-weight="700" text-anchor="middle">T2</text>
+<text x="661" y="181" fill="#4a6274" font-size="15" font-weight="700" text-anchor="middle">Joint</text>
+<text x="792" y="181" fill="#4a6274" font-size="15" font-weight="700" text-anchor="middle">Cut failures</text>
+<text x="942" y="181" fill="#4a6274" font-size="15" font-weight="700" text-anchor="middle">Stitch F1</text>
+<text x="20" y="217" fill="#112f46" font-size="16" font-weight="400" text-anchor="start">Free</text>
+<rect x="122" y="199" width="161.98000000000002" height="26" fill="#006e68"/>
+<text x="203.0" y="217" fill="white" font-size="15" font-weight="700" text-anchor="middle">89</text>
+<rect x="283.98" y="199" width="40.04" height="26" fill="#dca044"/>
+<text x="304.0" y="217" fill="#112f46" font-size="15" font-weight="700" text-anchor="middle">22</text>
+<text x="583" y="217" fill="#112f46" font-size="16" font-weight="700" text-anchor="middle">111</text>
+<text x="661" y="217" fill="#006e68" font-size="17" font-weight="700" text-anchor="middle">78</text>
+<text x="792" y="217" fill="#a93c24" font-size="16" font-weight="400" text-anchor="middle">73</text>
+<text x="942" y="217" fill="#112f46" font-size="16" font-weight="400" text-anchor="middle">0.769</text>
+<text x="20" y="259" fill="#112f46" font-size="16" font-weight="400" text-anchor="start">Signal</text>
+<rect x="122" y="241" width="178.36" height="26" fill="#006e68"/>
+<text x="211.2" y="259" fill="white" font-size="15" font-weight="700" text-anchor="middle">98</text>
+<rect x="300.36" y="241" width="56.42" height="26" fill="#dca044"/>
+<text x="328.6" y="259" fill="#112f46" font-size="15" font-weight="700" text-anchor="middle">31</text>
+<text x="583" y="259" fill="#112f46" font-size="16" font-weight="700" text-anchor="middle">129</text>
+<text x="661" y="259" fill="#006e68" font-size="17" font-weight="700" text-anchor="middle">84</text>
+<text x="792" y="259" fill="#a93c24" font-size="16" font-weight="400" text-anchor="middle">84 → 61</text>
+<text x="942" y="259" fill="#112f46" font-size="16" font-weight="400" text-anchor="middle">0.764 → 0.767</text>
+<text x="20" y="301" fill="#112f46" font-size="16" font-weight="400" text-anchor="start">Late</text>
+<rect x="122" y="283" width="214.76000000000002" height="26" fill="#006e68"/>
+<text x="229.4" y="301" fill="white" font-size="15" font-weight="700" text-anchor="middle">118</text>
+<rect x="336.76" y="283" width="87.36" height="26" fill="#dca044"/>
+<text x="380.4" y="301" fill="#112f46" font-size="15" font-weight="700" text-anchor="middle">48</text>
+<text x="583" y="301" fill="#112f46" font-size="16" font-weight="700" text-anchor="middle">166</text>
+<text x="661" y="301" fill="#006e68" font-size="17" font-weight="700" text-anchor="middle">95</text>
+<text x="792" y="301" fill="#a93c24" font-size="16" font-weight="400" text-anchor="middle">88 → 69</text>
+<text x="942" y="301" fill="#112f46" font-size="16" font-weight="400" text-anchor="middle">0.770 → 0.771</text>
+<rect x="12" y="317" width="1026" height="36" fill="#edf6f4"/>
+<text x="20" y="343" fill="#112f46" font-size="16" font-weight="700" text-anchor="start">Coupled</text>
+<rect x="122" y="325" width="212.94" height="26" fill="#006e68"/>
+<text x="228.5" y="343" fill="white" font-size="15" font-weight="700" text-anchor="middle">117</text>
+<rect x="334.94" y="325" width="85.54" height="26" fill="#dca044"/>
+<text x="377.7" y="343" fill="#112f46" font-size="15" font-weight="700" text-anchor="middle">47</text>
+<text x="583" y="343" fill="#112f46" font-size="16" font-weight="700" text-anchor="middle">164</text>
+<text x="661" y="343" fill="#006e68" font-size="17" font-weight="700" text-anchor="middle">96</text>
+<text x="792" y="343" fill="#a93c24" font-size="16" font-weight="400" text-anchor="middle">86 → 60</text>
+<text x="942" y="343" fill="#112f46" font-size="16" font-weight="400" text-anchor="middle">0.762 → 0.768</text>
+<text x="20" y="385" fill="#112f46" font-size="16" font-weight="400" text-anchor="start">Lookup</text>
+<rect x="122" y="367" width="200.20000000000002" height="26" fill="#006e68"/>
+<text x="222.1" y="385" fill="white" font-size="15" font-weight="700" text-anchor="middle">110</text>
+<rect x="322.20000000000005" y="367" width="72.8" height="26" fill="#dca044"/>
+<text x="358.6" y="385" fill="#112f46" font-size="15" font-weight="700" text-anchor="middle">40</text>
+<text x="583" y="385" fill="#112f46" font-size="16" font-weight="700" text-anchor="middle">150</text>
+<text x="661" y="385" fill="#006e68" font-size="17" font-weight="700" text-anchor="middle">92</text>
+<text x="792" y="385" fill="#a93c24" font-size="16" font-weight="400" text-anchor="middle">73 → 58</text>
+<text x="942" y="385" fill="#112f46" font-size="16" font-weight="400" text-anchor="middle">0.752 → 0.753</text>
+<text x="20" y="427" fill="#112f46" font-size="16" font-weight="400" text-anchor="start">Equality</text>
+<rect x="122" y="409" width="185.64000000000001" height="26" fill="#006e68"/>
+<text x="214.8" y="427" fill="white" font-size="15" font-weight="700" text-anchor="middle">102</text>
+<rect x="307.64" y="409" width="234.78" height="26" fill="#dca044"/>
+<text x="425.0" y="427" fill="#112f46" font-size="15" font-weight="700" text-anchor="middle">129</text>
+<text x="583" y="427" fill="#112f46" font-size="16" font-weight="700" text-anchor="middle">231</text>
+<text x="661" y="427" fill="#006e68" font-size="17" font-weight="700" text-anchor="middle">41</text>
+<text x="792" y="427" fill="#a93c24" font-size="16" font-weight="400" text-anchor="middle">90 → 64</text>
+<text x="942" y="427" fill="#112f46" font-size="16" font-weight="400" text-anchor="middle">0.750 → 0.756</text>
+<rect x="20" y="455" width="1010" height="1" fill="#cad5dd"/>
+<text x="20" y="481" fill="#4a6274" font-size="15" font-weight="400" text-anchor="start">Joint counts require complete matching, correct commands, successful execution and independent verification.</text>
+<text x="20" y="504" fill="#4a6274" font-size="15" font-weight="400" text-anchor="start">Fallback uses Free coordinates with the same commands when the raw candidate fails cutting. Joint outcomes were unchanged.</text>
+</g></svg>
