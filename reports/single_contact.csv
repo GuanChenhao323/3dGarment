@@ -1,0 +1,7 @@
+group,mode,n,roster,correct,equal,missing,extra,pivot,replace,multiple,one,joint
+all,full,500,89,345,0,8,3,2,0,53,13,96
+all,plain,500,89,345,8,9,3,2,0,44,14,96
+unseen,full,111,41,41,0,5,2,1,0,21,8,5
+unseen,plain,111,41,41,3,5,2,1,0,18,8,5
+novel,full,42,18,10,0,2,0,0,0,12,2,0
+novel,plain,42,18,10,2,2,0,0,0,10,2,0
