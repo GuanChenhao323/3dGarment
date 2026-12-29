@@ -2213,3 +2213,5 @@ For S204 [compare through-runs](../docs/seam-subdivision-results.md#replay) with
 For S205 [enumerate contact edits](../docs/single-contact-results.md#replay) on those same image proposals. Keep isolated nodes in the comparison after removing loops.
 
 For S206 follow [the incident tuple training and structural replay](../docs/incident-replay.md). The Repeat control weights a cross-panel decision once for each of its two panels in the auxiliary loss.
+
+For S207 use the [autonomous geometry replay](../docs/incident-replay.md#s287-autonomous-drawings). All command alternatives for a given plan start at identical coordinates.
