@@ -31,3 +31,16 @@ def test_local_rank():
     assert v.neighbors(x, x[9], 0).tolist() == list(range(8, 40))
     assert v.neighbors(x, x[9], 3).tolist() == list(range(32))
     assert v.neighbors(x[:3], x[9], None).tolist() == [0, 1, 2]
+
+
+def test_original_stitch_order_is_independent_of_flip():
+    for code in (5, 6):
+        for flag in range(4):
+            sorted_pair = ("front", "waist")
+            raw = sorted_pair[::-1] if flag >= 2 else sorted_pair
+            d = v.donor(code, flag)
+            assert raw[code - 5] == sorted_pair[d]
+            assert raw[6 - code] == sorted_pair[1 - d]
+    assert v.donor(5, 0) == v.donor(6, 3)
+    with pytest.raises(ValueError):
+        v.donor(3, 0)

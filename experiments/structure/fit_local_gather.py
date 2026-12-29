@@ -19,7 +19,7 @@ from experiments.structure import gather_vote as vote
 from experiments.structure import predict_branch_supervision as pred
 
 reg = pred.train.reg
-STUDY = "local_gather_fit"
+STUDY = "ordered_gather_fit"
 SPEC = Path("docs/local-gather-vote.md")
 
 
@@ -83,13 +83,17 @@ def collect(data, paired, cfg, n, m, bands):
     }
     logs = defaultdict(list)
     groups = {}
-    total = 0
+    total = checked = reversed_count = 0
     seq = itertools.islice(records(paired / "geometry.train.jsonl"), n)
     for i, ((a, b), item) in enumerate(
         zip(itertools.pairwise(offsets), seq, strict=True)
     ):
         obj = json.loads(target_of(item))
         masks = encode(obj)
+        original = {
+            (min(tuple(u), tuple(v)), max(tuple(u), tuple(v))): (tuple(u), tuple(v))
+            for u, v, _ in obj["stitches"]
+        }
         panels = {p["name"]: p for p in obj["panels"]}
         choices = [masks.get(k, ()) for k in keys]
         for k, t, values in label_row(keys, choices, tokens[a:b], labels[a:b]):
@@ -98,11 +102,26 @@ def collect(data, paired, cfg, n, m, bands):
             j, _, _ = lookup[h, t]
             logs[h, t].append(values)
             total += len(t)
-            for typ in (5, 6):
-                slot = [s for s, c in enumerate(t) if c == typ]
+            ordered = [[], []]
+            for pos, code in enumerate(t):
+                if code not in (5, 6):
+                    continue
+                x, z, flag = masks[k][pos]
+                addresses = ((k[0], x), (k[1], z))
+                role = vote.donor(code, flag)
+                raw = original[addresses]
+                if (
+                    raw[code - 5] != addresses[role]
+                    or raw[6 - code] != addresses[1 - role]
+                ):
+                    raise ValueError("Original donor or receiver changed")
+                checked += 1
+                reversed_count += int(bool(flag // 2))
+                ordered[role].append(pos)
+            for typ, slot in enumerate(ordered):
                 if not slot:
                     continue
-                side = 6 - typ
+                side = 1 - typ
                 ratios = [math.exp(values[s]) for s in slot]
                 lengths = [
                     curve(panels[k[side]], masks[k][s][side]).length() for s in slot
@@ -123,7 +142,7 @@ def collect(data, paired, cfg, n, m, bands):
             raise ValueError("Training median mismatch")
     for block in groups.values():
         block["center"] = float(np.median(block.pop("logs")))
-    return groups, total
+    return groups, total, checked, reversed_count
 
 
 def check(folder, part):
@@ -161,7 +180,9 @@ def run(features, data, serial, plain, paired, root, tower, cells, first):
     n = 128 if first else 10000
     if routed["n"] != n or routed["source"] != tag["train"]:
         raise ValueError("Wrong map")
-    groups, total = collect(data, paired, cfg, n, m, routed["bands"])
+    groups, total, checked, reversed_count = collect(
+        data, paired, cfg, n, m, routed["bands"]
+    )
     x, s = reg.visual(features, tower, cells, "train", n)
     if (
         any(not np.array_equal(s[k], v) for k, v in state(baseline, m).items())
@@ -185,6 +206,8 @@ def run(features, data, serial, plain, paired, root, tower, cells, first):
         "source": digest(folder / "protocol.json"),
         "n": n,
         "stitches": total,
+        "verified": checked,
+        "reversed": reversed_count,
         "groups": len(groups),
         "votes": sum(len(z["ids"]) for z in groups.values()),
         "empty": sum(a > b for z in groups.values() for a, b in z["intervals"]),

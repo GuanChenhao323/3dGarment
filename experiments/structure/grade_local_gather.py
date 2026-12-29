@@ -10,7 +10,7 @@ from predict_stitch_program import digest, read
 from experiments.structure import grade_branch_axis as base
 from experiments.structure import predict_local_gather as blind
 
-STUDY = "local_gather_grade"
+STUDY = "ordered_gather_grade"
 pred = blind.pred
 prev = base.prev
 grade = base.grade

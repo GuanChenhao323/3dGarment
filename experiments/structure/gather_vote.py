@@ -52,3 +52,10 @@ def neighbors(train, query, band):
     if not np.isfinite(dist).all():
         raise ValueError("Nonfinite distance")
     return np.argsort(dist, kind="stable")[:32]
+
+
+def donor(code, flag):
+    """Map the declared stitch side to the sorted panel pair."""
+    if code not in (5, 6) or flag not in range(4):
+        raise ValueError("Expected a variable gather")
+    return (code - 5) ^ (flag // 2)

@@ -11,7 +11,7 @@ from experiments.structure import fit_local_gather as fit
 from experiments.structure import predict_branch_axis as base
 
 pred = fit.pred
-STUDY = "local_gather_draw"
+STUDY = "ordered_gather_draw"
 ARCHIVES = {
     pred.STUDY: base.ARCHIVES[pred.STUDY],
     base.STUDY: "2e71e75218a32177fffc1c61a62e8e64bd03423ff7e7b4fdb04c7dea030a44cf",
@@ -58,7 +58,8 @@ def generate(i, items, sig, m, groups, train, x):
             raise ValueError("Changed median")
         variable.append(int(c in (5, 6)))
         if variable[-1]:
-            key = f"{h}_{j}_{c}"
+            role = fit.vote.donor(c, m["flat_vocab"][h][t][2])
+            key = f"{h}_{j}_{role}"
             if key not in votes:
                 votes[key] = predict(groups[key], train, x, i)
         for k in ARMS:
@@ -87,6 +88,7 @@ def run(features, data, serial, plain, paired, root, tower, cells, full, publish
     if digest(d / "done.json") != pred.dec.FIT:
         raise ValueError("Vocabulary drift")
     m = read(d / "done.json")
+    m["flat_vocab"] = [q for block in m["vocab"] for q in block]
     test, _ = fit.reg.visual(features, tower, cells, "val", 500, fit.state(d, m))
     x = test[:, -fit.reg.D :].numpy()
     train = np.load(f / "all/grid.npy", allow_pickle=False)
