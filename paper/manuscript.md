@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 27 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 29 December 2026 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -333,6 +333,8 @@ The [additional experiments](additional_experiments.md) examine the numerical co
 **What does supervision add beyond a training lookup?** A [matched study of image-conditioned layouts](../docs/height-supervision-drawings.md) assigned a local image window to each panel and panel pair using typical training placements. Learning the correct operations yielded 78 joint passes in 500 images, compared with 68 when training labels were shuffled within structural choices. An equally sized planner trained on structural choices alone, then given a training lookup, achieved 77. The paired difference against this last control was 0.2 percentage points (95% interval −1.22 to +1.58). It verified 86 designs compared with 83 for the jointly trained planner.
 
 In that study neither raw layout model produced a T2 pass. On the supervised planner's drawings, projecting training lookup instructions accounted for 105 of the 111 net T2 gains over raw geometry. Switching to predicted instructions gained ten designs and lost four. A comparison with raw geometry alone would attribute most of this gain to the wrong part of the pipeline.
+
+**Can better directed instructions still fail numerically?** In a [development comparison](additional_experiments.md#s184-conditional-supervision-of-directed-roles), adding an operation loss to the whole-image branch raised complete directed plans from 201 to 221 on 500 images. This comparison allows panel renaming while preserving cyclic order and flips. Adding the 3 mm numerical check gave 119 and 118 passes, respectively. We examined the whole-image branch after seeing the direction scores. Of 32 newly directed plans, the reference could supply compatible amounts within the learned ranges for 31. Even [choosing the best available numerical prediction per panel pair](../docs/reader-cover-results.md) recovered only two. These checks precede coordinate projection.
 
 **Which part of a program matters?** In a [separate planner](additional_experiments.md#operation-choice-and-amount-recovery), choosing the operation during layout or reading it afterwards both yielded 68 joint successes in 500. Executing the late instructions raised the count from 49 with attachment alone to 68. Stitch F1 fell by .00264 from the original drawing, exceeding our .002 margin.
 

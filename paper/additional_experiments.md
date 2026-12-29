@@ -1175,3 +1175,15 @@ We [traced the decisions from S181](../docs/call-type-results.md) to the origina
 ## S183. Image evidence conditional on a supplied layout
 
 In the [branch replacement study](../docs/branch-role-results.md), we held the 64 image-selected training sources and the reference layout fixed. On the same 28 designs the original model selected 546 correct types among 610 sleeve, BodiceHalf and cuff seams. Replacing just the local input with that from another design reduced the count to 527. The difference came entirely from sleeve and BodiceHalf calls, with a gain of 21 there and a loss of two at cuffs. Complete type recovery stayed at three. Replacing just the global input reduced the number of correct directions across all seams from 1,301 to 1,261 but increased the number of completely correct directed plans from three to six. These are conditional controls on an exploratory development subset.
+
+## S184. Conditional supervision of directed roles
+
+We [added a conditional operation loss](../docs/branch-supervision-results.md) to one branch of the Height model while retaining the original labels and joint loss. We summed the probability mass of refinements with the same types and donor sides given the correct connection. At prediction time the model had to choose its own connections. The local auxiliary term gave 208 complete directed plans versus 201 for the original loss. It lost 56 correctly directed requests at named addresses. The global auxiliary term gave 221 directed plans and a net gain of 78 named directions. Requiring amounts as well reduced the counts to 120 for Local, 119 for Height and 118 for Global. No new graph passed the complete program check.
+
+## S185. Availability of amounts for the additional plans
+
+We selected Global for [a follow-up after seeing S184](../docs/branch-amount-results.md). It gained 32 complete directed programs and lost twelve against Height. A reference could choose a shared amount within each bundle's training range for 31 of the 32 new directed programs. Two passed at the training medians. Across 500 development images Global permitted 218 signed programs at these reference-selected scales. This is a feasibility calculation conditional on a predicted layout, refinement and donor. It does not recover scales from the image.
+
+## S186. Transferring and selecting numerical predictions
+
+A [frozen image regression](../docs/branch-axis-results.md) applied to Global's directed choices yielded 114 complete signed programs against 118 with training medians. Within the 32 newly directed cases, every individual numerical reader passed two. Even with the reference selecting the best complete vector [for each panel pair](../docs/reader-cover-results.md), only two could pass. Of the remaining thirty, twenty needed changes on at least three panel pairs and 26 required a gather correction at every minimum-error assignment. This limit applies to the current menu of predictions.
