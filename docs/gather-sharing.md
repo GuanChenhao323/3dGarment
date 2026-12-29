@@ -1,0 +1,15 @@
+# S265. Can locally coordinated gathers use the same amount?
+
+A single design control may change multiple seam ratios by different amounts. Even identical local responses do not guarantee a common absolute ratio. Use only the archived [native perturbations](gather-response.md). The first pilot design had 19 failed gathers on 15 panel pairs and response rank five. This follow-up is motivated by that observation and does not change the S264 criterion.
+
+## Test
+
+Freeze the same failed gathers and witness per design. A seam contributes a signed response to an edited leaf only if both perturbations produced derivatives above 3 mm in absolute magnitude with matching sign and the column passed the two-step stability test. Assign a group by the full signed vector over controls. A seam without a response keeps its own variable. This grouping sees the true program and its derivatives. It does not look at the encoded amount to assign a group.
+
+For reference multiplier r and receiver length L, the exact 3 mm acceptance interval is [r(1−3/L), r(1+3/L)] clipped to [1.1,3]. Compute intersections with exact rational arithmetic on serialized decimals, then verify each feasible witness numerically. Compare groups by signed responses with groups by actual sewing call, by generated bundle, by one variable for the garment, and by a within-design random partition preserving the response group sizes. Use 200 permutations seeded with 265000 plus frozen rank. Also give the exact minimum number of ratios without any grouping restriction from interval stabbing. Count an empty individual interval as out of range and do not report a finite minimum for that design. Every address in this study failed numerically before intervention. Passing on this subset leaves open collateral effects on other addresses, ease errors and geometric feasibility.
+
+## Counterfactual check
+
+Do members of a response group remain compatible under each stable edit, including edits that leave some members unchanged? At every valid step reconstruct each edited ratio from the private unrounded starting declaration and the measured signed response. Keep the original receiver as a common ruler. Compare compatibility of a freshly chosen common value at the edited state with compatibility at baseline. Also test a stronger condition. One scalar per group receives a shared additive change in log ratio from a representative member with the largest original receiver, ties by witness order. Its baseline value must work for every tested step after those changes. Report misses and designs with controls affecting several bundles separately. This measures the tested finite neighborhood only.
+
+Advance shared-value prediction only if S264 passed and, on at least half of the cases with three or more failing gather bundles, all gathers respond, the shared edit test passes and fewer variables are needed than one per bundle. If this fails, check for distinct offsets within a shared response group and unresponsive addresses. This is a representation diagnosis, never an inference score.
