@@ -1,0 +1,7 @@
+# S275. Which panel substitutions explain missing matches on supplied layouts?
+
+Use the same 42 S274 graphs with Coupled and true commands. Examine the **initial** geometry because the original scorer freezes its instruction transfer there. Retain separate counts on the subset passing declared lengths and cutting after solving but missing joint verification. This subset uses the outcome and is descriptive. Keep S274 results unchanged.
+
+Replay the original centroid-aligned panel and edge assignment. Recompute only the panel step under three restrictions in order. First require equal edge counts, then also equal numbers of stitched sides per panel, then supply the exact panel slots. In every case keep geometric edge matching within a panel. Confirm the two sources have identical signed seam addresses under the slot map. Charge the increase in summed panel Chamfer over the original minimum per design and count exact cost ties (within 0.000001 mm). Record complete unordered stitch correspondence, gained and lost cases, remaining errors on pinned panels, and the original joint and cut outcomes. No test uses a modified match to credit a joint pass.
+
+If pinning the panels recovers most incomplete assignments, examine which shape distinctions the drawing model loses between panels. If it leaves most incomplete, inspect within-panel geometry. If most assignments are already complete, follow the failure counts in S274. An assignment that takes the correct panels as input is diagnostic only.
