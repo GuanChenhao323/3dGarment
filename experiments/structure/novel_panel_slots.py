@@ -6,10 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from predict_stitch_program import digest, read
 from scipy.optimize import linear_sum_assignment
 
-from experiments.structure import novel_realization as source
 from sewable.eval import metrics
 from sewable.gen.stitch_program import compact
 
@@ -90,6 +88,8 @@ def score(p, gt, slots, raw):
 
 
 def evaluate(row, ref):
+    from experiments.structure import novel_realization as source
+
     if not row["novel"]:
         return {"novel": 0}
     raw, final = (row["scores"][ARM][s] for s in ("raw", "final"))
@@ -161,6 +161,10 @@ def tables(rows):
 
 
 def run(root, paired, refs, receipt, full, published):
+    from predict_stitch_program import digest, read
+
+    from experiments.structure import novel_realization as source
+
     cfg = read(root / source.STUDY / "protocol.json")
     if (
         cfg["code"] != digest(Path(source.__file__))
