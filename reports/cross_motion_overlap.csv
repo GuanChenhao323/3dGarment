@@ -1,0 +1,4 @@
+group,n,either,both,repeat,excluded_either,joint_either
+all,500,22,11,8,17,2
+unseen,111,5,3,1,4,0
+novel,42,0,0,0,0,0

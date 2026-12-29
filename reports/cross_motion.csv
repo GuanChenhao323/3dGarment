@@ -1,0 +1,7 @@
+group,layout,n,partial,command,cut,residual,joint,isolated,coupled,witness,unresolved,prior,joint_witness
+all,height,500,311,93,1,17,78,11,2,2,2,2,2
+all,marginal,500,307,96,1,16,80,11,1,2,2,0,2
+unseen,height,111,104,3,0,4,0,3,0,0,1,0,0
+unseen,marginal,111,104,3,0,4,0,3,0,0,1,0,0
+novel,height,42,41,1,0,0,0,0,0,0,0,0,0
+novel,marginal,42,41,1,0,0,0,0,0,0,0,0,0
