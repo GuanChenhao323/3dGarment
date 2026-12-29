@@ -1,0 +1,9 @@
+arm,model,gain,benefit
+height,late_image,0,0
+height,coupled_image,0,0
+repeat,late_image,0,0
+repeat,coupled_image,0,0
+address,late_image,0,0
+address,coupled_image,0,0
+incident,late_image,0,0
+incident,coupled_image,0,0
