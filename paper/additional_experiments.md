@@ -1309,3 +1309,13 @@ The [three assisted successes](../docs/tuple-allocation-results.md#which-designs
 ## S213. A shared latent choice for command prediction
 
 We conditioned two [four-component mixture models](../docs/shared-program-mixture-results.md) on the same image features and generated Height layouts. The models shared the same architecture, initialization and optimization schedule. Marginalizing one latent choice per garment recovered 122 complete programs under signed correspondence. Independent choices per seam recovered 118. There were 12 gains and eight losses, a difference of +0.80 percentage points (paired 95% interval −0.98 to +2.52). Shared incurred 41 additional command edits across 323 structurally compatible designs. Even a reference choosing per seam between the four component modes and the marginal mode recovered no additional complete programs among the 42 unfamiliar graphs on any planner. This test fixes the generated layout and measures command recovery before geometric execution.
+
+## S214. Selecting commands by probability of agreement
+
+We used the generated receiver length to [pool the probability of commands](../docs/mixture-windows-results.md) that agree within 3 mm. On the same 500 layouts this improved the number with correct types and donors from 208 to 213 but reduced complete program recovery from 122 to 117. There were four gains and nine losses (−1.00 point, 95% interval −2.29 to +0.22). Two losses concerned roles and seven retained all roles but missed amounts.
+
+## S215. Error due to discrete numerical support
+
+For 38 of the 86 designs with all roles correct but incomplete programs under Shared, at least one required amount fell outside the tolerance of every available value. All 68 such sites were gathers. On the remaining 48 designs every required numerical request had a compatible value. [This partition](../docs/mixture-windows-results.md#which-errors-could-more-numerical-precision-address) conditions on the generated roles and does not infer that the render determines the commands.
+
+![Comparison of whole-program recovery and the errors due to numerical support](mixture_recovery.svg)

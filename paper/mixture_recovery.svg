@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="616" viewBox="0 0 1080 616" role="img" aria-labelledby="title desc">
+<title id="title">Command recovery on generated Height layouts</title>
+<desc id="desc">Paired percentage point changes on 500 development images with confidence intervals. The lower bar partitions the outcomes of Shared into mutually exclusive groups.</desc>
+<rect width="1080" height="616" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="28" y="38" font-size="26" font-weight="700" fill="#142f45" text-anchor="start">Complete command recovery on 500 generated layouts</text>
+<text x="28" y="67" font-size="17" font-weight="400" fill="#405b70" text-anchor="start">A pass requires one signed match with every operation, donor and amount correct at 3 mm.</text>
+<text x="28" y="110" font-size="20" font-weight="700" fill="#142f45" text-anchor="start">A   Paired differences</text>
+<text x="329" y="110" font-size="15" font-weight="700" fill="#405b70" text-anchor="middle">Won / lost</text>
+<text x="615" y="110" font-size="15" font-weight="700" fill="#405b70" text-anchor="middle">Change in percentage points</text>
+<text x="946" y="110" font-size="15" font-weight="700" fill="#405b70" text-anchor="middle">Estimate and 95% interval</text>
+<path d="M442 124 L442 316" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="442" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">−3</text>
+<path d="M498 124 L498 316" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="498" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">−2</text>
+<path d="M554 124 L554 316" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="554" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">−1</text>
+<path d="M610 124 L610 316" fill="none" stroke="#405b70" stroke-width="1"/>
+<text x="610" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">0</text>
+<path d="M666 124 L666 316" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="666" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">1</text>
+<path d="M722 124 L722 316" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="722" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">2</text>
+<path d="M778 124 L778 316" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="778" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">3</text>
+<path d="M834 124 L834 316" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="834" y="338" font-size="14" font-weight="400" fill="#405b70" text-anchor="middle">4</text>
+<text x="28" y="148" font-size="16" font-weight="400" fill="#142f45" text-anchor="start">Shared vs Independent</text>
+<text x="329" y="148" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">12 / 8</text>
+<path d="M555.2 143 L751.09 143" fill="none" stroke="#235996" stroke-width="3"/>
+<path d="M555.2 138 L555.2 148" fill="none" stroke="#235996" stroke-width="2"/>
+<path d="M751.09 138 L751.09 148" fill="none" stroke="#235996" stroke-width="2"/>
+<circle cx="654.8" cy="143" r="5" fill="#235996"/>
+<text x="946" y="148" font-size="16" font-weight="400" fill="#235996" text-anchor="middle">+0.80  [−0.98, +2.52]</text>
+<text x="28" y="187" font-size="16" font-weight="400" fill="#142f45" text-anchor="start">Shared vs Height</text>
+<text x="329" y="187" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">8 / 5</text>
+<path d="M587.6 182 L705.12 182" fill="none" stroke="#235996" stroke-width="3"/>
+<path d="M587.6 177 L587.6 187" fill="none" stroke="#235996" stroke-width="2"/>
+<path d="M705.12 177 L705.12 187" fill="none" stroke="#235996" stroke-width="2"/>
+<circle cx="643.6" cy="182" r="5" fill="#235996"/>
+<text x="946" y="187" font-size="16" font-weight="400" fill="#235996" text-anchor="middle">+0.60  [−0.40, +1.70]</text>
+<text x="28" y="226" font-size="16" font-weight="400" fill="#142f45" text-anchor="start">Local vs Shared</text>
+<text x="329" y="226" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">4 / 9</text>
+<path d="M481.66 221 L622.31 221" fill="none" stroke="#953921" stroke-width="3"/>
+<path d="M481.66 216 L481.66 226" fill="none" stroke="#953921" stroke-width="2"/>
+<path d="M622.31 216 L622.31 226" fill="none" stroke="#953921" stroke-width="2"/>
+<circle cx="554.0" cy="221" r="5" fill="#953921"/>
+<text x="946" y="226" font-size="16" font-weight="400" fill="#953921" text-anchor="middle">−1.00  [−2.29, +0.22]</text>
+<text x="28" y="265" font-size="16" font-weight="400" fill="#142f45" text-anchor="start">Local vs Fixed</text>
+<text x="329" y="265" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">14 / 6</text>
+<path d="M610.0 260 L795.02 260" fill="none" stroke="#235996" stroke-width="3"/>
+<path d="M610.0 255 L610.0 265" fill="none" stroke="#235996" stroke-width="2"/>
+<path d="M795.02 255 L795.02 265" fill="none" stroke="#235996" stroke-width="2"/>
+<circle cx="699.6" cy="260" r="5" fill="#235996"/>
+<text x="946" y="265" font-size="16" font-weight="400" fill="#235996" text-anchor="middle">+1.60  [0.00, +3.30]</text>
+<text x="28" y="304" font-size="16" font-weight="400" fill="#142f45" text-anchor="start">Separate vs Independent</text>
+<text x="329" y="304" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">1 / 8</text>
+<path d="M461.79 299 L589.6 299" fill="none" stroke="#953921" stroke-width="3"/>
+<path d="M461.79 294 L461.79 304" fill="none" stroke="#953921" stroke-width="2"/>
+<path d="M589.6 294 L589.6 304" fill="none" stroke="#953921" stroke-width="2"/>
+<circle cx="531.6" cy="299" r="5" fill="#953921"/>
+<text x="946" y="304" font-size="16" font-weight="400" fill="#953921" text-anchor="middle">−1.40  [−2.65, −0.36]</text>
+<text x="28" y="372" font-size="16" font-weight="400" fill="#405b70" text-anchor="start">Intervals resample 325 reference contour groups. All comparisons keep the same generated stitch addresses.</text>
+<path d="M28 394 L1052 394" fill="none" stroke="#bccbd3" stroke-width="1"/>
+<text x="28" y="432" font-size="20" font-weight="700" fill="#142f45" text-anchor="start">B   Where the Shared model loses entire programs</text>
+<rect x="28.00" y="451" width="362.50" height="46" fill="#566d80"/>
+<text x="209" y="481" font-size="19" font-weight="700" fill="white" text-anchor="middle">177</text>
+<rect x="390.50" y="451" width="235.52" height="46" fill="#305779"/>
+<text x="508" y="481" font-size="19" font-weight="700" fill="white" text-anchor="middle">115</text>
+<rect x="626.02" y="451" width="77.82" height="46" fill="#953921"/>
+<text x="665" y="481" font-size="19" font-weight="700" fill="white" text-anchor="middle">38</text>
+<rect x="703.84" y="451" width="98.30" height="46" fill="#854e0d"/>
+<text x="753" y="481" font-size="19" font-weight="700" fill="white" text-anchor="middle">48</text>
+<rect x="802.14" y="451" width="249.86" height="46" fill="#006c66"/>
+<text x="927" y="481" font-size="19" font-weight="700" fill="white" text-anchor="middle">122</text>
+<path d="M28 524 L42 524" fill="none" stroke="#566d80" stroke-width="10"/>
+<text x="50" y="530" font-size="15" font-weight="400" fill="#142f45" text-anchor="start">No signed layout</text>
+<path d="M238 524 L252 524" fill="none" stroke="#305779" stroke-width="10"/>
+<text x="260" y="530" font-size="15" font-weight="400" fill="#142f45" text-anchor="start">Wrong type or side</text>
+<path d="M448 524 L462 524" fill="none" stroke="#953921" stroke-width="10"/>
+<text x="470" y="530" font-size="15" font-weight="400" fill="#142f45" text-anchor="start">No suitable value</text>
+<path d="M658 524 L672 524" fill="none" stroke="#854e0d" stroke-width="10"/>
+<text x="680" y="530" font-size="15" font-weight="400" fill="#142f45" text-anchor="start">Wrong value chosen</text>
+<path d="M868 524 L882 524" fill="none" stroke="#006c66" stroke-width="10"/>
+<text x="890" y="530" font-size="15" font-weight="400" fill="#142f45" text-anchor="start">All correct</text>
+<text x="28" y="574" font-size="16" font-weight="400" fill="#405b70" text-anchor="start">Missing values affect only gathers. For the 48 selection failures a correct value exists for every seam,</text>
+<text x="28" y="597" font-size="16" font-weight="400" fill="#405b70" text-anchor="start">but the model does not select a fully correct list. This partition measures instructions before geometric execution.</text>
+</g>
+</svg>

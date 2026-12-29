@@ -2223,3 +2223,5 @@ For S209–210 use the [four-plan audit](../docs/tuple-replay.md). Replay each s
 For S211–212 follow the [allocation and command trace](../docs/tuple-replay.md#s291-and-s292). The transfer uses a fixed signed map and the independent checker continues to use geometric assignment.
 
 For S213 follow the [mixture training and signed evaluation](../docs/shared-program-mixture-results.md#reproduction). Both training runs use the same 18 orders. The controls with reference access are confined to evaluation.
+
+For S214–215 use the [receiver comparison and numerical support trace](../docs/mixture-windows-results.md#reproduction) on the same four layouts. The command choices use generated lengths and the independent score uses reference lengths.
