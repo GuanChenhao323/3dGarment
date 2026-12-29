@@ -1,0 +1,10 @@
+group,n,metric,higher,lower,groups,delta,lo,hi,net,shared,shared_net,shared_gain,shared_loss,changed,changed_net,changed_gain,changed_loss
+all,500,original,5,3,325,4000,-6536,15534,2,281,0,1,1,219,2,4,2
+all,500,exact,4,2,325,4000,-5650,14029,2,281,0,0,0,219,2,4,2
+all,500,change,2,2,325,0,-8065,7649,0,281,0,1,1,219,0,1,1
+unseen,111,original,0,0,111,0,0,0,0,29,0,0,0,82,0,0,0
+unseen,111,exact,0,0,111,0,0,0,0,29,0,0,0,82,0,0,0
+unseen,111,change,0,0,111,0,0,0,0,29,0,0,0,82,0,0,0
+novel,42,original,0,0,42,0,0,0,0,11,0,0,0,31,0,0,0
+novel,42,exact,0,0,42,0,0,0,0,11,0,0,0,31,0,0,0
+novel,42,change,0,0,42,0,0,0,0,11,0,0,0,31,0,0,0
