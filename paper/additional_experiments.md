@@ -1297,3 +1297,11 @@ Across [four image-conditioned plans per design](../docs/tuple-reach-results.md)
 Nine designs have a proposal preserving sewn order and flip. Across their 423 seams, at least 37 commands require a type change. The minimum rises to 117 when donor and amount must also be correct. Even with exact declarations supplied, [independent length intervals](../docs/tuple-reach-results.md#signed-order-and-limited-movement) exclude at least 73 seams under the current 10 mm projection. Relaxing the bound to 20 mm would still exclude 29. The minima are optimized separately. They describe this projection family on these generated drawings.
 
 ![Whole-plan coverage and the minimum number of unattainable seams on signed matches](tuple_reach.svg)
+
+## S211. Drawing under predicted and transferred commands
+
+On the same 42 unfamiliar graphs, [Incident with Coupled](../docs/tuple-allocation-results.md) satisfied its own commands in 36 cases, up from zero with Free. Cutting failures increased from 18 to 24 and stitch F1 fell from .571 to .549. None of the twelve autonomous combinations achieved an independent joint pass. Supplying declarations by signed sewing order on generated layouts gave three joint passes across four Coupled planners. Each planner passed just one case. The other 33 designs without a signed layout remained failures in the denominator.
+
+## S212. A command change before drawing and after projection
+
+The [three assisted successes](../docs/tuple-allocation-results.md#which-designs-changed) already passed before final projection. Only one overlapped the three successes [on supplied layouts](../docs/novel-realization-results.md). On the four planner/design pairs contributing these three successes, the autonomous drawings met their own requests and passed cutting. Applying the transferred requests to their unchanged final geometry left 42 of 182 seams outside tolerance, affecting all four proposals. Selection on assisted success limits this comparison to a mechanism check.
