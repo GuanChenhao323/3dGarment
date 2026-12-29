@@ -1,0 +1,16 @@
+group,arm,control,n,changed,raw,execution,final,same_gained,same_lost,different_gained,different_lost
+all,incident,height,500,219,0,5,5,1,1,4,2
+all,incident,repeat,500,207,0,1,1,1,1,3,3
+all,incident,address,500,192,0,7,7,0,1,6,2
+all,address,height,500,231,0,-2,-2,1,0,2,4
+all,repeat,height,500,189,0,4,4,0,0,4,2
+unseen,incident,height,111,82,0,1,1,0,0,0,0
+unseen,incident,repeat,111,74,0,1,1,0,0,0,0
+unseen,incident,address,111,68,0,0,0,0,0,0,0
+unseen,address,height,111,82,0,1,1,0,0,0,0
+unseen,repeat,height,111,73,0,0,0,0,0,0,0
+novel,incident,height,42,31,0,0,0,0,0,0,0
+novel,incident,repeat,42,28,0,0,0,0,0,0,0
+novel,incident,address,42,30,0,-1,-1,0,0,0,0
+novel,address,height,42,32,0,1,1,0,0,0,0
+novel,repeat,height,42,31,0,0,0,0,0,0,0
