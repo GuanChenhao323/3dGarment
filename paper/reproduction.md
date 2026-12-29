@@ -2201,3 +2201,5 @@ For S197 use the [supplied-layout replay](../docs/novel-realization-replay.md). 
 For S198 replay the [ten panel assignments](../docs/outline-factors-results.md#replay). Run `python -B -m experiments.structure.plot_novel_geometry` to rebuild the figure from the S274 and S277 tables.
 
 For S199 use the [normalized shape correction and crossed assignment replay](../docs/panel-feedback-replay.md). The supplied condition uses the intended actions and declarations. Preserve the same denominator of 42 in the autonomous condition.
+
+For S200 use the [vertex and curve substitutions](../docs/curve-crossings-results.md#replay), retaining the original dimensions and the signed sagitta convention.
