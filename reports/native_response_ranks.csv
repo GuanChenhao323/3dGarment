@@ -1,0 +1,13 @@
+group,n,replayed,step,limit,zero,one,two,more,rank_sum
+all,26,26,large,1,0,16,4,6,47
+all,26,26,large,3,0,16,4,6,47
+all,26,26,large,10,0,16,4,6,47
+all,26,26,small,1,0,16,4,6,47
+all,26,26,small,3,0,16,4,6,47
+all,26,26,small,10,0,16,4,6,47
+multiple,20,20,large,1,0,11,3,6,40
+multiple,20,20,large,3,0,11,3,6,40
+multiple,20,20,large,10,0,11,3,6,40
+multiple,20,20,small,1,0,11,3,6,40
+multiple,20,20,small,3,0,11,3,6,40
+multiple,20,20,small,10,0,11,3,6,40
