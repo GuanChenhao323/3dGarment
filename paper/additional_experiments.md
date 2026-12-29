@@ -1139,3 +1139,9 @@ The [autonomous drawing comparison](../docs/height-supervision-drawings.md) used
 ## S176. Reference intervention on the independently trained layout control
 
 [Direct with lookup](../docs/height-interventions-results.md#transfer-to-direct-with-training-lookup) had 192 complete initial assignments. Attaching exact declarations increased joint passes from 75 to 86 and executing them raised the count to 102. The paired gain over attachment was 3.2 points (95% interval 1.30 to 5.35). Correcting role sites alone added 17, correcting amount sites alone added seven and correcting both gained three beyond their sum. The interval comparing individual repairs again included zero. We saw no joint success on new graphs.
+
+## S177. A wider movement allowance changes the ranking on T2
+
+On [500 autonomous Height drafts](../docs/relative-drift-results.md), minimizing the worst relative edge-vector change reduced the mean of that quantity from 0.5825 to 0.1716 on 176 common accepted retries. The matched minimum-movement solver achieved 85 joint passes and the relative objective 84. Both lost more than .002 in mean IoU and stitch F1 against the archived 10 mm policy. We retained the original policy.
+
+With the relative objective and a common 30 mm limit, forcing equality passed T2 on 162 designs against 144 for predicted commands. Under complete initial matching predicted commands led 105 to 92. Under incomplete matching equality led 70 to 39. In a [post hoc replay](../reports/relative_drift_sources.csv), 23 of 46 equality-only T2 wins involved failures solely on predicted seams without a reference match, which the checker treats as equal. The data do not reveal the intended rule for those seams. Independent verification favored predicted commands 93 to 86. Neither policy verified a new panel graph.

@@ -2167,3 +2167,5 @@ For S174 use the [curve trial and grading commands](../docs/height-curve-motion-
 For S175 follow the [supervision replay](../docs/height-study-replay.md), then run the [post-seal partition](../docs/height-supervision-drawings.md#reproduction). `tests/test_supervision_drawing_reports.py` verifies the 42 scores, 354 paired differences, T2 contributions and 12 paired layout groups.
 
 For S176 use the [Direct intervention commands](../docs/height-intervention-replay.md#direct-with-instructions-from-the-training-lookup) after sealing S175. The tests in `tests/test_intervention_reports.py` check both arms against their own source drawings.
+
+For S177 run the [paired proposals, scoring and T2 replay](../docs/relative-drift-results.md#reproduction) on the S245 drawings. `tests/test_relative_drift_reports.py` checks the six aggregate tables, including the complete and incomplete support for the T2 contrast.

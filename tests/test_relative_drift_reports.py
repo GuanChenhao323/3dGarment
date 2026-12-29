@@ -108,3 +108,41 @@ def test_common_geometry():
                     assert (
                         row[j + "_max"] <= row[j + "_sum"] <= row[j + "_max"] * row["n"]
                     )
+
+
+def test_t2_sources():
+    import csv
+    from pathlib import Path
+
+    with (
+        Path(__file__).resolve().parents[1] / "reports/relative_drift_sources.csv"
+    ).open(encoding="ascii") as f:
+        rows = [
+            {k: v if k in ("method", "winner") else int(v) for k, v in r.items()}
+            for r in csv.DictReader(f)
+        ]
+    assert len(rows) == 12
+    scores = {
+        (r["method"], r["rule"]): r
+        for r in read("relative_drift_scores")
+        if r["group"] == "all"
+    }
+    for row in rows:
+        assert (
+            sum(row[k] for k in ("matched_only", "default_only", "both", "other"))
+            == row["n"]
+        )
+        assert row["joint"] <= row["verified"] <= row["n"] * row["complete"]
+        assert row["matched"] >= row["matched_only"] + row["both"]
+        assert row["unmatched"] >= row["default"] >= row["default_only"] + row["both"]
+        if row["complete"]:
+            assert row["target_missing"] == row["unmatched"] == 0
+    for m in ("relative", "move", "archive"):
+        a, b = scores[m, "predicted"], scores[m, "equal"]
+        for complete in (1, 0):
+            paired = [x for x in rows if x["method"] == m and x["complete"] == complete]
+            assert sorted(x["winner"] for x in paired) == ["equal", "predicted"]
+            avg = a["strict"] - b["strict"]
+            assert sum(
+                x["n"] * (1 if x["winner"] == "predicted" else -1) for x in paired
+            ) == (avg if complete else a["t2"] - b["t2"] - avg)
