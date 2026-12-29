@@ -1,0 +1,5 @@
+control,joint,verified,t2,cut,valid,fidelity,pass,advance
+free_image,1,1,1,1,1,1,1,0
+coupled_mode,0,1,1,0,1,1,0,0
+signal_image,1,1,1,1,1,1,1,0
+late_image,0,0,0,1,1,0,0,0
