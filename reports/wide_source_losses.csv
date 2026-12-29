@@ -1,0 +1,6 @@
+arm,n,miss_valid,miss_panels,miss_both,miss_incidence,miss_oriented,miss_kind,miss_direction,miss_full,full
+greedy64,24,0,9,9,0,2,4,0,0,0
+top64,24,0,10,8,0,2,4,0,0,0
+greedy,24,0,11,9,0,2,2,0,0,0
+top,24,0,9,11,0,2,2,0,0,0
+height,24,0,9,9,0,2,4,0,0,0

@@ -1,0 +1,13 @@
+group,arm,n,used,copy_hits,copy_named,copy_full,gain,loss
+all,greedy64,500,1073,8523,79,122,9,6
+all,top64,500,1089,8514,78,122,9,6
+all,greedy,500,899,8485,77,121,9,6
+all,top,500,745,8568,82,122,9,6
+unseen,greedy64,111,377,2394,4,5,0,0
+unseen,top64,111,406,2383,3,5,0,0
+unseen,greedy,111,283,2356,3,5,0,0
+unseen,top,111,234,2397,3,3,0,0
+novel,greedy64,42,171,1143,0,0,0,0
+novel,top64,42,182,1133,0,0,0,0
+novel,greedy,42,111,1140,0,0,0,0
+novel,top,42,103,1149,0,0,0,0
