@@ -1265,3 +1265,7 @@ We [optimized vertices and Bézier handles](../docs/continuous-cut-results.md) u
 ## S203. Can moving arcs unlock the remaining panels?
 
 We [allowed rigid arc motion and then changes in sweep](../docs/arc-cut-results.md) on panels with no free variables in S202. Both searches retained all earlier corrections and bounded displacement along the entire curve. Neither repaired any of the 17 locked autonomous panels. Of 16 such panels with supplied plans, one passed after a rigid movement. Another failure on the same design prevented a complete pass. The optimizer often failed to converge, so these results apply only to the tested searches.
+
+## S204. Do different segment counts account for missing graphs?
+
+Among the 42 unfamiliar graphs, 18 proposals had a different panel count and 16 more had the right number of panels but a different number of stitches. We [merged neighboring stitches](../docs/seam-subdivision-results.md) only when they continued through a common partner vertex with consistent direction on two distinct panels. Just two of the 16 agreed on cyclic runs and free intervals after this relaxation. The other 14 differed even in which panels touched, including self joins. This rules out subdivision alone on these 14 without assigning manufacturing equivalence to the remaining two.

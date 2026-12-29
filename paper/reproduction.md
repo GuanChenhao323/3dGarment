@@ -2207,3 +2207,5 @@ For S200 use the [vertex and curve substitutions](../docs/curve-crossings-result
 For S201 use the [chain reflection search and grading procedure](../docs/cut-reflection-results.md#replay). Count options outside the cap separately.
 
 For S202 use [continuous correction](../docs/continuous-cut-results.md#replay) and for S203 use [the restored corrections and arc search](../docs/arc-cut-results.md#replay). Both start from the original Coupled raw and solved drawings.
+
+For S204 [compare through-runs](../docs/seam-subdivision-results.md#replay) without changing the original stitch-level grades.
