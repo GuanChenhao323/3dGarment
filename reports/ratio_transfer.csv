@@ -1,0 +1,13 @@
+control,signed,n,physical_complete,physical_full_rule,physical_self_pass,physical_t2,physical_verified,physical_joint,control_complete,control_full_rule,control_self_pass,control_t2,control_verified,control_joint,joint_neither,joint_loss,joint_gain,joint_both,off_grid,off_grid_joint
+classic,neither,373,93,2,57,23,11,0,93,2,53,23,11,0,373,0,0,0,36,0
+classic,loss,2,1,0,0,0,0,0,1,1,0,0,0,0,2,0,0,0,1,0
+classic,gain,3,2,2,2,2,2,2,2,0,2,0,0,0,1,0,2,0,1,1
+classic,both,122,93,93,94,91,77,77,93,93,94,91,77,77,45,0,0,77,0,0
+shared,neither,374,94,2,57,23,11,0,94,2,50,22,11,0,374,0,0,0,37,0
+shared,loss,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+shared,gain,4,2,2,2,2,2,2,2,0,2,0,0,0,2,0,2,0,1,1
+shared,both,121,93,93,94,91,77,77,93,93,94,91,77,77,44,0,0,77,0,0
+snapped,neither,374,94,2,57,23,11,0,94,2,57,22,11,0,374,0,0,0,37,0
+snapped,loss,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+snapped,gain,1,1,1,1,1,1,1,1,0,1,0,0,0,0,0,1,0,1,1
+snapped,both,124,94,94,95,92,78,78,94,94,95,92,78,78,46,0,0,78,0,0
