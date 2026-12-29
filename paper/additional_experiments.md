@@ -1253,3 +1253,7 @@ Crossing old and new initial panel assignments with both sets of generated edges
 ## S200. Do curved edges cause the self-intersections?
 
 On the 42 supplied plans of S197, the original Coupled projection reduced the number of intended seam errors from 70 to 27. The same 25 panels still exhibited crossings. [Straightening every edge](../docs/curve-crossings-results.md) removed eleven of those flags, introduced nine elsewhere and left 256 seam errors. Of the 14 panels still flagged under straightening, twelve also crossed when assigned the reference curves. Supplying intended vertices instead resolved the original flags on all 14. Across all panels this last substitution increased the number of intended seam errors to 269. Vertex position and curve description jointly affect the outline, and either substitution can break a length relation.
+
+## S201. A finite change that preserves every length
+
+Following S200, we [reflected consecutive chains](../docs/cut-reflection-results.md) of straight and Bézier edges about the line between their endpoints. A single reflection retained both endpoints and the internal lengths. Only two of 2,537 nontrivial alternatives on the autonomous plans produced cut-safe panels within 10 mm of the unsolved drawing. Neither cleared a whole design. Under supplied plans one design cleared cutting. Changing more than one edge offered no gain in whole designs over reflecting individual curves. Even ignoring the cap, only four autonomous designs had a clean candidate on every failed panel in this search.

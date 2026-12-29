@@ -2203,3 +2203,5 @@ For S198 replay the [ten panel assignments](../docs/outline-factors-results.md#r
 For S199 use the [normalized shape correction and crossed assignment replay](../docs/panel-feedback-replay.md). The supplied condition uses the intended actions and declarations. Preserve the same denominator of 42 in the autonomous condition.
 
 For S200 use the [vertex and curve substitutions](../docs/curve-crossings-results.md#replay), retaining the original dimensions and the signed sagitta convention.
+
+For S201 use the [chain reflection search and grading procedure](../docs/cut-reflection-results.md#replay). Count options outside the cap separately.
