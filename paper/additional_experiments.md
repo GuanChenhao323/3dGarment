@@ -1203,3 +1203,13 @@ We [grouped all predicted gathers](../docs/panel-gather-sharing-results.md) usin
 ## S190. Voting with local image evidence
 
 We [intersected the training intervals](../docs/local-gather-vote-results.md) within each selected refinement and donor side and gave each contributing design one vote. We predicted the ratio covered by the most votes among 32 neighbors in a five-row image window. All other instructions and generated connections remained fixed. On 500 development images the local method gained three complete programs and lost three compared with the original 118. All three losses and two gains also occurred when voting without image selection. Using a window from the opposite height yielded 120 complete programs. These observations give no clear advantage to the proposed spatial assignment for predicting amounts.
+
+## S191. Crossing layout and instruction prediction
+
+We [used a single frozen instruction predictor on two generated layouts](../docs/crossed-readers-results.md). On Height it gained four joint successes over lookup, including two from replacing commands on unchanged lookup coordinates. On Marginal it gained three, including two without moving a vertex. Switching from Marginal to Height under lookup lost three on net. Thus the four additional successes on Height account for the one-design net difference between the original systems after including the layout effect. The comparison on Marginal requires two models and measures transfer. It does not match the inference budget of a single generator. Neither layout met the registered criteria for a reliable joint gain with preserved geometric verification.
+
+## S192. Which matches account for the extra correct commands?
+
+On the [same assignments](../docs/cross-reader-opportunity-results.md), 147 of 190 net additional correct commands on Height and 122 of 150 on Marginal occurred on partially matched designs. Within fully matched designs both models gained correct ease instructions and lost correct equal-length instructions. Even allowing the reference to choose between the two readers independently at every generated stitch gave only 97 complete instruction sets per layout, one more than the Height image predictions and equal to the Marginal image predictions. On the fixed lookup coordinates this added no joint successes.
+
+![Matched instruction differences for Height and Marginal](crossed_gains.svg)

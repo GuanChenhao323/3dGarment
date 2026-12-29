@@ -27,7 +27,7 @@ The [selector criterion](../reports/cross_opportunity_gate.csv) fails on both la
 
 ## Reproduction
 
-After the [blind drawings and attachment pass](crossed-readers.md), use the private server environment from [S264](gather-response-results.md#reproduction). Append `--published` to the full command for a sealed run. The analysis reads no new projection outcomes. All decisions and bit masks remain on the server.
+After the [blind drawings and attachment pass](crossed-reader-replay.md), use the private server environment from [S264](gather-response-results.md#reproduction). Append `--published` to the full command for a sealed run. The analysis reads no new projection outcomes. All decisions and bit masks remain on the server.
 
 ```bash
 taskset -c 27 "${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_cross_reader_masks.py --tb=short

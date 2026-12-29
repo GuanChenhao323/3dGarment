@@ -2185,3 +2185,5 @@ For S187 follow the [native two-step checks](../docs/gather-response-results.md#
 For S189 follow the [generated panel graph test](../docs/panel-gather-sharing-results.md#reproduction). Use `tests/test_panel_gather_groups.py` for the partition and interval examples and `tests/test_panel_gather_reports.py` for the two cohorts and the decision rule.
 
 For S190 run the [training interval, prediction and grading stages](../docs/local-gather-vote-results.md#reproduction) in order. Check `tests/test_gather_vote.py` and `tests/test_local_gather_reports.py`.
+
+For S191 reproduce the [crossed layout experiment](../docs/crossed-reader-replay.md) with the unchanged S245 and S246 outputs. For S192 follow the [fixed correspondence analysis](../docs/cross-reader-opportunity-results.md#reproduction). Run `tests/test_crossed_gains_figure.py` to check the figure against the command counts.
