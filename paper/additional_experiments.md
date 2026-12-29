@@ -1319,3 +1319,11 @@ We used the generated receiver length to [pool the probability of commands](../d
 For 38 of the 86 designs with all roles correct but incomplete programs under Shared, at least one required amount fell outside the tolerance of every available value. All 68 such sites were gathers. On the remaining 48 designs every required numerical request had a compatible value. [This partition](../docs/mixture-windows-results.md#which-errors-could-more-numerical-precision-address) conditions on the generated roles and does not infer that the render determines the commands.
 
 ![Comparison of whole-program recovery and the errors due to numerical support](mixture_recovery.svg)
+
+## S216. Learning the amount within a gather interval
+
+On the 500 development layouts produced by Height, we held predicted operation types and donors fixed. We trained three [continuous gather predictors](../docs/physical-ratio-results.md) on 55,096 training gathers. Using the receiver length to set the width of a 3 mm training tolerance recovered 125 complete signed programs compared with 124 using conventional supervision. Of 38 designs excluded by the former discrete values, one became correct. Returning each predicted amount to its discrete representative recovered a different design for the same total of 125.
+
+## S217. Following the same changes through geometric projection
+
+We [projected the programs on identical generated drawings](../docs/physical-ratio-results.md#projection-on-the-original-drawings). Two of three signed gains against conventional supervision became joint successes. The third drawing lacked complete spatial correspondence. Neither signed loss cost a joint pass. Joint success increased from 77 to 79 of 500 (+0.40 percentage points, paired 95% interval 0.00 to +1.26). The interval included zero. Of the 111 unfamiliar contours, three passed T2 under the physical loss, all with incomplete correspondence. No unfamiliar contour passed jointly.

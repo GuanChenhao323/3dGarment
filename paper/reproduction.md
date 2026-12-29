@@ -2225,3 +2225,5 @@ For S211–212 follow the [allocation and command trace](../docs/tuple-replay.md
 For S213 follow the [mixture training and signed evaluation](../docs/shared-program-mixture-results.md#reproduction). Both training runs use the same 18 orders. The controls with reference access are confined to evaluation.
 
 For S214–215 use the [receiver comparison and numerical support trace](../docs/mixture-windows-results.md#reproduction) on the same four layouts. The command choices use generated lengths and the independent score uses reference lengths.
+
+For S216–217 follow the [continuous ratio and projection protocol](../docs/physical-ratio-results.md#reproduction). Seal the instruction lists and then the projected coordinates before each corresponding independent check. The final transfer table joins these two checks on the same layouts.
