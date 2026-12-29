@@ -1237,3 +1237,9 @@ After observing the cutting failures in S195 we [selected Free coordinates whene
 ## S197. Supplying the intended sewing plan on unfamiliar graphs
 
 On the [42 development designs with new panel multigraphs](../docs/novel-realization-results.md), the autonomous Coupled model passed none jointly. When given the exact anonymous layout and directed declarations, it met every reference length on the intended edges of 36 designs after solving. Of those, 17 also passed cutting. Three passed joint verification, the same three as the frozen Late model with declarations. All 14 losses between the intended-edge cut check and joint verification had incomplete initial matches. Holding the target panel identities fixed for diagnosis let the original edge matcher recover every stitch on these 14. This shows sensitivity to panel assignment even when the discrete plan is correct. It gives no additional credit under independent scoring. The serialized references themselves exceeded 3 mm on 95 of 2,194 seams. None of the generated drawing's 27 residual failures under declarations coincided with these.
+
+## S198. Panel dimensions and normalized outlines interact
+
+We [changed only the panel assignment step](../docs/outline-factors-results.md) on the 42 supplied layouts of S197. Replacing each bounding box by its intended dimensions reduced mean centered distance to the intended panel from 18.06 to 9.56 mm, yet complete geometric assignment rose from five to seven designs. Replacing the normalized shape alone raised the count to ten. Replacing both raised it to 33. A single reference-derived garment scale also attained ten despite increasing mean distance to 18.22 mm. Each condition held generated edge coordinates fixed. The substitutions provide evidence of assignment sensitivity and cannot be used to count additional joint successes.
+
+![Feasibility after solving and effects of width, height and normalized outline on panel assignment](novel_geometry.svg)

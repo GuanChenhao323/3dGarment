@@ -2197,3 +2197,5 @@ For S195 follow the [corner generation and evaluation procedure](../docs/corner-
 For S196 use the [sealed initial cut selections](../docs/cut-before-solving-results.md#reproduction) and verify that the fallback never changes an instruction or pairing. The intervention was motivated by S195 results.
 
 For S197 use the [supplied-layout replay](../docs/novel-realization-replay.md). Keep the independent grade separate from the supplied panel identities and from residuals measured on stored reference lengths.
+
+For S198 replay the [ten panel assignments](../docs/outline-factors-results.md#replay). Run `python -B -m experiments.structure.plot_novel_geometry` to rebuild the figure from the S274 and S277 tables.
