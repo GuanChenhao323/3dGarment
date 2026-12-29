@@ -13,7 +13,7 @@ from experiments.structure import novel_realization as supplied
 from experiments.structure import tuple_allocation as study
 from sewable.gen.stitch_program import compact, expand
 
-STUDY = "tuple_trace"
+STUDY = "tuple_trace_v2"
 SPEC = Path("docs/tuple-trace.md")
 ARCHIVES = {
     study.STUDY: "36022f1e1b7a789e2436b27dce4d4d2920fec558723591c587ef9c39b6caaa3b",
@@ -143,7 +143,11 @@ def tables(rows):
     for kind in ("seam_equal", "ease", "gather"):
         hist = Counter(v for p in proposals for k, v in p["events"] if k == kind)
         by_kind.append(
-            {"kind": kind, "n": sum(hist.values()), **{k: hist[k] for k in CATEGORIES}}
+            {
+                "reference": kind,
+                "n": sum(hist.values()),
+                **{k: hist[k] for k in CATEGORIES},
+            }
         )
     details = [
         {
