@@ -1,0 +1,7 @@
+arm,method,n,changed,panels,internal,peak_um,hull_um,complete,matched,t1_fail,t2,strict,verified,full_rule,joint,self_pass,post_complete,lost,reassigned,over,fixed,harmed,iou_ppm,f1_ppm,cd_um
+autonomous,baseline,42,0,0,0,10000,0,1,1159,25,0,0,0,0,0,34,1,31,10,189,23,2,27387468,22502085,870000
+autonomous,single,42,2,2,0,10000,4236,1,1159,25,0,0,0,0,0,34,1,31,10,189,23,2,27387471,22502085,870000
+autonomous,chain,42,2,2,0,10000,4236,1,1159,25,0,0,0,0,0,34,1,31,10,189,23,2,27387471,22502085,870000
+supplied,baseline,42,0,0,0,10000,0,5,1652,25,7,4,3,5,3,36,5,24,10,15,28,0,29714327,31738054,757088
+supplied,single,42,2,2,0,10000,5285,5,1652,24,7,4,3,5,3,36,5,24,10,15,28,0,29714324,31738054,757088
+supplied,chain,42,2,2,1,10000,5257,5,1652,24,7,4,3,5,3,36,5,24,10,15,28,0,29714321,31738054,757088
