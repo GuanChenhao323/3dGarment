@@ -13,7 +13,7 @@ from experiments.structure import train_height_controls as controls
 height = controls.height
 reg = height.reg
 SPEC = Path("docs/incident-training.md")
-STUDY = "incident_fit"
+STUDY = "panel_tuple_fit"
 ARMS = ("repeat", "address", "incident")
 
 
