@@ -2215,3 +2215,5 @@ For S205 [enumerate contact edits](../docs/single-contact-results.md#replay) on 
 For S206 follow [the incident tuple training and structural replay](../docs/incident-replay.md). The Repeat control weights a cross-panel decision once for each of its two panels in the auxiliary loss.
 
 For S207 use the [autonomous geometry replay](../docs/incident-replay.md#s287-autonomous-drawings). All command alternatives for a given plan start at identical coordinates.
+
+For S208 run the [reference-only diagnostic](../docs/incident-replay.md#s288-diagnostic-with-transferred-declarations) after the autonomous grades have been sealed. Recreate the figure with `python -B -m experiments.structure.plot_incident`.

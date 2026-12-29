@@ -1281,3 +1281,9 @@ For each panel in a training design we formed a tuple of its boundary mask and a
 ## S207. Comparing the resulting drawings
 
 We [drew all four sets of plans](../docs/incident-drawings-results.md) with the same frozen model. Incident gained five joint passes and lost three against Height. Repeat, which only changed the weighting of local training decisions, tied Incident at 80 of 500. Holding Incident coordinates fixed before projection, predicted commands passed jointly on 80 designs versus 36 for equality and 77 for the training mode. On independent geometry verification the respective counts were 84, 69 and 90. Thus a net gain of three joint passes over the lookup accompanied six fewer verified drawings. All four planners under their own commands failed jointly on all 111 unfamiliar contours.
+
+## S208. How much of the remaining error can the solver correct?
+
+For the 191 Incident proposals with complete initial correspondence, [attaching reference declarations](../docs/incident-interventions-results.md) to the projected drawings added four joint passes. Executing those declarations from the raw coordinates added 22 more. The 309 incomplete cases retained their failures. Repairing just the operation and donor or just the amount added eleven passes each on disjoint designs. Four more required both changes. The original and new planners each gained 26 designs in total. The difference between their improvements was 0.00 points (95% interval −0.81 to +0.76). None of the 42 unfamiliar graphs passed even in this diagnostic. Only two had all stitches initially matched, and neither retained complete matching after exact execution.
+
+![Paired changes under the new training objective, lookup and transferred commands](incident_pairs.svg)
