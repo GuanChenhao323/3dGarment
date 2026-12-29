@@ -27,7 +27,7 @@ def test_impossible_request():
     ops[0] = ["gather", *ops[0][1:3], 100.0]
     model = d.form(p, ops)
     for name in d.METHODS:
-        assert d.solve(p, ops, model, name, set())["status"] == "infeasible"
+        assert d.solve(p, ops, model, name, failures(p))["status"] == "infeasible"
 
 
 def test_controlled_drift_and_budget():
@@ -35,6 +35,6 @@ def test_controlled_drift_and_budget():
     q = p.copy()
     q.panels["a"].vertices[0] += [6.0, -3.0]
     assert d.measure(p, q) == {"peak_um": 9000, "total_um": 9000, "drift_ppm": 150000}
-    x = d.solve(p, ops, d.form(p, ops), "relative", set())
+    x = d.solve(p, ops, d.form(p, ops), "relative", failures(p))
     with pytest.raises(ValueError, match="allowance"):
-        d.inspect(p, ops, {**x["solution"], "radius": 31}, set())
+        d.inspect(p, ops, {**x["solution"], "radius": 31}, failures(p))
