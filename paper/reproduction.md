@@ -2169,3 +2169,5 @@ For S175 follow the [supervision replay](../docs/height-study-replay.md), then r
 For S176 use the [Direct intervention commands](../docs/height-intervention-replay.md#direct-with-instructions-from-the-training-lookup) after sealing S175. The tests in `tests/test_intervention_reports.py` check both arms against their own source drawings.
 
 For S177 run the [paired proposals, scoring and T2 replay](../docs/relative-drift-results.md#reproduction) on the S245 drawings. `tests/test_relative_drift_reports.py` checks the six aggregate tables, including the complete and incomplete support for the T2 contrast.
+
+For S178 follow the [spatial exchange replay](../docs/height-composition-results.md#reproduction). The primary endpoint retains the S243 layout grade and named commands. The supplementary search uses references only after generation. Run `tests/test_composition_reports.py` for checks across all seven tables.
