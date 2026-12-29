@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" width="1000" height="425" role="img" aria-labelledby="t d">
+<title id="t">Sewing feasibility and panel assignment under supplied plans</title>
+<desc id="d">The first panel counts designs after solving. The matrix counts complete initial matches when substituting panel properties only for the assignment.</desc>
+<rect width="1000" height="425" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="22" y="33" font-size="25" fill="#112f46" text-anchor="start" font-weight="700">What survives when the sewing plan is correct?</text>
+<text x="22" y="62" font-size="16" fill="#4a6274" text-anchor="start" font-weight="400">42 unfamiliar panel graphs   /   Coupled with supplied actions and declared relations</text>
+<rect x="22" y="80" width="956" height="1" fill="#cbd8df"/>
+<text x="22" y="116" font-size="19" fill="#112f46" text-anchor="start" font-weight="700">A   Designs passing after solving</text>
+<text x="520" y="116" font-size="19" fill="#112f46" text-anchor="start" font-weight="700">B   Complete matches before solving</text>
+<rect x="490" y="100" width="1" height="245" fill="#cbd8df"/>
+<text x="22" y="174" font-size="16" fill="#112f46" text-anchor="start" font-weight="400">All intended lengths</text>
+<rect x="190" y="157" width="224" height="21" fill="#e3eaef"/>
+<rect x="190" y="157" width="192.0" height="21" fill="#006e68"/>
+<text x="426" y="174" font-size="19" fill="#112f46" text-anchor="start" font-weight="700">36</text>
+<text x="22" y="239" font-size="16" fill="#112f46" text-anchor="start" font-weight="400">Also pass cutting</text>
+<rect x="190" y="222" width="224" height="21" fill="#e3eaef"/>
+<rect x="190" y="222" width="90.67" height="21" fill="#006e68"/>
+<text x="426" y="239" font-size="19" fill="#112f46" text-anchor="start" font-weight="700">17</text>
+<text x="22" y="304" font-size="16" fill="#112f46" text-anchor="start" font-weight="400">Joint verification</text>
+<rect x="190" y="287" width="224" height="21" fill="#e3eaef"/>
+<rect x="190" y="287" width="16.0" height="21" fill="#006e68"/>
+<text x="426" y="304" font-size="19" fill="#112f46" text-anchor="start" font-weight="700">3</text>
+<text x="826" y="153" font-size="16" fill="#4a6274" text-anchor="middle" font-weight="700">Normalized outline</text>
+<text x="521" y="182" font-size="16" fill="#4a6274" text-anchor="start" font-weight="700">Width and height</text>
+<text x="750" y="182" font-size="16" fill="#4a6274" text-anchor="middle" font-weight="400">Predicted</text>
+<text x="523" y="230" font-size="16" fill="#112f46" text-anchor="start" font-weight="400">Predicted</text>
+<text x="900" y="182" font-size="16" fill="#4a6274" text-anchor="middle" font-weight="400">Reference</text>
+<text x="523" y="300" font-size="16" fill="#112f46" text-anchor="start" font-weight="400">Reference</text>
+<rect x="675" y="195" width="146" height="66" fill="#e6eff4"/>
+<text x="748" y="237" font-size="27" fill="#112f46" text-anchor="middle" font-weight="700">5</text>
+<rect x="825" y="195" width="146" height="66" fill="#b4dedb"/>
+<text x="898" y="237" font-size="27" fill="#112f46" text-anchor="middle" font-weight="700">10</text>
+<rect x="675" y="265" width="146" height="66" fill="#d4e6ec"/>
+<text x="748" y="307" font-size="27" fill="#112f46" text-anchor="middle" font-weight="700">7</text>
+<rect x="825" y="265" width="146" height="66" fill="#006e68"/>
+<text x="898" y="307" font-size="27" fill="white" text-anchor="middle" font-weight="700">33</text>
+<rect x="22" y="354" width="956" height="1" fill="#cbd8df"/>
+<text x="22" y="381" font-size="16" fill="#4a6274" text-anchor="start" font-weight="400">Of the 17 cut-safe drawings meeting all intended lengths, 14 lacked a complete initial match.</text>
+<text x="22" y="406" font-size="16" fill="#4a6274" text-anchor="start" font-weight="400">The matrix changes the panel assignment only. Edge matching uses generated coordinates in every cell.</text>
+</g></svg>
