@@ -1287,3 +1287,11 @@ We [drew all four sets of plans](../docs/incident-drawings-results.md) with the 
 For the 191 Incident proposals with complete initial correspondence, [attaching reference declarations](../docs/incident-interventions-results.md) to the projected drawings added four joint passes. Executing those declarations from the raw coordinates added 22 more. The 309 incomplete cases retained their failures. Repairing just the operation and donor or just the amount added eleven passes each on disjoint designs. Four more required both changes. The original and new planners each gained 26 designs in total. The difference between their improvements was 0.00 points (95% interval −0.81 to +0.76). None of the 42 unfamiliar graphs passed even in this diagnostic. Only two had all stitches initially matched, and neither retained complete matching after exact execution.
 
 ![Paired changes under the new training objective, lookup and transferred commands](incident_pairs.svg)
+
+## S209. Can a different correspondence rescue the generated programs?
+
+Across [four image-conditioned plans per design](../docs/tuple-reach-results.md), 30 of the 42 unfamiliar graphs never have the correct stitch count. A further design has no compatible panel multigraph. Seven fail at geometric panel assignment and four have a fully matched proposal. Even permitting arbitrary permutations of participating panels and matched stitches, only one design admits its entire predicted program at 3 mm. The original independent joint criterion passes none. Each coverage count permits reference-assisted selection of one intact plan per design.
+
+## S210. Signed command errors and geometric obstructions
+
+Nine designs have a proposal preserving sewn order and flip. Across their 423 seams, at least 37 commands require a type change. The minimum rises to 117 when donor and amount must also be correct. Even with exact declarations supplied, [independent length intervals](../docs/tuple-reach-results.md#signed-order-and-limited-movement) exclude at least 73 seams under the current 10 mm projection. Relaxing the bound to 20 mm would still exclude 29. The minima are optimized separately. They describe this projection family on these generated drawings.
