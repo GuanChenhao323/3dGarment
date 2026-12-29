@@ -1,0 +1,13 @@
+group,layout,complete,n,t2_gain,t2_loss,verified_gain,verified_loss,joint_gain,joint_loss
+all,height,0,311,4,1,0,0,0,0
+all,height,1,189,6,3,4,5,4,0
+all,marginal,0,307,3,0,0,0,0,0
+all,marginal,1,193,3,3,2,4,3,0
+unseen,height,0,104,1,1,0,0,0,0
+unseen,height,1,7,0,0,0,0,0,0
+unseen,marginal,0,104,1,0,0,0,0,0
+unseen,marginal,1,7,0,0,0,0,0,0
+novel,height,0,41,0,0,0,0,0,0
+novel,height,1,1,0,0,0,0,0,0
+novel,marginal,0,41,0,0,0,0,0,0
+novel,marginal,1,1,0,0,0,0,0,0

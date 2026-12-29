@@ -1,4 +1,4 @@
-"""Reconcile perturbation counts with the independent reader bound."""
+"""Reconcile fixed-coordinate scores with archived drawings and reader predictions."""
 
 import csv
 from pathlib import Path
