@@ -12,7 +12,7 @@ from experiments.structure import predict_mixture_windows as pred
 
 signed = base.signed
 store = base.store
-STUDY = "window_grade"
+STUDY = "mixture_window_grade"
 ARMS = base.ARMS
 LEVELS = base.LEVELS
 READERS = (
@@ -140,7 +140,7 @@ def tables(rows):
     }
     return {
         "window_programs.csv": list(totals.values()),
-        "window_pairs.csv": pairs,
+        "mixture_window_pairs.csv": pairs,
         "window_gate.csv": [gate],
     }
 
