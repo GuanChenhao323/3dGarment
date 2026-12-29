@@ -2211,3 +2211,5 @@ For S202 use [continuous correction](../docs/continuous-cut-results.md#replay) a
 For S204 [compare through-runs](../docs/seam-subdivision-results.md#replay) without changing the original stitch-level grades.
 
 For S205 [enumerate contact edits](../docs/single-contact-results.md#replay) on those same image proposals. Keep isolated nodes in the comparison after removing loops.
+
+For S206 follow [the incident tuple training and structural replay](../docs/incident-replay.md). The Repeat control weights a cross-panel decision once for each of its two panels in the auxiliary loss.
