@@ -1295,3 +1295,5 @@ Across [four image-conditioned plans per design](../docs/tuple-reach-results.md)
 ## S210. Signed command errors and geometric obstructions
 
 Nine designs have a proposal preserving sewn order and flip. Across their 423 seams, at least 37 commands require a type change. The minimum rises to 117 when donor and amount must also be correct. Even with exact declarations supplied, [independent length intervals](../docs/tuple-reach-results.md#signed-order-and-limited-movement) exclude at least 73 seams under the current 10 mm projection. Relaxing the bound to 20 mm would still exclude 29. The minima are optimized separately. They describe this projection family on these generated drawings.
+
+![Whole-plan coverage and the minimum number of unattainable seams on signed matches](tuple_reach.svg)

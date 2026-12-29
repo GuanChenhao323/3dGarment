@@ -23,3 +23,5 @@ sha256sum "$star/tuple_signed"/{first,all}/done.json
 | S290 | `1647dbd7e63c8d61c3270032cecc083a241dda4758f7357dae29e18f280c4fe6` | `0ef1bffd2495e80b9ba0a3494e78ba44235095ea243edf72506400e39d544f4c` |
 
 For S289 the participating graph disregards isolated panels. The incidence test includes them. The ordered-plan-with-program column tests two properties of the same plan, possibly on different maps. S290 requires a single signed map satisfying the entire criterion. Its edit totals condition on signed availability. The coverage columns keep the original denominators. All union columns allow selection using the reference.
+
+Regenerate the coverage and interval plot using `python -B -m experiments.structure.plot_tuple_reach`. The left scale counts designs and the right scale counts seams.

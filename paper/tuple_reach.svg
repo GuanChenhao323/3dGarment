@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" width="1060" height="510" role="img" aria-labelledby="title desc">
+<title id="title">Coverage on unfamiliar panel multigraphs</title>
+<desc id="desc">The left panel counts designs with a matching plan. The right counts seams that cannot meet a supplied command even if each edge moves independently.</desc>
+<rect width="1060" height="510" fill="#fff"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="26" y="37" font-size="26" fill="#142f45" font-weight="700" text-anchor="start">What can four generated plans cover?</text>
+<text x="26" y="65" font-size="17" fill="#405b70" font-weight="400" text-anchor="start">The evaluator may choose one intact plan per design for each test. These are upper bounds on coverage.</text>
+<rect x="26" y="84" width="1008.000" height="1" fill="#b8cbd5"/>
+<rect x="558" y="107" width="1.000" height="302" fill="#c3d4dd"/>
+<text x="26" y="125" font-size="20" fill="#142f45" font-weight="700" text-anchor="start">A   Designs with a matching plan</text>
+<text x="26" y="152" font-size="16" fill="#405b70" font-weight="400" text-anchor="start">Out of 42 images with unfamiliar panel multigraphs</text>
+<text x="26" y="190" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">All image prompts</text>
+<rect x="218" y="175" width="262.000" height="16" fill="#edf2f5"/>
+<rect x="218" y="175" width="262.000" height="16" fill="#142f45"/>
+<text x="522" y="190" font-size="18" fill="#142f45" font-weight="700" text-anchor="end">42</text>
+<text x="26" y="230" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">Stitch count</text>
+<rect x="218" y="215" width="262.000" height="16" fill="#edf2f5"/>
+<rect x="218" y="215" width="74.857" height="16" fill="#235996"/>
+<text x="522" y="230" font-size="18" fill="#235996" font-weight="700" text-anchor="end">12</text>
+<text x="26" y="270" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">Panel multigraph</text>
+<rect x="218" y="255" width="262.000" height="16" fill="#edf2f5"/>
+<rect x="218" y="255" width="68.619" height="16" fill="#235996"/>
+<text x="522" y="270" font-size="18" fill="#235996" font-weight="700" text-anchor="end">11</text>
+<text x="26" y="310" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">Signed sewing order</text>
+<rect x="218" y="295" width="262.000" height="16" fill="#edf2f5"/>
+<rect x="218" y="295" width="56.143" height="16" fill="#235996"/>
+<text x="522" y="310" font-size="18" fill="#235996" font-weight="700" text-anchor="end">9</text>
+<text x="26" y="350" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">Type and donor</text>
+<rect x="218" y="335" width="262.000" height="16" fill="#edf2f5"/>
+<rect x="218" y="335" width="12.476" height="16" fill="#006c66"/>
+<text x="522" y="350" font-size="18" fill="#006c66" font-weight="700" text-anchor="end">2</text>
+<text x="26" y="390" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">Full command</text>
+<rect x="218" y="375" width="262.000" height="16" fill="#edf2f5"/>
+<rect x="218" y="375" width="6.238" height="16" fill="#006c66"/>
+<text x="522" y="390" font-size="18" fill="#006c66" font-weight="700" text-anchor="end">1</text>
+<text x="586" y="125" font-size="20" fill="#142f45" font-weight="700" text-anchor="start">B   Seams outside the length budget</text>
+<text x="586" y="152" font-size="16" fill="#405b70" font-weight="400" text-anchor="start">Minimum across 423 seams on 9 signed matches</text>
+<rect x="683" y="175" width="1.000" height="146" fill="#e5dcd5"/>
+<text x="683" y="339" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">0</text>
+<rect x="752" y="175" width="1.000" height="146" fill="#e5dcd5"/>
+<text x="752" y="339" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">20</text>
+<rect x="821" y="175" width="1.000" height="146" fill="#e5dcd5"/>
+<text x="821" y="339" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">40</text>
+<rect x="890" y="175" width="1.000" height="146" fill="#e5dcd5"/>
+<text x="890" y="339" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">60</text>
+<rect x="959" y="175" width="1.000" height="146" fill="#e5dcd5"/>
+<text x="959" y="339" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">80</text>
+<text x="586" y="199" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">10 mm</text>
+<rect x="683" y="181" width="251.850" height="20" fill="#953921"/>
+<text x="1007" y="199" font-size="18" fill="#953921" font-weight="700" text-anchor="end">73</text>
+<text x="586" y="260" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">20 mm</text>
+<rect x="683" y="242" width="100.050" height="20" fill="#953921"/>
+<text x="1007" y="260" font-size="18" fill="#953921" font-weight="700" text-anchor="end">29</text>
+<text x="586" y="321" font-size="16" fill="#142f45" font-weight="400" text-anchor="start">40 mm</text>
+<rect x="683" y="303" width="24.150" height="20" fill="#953921"/>
+<text x="1007" y="321" font-size="18" fill="#953921" font-weight="700" text-anchor="end">7</text>
+<text x="586" y="367" font-size="16" fill="#405b70" font-weight="400" text-anchor="start">The solver receives the correct commands.</text>
+<text x="586" y="391" font-size="16" fill="#405b70" font-weight="400" text-anchor="start">Only 10 mm is used in the actual projection.</text>
+<rect x="26" y="427" width="1008.000" height="1" fill="#b8cbd5"/>
+<text x="26" y="460" font-size="16" fill="#405b70" font-weight="400" text-anchor="start">A signed match preserves cyclic order, partner and flip. The full command must also meet the 3 mm receiver test.</text>
+<text x="26" y="485" font-size="16" fill="#405b70" font-weight="400" text-anchor="start">The interval check relaxes endpoint sharing and cutting. Escaping exclusion does not establish feasibility.</text>
+</g>
+</svg>
