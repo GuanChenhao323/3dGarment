@@ -2195,3 +2195,5 @@ For S194 follow the [within-layout exchange](../docs/layout-exchange-replay.md),
 For S195 follow the [corner generation and evaluation procedure](../docs/corner-requests-replay.md). Compare the program at vector prediction, after allocation, after closure, in the serialized drawing and after solving. Use the same archived assignment to audit final outcomes.
 
 For S196 use the [sealed initial cut selections](../docs/cut-before-solving-results.md#reproduction) and verify that the fallback never changes an instruction or pairing. The intervention was motivated by S195 results.
+
+For S197 use the [supplied-layout replay](../docs/novel-realization-replay.md). Keep the independent grade separate from the supplied panel identities and from residuals measured on stored reference lengths.
