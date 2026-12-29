@@ -1,0 +1,6 @@
+arm,n,before,after,both,available,overlap,supplied,shared
+height,42,1,1,1,6,1,3,0
+repeat,42,1,1,1,6,1,3,1
+address,42,1,1,1,6,1,3,0
+incident,42,1,1,1,8,1,3,1
+union,42,3,3,3,9,3,3,1
