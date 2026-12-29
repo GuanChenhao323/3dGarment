@@ -1,0 +1,13 @@
+group,arm,n,different,unique,select_0,select_1,select_2,select_3,select_4
+all,height,500,205,1818,295,32,18,93,62
+all,repeat,500,206,1820,294,29,22,94,61
+all,address,500,210,1829,290,35,21,87,67
+all,incident,500,206,1815,294,40,27,82,57
+unseen,height,111,66,486,45,11,5,26,24
+unseen,repeat,111,63,481,48,10,6,27,20
+unseen,address,111,69,489,42,13,6,26,24
+unseen,incident,111,66,483,45,16,12,19,19
+novel,height,42,32,198,10,6,2,12,12
+novel,repeat,42,32,198,10,5,3,15,9
+novel,address,42,33,199,9,8,3,11,11
+novel,incident,42,33,198,9,7,7,11,8
