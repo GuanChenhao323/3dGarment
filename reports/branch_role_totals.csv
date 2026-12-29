@@ -1,0 +1,13 @@
+group,arm,n,kind,direction
+tested,aligned,34,3,3
+tested,local_shift,34,3,3
+tested,global_shift,34,6,6
+tested,joint_shift,34,1,1
+role,aligned,28,3,3
+role,local_shift,28,3,3
+role,global_shift,28,6,6
+role,joint_shift,28,1,1
+supported,aligned,24,3,3
+supported,local_shift,24,3,3
+supported,global_shift,24,6,6
+supported,joint_shift,24,1,1
