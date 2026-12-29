@@ -1,0 +1,5 @@
+# S279. Follow the changed matches and persistent cut failures
+
+Exploratory follow-up after the S278 decision. Inspect both heads on the one autonomous design that lost a complete initial assignment and the two supplied-condition gains in joint verification. Recompute the original panel assignments. Use each model's raw generated edges with the baseline panel map and vice versa. Count matched stitches, displaced panel slots and complete cases for each combination. Swapping maps uses reference information and cannot affect scores.
+
+For every one of the 42 designs replay the final solver steps and check T1 per panel. Count designs, panels and common defects per check against the uncorrected Coupled model. For supplied addresses also compare with the anonymously serialized target in the same slots, including defects shared at the exact vertex or edge when the check identifies it. A shared self-intersection flag identifies the panel only. The curves and intersection locations can differ. Do not give credit for accepting a source defect. Keep all cases in the denominator.
