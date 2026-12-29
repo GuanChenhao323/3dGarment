@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="1000" height="390" role="img" aria-labelledby="title desc">
+<title id="title">Where does the image reader improve on lookup?</title>
+<desc id="desc">Most net gains occur on designs with partial matches. Among complete matches, both layouts gain on ease and lose on equal-length requests.</desc>
+<rect width="1000" height="390" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="31" fill="#162e42" text-anchor="start" font-weight="700" font-size="24">Where does the image reader improve on lookup?</text>
+<text x="20" y="58" fill="#465d70" text-anchor="start" font-weight="400" font-size="16">Net change in correct stitch instructions across the same 500 images, under the initial geometric assignment.</text>
+<rect x="20" y="78" width="960" height="1" fill="#cbd6dc"/>
+<text x="20" y="110" fill="#162e42" text-anchor="start" font-weight="700" font-size="19">A    By completeness of the match</text>
+<text x="540" y="110" fill="#162e42" text-anchor="start" font-weight="700" font-size="19">B    Within complete matches</text>
+<rect x="515" y="98" width="1" height="235" fill="#cbd6dc"/>
+<rect x="130" y="136" width="14" height="14" fill="#516984"/>
+<text x="151" y="149" fill="#465d70" text-anchor="start" font-weight="400" font-size="15">Partial</text>
+<rect x="249" y="136" width="14" height="14" fill="#006c68"/>
+<text x="270" y="149" fill="#465d70" text-anchor="start" font-weight="400" font-size="15">Complete</text>
+<text x="20" y="198" fill="#162e42" text-anchor="start" font-weight="700" font-size="16">Height</text>
+<rect x="130" y="175" width="227.85" height="34" fill="#516984"/>
+<text x="243.925" y="198" fill="white" text-anchor="middle" font-weight="700" font-size="16">+147</text>
+<rect x="357.85" y="175" width="66.65" height="34" fill="#006c68"/>
+<text x="391.175" y="198" fill="white" text-anchor="middle" font-weight="700" font-size="16">+43</text>
+<text x="434.5" y="198" fill="#162e42" text-anchor="start" font-weight="700" font-size="16">+190</text>
+<text x="756" y="149" fill="#465d70" text-anchor="middle" font-weight="700" font-size="15">Height</text>
+<rect x="744" y="160" width="1" height="152" fill="#b1c1cc"/>
+<text x="540" y="185" fill="#162e42" text-anchor="start" font-weight="400" font-size="15">Equal length</text>
+<rect x="719.68" y="172" width="24.32" height="16" fill="#99440a"/>
+<text x="713.68" y="185" fill="#99440a" text-anchor="end" font-weight="700" font-size="15">-19</text>
+<text x="540" y="223" fill="#162e42" text-anchor="start" font-weight="400" font-size="15">Ease</text>
+<rect x="744" y="210" width="71.68" height="16" fill="#006c68"/>
+<text x="821.6800000000001" y="223" fill="#006c68" text-anchor="start" font-weight="700" font-size="15">+56</text>
+<text x="540" y="261" fill="#162e42" text-anchor="start" font-weight="400" font-size="15">Gather 1.10</text>
+<rect x="744" y="248" width="0.0" height="16" fill="#465d70"/>
+<text x="750.0" y="261" fill="#465d70" text-anchor="start" font-weight="700" font-size="15">0</text>
+<text x="540" y="299" fill="#162e42" text-anchor="start" font-weight="400" font-size="15">Gather > 1.10</text>
+<rect x="744" y="286" width="7.68" height="16" fill="#006c68"/>
+<text x="757.68" y="299" fill="#006c68" text-anchor="start" font-weight="700" font-size="15">+6</text>
+<text x="20" y="276" fill="#162e42" text-anchor="start" font-weight="700" font-size="16">Marginal</text>
+<rect x="130" y="253" width="189.1" height="34" fill="#516984"/>
+<text x="224.55" y="276" fill="white" text-anchor="middle" font-weight="700" font-size="16">+122</text>
+<rect x="319.1" y="253" width="43.4" height="34" fill="#006c68"/>
+<text x="340.8" y="276" fill="white" text-anchor="middle" font-weight="700" font-size="16">+28</text>
+<text x="372.5" y="276" fill="#162e42" text-anchor="start" font-weight="700" font-size="16">+150</text>
+<text x="912" y="149" fill="#465d70" text-anchor="middle" font-weight="700" font-size="15">Marginal</text>
+<rect x="900" y="160" width="1" height="152" fill="#b1c1cc"/>
+<rect x="857.76" y="172" width="42.24" height="16" fill="#99440a"/>
+<text x="851.76" y="185" fill="#99440a" text-anchor="end" font-weight="700" font-size="15">-33</text>
+<rect x="900" y="210" width="57.6" height="16" fill="#006c68"/>
+<text x="963.6" y="223" fill="#006c68" text-anchor="start" font-weight="700" font-size="15">+45</text>
+<rect x="900" y="248" width="0.0" height="16" fill="#465d70"/>
+<text x="906.0" y="261" fill="#465d70" text-anchor="start" font-weight="700" font-size="15">0</text>
+<rect x="900" y="286" width="20.48" height="16" fill="#006c68"/>
+<text x="926.48" y="299" fill="#006c68" text-anchor="start" font-weight="700" font-size="15">+16</text>
+<rect x="20" y="340" width="960" height="1" fill="#cbd6dc"/>
+<text x="20" y="369" fill="#465d70" text-anchor="start" font-weight="400" font-size="15">A complete match pairs every generated stitch with one reference stitch and covers every reference stitch.</text>
+</g></svg>
