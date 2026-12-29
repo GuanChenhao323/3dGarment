@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" role="img" aria-labelledby="title desc">
+<title id="title">Whole-design changes from training incident seams together</title>
+<desc id="desc">Gains and losses compare the same 500 images. Reference assistance is a separate diagnostic.</desc>
+<rect width="1040" height="700" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="28" y="40" font-size="26" font-weight="700" text-anchor="start" fill="#142f45">Training all incident seams of a panel together</text>
+<text x="28" y="69" font-size="16" font-weight="400" text-anchor="start" fill="#405b70">500 development images     /     Counts are paired by design. Intervals resample 325 contour groups.</text>
+<text x="28" y="107" font-size="15" font-weight="700" text-anchor="start" fill="#405b70">Outcome</text>
+<text x="365" y="107" font-size="15" font-weight="700" text-anchor="end" fill="#405b70">Gained</text>
+<text x="441" y="107" font-size="15" font-weight="700" text-anchor="end" fill="#405b70">Lost</text>
+<text x="697" y="107" font-size="15" font-weight="700" text-anchor="middle" fill="#405b70">Change in percentage points</text>
+<text x="1000" y="107" font-size="15" font-weight="700" text-anchor="end" fill="#405b70">Net change</text>
+<text x="530.0" y="130" font-size="14" font-weight="400" text-anchor="middle" fill="#405b70">-10</text>
+<text x="613.5" y="130" font-size="14" font-weight="400" text-anchor="middle" fill="#405b70">-5</text>
+<text x="697.0" y="130" font-size="14" font-weight="400" text-anchor="middle" fill="#405b70">0</text>
+<text x="780.5" y="130" font-size="14" font-weight="400" text-anchor="middle" fill="#405b70">+5</text>
+<text x="864.0" y="130" font-size="14" font-weight="400" text-anchor="middle" fill="#405b70">+10</text>
+<rect x="18" y="144" width="1000" height="32" rx="4" fill="#edf3f6"/>
+<text x="28" y="166" font-size="17" font-weight="700" text-anchor="start" fill="#006c66">New planner versus Height</text>
+<line x1="530.0" y1="176" x2="530.0" y2="368" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="613.5" y1="176" x2="613.5" y2="368" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="697.0" y1="176" x2="697.0" y2="368" stroke="#7891a2" stroke-width="1.4"/>
+<line x1="780.5" y1="176" x2="780.5" y2="368" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="864.0" y1="176" x2="864.0" y2="368" stroke="#dfe8ee" stroke-width="1"/>
+<text x="28" y="198" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Panel multigraph</text>
+<text x="365" y="198" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">26</text>
+<text x="441" y="198" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">19</text>
+<line x1="675.63" y1="192" x2="765.16" y2="192" stroke="#006c66" stroke-width="2.5"/>
+<line x1="675.63" y1="187" x2="675.63" y2="197" stroke="#006c66" stroke-width="1.7"/>
+<line x1="765.16" y1="187" x2="765.16" y2="197" stroke="#006c66" stroke-width="1.7"/>
+<circle cx="720.38" cy="192" r="5" fill="#006c66"/>
+<text x="1000" y="198" font-size="17" font-weight="700" text-anchor="end" fill="#006c66">+1.4 pp</text>
+<text x="28" y="230" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Signed sewing order</text>
+<text x="365" y="230" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">23</text>
+<text x="441" y="230" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">21</text>
+<line x1="660.7" y1="224" x2="747.83" y2="224" stroke="#006c66" stroke-width="2.5"/>
+<line x1="660.7" y1="219" x2="660.7" y2="229" stroke="#006c66" stroke-width="1.7"/>
+<line x1="747.83" y1="219" x2="747.83" y2="229" stroke="#006c66" stroke-width="1.7"/>
+<circle cx="703.68" cy="224" r="5" fill="#006c66"/>
+<text x="1000" y="230" font-size="17" font-weight="700" text-anchor="end" fill="#006c66">+0.4 pp</text>
+<text x="28" y="262" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Complete geometric match</text>
+<text x="365" y="262" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">10</text>
+<text x="441" y="262" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">8</text>
+<line x1="673.67" y1="256" x2="732.92" y2="256" stroke="#006c66" stroke-width="2.5"/>
+<line x1="673.67" y1="251" x2="673.67" y2="261" stroke="#006c66" stroke-width="1.7"/>
+<line x1="732.92" y1="251" x2="732.92" y2="261" stroke="#006c66" stroke-width="1.7"/>
+<circle cx="703.68" cy="256" r="5" fill="#006c66"/>
+<text x="1000" y="262" font-size="17" font-weight="700" text-anchor="end" fill="#006c66">+0.4 pp</text>
+<text x="28" y="294" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">All instructions correct</text>
+<text x="365" y="294" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">4</text>
+<text x="441" y="294" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">2</text>
+<line x1="688.59" y1="288" x2="720.41" y2="288" stroke="#006c66" stroke-width="2.5"/>
+<line x1="688.59" y1="283" x2="688.59" y2="293" stroke="#006c66" stroke-width="1.7"/>
+<line x1="720.41" y1="283" x2="720.41" y2="293" stroke="#006c66" stroke-width="1.7"/>
+<circle cx="703.68" cy="288" r="5" fill="#006c66"/>
+<text x="1000" y="294" font-size="17" font-weight="700" text-anchor="end" fill="#006c66">+0.4 pp</text>
+<text x="28" y="326" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Verified geometry</text>
+<text x="365" y="326" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">5</text>
+<text x="441" y="326" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">4</text>
+<line x1="680.85" y1="320" x2="720.62" y2="320" stroke="#006c66" stroke-width="2.5"/>
+<line x1="680.85" y1="315" x2="680.85" y2="325" stroke="#006c66" stroke-width="1.7"/>
+<line x1="720.62" y1="315" x2="720.62" y2="325" stroke="#006c66" stroke-width="1.7"/>
+<circle cx="700.34" cy="320" r="5" fill="#006c66"/>
+<text x="1000" y="326" font-size="17" font-weight="700" text-anchor="end" fill="#006c66">+0.2 pp</text>
+<text x="28" y="358" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Joint pass</text>
+<text x="365" y="358" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">5</text>
+<text x="441" y="358" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">3</text>
+<line x1="686.08" y1="352" x2="722.94" y2="352" stroke="#006c66" stroke-width="2.5"/>
+<line x1="686.08" y1="347" x2="686.08" y2="357" stroke="#006c66" stroke-width="1.7"/>
+<line x1="722.94" y1="347" x2="722.94" y2="357" stroke="#006c66" stroke-width="1.7"/>
+<circle cx="703.68" cy="352" r="5" fill="#006c66"/>
+<text x="1000" y="358" font-size="17" font-weight="700" text-anchor="end" fill="#006c66">+0.4 pp</text>
+<rect x="18" y="377" width="1000" height="32" rx="4" fill="#edf3f6"/>
+<text x="28" y="399" font-size="17" font-weight="700" text-anchor="start" fill="#235996">Predicted versus lookup on the same new drawings</text>
+<line x1="530.0" y1="409" x2="530.0" y2="473" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="613.5" y1="409" x2="613.5" y2="473" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="697.0" y1="409" x2="697.0" y2="473" stroke="#7891a2" stroke-width="1.4"/>
+<line x1="780.5" y1="409" x2="780.5" y2="473" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="864.0" y1="409" x2="864.0" y2="473" stroke="#dfe8ee" stroke-width="1"/>
+<text x="28" y="431" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Verified geometry</text>
+<text x="365" y="431" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">4</text>
+<text x="441" y="431" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">10</text>
+<line x1="644.7" y1="425" x2="703.13" y2="425" stroke="#235996" stroke-width="2.5"/>
+<line x1="644.7" y1="420" x2="644.7" y2="430" stroke="#235996" stroke-width="1.7"/>
+<line x1="703.13" y1="420" x2="703.13" y2="430" stroke="#235996" stroke-width="1.7"/>
+<circle cx="676.96" cy="425" r="5" fill="#235996"/>
+<text x="1000" y="431" font-size="17" font-weight="700" text-anchor="end" fill="#235996">-1.2 pp</text>
+<text x="28" y="463" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Joint pass</text>
+<text x="365" y="463" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">4</text>
+<text x="441" y="463" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">1</text>
+<line x1="690.36" y1="457" x2="730.87" y2="457" stroke="#235996" stroke-width="2.5"/>
+<line x1="690.36" y1="452" x2="690.36" y2="462" stroke="#235996" stroke-width="1.7"/>
+<line x1="730.87" y1="452" x2="730.87" y2="462" stroke="#235996" stroke-width="1.7"/>
+<circle cx="707.02" cy="457" r="5" fill="#235996"/>
+<text x="1000" y="463" font-size="17" font-weight="700" text-anchor="end" fill="#235996">+0.6 pp</text>
+<rect x="18" y="482" width="1000" height="32" rx="4" fill="#edf3f6"/>
+<text x="28" y="504" font-size="17" font-weight="700" text-anchor="start" fill="#953921">Reference assistance on the new drawings</text>
+<line x1="530.0" y1="514" x2="530.0" y2="610" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="613.5" y1="514" x2="613.5" y2="610" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="697.0" y1="514" x2="697.0" y2="610" stroke="#7891a2" stroke-width="1.4"/>
+<line x1="780.5" y1="514" x2="780.5" y2="610" stroke="#dfe8ee" stroke-width="1"/>
+<line x1="864.0" y1="514" x2="864.0" y2="610" stroke="#dfe8ee" stroke-width="1"/>
+<text x="28" y="536" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Attach versus predicted</text>
+<text x="365" y="536" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">4</text>
+<text x="441" y="536" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">0</text>
+<line x1="700.23" y1="530" x2="723.99" y2="530" stroke="#953921" stroke-width="2.5"/>
+<line x1="700.23" y1="525" x2="700.23" y2="535" stroke="#953921" stroke-width="1.7"/>
+<line x1="723.99" y1="525" x2="723.99" y2="535" stroke="#953921" stroke-width="1.7"/>
+<circle cx="710.36" cy="530" r="5" fill="#953921"/>
+<text x="1000" y="536" font-size="17" font-weight="700" text-anchor="end" fill="#953921">+0.8 pp</text>
+<text x="28" y="568" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Execute versus attach</text>
+<text x="365" y="568" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">22</text>
+<text x="441" y="568" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">0</text>
+<line x1="727.02" y1="562" x2="818.06" y2="562" stroke="#953921" stroke-width="2.5"/>
+<line x1="727.02" y1="557" x2="727.02" y2="567" stroke="#953921" stroke-width="1.7"/>
+<line x1="818.06" y1="557" x2="818.06" y2="567" stroke="#953921" stroke-width="1.7"/>
+<circle cx="770.48" cy="562" r="5" fill="#953921"/>
+<text x="1000" y="568" font-size="17" font-weight="700" text-anchor="end" fill="#953921">+4.4 pp</text>
+<text x="28" y="600" font-size="16" font-weight="400" text-anchor="start" fill="#142f45">Execute versus predicted</text>
+<text x="365" y="600" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">26</text>
+<text x="441" y="600" font-size="16" font-weight="400" text-anchor="end" fill="#142f45">0</text>
+<line x1="737.55" y1="594" x2="833.21" y2="594" stroke="#953921" stroke-width="2.5"/>
+<line x1="737.55" y1="589" x2="737.55" y2="599" stroke="#953921" stroke-width="1.7"/>
+<line x1="833.21" y1="589" x2="833.21" y2="599" stroke="#953921" stroke-width="1.7"/>
+<circle cx="783.84" cy="594" r="5" fill="#953921"/>
+<text x="1000" y="600" font-size="17" font-weight="700" text-anchor="end" fill="#953921">+5.2 pp</text>
+<text x="28" y="649" font-size="15" font-weight="400" text-anchor="start" fill="#405b70">Dots show net differences. Bars show 95% paired intervals. A positive value favors the first method.</text>
+<text x="28" y="674" font-size="15" font-weight="400" text-anchor="start" fill="#405b70">Reference commands are available only for complete matches. All other outputs retain their original grades.</text>
+</g></svg>
