@@ -1,0 +1,9 @@
+# S261. Do additional directed plans admit accurate amounts?
+
+The [branch experiment](branch-supervision-results.md) selected Global for this follow-up after seeing its 221 complete directed plans on 500 images. The comparison is exploratory. It cannot promote a model on the S260 test. Do not alter predictions or solver inputs.
+
+Reuse the [ordered interval test](ordered-amounts.md) with S260 own and fixed layouts for all four readers. Require exact signed order, type, direction and median reproduction per design. With predicted refinement fixed, ask if every request can fit within 3 mm under the refinement's legal range, the empirical training ranges, and a shared value across varying entries of a bundle. Use one consistent signed correspondence per test. Allow the reference to select another refinement of the chosen structural option as a separate ceiling. Count failures on all designs including unmatchable structures. Never treat a feasibility result as an image-conditioned prediction.
+
+Compare Global to Height and Permuted in both layout settings. Report paired transitions at the directed, shared and median levels with grouped uncertainty. Among the newly directed designs measure how many are reachable with shared scales and how many reach the median criterion directly. Also measure how many median hits disappear among plans that retained direction. Include the 111 and 42 subgroups. On fixed layouts the any-refinement results must agree exactly across readers.
+
+Prioritize a separate amount reader on Global only if at least half the newly directed plans against Height are reachable with shared training scales on its own layouts and Global beats both controls by five shared-scale designs on both own and fixed layouts. Otherwise distinguish refinement or support limitations from numerical selection and lost layouts. These results govern further development only.
