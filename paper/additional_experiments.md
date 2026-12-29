@@ -1167,3 +1167,7 @@ The [blind four-source generator](../docs/source-selection-results.md) selected 
 ## S182. Errors within the same sewing call
 
 We [traced the decisions from S181](../docs/call-type-results.md) to the original calls that issued the sewing instructions. On those 28 layouts, 55 of 134 type errors had a correct sibling in a call requesting a uniform type. On 56 errors the model made the same wrong decision on every segment in the call. A plurality vote with privileged call membership raised complete type recovery from three to eight designs but repaired only 13 segments at a cost of eleven new errors. The vote ignores donor and amount.
+
+## S183. Image evidence conditional on a supplied layout
+
+In the [branch replacement study](../docs/branch-role-results.md), we held the 64 image-selected training sources and the reference layout fixed. On the same 28 designs the original model selected 546 correct types among 610 sleeve, BodiceHalf and cuff seams. Replacing just the local input with that from another design reduced the count to 527. The difference came entirely from sleeve and BodiceHalf calls, with a gain of 21 there and a loss of two at cuffs. Complete type recovery stayed at three. Replacing just the global input reduced the number of correct directions across all seams from 1,301 to 1,261 but increased the number of completely correct directed plans from three to six. These are conditional controls on an exploratory development subset.

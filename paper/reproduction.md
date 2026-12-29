@@ -2175,3 +2175,5 @@ For S178 follow the [spatial exchange replay](../docs/height-composition-results
 For S179 run the [source cover search](../docs/local-parent-support-results.md#reproduction) and verify against the original identity counts. For S180 follow the [blind list and scoring steps](../docs/source-selection-results.md#reproduction) in order. The original Height proposals, new source-limited proposals and conditional coverage measurements have separate receipts. Check `tests/test_parent_cover.py`, `tests/test_local_parent_reports.py` and `tests/test_selected_plan_reports.py`.
 
 For S181 follow the [long-list protocol](../docs/wide-source-results.md#reproduction). For S182 use the [call trace](../docs/call-type-results.md#reproduction) on the same sealed results. Check `tests/test_wide_source_reports.py`, `tests/test_call_vote.py` and `tests/test_call_type_reports.py`. The two layout-assisted studies use development references.
+
+For S183 follow the [image branch replay](../docs/branch-role-results.md#reproduction). Run `tests/test_branch_role_reports.py` to reconcile all four interventions against the earlier source and layout results.
