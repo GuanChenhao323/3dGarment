@@ -1,0 +1,4 @@
+model,control,autonomous_joint,autonomous_cut,autonomous_preserve,autonomous_fidelity,supplied_joint,supplied_cut,supplied_preserve,supplied_fidelity,pass
+local,coupled,1,0,0,1,1,1,1,1,0
+neighbor,coupled,1,1,0,1,1,1,1,1,0
+neighbor,local,1,1,1,1,0,1,1,1,0
