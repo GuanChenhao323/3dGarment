@@ -1,0 +1,9 @@
+# S259. Which part of the image informs operation selection?
+
+The [call trace](call-type-results.md) found unanimous errors concentrated at sleeves and cuffs. Before fitting a new image reader, measure the contribution of each input branch under the exact same candidate and layout restrictions. Reference-assisted development diagnosis only.
+
+The trained Height head adds global and local logits. Use the four combinations of global and local image identity, keeping the original Greedy64 list and correct named layout fixed. Rotate by 250 positions in the original 500 for each replaced branch. Reuse the archived forward routines. The local-shift output rotated by 250 is the global-shift control because the shift is its own inverse. Require exact replay of original logits and the S257 forced decisions and S258 segment labels. Score the 28 new graphs with possible roles. Recheck the 34 with structure and the 24 with shared support as sensitivity groups. These groups overlap. Retain every address and vote on none.
+
+Report segment type and direction, complete type and direction, and paired type gains and losses for each emitter. Primary contrast is the true image against local shift for Sleeve/BodiceHalf and cuff classes together. Report design-level paired signs, excluding ties only from the sign count, and contrast global shift and joint shift. Each comparison retains the list selected by the correct image. It measures score sensitivity conditional on this information.
+
+Consider additional localized image supervision only if replacing local evidence costs at least ten net correct sleeve/cuff types, the true local branch helps more designs than it hurts on those types, and it preserves at least as many complete type sets overall. Otherwise inspect image evidence beyond this fixed height window before fitting another regional head. A degradation under replacement need not imply that a more powerful branch would help.

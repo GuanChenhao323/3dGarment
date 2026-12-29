@@ -25,3 +25,18 @@ Greedy64 changed no individual pass on signed, directed or full relative to Heig
 2. **Instructions.** We fixed all named panel masks, partners and flips on the 34 supported layouts. We scored compatible storage orders by the log of their summed exponential scores and then chose the strongest available refinement. Every plan was recompiled and checked without renaming. Of [28 with all required directed roles available](../reports/wide_source_forced.csv), just three recovered every type and side. Two had an available median solution and neither was selected. The [1,445 seams on these 28 designs](../reports/wide_source_confusion.csv) had 134 type errors. Of 55 ease requests, 27 became gathers, three became equality and 25 retained ease. In the reverse direction 32 of 339 gathers became ease.
 
 The registered gate failed. We stop expanding the lists and withhold geometric claims. The forced comparison exposes a second failure even after supplying the missing structure. The extent to which multiple errors arise together within one sewing instruction is still open.
+
+## Reproduction
+
+Follow the [S256 replay](source-selection-results.md#reproduction). Keep its frozen prediction, score and depth receipts in the same private directory. Run generation before grading. To verify an already sealed full study add `--published` to each `--full` line.
+
+```bash
+taskset -c 27 "${cpu[@]}" -m experiments.structure.predict_wide_source "$ft" "$data" "$serial" "$plain" "$paired" "$star" "$v/features" "$v/../features"
+taskset -c 27 "${cpu[@]}" -m experiments.structure.predict_wide_source "$ft" "$data" "$serial" "$plain" "$paired" "$star" "$v/features" "$v/../features" --published
+taskset -c 27 "${cpu[@]}" -m experiments.structure.predict_wide_source "$ft" "$data" "$serial" "$plain" "$paired" "$star" "$v/features" "$v/../features" --full
+taskset -c 27 "${cpu[@]}" -m experiments.structure.grade_wide_source "$data" "$star" "$paired" "$refs" "$(sha256sum "$star/wide_source/all/done.json"|cut -d' ' -f1)"
+taskset -c 27 "${cpu[@]}" -m experiments.structure.grade_wide_source "$data" "$star" "$paired" "$refs" "$(sha256sum "$star/wide_source/all/done.json"|cut -d' ' -f1)" --published
+taskset -c 27 "${cpu[@]}" -m experiments.structure.grade_wide_source "$data" "$star" "$paired" "$refs" "$(sha256sum "$star/wide_source/all/done.json"|cut -d' ' -f1)" --full
+```
+
+Protocol `d30dc0ba`, generation `0d47be8d`, grading `cb8d025b`. Full receipts start with `2b0cc3357e7b27b6` and `663a3b8aca0bb0cf`. The public tables contain aggregate scores. Recompiled programs and image scores stay with the validation data.

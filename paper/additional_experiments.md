@@ -1159,3 +1159,11 @@ We allowed [local choices from different training designs](../docs/local-parent-
 ## S180. Choosing the sources from the image
 
 The [blind four-source generator](../docs/source-selection-results.md) selected each successive training row by the probability of the positive typed choices it added. It recovered 321 signed orders and 118 complete signed programs on 500 images, compared with 323 and 119 for unrestricted Height. The new graphs yielded four signed orders and no complete program. In the separate named capacity check, four selected rows retained only four of the 29 adjustable programs in S179. An exploratory extension to 64 rows retained 24 if the reference supplied the scale and only two under class medians. This extension measured candidate availability only.
+
+## S181. Decoding the longer lists
+
+[Extending both source policies to 64 rows](../docs/wide-source-results.md) returned six signed orders and zero directed programs on the 42 new graphs for each policy. Greedy64 and unrestricted Height agreed on every signed, directed and full pass across 500 designs. With the correct layout supplied on the 28 new graphs where Greedy64 offered all required roles, it selected three complete directed programs. This diagnosis gives the reader the missing addresses and flips.
+
+## S182. Errors within the same sewing call
+
+We [traced the decisions from S181](../docs/call-type-results.md) to the original calls that issued the sewing instructions. On those 28 layouts, 55 of 134 type errors had a correct sibling in a call requesting a uniform type. On 56 errors the model made the same wrong decision on every segment in the call. A plurality vote with privileged call membership raised complete type recovery from three to eight designs but repaired only 13 segments at a cost of eleven new errors. The vote ignores donor and amount.
