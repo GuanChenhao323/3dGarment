@@ -1,0 +1,16 @@
+group,arm,n,both,incidence,named,oriented,kind,direction,full,mode_oriented,mode_kind,mode_direction,mode_full,named_and_full
+all,aligned,500,339,331,77,317,211,199,115,317,165,157,108,74
+all,static,500,335,327,76,319,222,206,117,319,171,161,108,74
+all,marginal,500,348,339,74,328,173,162,108,328,173,162,108,71
+all,height,500,340,331,77,323,211,201,119,323,174,163,110,75
+all,union,500,380,369,83,362,259,243,123,362,192,180,113,81
+unseen,aligned,111,37,34,4,27,7,7,3,27,6,6,1,1
+unseen,static,111,33,31,3,27,9,9,4,27,8,8,2,1
+unseen,marginal,111,44,40,4,35,8,8,2,35,8,8,2,1
+unseen,height,111,41,38,4,32,10,10,5,32,8,8,2,2
+unseen,union,111,53,50,5,44,15,15,6,44,11,11,3,3
+novel,aligned,42,6,6,0,4,0,0,0,4,2,2,0,0
+novel,static,42,3,3,0,3,0,0,0,3,1,1,0,0
+novel,marginal,42,10,9,0,8,2,2,0,8,2,2,0,0
+novel,height,42,8,8,0,6,0,0,0,6,2,2,0,0
+novel,union,42,13,12,0,10,2,2,0,10,3,3,0,0
