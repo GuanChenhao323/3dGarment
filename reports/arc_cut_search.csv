@@ -1,0 +1,5 @@
+arm,method,locked,affected,only,whole,quarter,retained,optimizer,no_guard,length,motion,sweep,cut,degenerate
+autonomous,rigid,17,10,9,0,0,0,15,1,0,0,0,1,0
+autonomous,flexible,17,10,9,0,0,0,13,1,0,0,0,3,0
+supplied,rigid,16,8,7,1,0,0,14,0,0,0,0,1,0
+supplied,flexible,16,8,7,0,0,1,14,0,0,0,0,1,0
