@@ -2183,3 +2183,5 @@ For S184 follow the [matched fits and independent planning](../docs/branch-super
 For S187 follow the [native two-step checks](../docs/gather-response-results.md#reproduction). For S188 run the [interval checks](../docs/gather-sharing-results.md#reproduction) using the archived responses. Verify the reports with `tests/test_native_response_reports.py`, `tests/test_shared_gather_intervals.py` and `tests/test_gather_sharing_reports.py`.
 
 For S189 follow the [generated panel graph test](../docs/panel-gather-sharing-results.md#reproduction). Use `tests/test_panel_gather_groups.py` for the partition and interval examples and `tests/test_panel_gather_reports.py` for the two cohorts and the decision rule.
+
+For S190 run the [training interval, prediction and grading stages](../docs/local-gather-vote-results.md#reproduction) in order. Check `tests/test_gather_vote.py` and `tests/test_local_gather_reports.py`.
