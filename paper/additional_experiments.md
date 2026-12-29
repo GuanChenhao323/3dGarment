@@ -1257,3 +1257,11 @@ On the 42 supplied plans of S197, the original Coupled projection reduced the nu
 ## S201. A finite change that preserves every length
 
 Following S200, we [reflected consecutive chains](../docs/cut-reflection-results.md) of straight and Bézier edges about the line between their endpoints. A single reflection retained both endpoints and the internal lengths. Only two of 2,537 nontrivial alternatives on the autonomous plans produced cut-safe panels within 10 mm of the unsolved drawing. Neither cleared a whole design. Under supplied plans one design cleared cutting. Changing more than one edge offered no gain in whole designs over reflecting individual curves. Even ignoring the cap, only four autonomous designs had a clean candidate on every failed panel in this search.
+
+## S202. Which lengths need to stay fixed?
+
+We [optimized vertices and Bézier handles](../docs/continuous-cut-results.md) under the same 10 mm bound and rechecked each proposed panel. Holding every solved length fixed repaired four of 54 failing autonomous panels and left 25 designs failing. Allowing changes to unstitched lengths on the remaining failures repaired six more panels. Only one whole design cleared cutting. On the supplied plans both variants cleared three designs. No T2 or joint pass changed. Every vertex on 17 failing autonomous panels touched a circular arc. Fixing arcs in this formulation left those panels with no free variables.
+
+## S203. Can moving arcs unlock the remaining panels?
+
+We [allowed rigid arc motion and then changes in sweep](../docs/arc-cut-results.md) on panels with no free variables in S202. Both searches retained all earlier corrections and bounded displacement along the entire curve. Neither repaired any of the 17 locked autonomous panels. Of 16 such panels with supplied plans, one passed after a rigid movement. Another failure on the same design prevented a complete pass. The optimizer often failed to converge, so these results apply only to the tested searches.
