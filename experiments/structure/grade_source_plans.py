@@ -15,7 +15,7 @@ from experiments.structure import local_parent_support as capacity
 from experiments.structure import predict_source_plans as pred
 
 model = pred.model
-STUDY = "grade_source_plans"
+STUDY = "grade_selected_sources"
 SUPPORT = "871f35b090f0c2fb11d05c5956fa4c53cf7cf1a40b5e41edec348fdafd039bf3"
 ORDER = "ca098288903a74c1ef9c07ce9176fa459f8ec3f7762841c2334e76273765f2d8"
 ARMS = (*pred.ARMS, "height")
@@ -232,7 +232,7 @@ def tables(rows):
         "selected_copies.csv": copies,
         "selected_support.csv": list(capacities.values()),
         "selected_pairs.csv": pairs,
-        "selected_gate.csv": [decision(totals, capacities)],
+        "selected_plan_gate.csv": [decision(totals, capacities)],
     }
 
 
