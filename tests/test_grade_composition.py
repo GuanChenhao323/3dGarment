@@ -20,3 +20,13 @@ def test_counts_not_enough():
     assert g.decision(scores)["advance"]
     scores["all", "aligned"]["named"] = 9
     assert not g.decision(scores)["advance"]
+
+
+def test_reference_has_a_longer_stitch_record():
+    obj = {
+        "panels": [{"name": k, "edges": [0, 1, 2]} for k in ("a", "b")],
+        "stitches": [[["b", 2], ["a", 1], 1, "gather", 1.2]],
+    }
+    row = g.reference_layout(obj)
+    assert row["a", "b"] == ((1, 2, 3),)
+    assert len(obj["stitches"][0]) == 5

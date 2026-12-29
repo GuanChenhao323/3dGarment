@@ -186,7 +186,7 @@ def run(root, paired, refs, archive, full, published):
         if entry["novel"]:
             obj = json.loads(pop[i - 1]["geometry_text"])
             target = structure(obj)
-            r = encode(obj)
+            r = grade.reference_layout(obj)
             cuts = {c: search(idx, target, r) for c, idx in indices.items()}
             w = cuts["2"]["witness"]
             if (entry["source_graph"] != "absent" and "graph" not in w) or (

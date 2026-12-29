@@ -20,6 +20,12 @@ PRIOR = "b2fbdc4f3a93795b56bc64eeedcfd40e244beb21aa37e10abcf151eaa4830a0f"
 ARMS = (*pred.train.ARMS, "height")
 
 
+def reference_layout(obj):
+    # Reference records can append construction labels to each stitch.
+    # Only incidence is used to identify a training exposure.
+    return encode({**obj, "stitches": [s[:3] for s in obj["stitches"]]})
+
+
 def graph(s):
     g = nx.Graph()
     for k, n in json.loads(s):
@@ -76,7 +82,7 @@ def evaluate(items, sig, ref, exposure):
             raise ValueError("Nonmodal hidden labels")
         results[k] = baseline.grade(p, target, truth)
     source = exposure.test(
-        pred.train.mix.named(encode(json.loads(ref["geometry_text"])))
+        pred.train.mix.named(reference_layout(json.loads(ref["geometry_text"])))
     )
     return {
         "outputs": results,
