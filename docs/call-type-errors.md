@@ -1,0 +1,9 @@
+# S258. Are several operation mistakes part of one sewing call?
+
+Use only the frozen Greedy64 forced-layout outputs on the 34 [S257](wide-source-results.md) designs with an available named layout. Focus on the 28 with all required roles available, repeat on the 24 with adjustable support and all 34. These subsets overlap. This diagnosis uses privileged information. No edits to generated layouts, no fit and no E1.
+
+Recover the native sewing call from the per-design rule sequence in the harvested metadata. Reproduce both serialized labels, check all addresses, types, donors and the previous error counts. Keep an absent sequence as an isolated address. Different segments of a single call can request different operations. Record mixed calls separately. Never group segments merely because their values coincide.
+
+Count type mistakes by source family and the number of affected calls per design. On a homogeneous call, a wrong segment with a correct sibling might borrow that sibling's type. Count this optimistic opportunity, including the subset with a correct sibling on a different panel pair. Compare the actual plurality among the predicted types within each recorded call, retaining original predictions on ties. Include mixed calls in this policy. Compare with 200 within-design random partitions preserving group sizes using seed 258 and the frozen design rank. Report repairs, collateral damage and complete type sets. Donor side and amount are outside this diagnostic.
+
+Pursue a learned grouping for type voting only if at least half the errors on the 28 are recoverable from correct siblings, plurality gains at least three complete designs net, and the net seam improvement exceeds the 95th percentile of the partition control. If most errors have no such sibling, locate which call families need new evidence. Distinguish absent grouping, systematic wrong agreement and a split vote.
