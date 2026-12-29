@@ -2221,3 +2221,5 @@ For S208 run the [reference-only diagnostic](../docs/incident-replay.md#s288-dia
 For S209–210 use the [four-plan audit](../docs/tuple-replay.md). Replay each sealed prefix before the full run and preserve signed components, including panels with no stitches.
 
 For S211–212 follow the [allocation and command trace](../docs/tuple-replay.md#s291-and-s292). The transfer uses a fixed signed map and the independent checker continues to use geometric assignment.
+
+For S213 follow the [mixture training and signed evaluation](../docs/shared-program-mixture-results.md#reproduction). Both training runs use the same 18 orders. The controls with reference access are confined to evaluation.
