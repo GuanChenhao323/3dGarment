@@ -1195,3 +1195,7 @@ We [replayed 26 native designs](../docs/gather-response-results.md) from S186 an
 ## S188. Sharing an amount through local edits
 
 [Grouping by response signs](../docs/gather-sharing-results.md) produced 37 groups across the same 20 designs. Eleven admitted one continuous ratio per group within 3 mm that remained compatible under shared multiplicative changes across all tested edits. Eight admitted one value per garment at baseline. All nine failures of the response grouping already occurred before any edit. Native response signs are privileged evidence. These checks concern only selected failed declarations and do not establish recovery from pixels.
+
+## S189. Sharing amounts on the generated graph
+
+We [grouped all predicted gathers](../docs/panel-gather-sharing-results.md) using only the donor and receiving panel graph. The evaluator then chose continuous values for each group at a fixed signed correspondence. Of 221 correctly directed plans, 114 had at least one gather. All 114 admitted one value per ordered panel pair. Choosing the side with fewer panels in each connected component reduced 476 variables to 315 but left only 90 designs feasible. Seven of the 24 conflicts would have been missed by testing only the failed gathers. Holding ease at the predicted medians, feasible full programs fell from 199 to 179 of 500. The unmodified median predictor passed 118. We retain separate outputs per ordered pair.
