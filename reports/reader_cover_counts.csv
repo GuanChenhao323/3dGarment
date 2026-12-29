@@ -1,0 +1,13 @@
+group,n,directed,arm,zero,one,two,more,errors
+all,500,221,median,118,8,40,55,400
+all,500,221,mean,110,14,40,57,415
+all,500,221,axis,114,11,43,53,391
+all,500,221,full,114,11,43,53,391
+all,500,221,bundle,121,16,33,51,358
+all,500,221,single,121,15,33,52,362
+new,32,32,median,2,3,6,21,157
+new,32,32,mean,2,4,5,21,156
+new,32,32,axis,2,6,4,20,144
+new,32,32,full,2,6,4,20,144
+new,32,32,bundle,2,8,2,20,137
+new,32,32,single,2,8,2,20,139
