@@ -2191,3 +2191,5 @@ For S191 reproduce the [crossed layout experiment](../docs/crossed-reader-replay
 For S193 follow the [motion check with moving controls](../docs/cross-motion-results.md#reproduction). Check aggregate support, paired overlap and the outcome partitions with `tests/test_cross_motion_reports.py`.
 
 For S194 follow the [within-layout exchange](../docs/layout-exchange-replay.md), including the reciprocal checks on all 1,034 ordered pairs and the aggregate figure test.
+
+For S195 follow the [corner generation and evaluation procedure](../docs/corner-requests-replay.md). Compare the program at vector prediction, after allocation, after closure, in the serialized drawing and after solving. Use the same archived assignment to audit final outcomes.

@@ -70,3 +70,13 @@ corner_stages | cmp - reports/corner_stages.csv
 ```
 
 Add `--grade` followed by the final grade receipt to compare raw and final outcomes against every independently graded case. The first eight grading records produced `66e40db5549ca08026793b3834af80dba4d3485cbd55828d25072a7025666ddb`.
+
+## Independent outcomes
+
+The grade receipt was `839370e8531671c83968e8756db59c8c8c545dc6ba7289c0f6ca55242b1edcc4`. Compare the [paired scores](corner-requests-results.md) with the retrospective transition counts.
+
+```bash
+corner_stages --grade 839370e8531671c83968e8756db59c8c8c545dc6ba7289c0f6ca55242b1edcc4 | cmp - reports/corner_stages.csv
+taskset -c 27 "${cpu[@]}" -m experiments.structure.corner_transitions "$star" | cmp - reports/corner_transitions.csv
+taskset -c 27 "${cpu[@]}" -m pytest -q -p no:cacheprovider tests/test_corner_stage_reports.py tests/test_corner_stages.py tests/test_corner_reports.py tests/test_corner_transition_reports.py
+```
