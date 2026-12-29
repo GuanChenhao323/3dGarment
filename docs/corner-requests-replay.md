@@ -56,3 +56,17 @@ corner_grade --full
 ```
 
 On completed archives use `--full --published` for recomputation. The grade reads the S268 archive to verify the original independent drawing and each projection. Raw metrics include the issued instructions on unchanged coordinates. Final metrics check the same instructions after projection against the original independent matches and a new geometric match. Each rejection remains in the denominator. The initial shift is the peak L1 vertex difference from Free before the final solver and has no solver cap. The final peak uses that arm's own raw drawing as origin. Binary paired effects and fidelity differences use millionths. Distances use micrometers.
+
+## Check the intermediate lengths
+
+The 500-image drawing receipt was `cecc8831618358226f25a155282b5792ca4347045bb835f897cb9e4bf1a2d453`. The [stage audit](corner-stages.md) rechecks each projected pair by comparing distances to candidate rays. It evaluates the recorded vectors, goals and integrated lengths, then computes actual curve lengths before and after solving. Groups without a command of a given kind have no row. The two equality arms thus have no gather or ease group.
+
+```bash
+corner_stages() {
+    taskset -c 27 "${cpu[@]}" -m experiments.structure.audit_corner_stages "$star" cecc8831618358226f25a155282b5792ca4347045bb835f897cb9e4bf1a2d453 "$@"
+}
+corner_stages --first > /dev/null
+corner_stages | cmp - reports/corner_stages.csv
+```
+
+Add `--grade` followed by the final grade receipt to compare raw and final outcomes against every independently graded case. The first eight grading records produced `66e40db5549ca08026793b3834af80dba4d3485cbd55828d25072a7025666ddb`.
