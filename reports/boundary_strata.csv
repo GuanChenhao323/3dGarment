@@ -1,0 +1,8 @@
+group,boundary,n,unseen,novel,a,m,free,a_joint,m_joint,free_joint,panel_block,edge_block,rotated,m_gain,m_loss,free_gain,free_loss,rotated_gain,rotated_loss
+all,unsigned,164,76,35,4,4,4,2,2,0,0,0,0,0,0,0,0,0,0
+signed,sewn,125,22,3,63,63,56,26,23,23,43,19,60,3,3,4,11,3,6
+signed,exact,211,13,4,132,127,131,74,73,59,77,2,133,7,12,8,9,5,4
+role,sewn,48,15,2,18,18,14,0,0,0,27,3,17,2,2,2,6,1,2
+role,exact,71,8,3,23,25,24,0,0,0,47,1,24,6,4,3,2,2,1
+full,sewn,40,3,0,27,27,28,26,23,23,4,9,26,1,1,2,1,1,2
+full,exact,82,4,1,74,74,73,74,73,59,8,0,73,1,1,1,2,0,1

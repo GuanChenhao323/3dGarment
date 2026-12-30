@@ -1,0 +1,10 @@
+group,arm,groups,exact,sewn,better,worse,gap_ppm,advance
+signed,a,13,25,26,5,3,160256,1
+signed,m,13,25,26,5,2,179487,1
+signed,free,13,25,26,4,2,179487,1
+role,a,4,4,4,1,1,0,0
+role,m,4,4,4,1,0,250000,0
+role,free,4,4,4,1,0,250000,0
+full,a,5,13,10,3,1,366667,0
+full,m,5,13,10,3,1,366667,0
+full,free,5,13,10,2,1,266667,0
