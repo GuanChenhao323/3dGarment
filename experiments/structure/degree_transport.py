@@ -19,18 +19,28 @@ def balance(kernel, left, right):
     )
     check(all(np.max(np.abs(v.sum(1) - 1)) < 1e-10 for v in (left, right)))
     beta = np.ones_like(right)
-    for step in range(4096):
+    pending = np.arange(len(k))
+    out = np.empty_like(k)
+    worst = 0.0
+    for step in range(262144):
         alpha = 1 / np.einsum("nij,nj->ni", k, beta * right)
         beta = 1 / np.einsum("nij,ni->nj", k, alpha * left)
         if step < 3 or (step + 1) % 8 == 0:
             ratio = alpha[:, :, None] * k * beta[:, None, :]
-            err = max(
-                np.max(np.abs(np.einsum("nij,nj->ni", ratio, right) - 1)),
-                np.max(np.abs(np.einsum("nij,ni->nj", ratio, left) - 1)),
+            err = np.maximum(
+                np.max(np.abs(np.einsum("nij,nj->ni", ratio, right) - 1), axis=1),
+                np.max(np.abs(np.einsum("nij,ni->nj", ratio, left) - 1), axis=1),
             )
-            if err < 1e-8:
-                check(np.isfinite(ratio).all() and ratio.min() > 0)
-                return np.log(ratio), int(step + 1), float(err)
+            done = err < 1e-8
+            if done.any():
+                worst = max(worst, float(err[done].max()))
+                out[pending[done]] = ratio[done]
+                if done.all():
+                    check(np.isfinite(out).all() and out.min() > 0)
+                    return np.log(out), int(step + 1), worst
+                pending, k, beta, left, right = (
+                    v[~done] for v in (pending, k, beta, left, right)
+                )
     raise ValueError("Matrix scaling failed to converge")
 
 

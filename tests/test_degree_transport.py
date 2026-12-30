@@ -40,6 +40,18 @@ def test_relative_scaling(api):
         t.balance(-k, a, b)
 
 
+def test_independent_stopping(api):
+    d, _ = api
+    k = np.array([[[1.0, 1.0], [1.0, 1.0]], [[1.0, 0.0001], [0.0001, 1.0]]])
+    a = np.array([[0.2, 0.8], [0.5, 0.5]])
+    b = np.array([[0.3, 0.7], [0.50005, 0.49995]])
+    z, n, err = d.balance(k, a, b)
+    assert n > 4096 and err < 1e-8
+    np.testing.assert_allclose(z[0], 0, atol=1e-12)
+    np.testing.assert_allclose(np.exp(z[1]) @ b[1], 1, rtol=1e-8)
+    np.testing.assert_allclose(a[1] @ np.exp(z[1]), 1, rtol=1e-8)
+
+
 def test_factorization_and_search(api):
     d, Search = api
     keys = [("a",), ("b",), ("c",), ("a", "a"), ("a", "b"), ("b", "c")]
