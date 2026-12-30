@@ -1,0 +1,16 @@
+group,metric,higher,lower,groups,delta,lo,hi
+all,stitches,19,10,325,18000,-3832,40449
+all,incidence,20,9,325,22000,0,44535
+all,oriented,17,9,325,16000,-4016,37445
+all,exact,20,6,325,28000,7619,49485
+all,named,1,0,325,2000,0,6608
+unseen,stitches,4,5,111,-9009,-63063,45045
+unseen,incidence,4,5,111,-9009,-63063,45045
+unseen,oriented,2,4,111,-18018,-63063,27027
+unseen,exact,2,3,111,-9009,-45045,27027
+unseen,named,0,0,111,0,0,0
+novel,stitches,1,2,42,-23810,-119048,47619
+novel,incidence,1,2,42,-23810,-119048,47619
+novel,oriented,0,1,42,-23810,-71429,0
+novel,exact,0,1,42,-23810,-71429,0
+novel,named,0,0,42,0,0,0
