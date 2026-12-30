@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="590" viewBox="0 0 1440 590" role="img" aria-labelledby="title desc">
+<title id="title">From panel contacts to directed seam instructions</title>
+<desc id="desc">With the graph supplied, Joint recovers 25 signed orders on 42 unfamiliar designs. Of those, 21 admit the required roles and only three emit them.</desc>
+<rect width="1440" height="590" fill="white"/><g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="42" fill="#18394A" font-size="28" font-weight="700" text-anchor="start">A   Supplying panel connections</text>
+<text x="759" y="42" fill="#18394A" font-size="28" font-weight="700" text-anchor="start">B   Holding the recovered edges fixed</text>
+<text x="34" y="83" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">Joint reader on 42 unfamiliar panel graphs</text>
+<text x="759" y="83" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">Among the 25 signed matches with the graph supplied</text>
+<rect x="725" y="20" width="2" height="468" fill="#D3DEE3"/>
+<rect x="34" y="118" width="18" height="14" fill="#4D7595"/>
+<text x="61" y="132" fill="#18394A" font-size="20" font-weight="400" text-anchor="start">Correct multigraph</text>
+<rect x="309" y="118" width="18" height="14" fill="#00685F"/>
+<text x="336" y="132" fill="#18394A" font-size="20" font-weight="400" text-anchor="start">Correct signed order</text>
+<text x="34" y="205" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Image alone</text>
+<rect x="286" y="175" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="175" width="66.4" height="16" fill="#4D7595"/>
+<text x="678.6" y="190" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">8</text>
+<rect x="286" y="203" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="203" width="58.10000000000001" height="16" fill="#00685F"/>
+<text x="678.6" y="218" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">7</text>
+<text x="34" y="288" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">+ Panel names</text>
+<rect x="286" y="258" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="258" width="99.60000000000001" height="16" fill="#4D7595"/>
+<text x="678.6" y="273" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">12</text>
+<rect x="286" y="286" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="286" width="74.7" height="16" fill="#00685F"/>
+<text x="678.6" y="301" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">9</text>
+<text x="34" y="371" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">+ External contacts</text>
+<rect x="286" y="341" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="341" width="224.10000000000002" height="16" fill="#4D7595"/>
+<text x="678.6" y="356" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">27</text>
+<rect x="286" y="369" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="369" width="132.8" height="16" fill="#00685F"/>
+<text x="678.6" y="384" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">16</text>
+<text x="34" y="454" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">+ All stitch counts</text>
+<rect x="286" y="424" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="424" width="348.6" height="16" fill="#4D7595"/>
+<text x="678.6" y="439" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">42</text>
+<rect x="286" y="452" width="348.6" height="16" fill="#E6EDF1"/>
+<rect x="286" y="452" width="207.50000000000003" height="16" fill="#00685F"/>
+<text x="678.6" y="467" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">25</text>
+<text x="759" y="132" fill="#18394A" font-size="21" font-weight="700" text-anchor="start">All seam types and donor sides correct</text>
+<text x="759" y="188" fill="#18394A" font-size="21" font-weight="400" text-anchor="start">Image prediction</text>
+<rect x="1050" y="173" width="300" height="16" fill="#E6EDF1"/>
+<rect x="1050" y="173" width="36" height="16" fill="#00685F"/>
+<text x="1394" y="188" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">3</text>
+<text x="759" y="241" fill="#18394A" font-size="21" font-weight="400" text-anchor="start">Training mode</text>
+<rect x="1050" y="226" width="300" height="16" fill="#E6EDF1"/>
+<rect x="1050" y="226" width="72" height="16" fill="#4D7595"/>
+<text x="1394" y="241" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">6</text>
+<text x="759" y="294" fill="#18394A" font-size="21" font-weight="400" text-anchor="start">Best available roles</text>
+<rect x="1050" y="279" width="300" height="16" fill="#E6EDF1"/>
+<rect x="1050" y="279" width="252" height="16" fill="#934716"/>
+<text x="1394" y="294" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">21</text>
+<text x="759" y="357" fill="#18394A" font-size="21" font-weight="700" text-anchor="start">All roles and numerical targets correct</text>
+<text x="759" y="410" fill="#18394A" font-size="21" font-weight="400" text-anchor="start">Best fixed medians</text>
+<rect x="1050" y="395" width="300" height="16" fill="#E6EDF1"/>
+<rect x="1050" y="395" width="12" height="16" fill="#934716"/>
+<text x="1394" y="410" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">1</text>
+<text x="759" y="463" fill="#18394A" font-size="21" font-weight="400" text-anchor="start">Best shared scales</text>
+<rect x="1050" y="448" width="300" height="16" fill="#E6EDF1"/>
+<rect x="1050" y="448" width="216" height="16" fill="#934716"/>
+<text x="1394" y="463" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">18</text>
+<rect x="34" y="498" width="1360" height="2" fill="#D3DEE3"/>
+<text x="34" y="534" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">Each row in A adds reference information. Only the first row uses the image alone.</text>
+<text x="34" y="566" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">Brown bars give reference-assisted limits at fixed addresses. All counts precede coordinate generation.</text>
+</g></svg>
