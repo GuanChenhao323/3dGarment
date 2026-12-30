@@ -1,0 +1,8 @@
+group,n,joint_order,joint_kind,joint_donor,joint_full,bundle_order,bundle_kind,bundle_donor,bundle_full
+all,500,336,222,209,117,336,330,321,131
+novel,42,7,0,0,0,7,7,7,1
+external_new,14,2,0,0,0,2,2,2,0
+self_new,19,5,0,0,0,5,5,5,1
+multiple_new,9,0,0,0,0,0,0,0,0
+familiar,458,329,222,209,117,329,323,314,130
+unseen,111,35,7,6,4,35,34,33,8

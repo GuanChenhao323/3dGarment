@@ -1,0 +1,15 @@
+group,mode,n,order,kind,donor,median,bits3,bits5,shared,range
+all,sewn,500,499,494,493,180,295,450,479,479
+all,exact,500,496,489,489,173,258,435,473,473
+novel,sewn,42,42,39,39,3,6,28,34,34
+novel,exact,42,40,36,36,3,4,26,33,33
+external_new,sewn,14,14,12,12,0,1,9,11,11
+external_new,exact,14,13,11,11,0,0,8,10,10
+self_new,sewn,19,19,18,18,2,3,13,15,15
+self_new,exact,19,18,17,17,2,3,13,15,15
+multiple_new,sewn,9,9,9,9,1,2,6,8,8
+multiple_new,exact,9,9,8,8,1,1,5,8,8
+familiar,sewn,458,457,455,454,177,289,422,445,445
+familiar,exact,458,456,453,453,170,254,409,440,440
+unseen,sewn,111,110,106,105,17,34,83,97,97
+unseen,exact,111,107,101,101,17,25,80,96,96
