@@ -1,0 +1,16 @@
+# S347. Can independent Bézier motion make the issued commands executable?
+
+[The correspondence audit](optimal-transfer-ties.md) directs attention to the 27 signed programs that miss their own requests if panel ties cannot explain at least five lost designs. Test an actual solver on **all** 500 original S329 Joint layouts. The solver must never see the 27 labels, signed maps, validation scores or independent reference declarations. Read the sealed drawings, commands and baseline projections only. Repeat for image-conditioned count commands (Aligned), training Mode and Equal. Keep every original failure in the denominator.
+
+## Matched projection
+
+Keep the archived projection if it already satisfies all its own requests. Otherwise first test whether an isolated seam fails the [independent motion relaxation](projection-barriers.md). If so, retain the original solution and record the obstruction. For unresolved drawings that pass this necessary screen, try both alternatives from the original coordinates. Both share physical vertices, preserve winding of the projected chord relative to the initial direction, freeze arc shape, allow chord rotation, constrain the L1 motion of every vertex and Bézier control to 10 mm from its initial location, and minimize the sum of those individual motions. Linearly approximate lengths at the current drawing using quadrature derivatives. Each solve chooses absolute displacements relative to the original. Use the same five-iteration cap and 2.98 mm internal tolerance as [Turn](turning-seams.md).
+
+* Similarity binds interior Bézier controls to endpoint motion through the original normalized complex coordinates.
+* Flexible gives these controls their own positions. Only the corresponding linear equalities change. Convexity of the Bézier basis keeps every point within the displacement limit.
+
+Measure the nonlinear residuals after each step. Keep the first complete solution with all issued residuals at most 3 mm, no new degeneracy and no cutting defect beyond either the raw or archived output. Otherwise retain the original. Do not select the winning policy by design. Record trials privately and seal before scoring. Start with eight cases and one eligible pilot.
+
+## Decision
+
+Recompute independent checks only on accepted outputs. Keep the initial geometric correspondence and the original rematching test. Require all commands, self compliance and independent verification together. Audit outcomes on the 27 after sealing. Report complete counts, T2, cut failures, fixed and newly harmed reference seams, joint outcomes, IoU, stitch F1 and contour distance. Include the 111 and 42 subsets. Compare on the same drawings with paired contour intervals. Require at least five additional joint successes over Archive, more than Similarity, no additional cuts, no loss on the 42 and at most .002 decline in mean IoU or stitch F1 before adopting Flexible. A positive lower 95% bound against Similarity is required to attribute a clear gain to control motion. If fewer than five of the 27 survive even the isolated bound with complete initial coverage, prioritize changes to the initial drawing. Otherwise distinguish failures of the optimization from failures of the transferred instructions.
