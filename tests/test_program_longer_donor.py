@@ -1,9 +1,13 @@
+from pathlib import Path
+
 import pytest
 
-from experiments.structure.program_longer_donor import orient
 
+def test_orientation(monkeypatch):
+    pytest.importorskip("torch")
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from experiments.structure.program_longer_donor import orient
 
-def test_orientation():
     a, b, c, d, e, f = [[i, 0] for i in range(6)]
     ops = [["seam_equal", b, a], ["ease", c, d, 0.03], ["gather", f, e, 1.3]]
     lengths = [3, 4, 1, 2, 5, 5]

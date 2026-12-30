@@ -95,7 +95,7 @@ We report mean panel intersection over union (IoU) and stitch F1, with zeros for
 
 ### 5.1 What changes on the same drawing?
 
-Program produced 126 complete initial correspondences. On its 500 attempts, Emitted verified 76 designs against 59 under Equal. Twenty passed only under Emitted and three only under Equal. The paired advantage was 3.4 percentage points, with a design-level 95% interval of 1.6 to 5.4 points. Against [Length](../docs/reader-paths-results.md), Emitted gained 15 and lost one. Ten of those gains also passed Equal and Procedure. The [remaining five](../docs/verified-policy-intersections-results.md) were exactly the five lost when we enforced only predicted equalities. Restoring ease recovered four and restoring gathers recovered the other. These five span just three contour groups. Only two passed [Joint](../docs/paired8-instruction-channels-results.md). Requiring a fixed amount for explicit ease coefficients retained only the gather case. Choosing the longer edge as donor preserved all 500 verification decisions, even though it reversed six correct ease instructions among the five.
+Program matched 126 drawings completely. On all 500 attempts Emitted verified 76 against Equal’s 59, gaining 20 and losing three (3.4 points, design-level 95% interval 1.6 to 5.4). Against [Length](../docs/reader-paths-results.md), Emitted gained 15 and lost one. Ten gains passed Equal and Procedure. The [remaining five](../docs/verified-policy-intersections-results.md) spanned three contour groups and failed with predicted equalities alone. Restoring ease recovered four, gathers one. Only two passed [Joint](../docs/paired8-instruction-channels-results.md). Requiring fixed amounts for explicit ease coefficients retained only the gather case. Using the longer edge as donor reversed six correct ease commands among the five yet preserved all 500 verification decisions.
 
 ![Paired changes and two uncertainty intervals comparing emitted instructions with equality and lookup controls.](seam_contrasts.svg)
 
@@ -147,8 +147,8 @@ With [rigid correction](../docs/generated-zones-results.md), five pairs started 
 
 ## 7. Discussion
 
-Execution helps on recurring structures, where training lookup also works well. On independent drawings the gain over raw Geometry coexists with lower stitch F1. A single view may admit several constructions. We measure agreement with one documented target and cannot rule out other usable solutions.
+Execution and lookup both help on recurring structures. Gains over raw Geometry come with lower stitch F1. We score one documented construction per image. Others may also work.
 
-**Limits.** Protecting a supplied command can preserve the wrong donor. Edge subdivision can change which reference applies. Physical validation of the generated garments remains open.
+**Limits.** Execution can preserve a wrong donor. Subdivision can change matches. Physical validation remains open.
 
 The [reserved test](../docs/reserved-e1.md) compares T2 with raw Geometry on 2,000 images using a two-sided exact McNemar test. We report no outcome here. The [long study](manuscript.md), [supplement](additional_experiments.md) and [reproduction guide](reproduction.md) document controls and failure cases.
