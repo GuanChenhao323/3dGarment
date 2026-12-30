@@ -1,0 +1,11 @@
+# S323. Does the order of the reference panels affect complete seam matching?
+
+Use the same 500 Height drawings as S322. Use the archived S248 multigraph feasibility, structural grades and S322 initial matching. Partition incomplete designs first by unequal stitch totals (under and over), then incompatible participating multigraph, compatible but wrong signed order, signed order with different free boundaries, and exact discrete contour. Record any complete assignments outside signed order. Complete correspondence itself ignores flips. Include the 111 unfamiliar contours and the nested 42 graphs.
+
+## Numbering control
+
+The independent matcher uses minimum-cost assignments first on centered panel samples and then on edge samples. Test reference against itself, retaining names and stitch endpoints, and then reverse the order in which reference panels are presented to the assignment algorithm on the target side only. Reverse the same target order for Height. This changes no coordinates or labels. Confirm original matching and that total panel cost is unchanged. Check whether the self test changes physical pairs or their completeness. For Height also identify the designs whose chosen panel assignment still preserves the entire multigraph but the following edge match is incomplete. A failure of that multigraph check locates the obstacle in the selected panel assignment without proving that every other minimum would fail.
+
+For any panels with exactly zero mutual centered Chamfer cost, exchange each such pair of targets in isolation. Test only cost-neutral substitutions. Check the original reference map and the original Height map. Count designs with at least one altered stitch mapping or one change of completeness. These interventions are diagnostics. They do not define a new score or select a drawing. Report gains and losses separately and keep mismatches on every test in the denominator.
+
+Run eight cases, replay, then all 500. If exact duplicates or target reversal can restore at least one tenth of the 137 incomplete signed matches, prioritize the uncertainty in the assignment. Otherwise follow the first failing stage across these 137, using the actual chosen panel assignment. Inspect geometry on fixed autonomous plans when the panel stage dominates. Do not tune the matcher. Never access the reserved split.
