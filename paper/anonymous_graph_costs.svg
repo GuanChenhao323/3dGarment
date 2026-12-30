@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="646" viewBox="0 0 1440 646" role="img" aria-labelledby="title desc">
+<title id="title">Graph selection and the cost of correct counts</title>
+<desc id="desc">Five readers missed 116 graphs together. On 103 of these the required counts alone scored below the selected plan. The populations overlap.</desc>
+<rect width="1440" height="646" fill="white"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="56" fill="#18394A" font-weight="700" font-size="38" text-anchor="start">Why the correct panel graph loses</text>
+<text x="34" y="97" fill="#465F70" font-weight="400" font-size="23" text-anchor="start">Each reader predicts a complete plan from the same front image. The target permits panel renaming.</text>
+<rect x="34" y="123" width="1372.00" height="2" fill="#D8E2E6"/>
+<text x="34" y="174" fill="#18394A" font-weight="700" font-size="25" text-anchor="start">A   Correct graphs out of 500</text>
+<text x="750" y="174" fill="#18394A" font-weight="700" font-size="24" text-anchor="start">B   First restriction that rules out a correct graph</text>
+<text x="34" y="214" fill="#465F70" font-weight="400" font-size="20" text-anchor="start">One selected plan per image</text>
+<text x="750" y="214" fill="#465F70" font-weight="400" font-size="20" text-anchor="start">Only designs missed by all five readers</text>
+<text x="34" y="263" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Joint</text>
+<rect x="194" y="243" width="420.00" height="22" fill="#E6EDF0"/>
+<rect x="194" y="243" width="291.48" height="22" fill="#00685F"/>
+<text x="685" y="263" fill="#00685F" font-weight="700" font-size="22" text-anchor="end">347</text>
+<text x="34" y="316" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Vote</text>
+<rect x="194" y="296" width="420.00" height="22" fill="#E6EDF0"/>
+<rect x="194" y="296" width="287.28" height="22" fill="#00685F"/>
+<text x="685" y="316" fill="#00685F" font-weight="700" font-size="22" text-anchor="end">342</text>
+<text x="34" y="369" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Restricted</text>
+<rect x="194" y="349" width="420.00" height="22" fill="#E6EDF0"/>
+<rect x="194" y="349" width="282.24" height="22" fill="#00685F"/>
+<text x="685" y="369" fill="#00685F" font-weight="700" font-size="22" text-anchor="end">336</text>
+<text x="34" y="422" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Count</text>
+<rect x="194" y="402" width="420.00" height="22" fill="#E6EDF0"/>
+<rect x="194" y="402" width="280.56" height="22" fill="#00685F"/>
+<text x="685" y="422" fill="#00685F" font-weight="700" font-size="22" text-anchor="end">334</text>
+<text x="34" y="492" fill="#465F70" font-weight="400" font-size="20" text-anchor="start">With reference access</text>
+<text x="34" y="536" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Any of five</text>
+<rect x="194" y="516" width="420.00" height="22" fill="#E6EDF0"/>
+<rect x="194" y="516" width="322.56" height="22" fill="#4D7595"/>
+<text x="685" y="536" fill="#4D7595" font-weight="700" font-size="22" text-anchor="end">384</text>
+<rect x="750" y="246" width="19.00" height="19" fill="#934716"/>
+<text x="780" y="263" fill="#18394A" font-weight="400" font-size="20" text-anchor="start">Counts</text>
+<rect x="960" y="246" width="19.00" height="19" fill="#4D7595"/>
+<text x="990" y="263" fill="#18394A" font-weight="400" font-size="20" text-anchor="start">Partners</text>
+<rect x="1170" y="246" width="19.00" height="19" fill="#00685F"/>
+<text x="1200" y="263" fill="#18394A" font-weight="400" font-size="20" text-anchor="start">Port cover</text>
+<text x="750" y="309" fill="#18394A" font-weight="400" font-size="20" text-anchor="start">All misses  (n = 116)</text>
+<text x="1404" y="309" fill="#18394A" font-weight="700" font-size="21" text-anchor="end">103  /  9  /  4</text>
+<rect x="750" y="323" width="580.71" height="24" fill="#934716"/>
+<rect x="1330.7068965517242" y="323" width="50.74" height="24" fill="#4D7595"/>
+<rect x="1381.448275862069" y="323" width="22.55" height="24" fill="#00685F"/>
+<text x="750" y="399" fill="#18394A" font-weight="400" font-size="20" text-anchor="start">Unfamiliar contours  (n = 59)</text>
+<text x="1404" y="399" fill="#18394A" font-weight="700" font-size="21" text-anchor="end">52  /  5  /  2</text>
+<rect x="750" y="413" width="576.41" height="24" fill="#934716"/>
+<rect x="1326.406779661017" y="413" width="55.42" height="24" fill="#4D7595"/>
+<rect x="1381.8305084745764" y="413" width="22.17" height="24" fill="#00685F"/>
+<text x="750" y="489" fill="#18394A" font-weight="400" font-size="20" text-anchor="start">Unfamiliar graphs  (n = 30)</text>
+<text x="1404" y="489" fill="#18394A" font-weight="700" font-size="21" text-anchor="end">25  /  3  /  2</text>
+<rect x="750" y="503" width="545.00" height="24" fill="#934716"/>
+<rect x="1295.0" y="503" width="65.40" height="24" fill="#4D7595"/>
+<rect x="1360.4" y="503" width="43.60" height="24" fill="#00685F"/>
+<rect x="34" y="568" width="1372.00" height="2" fill="#D8E2E6"/>
+<text x="34" y="613" fill="#465F70" font-weight="400" font-size="20" text-anchor="start">All 116 graphs were feasible with target guidance. No full-menu decoder recovered one unaided. The three rows in B overlap.</text>
+</g></svg>
