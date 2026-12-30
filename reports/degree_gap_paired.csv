@@ -1,0 +1,17 @@
+group,scope,control,n,missing,narrower,wider,ties
+novel,all,joint,42,0,21,14,7
+novel,all,mean,42,0,16,18,8
+novel,all,shift,42,0,17,18,7
+novel,all,both,42,0,16,19,7
+novel,missed,joint,34,0,20,14,0
+novel,missed,mean,34,0,16,17,1
+novel,missed,shift,34,0,17,17,0
+novel,missed,both,34,0,16,18,0
+external_new,all,joint,14,0,10,2,2
+external_new,all,mean,14,0,5,7,2
+external_new,all,shift,14,0,7,5,2
+external_new,all,both,14,0,7,5,2
+external_new,missed,joint,11,0,9,2,0
+external_new,missed,mean,11,0,5,6,0
+external_new,missed,shift,11,0,7,4,0
+external_new,missed,both,11,0,7,4,0
