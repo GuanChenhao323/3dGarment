@@ -15,7 +15,9 @@ from sewable.gen.stitch_program import compact, expand
 base = prior.base
 audit = prior.audit
 store = pred.store
-STUDY = "grade_boundary_geometry"
+STUDY = "grade_boundary_geometry_v2"
+FIRST_CODE = "d11f6f96a9578afa2d24c635e6ce914e7f9c7a5af4b6f921e357531ce936eeec"
+FIRST_RECEIPT = "945c7287339becc93629e3df4c9514e9367f684b95911de87229146d14e95867"
 BOUNDARY = "7168ea81ebfc64518c4fbe9363a3967f46901ada5c316dfb5585a297066cd55c"
 HISTORY = "e73183149fdf3a1d5aba68c3817165c3cf6ada9acc48e64825b7d0b73d2ec34e"
 JOINT = ("raw", *pred.POLICIES)
@@ -24,7 +26,7 @@ PAIRS = (
     *(("joint_" + k, "height_" + k) for k in COMMON),
     *(("joint_aligned", "joint_" + k) for k in JOINT if k != "aligned"),
 )
-METRICS = (*base.METRICS, "strict", "valid", "cd_um")
+METRICS = (*base.METRICS, "valid", "cd_um")
 RAW = {"status": "ok", "step": {"solution": {}, "factor": 0.0}}
 
 
@@ -242,7 +244,7 @@ def tables(rows):
     }
 
 
-def run(root, paired, refs, archive, full, published):
+def run(root, paired, refs, archive, full, published, reuse=False):
     drawing = read(root / pred.STUDY / "protocol.json")
     hist = read(root / prior.STUDY / "protocol.json")
     if (
@@ -287,13 +289,35 @@ def run(root, paired, refs, archive, full, published):
     if full:
         store.old.base.check(root / STUDY, "first")
     pop = store.old.cohort(paired, refs)
+    if reuse:
+        old_path = root / "grade_boundary_geometry"
+        cfg = old_path / "protocol.json"
+        if read(cfg) != {**tag, "code": FIRST_CODE}:
+            raise ValueError("Changed grading inputs or helpers")
+        index = store.old.bind(old_path, FIRST_RECEIPT)
+        source = digest(cfg)
+
+    def process(i, items, sig):
+        if not reuse:
+            return grade(items, sig, pop[i - 1])
+        row = store.old.checked(old_path, index, i)
+        if (
+            row.pop("source") != source
+            or row.pop("input") != sig
+            or row.pop("rank") != i
+        ):
+            raise ValueError("Changed archive pairing")
+        if i <= 8 and compact(row) != compact(grade(items, sig, pop[i - 1])):
+            raise ValueError("Pilot grade differs from original")
+        return row
+
     store.stage(
         root,
         STUDY,
         tag,
         full,
         published,
-        lambda i, items, sig: grade(items, sig, pop[i - 1]),
+        process,
         tables,
     )
 
@@ -303,6 +327,6 @@ if __name__ == "__main__":
     for key in ("root", "paired", "refs"):
         parser.add_argument(key, type=Path)
     parser.add_argument("archive")
-    for key in ("full", "published"):
+    for key in ("full", "published", "reuse"):
         parser.add_argument("--" + key, action="store_true")
     run(**vars(parser.parse_args()))
