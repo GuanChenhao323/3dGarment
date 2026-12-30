@@ -95,7 +95,7 @@ We report mean panel intersection over union (IoU) and stitch F1, with zeros for
 
 ### 5.1 What changes on the same drawing?
 
-Program produced 126 complete initial correspondences. On its 500 attempts, Emitted verified 76 designs against 59 under Equal. Twenty passed only under Emitted and three only under Equal. The paired advantage was 3.4 percentage points, with a design-level 95% interval of 1.6 to 5.4 points. We also [removed every predicted nonequality](../docs/exempt-seams-results.md) from both the objective and the protection against new violations. This verified 71 designs. Restoring ease alone gave 75, gathers alone 72 and both 76. Just knowing which seams to exempt accounts for much of the gain.
+Program produced 126 complete initial correspondences. On its 500 attempts, Emitted verified 76 designs against 59 under Equal. Twenty passed only under Emitted and three only under Equal. The paired advantage was 3.4 percentage points, with a design-level 95% interval of 1.6 to 5.4 points. Against [Length](../docs/reader-paths-results.md), Emitted gained 15 and lost one. Ten of those gains also passed Equal and Procedure. The [remaining five](../docs/verified-policy-intersections-results.md) were exactly the five lost when we enforced only predicted equalities. Restoring ease recovered four and restoring gathers recovered the other. These five span just three contour groups.
 
 ![Paired changes and two uncertainty intervals comparing emitted instructions with equality and lookup controls.](seam_contrasts.svg)
 

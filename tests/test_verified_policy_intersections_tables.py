@@ -53,3 +53,18 @@ def test_identity_and_family():
             guide[name][k] for k in ("n", "add_ease", "add_gather", "contours", "sewn")
         ] == [5, 4, 1, 3, 3]
     assert guide["full_only"]["n"] == 0
+
+
+def test_manuscripts_distinguish_length_and_declarations():
+    cells = records("policy_intersections")
+    wins = [r for r in cells if r["emitted"] and not r["length"]]
+    assert sum(r["n"] for r in wins) == 15
+    assert sum(r["n"] for r in wins if r["equal"] and r["procedure"]) == 10
+    assert sum(r["n"] for r in cells if r["length"] and not r["emitted"]) == 1
+    for name in ("brief", "manuscript"):
+        text = (
+            Path(__file__).resolve().parents[1] / "paper" / (name + ".md")
+        ).read_text(encoding="utf8")
+        assert "Emitted gained 15 and lost one" in text
+        assert "three contour groups" in text
+        assert "verified-policy-intersections-results.md" in text
