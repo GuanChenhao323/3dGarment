@@ -1,0 +1,6 @@
+group,n,signed,kind,donor,amount,transfer,instruction,execution,cut,joint,outside_signed,different_rule
+all,500,336,234,217,122,101,101,101,100,100,2,2
+changed,23,22,22,22,0,0,0,0,0,0,0,0
+miss,18,17,17,17,0,0,0,0,0,0,0,0
+unseen,111,35,15,12,7,5,5,5,5,5,2,2
+novel,42,7,2,2,1,1,1,1,1,1,0,0
