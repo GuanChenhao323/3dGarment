@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660" role="img" aria-labelledby="title desc">
+<title id="title">What makes a sewing graph unfamiliar?</title>
+<desc id="desc">A schematic distinguishes new connections, self stitches and multiplicities. The only joint pass comes from a new arrangement of self stitches.</desc>
+<rect width="1400" height="660" fill="white"/><g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="54" font-size="36" fill="#18394A" text-anchor="start" font-weight="700">Which sewing connections were absent from training?</text>
+<text x="35" y="96" font-size="22" fill="#465F70" text-anchor="start" font-weight="400">42 development designs with unfamiliar stitch multigraphs, grouped by the first difference from 10,000 training patterns.</text>
+<path d="M35 124 H1365" stroke="#18394A" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="35" y="172" font-size="23" fill="#18394A" text-anchor="start" font-weight="700">First difference</text>
+<text x="590" y="172" font-size="22" fill="#18394A" text-anchor="middle" font-weight="700">Designs</text>
+<text x="730" y="172" font-size="22" fill="#18394A" text-anchor="middle" font-weight="700">Graph</text>
+<text x="870" y="172" font-size="22" fill="#18394A" text-anchor="middle" font-weight="700">Contour</text>
+<text x="1010" y="172" font-size="22" fill="#18394A" text-anchor="middle" font-weight="700">Own rules</text>
+<text x="1150" y="172" font-size="22" fill="#18394A" text-anchor="middle" font-weight="700">Verified</text>
+<text x="1290" y="172" font-size="22" fill="#18394A" text-anchor="middle" font-weight="700">Joint</text>
+<path d="M35 194 H1365" stroke="#BDCDD5" stroke-width="1" stroke-linecap="round" fill="none"/>
+<path d="M53 269 l46 -29 l46 29" stroke="#18394A" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M53 269 h92" stroke="#934716" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="53" cy="269" r="8" fill="#18394A"/>
+<circle cx="99" cy="240" r="8" fill="#18394A"/>
+<circle cx="145" cy="269" r="8" fill="#18394A"/>
+<text x="178" y="256" font-size="23" fill="#18394A" text-anchor="start" font-weight="600">External panel connections</text>
+<text x="590" y="254" font-size="28" fill="#18394A" text-anchor="middle" font-weight="700">14</text>
+<path d="M684 276 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M684 276 h19.71" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="730" y="254" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">3</text>
+<path d="M824 276 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M824 276 h6.57" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="870" y="254" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">1</text>
+<path d="M964 276 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M964 276 h72.29" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1010" y="254" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">11</text>
+<path d="M1104 276 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1150" y="254" font-size="28" fill="#465F70" text-anchor="middle" font-weight="400">0</text>
+<path d="M1244 276 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1290" y="254" font-size="28" fill="#465F70" text-anchor="middle" font-weight="700">0</text>
+<path d="M35 305 H1365" stroke="#BDCDD5" stroke-width="1" stroke-linecap="round" fill="none"/>
+<path d="M53 380 l46 -29 l46 29" stroke="#18394A" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M99 351 c-47 -43 47 -43 0 0" stroke="#934716" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="53" cy="380" r="8" fill="#18394A"/>
+<circle cx="99" cy="351" r="8" fill="#18394A"/>
+<circle cx="145" cy="380" r="8" fill="#18394A"/>
+<text x="178" y="367" font-size="23" fill="#18394A" text-anchor="start" font-weight="600">Panels with self stitches</text>
+<text x="590" y="365" font-size="28" fill="#18394A" text-anchor="middle" font-weight="700">19</text>
+<path d="M684 387 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M684 387 h24.21" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="730" y="365" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">5</text>
+<path d="M824 387 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M824 387 h14.53" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="870" y="365" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">3</text>
+<path d="M964 387 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M964 387 h67.79" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1010" y="365" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">14</text>
+<path d="M1104 387 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M1104 387 h4.84" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1150" y="365" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">1</text>
+<path d="M1244 387 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M1244 387 h4.84" stroke="#00685F" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1290" y="365" font-size="28" fill="#00685F" text-anchor="middle" font-weight="700">1</text>
+<path d="M35 416 H1365" stroke="#BDCDD5" stroke-width="1" stroke-linecap="round" fill="none"/>
+<path d="M53 491 l46 -29 l46 29" stroke="#18394A" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M53 491 q38 3 46 -29" stroke="#934716" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="53" cy="491" r="8" fill="#18394A"/>
+<circle cx="99" cy="462" r="8" fill="#18394A"/>
+<circle cx="145" cy="491" r="8" fill="#18394A"/>
+<text x="178" y="478" font-size="23" fill="#18394A" text-anchor="start" font-weight="600">Seam multiplicity</text>
+<text x="590" y="476" font-size="28" fill="#18394A" text-anchor="middle" font-weight="700">9</text>
+<path d="M684 498 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="730" y="476" font-size="28" fill="#465F70" text-anchor="middle" font-weight="400">0</text>
+<path d="M824 498 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="870" y="476" font-size="28" fill="#465F70" text-anchor="middle" font-weight="400">0</text>
+<path d="M964 498 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M964 498 h81.78" stroke="#4D7595" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1010" y="476" font-size="28" fill="#18394A" text-anchor="middle" font-weight="400">8</text>
+<path d="M1104 498 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1150" y="476" font-size="28" fill="#465F70" text-anchor="middle" font-weight="400">0</text>
+<path d="M1244 498 h92" stroke="#E2E9ED" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="1290" y="476" font-size="28" fill="#465F70" text-anchor="middle" font-weight="700">0</text>
+<path d="M35 527 H1365" stroke="#18394A" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="35" y="568" font-size="20" fill="#934716" text-anchor="start" font-weight="700">Schematic examples</text>
+<text x="259" y="568" font-size="20" fill="#465F70" text-anchor="start" font-weight="400">Dots represent panels. Brown lines illustrate a change to the sewing graph.</text>
+<text x="35" y="605" font-size="20" fill="#465F70" text-anchor="start" font-weight="400">Counts use the AA policy. Bars show fractions within each group. The checks are separate and can overlap.</text>
+<text x="35" y="636" font-size="20" fill="#465F70" text-anchor="start" font-weight="400">Contour checks the discrete boundary. Own rules checks the model’s instructions. Verification uses the target design.</text>
+</g></svg>
