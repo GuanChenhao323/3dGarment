@@ -2257,3 +2257,5 @@ For S233 use the [corrected ordinal score replay and sealed tie selection](../do
 For S234 replay [the fixed pairing menus](../docs/boundary-command-support-results.md#reproduction). For S235 [seal the count distribution and its chosen path](../docs/command-total-decoding-results.md#reproduction) before supplying either reference count.
 
 For S236 [verify both pilot weight hashes](../docs/learn-command-totals-results.md#reproduction), then fit on the training set and apply each network with the generated layout.
+
+For S237 use the [fixed Height drawings, independent scoring and minimum-motion check](../docs/count-transfer-results.md#reproduction). The reference motion screen is used only after the transfer scores are sealed.

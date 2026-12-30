@@ -1409,3 +1409,9 @@ All 114 type errors on 336 signed matches in S230 involved [a wrong total number
 ## S236. Learning counts from the image and generated layout
 
 The [count predictor](../docs/learn-command-totals-results.md) chose among jointly feasible numbers of gathers and ease commands. It recovered all operation types on 234 of the 500 designs, against 203 when trained without direct image input and 159 when given a displaced image. On the primary comparison against the per-bundle choice in S235 it gained 31 and lost 21 (+2.00 percentage points, 95% contour interval −0.85 to +4.91). Full signed command sets rose from 117 to 122. One was on an unfamiliar graph. Geometry was fixed at the discrete planning stage.
+
+## S237. Executing predicted counts on a different planner's drawings
+
+The [S236 count predictor on 500 existing Height drawings](../docs/count-transfer-results.md) recovered 99 complete programs against 96 for the original commands. Joint success increased from 78 to 79 (one gain, no losses, 95% paired interval 0 to +0.61 percentage points). Both methods verified 83 designs independently. A training lookup verified 84 and passed jointly on 74. Neither learned method achieved a joint pass on 111 unfamiliar contours.
+
+Of the 500 designs, 311 lacked complete seam correspondence. After transfer, 90 more lacked a complete program. Nineteen recovered the program but failed the seam test. One failed at cutting or rematching. Under the linear screen in [S251 of the research log](../docs/height-motion-results.md), all 19 required more than 10 mm of movement even with exact declarations. Two had gained full program recovery under transfer. Their minimum radii with the issued commands were 11.29 and 18.46 mm. This screen fixes the stitched directions and normalized curve shapes. [Aligning mesh vertices](../docs/mesh-length-and-command-counts.md) addresses a separate discretization problem.
