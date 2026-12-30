@@ -9,7 +9,7 @@ from tests.test_free_boundary_lengths import sample
 @pytest.mark.parametrize("flex", [True, False])
 def test_reference_free_motion(flex):
     p, ops = sample()
-    ans = solver.attempt(p, ops, flex, set())
+    ans = solver.attempt(p, ops, flex, solver.failures(p))
     assert ans["status"] == "accepted"
     q = solver.apply(p, ans["steps"][-1]["motion"])
     assert all(solver.residual(q, op) <= 3 for op in ops)
