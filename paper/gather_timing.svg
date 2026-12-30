@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="638" viewBox="0 0 1440 638" role="img" aria-labelledby="title desc">
+<title id="title">Drawing coordinates before and after gather correction</title>
+<desc id="desc">The left panel holds reference assignments fixed on 500 drawings. The right panel changes numerical gather instructions with reference assistance on 23 designs.</desc>
+<rect width="1440" height="638" fill="white"/><g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="35" y="45" fill="#18394A" font-size="28" font-weight="700" text-anchor="start">A   Changing the drawing</text>
+<text x="35" y="87" fill="#465F70" font-size="20" font-weight="400" text-anchor="start">Fixed-address passes after projection, out of 500</text>
+<text x="437" y="150" fill="#18394A" font-size="21" font-weight="600" text-anchor="middle">Assignment source</text>
+<text x="277" y="194" fill="#465F70" font-size="21" font-weight="500" text-anchor="middle">Free</text>
+<text x="435" y="194" fill="#465F70" font-size="21" font-weight="500" text-anchor="middle">Aligned</text>
+<text x="593" y="194" fill="#465F70" font-size="21" font-weight="500" text-anchor="middle">Mode</text>
+<text x="35" y="194" fill="#465F70" font-size="21" font-weight="500" text-anchor="start">Drawing</text>
+<text x="35" y="268" fill="#18394A" font-size="23" font-weight="600" text-anchor="start">Free</text>
+<rect x="201" y="218" width="152" height="84" fill="#00685F"/>
+<text x="277" y="272" fill="white" font-size="33" font-weight="700" text-anchor="middle">82</text>
+<rect x="359" y="218" width="152" height="84" fill="#E9F2F4"/>
+<text x="435" y="272" fill="#18394A" font-size="33" font-weight="700" text-anchor="middle">82</text>
+<rect x="517" y="218" width="152" height="84" fill="#E9F2F4"/>
+<text x="593" y="272" fill="#18394A" font-size="33" font-weight="700" text-anchor="middle">81</text>
+<text x="35" y="359" fill="#18394A" font-size="23" font-weight="600" text-anchor="start">Aligned</text>
+<rect x="201" y="309" width="152" height="84" fill="#E9F2F4"/>
+<text x="277" y="363" fill="#18394A" font-size="33" font-weight="700" text-anchor="middle">101</text>
+<rect x="359" y="309" width="152" height="84" fill="#00685F"/>
+<text x="435" y="363" fill="white" font-size="33" font-weight="700" text-anchor="middle">102</text>
+<rect x="517" y="309" width="152" height="84" fill="#E9F2F4"/>
+<text x="593" y="363" fill="#18394A" font-size="33" font-weight="700" text-anchor="middle">101</text>
+<text x="35" y="450" fill="#18394A" font-size="23" font-weight="600" text-anchor="start">Mode</text>
+<rect x="201" y="400" width="152" height="84" fill="#E9F2F4"/>
+<text x="277" y="454" fill="#18394A" font-size="33" font-weight="700" text-anchor="middle">98</text>
+<rect x="359" y="400" width="152" height="84" fill="#E9F2F4"/>
+<text x="435" y="454" fill="#18394A" font-size="33" font-weight="700" text-anchor="middle">98</text>
+<rect x="517" y="400" width="152" height="84" fill="#00685F"/>
+<text x="593" y="454" fill="white" font-size="33" font-weight="700" text-anchor="middle">98</text>
+<text x="35" y="549" fill="#465F70" font-size="19" font-weight="400" text-anchor="start">Green cells use each drawing’s own assignment.</text>
+<text x="35" y="588" fill="#465F70" font-size="19" font-weight="400" text-anchor="start">Each column keeps the same reference requests.</text>
+<rect x="710" y="25" width="2" height="580" fill="#D3DEE3"/>
+<text x="748" y="45" fill="#18394A" font-size="27" font-weight="700" text-anchor="start">B   Changing when the ratio is supplied</text>
+<text x="748" y="87" fill="#465F70" font-size="20" font-weight="400" text-anchor="start">23 reference-assisted cases on the same Coupled model</text>
+<rect x="748" y="133" width="17" height="17" fill="#4D7595"/>
+<text x="775" y="149" fill="#18394A" font-size="20" font-weight="400" text-anchor="start">Satisfies own requests</text>
+<rect x="1078" y="133" width="17" height="17" fill="#00685F"/>
+<text x="1105" y="149" fill="#18394A" font-size="20" font-weight="400" text-anchor="start">Joint pass</text>
+<text x="748" y="235" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Original</text>
+<rect x="930" y="209" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="209" width="395.0" height="18" fill="#4D7595"/>
+<text x="1375" y="227" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">23</text>
+<rect x="930" y="236" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="236" width="0.0" height="18" fill="#00685F"/>
+<text x="1375" y="254" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">0</text>
+<text x="748" y="309" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Draw only</text>
+<rect x="930" y="283" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="283" width="171.7391304347826" height="18" fill="#4D7595"/>
+<text x="1375" y="301" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">10</text>
+<rect x="930" y="310" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="310" width="0.0" height="18" fill="#00685F"/>
+<text x="1375" y="328" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">0</text>
+<text x="748" y="383" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Project only</text>
+<rect x="930" y="357" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="357" width="188.91304347826087" height="18" fill="#4D7595"/>
+<text x="1375" y="375" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">11</text>
+<rect x="930" y="384" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="384" width="171.7391304347826" height="18" fill="#00685F"/>
+<text x="1375" y="402" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">10</text>
+<text x="748" y="457" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Both</text>
+<rect x="930" y="431" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="431" width="395.0" height="18" fill="#4D7595"/>
+<text x="1375" y="449" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">23</text>
+<rect x="930" y="458" width="395" height="18" fill="#E9EFF2"/>
+<rect x="930" y="458" width="360.6521739130435" height="18" fill="#00685F"/>
+<text x="1375" y="476" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">21</text>
+<text x="748" y="549" fill="#465F70" font-size="19" font-weight="400" text-anchor="start">Both gained 11 joint passes over Project only.</text>
+<text x="748" y="588" fill="#934716" font-size="19" font-weight="600" text-anchor="start">One additional cut failed, missing the safety criterion.</text>
+</g></svg>
