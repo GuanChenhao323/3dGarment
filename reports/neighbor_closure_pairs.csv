@@ -1,0 +1,17 @@
+group,stage,n,gain,loss,tie,unresolved
+novel,triple,42,22,1,19,0
+novel,incidence,42,12,0,30,0
+novel,oriented,42,11,0,31,0
+novel,exact,42,9,0,33,0
+external_new,triple,14,8,1,5,0
+external_new,incidence,14,3,0,11,0
+external_new,oriented,14,3,0,11,0
+external_new,exact,14,2,0,12,0
+miss,triple,34,22,1,11,0
+miss,incidence,34,12,0,22,0
+miss,oriented,34,10,0,24,0
+miss,exact,34,8,0,26,0
+absent,triple,13,9,0,4,0
+absent,incidence,13,2,0,11,0
+absent,oriented,13,2,0,11,0
+absent,exact,13,2,0,11,0
