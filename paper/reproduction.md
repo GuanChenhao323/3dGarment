@@ -2241,3 +2241,5 @@ For S224 replay the [source endpoint corrections](../docs/terminal-zones-results
 For S225 use the [paired gravity-free replay](../docs/generated-zones-results.md#reproduction) after S224. The three qualifying pairs determine whether to run the longer study. They do not define its denominator.
 
 For S226 use the [header replay and cross-study checks](../docs/header-coverage-results.md#reproduction). Compare counts within the same stream and verify the two independent reference sequences before aligning them.
+
+For S227 follow the [240-frame protocol and pass-set comparison](../docs/gravity-zones-results.md#reproduction). Check the first 40 frames against S225 before evaluating the final state.
