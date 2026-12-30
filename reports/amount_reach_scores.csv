@@ -1,0 +1,9 @@
+subset,n,late,early,satisfied,outside,relaxed,excluded_seams,raw_over,final_over,max_final_um
+all,54,21,46,22,32,20,29,42,42,126377
+gather,43,10,35,11,32,20,29,41,41,126377
+ease,11,11,11,11,0,0,0,1,1,10942
+late_pass,21,21,21,21,0,0,0,9,9,30333
+late_miss,33,0,25,1,32,20,29,33,33,126377
+gain,25,0,25,0,25,15,22,25,25,126053
+neither,8,0,0,1,7,5,7,8,8,126377
+loss,0,0,0,0,0,0,0,0,0,0
