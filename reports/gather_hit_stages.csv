@@ -1,0 +1,6 @@
+stage,n,gain,loss,base,visual,better,worse,mixed
+incomplete,307,84,39,0,0,34,16,3
+roles,40,16,0,0,0,5,0,0
+ease,11,0,0,0,0,0,0,0
+gather,43,39,14,0,1,12,7,0
+correct,99,0,10,99,95,0,4,0
