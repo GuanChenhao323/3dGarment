@@ -1341,3 +1341,7 @@ Of the seven new complete matches against Point, two led to new joint passes. On
 ## S220. Sensitivity of joint success to boundary sampling
 
 We [recomputed the panel assignments](../docs/panel-swap-loss-results.md#full-cohort-sensitivity-check) before and after solving at 1 mm instead of 2 mm. Nothing moved in the stored patterns. At 1 mm, Swap, Point and Coupled passed jointly on 97, 96 and 95 designs. At the registered 2 mm they passed on 96, 94 and 96. Only one of Swap's two gains against Point at 2 mm survived on the same design. None of the 42 unfamiliar multigraphs passed jointly at either spacing.
+
+## S221. Learning panel degree counts
+
+We [added three losses](../docs/degree-count-results.md) to the same image planner. Each used probabilities of the existing mask options. Supervising the degree thresholds of individual panels recovered 340 of 500 graphs, compared with 340 for supervising expected counts, 337 for supervising count distributions and 331 without auxiliary supervision. On 42 unfamiliar graphs the counts were 7, 5, 6 and 8 respectively. The distribution loss gained two and lost three against individual supervision. None met the registered criterion to advance to drawing. The independent-panel approximation may be poor when the decoder must cover every sewn edge exactly once.

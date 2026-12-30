@@ -46,7 +46,7 @@ def test_coverage_and_historical_controls():
 def test_gate_matches_registration():
     t = {(r["group"], r["arm"]): r for r in read("degree_count_scores")}
     gate = read("degree_count_gate")
-    assert set(r["arm"] for r in gate) == set(MODELS)
+    assert {r["arm"] for r in gate} == set(MODELS)
     h = t["novel", "height"]
     a, b = t["novel", "count"], t["novel", "slot"]
     for r in gate:

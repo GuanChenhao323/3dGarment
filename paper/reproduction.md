@@ -2229,3 +2229,5 @@ For S214–215 use the [receiver comparison and numerical support trace](../docs
 For S216–217 follow the [continuous ratio and projection protocol](../docs/physical-ratio-results.md#reproduction). Seal the instruction lists and then the projected coordinates before each corresponding independent check. The final transfer table joins these two checks on the same layouts.
 
 For S218–220 use the [outline training, panel exchange and sensitivity replay](../docs/panel-swap-loss-results.md#reproduction). The 1 mm assignment is a diagnostic on unchanged drawings. Keep the registered 2 mm results in the comparison table.
+
+For S221 use the [degree loss fits and archived evaluation](../docs/degree-count-results.md#reproduction). Verify the training orders against Height and keep the pilot separate from the full fits.
