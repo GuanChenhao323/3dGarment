@@ -1,0 +1,7 @@
+# S312. Which stitch totals were absent?
+
+After [S305](edit-margin-results.md) compare the direction of count errors before any further optimization. Join the frozen seven S304 plans, the two S305 lists and their pooled set by ordered image and receipt. The common first plan need only be represented once. Inspect all 500 development cases, the nested 111 and 42, and the 26 where all seven missed. Pilot eight and check the count flags against the archived grades before aggregation. Do not train or choose candidates with reference information.
+
+Partition each population into exact stitch count available, every proposal short, every proposal long and a gap between proposed totals on opposite sides. On misses report the nearest absolute error of one, two, or at least three stitches. Count whether any plan had the correct panel count, and whether any could reach the two true totals by only adding stitches between currently free edges on existing panels. The optimistic test needs the right panel count, too few stitches and enough unused edge endpoints (two per added stitch). It allows arbitrary pairings. It does not establish graph feasibility, order or command correctness.
+
+If at least half of pooled misses on the 42 have that capacity, test edge activation at fixed panel count next. If a majority lie strictly inside the proposed range, prioritize filling interior count gaps. Otherwise measure panel inventory and boundary segmentation changes before another choice rule. Keep this diagnostic separate from image-only prediction and from E1.

@@ -2243,3 +2243,5 @@ For S225 use the [paired gravity-free replay](../docs/generated-zones-results.md
 For S226 use the [header replay and cross-study checks](../docs/header-coverage-results.md#reproduction). Compare counts within the same stream and verify the two independent reference sequences before aligning them.
 
 For S227 follow the [240-frame protocol and pass-set comparison](../docs/gravity-zones-results.md#reproduction). Check the first 40 frames against S225 before evaluating the final state.
+
+For S228 run [the two graph searches, grading and independent reconstruction](../docs/edit-margin-replay.md) in order. Separate the chosen plans from the per-metric ceilings.

@@ -1373,3 +1373,7 @@ On 500 development images, Program with Emitted had 108 T2 passes, ten with too 
 ## S227. A closed seam on a fallen garment
 
 We [extended the correction through gravity](../docs/gravity-zones-results.md) for all five initially clear pairs. With the two initial failures included, both command sources went from zero to two of seven designs that converged, ended clear and retained the opening around the body. The same two designs passed under both command sources. One also met all three deterioration limits. Neither had a peak seam gap within 3 mm. In a subsequent cross-check, all five corrected trajectories that met the gap threshold alone had fallen below the body.
+
+## S228. Searching for changes in connected panels
+
+We [ranked graph alternatives](../docs/edit-margin-results.md) by excess structural cost or by that cost per changed graph decision. The latter raised coverage on 42 unfamiliar graphs from 11 to 12 with three gains and two losses. On all five disagreements the other list lacked the correct stitch count. The image selectors recovered six and seven graphs respectively. The shared initial plan recovered eight. Both searches returned four plans per image, but normalization required 6,531 optimization calls against 1,500.
