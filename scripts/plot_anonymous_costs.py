@@ -50,7 +50,7 @@ def render():
     text(
         34,
         97,
-        "Each reader predicts a complete plan from the same front image. The target permits panel renaming.",
+        "Each reader predicts a complete plan from the same single image. The target permits panel renaming.",
         23,
         MUTED,
     )

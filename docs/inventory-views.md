@@ -1,0 +1,5 @@
+# S341. Retrospective input provenance check
+
+The first metadata check after S340 found a mixture of front and back files in the two paired JSONL splits. Verify that each arm received the same single path per design, the manifest hashes and feature protocols agree, and the pooled and cell feature records bind the same ordered image bytes. Count whether any identical render base path occurs with both suffixes within a split. Image files are currently inaccessible, so report this as provenance from manifests and archived hashes. Do not infer what a second view of the same design would have shown.
+
+Before inspecting per-view outcomes, fix separate counts for Joint, Local, Inventory and Program on all 500 development images and on the 42 unfamiliar graphs. Include missing graphs, S339 first exclusions, ordered instruction passes and the paired gain and loss against Joint. Use only existing graded predictions. No selection, training, or change to development gates. This is descriptive. View assignment can be confounded by the sampled designs. No E1 input or score enters this check. The 112 external fronts use a separate source.

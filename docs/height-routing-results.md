@@ -4,7 +4,7 @@
 
 ## What the image generator sees
 
-For each of 75 panel slots and 202 types of panel pair we computed a typical height on the 10,000 flat training layouts after initial placement. The four image windows from top to bottom received 25, 95, 82 and 75 output keys. Each local readout sees 5 by 12 cells from a front render. Alternatives that would omit a panel or connection see the same window as those that would include it. At inference neither the selected panels nor their true placements are given.
+For each of 75 panel slots and 202 types of panel pair we computed a typical height on the 10,000 flat training layouts after initial placement. The four image windows from top to bottom received 25, 95, 82 and 75 output keys. Each local readout sees 5 by 12 cells from a single render. The [view audit](inventory-views.md) covers both front and back images. Alternatives that would omit a panel or connection see the same window as those that would include it. At inference neither the selected panels nor their true placements are given.
 
 All three trained models use the same global input from four visual regions and the full pixel grid. Height routes the extra local readout according to training placement. Reverse routes it to the vertically opposite window. Mean uses the average embedding of the four windows. Shift takes the local features from the image 250 ranks away at inference in Height. Such a shift can produce inconsistent input. Regional is the prior [Regional Typed fit](regional-programs-results.md) without the added branch. Only Height, Mean and Reverse have matched training architectures.
 

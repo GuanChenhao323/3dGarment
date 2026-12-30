@@ -4,7 +4,7 @@
 <rect width="1440" height="646" fill="white"/>
 <g font-family="Arial, DejaVu Sans, sans-serif">
 <text x="34" y="56" fill="#18394A" font-weight="700" font-size="38" text-anchor="start">Why the correct panel graph loses</text>
-<text x="34" y="97" fill="#465F70" font-weight="400" font-size="23" text-anchor="start">Each reader predicts a complete plan from the same front image. The target permits panel renaming.</text>
+<text x="34" y="97" fill="#465F70" font-weight="400" font-size="23" text-anchor="start">Each reader predicts a complete plan from the same single image. The target permits panel renaming.</text>
 <rect x="34" y="123" width="1372.00" height="2" fill="#D8E2E6"/>
 <text x="34" y="174" fill="#18394A" font-weight="700" font-size="25" text-anchor="start">A   Correct graphs out of 500</text>
 <text x="750" y="174" fill="#18394A" font-weight="700" font-size="24" text-anchor="start">B   First restriction that rules out a correct graph</text>

@@ -1078,7 +1078,7 @@ Across all 500 images, 70 initially incorrect orders became available in the deg
 
 ## S165. Can the initial placement of each training panel guide image reading?
 
-We used the median height of each panel or seam bundle in the placed training drawings to [assign it a window](../docs/height-routing-results.md) in a front render. The window does not depend on the test drawing. All alternatives for the same key, including absence, share the window. All three models also see the entire image.
+We used the median height of each panel or seam bundle in the placed training drawings to [assign it a window](../docs/height-routing-results.md) in the supplied front or back render. The window does not depend on the test drawing. All alternatives for the same key, including absence, share the window. All three models also see the entire image.
 
 Routing by height recovered 323 signed orders on 500 designs. Reading the average of four windows recovered 306 and reversing their assignment recovered 298. The paired advantages were 3.4 percentage points (95% interval 0.20 to 6.77) and 5.0 points (1.79 to 8.39), resampling 325 reference contours. The original regional model without an added local branch recovered 313 (difference 2.0 points, −1.27 to 5.41).
 
