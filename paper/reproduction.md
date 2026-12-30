@@ -2285,3 +2285,5 @@ For S247 [reconstruct the five ceilings and train the garment-level decision](..
 For S248 [lock agreement and confidence choices before joining structural scores](../docs/graph-confidence-results.md#reproduction). The ceiling over five proposals is reference-assisted and used only to locate unavailable structures.
 
 For S249 [verify the five original action streams and search the 116 misses](../docs/local-graph-support-results.md#reproduction). No trial reached the node limit.
+
+For S250 [decode and seal six decision rules](../docs/full-menu-recovery-results.md#reproduction) before [minimizing correct graph costs with free panel renaming](../docs/anonymous-score-gaps-results.md#reproduction). The latter requires privileged target access.
