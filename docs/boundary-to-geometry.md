@@ -1,0 +1,15 @@
+# S329. Do the extra discrete contours survive coordinate generation?
+
+[Joint boundary supervision](boundary-energy-results.md) recovered 211 exact discrete contours against 195 for Height. [Aligned command counts](learn-command-totals-results.md) improved full program recovery under a structural comparison. Neither comparison requires the actual coordinates to establish the correspondence. Transfer the combination to the frozen [free coordinate generator](height-drawings.md). S324 changed both coordinates and command inputs, so use the command-independent starting geometry here.
+
+## Generation
+
+Use the same 500 development images including rejections. Use S314 Joint actions, stitches and operations, its training mode and the three S321 command streams Aligned, Layout and Shift. Preserve the original count fallback and switch only the count head input in the visual controls. Shift uses the same network with an image offset of 250, Layout a separate network trained without the direct visual vector. The generated layout, type allocation and addresses can still carry image information. Keep each complete generated stream intact. Generate one set of free coordinates per image. If actions match Height, reuse its frozen geometry and identical solutions, replaying the first eight images. Otherwise run the same decoder. Project each program with the same 10 mm bound. Include raw and equal controls. No targets or grades in generation. Seal generation before scoring. No changes to E1.
+
+## Paired scoring
+
+Use the production initial transfer, cut test, projected rematch, command compliance, 3 mm rule test, T2 and joint pass as in S322. Count rejects, corrections and new errors. Raw has no predicted program. Verify the S314 structure and report all 500, 111 unfamiliar contours and 42 unfamiliar graphs. Retain signed order and discrete exactness separately from geometric matching. Audit how often gains and losses of exact contours accompany changes in complete transfer and joint outcomes. Use the same contour-cluster bootstrap, 10,000 resamples with seed 1212.
+
+Primary comparison is Joint Aligned minus Height Aligned (S322), testing the change in the planning system with the same frozen global count head and same drawing backend. The local command allocator can change with the planner. Include Joint emitted versus Height emitted, mode versus mode and equality versus equality. Within Joint compare Aligned to emitted, mode, shifted, layout-only, equal and raw. The matched geometry comparison against mode tests prediction beyond retrieval. Compare against raw on endpoints independent of command output only.
+
+Require a positive lower 95% bound on primary joint gain, no decline in T2, verified or valid, no more cut failures and at most .002 mean loss in either IoU or stitch F1. Require at least as many joint successes as Joint mode and emitted. Otherwise retain the earlier system. Do not claim new graph generalization without a direct gain on that subset. Report visual count controls separately. No method selected after looking at individual results.
