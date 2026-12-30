@@ -2289,3 +2289,5 @@ For S249 [verify the five original action streams and search the 116 misses](../
 For S250 [decode and seal six decision rules](../docs/full-menu-recovery-results.md#reproduction) before [minimizing correct graph costs with free panel renaming](../docs/anonymous-score-gaps-results.md#reproduction). The latter requires privileged target access.
 
 Regenerate the S250 chart with `python scripts/plot_anonymous_costs.py`. Append `--check` to compare it to the checked-in SVG. The figure uses only aggregate CSVs.
+
+For S251 [fit and decode the three matched models](../docs/design-inventory-results.md#reproduction) and [reconcile the original image manifests and the per-view scores](../docs/inventory-views-results.md#reproduction).
