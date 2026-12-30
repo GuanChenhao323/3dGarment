@@ -1,0 +1,7 @@
+group,arm,n,fallbacks,persistent,removed,introduced,clean,union
+all,aa,500,87,85,2,0,413,104
+all,ma,500,76,72,4,0,424,104
+unseen,aa,111,39,38,1,0,72,7
+unseen,ma,111,31,31,0,0,80,7
+novel,aa,42,21,21,0,0,21,1
+novel,ma,42,19,19,0,0,23,1
