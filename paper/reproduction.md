@@ -2273,3 +2273,5 @@ For S242 [cross command timing and rerun the independent checker](../docs/count-
 For S243 [replay the AA transfer and compare program vectors](../docs/early-program-errors-results.md#reproduction) without changing coordinates or choosing a new assignment.
 
 For S244 [fit the shared visual and zero-input models](../docs/shared-gather-intervals-results.md#reproduction) on S267 training intervals. Seal all generated amounts before applying the S324 address map.
+
+Check the S243–S244 chart with `python scripts/plot_amount_recovery.py --check`. The chart reads only the two aggregate score files.

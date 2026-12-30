@@ -1449,3 +1449,7 @@ On the 500 drawings generated with early instructions, [169 lacked a compatible 
 ## S244. A shared image signal improves individual amounts but loses complete programs
 
 We [trained one visual representation across directed gather groups](../docs/shared-gather-intervals-results.md) to predict the ratios satisfying all represented training operations at 3 mm. The model correctly predicted 304 reference gathers on the original 500 development images, compared with 228 for the training median and 281 for an equally sized model trained without direct image features. It recovered one complete program and lost four relative to Median. The full-program difference was −0.60 percentage points (95% contour interval −1.48 to +0.21). We kept the original model. These are instruction grades at the original correspondence, before any new projection.
+
+![The effect of changing predicted amounts on overall programs](amount_recovery.svg)
+
+*Panel A separates first failures for the original S324 AA vector. Panel B changes variable gathers only. Zero input removes the direct visual vector during training and prediction. The generated layout still comes from an image. The two columns of bars in B have separate scales and start at zero.*
