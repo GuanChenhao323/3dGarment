@@ -2235,3 +2235,5 @@ For S221 use the [degree loss fits and archived evaluation](../docs/degree-count
 For S222 use the [seven-plan comparison](../docs/degree-selection-results.md#reproduction). The selector uses no grade archive. The separate evaluation verifies the links between each plan and its earlier grade.
 
 For S223 follow the [blind veto, exact instruction replay and independent scoring sequence](../docs/role-support-results.md#reproduction). The eligibility table joins the two audits by sealed prediction and checks every invariant mask.
+
+For S224 replay the [source endpoint corrections](../docs/terminal-zones-results.md#reproduction). Use the archived initial placements, original CPU environment and the signed distance to the same procedural mannequin for both controls.
