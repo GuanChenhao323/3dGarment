@@ -12,7 +12,7 @@ from experiments.structure import grade_command_totals as ordered
 from experiments.structure import grade_graph_confidence as parent
 from experiments.structure import predict_design_inventory as pred
 
-STUDY = "grade_inventory"
+STUDY = "grade_design_inventory"
 SPEC = Path("docs/design-inventory-ordered.md")
 ARMS = ("joint", *pred.fit.ARMS)
 store = pred.store
@@ -105,9 +105,9 @@ def tables(rows):
         ),
     }
     return {
-        "inventory_scores.csv": list(t.values()),
-        "inventory_pairs.csv": pairs,
-        "inventory_gate.csv": [{**gate, "draw": int(all(gate.values()))}],
+        "design_inventory_scores.csv": list(t.values()),
+        "design_inventory_pairs.csv": pairs,
+        "design_inventory_gate.csv": [{**gate, "draw": int(all(gate.values()))}],
     }
 
 
