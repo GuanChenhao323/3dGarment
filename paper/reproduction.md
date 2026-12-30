@@ -2303,3 +2303,5 @@ For S255 [seal both initial cut choices and evaluate the selected drawings](../d
 For S256 [rebuild the connectivity inventory and trace the sealed geometry scores](../docs/connectivity-levels-results.md#reproduction). Regenerate the figure with `python scripts/plot_contact_support.py` or add `--check` for comparison.
 
 For S257 [cross-check the two training vocabularies and the archived numerical bounds](../docs/contact-dictionary-results.md#reproduction), then [evaluate feasible scales on the actual first predictions](../docs/layout-scale-reach-results.md#reproduction).
+
+For S258 [generate, verify and evaluate the three four-proposal lists](../docs/linked-layouts-results.md#reproduction). Rebuild the illustration with `python scripts/plot_proposal_limits.py` or verify with `--check`.
