@@ -1,0 +1,13 @@
+# S368. Does the corrected gather need to enter before the drawing?
+
+The S367 cross leaves three recoveries for A under other assignments, including only two under Free. Do not interpolate toward a second head on these grounds. The S349 A drawing satisfies 102 complete joint checks out of 103 correct commands at actual geometric correspondence. First partition failures on all 500 by signed order, operation, donor, amount, geometric transfer, execution and cut. Check exceptions to nesting explicitly. Then isolate whether the S365 intervention would have been more useful before generating coordinates.
+
+## Matched intervention
+
+Use the same frozen Joint output and Coupled weights as S349. The S365 Center choice is a privileged correction obtained on Free's independent geometric assignment. Use it only on those original 23, including all 18 projection misses. Keep every other garment unchanged. This is a mechanism test. The recipient drawings, solver and command vectors are never chosen by their outcome. Compare all four combinations of A and C for drawing and execution. A is the original Aligned list, C is Center. AA uses its existing projection. AC projects the original A drawing with C. CA and CC use a new C drawing, then execute the two lists. Free with A and Free with C are the old S365 controls. The 10 mm L1 limit starts at each drawing, so also report shifts of the initial vertices. Reproduce the original A and Free drawings at every changed input, and verify both command lists there. Preserve failed drawings, invalid rules and failed projections.
+
+The first eight cases include one changed design. Replay this pilot. Seal generation separately from scoring. On new drawings recompute geometric assignment, score before and after projection, and check correspondence stability. Cross the final geometry with **Free's** fixed initial assignment to measure whether the original corrected requests are realized at the same addresses. Report complete correspondence, complete programs, own execution, verification, joint success, T2, cut failures, IoU, stitch F1 and contour distance. Use the 500-image denominator for aggregates, the 23 and 18 as conditional breakdowns, and the original 111 and 42 strata. Report paired changes.
+
+## Decision
+
+Pursue an autonomous early gather predictor only if CC gains at least five joint passes over AC on the 23, improves by at least five fixed-assignment passes, and introduces no net increase in cut failures there. If gains require reassignment, examine geometry transfer. If corrected commands still fail at their original addresses, separate execution errors from cutting failures. Irrespective of the outcome do not promote a reference-assisted system.
