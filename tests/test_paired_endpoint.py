@@ -85,6 +85,7 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
     tmp_path, monkeypatch
 ):
     """Synthetic input only. Exercise the real manifest, batch checks, grading and seals."""
+    import hashlib
     from pathlib import Path
     from types import SimpleNamespace
 
@@ -109,12 +110,13 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
     reserve = {
         "sources": {name: digest(hold / "inputs.jsonl")},
         "inputs_sha256": digest(hold / "inputs.jsonl"),
-        "split_sha256": "test",
+        "split_sha256": hashlib.sha256(b"{}").hexdigest(),
     }
     record_json(hold / "reservation.json", reserve)
+    monkeypatch.setattr(ep, "RESERVATION", digest(hold / "reservation.json"))
     record_json(
         study / "paired/paired.json",
-        {"splits": "test", "smoke": False, "max_new_tokens": 8192},
+        {"splits": reserve["split_sha256"], "smoke": False, "max_new_tokens": 8192},
     )
     base = {"batch": ep.dev.BATCH}
     frozen = {
@@ -125,7 +127,7 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
         **{a: {"arm": a, "weights": a} for a in ep.ARMS},
     }
     monkeypatch.setattr(ep, "preflight", lambda *_: (reserve, base, frozen))
-    monkeypatch.setattr(ep.controls, "freeze", lambda _: ({"fit": "fake"}, []))
+    monkeypatch.setattr(ep.controls, "freeze", lambda _: ({"fit": ep.controls.FIT}, []))
     monkeypatch.setattr("grade_stitch_addresses.expected", lambda *_: {"fake": 1})
     monkeypatch.setattr(
         score, "reference", lambda _: (SimpleNamespace(stitches=[1]), None)
@@ -173,7 +175,7 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
     shard.mkdir(parents=True)
     splits = shard.parent / "splits.json"
     splits.write_text("{}")
-    reserve["split_sha256"] = digest(splits)
+    assert reserve["split_sha256"] == digest(splits)
     for j in range(3):
         with (shard / f"test-{j:05d}.jsonl").open("w") as f:
             for r in records[j::3]:
@@ -219,3 +221,19 @@ def test_full_stream_blocks_missing_tail_then_retains_all_failures(
     assert read(out / "grade/summary.json")["program_predicted"]["status"] == {
         "generation_rejected": N
     }
+    from experiments.structure import audit_reader_paths as report
+
+    monkeypatch.setattr(report, "TEST", digest(out / "plan.json"))
+    receipt = digest(out / "harvest_sensitivity.json")
+    with pytest.raises(ValueError):
+        report.load(out, None, "0" * 64)
+    pairs, replay = report.load(out, None, receipt)
+    assert replay == result and len(pairs) == N
+    effects = report.paths.summarize(pairs)
+    assert len(effects) == 142 and all(r["ties"] == N for r in effects)
+    assert report.crosscheck(effects, result["exact"]) == 1
+    # Even an edit to the final blind case must invalidate publication.
+    last = out / "controls_blind/case_2000.json"
+    last.write_bytes(last.read_bytes() + b" ")
+    with pytest.raises(ValueError):
+        report.load(out, None, receipt)
