@@ -110,7 +110,7 @@ def run(grade, root, published):
                     **s,
                 }
             )
-    out = root / "reader_overlap/all"
+    out = root / "paired_reader_profiles/all"
     if not published:
         out.mkdir(parents=True, exist_ok=True)
     hashes = {}
