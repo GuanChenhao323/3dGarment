@@ -1503,3 +1503,13 @@ An [earlier text reader](../docs/description-rescue-results.md) recovered 19 of 
 At fixed weights, restoring text added 20 net correct graphs but only two net complete signed programs. Against the original image reader, the multimodal model recovered 17 fewer graphs and six fewer signed programs. On the 116 selected failures it recovered 16 graphs and zero full signed programs. We retained the image reader.
 
 We then [fixed the initial drawing and every predicted stitch](../docs/description-commands-results.md) to isolate changes in the commands. Reading matching descriptions changed 397 commands on 121 designs, with five additional net command hits. Complete instruction recovery reached 100 garments with matching descriptions, 97 with the same model receiving no text, 100 with shifted descriptions and 99 with the original image reader. Independent matching covered every stitch on only 191 designs. No additional projection was performed.
+
+## S253. Do the same matched edges carry and satisfy the right instructions?
+
+![Signed programs, independent verification and controlled motion](projection_outcomes.svg)
+
+On the 500 Joint layouts the image-conditioned count reader issued 122 complete programs under a [signed cyclic correspondence](../docs/simultaneous-transfer-results.md). We checked the final lengths under the very same reference correspondence. Of the 122, 27 failed their own requests, 95 satisfied both request lists and 92 also passed cutting. The original joint evaluation accepted 82, all within those 92. The ten additional witnesses had incomplete geometric transfer. Only three admitted a compatible panel assignment with no additional cost both before and after projection. None retained the original within-panel edge assignments on both drawings.
+
+We [allowed chord rotation](../docs/flexible-control-motion-results.md) and compared similarity motion with independently movable Bézier controls, bounding every vertex and control by the original 10 mm L1 limit. Both retry policies reached 85 joint passes. Relative to the archived output the change was three gains and zero losses, with the paired contour interval touching zero. Neither had an advantage over the other on the joint score.
+
+Of the 27 initial execution failures, 13 had complete matching and survived an isolated motion screen. This subset includes the three new passes. A [shared motion relaxation](../docs/nonlinear-command-reach-results.md) ruled out six repairs. Fitting nonlinear lengths recovered one additional verified program in this reference-selected subset. We exclude it from the blind scores. Three cases remain unresolved.

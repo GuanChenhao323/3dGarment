@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="806" viewBox="0 0 1460 806" role="img" aria-labelledby="title desc">
+<title id="title">Which stitch programs survive projection?</title>
+<desc id="desc">The left panel compares signed witnesses to original checks. The right explains motion failures and separates selected diagnostics from blind intervention.</desc>
+<rect width="1460" height="806" fill="white"/><g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="38" y="54" fill="#18394A" font-weight="700" font-size="39" text-anchor="start">Which stitch programs survive projection?</text>
+<text x="38" y="94" fill="#465F70" font-weight="400" font-size="21" text-anchor="start">500 development images   /   Joint layout   /   Image-conditioned operation counts   /   10 mm motion and 3 mm seam tolerance</text>
+<text x="38" y="161" fill="#18394A" font-weight="700" font-size="27" text-anchor="start">A    From signed program to joint pass</text>
+<text x="784" y="161" fill="#18394A" font-weight="700" font-size="27" text-anchor="start">B    Inside the 27 execution failures</text>
+<rect x="743" y="131" width="1.00" height="452" fill="#C7D4DA"/>
+<text x="38" y="210" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Correct commands on one signed map</text>
+<rect x="38" y="223" width="550.00" height="17" fill="#E9EEF0"/>
+<rect x="38" y="223" width="550.00" height="17" fill="#4D7595"/>
+<text x="675" y="231" fill="#18394A" font-weight="700" font-size="32" text-anchor="end">122</text>
+<text x="38" y="288" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Also obeys the issued commands</text>
+<rect x="38" y="301" width="550.00" height="17" fill="#E9EEF0"/>
+<rect x="38" y="301" width="428.28" height="17" fill="#4D7595"/>
+<text x="675" y="309" fill="#18394A" font-weight="700" font-size="32" text-anchor="end">95</text>
+<text x="38" y="366" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Also fits the reference on that map</text>
+<rect x="38" y="379" width="550.00" height="17" fill="#E9EEF0"/>
+<rect x="38" y="379" width="428.28" height="17" fill="#4D7595"/>
+<text x="675" y="387" fill="#18394A" font-weight="700" font-size="32" text-anchor="end">95</text>
+<text x="38" y="444" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Also passes the cutting check</text>
+<rect x="38" y="457" width="550.00" height="17" fill="#E9EEF0"/>
+<rect x="38" y="457" width="414.75" height="17" fill="#4D7595"/>
+<text x="675" y="465" fill="#18394A" font-weight="700" font-size="32" text-anchor="end">92</text>
+<text x="38" y="522" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Passes the original joint evaluation</text>
+<rect x="38" y="535" width="550.00" height="17" fill="#E9EEF0"/>
+<rect x="38" y="535" width="369.67" height="17" fill="#00685F"/>
+<text x="675" y="543" fill="#18394A" font-weight="700" font-size="32" text-anchor="end">82</text>
+<text x="38" y="592" fill="#465F70" font-weight="400" font-size="20" text-anchor="start">10 cut passes lacked complete geometric correspondence.</text>
+<text x="784" y="209" fill="#465F70" font-weight="600" font-size="21" text-anchor="start">Before the nonlinear feasibility test</text>
+<text x="784" y="253" fill="#465F70" font-weight="400" font-size="22" text-anchor="start">Incomplete geometric correspondence</text>
+<text x="1415" y="253" fill="#465F70" font-weight="700" font-size="26" text-anchor="end">10</text>
+<text x="784" y="294" fill="#465F70" font-weight="400" font-size="22" text-anchor="start">Isolated seam excluded</text>
+<text x="1415" y="294" fill="#465F70" font-weight="700" font-size="26" text-anchor="end">4</text>
+<text x="784" y="335" fill="#18394A" font-weight="400" font-size="22" text-anchor="start">Eligible for further analysis</text>
+<text x="1415" y="335" fill="#18394A" font-weight="700" font-size="26" text-anchor="end">13</text>
+<rect x="784" y="364" width="631.00" height="1" fill="#C7D4DA"/>
+<text x="784" y="406" fill="#465F70" font-weight="600" font-size="21" text-anchor="start">Outcomes among the 13 eligible designs</text>
+<rect x="784" y="435" width="15.00" height="15" fill="#00685F"/>
+<text x="813" y="452" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Recovered by both blind solvers</text>
+<text x="1415" y="452" fill="#00685F" font-weight="700" font-size="26" text-anchor="end">3</text>
+<rect x="784" y="480" width="15.00" height="15" fill="#934716"/>
+<text x="813" y="497" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Ruled out by stronger motion bounds</text>
+<text x="1415" y="497" fill="#934716" font-weight="700" font-size="26" text-anchor="end">6</text>
+<rect x="784" y="525" width="15.00" height="15" fill="#4D7595"/>
+<text x="813" y="542" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Additional success in the selected test</text>
+<text x="1415" y="542" fill="#4D7595" font-weight="700" font-size="26" text-anchor="end">1</text>
+<rect x="784" y="570" width="15.00" height="15" fill="#465F70"/>
+<text x="813" y="587" fill="#18394A" font-weight="400" font-size="21" text-anchor="start">Unresolved</text>
+<text x="1415" y="587" fill="#465F70" font-weight="700" font-size="26" text-anchor="end">3</text>
+<rect x="38" y="630" width="1377.00" height="2" fill="#C7D4DA"/>
+<text x="38" y="683" fill="#18394A" font-weight="700" font-size="25" text-anchor="start">Blind joint passes out of 500</text>
+<text x="511" y="682" fill="#18394A" font-weight="400" font-size="22" text-anchor="start">Archive</text>
+<text x="666" y="685" fill="#00685F" font-weight="700" font-size="34" text-anchor="start">82</text>
+<text x="834" y="682" fill="#18394A" font-weight="400" font-size="22" text-anchor="start">Similarity</text>
+<text x="989" y="685" fill="#00685F" font-weight="700" font-size="34" text-anchor="start">85</text>
+<text x="1170" y="682" fill="#18394A" font-weight="400" font-size="22" text-anchor="start">Flexible</text>
+<text x="1325" y="685" fill="#00685F" font-weight="700" font-size="34" text-anchor="start">85</text>
+<text x="38" y="740" fill="#465F70" font-weight="400" font-size="20" text-anchor="start">The signed search uses reference information. The original check uses geometric matching before and after projection.</text>
+<text x="38" y="775" fill="#465F70" font-weight="400" font-size="20" text-anchor="start">The selected nonlinear test cannot add to the blind score. Equal joint outcomes give no evidence for independent control motion.</text>
+</g></svg>
