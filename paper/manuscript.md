@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 30 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 31 December 2026 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -293,6 +293,8 @@ To separate ratio and size, write the requested lengths as $m(1,r)/\sqrt{1+r^2}$
 ![Paired effects of panel exchange training compared with a matched network and the original generator](panel_swap.svg)
 
 *The exchange penalty improved initial matching against Point, a correction network trained without that penalty. Against the original Coupled generator, five designs gained complete correspondence and five lost it. Bars show 95% intervals resampled over 325 reference contour groups.*
+
+**Would accurate gathering ratios suffice?** In a separate [reference-assisted intervention](../docs/gather-menu-transfer-results.md), we kept all 500 drawings from the discrete planner, their initial geometric matches and the Aligned reader's stitch addresses, roles and donor sides. On 23 drawings we could correct the entire program by selecting gather ratios from a training menu. We left the other drawings unchanged. Both ways of choosing acceptable values increased correct programs from 103 to 126, yet joint passes rose only from 82 to 87. Among the eighteen remaining failures, [eleven failed an optimistic motion test](../docs/gather-motion-screen-results.md) even when Bézier controls could move independently within the 10 mm budget. These counts measure a limitation of the initial contours under bounded correction. The reference supplied the choices, so the five additional passes cannot be credited to learning.
 
 ### 5.4 Editing, export and assembly
 
