@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="638" viewBox="0 0 1440 638" role="img" aria-labelledby="title desc">
+<title id="title">Recovering roles and choosing numbers</title>
+<desc id="desc">On the same 500 images, role gains are larger than gains in complete numerical programs. The reference-assisted bounds use fixed Aligned roles.</desc>
+<rect width="1440" height="638" fill="white"/><g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="36" y="45" fill="#18394A" font-size="28" font-weight="700" text-anchor="start">A   Choosing the operation and donor</text>
+<text x="760" y="45" fill="#18394A" font-size="28" font-weight="700" text-anchor="start">B   Choosing amounts with roles fixed</text>
+<text x="36" y="86" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">Each reader uses the same 500 image-generated plans.</text>
+<text x="760" y="86" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">Aligned supplies the roles in every row.</text>
+<rect x="720" y="20" width="2" height="492" fill="#D3DEE3"/>
+<rect x="36" y="120" width="18" height="16" fill="#4D7595"/>
+<text x="64" y="135" fill="#18394A" font-size="20" font-weight="400" text-anchor="start">All directed roles</text>
+<rect x="305" y="120" width="18" height="16" fill="#00685F"/>
+<text x="334" y="135" fill="#18394A" font-size="20" font-weight="400" text-anchor="start">Also all numerical values</text>
+<text x="36" y="200" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Emitted</text>
+<rect x="236" y="171" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="171" width="309.32" height="16" fill="#4D7595"/>
+<text x="658" y="187" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">209</text>
+<rect x="236" y="198" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="198" width="173.16" height="16" fill="#00685F"/>
+<text x="658" y="214" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">117</text>
+<text x="36" y="270" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Aligned</text>
+<rect x="236" y="241" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="241" width="321.15999999999997" height="16" fill="#4D7595"/>
+<text x="658" y="257" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">217</text>
+<rect x="236" y="268" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="268" width="180.56" height="16" fill="#00685F"/>
+<text x="658" y="284" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">122</text>
+<text x="36" y="340" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Independent</text>
+<rect x="236" y="311" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="311" width="333.0" height="16" fill="#4D7595"/>
+<text x="658" y="327" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">225</text>
+<rect x="236" y="338" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="338" width="176.12" height="16" fill="#00685F"/>
+<text x="658" y="354" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">119</text>
+<text x="36" y="410" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Shared</text>
+<rect x="236" y="381" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="381" width="340.4" height="16" fill="#4D7595"/>
+<text x="658" y="397" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">230</text>
+<rect x="236" y="408" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="408" width="180.56" height="16" fill="#00685F"/>
+<text x="658" y="424" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">122</text>
+<text x="36" y="480" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Shared + local</text>
+<rect x="236" y="451" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="451" width="346.32" height="16" fill="#4D7595"/>
+<text x="658" y="467" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">234</text>
+<rect x="236" y="478" width="370" height="16" fill="#E9EFF2"/>
+<rect x="236" y="478" width="182.04" height="16" fill="#00685F"/>
+<text x="658" y="494" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">123</text>
+<text x="760" y="135" fill="#18394A" font-size="21" font-weight="700" text-anchor="start">Complete numerical programs</text>
+<text x="760" y="182" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Median</text>
+<rect x="963" y="166" width="370" height="16" fill="#E9EFF2"/>
+<rect x="963" y="166" width="180.56" height="16" fill="#00685F"/>
+<text x="1385" y="182" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">122</text>
+<text x="760" y="224" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Frequency</text>
+<rect x="963" y="208" width="370" height="16" fill="#E9EFF2"/>
+<rect x="963" y="208" width="183.52" height="16" fill="#00685F"/>
+<text x="1385" y="224" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">124</text>
+<text x="760" y="266" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Independent</text>
+<rect x="963" y="250" width="370" height="16" fill="#E9EFF2"/>
+<rect x="963" y="250" width="180.56" height="16" fill="#00685F"/>
+<text x="1385" y="266" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">122</text>
+<text x="760" y="308" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Marginal</text>
+<rect x="963" y="292" width="370" height="16" fill="#E9EFF2"/>
+<rect x="963" y="292" width="177.6" height="16" fill="#00685F"/>
+<text x="1385" y="308" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">120</text>
+<text x="760" y="350" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Joint</text>
+<rect x="963" y="334" width="370" height="16" fill="#E9EFF2"/>
+<rect x="963" y="334" width="183.52" height="16" fill="#00685F"/>
+<text x="1385" y="350" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">124</text>
+<text x="760" y="401" fill="#934716" font-size="21" font-weight="700" text-anchor="start">Reference-assisted limits</text>
+<text x="760" y="449" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Five bits</text>
+<rect x="963" y="433" width="370" height="16" fill="#E9EFF2"/>
+<rect x="963" y="433" width="298.96" height="16" fill="#934716"/>
+<text x="1385" y="449" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">202</text>
+<text x="760" y="491" fill="#18394A" font-size="21" font-weight="600" text-anchor="start">Continuous</text>
+<rect x="963" y="475" width="370" height="16" fill="#E9EFF2"/>
+<rect x="963" y="475" width="319.68" height="16" fill="#934716"/>
+<text x="1385" y="491" fill="#18394A" font-size="21" font-weight="700" text-anchor="end">216</text>
+<rect x="36" y="527" width="1362" height="2" fill="#D3DEE3"/>
+<text x="36" y="568" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">Bars show successful designs on a common 0–250 scale. Each design must satisfy all of its instructions.</text>
+<text x="36" y="604" fill="#465F70" font-size="21" font-weight="400" text-anchor="start">The two limits allow one scale per bundle and use the reference to select values. All scores precede projection.</text>
+</g></svg>
