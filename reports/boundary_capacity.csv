@@ -1,0 +1,9 @@
+group,part,n,roster,total,per_panel,exact_sizes,add_bound,extra,one,two_plus
+all,all,500,479,477,463,298,101,68,3,13
+all,miss,64,43,41,28,1,17,66,3,12
+unseen,all,111,95,93,83,32,26,52,3,9
+unseen,miss,40,24,22,13,0,7,50,3,8
+novel,all,42,35,34,28,11,9,30,2,5
+novel,miss,23,16,15,9,0,4,30,2,5
+missing,all,26,19,18,12,1,5,30,2,5
+missing,miss,23,16,15,9,0,4,30,2,5
