@@ -23,7 +23,7 @@ When both policies used the Program drawing, emitted instructions beat lookup by
 
 ## Reproduction
 
-Use the private validation, draw, lookup, refs and head paths and Python environment in the [paired fallback study](t2-8b-results.md#reproduction). From a fresh study directory run the pilot and full cohort. With a sealed archive only the last line is needed to check the original inputs, cases and published aggregate bytes.
+Use the private validation, draw, lookup, refs and head paths and Python environment in the [paired fallback study](t2-8b-results.md#replay). From a fresh study directory run the pilot and full cohort. With a sealed archive only the last line is needed to check the original inputs, cases and published aggregate bytes.
 
 ```bash
 C=(taskset -c 27 nice -n19 "$py" -B scripts/paired_target_order.py "$validation" "$draw" "$lookup" "$refs" "$head")

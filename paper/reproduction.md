@@ -2267,3 +2267,5 @@ For S239 [reverse the panel dictionary only on the target side](../docs/referenc
 For S240 [reverse only target enumeration](../docs/paired-target-order-results.md#reproduction) on frozen 8B development outputs. Keep the raw transfer for all stored projections.
 
 For S241 [count permutations within groups of identical sampled shapes](../docs/paired-order-margins-results.md#reproduction). The plot uses aggregate tables from both S240 and S241.
+
+For S242 [cross command timing and rerun the independent checker](../docs/count-conditioned-drawings-results.md#reproduction). The final command audits only the 157 new self passes within the 500 paired rows.
