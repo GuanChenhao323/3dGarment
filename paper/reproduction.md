@@ -2251,3 +2251,5 @@ For S229 run the [range and boundary capacity checks](../docs/boundary-capacity-
 For S230 use the [matched training and sealed inference runs](../docs/boundary-energy-results.md#reproduction). Retain the primary 42-graph comparison separately from the 500-image controls.
 
 For S231 use [the rank dictionary and joint decoder](../docs/ordinal-cover-results.md#reproduction). For S232 join [both studies by their common controls](../docs/boundary-program-order-results.md#reproduction) before reconstructing the ordered correspondence.
+
+For S233 use the [corrected ordinal score replay and sealed tie selection](../docs/ordinal-ties-results.md#reproduction). Check the source fields of all 500 records before cross-tabulating the losses.

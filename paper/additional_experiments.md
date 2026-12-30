@@ -1393,3 +1393,7 @@ We [indexed links by their ranks among sewn edges](../docs/ordinal-cover-results
 ## S232. Checking all commands under the same mapping
 
 [Permuting panels and rotating the origin](../docs/boundary-program-order-results.md) preserved the structural counts. Of 27 additional signed matches with the joint score in S230 compared with Height, 18 failed on operation type, two on direction and six on value. One passed. Among 309 common signed matches there were three full command gains and six losses. No complete signed program was recovered by any of the six planners on the 42 unfamiliar graphs.
+
+## S233. What a tie rule recovers
+
+Among the 50 signed orders lost by Rank, the [best score for the original named layout](../docs/ordinal-ties-results.md) tied the winning score on 29 designs. On 15 of these, reaching that score for the original layout required changing the source option. A subsequent image-only rule compared the regrets of the two original outputs and used Height on a tie. It recovered the other 14 losses and no additional signed matches. On the 42 unfamiliar graphs it recovered none of the three losses. This retrospective analysis isolates a limitation of the decoder.
