@@ -2255,3 +2255,5 @@ For S231 use [the rank dictionary and joint decoder](../docs/ordinal-cover-resul
 For S233 use the [corrected ordinal score replay and sealed tie selection](../docs/ordinal-ties-results.md#reproduction). Check the source fields of all 500 records before cross-tabulating the losses.
 
 For S234 replay [the fixed pairing menus](../docs/boundary-command-support-results.md#reproduction). For S235 [seal the count distribution and its chosen path](../docs/command-total-decoding-results.md#reproduction) before supplying either reference count.
+
+For S236 [verify both pilot weight hashes](../docs/learn-command-totals-results.md#reproduction), then fit on the training set and apply each network with the generated layout.

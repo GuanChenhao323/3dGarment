@@ -1405,3 +1405,7 @@ All 114 type errors on 336 signed matches in S230 involved [a wrong total number
 ## S235. Predicting two totals from bundle probabilities
 
 [Summing probabilities by operation type](../docs/command-total-decoding-results.md) produced 224 correct type sets on 500 designs. Selecting the most probable pair of garment totals under conditional independence reduced this to 214. Giving the same decoder the true totals after sealing predictions produced 303 correct sets, including 130 with correct directions and values. The original output achieved 222 and 117 respectively.
+
+## S236. Learning counts from the image and generated layout
+
+The [count predictor](../docs/learn-command-totals-results.md) chose among jointly feasible numbers of gathers and ease commands. It recovered all operation types on 234 of the 500 designs, against 203 when trained without direct image input and 159 when given a displaced image. On the primary comparison against the per-bundle choice in S235 it gained 31 and lost 21 (+2.00 percentage points, 95% contour interval −0.85 to +4.91). Full signed command sets rose from 117 to 122. One was on an unfamiliar graph. Geometry was fixed at the discrete planning stage.
