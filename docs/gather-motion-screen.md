@@ -1,0 +1,13 @@
+# S366. Can the same generated drawings accommodate any acceptable gather choices?
+
+The [S365](gather-menu-transfer.md) checks failed. Only 26 of the 68 S364 gather cases retained a complete geometric pairing. In a separate deployment intervention 18 of 23 corrected Aligned programs missed joint success. Keep these cohorts distinct. Reuse the frozen archives and all 500 case indices. No new predictions or geometric reassignment count as successes.
+
+## Diagnostic before projection
+
+On the 68, use the S363 Joint numerical output and enumerate all component matches that preserve signed sewn order, roles, donor and 3 mm acceptance under gather-only menu changes. Check whether at least one such match retains every original panel assignment, then whether it also retains the production edge assignments for sewn edges. Tabulate separately for the 42 without complete geometric transfer. If at least half of the 42 preserve the panels, prioritize within-panel boundary placement. Otherwise examine panel placement and the choice of panel matching features first. These are correspondence diagnostics, with no change to official grading.
+
+For the same correspondences add an optimistic motion test. Require each reference command and each proposed command to be individually feasible at 3 mm. Use the isolated edge interval of the original fixed-shape model under the original 10 mm L1 budget and separately the relaxation allowing independent Bézier control motion. For the latter test a line can move within its endpoint bounds, an arc uses only a chord lower bound and Bézier length uses its tangent lower bound and vertex maximum as in S347. Allow a different motion for each request. Still require a **single** scale index for all varying entries in the same bundle. Compare both tests with free panel matching and with the production panel assignment. A negative result excludes all admissible candidates under that model. A positive result does not ensure closure or shared vertex feasibility.
+
+## Diagnostic on changed Aligned cases
+
+Use the original geometric correspondence for the 23. Check the actual Center choices against both bounds, then admit every eligible gather index including changes to initially valid variable gathers. Require exact reproduction of the original instruction checks. Separate barriers on unchangeable instructions, on reference gathers and on the candidate side. If at least half the eighteen misses are excluded even with independently moving controls and free gather choices, prioritize the initial geometry. Otherwise check how much changing the solver and sharing motions could recover. Stop exploring new scale readers here until a comparable generated drawing can realize more of the available choices.
