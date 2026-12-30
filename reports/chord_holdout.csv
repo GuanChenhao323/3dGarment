@@ -1,0 +1,6 @@
+arm,n,ports,mean_um,garment_um,rms_um,helped,hurt
+original,139,7444,33453,37776,69331,0,0
+ridge_teacher,139,7444,34278,38591,69200,31,108
+huber_teacher,139,7444,33502,37830,69288,59,80
+ridge_exposed,139,7444,34352,38636,69108,31,108
+huber_exposed,139,7444,33504,37842,69283,61,78
