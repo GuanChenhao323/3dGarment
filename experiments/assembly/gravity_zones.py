@@ -348,7 +348,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("val", "adr", "refs", "root"):
         p.add_argument(k, type=Path)
-    g = p.add_mutually_exclusive_group()
+    mode = p.add_mutually_exclusive_group()
     for flag in ("first", "published"):
-        g.add_argument("--" + flag, action="store_true")
+        mode.add_argument("--" + flag, action="store_true")
     run(**vars(p.parse_args()))
