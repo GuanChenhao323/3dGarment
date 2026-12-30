@@ -1,0 +1,17 @@
+metric,sampling,n,swap,point,gain,loss,kept_gain,kept_loss,all_gain,all_loss
+complete,official,8,7,1,7,1,7,1,5,0
+complete,half_phase,8,7,1,7,1,7,1,5,0
+complete,one_mm,8,5,1,5,1,5,0,5,0
+complete,half_mm,8,6,1,5,0,5,0,5,0
+full_rule,official,8,3,0,3,0,3,0,2,0
+full_rule,half_phase,8,3,0,3,0,3,0,2,0
+full_rule,one_mm,8,2,1,2,1,2,0,2,0
+full_rule,half_mm,8,2,0,2,0,2,0,2,0
+verified,official,8,2,0,2,0,2,0,1,0
+verified,half_phase,8,2,0,2,0,2,0,1,0
+verified,one_mm,8,1,1,1,1,1,0,1,0
+verified,half_mm,8,1,0,1,0,1,0,1,0
+joint,official,8,2,0,2,0,2,0,1,0
+joint,half_phase,8,2,0,2,0,2,0,1,0
+joint,one_mm,8,1,1,1,1,1,0,1,0
+joint,half_mm,8,1,0,1,0,1,0,1,0

@@ -1,0 +1,7 @@
+# S302. Recompute joint success at 1 mm on all 500 designs
+
+One of the two S298 gains against Point disappeared at 1 mm among the eight selected S301 transitions. Use the 1 mm check across the entire development cohort before interpreting this difference. This is a post hoc sensitivity study, separate from the frozen scores. The 1 mm setting is one of the previously tested conditions and has no special standing as ground truth.
+
+Change the spacing of centroid-aligned panel samples from 2 mm to 1 mm in the full initial and final panel assignment only. Preserve phase, cap, edge matching, drawings, solutions, declared operations, tolerance, cutting and verification requirements. Include all 500 inputs for Swap, Point and the original Coupled with image commands. Reuse S301's checked 1 mm answers for the eight selected inputs in its two arms. A failed cut or unsatisfied own program cannot yield joint success regardless of panel correspondence. Neither can unequal predicted and target stitch counts. Verify that each such shortcut only accounts for failures under the official definition. All other designs must be checked even when they failed under the official matching.
+
+Report joint totals under each spacing, gains, losses and the intersection for each arm. Compare the three methods in pairs at both spacings and on passes retained at both, with paired 95% contour-group intervals. Keep the 111 and 42 subsets. Check which differential gains persist on the same designs. Never select a spacing per design. This measures sensitivity of joint success only.
