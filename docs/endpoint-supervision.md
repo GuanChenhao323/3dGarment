@@ -1,0 +1,21 @@
+# S408. Train the image planner on both ends of each sewing operation
+
+The [neighbor audit](neighbor-gather-readout-results.md) showed that none of 36 changes reached a matching gather with the correct donor on the Program outputs. This motivates training on addresses and roles together, before estimating a value. Use an autonomous [spatial planner](boundary-energy-results.md) that generates the roster, cyclic masks, stitch partners, directions and operation vectors from an image. This is the training-derived slot model with an exact-cover decoder. A slot vocabulary restricts this model, so this study cannot replace either independent 8B arm or the 2,000-pair test.
+
+## A single change to supervision
+
+Use the S314 Joint boundary objective in every fit. For a possible local decision between two slots (including self seams), normalize the typed options by local softmax. At each endpoint address (panel slot, cyclic edge index), sum the probabilities of every alternative placing the endpoint in a particular state. Sum across all possible partners. Prior to decoding these are expected counts, potentially greater than one. The target is one at the assigned state and zero elsewhere, including at unoccupied addresses. Add half the squared Euclidean error summed over addresses and states to the per-image objective. Do not divide by the number of states. A missing endpoint contributes the same cost for a point prediction in all three arms.
+
+* **Occupancy** records only that the address is occupied.
+* **Kind** records equality, ease or gather.
+* **Directed** splits ease and gather into donor and receiver states. Preserve physical side across operand reversal. Pool the two gather amount bins for this loss only. Keep both endpoints of self seams.
+
+The original typed likelihood term trains on the exact operation vector throughout. The extra term lets partial credit pass between alternatives that use the same edge, even when they join different partners. It does not require a tuple of all incident decisions to have occurred in training. Unlike [port prices](port-prices.md), no correction is applied to the logits or decoder. The control without this term is archived Joint.
+
+Match the original initialization, image features, height windows, optimizer and 18 training orders over 10,000 training images. Use 128 examples and two epochs first, verify directional coding against original declarations, and test the loss and gradients by enumeration. Use the original decoder and single best plan. Replay the original Height plan for each image. Seal eight plans twice before expanding to 500. Pass no reference geometry to the generator. After sealing all plans, grade the first eight twice before grading all. Reproduce the original Joint structural counts and include all rejections as failures.
+
+## Decision
+
+The primary endpoint is complete recovery of the named stitch addresses, operation types and physical donor sides (amounts ignored) across all 500 inputs. Contrast Directed with Kind and Occupancy. Also score the training-mode reader on each plan, graph and signed cyclic order independent of names, exact discrete contour, complete named correspondence and complete numerical commands. Report paired gains and losses and 95% intervals by contour group. Break out the frozen 111 unfamiliar oriented contours and 42 unfamiliar graphs. These are development comparisons. A correct named program does not ensure that an independent geometric assignment accepts the drawing.
+
+Advance Directed to drawing with its matched controls if it gains at least three complete directed programs over both Kind and Occupancy, beats Joint on that endpoint, loses no more than two complete numerical programs or five signed orders relative to Joint, and has no failures. Independently advance a method for novel-structure evaluation if it reaches at least six exact contours, eight signed orders and ten graphs on the 42 with at least 318 signed orders overall, matching S314. If neither criterion holds, retain the prior generator. If many local decisions improve without improving whole programs, use the paired structure and operation transitions to distinguish missing partners from wrong instructions. Do not reinterpret names as independent geometric matches or retune on individual validation designs.
