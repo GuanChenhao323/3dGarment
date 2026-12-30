@@ -1689,3 +1689,15 @@ We used the [16 closest training images](../docs/contact-votes-results.md) to pr
 ![Original graph recovery, the ceiling from 16 training neighbors and recovery with true counts](contact_vote_bound.svg)
 
 Each block represents one of the 42 unfamiliar multigraphs. All eight correct triples from the original planner already gave correct graphs. Among the 34 errors, the required triple occurred in the 16 neighbors on only two designs. Neither triple won the vote. Even selecting perfectly among the original and all 16 triples would therefore permit at most ten correct graphs. A model that composes a previously unseen combination of counts is outside this bound.
+
+## S277. Can the same 16 examples supply the right parts?
+
+We [allowed each panel mask and stitch bundle to come from a different source](../docs/neighbor-closure-results.md), subject to exact coverage of every sewn address. We included the original Joint choice at every slot. Unlike borrowing a complete count triple, these combinations could recover 21 of 42 unfamiliar graphs, 19 signed orders and 14 exact discrete contours. An otherwise identical menu from displaced images admitted nine graphs, eight orders and five contours. Of 13 additional graph matches over Joint, three required one training source, eight required two and two required three. These counts minimize the number of sources for each target with access to the answer.
+
+For autonomous selection we gave a local option more weight if it occurred more often among the 16 neighbors than in training overall. We held the menu fixed and displaced only the additional evidence as a control. Across 500 designs the matched score gained seven graphs and lost seven against Joint. On the 42, the matched score gained one and lost two. The control retained eight in total. Neither recovered a complete program there.
+
+## S278. Could a perfect choice of bounded weights recover the missed graphs?
+
+![Graph recovery under a bound on each local score change](local_score_limits.svg)
+
+For any candidate, increasing its selected option scores by $b$ and decreasing all others by $b$ gives the largest possible margin against every competitor at once. Each differing slot contributes at most $2b$ to that margin. We [searched for a correct layout that could win](../docs/all-layout-rivals-results.md) by adding a new rival whenever a candidate lost this comparison. At the tested $b=\ln 2$, ten of the 13 reachable misses could never beat the original. Another could pass that check but lost against a different layout. Only two could become unique winners. Even granting the correct answers for setting each score and retaining every original hit would allow ten graphs in total, one short of the eleven required for a drawing experiment. This limit holds for these base scores and menus.

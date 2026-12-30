@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 381" width="1090" height="381">
+<title>Competition among locally assembled sewing graphs</title>
+<rect width="1090" height="381" fill="white"/>
+<text x="22" y="34" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#183746" text-anchor="start">Can a correct assembly outrank every legal alternative?</text>
+<text x="22" y="63" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#183746" text-anchor="start">Of 42 unfamiliar graphs, Joint recovered 8. Local combinations admitted another 13. The remaining 21 were absent.</text>
+<rect x="22" y="87" width="16" height="16" fill="#08776c"/>
+<text x="45" y="101" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#183746" text-anchor="start">Can win against all rivals</text>
+<rect x="340" y="87" width="16" height="16" fill="#c67823"/>
+<text x="363" y="101" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#183746" text-anchor="start">Passes first check, blocked by another rival</text>
+<rect x="758" y="87" width="16" height="16" fill="#c6d5df"/>
+<text x="781" y="101" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#183746" text-anchor="start">Cannot beat Joint</text>
+<text x="22" y="146" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#183746" text-anchor="start">Limit per option</text>
+<text x="228" y="146" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#183746" text-anchor="start">13 recoverable misses</text>
+<text x="784" y="146" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#183746" text-anchor="middle">Can win</text>
+<text x="881" y="146" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#183746" text-anchor="middle">Blocked later</text>
+<text x="1040" y="146" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#183746" text-anchor="middle">Ceiling</text>
+<rect x="22" y="159" width="1045" height="1" fill="#bfced6"/>
+<text x="22" y="189" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#183746" text-anchor="start">ln 2  (tested)</text>
+<rect x="228" y="169" width="34" height="27" fill="#08776c"/>
+<rect x="266" y="169" width="34" height="27" fill="#08776c"/>
+<rect x="304" y="169" width="34" height="27" fill="#c67823"/>
+<rect x="342" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="380" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="418" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="456" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="494" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="532" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="570" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="608" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="646" y="169" width="34" height="27" fill="#c6d5df"/>
+<rect x="684" y="169" width="34" height="27" fill="#c6d5df"/>
+<text x="784" y="189" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#08776c" text-anchor="middle">2</text>
+<text x="881" y="189" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#985716" text-anchor="middle">1</text>
+<text x="1040" y="189" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#183746" text-anchor="middle">10/42</text>
+<rect x="22" y="207" width="1045" height="1" fill="#bfced6"/>
+<text x="22" y="237" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183746" text-anchor="start">2 ln 2</text>
+<rect x="228" y="217" width="34" height="27" fill="#08776c"/>
+<rect x="266" y="217" width="34" height="27" fill="#08776c"/>
+<rect x="304" y="217" width="34" height="27" fill="#08776c"/>
+<rect x="342" y="217" width="34" height="27" fill="#c67823"/>
+<rect x="380" y="217" width="34" height="27" fill="#c67823"/>
+<rect x="418" y="217" width="34" height="27" fill="#c67823"/>
+<rect x="456" y="217" width="34" height="27" fill="#c67823"/>
+<rect x="494" y="217" width="34" height="27" fill="#c6d5df"/>
+<rect x="532" y="217" width="34" height="27" fill="#c6d5df"/>
+<rect x="570" y="217" width="34" height="27" fill="#c6d5df"/>
+<rect x="608" y="217" width="34" height="27" fill="#c6d5df"/>
+<rect x="646" y="217" width="34" height="27" fill="#c6d5df"/>
+<rect x="684" y="217" width="34" height="27" fill="#c6d5df"/>
+<text x="784" y="237" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#08776c" text-anchor="middle">3</text>
+<text x="881" y="237" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#985716" text-anchor="middle">4</text>
+<text x="1040" y="237" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#183746" text-anchor="middle">11/42</text>
+<rect x="22" y="255" width="1045" height="1" fill="#bfced6"/>
+<text x="22" y="285" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183746" text-anchor="start">4 ln 2</text>
+<rect x="228" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="266" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="304" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="342" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="380" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="418" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="456" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="494" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="532" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="570" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="608" y="265" width="34" height="27" fill="#08776c"/>
+<rect x="646" y="265" width="34" height="27" fill="#c67823"/>
+<rect x="684" y="265" width="34" height="27" fill="#c67823"/>
+<text x="784" y="285" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#08776c" text-anchor="middle">11</text>
+<text x="881" y="285" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#985716" text-anchor="middle">2</text>
+<text x="1040" y="285" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#183746" text-anchor="middle">19/42</text>
+<text x="22" y="331" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#183746" text-anchor="start">Each row groups the same 13 designs by outcome. The ceiling keeps all original hits and grants ideal scores per design.</text>
+<text x="22" y="359" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#183746" text-anchor="start">The autonomous local scorer actually recovered 7/42 graphs at the tested limit.</text>
+</svg>
