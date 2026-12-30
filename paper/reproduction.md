@@ -2245,3 +2245,5 @@ For S226 use the [header replay and cross-study checks](../docs/header-coverage-
 For S227 follow the [240-frame protocol and pass-set comparison](../docs/gravity-zones-results.md#reproduction). Check the first 40 frames against S225 before evaluating the final state.
 
 For S228 run [the two graph searches, grading and independent reconstruction](../docs/edit-margin-replay.md) in order. Separate the chosen plans from the per-metric ceilings.
+
+For S229 run the [range and boundary capacity checks](../docs/boundary-capacity-results.md#reproduction) against the previous plans. Report the bound on the combined candidate pool separately from all autonomous results.

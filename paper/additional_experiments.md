@@ -1377,3 +1377,7 @@ We [extended the correction through gravity](../docs/gravity-zones-results.md) f
 ## S228. Searching for changes in connected panels
 
 We [ranked graph alternatives](../docs/edit-margin-results.md) by excess structural cost or by that cost per changed graph decision. The latter raised coverage on 42 unfamiliar graphs from 11 to 12 with three gains and two losses. On all five disagreements the other list lacked the correct stitch count. The image selectors recovered six and seven graphs respectively. The shared initial plan recovered eight. Both searches returned four plans per image, but normalization required 6,531 optimization calls against 1,500.
+
+## S229. When rewiring cannot recover the target
+
+Pooling the seven S222 proposals with both lists from S228 left 23 of 42 unfamiliar graphs without a correct stitch count. We [allowed an independent reference to replace all stitches](../docs/boundary-capacity-results.md) while keeping each panel's number of boundary edges fixed. A target is feasible under this relaxation exactly when the panel counts match and sorted target degrees fit within sorted edge counts. Self stitches consume two addresses. Seven designs lacked the right number of panels, one more lacked enough edges in total and six more lacked capacity on individual panels. Thus even unrestricted rewiring fails on at least 14 of the 23. This bound concerns matching the designated construction on these proposals. It does not rule out alternative constructions.
