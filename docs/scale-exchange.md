@@ -1,0 +1,15 @@
+# S364. What can changing a scale choice recover?
+
+Use all 500 sealed S363 Joint decisions. Verify the original receipt, the independent grades and the ordered source plans. An inventory before registration found 382 distinct pairs of layout picks and ordered Aligned commands, 47 repeated groups and 32 repeated cases among the 78 feasible misses. Grouping uses predictions only. The following outcomes have yet to be computed.
+
+## Exchange within identical predicted structures
+
+The Joint scale head sees the image, the layout picks and the active bundle identities. Within each repeated group require identical slot assignments and identities. Exchange **entire** Joint index vectors among all group members. This reproduces swapping the direct image input with every other feature of that head fixed. Include designs with no variable positions, failed structures and singleton groups in the overall denominator. Check that the frequency and layout controls are constant inside groups. Count actual rescues and breakages among directed exchanges. For a uniform permutation including fixed points within each group, compute the exact distribution of the number of successes by subset dynamic programming and convolution. Report the upper tail including ties for the original assignment. This is a descriptive random pairing benchmark on a reused development set. Conditioning on the predicted layout does not make the designs random samples.
+
+## Minimum necessary edits
+
+Find the fewest bundle indices that must change to pass, retaining one shared index per bundle. For each rooted signed correspondence intersect the acceptable 3 mm choices across all linked instructions. Charge one per bundle whose current index falls outside its nonempty mask. Reject the correspondence if any mask is empty. Minimize this cost over roots within each component pair, then over the assignment of components. Recheck zero costs for all seven S363 readers and finite costs against S363 grid feasibility. For Joint, check whether changing only ease or only gathers suffices. Count mixed bundles separately if present. Check the ceiling with choices restricted to those proposed by any of the seven readers at that position, allowing combinations across readers. Also report success by any single intact reader. These are reference-assisted ceilings.
+
+## Decision
+
+A positive screen for direct image specificity needs at least three additional complete designs above the exact permutation mean and an upper tail at most 5%. If it fails, avoid using the same direct image scores as evidence for a new reader. If pooling the existing choices rescues fewer than half of the 78 misses, abandon reranking these outputs as the principal route. If either ease alone or gather alone can repair at least half of the misses, localize the next test to that family. If neither can, retain cross-family decisions. A high minimum edit count motivates modeling several changes together. No intervention here qualifies for projection.
