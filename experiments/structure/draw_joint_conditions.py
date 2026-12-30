@@ -21,7 +21,7 @@ SPEC = Path("docs/joint-command-drawings.md")
 ARCHIVES = {
     "boundary_geometry": "c9ef49ca4d9d9843587039430f9128fdea83f981bd6e675f2099159a2cdd7c03",
     "boundary_energy_plans": "5d878c101f8c7cab746a31102ed467d59144d8a4bcd55612f57e21e3586ad776",
-    "count_conditioned_draw": "7d4883e9a3fcd9cc07b747d3c99c553eb01f9dc455ae77fe6cba747d69127e03",
+    "count_conditioned_draw": "7d4883e9a3fcd9cc07b747f3c99c553eb01f9dc455ae77fe6cba747d69127e03",
     draw.STUDY: "cecc8831618358226f25a155282b5792ca4347045bb835f897cb9e4bf1a2d453",
 }
 
