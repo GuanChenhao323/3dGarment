@@ -1,0 +1,10 @@
+group,arm,n,no_count,no_graph,missed,hit,same,distinct,changed
+all,structure,500,90,10,59,341,158,1376,0
+all,joint,500,90,10,63,337,158,1376,21
+all,profile,500,90,10,68,332,158,1376,165
+unseen,structure,111,50,5,18,38,5,453,0
+unseen,joint,111,50,5,17,39,5,453,8
+unseen,profile,111,50,5,17,39,5,453,57
+novel,structure,42,26,2,8,6,1,188,0
+novel,joint,42,26,2,8,6,1,188,3
+novel,profile,42,26,2,7,7,1,188,24
