@@ -1,0 +1,15 @@
+# S402. Are whole panel profiles missing in the 8B drafts?
+
+The [fixed-outline audit](occupancy-distance.md) found 28 Geometry and 30 Program panel-count errors on the 42 designs with unfamiliar multigraphs. The [local ranker](occupancy-ranking.md) failed its novel-design gate in both arms. Diagnose the count errors first, retaining rejections and the rest of each population.
+
+## What a copy can supply
+
+A panel profile is either its number of sewn edges (signed order), its number of all edges (size control) or its cyclic binary word of sewn versus free edges, minimized over rotations without reversal (exact discrete contour). Unrestricted rewiring is allowed. The first and third profile multisets characterize the possibility of recovering the corresponding structure when copying and deleting predicted panels. Reassign target stitches through a bijection of compatible profiles as in S400. A profile omits shape, curve type, placement, fabric and meaning. Claims about matching refer only to structure.
+
+For a target histogram T and predicted histogram P, compute total deficits and surpluses. Split deficits between copies of profiles already emitted and instances of entirely absent profiles. Check that deficit minus surplus equals the count difference. Partition wrong-count cases into those needing only deletion, only copies, both deletion and copies, or a missing profile. Count whether one edit or at most two edits suffice, counting one copy or deletion per panel. Verify minimum edits against a small exhaustive search. Confirm the zero-edit cases reproduce S400's rewiring bound. Also check size profiles to distinguish missing numbers of edges from missing cyclic labels.
+
+## Matched alternative drafts
+
+For each wrong-count prediction ask if all absent profiles could be sourced from the other frozen 8B draft for that image, using either draft repeatedly. Compare with the same donor arm 250 ranks away. Require a valid base draft. A failed donor adds no profiles. Keep the base and reference unchanged. This tests the availability of a profile, without assuming that the other draft has the right shape or would be selected. No optimization, training or GPU use. Reconstruct one complete stitching witness whenever the base or matched union supplies the target, retaining copies on the server. Keep original and shifted controls distinct even if their sets coincide. Report the 500, 111, 42 and 14 groups independently. The two base populations of count errors can overlap. Never sum the arms as independent designs.
+
+Run eight paired cases twice before all 500. If either arm admits at least three exact contour recoveries by at most two copy/delete edits among the count errors on the 42, inspect a copy/delete proposal on that arm. If neither qualifies but an arm has at least three net new exact recoveries with matched versus displaced donor panels, examine two-draft selection. Otherwise prioritize creating missing boundary profiles. No E1 or training-data counts. The choices are for developer investigation, with no change to any autonomous endpoint.
