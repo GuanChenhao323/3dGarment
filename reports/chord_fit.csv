@@ -1,0 +1,7 @@
+context,fit,n,ports,mean_um
+teacher,original,139,7444,31587
+teacher,teacher,139,7444,31981
+teacher,exposed,139,7444,32126
+exposed,original,139,7444,33453
+exposed,teacher,139,7444,33901
+exposed,exposed,139,7444,33978
