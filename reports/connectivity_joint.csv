@@ -1,0 +1,13 @@
+group,arm,n,panels,external_count,external,self_contacts,incidence,oriented,exact
+all,training,500,499,498,486,467,458,438,389
+all,joint,500,419,376,369,359,347,336,211
+unseen,training,111,110,109,97,78,69,49,0
+unseen,joint,111,68,52,48,45,41,35,13
+novel,training,42,41,40,28,9,0,0,0
+novel,joint,42,24,15,13,10,8,7,4
+missing,training,116,115,114,105,93,86,72,57
+missing,joint,116,57,23,17,10,0,0,0
+novel_missing,training,30,29,28,19,7,0,0,0
+novel_missing,joint,30,14,6,4,1,0,0,0
+external_new,training,14,13,12,0,0,0,0,0
+external_new,joint,14,6,4,3,3,3,2,1
