@@ -25,6 +25,9 @@ PATTERN = re.compile(r"(\$[^\n$]+\$|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)
 FIGURES = (
     "one_stitch",
     "free_competition",
+    "height_routing",
+    "gather_attrition",
+    "panel_swap",
     "closure_transfer",
     "locked_response",
     "discordant_assembly",
@@ -181,8 +184,6 @@ class Paper:
                             p, next(it).removeprefix("*Figure 1. ").removesuffix("*")
                         )
                     )
-                elif "free_competition.svg" in p or "closure_transfer.svg" in p:
-                    body.append(self.figure(p, next(it).strip("*")))
                 elif "locked_response.svg" in p:
                     body.append(
                         self.figure(
@@ -191,15 +192,18 @@ class Paper:
                             + next(it).strip("*"),
                         )
                     )
-                    after_edit_figure = len(body)
-                else:
-                    body.insert(
-                        after_edit_figure,
+                elif "discordant_assembly.svg" in p:
+                    body.append(
                         self.figure(
                             p,
                             "Paired XPBD outcomes for the seven designs where Emitted and Procedure disagreed on independent verification. Both projections used the same starting drawing and placements.",
                         ),
                     )
+                else:
+                    caption = next(it)
+                    if not (caption.startswith("*") and caption.endswith("*")):
+                        raise ValueError("Missing figure caption for " + p)
+                    body.append(self.figure(p, caption[1:-1]))
             elif p.startswith("$$"):
                 math = p[2:-2].strip()
                 if math.startswith("d_"):

@@ -54,13 +54,17 @@ def test_article_rendering_source():
     article = Paper()
     tex = article.generate()
     assert set(re.findall(r"\\cite\{r([^}]+)\}", tex)) == set(article.refs)
-    assert tex.count(r"\bibitem{") == len(article.refs) == 22
+    assert tex.count(r"\bibitem{") == len(article.refs) == 23
+    assert r"\cite{r2610.20651}" in tex and "Alejandro Rodriguez" in tex
     assert r"\cite{r2608.30550}" in tex and "Yinwen Lu" in tex
     assert r"\cite{r2612.24894}" in tex and "Hikaru Suzuki" in tex
-    assert tex.count(r"\includegraphics") == 5 and tex.count(r"\begin{tabular*}") == 2
+    assert tex.count(r"\includegraphics") == 8 and tex.count(r"\begin{tabular*}") == 2
     for name in (
         "one_stitch",
         "free_competition",
+        "height_routing",
+        "gather_attrition",
+        "panel_swap",
         "closure_transfer",
         "locked_response",
         "discordant_assembly",

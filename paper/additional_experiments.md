@@ -1327,3 +1327,17 @@ On the 500 development layouts produced by Height, we held predicted operation t
 ## S217. Following the same changes through geometric projection
 
 We [projected the programs on identical generated drawings](../docs/physical-ratio-results.md#projection-on-the-original-drawings). Two of three signed gains against conventional supervision became joint successes. The third drawing lacked complete spatial correspondence. Neither signed loss cost a joint pass. Joint success increased from 77 to 79 of 500 (+0.40 percentage points, paired 95% interval 0.00 to +1.26). The interval included zero. Of the 111 unfamiliar contours, three passed T2 under the physical loss, all with incomplete correspondence. No unfamiliar contour passed jointly.
+
+## S218. Penalizing exchanges of two panels
+
+We [trained the same outline correction](../docs/panel-swap-loss-results.md) with and without a penalty for swapping two similar panels within one garment. Before projection, the penalty gained seven complete assignments and lost one (+1.20 percentage points, paired 95% interval +0.19 to +2.46). Against the original Coupled generator it gained five and lost five. All three methods kept the same 500 image layouts and seam instructions.
+
+![Effect of the exchange penalty relative to the matched and original controls](panel_swap.svg)
+
+## S219. Which exchanges matter after projection?
+
+Of the seven new complete matches against Point, two led to new joint passes. One already passed with Coupled. Among eight changes in initial matching, [crossing the panel assignment with the coordinates for edge matching](../docs/panel-swap-loss-results.md#which-geometry-determines-the-change) attributed five to panel exchanges and three to the edge matcher. The training proxy reproduced none of the five changes in preference. Each involved a cost gap below 0.1 mm on at least one drawing.
+
+## S220. Sensitivity of joint success to boundary sampling
+
+We [recomputed the panel assignments](../docs/panel-swap-loss-results.md#full-cohort-sensitivity-check) before and after solving at 1 mm instead of 2 mm. Nothing moved in the stored patterns. At 1 mm, Swap, Point and Coupled passed jointly on 97, 96 and 95 designs. At the registered 2 mm they passed on 96, 94 and 96. Only one of Swap's two gains against Point at 2 mm survived on the same design. None of the 42 unfamiliar multigraphs passed jointly at either spacing.

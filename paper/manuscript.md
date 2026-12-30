@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 29 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 30 December 2026 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -285,6 +285,12 @@ Among those matched failures, [73 gathers fell on plain or ease seams](../docs/p
 **Can one set of directions serve every image with the same plan?** For each generated layout, the most frequent reference gather count among compatible designs bounds how many complete directed sets a single mask can recover. Even a different panel correspondence preserves that count. Across the 67 repeated layouts, [these maxima summed to 163](../docs/layout-count-bound-results.md). A correction trained with ordinary cross entropy recovered 169. Deleting any one layout left an advantage of at least three, although the interval over resampled layouts included zero. The analysis was prompted by the observed result. Across all 500 images this reader recovered 231 sets against a bound of 267. The [paired training loss](../docs/paired-role-results.md) and its independent control each recovered 224. None recovered all directions on a new graph.
 
 To separate ratio and size, write the requested lengths as $m(1,r)/\sqrt{1+r^2}$ in receiver and donor order. Among 296 images with a gather distinguishable from 1.10 at the target receiver length, the model passed once. [Supplying the reference gather instructions](../docs/pair-magnitude-results.md) gave 24 passes. Matching the total squared length across the garment gave 28. Supplying a separate reference norm $m$ for each seam instead gave 49, with 25 gains and no losses against instructions alone. These tests supply dimensions that are unknown when drawing from an image.
+
+**How stable is a whole-pattern gain?** We [penalized exchanges of similar panels](../docs/panel-swap-loss-results.md) during training. Relative to the same network trained without the penalty, complete initial assignments increased from 190 to 196 and joint passes from 94 to 96. The original generator also passed 96. Holding the drawings and seam tests fixed, we reduced the spacing of boundary samples used for panel assignment from 2 mm to 1 mm. Only one of the two gains against the matched network persisted on the same design. The original generator and the penalized model each passed 95 designs at both spacings.
+
+![Paired effects of panel exchange training compared with a matched network and the original generator](panel_swap.svg)
+
+*The exchange penalty improved initial matching against Point, a correction network trained without that penalty. Against the original Coupled generator, five designs gained complete correspondence and five lost it. Bars show 95% intervals resampled over 325 reference contour groups.*
 
 ### 5.4 Editing, export and assembly
 
