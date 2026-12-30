@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="404" viewBox="0 0 1090 404">
+<title>Recovery with and without count information on 42 unfamiliar sewing graphs</title>
+<rect width="1090" height="404" fill="#ffffff"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#193548" text-anchor="start">What do correct panel and stitch counts recover?</text>
+<text x="22" y="60" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#425a68" text-anchor="start">42 unfamiliar sewing graphs   /   Each row sorts the same designs by the last stage reached.</text>
+<rect x="24" y="81" width="15" height="15" fill="#005b52"/>
+<text x="48" y="95" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#193548" text-anchor="start">Type and donor</text>
+<rect x="231" y="81" width="15" height="15" fill="#3aa69b"/>
+<text x="255" y="95" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#193548" text-anchor="start">Signed order only</text>
+<rect x="477" y="81" width="15" height="15" fill="#d79338"/>
+<text x="501" y="95" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#193548" text-anchor="start">Graph only</text>
+<rect x="760" y="81" width="15" height="15" fill="#dae2e9"/>
+<text x="784" y="95" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#193548" text-anchor="start">Graph missed</text>
+<text x="22" y="134" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#193548" text-anchor="start">Input</text>
+<text x="250" y="134" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#193548" text-anchor="start">Last stage reached</text>
+<text x="801" y="134" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#193548" text-anchor="end">Graph</text>
+<text x="891" y="134" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#193548" text-anchor="end">Order</text>
+<text x="981" y="134" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#193548" text-anchor="end">Donor</text>
+<text x="1054" y="134" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#193548" text-anchor="end">Full</text>
+<rect x="22" y="145" width="1036" height="1" fill="#bccbd3"/>
+<text x="22" y="172" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#193548" text-anchor="start">Image alone</text>
+<rect x="250.0" y="155" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="261.3" y="155" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="272.6" y="155" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="283.9" y="155" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="295.2" y="155" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="306.5" y="155" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="317.8" y="155" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="329.1" y="155" width="9.4" height="22" fill="#d79338"/>
+<rect x="340.4" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="351.7" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="363.0" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="374.3" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="385.6" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="396.9" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="408.20000000000005" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="419.5" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="430.8" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="442.1" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="453.4" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="464.70000000000005" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="476.0" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="487.3" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="498.6" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="509.90000000000003" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="521.2" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="532.5" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="543.8" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="555.1" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="566.4000000000001" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="577.7" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="589.0" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="600.3" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="611.6" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="622.9000000000001" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="634.2" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="645.5" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="656.8" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="668.1" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="679.4000000000001" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="690.7" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="702.0" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="713.3" y="155" width="9.4" height="22" fill="#dae2e9"/>
+<text x="801" y="172" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">8</text>
+<text x="891" y="172" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">7</text>
+<text x="981" y="172" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<text x="1054" y="172" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<rect x="22" y="185" width="1036" height="1" fill="#bccbd3"/>
+<text x="22" y="212" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#193548" text-anchor="start">Image + totals</text>
+<rect x="250.0" y="195" width="9.4" height="22" fill="#005b52"/>
+<rect x="261.3" y="195" width="9.4" height="22" fill="#005b52"/>
+<rect x="272.6" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="283.9" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="295.2" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="306.5" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="317.8" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="329.1" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="340.4" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="351.7" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="363.0" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="374.3" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="385.6" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="396.9" y="195" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="408.20000000000005" y="195" width="9.4" height="22" fill="#d79338"/>
+<rect x="419.5" y="195" width="9.4" height="22" fill="#d79338"/>
+<rect x="430.8" y="195" width="9.4" height="22" fill="#d79338"/>
+<rect x="442.1" y="195" width="9.4" height="22" fill="#d79338"/>
+<rect x="453.4" y="195" width="9.4" height="22" fill="#d79338"/>
+<rect x="464.70000000000005" y="195" width="9.4" height="22" fill="#d79338"/>
+<rect x="476.0" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="487.3" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="498.6" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="509.90000000000003" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="521.2" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="532.5" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="543.8" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="555.1" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="566.4000000000001" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="577.7" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="589.0" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="600.3" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="611.6" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="622.9000000000001" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="634.2" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="645.5" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="656.8" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="668.1" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="679.4000000000001" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="690.7" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="702.0" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="713.3" y="195" width="9.4" height="22" fill="#dae2e9"/>
+<text x="801" y="212" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">20</text>
+<text x="891" y="212" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">14</text>
+<text x="981" y="212" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">2</text>
+<text x="1054" y="212" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<rect x="22" y="225" width="1036" height="1" fill="#bccbd3"/>
+<text x="22" y="252" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#193548" text-anchor="start">Neighbor + totals</text>
+<rect x="250.0" y="235" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="261.3" y="235" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="272.6" y="235" width="9.4" height="22" fill="#d79338"/>
+<rect x="283.9" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="295.2" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="306.5" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="317.8" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="329.1" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="340.4" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="351.7" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="363.0" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="374.3" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="385.6" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="396.9" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="408.20000000000005" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="419.5" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="430.8" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="442.1" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="453.4" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="464.70000000000005" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="476.0" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="487.3" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="498.6" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="509.90000000000003" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="521.2" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="532.5" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="543.8" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="555.1" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="566.4000000000001" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="577.7" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="589.0" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="600.3" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="611.6" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="622.9000000000001" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="634.2" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="645.5" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="656.8" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="668.1" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="679.4000000000001" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="690.7" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="702.0" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="713.3" y="235" width="9.4" height="22" fill="#dae2e9"/>
+<text x="801" y="252" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">3</text>
+<text x="891" y="252" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">2</text>
+<text x="981" y="252" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<text x="1054" y="252" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<rect x="22" y="265" width="1036" height="1" fill="#bccbd3"/>
+<text x="22" y="292" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#193548" text-anchor="start">Shifted image + totals</text>
+<rect x="250.0" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="261.3" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="272.6" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="283.9" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="295.2" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="306.5" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="317.8" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="329.1" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="340.4" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="351.7" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="363.0" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="374.3" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="385.6" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="396.9" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="408.20000000000005" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="419.5" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="430.8" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="442.1" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="453.4" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="464.70000000000005" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="476.0" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="487.3" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="498.6" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="509.90000000000003" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="521.2" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="532.5" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="543.8" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="555.1" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="566.4000000000001" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="577.7" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="589.0" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="600.3" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="611.6" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="622.9000000000001" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="634.2" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="645.5" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="656.8" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="668.1" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="679.4000000000001" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="690.7" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="702.0" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<rect x="713.3" y="275" width="9.4" height="22" fill="#dae2e9"/>
+<text x="801" y="292" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<text x="891" y="292" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<text x="981" y="292" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<text x="1054" y="292" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<rect x="22" y="305" width="1036" height="1" fill="#bccbd3"/>
+<text x="22" y="332" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#193548" text-anchor="start">Image + named graph</text>
+<rect x="250.0" y="315" width="9.4" height="22" fill="#005b52"/>
+<rect x="261.3" y="315" width="9.4" height="22" fill="#005b52"/>
+<rect x="272.6" y="315" width="9.4" height="22" fill="#005b52"/>
+<rect x="283.9" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="295.2" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="306.5" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="317.8" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="329.1" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="340.4" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="351.7" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="363.0" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="374.3" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="385.6" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="396.9" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="408.20000000000005" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="419.5" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="430.8" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="442.1" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="453.4" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="464.70000000000005" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="476.0" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="487.3" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="498.6" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="509.90000000000003" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="521.2" y="315" width="9.4" height="22" fill="#3aa69b"/>
+<rect x="532.5" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="543.8" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="555.1" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="566.4000000000001" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="577.7" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="589.0" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="600.3" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="611.6" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="622.9000000000001" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="634.2" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="645.5" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="656.8" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="668.1" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="679.4000000000001" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="690.7" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="702.0" y="315" width="9.4" height="22" fill="#d79338"/>
+<rect x="713.3" y="315" width="9.4" height="22" fill="#d79338"/>
+<text x="801" y="332" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">42</text>
+<text x="891" y="332" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">25</text>
+<text x="981" y="332" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">3</text>
+<text x="1054" y="332" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#193548" text-anchor="end">0</text>
+<text x="22" y="369" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#193548" text-anchor="start">Right columns count all designs reaching each stage. Full also requires correct amounts within tolerance.</text>
+<text x="22" y="392" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#193548" text-anchor="start">Only the first row is autonomous. The last row receives all named panel pairs and their multiplicities.</text>
+</svg>
