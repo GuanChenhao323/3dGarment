@@ -1,0 +1,18 @@
+# S314. Training for the distribution of sewn and free edges
+
+In the [fixed-boundary experiment](boundary-capacity-results.md), even replacing all stitches could not recover 14 of 23 missing totals on unfamiliar graphs. Here the image predictor can change the panels, boundary segmentations, pairings and typed operations together. Each local option is still drawn from the training alphabet. We do not give the model reference counts or a pattern to repair.
+
+## Intervention
+
+For each potential panel, let a mask imply the triple (presence, sewn edges, free edges). Absence is (0,0,0). Preserve Height's typed cross entropy for every mask and link decision. Add the sum over panel slots of E d(X,y) minus half E d(X,X') for independent draws from the same panel logits. Compute these expectations exactly before cover decoding. The target y comes from the training masks. Operations sharing a structural alternative retain their own likelihood terms.
+
+* Marginal uses Manhattan distance. The extra term equals the sum of squared errors in the three sets of integer tail probabilities. It extends the [Slot loss](degree-count-loss.md) with free-edge supervision.
+* Joint uses Euclidean distance, the [energy score](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf#page=9) in loss form. This score can distinguish distributions with identical separate count marginals. Both distances charge one for a unit change on a single axis. The distances also differ in scale on simultaneous changes, so a difference cannot be attributed to dependence alone.
+
+Match the original Height initialization, optimizer, 18 orders of the 10,000 training images, spatial and global features, typed labels, exact cover, single best plan and command decoding. No tuning of coefficients. First check the first 128 examples for two epochs. Verify expectations, gradients, the additive identity and a dependence example by enumeration. Seal eight predictions and replay their signatures before all 500. Check the original Height predictions case by case. Start grading only after the complete prediction receipt. Grade eight then replay and expand. Keep Height and the archived Slot controls. All private records remain on the server.
+
+## Decision
+
+The primary comparison is Joint against Marginal on exact discrete contour recovery (including signed order and free boundary structure) among the 42 unfamiliar graphs. Report all 500, the nested 111 and 42, and the 23 pooled stitch misses in S312 as an explicitly selected diagnostic. Include rejects in all denominators. Report panel count, stitch total, both, per-panel capacity for arbitrary rewiring, exact panel edge-count multiset, graph, signed order, exact contour, program recovery, paired gains and losses and the earlier 10,000 contour-cluster bootstrap intervals. Compare both fits with Height and Slot. Check whether any of the 14 infeasible cases become feasible under the same relaxation. No case may be selected by reference for deployment.
+
+Advance the Joint objective over Marginal only if it adds at least two net exact contours on the 42 with no net loss of signed orders there and at most five fewer signed orders overall. Independently advance either fit to drawing with at least six exact contours, eight signed orders and ten graphs on the 42, at least 318 signed orders overall and zero rejects. If capacity improves but signed orders do not, investigate edge allocation within a ring. If neither fit adds at least two net capacity hits on the 42 over Height, test an intervention that changes the boundary alphabet or decoder. If only common designs improve, do not claim generalization. This is development work, with E1 unchanged.
