@@ -1,0 +1,13 @@
+group,arm,n,failed,reuse,panels,external_count,external,self_contacts,incidence,oriented,exact,kind,donor,full,positive,median_micro
+novel,self,42,0,9,42,28,21,20,20,14,9,2,2,0,24,769115
+novel,near,42,0,2,42,6,4,4,3,2,1,0,0,0,40,243613529
+novel,rotate,42,0,1,42,0,0,0,0,0,0,0,0,0,42,543169442
+external_new,self,14,0,3,14,8,4,4,4,3,2,0,0,0,11,22246318
+external_new,near,14,0,0,14,0,0,0,0,0,0,0,0,0,14,318609916
+external_new,rotate,14,0,0,14,0,0,0,0,0,0,0,0,0,14,742704852
+seen,self,37,0,9,37,24,20,19,19,13,8,2,2,0,20,594593
+seen,near,37,0,2,37,6,4,4,3,2,1,0,0,0,35,227475983
+seen,rotate,37,0,1,37,0,0,0,0,0,0,0,0,0,37,586473432
+absent,self,5,0,0,5,4,1,1,1,1,1,0,0,0,4,11282778
+absent,near,5,0,0,5,0,0,0,0,0,0,0,0,0,5,303698593
+absent,rotate,5,0,0,5,0,0,0,0,0,0,0,0,0,5,479019179
