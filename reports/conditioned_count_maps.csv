@@ -1,0 +1,7 @@
+group,same_map,n,instructions_changed,redrawn,max_shift_um,joint_gain,joint_loss,verified_gain,verified_loss,complete_gain,complete_loss,full_rule_gain,full_rule_loss,self_pass_gain,self_pass_loss,t2_gain,t2_loss
+all,0,134,134,134,309639,0,0,0,0,3,6,0,0,105,0,2,0
+all,1,366,78,78,172292,1,0,1,0,0,0,0,0,52,0,4,2
+unseen,0,54,54,54,309639,0,0,0,0,1,0,0,0,38,0,2,0
+unseen,1,57,25,25,140552,0,0,0,0,0,0,0,0,21,0,1,0
+novel,0,28,28,28,261266,0,0,0,0,0,0,0,0,21,0,0,0
+novel,1,14,10,10,120891,0,0,0,0,0,0,0,0,7,0,0,0
