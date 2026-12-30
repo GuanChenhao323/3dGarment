@@ -1,0 +1,9 @@
+group,method,n,initial,failed,comparable,converged,clear,retained,fallen,peak_ok,fallback,pre,later,primary,quality,closed
+emitted,base,7,2,0,5,1,2,1,4,4,0,0,0,0,0,0
+emitted,final,7,2,0,5,2,5,2,3,3,0,778,4923,2,1,0
+procedure,base,7,2,0,5,1,2,1,4,4,0,0,0,0,0,0
+procedure,final,7,2,0,5,2,5,2,3,2,0,613,3111,2,1,0
+verified,base,7,2,0,5,1,2,1,4,4,0,0,0,0,0,0
+verified,final,7,2,0,5,2,5,2,3,2,0,635,4988,2,1,0
+unverified,base,7,2,0,5,1,2,1,4,4,0,0,0,0,0,0
+unverified,final,7,2,0,5,2,5,2,3,3,0,756,3046,2,1,0

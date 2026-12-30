@@ -1,0 +1,17 @@
+group,metric,scale,n,before,after,median_delta,decrease,increase
+emitted,gap,1000,5,899,1083,0,2,3
+emitted,peak,1000,5,15385,16441,2,2,3
+emitted,depth,1000,5,0,0,0,0,0
+emitted,strain,1000000,5,324744,631693,169,2,3
+procedure,gap,1000,5,883,1891,23,0,5
+procedure,peak,1000,5,15224,20158,-3,3,2
+procedure,depth,1000,5,0,0,0,0,0
+procedure,strain,1000000,5,342613,648960,88,2,3
+verified,gap,1000,5,929,1916,8,1,4
+verified,peak,1000,5,15558,20298,127,1,4
+verified,depth,1000,5,0,0,0,0,0
+verified,strain,1000000,5,337432,643435,169,2,3
+unverified,gap,1000,5,853,1058,1,1,4
+unverified,peak,1000,5,15051,16301,-34,4,1
+unverified,depth,1000,5,0,0,0,0,0
+unverified,strain,1000000,5,329926,637218,88,2,3
