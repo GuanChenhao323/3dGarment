@@ -1,0 +1,4 @@
+group,n,signed,kind,donor,full,fixed,fixed_full,joint,min_edits,one_edit,one_class,ambiguous,role,role_fixed,type_fixed,type_only
+all,500,336,234,217,122,199,103,102,1527,9,119,18,119,41,29,24
+unseen,111,35,15,12,7,14,7,7,330,0,7,0,23,4,3,2
+novel,42,7,2,2,1,2,1,1,104,0,1,0,5,1,1,0
