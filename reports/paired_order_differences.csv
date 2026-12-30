@@ -1,0 +1,16 @@
+control,metric,n,orig_gain,orig_loss,rev_gain,rev_loss,outcome_changes,contrast_changes,net_change
+geometry_equal,complete,500,13,28,10,22,24,9,3
+geometry_equal,t2,500,31,25,30,21,8,5,3
+geometry_equal,strict,500,27,17,26,10,10,8,6
+geometry_procedure,complete,500,13,28,10,22,24,9,3
+geometry_procedure,t2,500,19,20,18,16,8,5,3
+geometry_procedure,strict,500,13,16,12,10,9,7,5
+geometry_raw,complete,500,13,28,10,22,24,9,3
+geometry_raw,t2,500,37,9,36,6,7,4,2
+geometry_raw,strict,500,26,12,24,7,8,7,3
+program_equal,complete,500,0,0,0,0,18,0,0
+program_equal,t2,500,22,10,22,9,5,1,1
+program_equal,strict,500,19,2,19,1,4,1,1
+program_procedure,complete,500,0,0,0,0,18,0,0
+program_procedure,t2,500,7,3,6,2,5,2,0
+program_procedure,strict,500,4,2,4,1,4,1,1

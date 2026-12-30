@@ -1,0 +1,13 @@
+method,order,n,rejected,complete,t2,strict,fallback_only,sensitivity,missing,structural,matched,both,changed,complete_gain,complete_loss,t2_gain,t2_loss,strict_gain,strict_loss
+geometry_equal,original,500,26,141,102,68,103,205,10,0,259,159,0,0,0,0,0,0,0
+geometry_equal,reverse,500,26,120,95,59,109,204,17,0,253,171,192,0,21,0,7,0,9
+geometry_procedure,original,500,26,141,109,81,103,212,10,0,252,167,0,0,0,0,0,0,0
+geometry_procedure,reverse,500,26,120,102,73,112,214,17,0,243,176,192,0,21,0,7,0,8
+geometry_raw,original,500,26,141,80,64,80,160,10,0,304,197,0,0,0,0,0,0,0
+geometry_raw,reverse,500,26,120,74,58,92,166,17,0,291,206,192,0,21,0,6,0,6
+program_emitted,original,500,32,126,108,78,95,203,11,0,254,181,0,0,0,0,0,0,0
+program_emitted,reverse,500,32,108,104,75,108,212,18,0,238,192,193,0,18,0,4,0,3
+program_equal,original,500,32,126,96,61,100,196,11,0,261,171,0,0,0,0,0,0,0
+program_equal,reverse,500,32,108,91,57,113,204,18,0,246,182,193,0,18,0,5,0,4
+program_procedure,original,500,32,126,104,76,104,208,11,0,249,175,0,0,0,0,0,0,0
+program_procedure,reverse,500,32,108,100,72,119,219,18,0,231,182,193,0,18,0,4,0,4
