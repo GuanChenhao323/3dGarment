@@ -1,0 +1,13 @@
+group,method,n,t2,under,same,over,both,strict,strict_both,missing_stitches
+dev,geometry_raw,500,80,7,73,0,73,64,64,48
+dev,geometry_procedure,500,109,12,95,2,95,81,81,67
+dev,program_emitted,500,108,10,92,6,91,78,78,73
+unseen,geometry_raw,111,0,0,0,0,0,0,0,0
+unseen,geometry_procedure,111,3,2,0,1,0,0,0,8
+unseen,program_emitted,111,2,1,0,1,0,0,0,5
+novel,geometry_raw,42,0,0,0,0,0,0,0,0
+novel,geometry_procedure,42,1,1,0,0,0,0,0,5
+novel,program_emitted,42,1,1,0,0,0,0,0,5
+missing,geometry_raw,26,0,0,0,0,0,0,0,0
+missing,geometry_procedure,26,0,0,0,0,0,0,0,0
+missing,program_emitted,26,0,0,0,0,0,0,0,0

@@ -1,0 +1,13 @@
+group,n,panel_known,stitch_known,pair_known,rare,same,shared_wrong,panels,stitches,both,parsed_both
+dev,500,499,500,495,39,306,118,348,246,228,225
+unseen,111,110,111,106,26,36,33,45,15,8,8
+novel,42,41,42,37,18,10,9,11,4,1,1
+missing,26,25,26,22,9,6,5,7,3,1,1
+external,112,96,112,80,0,58,56,8,8,8,8
+dress,16,16,16,16,0,6,6,0,0,0,0
+jacket_hood_sleeveless,16,16,16,0,0,9,9,0,0,0,0
+jacket_sleeveless,16,0,16,0,0,15,15,0,0,0,0
+jumpsuit,16,16,16,16,0,8,8,0,0,0,0
+skirt_waistband,16,16,16,16,0,10,8,8,8,8,8
+tee_hood,16,16,16,16,0,5,5,0,0,0,0
+wb_jumpsuit_sleeveless,16,16,16,16,0,5,5,0,0,0,0
