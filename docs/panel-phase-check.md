@@ -1,0 +1,7 @@
+# S301. Is a change in assignment robust to panel sampling?
+
+Each of the five primary transpositions in S300 had at least one assignment margin below 0.1 mm. Before learning a finer approximation of the matching distance, check whether sampling itself can change the observed outcome.
+
+Use only the eight development designs where Swap and Point differed in initial completeness in S298. Preserve both archived raw and projected drawings, commands and stitch partners. Recompute panel assignment on both drawings by full Hungarian matching of centroid-aligned symmetric boundary Chamfer costs. Keep edge matching and every manufacturing check fixed. First reproduce the official 2 mm results for initial correspondence, rule agreement, final rematching, T2, self pass, verification and joint success on both methods. Then check a half-sample phase shift on both panel sets at 2 mm, and original phase with 1 mm and 0.5 mm spacing, retaining the standard cap of 4,000 samples. These are sensitivity checks on selected transitions. They cannot replace any official score or quantify cohort-wide sensitivity.
+
+Count retained gains and losses in complete matches, new and lost joint passes and retention of the original two joint gains separately. Report how many of the original changes persist in every variant. If either joint gain disappears, prioritize robustness of the measurement before fitting a new approximation. If both survive but initial results vary, guard against interpreting the complete-match criterion alone as a material gain.
