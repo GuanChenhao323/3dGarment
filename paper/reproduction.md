@@ -2281,3 +2281,5 @@ For S245 [replace only the failed numerical entries](../docs/amount-timing-oracl
 For S246 [generate from Joint actions and apply the common Free coordinate head](../docs/boundary-to-geometry-results.md#reproduction). The revised archive removes duplicate rows for complete T2 while preserving the original case scores.
 
 For S247 [reconstruct the five ceilings and train the garment-level decision](../docs/design-gather-actions-results.md#reproduction). The prediction stage reads only generated group information and the original visual inputs. Independent reference declarations enter during grading.
+
+For S248 [lock agreement and confidence choices before joining structural scores](../docs/graph-confidence-results.md#reproduction). The ceiling over five proposals is reference-assisted and used only to locate unavailable structures.

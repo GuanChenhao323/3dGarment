@@ -1471,3 +1471,7 @@ On the same Joint drawings, Aligned gained six joint passes without loss against
 [Tracing S244](../docs/gather-hit-location-results.md) places 61 of its 76 net extra correct gathers on designs still blocked by correspondence or roles. Even a reference-assisted choice of reader per directed group could add only three whole programs. A common continuous value could recover 18 misses but would spoil three successes if mandatory.
 
 We [learned a garment-level decision](../docs/design-gather-actions-results.md) to keep original group values or choose one common amount. Complete program recovery on the frozen initial associations rose from 99 to 101 out of 500 (four gains, two losses). A model using just the generated group indicators reached 102. These results provide no clear evidence that the additional visual features improve complete recovery.
+
+## S248. What five top predictions can recover
+
+For each of 500 development images we [compared five complete proposals](../docs/graph-proposal-votes-results.md). At least one had the correct panel multigraph on 384 images, including 12 of 42 unfamiliar graphs. Agreement on graph, sewing order and contour selected 342 correct graphs. [Scoring every candidate with all five image models](../docs/graph-confidence-results.md) yielded 339, compared with 319 under shifted scores and 347 with Joint alone. The latter comparison gave seven gains and 15 losses. This experiment cannot show a geometry benefit. Each candidate retained its original commands and the selector used five readers.
