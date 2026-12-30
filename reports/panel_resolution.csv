@@ -1,0 +1,10 @@
+group,arm,n,official,one_mm,both,gain,loss,cut,own,count,reuse,replay
+all,coupled,500,96,95,95,0,1,86,7,104,0,303
+all,point,500,94,96,93,3,1,90,6,102,6,296
+all,swap,500,96,97,95,2,1,85,7,102,6,300
+unseen,coupled,111,5,5,5,0,0,38,5,42,0,26
+unseen,point,111,5,5,5,0,0,42,4,39,0,26
+unseen,swap,111,5,5,5,0,0,42,5,38,0,26
+novel,coupled,42,0,0,0,0,0,25,2,12,0,3
+novel,point,42,0,0,0,0,0,26,2,11,0,3
+novel,swap,42,0,0,0,0,0,26,2,11,0,3
