@@ -70,3 +70,29 @@ Use `--published` on the training check and `--full --published` on grading to v
 | Training check | `df969e2a478bd78ea3d9d040b23af3e801f3e8c6498ea3f95554e87152d576c6` |
 | Predictions | `6964e71a57279569fc2cc903fd766d95c1445220426e8fd0568155ce2c4f01ca` |
 | Grades | `400b374c0fbb55b9278ba9c3f5857b292aaa2359138d678c89868f510243439c` |
+
+## Why the extra signal rarely changes the answer
+
+[S399](degree-forest-gap.md) was triggered by the observed difference between aligned and displaced images. We score the strongest legal solution with the target panel names and stitch counts. These restrictions are privileged. They fix every degree, so all compatible solutions receive the same interaction and the original [restricted optimum](supplied-connectivity.md) remains optimal under every arm. We checked names, loops, multiplicities and the table cells for each design. Autonomous graph success allows relabeling. Seven of Joint's eight anonymous hits have a zero named deficit to tolerance.
+
+On Joint's 34 anonymous graph errors the sum of deficits between the original winner and the best target-compatible layout was 1,593.145 nats. The target can gain relative to the original winner. Reoptimizing can then give a competing layout an additional advantage. The final deficit is the initial deficit minus the first change plus the second.
+
+| Arm | Target gain vs original | Reoptimization gain | Final deficit | Target beats original | Still behind original |
+|---|---:|---:|---:|---:|---:|
+| Mean | 170.615 | 20.973 | 1,443.503 | 1 | 33 |
+| Shift | 54.191 | 3.588 | 1,542.542 | 0 | 34 |
+| Aligned | 105.562 | 18.628 | 1,506.211 | 1 | 33 |
+
+The scores are sums in nats, rounded independently. No target tied the original winner in these rows. Neither of the two wins was overtaken by another layout. With Aligned, the deficit narrowed on 20 of 34 against Joint, on 17 against Shift and on 16 against both. The registered decision required at least 18 against both. On the nested 11 external misses, seven narrowed against both and none won. Even providing the named graph recovers only 18 signed orders and no full commands on the 34. This last comparison keeps the existing tie choice, so it is not an upper bound on command recovery.
+
+We stop this variant. It improves the relative score too rarely to justify training against rivals with these factors. For subsequent work, note that no degree-only factor can distinguish two layouts with identical panel degrees but different partners or cyclic order. This invariance holds at any score scale. The experiment does not measure how often an alternative scoring method would choose the right partner.
+
+[Totals](../reports/degree_gap_totals.csv) · [Paired changes](../reports/degree_gap_paired.csv) · [Implementation](../experiments/structure/degree_forest_gap.py)
+
+Using the definitions in [Replay](#replay), run the first eight eligible cases and then the complete cohort. For independent verification use `--full --published`. The complete receipt is `1b52771fb8049a4fe4ed860e4bb92d6358edaa6ee23be1f622f2e69bb5e9ca81`.
+
+```bash
+for phase in "" "--full"; do
+  run degree_forest_gap "${draw[@]}" "$REFS" "$(receipt grade_degree_forest)" $phase
+done
+```

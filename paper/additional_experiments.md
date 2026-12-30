@@ -1701,3 +1701,16 @@ For autonomous selection we gave a local option more weight if it occurred more 
 ![Graph recovery under a bound on each local score change](local_score_limits.svg)
 
 For any candidate, increasing its selected option scores by $b$ and decreasing all others by $b$ gives the largest possible margin against every competitor at once. Each differing slot contributes at most $2b$ to that margin. We [searched for a correct layout that could win](../docs/all-layout-rivals-results.md) by adding a new rival whenever a candidate lost this comparison. At the tested $b=\ln 2$, ten of the 13 reachable misses could never beat the original. Another could pass that check but lost against a different layout. Only two could become unique winners. Even granting the correct answers for setting each score and retaining every original hit would allow ten graphs in total, one short of the eleven required for a drawing experiment. This limit holds for these base scores and menus.
+
+## S279. Does the image predict how many sewn positions two panels should have together?
+
+We trained a separate network to predict [joint degree tables](../docs/degree-forest-results.md) for 74 panel pairs. We rescaled each table to keep both single-panel distributions fixed before enforcing legal stitch coverage. We then added the log ratio of its joint and independent probabilities to the layout score. We retained the complete Joint vocabulary. As controls we used either a different image's tables or the average table over training images, each rescaled to the original image's marginals.
+
+| Table source | Graphs on 42 | Signed orders on 42 | Graphs on 500 | Signed orders on 500 | Full programs on 500 |
+|---|---:|---:|---:|---:|---:|
+| No added score | 8 | 7 | 347 | 336 | 117 |
+| Training mean | 9 | 7 | 346 | 334 | 116 |
+| Displaced image | 8 | 7 | 347 | 336 | 117 |
+| Original image | 9 | 7 | 341 | 329 | 116 |
+
+On 31 of 42 unfamiliar graphs, the original image gave the true degrees a higher interaction score than the displaced image. But we also need to know what happens to competing layouts. On 33 of the 34 original graph errors, even the best layout with the target panel names and stitch multiplicities still scored below the original choice. Only 16 of 34 [reduced the deficit](../docs/degree-forest-results.md#why-the-extra-signal-rarely-changes-the-answer) relative to both unmodified and displaced scores. The single additional graph also appeared under the training mean. We found no advantage in graph recovery specific to the original image. Degrees alone cannot distinguish a change of stitch partner that leaves every panel's number of sewn positions unchanged.
