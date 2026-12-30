@@ -1,0 +1,17 @@
+# S401. Can local geometry identify the necessary occupancy changes?
+
+[S400](occupancy-distance.md) found four Geometry and three Program outputs among the 42 that could recover signed order with two or four changed statuses. A minimum-cost witness can be arbitrary. Assess every equally good way to achieve the needed degrees, without treating a particular witness as ground truth. Use the same development populations, rejections and sealed drafts. Diagnose both arms independently. No model selection on test data.
+
+## Geometry and controls
+
+Learn an anonymous, per-edge probability of being sewn on the 10,000 paired training patterns. Use only vertex chords of the cyclic panel. For each edge use panel size, its length divided by mean chord length, the corresponding ratios on its two neighbors and the signed turning angles at both ends. Bins of log2 ratios have width 0.5 and are clipped to indices −8 to 8. Floor turn angles in units of 30 degrees. Zero chords use a separate length bin and missing angle. Pool reversed traversals by comparing a descriptor with its reversed ordering with both angle signs negated before binning and taking the lexicographic minimum. Start with global Laplace odds and update a smoothed frequency for each nested key (panel size, then center ratio, then turns, then neighbor ratios) with the parent as 32 pseudo-observations.
+
+For each initial output rank free edges in decreasing probability for additions and occupied edges in increasing probability for removals. Compare with the same probabilities rotated by half a panel (floor), and with panel size alone. Resolve ties by panel position in the stream and cyclic edge index. Compare with uniform random edits at the same budget using the exact probability of a compatible degree multiset. Preserve both members of a self stitch as separate positions. A proposed mask allows arbitrary rewiring to a signed target if and only if its sorted degrees match.
+
+Seal both arms' lists of up to four edits in each direction for every design without opening the references. Independently check the archived input hashes. Only afterwards use the [minimum changes](occupancy-distance.md) to choose the numbers of additions and removals. These two counts are fixed by total cost and change in stitch count. The evaluation therefore provides privileged budgets. No original stitch is required to survive, and sorting degrees does not predict actual partners. Do not use exact contour agreement or any downstream metric to select a ranking.
+
+## Decision
+
+Pilot on the first 128 training patterns twice, then train on all 10,000. Replay the first eight blind designs twice, then seal all 500. Grade eight then all. Enumerate small masks and compare the exact random probability against brute force. Retain the total denominator and report results conditional on eligibility separately. Break counts down by change direction and cost. Count distinct panels that must change at minimum and the number of optimal masks, allowing panel renaming.
+
+Pursue an autonomous budget and partner predictor using this local score only if it admits at least three extra signed orders on the 42 in either arm, beats both deterministic controls and random expectation there and also beats them on that arm's full eligible development subset. Otherwise stop local occupancy scoring here and examine the panel-count obstacle directly. No effect on E1.
