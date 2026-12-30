@@ -18,7 +18,7 @@ def sample():
             a.FREE,
             a.END,
         ],
-        "stitches": [[["p001", 0], ["p000", 0], 1], [["p000", 1], ["p001", 1], 0]],
+        "stitches": [[["p000", 1], ["p001", 1], 0], [["p001", 0], ["p000", 0], 1]],
         "mode": [0, 0],
         "operations": [["gather", 1, 1.3], 0],
         "changes": 0,
@@ -34,7 +34,11 @@ def test_directed_parallel_joins_and_invalid_operand():
     with pytest.raises(ValueError, match="instruction"):
         a.graph(p)
     p = sample()
-    p["stitches"][0][2] = 0
+    p["stitches"][0][2] = 1
+    with pytest.raises(ValueError, match="addresses"):
+        a.graph(p)
+    p = sample()
+    p["stitches"].reverse()
     with pytest.raises(ValueError, match="addresses"):
         a.graph(p)
     assert a.deltas(g, {**g, ("c",): 1}) == (1, "presence")

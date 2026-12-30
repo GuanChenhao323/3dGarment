@@ -48,6 +48,8 @@ def graph(p):
             links[slots[int(other[0][1:])], slots[panel]] += 1
         else:
             raise ValueError("Invalid pointer")
+    # Commands follow lexicographic endpoint order, independent of closure order.
+    stitches.sort()
     if (
         panel != len(slots)
         or edge
