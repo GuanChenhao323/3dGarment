@@ -1,0 +1,13 @@
+group,stage,units,n,structural,strict,excluded,unknown,first,later,max_rounds,total_rounds
+miss,incidence,1,13,0,2,11,0,10,1,1,3
+miss,incidence,2,13,0,3,10,0,6,4,3,9
+miss,incidence,4,13,0,11,2,0,0,2,6,18
+miss,oriented,1,13,2,1,10,0,9,1,1,2
+miss,oriented,2,13,2,2,9,0,5,4,1,6
+miss,oriented,4,13,2,9,2,0,0,2,1,11
+external_new,incidence,1,3,0,0,3,0,3,0,0,0
+external_new,incidence,2,3,0,0,3,0,3,0,0,0
+external_new,incidence,4,3,0,1,2,0,0,2,6,8
+external_new,oriented,1,3,1,0,2,0,2,0,0,0
+external_new,oriented,2,3,1,0,2,0,2,0,0,0
+external_new,oriented,4,3,1,0,2,0,0,2,1,2
