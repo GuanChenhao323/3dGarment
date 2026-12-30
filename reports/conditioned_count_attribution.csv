@@ -1,0 +1,7 @@
+group,same_map,n,self_gains,incomplete,wrong_program,not_verified,joint,cut_fail,new_cut,over_10mm,over_50mm,over_100mm,joint_over_10mm
+all,0,134,105,102,3,0,0,33,6,105,89,55,0
+all,1,366,52,31,20,0,1,15,4,52,39,15,1
+unseen,0,54,38,37,1,0,0,15,3,38,32,25,0
+unseen,1,57,21,17,4,0,0,6,1,21,16,9,0
+novel,0,28,21,21,0,0,0,12,2,21,18,14,0
+novel,1,14,7,6,1,0,0,2,0,7,5,3,0
