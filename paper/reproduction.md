@@ -2253,3 +2253,5 @@ For S230 use the [matched training and sealed inference runs](../docs/boundary-e
 For S231 use [the rank dictionary and joint decoder](../docs/ordinal-cover-results.md#reproduction). For S232 join [both studies by their common controls](../docs/boundary-program-order-results.md#reproduction) before reconstructing the ordered correspondence.
 
 For S233 use the [corrected ordinal score replay and sealed tie selection](../docs/ordinal-ties-results.md#reproduction). Check the source fields of all 500 records before cross-tabulating the losses.
+
+For S234 replay [the fixed pairing menus](../docs/boundary-command-support-results.md#reproduction). For S235 [seal the count distribution and its chosen path](../docs/command-total-decoding-results.md#reproduction) before supplying either reference count.

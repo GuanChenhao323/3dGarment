@@ -1397,3 +1397,11 @@ We [indexed links by their ranks among sewn edges](../docs/ordinal-cover-results
 ## S233. What a tie rule recovers
 
 Among the 50 signed orders lost by Rank, the [best score for the original named layout](../docs/ordinal-ties-results.md) tied the winning score on 29 designs. On 15 of these, reaching that score for the original layout required changing the source option. A subsequent image-only rule compared the regrets of the two original outputs and used Height on a tie. It recovered the other 14 losses and no additional signed matches. On the 42 unfamiliar graphs it recovered none of the three losses. This retrospective analysis isolates a limitation of the decoder.
+
+## S234. Reassigning sewing operations
+
+All 114 type errors on 336 signed matches in S230 involved [a wrong total number of gathers or ease commands](../docs/boundary-command-support-results.md). With the reference available, reselecting whole vectors of instructions from the training menu for each generated panel pair could recover 108 of these cases. Choosing independently for every seam recovered no additional type sets.
+
+## S235. Predicting two totals from bundle probabilities
+
+[Summing probabilities by operation type](../docs/command-total-decoding-results.md) produced 224 correct type sets on 500 designs. Selecting the most probable pair of garment totals under conditional independence reduced this to 214. Giving the same decoder the true totals after sealing predictions produced 303 correct sets, including 130 with correct directions and values. The original output achieved 222 and 117 respectively.
