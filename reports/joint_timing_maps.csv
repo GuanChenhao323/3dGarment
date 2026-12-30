@@ -1,0 +1,9 @@
+group,same_map,n,changed,redrawn,computed,peak_um,joint_up,joint_down,verified_up,verified_down,complete_up,complete_down,full_rule_up,full_rule_down,self_pass_up,self_pass_down,t2_up,t2_down,t1_fail_up,t1_fail_down
+all,0,137,137,137,571,703199,2,0,2,0,15,10,2,2,113,0,11,1,13,2
+all,1,363,133,133,726,161429,2,0,4,7,0,0,0,0,96,0,16,5,5,3
+unseen,0,60,60,60,266,703199,1,0,1,0,2,4,1,2,46,0,4,1,8,1
+unseen,1,51,28,28,150,140323,0,0,0,0,0,0,0,0,19,0,3,0,1,1
+novel,0,29,29,29,140,262013,0,0,0,0,1,0,0,0,23,0,0,0,3,0
+novel,1,13,8,8,42,140281,0,0,0,0,0,0,0,0,4,0,1,0,0,1
+focus,0,2,2,2,4,122446,1,0,1,0,1,1,1,1,2,0,2,0,0,0
+focus,1,25,1,1,26,117356,0,0,0,0,0,0,0,0,1,0,1,0,0,0
