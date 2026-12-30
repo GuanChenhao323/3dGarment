@@ -1441,3 +1441,7 @@ On 240 of 500 designs at least two reference panels had identical ordered sample
 ## S242. Following the model's own commands is insufficient
 
 We [crossed the instructions used to generate starting coordinates with those sent to the solver](../docs/count-conditioned-drawings-results.md). With the same predicted counts and final commands, giving the drawing model those commands increased self-compliance from 321 to 478 of 500. Among the 157 gains, 133 lacked a complete initial match, 23 had incorrect commands and one passed jointly. The two initial drawings differed by more than 10 mm in peak vertex L1 distance in all 157 cases. Projection stayed within 10 mm of each starting drawing. Joint success rose from 98 to 99 while cutting failures rose from 83 to 86. On the 42 unfamiliar graphs neither variant passed jointly. We retained the existing generator.
+
+## S243. Where a better numerical prediction can help
+
+On the 500 drawings generated with early instructions, [169 lacked a compatible stitch count or participating graph](../docs/early-program-errors-results.md) and 138 others had incomplete correspondence. Of the 193 complete matches, 31 failed on operation totals, one on placement, eight on direction and 54 on numerical agreement alone. The remaining 99 passed jointly. A number-only intervention therefore has room to improve this set. On the 42 unfamiliar graphs, 41 failed before obtaining a complete match and one failed on operation totals.

@@ -2269,3 +2269,5 @@ For S240 [reverse only target enumeration](../docs/paired-target-order-results.m
 For S241 [count permutations within groups of identical sampled shapes](../docs/paired-order-margins-results.md#reproduction). The plot uses aggregate tables from both S240 and S241.
 
 For S242 [cross command timing and rerun the independent checker](../docs/count-conditioned-drawings-results.md#reproduction). The final command audits only the 157 new self passes within the 500 paired rows.
+
+For S243 [replay the AA transfer and compare program vectors](../docs/early-program-errors-results.md#reproduction) without changing coordinates or choosing a new assignment.
