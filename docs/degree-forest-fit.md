@@ -1,0 +1,5 @@
+# Training-only sanity check for S398
+
+The [pair reader](degree-forest.md) had volatile stochastic training losses through its first seven epochs. Before interpreting development results, run the sealed model in evaluation mode on all 10,000 training rows and compare the sum of pair negative log likelihoods with the constant tables of maximum-likelihood training frequencies. Apply the 1% uniform mixture from inference to the model's pair predictions. Use the unsmoothed training frequencies on their own observed cells as a conservative reference. Also measure mean probability per cell to reproduce the stored tables, top-cell accuracy, and the number of edges with a lower loss than the constant predictor. All targets and normalization are training-only.
+
+If it cannot improve on constant training loss in aggregate, treat S398 as an optimization failure. Report the original run and repeat separately with hidden layer normalization before GELU and otherwise identical configuration. Do not use a development metric to trigger this repair. Training fit does not establish useful interactions or generalization.
