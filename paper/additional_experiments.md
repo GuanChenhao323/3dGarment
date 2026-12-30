@@ -1675,3 +1675,17 @@ We [fixed the target numbers of panels and stitches](../docs/fixed-two-totals-re
 ![Recovery of graphs, signed orders and sewing commands under five input conditions](recovery_counts.svg)
 
 Each block represents one design. Rows sort the same 42 designs separately, and numbers on the right are cumulative. Only the first row uses the image alone. The last row receives every named connection and its multiplicity, so all 42 graphs match by construction. With only the two totals supplied, 21 of 22 graph misses already disagreed on which distinct panels touch, ignoring self seams and repeated stitches. Of 14 correct signed orders, only two recovered operation types and donor sides. Neither recovered all requested amounts within tolerance.
+
+## S275. Does counting contacting panels recover their identities?
+
+Two panels that share several stitches contribute one distinct external pair. Self seams contribute none. On the same 42 unfamiliar graphs we [supplied this count](../docs/distinct-contacts-results.md) and let Joint infer the panel roster, the number of stitches and every stitch address. Signed order improved from seven to 11. A separate experiment started with the 14 orders recovered under the panel and stitch totals. Adding the distinct pair count recovered six more orders. Adding the panel names then recovered none, specifying the external pairs recovered four, and specifying all multiplicities and self seams recovered one. None of these transitions lost a previously correct order.
+
+Even with all three totals supplied, Joint missed 15 multigraphs. Providing the panel names corrected two of these. Naming their partners corrected another ten but only four additional signed orders. The gains depend on the order of the interventions. They cannot be interpreted as independent contributions of each input. Every condition recovered zero complete programs.
+
+## S276. Could better voting close the gap?
+
+We used the [16 closest training images](../docs/contact-votes-results.md) to propose either two totals or all three. For each arm we compared the original layout with the best layout satisfying the most frequent proposed counts. We replaced the original only when the smoothed log vote ratio exceeded the score deficit. All 500 predictions preceded access to the development targets. The three-count method gained one graph and one signed order over Joint, with no change in the number of complete programs. Both voting methods changed only five layouts each.
+
+![Original graph recovery, the ceiling from 16 training neighbors and recovery with true counts](contact_vote_bound.svg)
+
+Each block represents one of the 42 unfamiliar multigraphs. All eight correct triples from the original planner already gave correct graphs. Among the 34 errors, the required triple occurred in the 16 neighbors on only two designs. Neither triple won the vote. Even selecting perfectly among the original and all 16 triples would therefore permit at most ten correct graphs. A model that composes a previously unseen combination of counts is outside this bound.
