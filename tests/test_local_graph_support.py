@@ -54,6 +54,15 @@ def test_degree_histogram_is_insufficient_for_port_cover():
         {"picks": p}
         for p in ([1, 1, 0, 1, 0, 0], [0, 2, 1, 0, 1, 0], [3, 4, 0, 0, 0, 1])
     ]
-    assert mod.search(keys, vocab, plans, target)["status"] == "ports"
+    # A self stitch on A and the B-C link cover all ports but miss the chain.
+    assert mod.search(keys, vocab, plans, target)["status"] == "graph"
     assert mod.search(keys, vocab, plans, target, cap=0)["status"] == "capped"
     assert mod.search(keys, vocab, plans[:2], target)["status"] == "histogram"
+
+    # A parallel double join makes degree two available at positions 0 and 2.
+    # The chain needs positions 0 and 1 simultaneously on B.
+    vocab[0].append([1, 0, 1])  # The panel slots share a vocabulary.
+    vocab[3].append([(0, 0, 0), (2, 2, 0)])
+    plans[-1] = {"picks": [5, 5, 0, 2, 0, 0]}
+    render(keys, vocab, plans[-1]["picks"])
+    assert mod.search(keys, vocab, plans, target)["status"] == "ports"
