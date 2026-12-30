@@ -1,0 +1,9 @@
+group,arm,metric,n,feasible,own,lost,absent,same,other,strict,same_roster,same_links,stable_links,same_options
+all,rank,oriented,500,496,490,50,0,14,15,21,20,13,42,14
+all,rank,exact,500,496,490,52,0,11,7,34,32,30,48,11
+all,split,oriented,500,496,490,19,0,0,0,19,18,11,11,0
+all,split,exact,500,496,490,40,0,0,0,40,38,36,36,0
+novel,rank,oriented,42,40,36,3,0,0,1,2,2,1,2,0
+novel,rank,exact,42,40,36,3,0,0,1,2,2,1,2,0
+novel,split,oriented,42,40,36,2,0,0,0,2,2,1,1,0
+novel,split,exact,42,40,36,2,0,0,0,2,2,1,1,0
