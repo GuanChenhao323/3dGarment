@@ -1,0 +1,17 @@
+group,arm,n,fallback,signed,available,counts,image_counts,kind,image_kind,donor,image_donor,full,image_full,exact_kind,image_exact_kind,exact_donor,image_exact_donor,exact_full,image_exact_full,scale,image_scale
+novel,mode,42,0,25,21,8,2,8,2,6,2,0,0,2,0,2,0,0,0,6,2
+novel,emitted,42,0,25,21,3,0,3,0,3,0,0,0,2,0,2,0,0,0,2,0
+novel,aligned,42,0,25,21,4,2,4,2,4,2,1,1,2,1,2,1,1,1,3,2
+novel,shared,42,0,25,21,7,1,6,1,5,1,1,1,3,1,3,1,1,1,4,1
+novel,independent,42,0,25,21,7,3,6,3,5,3,1,1,2,1,2,1,1,1,4,3
+novel,layout,42,0,25,21,6,2,6,2,5,2,1,1,2,1,2,1,1,1,5,2
+novel,shift,42,0,25,21,6,2,6,2,4,2,1,1,2,1,2,1,1,1,4,2
+novel,marginal,42,0,25,21,6,1,5,1,4,1,1,1,3,1,3,1,1,1,3,1
+external_new,mode,14,0,6,4,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+external_new,emitted,14,0,6,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+external_new,aligned,14,0,6,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+external_new,shared,14,0,6,4,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+external_new,independent,14,0,6,4,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+external_new,layout,14,0,6,4,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+external_new,shift,14,0,6,4,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+external_new,marginal,14,0,6,4,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
