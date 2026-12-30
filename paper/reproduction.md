@@ -2275,3 +2275,5 @@ For S243 [replay the AA transfer and compare program vectors](../docs/early-prog
 For S244 [fit the shared visual and zero-input models](../docs/shared-gather-intervals-results.md#reproduction) on S267 training intervals. Seal all generated amounts before applying the S324 address map.
 
 Check the S243–S244 chart with `python scripts/plot_amount_recovery.py --check`. The chart reads only the two aggregate score files.
+
+For S245 [replace only the failed numerical entries](../docs/amount-timing-oracle-results.md#reproduction), then [verify the motion at the original start](../docs/amount-reach-results.md#reproduction). Keep all selected cases separate from the autonomous score.

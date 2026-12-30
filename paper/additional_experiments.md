@@ -1453,3 +1453,9 @@ We [trained one visual representation across directed gather groups](../docs/sha
 ![The effect of changing predicted amounts on overall programs](amount_recovery.svg)
 
 *Panel A separates first failures for the original S324 AA vector. Panel B changes variable gathers only. Zero input removes the direct visual vector during training and prediction. The generated layout still comes from an image. The two columns of bars in B have separate scales and start at zero.*
+
+## S245. When should a numerical request enter the drawing?
+
+On [54 selected numerical failures](../docs/amount-timing-oracle-results.md) we substituted the independent reference value only where the amount failed. Of 43 gather designs, 10 passed jointly after applying the corrected program to existing coordinates and 35 passed when using it to draw those coordinates as well. Both pathways recovered all 11 ease designs. Every additional pass retained the original initial transfer. This intervention uses privileged information.
+
+Each projection stayed within 10 mm L1 of its own start. [Movement tests](../docs/amount-reach-results.md) excluded all 25 additional gains from the original starting drawing under the fixed-direction solver. Even with independent endpoint and control point motion, at least one seam could not reach tolerance on 15 designs. All 25 final drawings differed from the original start by more than 10 mm even after removing the best translation of each panel. The result establishes the importance of the starting geometry under correct commands. It does not show that an image model can infer those commands.
