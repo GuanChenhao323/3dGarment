@@ -1,0 +1,8 @@
+# S318. Resolve equal scores without labels
+
+S317 identified 29 tied losses among the 50 signed losses for Rank. Its comparator maximized over all possible source options for the original named graph. Test a simpler operational rule. On the two existing image-only outputs use each decoder's regret, the sum of its best local logits minus the selected logits. Rank duplicates source logits without changing the maximum within any group. Both regrets thus use the same additive constant. Split has a different normalization and is excluded. Neither policy uses the reference, matching result or the S317 diagnostic during inference.
+
+* Tied returns the complete original Height plan when the two regrets agree within 1e-5 and Rank otherwise.
+* Best returns Height on a tie or if its cost is smaller. Prefer the successful output if exactly one rejects. Keep failure if both reject.
+
+Return the chosen plan unchanged, including instructions. Check first eight decisions before expanding to the 500 designs. Seal choices referencing the exact original files before loading either grade. Compare both rules with both parents on graph, signed order, exact contours and named commands, and both full ordered checks in S316. Account for all gains and losses and actions on the 42 unfamiliar graphs. Reconstruct the decision from each pair of original files during grading. Since Rank gained no signed hits against Height, no selection between these two outputs can improve that endpoint over Height. Test whether the rule recovers at least half of the 50 losses, how many exact contours it loses and whether it preserves any new exact matches. Do not promote a rule on the basis of this retrospective diagnostic.
