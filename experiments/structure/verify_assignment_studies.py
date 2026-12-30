@@ -9,8 +9,10 @@ from experiments.structure import (
     amount_timing_oracle,
     draw_boundary_geometry,
     draw_count_conditioned,
+    draw_joint_conditions,
     grade_boundary_geometry,
     grade_count_conditioned,
+    grade_joint_conditions,
     height_target_order,
     reference_order_t2,
 )
@@ -23,6 +25,8 @@ STUDIES = {
     "draw": draw_count_conditioned,
     "grade": grade_count_conditioned,
     "reference": reference_order_t2,
+    "joint_draw": draw_joint_conditions,
+    "joint_grade": grade_joint_conditions,
 }
 
 
@@ -34,7 +38,7 @@ def check(root, module, receipt):
     source = digest(path / "protocol.json")
     if cfg["code"] != digest(Path(module.__file__)):
         raise ValueError("Changed study code")
-    if module is grade_count_conditioned:
+    if module in (grade_count_conditioned, grade_joint_conditions):
         spec = module.draw.SPEC
     elif module is grade_boundary_geometry:
         spec = module.pred.SPEC
@@ -54,6 +58,32 @@ def check(root, module, receipt):
             != {k: arc[f"case_{i:03d}.json"] for k, arc in parents.items()}
         ):
             raise ValueError("Different upstream record")
+        if module is draw_joint_conditions:
+            items = [
+                store.old.checked(root / k, parents[k], i) for k in module.ARCHIVES
+            ]
+            plan, _, rules = module.inputs(items, row["input"])
+            if row["changed"] != int(rules["a"] != rules["m"]):
+                raise ValueError("Wrong conditioning contrast")
+            if row["same"] != int("m" not in row["entries"]) or (
+                not row["changed"] and not row["same"]
+            ):
+                raise ValueError("Incorrect drawing reuse")
+            for arm, rec in row["entries"].items():
+                if rec["drawing"]["status"] != "ok":
+                    if (
+                        rec["rejection"] != rec["drawing"]["status"]
+                        or "solutions" in rec
+                    ):
+                        raise ValueError("Unreported rejection")
+                    continue
+                expected = rules if arm == "a" else {k: rules[k] for k in ("a", "m")}
+                if (
+                    rec["rules"] != expected
+                    or set(rec["solutions"]) != set(expected)
+                    or rec["drawing"]["geometry"]["stitches"] != plan["stitches"]
+                ):
+                    raise ValueError("Changed Joint output")
         if module is draw_count_conditioned:
             if row["same"] != int("a" not in row) or (
                 not row["changed"] and not row["same"]
@@ -79,7 +109,7 @@ def check(root, module, receipt):
             ):
                 raise ValueError("Changed boundary commands or partners")
         rows.append(row)
-    draws = (draw_count_conditioned, draw_boundary_geometry)
+    draws = (draw_count_conditioned, draw_boundary_geometry, draw_joint_conditions)
     tables = None if module in draws else module.tables(rows)
     store.prior.model.save(path, "first", rows[:8], True)
     store.prior.model.save(path, "all", rows, True, tables)
