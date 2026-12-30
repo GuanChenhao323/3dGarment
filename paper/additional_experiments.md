@@ -1525,3 +1525,11 @@ The image-conditioned drawing already had 87 cutting failures before projection.
 Every cutting failure after projection in the two S254 timing arms occurred on a design that already failed cutting before projection. We [applied the same initial safeguard](../docs/joint-initial-cut-results.md) to both arms, substituting Free coordinates on a failed initial cut check while retaining the generated partners and instructions. This exploratory intervention reduced cutting failures from 85 to 62 and from 72 to 60. Each arm lost three T2 passes. Neither changed any joint or verified decision. The original gain of four joint passes remains below the specified minimum of five.
 
 The union of joint successes on the three available drawings covers 104 of 500 images. On the 111 unfamiliar contours and 42 unfamiliar graphs it covers seven and one, respectively. The protected image-conditioned arm already obtains those subset counts. A selector restricted to these drawings cannot improve joint coverage on either subset.
+
+## S256. Unseen panel connections and unfamiliar stitch counts
+
+![Different forms of unfamiliar sewing topology and their downstream outcomes](contact_support.svg)
+
+We [rebuilt the training inventory](../docs/connectivity-levels-results.md) with isolated panels retained and arbitrary panel renaming. The 42 unfamiliar multigraphs split into 14 new external adjacency graphs, 19 designs with known external adjacency but unfamiliar placement of self stitches and nine first distinguished by multiplicity. All are within the source design system.
+
+On the fourteen designs with new external connections the S254 image-conditioned policy matched the panel count on six, the multigraph on three and the exact discrete boundary on one. Eleven drawings met their own instructions. None passed independent verification. The single joint success among the 42 occurred in the self-stitch group. It already passed before projection. Across all 500, imposing exact discrete contour recovery in addition to the original joint check leaves 74 of 102 passes. These results limit claims about the expression of new designs.

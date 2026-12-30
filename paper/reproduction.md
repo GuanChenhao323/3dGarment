@@ -2299,3 +2299,5 @@ For S253 [test simultaneous correspondences and panel costs](../docs/simultaneou
 For S254 [generate and grade crossed drawing and projection conditions](../docs/joint-command-drawings-results.md#reproduction), then [reconstruct the contribution of centroid alignment](../docs/chamfer-change-results.md#reproduction).
 
 For S255 [seal both initial cut choices and evaluate the selected drawings](../docs/joint-initial-cut-results.md#reproduction).
+
+For S256 [rebuild the connectivity inventory and trace the sealed geometry scores](../docs/connectivity-levels-results.md#reproduction). Regenerate the figure with `python scripts/plot_contact_support.py` or add `--check` for comparison.
