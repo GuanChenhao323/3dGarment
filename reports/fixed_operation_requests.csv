@@ -1,0 +1,11 @@
+cohort,arm,n,reference,generated,matched,passed,whole
+all,free,500,14266,13979,10095,3334,0
+all,image,500,14266,13979,10095,4387,2
+all,operation,500,14266,13979,10095,4349,3
+all,mode,500,14266,13979,10095,4330,3
+all,displaced,500,14266,13979,10095,3968,3
+complete,free,191,3453,3453,3453,1289,0
+complete,image,191,3453,3453,3453,1704,2
+complete,operation,191,3453,3453,3453,1693,3
+complete,mode,191,3453,3453,3453,1639,3
+complete,displaced,191,3453,3453,3453,1628,3
