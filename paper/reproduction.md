@@ -2247,3 +2247,5 @@ For S227 follow the [240-frame protocol and pass-set comparison](../docs/gravity
 For S228 run [the two graph searches, grading and independent reconstruction](../docs/edit-margin-replay.md) in order. Separate the chosen plans from the per-metric ceilings.
 
 For S229 run the [range and boundary capacity checks](../docs/boundary-capacity-results.md#reproduction) against the previous plans. Report the bound on the combined candidate pool separately from all autonomous results.
+
+For S230 use the [matched training and sealed inference runs](../docs/boundary-energy-results.md#reproduction). Retain the primary 42-graph comparison separately from the 500-image controls.

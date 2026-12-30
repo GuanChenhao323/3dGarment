@@ -1381,3 +1381,7 @@ We [ranked graph alternatives](../docs/edit-margin-results.md) by excess structu
 ## S229. When rewiring cannot recover the target
 
 Pooling the seven S222 proposals with both lists from S228 left 23 of 42 unfamiliar graphs without a correct stitch count. We [allowed an independent reference to replace all stitches](../docs/boundary-capacity-results.md) while keeping each panel's number of boundary edges fixed. A target is feasible under this relaxation exactly when the panel counts match and sorted target degrees fit within sorted edge counts. Self stitches consume two addresses. Seven designs lacked the right number of panels, one more lacked enough edges in total and six more lacked capacity on individual panels. Thus even unrestricted rewiring fails on at least 14 of the 23. This bound concerns matching the designated construction on these proposals. It does not rule out alternative constructions.
+
+## S230. Learning joint sewn and free edge counts
+
+We [added a training loss](../docs/boundary-energy-results.md) for the joint distribution of panel presence and the numbers of sewn and free edges. On 42 unfamiliar graphs both the joint score and a sum of marginal scores recovered four exact discrete contours, with one gain and one loss. Across all 500 images the joint score recovered 211 contours against 207 with the marginal scores and 195 with Height. All three recovered 77 complete programs under the original address test. Neither new predictor made any of the 14 failures in S229 feasible under arbitrary rewiring.
