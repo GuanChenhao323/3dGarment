@@ -1,0 +1,17 @@
+group,arm,control,n,eligible,gain,loss,tie
+all,geometry,size,500,54,18,1,35
+all,geometry,shift,500,54,15,2,37
+all,program,size,500,32,17,0,15
+all,program,shift,500,32,12,4,16
+unseen,geometry,size,111,18,4,1,13
+unseen,geometry,shift,111,18,3,1,14
+unseen,program,size,111,10,7,0,3
+unseen,program,shift,111,10,6,1,3
+novel,geometry,size,42,4,0,0,4
+novel,geometry,shift,42,4,0,0,4
+novel,program,size,42,3,1,0,2
+novel,program,shift,42,3,1,0,2
+external_new,geometry,size,14,1,0,0,1
+external_new,geometry,shift,14,1,0,0,1
+external_new,program,size,14,0,0,0,0
+external_new,program,shift,14,0,0,0,0
