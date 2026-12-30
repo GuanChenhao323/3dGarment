@@ -1,0 +1,5 @@
+group,arm,n,paired,failed,auto_incidence,auto_oriented,auto_kind,auto_donor,auto_full,forced_incidence,forced_oriented,forced_kind,forced_donor,forced_full,positive,larger,dominant,drop_micro,remaining_micro,legal_micro,winner_micro,total_micro
+novel,joint,42,42,0,8,7,0,0,0,42,25,3,3,0,35,32,23,1459293,5013555,38879672,26494212,65373884
+novel,balanced,42,42,0,7,6,1,1,0,42,26,5,5,0,36,34,25,1662581,5163283,39400471,26999279,66399750
+external_new,joint,14,14,0,3,2,0,0,0,14,6,0,0,0,12,12,8,2088791,6869034,54069415,34993851,89063266
+external_new,balanced,14,14,0,3,3,1,1,0,14,7,1,1,0,12,12,8,2594318,6992762,56338127,34907817,91245945
