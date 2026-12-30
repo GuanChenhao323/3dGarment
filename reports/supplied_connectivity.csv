@@ -1,0 +1,13 @@
+group,arm,n,panels,external_count,external,self_contacts,incidence,oriented,exact,kind,donor,full,fail_unavailable_panel,fail_pair,fail_multiplicity,fail_infeasible,fail_node_limit
+novel,names_joint,42,42,20,19,16,12,9,5,1,1,0,0,0,0,0,0
+novel,external_joint,42,42,42,42,37,27,16,9,2,2,0,0,0,0,0,0
+novel,graph_joint,42,42,42,42,42,42,25,11,3,3,0,0,0,0,0,0
+novel,names_both,42,42,25,22,16,11,9,8,1,1,0,0,0,0,0,0
+novel,external_both,42,42,42,42,33,22,14,11,1,1,0,0,0,0,0,0
+novel,graph_both,42,42,42,42,42,42,24,17,2,2,0,0,0,0,0,0
+external_new,names_joint,14,14,5,4,4,4,2,1,0,0,0,0,0,0,0,0
+external_new,external_joint,14,14,14,14,13,11,5,3,0,0,0,0,0,0,0,0
+external_new,graph_joint,14,14,14,14,14,14,6,3,0,0,0,0,0,0,0,0
+external_new,names_both,14,14,8,6,4,3,3,3,0,0,0,0,0,0,0,0
+external_new,external_both,14,14,14,14,11,8,5,4,0,0,0,0,0,0,0,0
+external_new,graph_both,14,14,14,14,14,14,6,5,0,0,0,0,0,0,0,0
