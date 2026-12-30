@@ -2271,3 +2271,5 @@ For S241 [count permutations within groups of identical sampled shapes](../docs/
 For S242 [cross command timing and rerun the independent checker](../docs/count-conditioned-drawings-results.md#reproduction). The final command audits only the 157 new self passes within the 500 paired rows.
 
 For S243 [replay the AA transfer and compare program vectors](../docs/early-program-errors-results.md#reproduction) without changing coordinates or choosing a new assignment.
+
+For S244 [fit the shared visual and zero-input models](../docs/shared-gather-intervals-results.md#reproduction) on S267 training intervals. Seal all generated amounts before applying the S324 address map.

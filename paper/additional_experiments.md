@@ -1445,3 +1445,7 @@ We [crossed the instructions used to generate starting coordinates with those se
 ## S243. Where a better numerical prediction can help
 
 On the 500 drawings generated with early instructions, [169 lacked a compatible stitch count or participating graph](../docs/early-program-errors-results.md) and 138 others had incomplete correspondence. Of the 193 complete matches, 31 failed on operation totals, one on placement, eight on direction and 54 on numerical agreement alone. The remaining 99 passed jointly. A number-only intervention therefore has room to improve this set. On the 42 unfamiliar graphs, 41 failed before obtaining a complete match and one failed on operation totals.
+
+## S244. A shared image signal improves individual amounts but loses complete programs
+
+We [trained one visual representation across directed gather groups](../docs/shared-gather-intervals-results.md) to predict the ratios satisfying all represented training operations at 3 mm. The model correctly predicted 304 reference gathers on the original 500 development images, compared with 228 for the training median and 281 for an equally sized model trained without direct image features. It recovered one complete program and lost four relative to Median. The full-program difference was −0.60 percentage points (95% contour interval −1.48 to +0.21). We kept the original model. These are instruction grades at the original correspondence, before any new projection.
