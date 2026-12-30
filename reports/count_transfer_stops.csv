@@ -1,0 +1,8 @@
+original,aligned,n
+cut_or_match,cut_or_match,1
+incomplete,incomplete,311
+joint,joint,78
+seams,seams,17
+wrong_program,joint,1
+wrong_program,seams,2
+wrong_program,wrong_program,90
