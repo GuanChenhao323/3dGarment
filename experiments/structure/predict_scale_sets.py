@@ -9,12 +9,13 @@ from predict_bundle_axis import addresses, code
 from predict_stitch_program import digest, read
 
 from experiments.structure import command_total_plans as gen
+from experiments.structure import posterior_scale_search as exact
 from experiments.structure import train_scale_sets as fit
 
 parent = gen.parent
 pred = gen.pred
 store = gen.store
-STUDY = "scale_set_plans"
+STUDY = "scale_set_exact"
 PLANS = "c2413fc04ab648a86f0b7d75f5e52f8800fa49e4fe02d2dbdf10315bc343d1a4"
 ARMS = ("median", "frequency", *fit.ARMS, "shift", "marginal")
 COUNT = "command_count_plans"
@@ -108,7 +109,7 @@ def run(features, data, serial, plain, root, tower, cells, trained, full, publis
         "paired": h,
         "archives": {pred.STUDY: parent.PLANS, COUNT: SEALED},
         "modules": [
-            digest(Path(q.__file__)) for q in (fit, fit.law, fit.law.law, store)
+            digest(Path(q.__file__)) for q in (fit, fit.law, fit.law.law, store, exact)
         ],
         "helpers": gen.signature(
             ("predict_bundle_axis", "predict_scale_reader", "read_bundle_roles")
@@ -142,7 +143,7 @@ def run(features, data, serial, plain, root, tower, cells, trained, full, publis
                 raise ValueError("Reordered local positions")
             w = w[0].double().log_softmax(0).numpy()
             scores = list(p.double().softmax(2).numpy() @ matrix)
-            pick, visits = fit.law.choose(w, scores, arm == "independent")
+            pick, visits = exact.choose(w, scores, arm == "independent")
             choices[arm] = list(pick)
             nodes[arm] = visits
             if arm == "joint":
