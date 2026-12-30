@@ -1734,3 +1734,11 @@ Using [the same sixteen or fewer image neighbors](../docs/operation-contours-res
 ![Paired seam gains and losses relative to uniform image weights and training lookup](fixed_operation.svg)
 
 [Holding the original 10,095 matched requests fixed](../docs/fixed-operation-requests-results.md) separated improved lengths from changes in matching. Predicted weights yielded 4,349 passing seams, against 3,334 on the original drawings and 4,387 with uniform weights. Compared with the training lookup, predicted weights gained 19 passes overall. Only two of those net gains came from the 908 stitches whose labels differed. Changing a label can move other edges on the same panel. We retained the original coordinate head.
+
+## S283. Protecting adjacent edge lengths during gather correction
+
+![Reference types and changes from correcting failed generated gathers](gather_neighbors.svg)
+
+On the 500 autonomous Program drawings, [a second step](../docs/gather-neighbors-results.md) targeted every predicted gather still in violation after the first projection. We kept the original 10 mm motion limit. Restricting non-target edge lengths removed 479 changes larger than 0.50 mm. It did not prevent new failures against the independent declarations. Nineteen of the 21 losses were on the targeted pairs themselves. Of 1,519 targets, 1,059 had no independent match and 180 had a different reference type. These two groups have different interpretations. The former cannot be checked at fixed addresses, while the latter receive an incorrect operation.
+
+The adoption criterion overlooked a [previous upper bound](../docs/fixed-program-bound-results.md) of 64 joint successes with these fixed commands. The original Program model had already attained it. Even for the two lookup controls, no design with a complete correct program that failed the joint test had an outstanding predicted gather to trigger this step.

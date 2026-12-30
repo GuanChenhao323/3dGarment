@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 395" width="1100" height="395" role="img" aria-labelledby="title desc">
+<title id="title">Which failed gather requests match a reference gather?</title>
+<desc id="desc">The majority of targets have no independent match. Limiting adjacent edge changes to half a millimeter removes large length shifts but does not reduce newly broken reference seams.</desc>
+<rect width="1100" height="395" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="32" font-size="23" font-weight="700" text-anchor="start" fill="#19364A">Of 1,519 failed gather requests, how many match the intended operation?</text>
+<text x="20" y="61" font-size="17" font-weight="400" text-anchor="start" fill="#485F6D">Program drawings with their emitted instructions, before the extra step</text>
+<rect x="20" y="80" width="737" height="44" fill="#485F6D"/>
+<text x="389.5" y="109" font-size="18" font-weight="700" text-anchor="middle" fill="white">No match    1,059</text>
+<rect x="759" y="80" width="193" height="44" fill="#00776A"/>
+<text x="856.5" y="109" font-size="18" font-weight="700" text-anchor="middle" fill="white">Gather    280</text>
+<rect x="954" y="80" width="62" height="44" fill="#AE471B"/>
+<text x="986.0" y="109" font-size="18" font-weight="700" text-anchor="middle" fill="white">91</text>
+<text x="986.0" y="147" font-size="16" font-weight="700" text-anchor="middle" fill="#AE471B">Equal</text>
+<rect x="1018" y="80" width="60" height="44" fill="#8B6231"/>
+<text x="1049.0" y="109" font-size="18" font-weight="700" text-anchor="middle" fill="white">89</text>
+<text x="1049.0" y="147" font-size="16" font-weight="700" text-anchor="middle" fill="#8B6231">Ease</text>
+<text x="20" y="166" font-size="16" font-weight="400" text-anchor="start" fill="#485F6D">Even a matching type can have a different donor or multiplier.</text>
+<rect x="20" y="184" width="1060" height="1" fill="#B8CACF"/>
+<text x="20" y="216" font-size="21" font-weight="700" text-anchor="start" fill="#19364A">What changed after the extra step?</text>
+<text x="298" y="254" font-size="17" font-weight="700" text-anchor="middle" fill="#485F6D">Edge shifts > 0.5 mm</text>
+<text x="553" y="254" font-size="17" font-weight="700" text-anchor="middle" fill="#485F6D">Issued gathers fixed</text>
+<text x="780" y="254" font-size="17" font-weight="700" text-anchor="middle" fill="#485F6D">Reference gains</text>
+<text x="996" y="254" font-size="17" font-weight="700" text-anchor="middle" fill="#485F6D">Reference losses</text>
+<text x="20" y="289" font-size="18" font-weight="700" text-anchor="start" fill="#19364A">Open</text>
+<text x="298" y="289" font-size="20" font-weight="700" text-anchor="middle" fill="#19364A">479</text>
+<text x="553" y="289" font-size="20" font-weight="700" text-anchor="middle" fill="#19364A">169</text>
+<text x="780" y="289" font-size="20" font-weight="700" text-anchor="middle" fill="#00776A">6</text>
+<text x="996" y="289" font-size="20" font-weight="700" text-anchor="middle" fill="#AE471B">13</text>
+<text x="20" y="325" font-size="18" font-weight="700" text-anchor="start" fill="#19364A">Protected</text>
+<text x="298" y="325" font-size="20" font-weight="700" text-anchor="middle" fill="#19364A">0</text>
+<text x="553" y="325" font-size="20" font-weight="700" text-anchor="middle" fill="#19364A">161</text>
+<text x="780" y="325" font-size="20" font-weight="700" text-anchor="middle" fill="#00776A">12</text>
+<text x="996" y="325" font-size="20" font-weight="700" text-anchor="middle" fill="#AE471B">21</text>
+<rect x="20" y="344" width="1060" height="1" fill="#B8CACF"/>
+<text x="20" y="374" font-size="16" font-weight="400" text-anchor="start" fill="#485F6D">Edge shifts count changes in length outside the targeted pairs. Reference gains and losses include all matched seams.</text>
+</g>
+</svg>
