@@ -1,0 +1,12 @@
+# S343. Descriptions during joint layout and instruction prediction
+
+The [conditional check](description-rescue.md) passed narrowly. Keep the project split, single-view regional and local inputs, training targets, Joint boundary loss, optimizer, 18 epoch orders, attached median amounts, structural decoder and final checkpoint from [S314](boundary-energy.md). Run the two-epoch pilot on 128 examples first. Fit two versions with exactly the same budget and initialization. Add one zero-initialized bias-free 2048 by 384 matrix to the global image embedding before normalization, leaving local image windows unchanged. Multiply unit-norm nonempty descriptions by sqrt(1440)/2 as in [Caption](caption-topology.md). Use only the sealed training vocabulary. All other rows get zeros.
+
+* Aligned sees 7,556 matching descriptions in training and 337 in development.
+* Shuffled rotates only available training descriptions by half their number, then receives matching descriptions at test time.
+* Silent and Shift share Aligned weights and remove or rotate nonempty development inputs. All three must agree exactly for the 163 rows with missing input.
+* Joint is the frozen image control with fewer parameters. Verify its original decisions against restored logits.
+
+The primary comparison is Aligned against Silent on all 500. Also compare with Shuffled, Shift and Joint. Seal all plans before independent scoring. Report graph, signed order, exact discrete contour and full commands under both original addresses and favorable signed correspondences. Keep the 3 mm independent tolerance. Include the original 111 unfamiliar contours, 42 unfamiliar graphs, 116 image misses and 30 nested novel misses and identify described cases. Group paired intervals by reference contour. Conditional gains on the selected misses cannot replace the overall comparison.
+
+Draw only if Aligned gains at least five graphs over both Silent and Joint, beats Shuffled and Shift on graphs, preserves at least Joint's novel graph count, and does not reduce signed order, named or signed full programs against either Joint or Silent in aggregate. Require positive lower 95% bounds against both Silent and Shuffled before attributing a clear graph benefit to matching descriptions. This extra modality may encode program-derived hints. It cannot support an image-only claim. If the gate fails retain the single-view planner and check whether pre-drawing gains survive the independent geometry test on archived drawings.
