@@ -1385,3 +1385,11 @@ Pooling the seven S222 proposals with both lists from S228 left 23 of 42 unfamil
 ## S230. Learning joint sewn and free edge counts
 
 We [added a training loss](../docs/boundary-energy-results.md) for the joint distribution of panel presence and the numbers of sewn and free edges. On 42 unfamiliar graphs both the joint score and a sum of marginal scores recovered four exact discrete contours, with one gain and one loss. Across all 500 images the joint score recovered 211 contours against 207 with the marginal scores and 195 with Height. All three recovered 77 complete programs under the original address test. Neither new predictor made any of the 14 failures in S229 feasible under arbitrary rewiring.
+
+## S231. Order-based addresses during generation
+
+We [indexed links by their ranks among sewn edges](../docs/ordinal-cover-results.md) during joint selection of panel masks and connections. With unchanged image scores, 170 designs acquired an absolute bundle outside the per-pair training vocabulary. Only one of those designs recovered an exact discrete contour. On 42 unfamiliar graphs, correct signed orders fell from six to three. Weighting ordinal variants by training frequency recovered four.
+
+## S232. Checking all commands under the same mapping
+
+[Permuting panels and rotating the origin](../docs/boundary-program-order-results.md) preserved the structural counts. Of 27 additional signed matches with the joint score in S230 compared with Height, 18 failed on operation type, two on direction and six on value. One passed. Among 309 common signed matches there were three full command gains and six losses. No complete signed program was recovered by any of the six planners on the 42 unfamiliar graphs.
