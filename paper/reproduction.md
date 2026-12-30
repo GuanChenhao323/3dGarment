@@ -2279,3 +2279,5 @@ Check the S243–S244 chart with `python scripts/plot_amount_recovery.py --check
 For S245 [replace only the failed numerical entries](../docs/amount-timing-oracle-results.md#reproduction), then [verify the motion at the original start](../docs/amount-reach-results.md#reproduction). Keep all selected cases separate from the autonomous score.
 
 For S246 [generate from Joint actions and apply the common Free coordinate head](../docs/boundary-to-geometry-results.md#reproduction). The revised archive removes duplicate rows for complete T2 while preserving the original case scores.
+
+For S247 [reconstruct the five ceilings and train the garment-level decision](../docs/design-gather-actions-results.md#reproduction). The prediction stage reads only generated group information and the original visual inputs. Independent reference declarations enter during grading.

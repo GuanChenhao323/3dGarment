@@ -1465,3 +1465,9 @@ Each projection stayed within 10 mm L1 of its own start. [Movement tests](../doc
 The [Joint boundary planner with Aligned commands](../docs/boundary-to-geometry-results.md) gained 30 exact discrete contours and lost 14 against Height. Of the 30 gains, only two added joint successes. On all 500 paired images the change was four gains and one loss (79 to 82, +0.60 percentage points, 95% contour interval −0.21 to +1.55). Cut failures rose from 72 to 75 and stitch F1 fell by .002522. We retained the prior model.
 
 On the same Joint drawings, Aligned gained six joint passes without loss against training mode. Independent verification fell by one. Removing direct visual features from the count head reduced joint success by only one. One of 42 unfamiliar graphs passed jointly, also under both the shifted image and layout controls. This does not establish a reliable improvement on new graphs.
+
+## S247. Do extra correct gathers complete a garment?
+
+[Tracing S244](../docs/gather-hit-location-results.md) places 61 of its 76 net extra correct gathers on designs still blocked by correspondence or roles. Even a reference-assisted choice of reader per directed group could add only three whole programs. A common continuous value could recover 18 misses but would spoil three successes if mandatory.
+
+We [learned a garment-level decision](../docs/design-gather-actions-results.md) to keep original group values or choose one common amount. Complete program recovery on the frozen initial associations rose from 99 to 101 out of 500 (four gains, two losses). A model using just the generated group indicators reached 102. These results provide no clear evidence that the additional visual features improve complete recovery.
