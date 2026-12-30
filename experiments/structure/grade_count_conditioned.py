@@ -106,7 +106,9 @@ def evaluate(items, sig, ref):
         replay, proof["h"] = assess(
             {**orig, **row["h"]}, ("hh", "ha"), rules, ref, gt, old["exact"], pfree
         )
-        if replay["hh"] != scores["hh"] or proof["h"]["initial"] != original:
+        if replay["hh"] != scores["hh"] or compact(proof["h"]["initial"]) != compact(
+            original
+        ):
             raise ValueError("Height control drift")
         scores.update(replay)
     else:
