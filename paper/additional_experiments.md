@@ -1363,3 +1363,9 @@ We limited extra mean gap to 0.1 mm, extra 95th percentile absolute strain to 0.
 ## S225. Paired generated garments before gravity
 
 We [transferred the selected rigid correction](../docs/generated-zones-results.md) to seven pairs of generated garments with different 2D verification outcomes. Two pairs began with intersections on both sides and count as failures. All remaining trials were clear at every inspected substep with the correction, but both variants exceeded the limit on mean seam separation on two more pairs. The two command sources met every limit on the same three of seven designs. This result concerns the first 40 frames without gravity.
+
+## S226. What the first two numbers exclude
+
+We [recovered the count headers](../docs/header-coverage-results.md) before the first panel from every development and external attempt, including decoder failures. Of the 26 unfamiliar graphs where all seven S222 planners missed the stitch count, 22 had a pair of totals represented in training. Allowing a reference to choose either raw 8B output supplied both totals on only one of the 26. Even on the five external families with both totals seen together during training, only eight of 80 images had either header correct. These eight all came from one skirt family.
+
+On 500 development images, Program with Emitted had 108 T2 passes, ten with too few stitches and six with too many. Raw Geometry had 80, seven with too few and none with too many. Retaining passes with both counts correct gave 91 and 73, compared with 95 for Geometry with Procedure. Requiring correct counts and requiring complete geometric correspondence are separate sensitivity analyses.

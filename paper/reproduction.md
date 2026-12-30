@@ -2239,3 +2239,5 @@ For S223 follow the [blind veto, exact instruction replay and independent scorin
 For S224 replay the [source endpoint corrections](../docs/terminal-zones-results.md#reproduction). Use the archived initial placements, original CPU environment and the signed distance to the same procedural mannequin for both controls.
 
 For S225 use the [paired gravity-free replay](../docs/generated-zones-results.md#reproduction) after S224. The three qualifying pairs determine whether to run the longer study. They do not define its denominator.
+
+For S226 use the [header replay and cross-study checks](../docs/header-coverage-results.md#reproduction). Compare counts within the same stream and verify the two independent reference sequences before aligning them.
