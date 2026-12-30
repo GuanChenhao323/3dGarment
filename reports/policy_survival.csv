@@ -1,0 +1,7 @@
+support,n,contours,sewn,raw,equal,length,procedure,ratio,lookup_mask,mask,add_ease,add_gather,emitted
+all,500,325,262,58,59,62,73,70,71,71,75,72,76
+four,5,3,3,0,0,0,0,0,0,0,4,1,5
+mask_gain,5,3,3,0,0,0,0,0,0,0,4,1,5
+survive,5,3,3,0,0,0,0,0,0,0,4,1,5
+reverse,4,4,2,0,3,1,2,2,0,0,0,0,0
+full_only,0,0,0,0,0,0,0,0,0,0,0,0,0
