@@ -1,0 +1,16 @@
+group,arm,n,unknown,deficit,tie,ahead,median_micro
+all,joint,21,0,13,8,0,14842148
+all,shift,21,0,13,8,0,17584174
+all,local,21,0,14,7,0,14118972
+all,selective,21,0,12,3,6,11376412
+all,bounded,21,0,10,2,9,0
+hit,joint,8,0,0,8,0,0
+hit,shift,8,0,0,8,0,0
+hit,local,8,0,2,6,0,0
+hit,selective,8,0,0,3,5,-3378606
+hit,bounded,8,0,0,2,6,-5484274
+miss,joint,13,0,13,0,0,39843844
+miss,shift,13,0,13,0,0,42023321
+miss,local,13,0,12,1,0,39794642
+miss,selective,13,0,12,0,1,30576965
+miss,bounded,13,0,10,0,3,17663134

@@ -1,0 +1,7 @@
+group,control,n,unknown,smaller,larger,tie
+all,joint,21,0,7,8,6
+all,shift,21,0,7,8,6
+hit,joint,8,0,0,2,6
+hit,shift,8,0,0,2,6
+miss,joint,13,0,7,6,0
+miss,shift,13,0,7,6,0
