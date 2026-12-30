@@ -2295,3 +2295,5 @@ For S251 [fit and decode the three matched models](../docs/design-inventory-resu
 For S252 [intersect older text interventions with image misses](../docs/description-rescue-results.md#reproduction), [train and score the two matched readers](../docs/description-programs-results.md#reproduction), then [clamp the generated addresses before issuing commands](../docs/description-commands-results.md#reproduction). Rebuild the figure using `python scripts/plot_description_interventions.py` and verify with `--check`.
 
 For S253 [test simultaneous correspondences and panel costs](../docs/simultaneous-transfer-results.md#reproduction), [run both matched motion policies](../docs/flexible-control-motion-results.md#reproduction) and [replay the nonlinear bounds](../docs/nonlinear-command-reach-results.md#reproduction). Rebuild the figure with `python scripts/plot_projection_outcomes.py` and add `--check` to verify it.
+
+For S254 [generate and grade crossed drawing and projection conditions](../docs/joint-command-drawings-results.md#reproduction), then [reconstruct the contribution of centroid alignment](../docs/chamfer-change-results.md#reproduction).
