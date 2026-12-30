@@ -6,13 +6,19 @@ from pathlib import Path
 from predict_stitch_program import digest, read
 
 from experiments.structure import (
+    amount_timing_oracle,
+    draw_boundary_geometry,
     draw_count_conditioned,
+    grade_boundary_geometry,
     grade_count_conditioned,
     height_target_order,
     reference_order_t2,
 )
 
 STUDIES = {
+    "boundary": draw_boundary_geometry,
+    "projected": grade_boundary_geometry,
+    "amount": amount_timing_oracle,
     "order": height_target_order,
     "draw": draw_count_conditioned,
     "grade": grade_count_conditioned,
@@ -28,7 +34,12 @@ def check(root, module, receipt):
     source = digest(path / "protocol.json")
     if cfg["code"] != digest(Path(module.__file__)):
         raise ValueError("Changed study code")
-    spec = module.draw.SPEC if module is grade_count_conditioned else module.SPEC
+    if module is grade_count_conditioned:
+        spec = module.draw.SPEC
+    elif module is grade_boundary_geometry:
+        spec = module.pred.SPEC
+    else:
+        spec = module.SPEC
     if cfg["spec"] != digest(spec):
         raise ValueError("Changed protocol")
     index = store.old.bind(path, receipt)
@@ -54,8 +65,22 @@ def check(root, module, receipt):
                 and row["a"]["rules"] != row["h"]["rules"]
             ):
                 raise ValueError("Unequal commands")
+        if module is draw_boundary_geometry:
+            items = [store.old.checked(root / k, v, i) for k, v in parents.items()]
+            plan, same, entry, rules = module.prepare(items, row["input"])
+            if row["same"] != int(same) or (
+                same and row["drawing"] != entry["drawing"]
+            ):
+                raise ValueError("Inconsistent shared boundary drawing")
+            if row["drawing"]["status"] == "ok" and (
+                row["rules"] != rules
+                or row["drawing"]["geometry"]["stitches"] != plan["stitches"]
+                or set(row["solutions"]) != set(rules)
+            ):
+                raise ValueError("Changed boundary commands or partners")
         rows.append(row)
-    tables = None if module is draw_count_conditioned else module.tables(rows)
+    draws = (draw_count_conditioned, draw_boundary_geometry)
+    tables = None if module in draws else module.tables(rows)
     store.prior.model.save(path, "first", rows[:8], True)
     store.prior.model.save(path, "all", rows, True, tables)
     print(
