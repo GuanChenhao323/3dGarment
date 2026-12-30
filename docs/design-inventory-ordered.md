@@ -1,0 +1,3 @@
+# S340 secondary evaluation before drawing
+
+Also retain the frozen [S321](learn-command-totals-results.md) ordered program checker. Check all 500 unmodified image proposals and their own most frequent training refinement at the same addresses. Include 111 unfamiliar contours and 42 unfamiliar graphs as descriptive subsets. Record whether any common signed correspondence supports types, donor sides and all amounts under the independent 3 mm declaration test. A second check also requires the placement of free edges. This checker can choose a favorable correspondence. It supplies no correspondence or other declarations during generation. These secondary outcomes leave the [primary gate](design-inventory.md) unchanged.
