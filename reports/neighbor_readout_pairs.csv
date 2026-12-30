@@ -1,0 +1,13 @@
+group,policy,control,n,gain,loss,win,lose,tie
+all,program_emitted,contour,500,0,0,0,0,500
+all,program_emitted,reverse,500,0,0,0,0,500
+all,program_procedure,contour,500,0,0,0,0,500
+all,program_procedure,reverse,500,0,0,0,0,500
+all,geometry_procedure,contour,500,0,0,0,0,500
+all,geometry_procedure,reverse,500,0,0,0,0,500
+unseen,program_emitted,contour,111,0,0,0,0,111
+unseen,program_emitted,reverse,111,0,0,0,0,111
+unseen,program_procedure,contour,111,0,0,0,0,111
+unseen,program_procedure,reverse,111,0,0,0,0,111
+unseen,geometry_procedure,contour,111,0,0,0,0,111
+unseen,geometry_procedure,reverse,111,0,0,0,0,111
