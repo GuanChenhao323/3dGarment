@@ -57,7 +57,7 @@ def test_anonymous_flow_costs_against_enumeration():
 
 def test_self_loop_and_isolated_panel():
     s = tiny()
-    v = [3, 4, 5, 0, 0, 1]
+    v = [3, 0, 5, 0, 0, 1]
     target = bound.flow.shape(exact(s, v))
     cost = np.ones(len(s.ind))
     cost[s.offsets[:-1] + np.array(v)] = 0
