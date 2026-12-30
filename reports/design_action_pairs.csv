@@ -1,0 +1,16 @@
+group,control,metric,higher,lower,groups,delta,lo,hi
+all,median,full,4,2,325,4000,-3891,12371
+all,forced,full,2,0,325,4000,0,9242
+all,zero,full,2,3,325,-2000,-10941,6356
+all,shift,full,3,2,325,2000,-6237,11390
+all,independent,full,5,0,325,10000,1927,20576
+unseen,median,full,1,0,111,9009,0,27027
+unseen,forced,full,0,0,111,0,0,0
+unseen,zero,full,1,0,111,9009,0,27027
+unseen,shift,full,1,0,111,9009,0,27027
+unseen,independent,full,1,0,111,9009,0,27027
+novel,median,full,0,0,42,0,0,0
+novel,forced,full,0,0,42,0,0,0
+novel,zero,full,0,0,42,0,0,0
+novel,shift,full,0,0,42,0,0,0
+novel,independent,full,0,0,42,0,0,0
