@@ -1625,3 +1625,25 @@ When the entire discrete boundary was correct, 132 of 211 drawings transferred e
 The left diagram is schematic. Unsewn segments may change count without altering the cyclic sequence of stitched edges. A unique correspondence depends on the full garment including partner edges. In the right panel, bars normalize within each group and labels give counts. Panel failure means no map preserving the sewing order and flip can retain the independent panel assignment. Edge failure means a compatible panel assignment exists but the geometric edge matcher loses a seam.
 
 [SewFusion](https://arxiv.org/html/2609.23548v1) exposes the panel geometry model to predicted topology during training. We asked when such a prediction still admits individual edge targets. On the [first 1,024 training images](../docs/generated-chord-support-results.md), the frozen image planner produced 179 plans with the right signed order and a different boundary. We enumerated all mappings within connected components and required a full matching between components. On 139 designs every panel had sewn edges and every sewn edge had just one possible target. Those designs provide 7,444 directed chord targets, without assigning labels to newly created free edges. Training coverage uses in-sample predictions.
+
+## S269. Supervision under a predicted sewing plan
+
+Using the 139 designs above, we [trained two residual predictors](../docs/exposed-chord-training-results.md) for directed chords before allocation and closure. Teacher saw the annotated sequence. Exposed saw the generated one. They shared the same declarations, images, chord targets, frozen coordinate network, ridge penalty and 10 mm cap per correction. All development runs used the same image-generated boundary sequence, predicted partners and predicted instructions. No development command came from the reference.
+
+| Drawing on 500 images | Complete | Verified | Joint | Cut failures | IoU | Stitch F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original |199|108|102|85|.74279|.76835|
+| Teacher |201|106|100|82|.73736|.76954|
+| Exposed |201|107|100|84|.73684|.77153|
+
+Complete refers to initial geometric transfer. The remaining metrics use projected drawings. With the correct sewing order but different boundary subdivisions, Exposed recovered four matches and lost one against Teacher. It lost two net matches on complete boundaries and one on unsigned plans. On 111 unfamiliar contours, Exposed reached 16 matches to Original's 14. Both passed Joint on the same seven designs. The small correction missed the registered threshold for replacing Original. The 2,000 reserved pairs are separate.
+
+## S270. Why does correcting the subdivision leave most of the error?
+
+The following [training diagnostics](../docs/chord-influence-results.md) use the same 139 training garments. In the predicted context, clipped ridge corrections reduced squared error mainly on the 1,306 sewn edges with more than 50 mm initial error. Among the 3,109 edges initially within 10 mm, 2,116 grew less accurate. Holding out one of five contour folds at a time for the correction alone, the Exposed fit raised mean error from 33.453 to 34.352 mm. A radial Huber fit brought it back to 33.504 mm, with 61 designs helped and 78 hurt.
+
+We [located the exposure gap](../docs/chord-context-results.md) by counting free edges between consecutive sewn addresses. The count changed on 204 of 1,247 panels, where the original coordinate head's distance to its target chord rose on average by 7.519 mm. The other panels changed by +0.143 mm. Yet [correcting the counts](../docs/free-gap-intervention-results.md) on the predicted sequences removed only about 0.055 mm from the overall 1.866 mm gap. On 99 garments, the sequence and its chord error then agreed exactly with the annotated context. On 40 garments, 61 panels still started at a different point in the cycle.
+
+![Schematic cyclic renumbering at left and the same 7,444 training edges evaluated under five contexts at right.](cyclic_origin.svg)
+
+[Moving the start](../docs/chord-origin-results.md) preserves every physical connection. It can change the token stream, including which endpoint appears first. We rebuilt the open pointers and checked every directed stitch and flip. On the original generated plans, moving to the reference start where available raised error from 33.453 to 33.974 mm. After supplying reference counts the same policy reduced it from 33.399 to 31.587 mm and reproduced every annotated sequence. Changing either choice in isolation did little or made prediction worse. Inferring a preferred indexing from an image remains unresolved.
