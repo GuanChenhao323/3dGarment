@@ -1,0 +1,20 @@
+# S305–306. Generating coordinated changes to a sewing graph
+
+The [seven-plan comparison](degree-selection-results.md) missed every stitch count on 26 of 42 unfamiliar graphs. Recombining only emitted options risks a [restricted menu](local-recombination-results.md). Requiring different totals [can suppress the correct arrangement](count-frontier-results.md). Here a proposal may change both masks and bundles using the entire trained vocabulary. No count or graph is supplied. We ask whether coordinated changes are underrepresented when the cost of every altered decision is added.
+
+## Generation
+
+Use one frozen S243 Height backbone, exact cover, image, slot vocabulary and original training support for both searches. Keep the original optimal first plan. Let F be the total structural cost, summing the per-key logit gaps to the local maximum after summing over typed commands. Let D count changes from the first plan in panel presence and in multiplicity at each panel pair including loops. Different masks or edge addresses alone do not count as graph changes. The distance uses the planner's slot identities. Independent scoring permits renaming.
+
+* Sum repeatedly minimizes F excluding the graphs already emitted.
+* Margin repeatedly minimizes (F minus the first cost) divided by D under the same exclusions within its own list. The denominator stays relative to the first plan. For each competitor this is the smallest uniform bonus per changed graph key that would allow it to tie the first plan. A coherent multi-panel change can win even when its total cost is higher.
+
+Use [Dinkelbach's fractional programming method](https://ideas.repec.org/a/inm/ormnsc/v13y1967i7p492-498.html). Minimize F minus the current bonus times D using the existing cover solver after per-key recentering. Begin with zero bonus, then use the ratio attained by the previous minimizing plan. Accept a ratio when the minimized difference from the first cost is within 1e-6. Verify on small enumerated examples. Stop a list at four plans including the first or on infeasibility, the existing 2,000-node solver limit or 24 fractional iterations per proposal. Keep the certified prefix and record all stops, solver work and changed keys. This matches output count limits, not wall time. Include failures in all denominators.
+
+Use Height's original command logits for each complete proposal, including any new stitches, and verify addresses and actions. As a separate S306 single-output test, score both lists by mean structural log probability across the six other frozen S304 predictors. Use first-in-list tie breaking. The same six passes serve both selectors. Neither selection nor generation sees evaluation inputs beyond the original image features. Freeze the lists and selected indices together.
+
+## Evaluation and decision
+
+First replay eight examples, then seal all 500 predictions before joining independent references. Verify original Height and S304 receipt links. For the 500, nested 111 and 42 and the 26 missing stitch totals on the 42, report the S303 metrics with separate per-metric any-of-four ceilings and the actual single-plan decisions. Count newly covered cases outside all seven S304 plans. Report paired gains, losses and the same contour-cluster intervals. The primary S305 comparison is graph coverage on the 42. S306 compares the chosen graph on the same 42. The list and the single plan answer different questions.
+
+Advance Margin for selection research if it adds at least two net graphs on the 42 against Sum, recovers a signed order unavailable to all seven there and loses at most five signed orders on the 500 compared to Sum. Advance either blind selector for drawing only with at least ten graphs and six signed orders on the 42, at least 318 signed orders overall and zero failures. If neither list reaches the target and totals are still missing more often than correct totals with wrong graphs, address the evidence for count-changing edits. Otherwise study the compatibility of alternatives at the same total. This is development evidence, separate from the locked study.
