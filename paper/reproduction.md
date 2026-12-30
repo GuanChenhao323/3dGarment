@@ -2233,3 +2233,5 @@ For S218–220 use the [outline training, panel exchange and sensitivity replay]
 For S221 use the [degree loss fits and archived evaluation](../docs/degree-count-results.md#reproduction). Verify the training orders against Height and keep the pilot separate from the full fits.
 
 For S222 use the [seven-plan comparison](../docs/degree-selection-results.md#reproduction). The selector uses no grade archive. The separate evaluation verifies the links between each plan and its earlier grade.
+
+For S223 follow the [blind veto, exact instruction replay and independent scoring sequence](../docs/role-support-results.md#reproduction). The eligibility table joins the two audits by sealed prediction and checks every invariant mask.

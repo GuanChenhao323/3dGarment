@@ -1349,3 +1349,7 @@ We [added three losses](../docs/degree-count-results.md) to the same image plann
 ## S222. Separating missing proposals from selection errors
 
 We [froze seven first plans per image](../docs/degree-selection-results.md) and selected one intact plan with the seven models' mean structural log likelihood. Adding a score for panel degree counts changed three choices on 42 unfamiliar graphs without changing which six graphs were recovered. The seven plans contained a correct graph for 14 images. On 26 images all seven missed the stitch total. Two more had the correct count available but lacked the correct graph. No candidate recovered all named instructions on any of the 42. These observations bound selection within this proposal set only.
+
+## S223. Can training evidence decide which seam commands to keep?
+
+On the same 500 Program drawings, we [replaced a disputed operation or donor](../docs/role-support-results.md) when the emitted role had never occurred at the selected training key. Rotating these decisions within each drawing retained the same number of replacements. The proposed selection recovered 56 more exact instructions and passed 25 more local checks than rotation, a local difference of 0.175 percentage points with a contour interval of [−0.050, 0.451]. It fell 41 local passes short of using Procedure throughout. Only two of the 91 drawings with different selections had complete correspondence. Neither verified. The two selectors and the original emitted commands all verified the same 76 garments and passed jointly on the same 64.
