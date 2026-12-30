@@ -19,6 +19,38 @@ def exact(s, picks):
     return s.unpack(s.offsets[:-1] + np.array(picks), s.ind, s.ind)["actions"]
 
 
+@pytest.mark.parametrize(
+    ("degrees", "edge_counts", "edges"),
+    [
+        ([1, 1, 2], [1, 1], [("u", "v"), ("v", "w")]),
+        ([0, 2], [1], [("u", "u")]),
+        ([2, 2], [2], [("u", "v"), ("u", "v")]),
+    ],
+)
+def test_histogram_against_all_independent_slot_choices(degrees, edge_counts, edges):
+    keys = [("a",), ("b",), ("c",), ("a", "b"), ("b", "c"), ("a", "a")]
+    masks = [(), (0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 0, 1)]
+    options = [(), ((0, 0, 0),), ((0, 0, 0), (1, 1, 0))]
+    s = dec.Search(keys, [masks] * 3 + [options, options[:2], [(), ((0, 1, 0),)]])
+    graph = nx.MultiGraph()
+    graph.add_nodes_from("uvw"[: len(degrees)])
+    graph.add_edges_from(edges)
+    costs = np.random.default_rng(212).random(len(s.ind))
+    rows = bound.cheap_options(s, costs)
+    result = bound.histogram(s, rows, costs, graph)
+    minima = []
+    for start, want, count in ((0, degrees, sum), (3, edge_counts, len)):
+        candidates = []
+        for ix in product(*(range(len(v)) for v in s.vocab[start : start + 3])):
+            choices = [s.vocab[start + j][k] for j, k in enumerate(ix)]
+            if sorted(count(x) for x in choices if x) == want:
+                candidates.append(
+                    sum(costs[s.offsets[start + j] + k] for j, k in enumerate(ix))
+                )
+        minima.append(min(candidates))
+    assert result == pytest.approx(minima)
+
+
 def test_anonymous_flow_costs_against_enumeration():
     s = tiny()
     target = bound.flow.shape(exact(s, [1, 3, 1, 1, 1, 0]))
