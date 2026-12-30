@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="342" viewBox="0 0 960 342">
+<title>Effect of Program with Emitted minus each comparison</title>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="7" y="20" text-anchor="start" fill="#1C3244">Outcome</text>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="111" y="20" text-anchor="start" fill="#1C3244">Control</text>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="316" y="20" text-anchor="start" fill="#1C3244">Gain / loss</text>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="451" y="20" text-anchor="start" fill="#1C3244">Effect in percentage points</text>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="20" text-anchor="end" fill="#1C3244">Net</text>
+<rect x="0" y="32" width="960" height="34" fill="#F0F5F6"/>
+<rect x="0" y="100" width="960" height="34" fill="#F0F5F6"/>
+<rect x="0" y="168" width="960" height="34" fill="#F0F5F6"/>
+<rect x="0" y="236" width="960" height="34" fill="#F0F5F6"/>
+<line x1="483.00" y1="32" x2="483.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="483.0" y="290" text-anchor="middle" fill="#485D6C">-4</text>
+<line x1="533.00" y1="32" x2="533.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="533.0" y="290" text-anchor="middle" fill="#485D6C">-2</text>
+<line x1="583.00" y1="32" x2="583.00" y2="270" stroke="#485D6C" stroke-width="1.6"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="583.0" y="290" text-anchor="middle" fill="#485D6C">0</text>
+<line x1="633.00" y1="32" x2="633.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="633.0" y="290" text-anchor="middle" fill="#485D6C">2</text>
+<line x1="683.00" y1="32" x2="683.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="683.0" y="290" text-anchor="middle" fill="#485D6C">4</text>
+<line x1="733.00" y1="32" x2="733.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="733.0" y="290" text-anchor="middle" fill="#485D6C">6</text>
+<line x1="783.00" y1="32" x2="783.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="783.0" y="290" text-anchor="middle" fill="#485D6C">8</text>
+<line x1="833.00" y1="32" x2="833.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="833.0" y="290" text-anchor="middle" fill="#485D6C">10</text>
+<line x1="883.00" y1="32" x2="883.00" y2="270" stroke="#C8D4D9" stroke-width="1"/>
+<text font-family="Helvetica" font-size="15" font-weight="normal" x="883.0" y="290" text-anchor="middle" fill="#485D6C">12</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="7" y="54" text-anchor="start" fill="#1C3244">T2</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="111" y="54" text-anchor="start" fill="#1C3244">Geometry / Raw</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="356" y="54" text-anchor="middle" fill="#1C3244">37 / 9</text>
+<line x1="658.00" y1="44" x2="788.00" y2="44" stroke="#056761" stroke-width="2.5"/>
+<line x1="658.00" y1="41" x2="658.00" y2="47" stroke="#056761" stroke-width="1.6"/>
+<line x1="788.00" y1="41" x2="788.00" y2="47" stroke="#056761" stroke-width="1.6"/>
+<circle cx="723.00" cy="44" r="4.4" fill="#056761"/>
+<line x1="643.86" y1="54" x2="811.80" y2="54" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="643.86" y1="51" x2="643.86" y2="57" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="811.80" y1="51" x2="811.80" y2="57" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="719.00" y="50" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="54" text-anchor="end" fill="#1C3244">+5.6</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="7" y="88" text-anchor="start" fill="#1C3244">T2</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="111" y="88" text-anchor="start" fill="#1C3244">Geometry / Equal</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="356" y="88" text-anchor="middle" fill="#1C3244">31 / 25</text>
+<line x1="538.00" y1="78" x2="688.00" y2="78" stroke="#056761" stroke-width="2.5"/>
+<line x1="538.00" y1="75" x2="538.00" y2="81" stroke="#056761" stroke-width="1.6"/>
+<line x1="688.00" y1="75" x2="688.00" y2="81" stroke="#056761" stroke-width="1.6"/>
+<circle cx="613.00" cy="78" r="4.4" fill="#056761"/>
+<line x1="489.19" y1="88" x2="764.57" y2="88" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="489.19" y1="85" x2="489.19" y2="91" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="764.57" y1="85" x2="764.57" y2="91" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="609.00" y="84" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="88" text-anchor="end" fill="#1C3244">+1.2</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="7" y="122" text-anchor="start" fill="#1C3244">T2</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="111" y="122" text-anchor="start" fill="#1C3244">Geometry / Procedure</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="356" y="122" text-anchor="middle" fill="#1C3244">19 / 20</text>
+<line x1="518.00" y1="112" x2="638.00" y2="112" stroke="#056761" stroke-width="2.5"/>
+<line x1="518.00" y1="109" x2="518.00" y2="115" stroke="#056761" stroke-width="1.6"/>
+<line x1="638.00" y1="109" x2="638.00" y2="115" stroke="#056761" stroke-width="1.6"/>
+<circle cx="578.00" cy="112" r="4.4" fill="#056761"/>
+<line x1="511.30" y1="122" x2="643.61" y2="122" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="511.30" y1="119" x2="511.30" y2="125" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="643.61" y1="119" x2="643.61" y2="125" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="574.00" y="118" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="122" text-anchor="end" fill="#1C3244">-0.2</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="7" y="156" text-anchor="start" fill="#1C3244">Verified</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="111" y="156" text-anchor="start" fill="#1C3244">Geometry / Procedure</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="356" y="156" text-anchor="middle" fill="#1C3244">15 / 15</text>
+<line x1="528.00" y1="146" x2="638.00" y2="146" stroke="#056761" stroke-width="2.5"/>
+<line x1="528.00" y1="143" x2="528.00" y2="149" stroke="#056761" stroke-width="1.6"/>
+<line x1="638.00" y1="143" x2="638.00" y2="149" stroke="#056761" stroke-width="1.6"/>
+<circle cx="583.00" cy="146" r="4.4" fill="#056761"/>
+<line x1="526.41" y1="156" x2="639.12" y2="156" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="526.41" y1="153" x2="526.41" y2="159" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="639.12" y1="153" x2="639.12" y2="159" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="579.00" y="152" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="156" text-anchor="end" fill="#1C3244">0.0</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="7" y="190" text-anchor="start" fill="#1C3244">Verified</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="111" y="190" text-anchor="start" fill="#1C3244">Program / Equal</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="356" y="190" text-anchor="middle" fill="#1C3244">20 / 3</text>
+<line x1="623.00" y1="180" x2="718.00" y2="180" stroke="#056761" stroke-width="2.5"/>
+<line x1="623.00" y1="177" x2="623.00" y2="183" stroke="#056761" stroke-width="1.6"/>
+<line x1="718.00" y1="177" x2="718.00" y2="183" stroke="#056761" stroke-width="1.6"/>
+<circle cx="668.00" cy="180" r="4.4" fill="#056761"/>
+<line x1="572.06" y1="190" x2="801.63" y2="190" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="572.06" y1="187" x2="572.06" y2="193" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="801.63" y1="187" x2="801.63" y2="193" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="664.00" y="186" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="190" text-anchor="end" fill="#1C3244">+3.4</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="7" y="224" text-anchor="start" fill="#1C3244">Verified</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="111" y="224" text-anchor="start" fill="#1C3244">Program / Procedure</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="356" y="224" text-anchor="middle" fill="#1C3244">5 / 2</text>
+<line x1="573.00" y1="214" x2="623.00" y2="214" stroke="#056761" stroke-width="2.5"/>
+<line x1="573.00" y1="211" x2="573.00" y2="217" stroke="#056761" stroke-width="1.6"/>
+<line x1="623.00" y1="211" x2="623.00" y2="217" stroke="#056761" stroke-width="1.6"/>
+<circle cx="598.00" cy="214" r="4.4" fill="#056761"/>
+<line x1="572.43" y1="224" x2="633.09" y2="224" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="572.43" y1="221" x2="572.43" y2="227" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="633.09" y1="221" x2="633.09" y2="227" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="594.00" y="220" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="224" text-anchor="end" fill="#1C3244">+0.6</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="7" y="258" text-anchor="start" fill="#1C3244">Joint</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="111" y="258" text-anchor="start" fill="#1C3244">Program / Procedure</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="356" y="258" text-anchor="middle" fill="#1C3244">6 / 0</text>
+<line x1="593.00" y1="248" x2="638.00" y2="248" stroke="#056761" stroke-width="2.5"/>
+<line x1="593.00" y1="245" x2="593.00" y2="251" stroke="#056761" stroke-width="1.6"/>
+<line x1="638.00" y1="245" x2="638.00" y2="251" stroke="#056761" stroke-width="1.6"/>
+<circle cx="613.00" cy="248" r="4.4" fill="#056761"/>
+<line x1="588.45" y1="258" x2="642.40" y2="258" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="588.45" y1="255" x2="588.45" y2="261" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="642.40" y1="255" x2="642.40" y2="261" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="609.00" y="254" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="948" y="258" text-anchor="end" fill="#1C3244">+1.2</text>
+<line x1="7.00" y1="318" x2="45.00" y2="318" stroke="#056761" stroke-width="2.5"/>
+<line x1="7.00" y1="315" x2="7.00" y2="321" stroke="#056761" stroke-width="1.6"/>
+<line x1="45.00" y1="315" x2="45.00" y2="321" stroke="#056761" stroke-width="1.6"/>
+<circle cx="26.00" cy="318" r="4.4" fill="#056761"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="55" y="324" text-anchor="start" fill="#056761">95% interval by image</text>
+<line x1="298.00" y1="318" x2="336.00" y2="318" stroke="#AD4917" stroke-width="2.5"/>
+<line x1="298.00" y1="315" x2="298.00" y2="321" stroke="#AD4917" stroke-width="1.6"/>
+<line x1="336.00" y1="315" x2="336.00" y2="321" stroke="#AD4917" stroke-width="1.6"/>
+<rect x="313.00" y="314" width="8" height="8" fill="#AD4917"/>
+<text font-family="Helvetica" font-size="16" font-weight="bold" x="346" y="324" text-anchor="start" fill="#AD4917">95% interval by contour</text>
+<text font-family="Helvetica" font-size="16" font-weight="normal" x="948" y="324" text-anchor="end" fill="#485D6C">Positive values favor Emitted</text>
+</svg>

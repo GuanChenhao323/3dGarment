@@ -32,6 +32,12 @@ FIGURES = (
     "locked_response",
     "discordant_assembly",
 )
+BRIEF_FIGURES = (
+    "one_stitch",
+    "seam_contrasts",
+    "free_competition",
+    "discordant_assembly",
+)
 
 
 def clean(s):
@@ -49,7 +55,9 @@ def link(url, label):
 
 
 class Paper:
-    def __init__(self):
+    def __init__(self, brief=False):
+        self.brief = brief
+        self.figures = BRIEF_FIGURES if brief else FIGURES
         self.refs = json.loads(
             (HERE / "generation_sources.json").read_text(encoding="utf8")
         )
@@ -85,9 +93,15 @@ class Paper:
         )
 
     def bibliography(self):
-        if set(self.refs) != set(self.cited):
+        if not set(self.cited) <= set(self.refs) or (
+            not self.brief and set(self.refs) != set(self.cited)
+        ):
             raise ValueError("Citations and source list disagree")
-        lines = [r"\balance", r"\begin{thebibliography}{99}"]
+        lines = [r"\begin{thebibliography}{99}"]
+        if not self.brief:
+            lines.insert(0, r"\balance")
+            # Keep individual entries intact when the long bibliography spans pages.
+            lines.append(r"\interlinepenalty=10000")
         for k in self.cited:
             v = self.refs[k]
             authors = v["authors"].rsplit(", ", 1)
@@ -131,10 +145,12 @@ class Paper:
     def figure(self, p, caption):
         alt, src = p[2:-1].split("](", 1)
         name = Path(src).stem
-        if name not in FIGURES:
+        if name not in self.figures:
             raise ValueError("Unknown figure")
         env = "teaserfigure" if name == "one_stitch" else "figure*"
         width = ".98" if name == "one_stitch" else ".93"
+        if self.brief and name == "free_competition":
+            width = ".85"
         return "\n".join(
             [
                 r"\begin{" + env + "}",
@@ -150,15 +166,34 @@ class Paper:
         )
 
     def generate(self):
-        blocks = (
-            (HERE / "manuscript.md").read_text(encoding="utf8").strip().split("\n\n")
-        )
+        source = HERE / ("brief.md" if self.brief else "manuscript.md")
+        blocks = source.read_text(encoding="utf8").strip().split("\n\n")
+        if self.brief:
+            # Queue two-column floats on the page preceding their discussion.
+            for prefix, anchor in (
+                ("| Drawing |", "**Matching protocol."),
+                ("![Paired changes", "**Matching protocol."),
+                ("![Subdivision of unsewn", "**How many structures"),
+            ):
+                j = next(i for i, s in enumerate(blocks) if s.startswith(prefix))
+                pair = blocks[j : j + 2]
+                del blocks[j : j + 2]
+                pos = next(i for i, s in enumerate(blocks) if s.startswith(anchor))
+                blocks[pos:pos] = pair
         title, status, abstract, summary = blocks[:4]
         if abstract != "## Abstract" or "reserved" not in status:
             raise ValueError("Manuscript header")
         top = [
             HEADER,
-            r"\title[Learning executable seam relations]{" + clean(title[2:]) + "}",
+            r"\title["
+            + (
+                "Executable seam relations"
+                if self.brief
+                else "Learning executable seam relations"
+            )
+            + "]{"
+            + clean(title[2:])
+            + "}",
             r"\subtitle{" + clean(status[1:-1]) + "}",
             r"\author{guanchenhao}",
             r"\renewcommand{\shortauthors}{guanchenhao}",
@@ -170,6 +205,8 @@ class Paper:
         for p in it:
             if p.startswith("#"):
                 level, head = re.fullmatch(r"(###?) [\d.]+ (.*)", p).groups()
+                if self.brief and head == "Discussion":
+                    body.append(r"\balance")
                 body.append(
                     (r"\section{" if level == "##" else r"\subsection{")
                     + self.inline(head)
@@ -224,16 +261,17 @@ class Paper:
         return "\n\n".join([*top, *body, self.bibliography(), r"\end{document}", ""])
 
 
-def build(output):
+def build(output, brief=False):
     import pymupdf
 
     if output.suffix.lower() != ".pdf":
         raise ValueError("Specify the destination PDF")
-    tex = Paper().generate()
+    article = Paper(brief=brief)
+    tex = article.generate()
     with tempfile.TemporaryDirectory(prefix="generation-acm-") as scratch:
         tmp = Path(scratch)
         (tmp / "study.tex").write_text(tex, encoding="utf8")
-        for name in FIGURES:
+        for name in article.figures:
             with pymupdf.open(str(HERE / (name + ".svg"))) as source:
                 (tmp / (name + ".pdf")).write_bytes(source.convert_to_pdf())
         for _ in range(2):
@@ -275,4 +313,8 @@ def build(output):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
-    build(cli.parse_args().output)
+    cli.add_argument(
+        "--brief", action="store_true", help="Build the focused development paper"
+    )
+    args = cli.parse_args()
+    build(args.output, brief=args.brief)

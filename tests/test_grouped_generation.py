@@ -54,7 +54,9 @@ def test_article_rendering_source():
     article = Paper()
     tex = article.generate()
     assert set(re.findall(r"\\cite\{r([^}]+)\}", tex)) == set(article.refs)
-    assert tex.count(r"\bibitem{") == len(article.refs) == 23
+    assert tex.count(r"\bibitem{") == len(article.refs) == 26
+    assert r"\cite{rsewcert}" in tex and "Bo Xing, Jingyu Hu" in tex
+    assert r"\cite{r2201.13063}" in tex and r"\cite{r2511.21631}" in tex
     assert r"\cite{r2610.20651}" in tex and "Alejandro Rodriguez" in tex
     assert r"\cite{r2608.30550}" in tex and "Yinwen Lu" in tex
     assert r"\cite{r2612.24894}" in tex and "Hikaru Suzuki" in tex

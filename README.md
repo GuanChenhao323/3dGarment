@@ -2,6 +2,8 @@
 
 ## Image generation with executable seam relations
 
+[Five-page study](paper/brief.md) · [Paired effects by image and by contour](paper/seam_contrasts.svg) · [Build both versions](paper/generation-build.md)
+
 [Development manuscript](paper/manuscript.md) · [Additional experiments](paper/additional_experiments.md) · [How correspondence affects the seam count](docs/fixed-stitch-cross-results.md) · [Margin training protocol](docs/orbit-training.md)
 
 [Paired 8B results](docs/paired8-results.md) · [Reserved protocol](docs/reserved-e1.md) · [Drawing with a supplied plan](docs/exact-witness-results.md) · [Research log](reports/daily/)

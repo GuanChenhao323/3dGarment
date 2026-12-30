@@ -1,4 +1,25 @@
 {
+  "sewcert": {
+    "authors": "Bo Xing, Jingyu Hu, Yunyi Liu, Qingqing Shao",
+    "year": 2027,
+    "title": "SewCert: A Framework and Evaluation Protocol for Verifiable Sewing Pattern Generation from a Single Garment Image and Body Measurements",
+    "source": "Sensors 27, 1, Article 101. Online 25 December 2026",
+    "url": "https://www.mdpi.com/1424-8220/27/1/101"
+  },
+  "2201.13063": {
+    "authors": "Maria Korosteleva, Sung-Hee Lee",
+    "year": 2022,
+    "title": "NeuralTailor: Reconstructing Sewing Pattern Structures from 3D Point Clouds of Garments",
+    "source": "arXiv 2201.13063",
+    "url": "https://arxiv.org/abs/2201.13063"
+  },
+  "2511.21631": {
+    "authors": "Shuai Bai et al.",
+    "year": 2025,
+    "title": "Qwen3-VL Technical Report",
+    "source": "arXiv 2511.21631",
+    "url": "https://arxiv.org/abs/2511.21631"
+  },
   "2994272": {
     "authors": "Miles Macklin, Matthias Müller, Nuttapong Chentanez",
     "year": 2016,
