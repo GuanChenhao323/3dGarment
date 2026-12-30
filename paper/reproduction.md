@@ -2259,3 +2259,5 @@ For S234 replay [the fixed pairing menus](../docs/boundary-command-support-resul
 For S236 [verify both pilot weight hashes](../docs/learn-command-totals-results.md#reproduction), then fit on the training set and apply each network with the generated layout.
 
 For S237 use the [fixed Height drawings, independent scoring and minimum-motion check](../docs/count-transfer-results.md#reproduction). The reference motion screen is used only after the transfer scores are sealed.
+
+For S238 use [the Height order check](../docs/height-target-order-results.md#reproduction). The synthetic comparison runs with `python -m pytest tests/test_reference_order_t2.py` and needs neither private data nor model weights.

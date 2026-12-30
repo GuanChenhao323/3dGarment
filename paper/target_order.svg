@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="601" viewBox="0 0 1440 601" role="img" aria-labelledby="title desc">
+<title id="title">One drawing, two verdicts under a change of panel order</title>
+<desc id="desc">The two lower panels have identical outlines. Reversing the order of panels in the reference dictionary swaps their matches. The 225 millimetre edge loses its gathering instruction and the evaluator checks equality against a 180 millimetre edge. The vertical join remains matched.</desc>
+<rect width="1440" height="601" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#143346">
+<text x="42" y="44" font-weight="700" font-size="30">A change in reference order can erase a gather</text>
+<text x="42" y="80" font-size="21">Labels show the assigned reference panels. All four outlines and all three joins stay fixed.</text>
+<path d="M42 104H1398 M720 122V559" stroke="#bccdd4" stroke-width="2"/>
+<g transform="translate(0 0)">
+<text x="42" y="146" font-size="24" font-weight="700">A   Stored reference order</text>
+<g stroke="#42677a" stroke-width="2" fill="#f3f7f9">
+<rect x="64" y="175" width="270" height="144"/>
+<rect x="400" y="175" width="216" height="144"/>
+<rect x="91" y="400" width="216" height="96"/>
+<rect x="400" y="400" width="216" height="96"/>
+</g>
+<g font-size="20" text-anchor="middle">
+<text x="199" y="233">Wide</text><text x="508" y="233">Narrow</text>
+<text x="199" y="300">225 mm</text><text x="508" y="300">180 mm</text>
+<text x="199" y="430">180 mm</text><text x="508" y="430">180 mm</text>
+<text x="199" y="473" font-weight="700">Cuff A</text><text x="508" y="473" font-weight="700">Cuff B</text>
+</g>
+<path d="M334 177V317 M400 177V317" stroke="#207f77" stroke-width="6"/>
+<path d="M338 195H396 M338 247H396 M338 299H396" stroke="#207f77" stroke-width="2" stroke-dasharray="6 5"/>
+<g stroke="#22669a" stroke-width="6"><path d="M64 319H334 M91 400H307"/></g>
+<path d="M400 319H616 M400 400H616" stroke="#207f77" stroke-width="6"/>
+<path d="M64 321L91 398 M334 321L307 398 M400 321V398 M616 321V398" stroke="#68818d" stroke-width="2" stroke-dasharray="5 4"/>
+<g text-anchor="middle" font-size="19" font-weight="700">
+<text x="199" y="367" fill="#22669a">Gather × 1.25</text>
+<text x="508" y="367" fill="#207f77">Equality</text>
+</g>
+<text x="42" y="542" fill="#16685e" font-weight="700" font-size="22">T2 passes    3 of 3 joins matched</text>
+<text x="42" y="578" font-size="20">225 − 1.25 × 180 = 0 mm error on the wide panel.</text>
+</g>
+<g transform="translate(697 0)">
+<text x="42" y="146" font-size="24" font-weight="700">B   Reversed reference order</text>
+<g stroke="#42677a" stroke-width="2" fill="#f3f7f9">
+<rect x="64" y="175" width="270" height="144"/>
+<rect x="400" y="175" width="216" height="144"/>
+<rect x="91" y="400" width="216" height="96"/>
+<rect x="400" y="400" width="216" height="96"/>
+</g>
+<g font-size="20" text-anchor="middle">
+<text x="199" y="233">Wide</text><text x="508" y="233">Narrow</text>
+<text x="199" y="300">225 mm</text><text x="508" y="300">180 mm</text>
+<text x="199" y="430">180 mm</text><text x="508" y="430">180 mm</text>
+<text x="199" y="473" font-weight="700">Cuff B</text><text x="508" y="473" font-weight="700">Cuff A</text>
+</g>
+<path d="M334 177V317 M400 177V317" stroke="#207f77" stroke-width="6"/>
+<path d="M338 195H396 M338 247H396 M338 299H396" stroke="#207f77" stroke-width="2" stroke-dasharray="6 5"/>
+<g stroke="#b7422a" stroke-width="6"><path d="M64 319H334 M91 400H307"/></g>
+<path d="M400 319H616 M400 400H616" stroke="#8d6b30" stroke-width="6"/>
+<path d="M64 321L91 398 M334 321L307 398 M400 321V398 M616 321V398" stroke="#68818d" stroke-width="2" stroke-dasharray="5 4"/>
+<g text-anchor="middle" font-size="19" font-weight="700">
+<text x="199" y="367" fill="#a93624">Fallback equality</text>
+<text x="508" y="367" fill="#7e591e">Fallback equality</text>
+</g>
+<text x="42" y="542" fill="#a93624" font-weight="700" font-size="22">T2 fails    1 of 3 joins matched</text>
+<text x="42" y="578" font-size="20">225 − 180 = 45 mm error on the wide panel.</text>
+</g>
+</g></svg>
