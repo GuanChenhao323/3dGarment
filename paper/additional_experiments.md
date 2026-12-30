@@ -1475,3 +1475,7 @@ We [learned a garment-level decision](../docs/design-gather-actions-results.md) 
 ## S248. What five top predictions can recover
 
 For each of 500 development images we [compared five complete proposals](../docs/graph-proposal-votes-results.md). At least one had the correct panel multigraph on 384 images, including 12 of 42 unfamiliar graphs. Agreement on graph, sewing order and contour selected 342 correct graphs. [Scoring every candidate with all five image models](../docs/graph-confidence-results.md) yielded 339, compared with 319 under shifted scores and 347 with Joint alone. The latter comparison gave seven gains and 15 losses. This experiment cannot show a geometry benefit. Each candidate retained its original commands and the selector used five readers.
+
+## S249. Recombining generated parts adds only two graphs
+
+We [searched the per-slot union](../docs/local-graph-support-results.md) of the same five proposals on the 116 images with no correct graph. Across 110 images the available panel degrees and multiplicities between panels already contradict the reference counts. Another four had no valid cover under the length limit. Only two more graphs were found. All 30 missing unfamiliar graphs were excluded by counts alone. This label-assisted ceiling applies to these selected options. It leaves open how to generate new local options from the full vocabulary. S248 and S249 both count isolated panels.
