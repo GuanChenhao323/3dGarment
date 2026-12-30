@@ -1,0 +1,17 @@
+group,view,arm,n,missing,counts_first,gained,lost,incidence,oriented,full,lookup,named
+all,front,joint,251,57,51,0,0,173,168,56,53,34
+all,front,local,251,57,51,2,7,168,161,56,52,34
+all,front,inventory,251,57,51,10,13,170,163,58,53,37
+all,front,program,251,57,51,13,15,171,165,56,53,36
+all,back,joint,249,59,52,0,0,174,168,61,59,43
+all,back,local,249,59,52,4,6,172,165,62,58,45
+all,back,inventory,249,59,52,8,13,169,163,62,56,44
+all,back,program,249,59,52,6,15,165,161,63,58,43
+novel,front,joint,24,15,13,0,0,5,4,0,0,0
+novel,front,local,24,15,13,1,1,5,4,0,0,0
+novel,front,inventory,24,15,13,0,1,4,4,0,0,0
+novel,front,program,24,15,13,1,2,4,3,0,0,0
+novel,back,joint,18,15,12,0,0,3,3,0,0,0
+novel,back,local,18,15,12,0,0,3,3,0,0,0
+novel,back,inventory,18,15,12,0,1,2,2,0,0,0
+novel,back,program,18,15,12,0,1,2,2,0,0,0

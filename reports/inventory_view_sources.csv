@@ -1,0 +1,3 @@
+split,n,blocks,front,back,both
+train,10000,79,5024,4976,0
+val,500,4,251,249,0
