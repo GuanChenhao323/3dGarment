@@ -1,0 +1,5 @@
+method,first,n,both,first_only,second_only,neither
+original,emitted,7,0,0,0,7
+original,verified,7,0,0,0,7
+rigid,emitted,7,3,0,0,4
+rigid,verified,7,3,0,0,4

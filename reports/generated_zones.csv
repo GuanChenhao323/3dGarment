@@ -1,0 +1,9 @@
+method,group,cases,initial_failures,steps,affected,corrected,fallback,frames_hit,final_pairs,clear,local,gap_ok,strain_ok,body_ok,qualified
+original,emitted,7,2,2000,1222,0,0,121,86,0,5,5,5,5,0
+original,procedure,7,2,2000,1350,0,0,137,138,0,5,5,5,5,0
+original,verified,7,2,2000,1221,0,0,121,114,0,5,5,5,5,0
+original,unverified,7,2,2000,1351,0,0,137,110,0,5,5,5,5,0
+rigid,emitted,7,2,2000,0,778,0,0,0,5,5,3,5,5,3
+rigid,procedure,7,2,2000,0,613,0,0,0,5,5,3,5,5,3
+rigid,verified,7,2,2000,0,635,0,0,0,5,5,3,5,5,3
+rigid,unverified,7,2,2000,0,756,0,0,0,5,5,3,5,5,3

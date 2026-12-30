@@ -2237,3 +2237,5 @@ For S222 use the [seven-plan comparison](../docs/degree-selection-results.md#rep
 For S223 follow the [blind veto, exact instruction replay and independent scoring sequence](../docs/role-support-results.md#reproduction). The eligibility table joins the two audits by sealed prediction and checks every invariant mask.
 
 For S224 replay the [source endpoint corrections](../docs/terminal-zones-results.md#reproduction). Use the archived initial placements, original CPU environment and the signed distance to the same procedural mannequin for both controls.
+
+For S225 use the [paired gravity-free replay](../docs/generated-zones-results.md#reproduction) after S224. The three qualifying pairs determine whether to run the longer study. They do not define its denominator.
