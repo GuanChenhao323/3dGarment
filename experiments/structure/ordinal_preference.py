@@ -17,7 +17,7 @@ dec = shared.dec
 store = shared.store
 
 pred = grade.pred
-STUDY = "ordinal_preference"
+STUDY = "ordinal_preference_v2"
 SPEC = Path("docs/ordinal-preference.md")
 PLANS = "920baca259ddfa4de12c89b4969df2f3e8ed7da0995a71545ded5422e9aaabfb"
 SCORES = "75c9901dee46f37a0998bb8aad1f9e93191bc33894e83acd5f3fb28b52d8cdbf"
@@ -96,8 +96,8 @@ def tables(rows):
             raise ValueError("Population")
         for arm in rank.ARMS:
             for metric in ("oriented", "exact"):
-                losses = [x for x in seq if x[arm][metric]]
-                strict = [x for x in losses if x[arm]["reason"] == "strict"]
+                losses = [x for x in seq if x["policies"][arm][metric]]
+                strict = [x for x in losses if x["policies"][arm]["reason"] == "strict"]
                 result.append(
                     {
                         "group": g,
@@ -108,17 +108,25 @@ def tables(rows):
                         "own": sum(x["source"] for x in seq),
                         "lost": len(losses),
                         **{
-                            k: sum(x[arm]["reason"] == k for x in losses)
+                            k: sum(x["policies"][arm]["reason"] == k for x in losses)
                             for k in ("absent", "same", "other", "strict")
                         },
-                        "same_roster": sum(not x[arm]["roster"] for x in strict),
+                        "same_roster": sum(
+                            not x["policies"][arm]["roster"] for x in strict
+                        ),
                         "same_links": sum(
-                            not x[arm]["links"] and not x[arm]["roster"] for x in strict
+                            not x["policies"][arm]["links"]
+                            and not x["policies"][arm]["roster"]
+                            for x in strict
                         ),
                         "stable_links": sum(
-                            not x[arm]["links"] and not x[arm]["roster"] for x in losses
+                            not x["policies"][arm]["links"]
+                            and not x["policies"][arm]["roster"]
+                            for x in losses
                         ),
-                        "same_options": sum(x[arm]["same_options"] for x in losses),
+                        "same_options": sum(
+                            x["policies"][arm]["same_options"] for x in losses
+                        ),
                     }
                 )
     return {"ordinal_preference.csv": result}
@@ -180,6 +188,7 @@ def run(features, data, serial, plain, paired, root, tower, cells, full, publish
         base = anchor["plans"]["height"]
         options, source = alternatives(model, base)
         row = {
+            "policies": {},
             "possible": options is not None,
             "source": source,
             "novel": stats["novel"],
@@ -201,7 +210,7 @@ def run(features, data, serial, plain, paired, root, tower, cells, full, publish
                 source,
             )
             out = stats["outputs"]
-            row[arm] = {
+            row["policies"][arm] = {
                 **changes,
                 "reason": reason,
                 "same_options": q["picks"] == base["picks"],
