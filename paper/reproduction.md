@@ -2297,3 +2297,5 @@ For S252 [intersect older text interventions with image misses](../docs/descript
 For S253 [test simultaneous correspondences and panel costs](../docs/simultaneous-transfer-results.md#reproduction), [run both matched motion policies](../docs/flexible-control-motion-results.md#reproduction) and [replay the nonlinear bounds](../docs/nonlinear-command-reach-results.md#reproduction). Rebuild the figure with `python scripts/plot_projection_outcomes.py` and add `--check` to verify it.
 
 For S254 [generate and grade crossed drawing and projection conditions](../docs/joint-command-drawings-results.md#reproduction), then [reconstruct the contribution of centroid alignment](../docs/chamfer-change-results.md#reproduction).
+
+For S255 [seal both initial cut choices and evaluate the selected drawings](../docs/joint-initial-cut-results.md#reproduction).
