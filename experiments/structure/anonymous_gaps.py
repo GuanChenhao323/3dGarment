@@ -160,10 +160,10 @@ def run(
         for i in range(1, 501):
             name = f"case_{i:03d}.json"
             sig = {k: v[name] for k, v in index.items()}
-            rec = store.old.checked(root / grade.STUDY, sig[grade.STUDY], i)
+            rec = store.old.checked(root / grade.STUDY, index[grade.STUDY], i)
             if not rec["missing"]:
                 continue
-            items = [store.old.checked(root / draw.STUDY, sig[draw.STUDY], i), rec]
+            items = [store.old.checked(root / draw.STUDY, index[draw.STUDY], i), rec]
             picked[str(i)] = evaluate(i, items, sig, pop[i - 1], menu, scores)
             print("probe", len(picked), flush=True)
             if len(picked) == 8:
