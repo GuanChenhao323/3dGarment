@@ -1423,3 +1423,7 @@ Among 311 incomplete initial matches in S237, [169 had the wrong stitch count or
 ![A 225 mm edge and a 180 mm cuff lose their gathering instruction when two identical cuffs trade assignments](target_order.svg)
 
 *The [four-panel example](../tests/test_reference_order_t2.py) has three joins. The vertical join stays matched. The two cuffs have identical outlines, so the geometric assignment can exchange them at zero cost. Both cuff joins then fall back to equality. The 45 mm difference is intentional on the gathered side. Increasing one cuff's height by 2 mm makes the two outlines distinct and both orders pass. This is a constructed control.*
+
+## S239. Reference against itself
+
+We [repeated the comparison through the production transfer and T2 checker](../docs/reference-order-t2-results.md) using every decoded development reference as the input pattern. With the target panel dictionary in its stored order, all 500 patterns had complete assignments and 282 passed T2. Reversing just the target dictionary left 246 complete assignments and 216 T2 passes. Of the 66 lost passes, 61 had a failing fallback equality and no failed matched seam. Five lost every match. No pattern gained a pass. This exposes a sensitivity of the checker on identical physical inputs. Both generators still require a paired comparison.
