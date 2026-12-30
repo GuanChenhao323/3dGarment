@@ -1,0 +1,13 @@
+method,metric,scale,min_change,median_change,max_change,over
+original,gap,1000,0,0,0,0
+original,peak,1000,0,0,0,-1
+original,strain,1000000,0,0,0,0
+original,depth,1000,0,0,0,0
+restore,gap,1000,-599,178,7979,3
+restore,peak,1000,-6830,146,31968,-1
+restore,strain,1000000,-4005,2541,9822,0
+restore,depth,1000,0,0,0,0
+rigid,gap,1000,-6677,-175,550,1
+rigid,peak,1000,-15634,-590,869,-1
+rigid,strain,1000000,-9758,-4173,775,0
+rigid,depth,1000,0,0,0,0

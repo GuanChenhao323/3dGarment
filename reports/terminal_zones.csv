@@ -1,0 +1,4 @@
+method,cases,proposed_hits,modified,vertex_updates,fallback,clear_steps,affected_frames,final_pairs,sum_gap_um,sum_peak_um,sum_strain_ppm,sum_depth_um,clear,local,gap_ok,strain_ok,body_ok,qualified,eligible
+original,6,1666,0,0,0,734,167,409,153867,834892,453716,0,0,6,6,6,6,0,0
+restore,6,1532,1532,36301,0,2400,0,0,166611,864364,472104,0,6,6,3,6,6,3,0
+rigid,6,723,723,16144,0,2400,0,0,146781,817771,424999,0,6,6,5,6,6,5,1
