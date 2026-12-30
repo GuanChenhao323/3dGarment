@@ -9,10 +9,12 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from audit_realized_graphs import named
 from audit_stitch_novelty import records
 from predict_stitch_program import digest, read, record_json
 from score_stitch_program import ERRORS, parse_output
 from seam_fragments import signature
+from stitch_topology import structure
 
 from experiments.structure import draw_boundary_geometry as original
 from experiments.structure import operation_contours as shape
@@ -24,7 +26,8 @@ from sewable.gen.train import target_of
 check = shape.check
 store = original.store
 SPEC = Path("docs/operation-contours.md")
-STUDY = "operation_contours"
+STUDY = "slot_operation_contours"
+PLAN = "boundary_energy_plans"
 BASE = "c9ef49ca4d9d9843587039430f9128fdea83f981bd6e675f2099159a2cdd7c03"
 VOTES = "fb13c2f04de1fc8ee2ec98c278cad1e6afe62bc024f031122b77e946f9ada67c"
 ARMS = ("image", "operation", "mode", "displaced")
@@ -91,10 +94,22 @@ def rankings(features, data, serial, plain, paired, root, tower, cells):
     return np.argsort(ids, axis=1)
 
 
-def draw(current, bank, orders, j):
+def draw(current, plan, bank, orders, j):
     d = current["drawing"]
     check(d["status"] == "ok")
     obj = d["geometry"]
+    # Exported names are anonymous. Restore the planner's own slot ordering
+    # for training retrieval only, keeping all actual stitch addresses intact.
+    sizes, links = structure(obj)
+    slots = dict(zip(sizes, plan["slots"], strict=True))
+    check(len(set(slots.values())) == len(slots))
+    check(
+        named(plan)
+        == (
+            {slots[k]: n for k, n in sizes.items()},
+            [((slots[x], a), (slots[y], b), f) for (x, a), (y, b), f in links],
+        )
+    )
     primary, mode = (
         shape.labels(obj, current["rules"][k]) for k in ("aligned", "mode")
     )
@@ -103,8 +118,8 @@ def draw(current, bank, orders, j):
     for p in obj["panels"]:
         name = p["name"]
         w = primary[name]
-        key = shape.key(name, w)
-        check(key == shape.key(name, mode[name]))
+        key = shape.key(slots[name], w)
+        check(key == shape.key(slots[name], mode[name]))
         base = np.asarray(p["verts"], float)
         t = {}
         u = {}
@@ -135,6 +150,7 @@ def draw(current, bank, orders, j):
         except ERRORS:
             status = "generation_rejected"
         out[k] = {"status": status, "geometry": g}
+    check(any(s["near"] for s in stats))
     return {"panels": stats, "outputs": out}
 
 
@@ -155,7 +171,14 @@ def run(
             for m in (store, image, original, shape, fit, fit.reg)
         ],
         "helpers": signature(
-            ("score_stitch_program", "audit_stitch_novelty", "predict_stitch_program")
+            (
+                "score_stitch_program",
+                "audit_stitch_novelty",
+                "predict_stitch_program",
+                "audit_realized_graphs",
+                "stitch_topology",
+                "score_anonymous_beam",
+            )
         ),
         "syntax": digest(Path("sewable/gen/stitch_program.py")),
     }
@@ -181,18 +204,35 @@ def run(
             "pilot": digest(path / "done.json"),
             "fit": meta,
             "votes": VOTES,
-            "archives": {original.STUDY: BASE},
+            "archives": {original.STUDY: BASE, PLAN: original.ARCHIVES[PLAN]},
             "order": hashlib.sha256(orders.tobytes()).hexdigest(),
         }
     )
+
+    def make(i, items, sig):
+        check(items[0]["input"][PLAN] == sig[PLAN])
+        return draw(items[0], items[1]["plans"]["joint"], b, orders, i - 1)
+
     store.stage(
         root,
         STUDY,
         tag,
         full,
         published,
-        lambda i, items, sig: draw(items[0], b, orders, i - 1),
+        make,
     )
+    if not full:
+        rows = [read(root / STUDY / f"case_{i:03d}.json") for i in range(1, 9)]
+        stats = [s for r in rows for s in r["panels"]]
+        print(
+            "pilot panels, supported, moved, weighted",
+            len(stats),
+            sum(bool(s["near"]) for s in stats),
+            sum(s["peak_um"]["image"] > 0 for s in stats),
+            sum(s["image"] for s in stats),
+            flush=True,
+        )
+        check(any(s["peak_um"]["image"] for s in stats))
 
 
 if __name__ == "__main__":

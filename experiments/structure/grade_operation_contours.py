@@ -16,7 +16,7 @@ from sewable.gen.stitch_program import compact
 
 check = pred.check
 store = pred.store
-STUDY = "grade_operation_contours"
+STUDY = "grade_slot_operation_contours"
 GRADE = "d2c524d9572a07b998d2e8c07093702bb3bae47f1c81189fb9fef5ab7d0ea284"
 ARMS = ("free", *pred.ARMS)
 FIELDS = (
