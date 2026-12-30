@@ -1,4 +1,8 @@
 from xml.etree import ElementTree
+
+import pytest
+
+from paper import plot_contact_vote_bound as figure
 from paper.plot_contact_vote_bound import HERE, draw
 
 
@@ -12,3 +16,17 @@ def test_archived_bound():
         "10/42",
         "27/42",
     ]
+
+
+def test_bound_requires_correct_initial_graphs(monkeypatch):
+    read = figure.counts
+
+    def changed(name, arm):
+        row = read(name, arm)
+        if name == "contact_vote_paths":
+            row["initial_correct"] += 1
+        return row
+
+    monkeypatch.setattr(figure, "counts", changed)
+    with pytest.raises(ValueError, match="fresh audit"):
+        draw()
