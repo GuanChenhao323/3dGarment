@@ -26,7 +26,7 @@ def inspect(z, y, w):
 
 
 @torch.no_grad()
-def run(features, data, serial, plain, relations, prior, root, receipt):
+def replay(features, data, serial, plain, relations, prior, root, receipt):
     trainer.support.reg.private(root)
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -41,20 +41,48 @@ def run(features, data, serial, plain, relations, prior, root, receipt):
     net, x, cfg = trainer.vec.backbone(features, data, serial, plain, "train")
     cls = trainer.vec.classifiers(relations, plain, cfg)
     layer = trainer.draw.train.load(root, prior)["coupled"]
+    if (
+        any(
+            digest(data / k) != read(data / "protocol.json")["files"][k]
+            for k in ("shapes.npz", "program.npy")
+        )
+        or digest(data / "shapes.npz") != read(plans.parent / "protocol.json")["data"]
+    ):
+        raise ValueError("Training data drift")
     with np.load(data / "shapes.npz", allow_pickle=False) as f:
         ids = f["offsets"]
         xy = torch.from_numpy(f["values"])
         seq = f["steps"][:, 0]
     labels = torch.from_numpy(np.load(data / "program.npy", allow_pickle=False))
-    samples = []
+    samples, keys, ranks = [], [], []
     for i, r in enumerate(read(plans / "plans.json")):
         if r["status"] == "sewn" and r["whole"]:
             s = slice(ids[i], ids[i + 1])
+            if r["rank"] != i + 1:
+                raise ValueError("Training order drift")
+            ranks.append(i + 1)
+            keys.append(
+                trainer.support.contour_key(*trainer.support.shape(seq[s].tolist()))
+            )
             samples.append(
                 trainer.example(
                     net, x[i : i + 1], cls, layer, r, seq[s].tolist(), xy[s], labels[s]
                 )
             )
+    if len(samples) != 139:
+        raise ValueError("Unexpected number of garments")
+    for k, weight in w.items():
+        z, y = [torch.cat(t) for t in zip(*(r[k] for r in samples), strict=True)]
+        if len(y) != 7444 or not torch.equal(trainer.solve(z, y), weight):
+            raise ValueError("Cannot replay original ridge fit")
+    return samples, keys, ranks, w
+
+
+@torch.no_grad()
+def run(features, data, serial, plain, relations, prior, root, receipt):
+    samples, _, _, w = replay(
+        features, data, serial, plain, relations, prior, root, receipt
+    )
     for k, weight in w.items():
         z, y = [torch.cat(t) for t in zip(*(r[k] for r in samples), strict=True)]
         print(k, len(y), inspect(z, y, weight), flush=True)
