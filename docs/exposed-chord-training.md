@@ -1,0 +1,15 @@
+# S375. Chord supervision on a different subdivision of the same sewn order
+
+Conditional on the [S374](generated-chord-support.md) whole-design criterion, use only the first 1,024 training cases that the frozen planner has already processed. Include every sewn-only case with a unique target address for every sewn edge on every panel. Run a pilot on the qualifying cases in the first 128. No choice of validation example or new feature extraction.
+
+## Paired training
+
+Freeze the image encoder, Joint decoder, training-mode dropout state (off), Coupled coordinate model, and all Aligned command predictions. On the eligible training images construct two examples per garment. Teacher takes the annotated token sequence. Exposed takes the original generated sequence. Each has the same number of sewn ports and the same target chords. Transport the training declarations to the generated stitch order using the unique map, swapping donor signs when the order reverses. Check pairings and flips. Feed exactly those declarations to both training streams at the appropriate addresses. Ignore the reference chords of unsewn edges. A change in the number of unsewn edges creates no synthetic labels.
+
+Predict a residual on each sewn edge vector before the original length allocation and closure. The input is the original Coupled head input at its starting vertex. Augment with an intercept and normalize each feature row to unit L2. Fit a linear correction in mm to target minus original unconstrained vector. Use the same row order by target port, identical unweighted squared-error loss and a fixed ridge penalty of 10 on the coefficient matrix in both fits. The forward correction has a 10 mm Euclidean cap per sewn vector for both heads. This regularizes the proposal. It does not replace the independent 10 mm projection budget from each new drawing. Compare training errors on both contexts and retain the unmodified control.
+
+## Development evaluation
+
+Use all 500 image predictions and the same issued Aligned commands. Require exact reproduction of raw S349 A. No labels, training maps or S373 strata are available during generation. Each adapted arm applies the learned residual on every generated sewn edge. Preserve initial drawings, subsequent projections and independent assessments separately. Count all failures. Primary mechanism check is complete initial geometric transfer over all 500. Also compare the 125 sewn-only and 211 exact boundaries and count the 164 remaining cases. Check the 111 unfamiliar contours and 42 unfamiliar graphs. Keep T2, cutting, self compliance, verification, joint passes, IoU, edge F1 and contour distance.
+
+Advance only for five net complete transfer gains over **each** of original A and Teacher, at least three net complete transfer gains over Teacher among the 125, no reduction in joint passes overall or on unfamiliar contours against either control, and at most .002 loss in mean IoU or F1 and no extra cuts versus A. Improvements on training alone cannot advance the method.
