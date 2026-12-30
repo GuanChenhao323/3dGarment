@@ -1,0 +1,7 @@
+group,arm,n,stitches,matched,complete,t2,strict,fallback,fallback_fail,declared_fail,unchecked,no_match,changed,t2_gain,t2_loss,lost_with_fallback_error,only_fallback_error
+all,original,500,14266,14266,500,282,282,0,0,659,0,0,0,0,0,0,0
+all,reverse,500,14266,12213,246,216,181,2053,813,402,0,5,257,0,66,61,61
+unseen,original,111,4716,4716,111,33,33,0,0,241,0,0,0,0,0,0,0
+unseen,reverse,111,4716,3896,26,13,11,820,342,148,0,0,85,0,20,20,20
+novel,original,42,2194,2194,42,13,13,0,0,97,0,0,0,0,0,0,0
+novel,reverse,42,2194,1714,4,2,1,480,178,51,0,0,38,0,11,11,11
