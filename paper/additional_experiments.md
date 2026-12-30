@@ -1482,6 +1482,8 @@ We [searched the per-slot union](../docs/local-graph-support-results.md) of the 
 
 ## S250. Does a larger local search space repair missing graphs?
 
+![Selected graphs and the first cost exclusion among shared misses](anonymous_graph_costs.svg)
+
 We [decoded over the complete vocabulary](../docs/full-menu-recovery-results.md) with five frozen readers. Count assigned equal credit to a correct local degree or multiplicity and to a correct detailed option. It used options outside the original five predictions on 37 garments. Against the strongest previous single reader it gained seven correct graphs and lost 20. It recovered none of the 116 graphs absent from all five predictions.
 
 A [target-assisted optimization](../docs/anonymous-score-gaps-results.md) nevertheless found a feasible correct graph for all 116. Even assigning the two target count multisets to slots independently of each other exceeded the selected plan's cost on 103. Requiring shared panel identities and the correct partners accounted for nine further exclusions. Only four first failed on restoring full port coverage and action limits. These are sufficient score obstructions under one fixed objective. They do not establish the cause of a prediction error.
