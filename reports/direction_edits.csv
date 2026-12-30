@@ -1,0 +1,7 @@
+group,arm,n,unchanged,success,gain,loss,calls,first_linear,linear,unknown,degenerate,cut,iterations,accepted,invalid,peak_um,sum_motion_um,sum_receiver_um,within_receiver
+active,standard,341,0,218,0,0,486,66,66,0,0,1,13,261,0,10000,3221602,2757490,0
+active,edited,341,0,218,0,0,485,66,66,0,0,1,13,261,0,10000,3220419,2760414,0
+active,reflected,341,0,218,0,0,500,66,66,0,0,1,13,261,0,10000,3222542,2753128,0
+clean,standard,260,0,217,0,0,380,32,32,0,0,0,11,217,0,10000,3208846,2745072,0
+clean,edited,260,0,217,0,0,379,32,32,0,0,0,11,217,0,10000,3207663,2747996,0
+clean,reflected,260,0,217,0,0,390,32,32,0,0,0,11,217,0,10000,3209786,2740710,0
