@@ -29,6 +29,7 @@ FIGURES = (
     "gather_attrition",
     "panel_swap",
     "closure_transfer",
+    "sewn_order_transfer",
     "locked_response",
     "discordant_assembly",
 )
@@ -151,6 +152,8 @@ class Paper:
         width = ".98" if name == "one_stitch" else ".93"
         if self.brief and name == "free_competition":
             width = ".85"
+        if self.brief and name == "discordant_assembly":
+            width = ".78"
         return "\n".join(
             [
                 r"\begin{" + env + "}",
@@ -170,16 +173,17 @@ class Paper:
         blocks = source.read_text(encoding="utf8").strip().split("\n\n")
         if self.brief:
             # Queue two-column floats on the page preceding their discussion.
-            for prefix, anchor in (
-                ("| Drawing |", "**Matching protocol."),
-                ("![Paired changes", "**Matching protocol."),
-                ("![Subdivision of unsewn", "**How many structures"),
+            for prefix, anchor, count in (
+                ("| Drawing |", "**Matching protocol.", 2),
+                ("![Paired changes", "**Matching protocol.", 2),
+                ("![Subdivision of unsewn", "**How many structures", 2),
+                ("![Seven paired simulations", "### 5.3", 1),
             ):
                 j = next(i for i, s in enumerate(blocks) if s.startswith(prefix))
-                pair = blocks[j : j + 2]
-                del blocks[j : j + 2]
+                block = blocks[j : j + count]
+                del blocks[j : j + count]
                 pos = next(i for i, s in enumerate(blocks) if s.startswith(anchor))
-                blocks[pos:pos] = pair
+                blocks[pos:pos] = block
         title, status, abstract, summary = blocks[:4]
         if abstract != "## Abstract" or "reserved" not in status:
             raise ValueError("Manuscript header")
