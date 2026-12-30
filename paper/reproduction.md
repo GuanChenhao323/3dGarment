@@ -2263,3 +2263,5 @@ For S237 use the [fixed Height drawings, independent scoring and minimum-motion 
 For S238 use [the Height order check](../docs/height-target-order-results.md#reproduction). The synthetic comparison runs with `python -m pytest tests/test_reference_order_t2.py` and needs neither private data nor model weights.
 
 For S239 [reverse the panel dictionary only on the target side](../docs/reference-order-t2-results.md#reproduction), and compare the seam transfer with S238 before counting T2 passes.
+
+For S240 [reverse only target enumeration](../docs/paired-target-order-results.md#reproduction) on frozen 8B development outputs. Keep the raw transfer for all stored projections.

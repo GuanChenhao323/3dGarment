@@ -1427,3 +1427,7 @@ Among 311 incomplete initial matches in S237, [169 had the wrong stitch count or
 ## S239. Reference against itself
 
 We [repeated the comparison through the production transfer and T2 checker](../docs/reference-order-t2-results.md) using every decoded development reference as the input pattern. With the target panel dictionary in its stored order, all 500 patterns had complete assignments and 282 passed T2. Reversing just the target dictionary left 246 complete assignments and 216 T2 passes. Of the 66 lost passes, 61 had a failing fallback equality and no failed matched seam. Five lost every match. No pattern gained a pass. This exposes a sensitivity of the checker on identical physical inputs. Both generators still require a paired comparison.
+
+## S240. Reordering references changes a close comparison
+
+We [reversed the target panel order](../docs/paired-target-order-results.md) on both 8B generators. Among 500 paired development images, the T2 advantage of emitted instructions over raw Geometry moved from 28 to 30 passes. Against a training lookup on Geometry the difference switched from −1 to +2. Eight paired outcomes changed in this comparison. Complete T2 also switched from −3 to +2. On the same Program drawing the T2 difference against lookup stayed at +4. The evidence supports a gain over raw Geometry on these images. It cannot rank the two complete pipelines reliably.
