@@ -1,0 +1,13 @@
+arm,control,initial,n,neither,loss,gain,both,gain_coupled
+swap,point,neither,303,303,0,0,0,0
+swap,point,loss,1,1,0,0,0,0
+swap,point,gain,7,5,0,2,0,1
+swap,point,both,189,95,0,0,94,0
+swap,coupled,neither,299,299,0,0,0,0
+swap,coupled,loss,5,4,1,0,0,0
+swap,coupled,gain,5,4,0,1,0,0
+swap,coupled,both,191,96,0,0,95,0
+point,coupled,neither,302,302,0,0,0,0
+point,coupled,loss,8,6,2,0,0,0
+point,coupled,gain,2,2,0,0,0,0
+point,coupled,both,188,94,0,0,94,0
