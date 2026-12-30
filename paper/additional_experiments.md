@@ -1726,3 +1726,11 @@ Among the 42 unfamiliar multigraphs, Geometry and Program could carry only five 
 ![Panel widths before and after a split and exclusions by geometric tolerance](outline_width.svg)
 
 A curved edge can be split into smaller intervals while preserving every point of the original outline. To test whether resegmentation might suffice, we [compared directional widths of the continuous boundaries](../docs/outline-width-results.md). For each target panel with an absent edge count we allowed any panel from the same draft to stand in for it. Even granting reflection and a separate uniform scale for each copy, at least 17 of 24 Geometry and 15 of 26 Program designs in this subset lack a source for some such target within 10 mm. At 20 mm these counts fall to seven and six. Passing the width test alone does not certify a shape match, since a boundary and its convex hull have identical widths.
+
+## S282. Drawing a panel with its predicted seam instructions
+
+Using [the same sixteen or fewer image neighbors](../docs/operation-contours-results.md) for each generated panel, we weighted training examples by agreement with predicted stitch roles. Complete transfers rose from 191 to 199 of 500 relative to the original coordinates. Uniform weights also gave 199. Cutting passes rose from 419 to 463, but mean panel IoU fell from .747301 to .736208. On the 42 unfamiliar graphs each policy matched one design completely. These results concern the slot planner before projection.
+
+![Paired seam gains and losses relative to uniform image weights and training lookup](fixed_operation.svg)
+
+[Holding the original 10,095 matched requests fixed](../docs/fixed-operation-requests-results.md) separated improved lengths from changes in matching. Predicted weights yielded 4,349 passing seams, against 3,334 on the original drawings and 4,387 with uniform weights. Compared with the training lookup, predicted weights gained 19 passes overall. Only two of those net gains came from the 908 stitches whose labels differed. Changing a label can move other edges on the same panel. We retained the original coordinate head.
