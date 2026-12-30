@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="578" viewBox="0 0 1120 578" role="img" aria-labelledby="title desc">
+<title id="title">Swap compared with its matched control and the original generator</title>
+<desc id="desc">Gains and losses on the same 500 designs. Whiskers show paired confidence intervals, resampled by reference contour group.</desc>
+<rect width="1120" height="578" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="26" y="39" font-size="27" font-weight="700" fill="#142f45" text-anchor="start">Does the exchange penalty improve the whole pattern?</text>
+<text x="26" y="70" font-size="18" font-weight="400" fill="#405b70" text-anchor="start">Swap minus each control on the same 500 generated layouts. Positive changes favor Swap.</text>
+<text x="284" y="113" font-size="15" font-weight="700" fill="#405b70" text-anchor="middle">Control</text>
+<text x="406" y="113" font-size="15" font-weight="700" fill="#405b70" text-anchor="middle">Won / lost</text>
+<text x="681" y="113" font-size="15" font-weight="700" fill="#405b70" text-anchor="middle">Change in percentage points</text>
+<text x="985" y="113" font-size="15" font-weight="700" fill="#405b70" text-anchor="middle">Estimate and 95% interval</text>
+<text x="26" y="113" font-size="15" font-weight="700" fill="#405b70" text-anchor="start">Outcome</text>
+<path d="M499 128 L499 460" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="499" y="485" font-size="15" font-weight="400" fill="#405b70" text-anchor="middle">−2</text>
+<path d="M572 128 L572 460" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="572" y="485" font-size="15" font-weight="400" fill="#405b70" text-anchor="middle">−1</text>
+<path d="M645 128 L645 460" fill="none" stroke="#405b70" stroke-width="1.4"/>
+<text x="645" y="485" font-size="15" font-weight="400" fill="#405b70" text-anchor="middle">0</text>
+<path d="M718 128 L718 460" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="718" y="485" font-size="15" font-weight="400" fill="#405b70" text-anchor="middle">1</text>
+<path d="M791 128 L791 460" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="791" y="485" font-size="15" font-weight="400" fill="#405b70" text-anchor="middle">2</text>
+<path d="M864 128 L864 460" fill="none" stroke="#e2e9ee" stroke-width="1"/>
+<text x="864" y="485" font-size="15" font-weight="400" fill="#405b70" text-anchor="middle">3</text>
+<path d="M26 128 L1094 128" fill="none" stroke="#d9e1e7" stroke-width="1"/>
+<text x="26" y="177" font-size="16" font-weight="700" fill="#142f45" text-anchor="start">Complete initial match</text>
+<text x="284" y="156" font-size="16" font-weight="700" fill="#006c66" text-anchor="middle">Point</text>
+<text x="406" y="156" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">7 / 1</text>
+<path d="M658.62 151 L824.51 151" fill="none" stroke="#006c66" stroke-width="3"/>
+<path d="M658.62 145 L658.62 157" fill="none" stroke="#006c66" stroke-width="2"/>
+<path d="M824.51 145 L824.51 157" fill="none" stroke="#006c66" stroke-width="2"/>
+<circle cx="732.6" cy="151" r="5" fill="#006c66"/>
+<text x="985" y="156" font-size="16" font-weight="400" fill="#006c66" text-anchor="middle">+1.20  [+0.19, +2.46]</text>
+<text x="284" y="198" font-size="16" font-weight="700" fill="#235996" text-anchor="middle">Coupled</text>
+<text x="406" y="198" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">5 / 5</text>
+<path d="M555.82 193 L735.93 193" fill="none" stroke="#235996" stroke-width="3"/>
+<path d="M555.82 187 L555.82 199" fill="none" stroke="#235996" stroke-width="2"/>
+<path d="M735.93 187 L735.93 199" fill="none" stroke="#235996" stroke-width="2"/>
+<circle cx="645.0" cy="193" r="5" fill="#235996"/>
+<text x="985" y="198" font-size="16" font-weight="400" fill="#235996" text-anchor="middle">0.00  [−1.22, +1.25]</text>
+<path d="M26 212 L1094 212" fill="none" stroke="#d9e1e7" stroke-width="1"/>
+<text x="26" y="261" font-size="16" font-weight="700" fill="#142f45" text-anchor="start">All commands correct</text>
+<text x="284" y="240" font-size="16" font-weight="700" fill="#006c66" text-anchor="middle">Point</text>
+<text x="406" y="240" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">3 / 0</text>
+<path d="M645.0 235 L745.92 235" fill="none" stroke="#006c66" stroke-width="3"/>
+<path d="M645.0 229 L645.0 241" fill="none" stroke="#006c66" stroke-width="2"/>
+<path d="M745.92 229 L745.92 241" fill="none" stroke="#006c66" stroke-width="2"/>
+<circle cx="688.8" cy="235" r="5" fill="#006c66"/>
+<text x="985" y="240" font-size="16" font-weight="400" fill="#006c66" text-anchor="middle">+0.60  [0.00, +1.38]</text>
+<text x="284" y="282" font-size="16" font-weight="700" fill="#235996" text-anchor="middle">Coupled</text>
+<text x="406" y="282" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">2 / 1</text>
+<path d="M613.8 277 L713.07 277" fill="none" stroke="#235996" stroke-width="3"/>
+<path d="M613.8 271 L613.8 283" fill="none" stroke="#235996" stroke-width="2"/>
+<path d="M713.07 271 L713.07 283" fill="none" stroke="#235996" stroke-width="2"/>
+<circle cx="659.6" cy="277" r="5" fill="#235996"/>
+<text x="985" y="282" font-size="16" font-weight="400" fill="#235996" text-anchor="middle">+0.20  [−0.43, +0.93]</text>
+<path d="M26 296 L1094 296" fill="none" stroke="#d9e1e7" stroke-width="1"/>
+<text x="26" y="345" font-size="16" font-weight="700" fill="#142f45" text-anchor="start">Verified geometry</text>
+<text x="284" y="324" font-size="16" font-weight="700" fill="#006c66" text-anchor="middle">Point</text>
+<text x="406" y="324" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">2 / 1</text>
+<path d="M615.26 319 L714.69 319" fill="none" stroke="#006c66" stroke-width="3"/>
+<path d="M615.26 313 L615.26 325" fill="none" stroke="#006c66" stroke-width="2"/>
+<path d="M714.69 313 L714.69 325" fill="none" stroke="#006c66" stroke-width="2"/>
+<circle cx="659.6" cy="319" r="5" fill="#006c66"/>
+<text x="985" y="324" font-size="16" font-weight="400" fill="#006c66" text-anchor="middle">+0.20  [−0.41, +0.95]</text>
+<text x="284" y="366" font-size="16" font-weight="700" fill="#235996" text-anchor="middle">Coupled</text>
+<text x="406" y="366" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">1 / 2</text>
+<path d="M579.23 361 L676.27 361" fill="none" stroke="#235996" stroke-width="3"/>
+<path d="M579.23 355 L579.23 367" fill="none" stroke="#235996" stroke-width="2"/>
+<path d="M676.27 355 L676.27 367" fill="none" stroke="#235996" stroke-width="2"/>
+<circle cx="630.4" cy="361" r="5" fill="#235996"/>
+<text x="985" y="366" font-size="16" font-weight="400" fill="#235996" text-anchor="middle">−0.20  [−0.90, +0.43]</text>
+<path d="M26 380 L1094 380" fill="none" stroke="#d9e1e7" stroke-width="1"/>
+<text x="26" y="429" font-size="16" font-weight="700" fill="#142f45" text-anchor="start">Joint success</text>
+<text x="284" y="408" font-size="16" font-weight="700" fill="#006c66" text-anchor="middle">Point</text>
+<text x="406" y="408" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">2 / 0</text>
+<path d="M645.0 403 L722.5 403" fill="none" stroke="#006c66" stroke-width="3"/>
+<path d="M645.0 397 L645.0 409" fill="none" stroke="#006c66" stroke-width="2"/>
+<path d="M722.5 397 L722.5 409" fill="none" stroke="#006c66" stroke-width="2"/>
+<circle cx="674.2" cy="403" r="5" fill="#006c66"/>
+<text x="985" y="408" font-size="16" font-weight="400" fill="#006c66" text-anchor="middle">+0.40  [0.00, +1.06]</text>
+<text x="284" y="450" font-size="16" font-weight="700" fill="#235996" text-anchor="middle">Coupled</text>
+<text x="406" y="450" font-size="16" font-weight="400" fill="#142f45" text-anchor="middle">1 / 1</text>
+<path d="M601.97 445 L689.15 445" fill="none" stroke="#235996" stroke-width="3"/>
+<path d="M601.97 439 L601.97 451" fill="none" stroke="#235996" stroke-width="2"/>
+<path d="M689.15 439 L689.15 451" fill="none" stroke="#235996" stroke-width="2"/>
+<circle cx="645.0" cy="445" r="5" fill="#235996"/>
+<text x="985" y="450" font-size="16" font-weight="400" fill="#235996" text-anchor="middle">0.00  [−0.59, +0.60]</text>
+<path d="M26 501 L1094 501" fill="none" stroke="#bccbd3" stroke-width="1"/>
+<text x="26" y="530" font-size="17" font-weight="400" fill="#405b70" text-anchor="start">Point fits each outline individually. Swap adds the cost of confusing two panels. Coupled is the frozen generator.</text>
+<text x="26" y="557" font-size="17" font-weight="400" fill="#405b70" text-anchor="start">Initial matches and commands are checked before projection. Verification and joint success include final rematching.</text>
+</g>
+</svg>
