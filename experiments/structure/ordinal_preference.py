@@ -17,7 +17,7 @@ dec = shared.dec
 store = shared.store
 
 pred = grade.pred
-STUDY = "ordinal_preference_v2"
+STUDY = "ordinal_preference_v3"
 SPEC = Path("docs/ordinal-preference.md")
 PLANS = "920baca259ddfa4de12c89b4969df2f3e8ed7da0995a71545ded5422e9aaabfb"
 SCORES = "75c9901dee46f37a0998bb8aad1f9e93191bc33894e83acd5f3fb28b52d8cdbf"
@@ -105,7 +105,7 @@ def tables(rows):
                         "metric": metric,
                         "n": n,
                         "feasible": sum(x["possible"] for x in seq),
-                        "own": sum(x["source"] for x in seq),
+                        "own": sum(x["own_source"] for x in seq),
                         "lost": len(losses),
                         **{
                             k: sum(x["policies"][arm]["reason"] == k for x in losses)
@@ -190,7 +190,7 @@ def run(features, data, serial, plain, paired, root, tower, cells, full, publish
         row = {
             "policies": {},
             "possible": options is not None,
-            "source": source,
+            "own_source": source,
             "novel": stats["novel"],
         }
         for arm in rank.ARMS:
@@ -219,6 +219,8 @@ def run(features, data, serial, plain, paired, root, tower, cells, full, publish
                     for k in ("oriented", "exact")
                 },
             }
+        if set(row) & {"source", "rank", "input"}:
+            raise ValueError("Reserved case metadata")
         return row
 
     if full:
