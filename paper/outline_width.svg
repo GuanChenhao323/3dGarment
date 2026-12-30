@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 410" width="1100" height="410" role="img" aria-labelledby="title desc">
+<title id="title">How many drawings lack a physically compatible outline?</title>
+<desc id="desc">Splitting an edge preserves the width. On unfamiliar graphs with count and size errors, a ten millimetre bound excludes at least one missing-size target in 23 designs per arm without scaling.</desc>
+<rect width="1100" height="410" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="22" y="32" font-size="21" font-weight="700" text-anchor="start" fill="#152F40">A   Splitting leaves width unchanged</text>
+<text x="450" y="32" font-size="21" font-weight="700" text-anchor="start" fill="#152F40">B   Designs with at least one excluded panel</text>
+<line x1="423" y1="12" x2="423" y2="357" stroke="#CCD8DE" stroke-width="1"/>
+<polygon points="35,228 45,130 71,93 85,105 99,93 125,130 135,228" fill="#152F40" fill-opacity=".055" stroke="#152F40" stroke-width="2"/>
+<circle cx="35" cy="228" r="3.6" fill="#152F40"/>
+<circle cx="45" cy="130" r="3.6" fill="#152F40"/>
+<circle cx="71" cy="93" r="3.6" fill="#152F40"/>
+<circle cx="85" cy="105" r="3.6" fill="#152F40"/>
+<circle cx="99" cy="93" r="3.6" fill="#152F40"/>
+<circle cx="125" cy="130" r="3.6" fill="#152F40"/>
+<circle cx="135" cy="228" r="3.6" fill="#152F40"/>
+<line x1="35" y1="241" x2="35" y2="266" stroke="#152F40" stroke-width="1.5"/>
+<line x1="135" y1="241" x2="135" y2="266" stroke="#152F40" stroke-width="1.5"/>
+<line x1="35" y1="254" x2="135" y2="254" stroke="#152F40" stroke-width="1.5"/>
+<text x="85" y="287" font-size="16" font-weight="700" text-anchor="middle" fill="#152F40">100 mm</text>
+<text x="85" y="319" font-size="16" font-weight="400" text-anchor="middle" fill="#152F40">Original</text>
+<polygon points="168,228 178,130 204,93 218,105 232,93 258,130 268,228 242,228 206,228" fill="#006F68" fill-opacity=".055" stroke="#006F68" stroke-width="2"/>
+<circle cx="168" cy="228" r="3.6" fill="#006F68"/>
+<circle cx="178" cy="130" r="3.6" fill="#006F68"/>
+<circle cx="204" cy="93" r="3.6" fill="#006F68"/>
+<circle cx="218" cy="105" r="3.6" fill="#006F68"/>
+<circle cx="232" cy="93" r="3.6" fill="#006F68"/>
+<circle cx="258" cy="130" r="3.6" fill="#006F68"/>
+<circle cx="268" cy="228" r="3.6" fill="#006F68"/>
+<circle cx="242" cy="228" r="3.6" fill="#006F68"/>
+<circle cx="206" cy="228" r="3.6" fill="#006F68"/>
+<line x1="168" y1="241" x2="168" y2="266" stroke="#006F68" stroke-width="1.5"/>
+<line x1="268" y1="241" x2="268" y2="266" stroke="#006F68" stroke-width="1.5"/>
+<line x1="168" y1="254" x2="268" y2="254" stroke="#006F68" stroke-width="1.5"/>
+<text x="218" y="287" font-size="16" font-weight="700" text-anchor="middle" fill="#006F68">100 mm</text>
+<text x="218" y="319" font-size="16" font-weight="400" text-anchor="middle" fill="#152F40">Split edge</text>
+<polygon points="321,228 331,130 337,93 351,105 365,93 371,130 381,228" fill="#AE471B" fill-opacity=".055" stroke="#AE471B" stroke-width="2"/>
+<circle cx="321" cy="228" r="3.6" fill="#AE471B"/>
+<circle cx="331" cy="130" r="3.6" fill="#AE471B"/>
+<circle cx="337" cy="93" r="3.6" fill="#AE471B"/>
+<circle cx="351" cy="105" r="3.6" fill="#AE471B"/>
+<circle cx="365" cy="93" r="3.6" fill="#AE471B"/>
+<circle cx="371" cy="130" r="3.6" fill="#AE471B"/>
+<circle cx="381" cy="228" r="3.6" fill="#AE471B"/>
+<line x1="321" y1="241" x2="321" y2="266" stroke="#AE471B" stroke-width="1.5"/>
+<line x1="381" y1="241" x2="381" y2="266" stroke="#AE471B" stroke-width="1.5"/>
+<line x1="321" y1="254" x2="381" y2="254" stroke="#AE471B" stroke-width="1.5"/>
+<text x="351" y="287" font-size="16" font-weight="700" text-anchor="middle" fill="#AE471B">60 mm</text>
+<text x="351" y="319" font-size="16" font-weight="400" text-anchor="middle" fill="#152F40">Narrower</text>
+<text x="450" y="65" font-size="16" font-weight="400" text-anchor="start" fill="#425C6B">Required distance tolerance</text>
+<text x="706" y="65" font-size="16" font-weight="700" text-anchor="middle" fill="#152F40">3 mm</text>
+<text x="848" y="65" font-size="16" font-weight="700" text-anchor="middle" fill="#152F40">10 mm</text>
+<text x="990" y="65" font-size="16" font-weight="700" text-anchor="middle" fill="#152F40">20 mm</text>
+<text x="450" y="101" font-size="17" font-weight="700" text-anchor="start" fill="#152F40">Geometry   /   24 designs</text>
+<line x1="450" y1="111" x2="1081" y2="111" stroke="#CCD8DE" stroke-width="1"/>
+<text x="450" y="142" font-size="16" font-weight="400" text-anchor="start" fill="#425C6B">Fixed scale</text>
+<line x1="650" y1="137" x2="714" y2="137" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="650" y1="137" x2="714.0" y2="137" stroke="#AE471B" stroke-width="10"/>
+<text x="726" y="142" font-size="16" font-weight="700" text-anchor="start" fill="#AE471B">24/24</text>
+<line x1="792" y1="137" x2="856" y2="137" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="792" y1="137" x2="853.333" y2="137" stroke="#AE471B" stroke-width="10"/>
+<text x="868" y="142" font-size="16" font-weight="700" text-anchor="start" fill="#AE471B">23/24</text>
+<line x1="934" y1="137" x2="998" y2="137" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="934" y1="137" x2="984.667" y2="137" stroke="#AE471B" stroke-width="10"/>
+<text x="1010" y="142" font-size="16" font-weight="700" text-anchor="start" fill="#AE471B">19/24</text>
+<text x="450" y="186" font-size="16" font-weight="400" text-anchor="start" fill="#425C6B">Scale each copy</text>
+<line x1="650" y1="181" x2="714" y2="181" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="650" y1="181" x2="714.0" y2="181" stroke="#006F68" stroke-width="10"/>
+<text x="726" y="186" font-size="16" font-weight="700" text-anchor="start" fill="#006F68">24/24</text>
+<line x1="792" y1="181" x2="856" y2="181" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="792" y1="181" x2="837.333" y2="181" stroke="#006F68" stroke-width="10"/>
+<text x="868" y="186" font-size="16" font-weight="700" text-anchor="start" fill="#006F68">17/24</text>
+<line x1="934" y1="181" x2="998" y2="181" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="934" y1="181" x2="952.667" y2="181" stroke="#006F68" stroke-width="10"/>
+<text x="1010" y="186" font-size="16" font-weight="700" text-anchor="start" fill="#006F68">7/24</text>
+<text x="450" y="243" font-size="17" font-weight="700" text-anchor="start" fill="#152F40">Program   /   26 designs</text>
+<line x1="450" y1="253" x2="1081" y2="253" stroke="#CCD8DE" stroke-width="1"/>
+<text x="450" y="284" font-size="16" font-weight="400" text-anchor="start" fill="#425C6B">Fixed scale</text>
+<line x1="650" y1="279" x2="714" y2="279" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="650" y1="279" x2="714.0" y2="279" stroke="#AE471B" stroke-width="10"/>
+<text x="726" y="284" font-size="16" font-weight="700" text-anchor="start" fill="#AE471B">26/26</text>
+<line x1="792" y1="279" x2="856" y2="279" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="792" y1="279" x2="848.615" y2="279" stroke="#AE471B" stroke-width="10"/>
+<text x="868" y="284" font-size="16" font-weight="700" text-anchor="start" fill="#AE471B">23/26</text>
+<line x1="934" y1="279" x2="998" y2="279" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="934" y1="279" x2="978.308" y2="279" stroke="#AE471B" stroke-width="10"/>
+<text x="1010" y="284" font-size="16" font-weight="700" text-anchor="start" fill="#AE471B">18/26</text>
+<text x="450" y="328" font-size="16" font-weight="400" text-anchor="start" fill="#425C6B">Scale each copy</text>
+<line x1="650" y1="323" x2="714" y2="323" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="650" y1="323" x2="714.0" y2="323" stroke="#006F68" stroke-width="10"/>
+<text x="726" y="328" font-size="16" font-weight="700" text-anchor="start" fill="#006F68">26/26</text>
+<line x1="792" y1="323" x2="856" y2="323" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="792" y1="323" x2="828.923" y2="323" stroke="#006F68" stroke-width="10"/>
+<text x="868" y="328" font-size="16" font-weight="700" text-anchor="start" fill="#006F68">15/26</text>
+<line x1="934" y1="323" x2="998" y2="323" stroke="#DFE7E9" stroke-width="10"/>
+<line x1="934" y1="323" x2="948.769" y2="323" stroke="#006F68" stroke-width="10"/>
+<text x="1010" y="328" font-size="16" font-weight="700" text-anchor="start" fill="#006F68">6/26</text>
+<line x1="22" y1="361" x2="1080" y2="361" stroke="#CCD8DE" stroke-width="1"/>
+<text x="22" y="388" font-size="16" font-weight="400" text-anchor="start" fill="#425C6B">Unfamiliar graphs with panel-count errors and a missing edge count. A surviving width test does not establish a fit.</text>
+</g>
+</svg>
