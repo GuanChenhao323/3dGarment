@@ -1,0 +1,6 @@
+arm,n,ports,mean_um,garment_um,helped,hurt,panels_shifted
+original,139,7444,33453,37776,0,0,0
+counts,139,7444,33399,37274,62,77,0
+origin,139,7444,33974,37874,21,21,63
+both,139,7444,31587,32003,79,60,61
+teacher,139,7444,31587,32003,79,60,0
