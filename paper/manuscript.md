@@ -171,6 +171,10 @@ Grouping more coarsely by the cyclic order of sewn edges and their oriented conn
 
 ### 5.2 Where does generation lose the intended structure?
 
+**Can different stitching rescue the same outlines?** Program drew the wrong number of panels in seven of its 37 T2 gains over raw Geometry. Across 500 attempts we [allowed arbitrary new partners and flips](../docs/occupancy-distance-results.md) on the original sewn edges. Even with the reference, this could add at most three correct signed orders to Geometry's 189 and four to Program's 182.
+
+On the 42 unfamiliar multigraphs, only five drafts from each generator could carry the required signed order even if every edge could switch between free and sewn. Geometry had six rejections, 28 panel-count errors and three drafts with too few edges on individual panels. Program had three, 30 and four, respectively. Among the count errors, 24 Geometry and 26 Program drafts lacked a required panel edge count. Copying pieces cannot supply those counts. Subdividing curves could change them without changing the outline.
+
 **Does the image tell us where to look?** In a separate planner with a fixed vocabulary of panel roles, we used the initial 3D placement of the training panels to [assign each output a vertical image window](../docs/height-routing-results.md). At inference a panel and its absence are scored from the same window. Every model also receives the whole image. Height recovered the cyclic sewing order, partners and flips on 323 of 500 designs. Reading the average window recovered 306 and reversing the window assignment recovered 298. The advantage over the original regional model was inconclusive.
 
 ![Paired effects of height assignment on signed order and complete command recovery](height_routing.svg)
