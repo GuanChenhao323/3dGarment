@@ -2265,3 +2265,5 @@ For S238 use [the Height order check](../docs/height-target-order-results.md#rep
 For S239 [reverse the panel dictionary only on the target side](../docs/reference-order-t2-results.md#reproduction), and compare the seam transfer with S238 before counting T2 passes.
 
 For S240 [reverse only target enumeration](../docs/paired-target-order-results.md#reproduction) on frozen 8B development outputs. Keep the raw transfer for all stored projections.
+
+For S241 [count permutations within groups of identical sampled shapes](../docs/paired-order-margins-results.md#reproduction). The plot uses aggregate tables from both S240 and S241.

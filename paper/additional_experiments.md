@@ -1431,3 +1431,9 @@ We [repeated the comparison through the production transfer and T2 checker](../d
 ## S240. Reordering references changes a close comparison
 
 We [reversed the target panel order](../docs/paired-target-order-results.md) on both 8B generators. Among 500 paired development images, the T2 advantage of emitted instructions over raw Geometry moved from 28 to 30 passes. Against a training lookup on Geometry the difference switched from −1 to +2. Eight paired outcomes changed in this comparison. Complete T2 also switched from −3 to +2. On the same Program drawing the T2 difference against lookup stayed at +4. The evidence supports a gain over raw Geometry on these images. It cannot rank the two complete pipelines reliably.
+
+## S241. A lower bound over identical target shapes
+
+![Program T2 differences under three panel order interventions](paired_order.svg)
+
+On 240 of 500 designs at least two reference panels had identical ordered samples after centering. We [counted all orders within those groups](../docs/paired-order-margins-results.md) without changing the panel cost matrix. Program with emitted instructions passed T2 on 104 designs under every allowed order. Raw Geometry passed on at most 80 and equality on Program drawings on at most 96. The gain survives these exchanges. The uniform mean difference against Geometry lookup was only +0.16 percentage points (paired image interval −2.20 to +2.52), and the complete initial match rate was lower for Program by 2.51 points. The sensitivity model covers a restricted set of ties. It does not determine the correct physical correspondence.
