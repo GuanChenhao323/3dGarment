@@ -1,0 +1,17 @@
+method,edited,subset,cases,matched,gain,loss,instruction,fixed_length,mapping,own,failure
+S,0,all,500,7526,26,13,0,4,9,0,0
+S,0,lost_verified,0,0,0,0,0,0,0,0,0
+S,0,gained_verified,0,0,0,0,0,0,0,0,0
+S,0,lost_joint,0,0,0,0,0,0,0,0,0
+S,1,all,500,106,56,0,0,0,0,0,0
+S,1,lost_verified,0,0,0,0,0,0,0,0,0
+S,1,gained_verified,0,0,0,0,0,0,0,0,0
+S,1,lost_joint,0,0,0,0,0,0,0,0,0
+R,0,all,500,7568,41,24,0,10,14,0,0
+R,0,lost_verified,0,0,0,0,0,0,0,0,0
+R,0,gained_verified,0,0,0,0,0,0,0,0,0
+R,0,lost_joint,0,0,0,0,0,0,0,0,0
+R,1,all,500,64,30,3,3,0,0,0,0
+R,1,lost_verified,0,0,0,0,0,0,0,0,0
+R,1,gained_verified,0,0,0,0,0,0,0,0,0
+R,1,lost_joint,0,0,0,0,0,0,0,0,0
