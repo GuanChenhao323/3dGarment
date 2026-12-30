@@ -1,0 +1,16 @@
+group,arm,n,panels,stitches,both,incidence,oriented,exact,complete,named,mode_named,failed
+all,height,118,56,0,0,0,0,0,0,0,0,0
+all,incident,118,54,0,0,0,0,0,0,0,0,0
+all,slot,118,60,11,10,9,7,4,1,1,1,0
+all,mean,118,62,18,17,16,14,8,2,1,1,0
+all,count,118,58,10,10,9,5,4,3,2,2,0
+unseen,height,58,25,0,0,0,0,0,0,0,0,0
+unseen,incident,58,22,0,0,0,0,0,0,0,0,0
+unseen,slot,58,26,6,5,4,2,1,1,1,1,0
+unseen,mean,58,25,5,4,4,3,1,0,0,0,0
+unseen,count,58,25,3,3,3,0,0,1,1,1,0
+novel,height,30,13,0,0,0,0,0,0,0,0,0
+novel,incident,30,12,0,0,0,0,0,0,0,0,0
+novel,slot,30,14,3,2,1,1,0,0,0,0,0
+novel,mean,30,15,3,2,2,1,1,0,0,0,0
+novel,count,30,15,0,0,0,0,0,0,0,0,0
