@@ -1565,3 +1565,13 @@ On a fixed image-generated layout we [compared two likelihoods](../docs/shared-c
 Shared recovered 230 complete sets of roles and donor sides on 500 images, compared with 225 under the independent control (19 gains, fourteen losses, 95% contour-cluster interval −1.17 to +3.15 percentage points). With the same weights, independent marginal choices recovered 226. The earlier count reader recovered 217. Shared and the count reader both recovered 122 programs including numerical targets. On the 42 unfamiliar graphs, Shared recovered one directed set versus two for the count reader, missing the prespecified safeguard.
 
 Supplying the named multigraphs of those 42 designs increased Shared's directed matches from one to five, still fewer than six for the local training mode. On the original image-only plans, reading local geometry in the initial Free drawings increased Shared's directed matches from 230 to 234 and numerical matches from 122 to 123. It added no directed match on the 42. These results describe command choices before geometric execution.
+
+## S261. Can the reader choose feasible numerical instructions?
+
+![Directed roles and complete numerical instructions on the same 500 development images](command_precision.svg)
+
+Panel A summarizes the [role comparisons in S260](../docs/shared-command-state-results.md). Panel B freezes Aligned's roles and uses a training label containing every scale index that satisfies all varying instructions within a panel pair at 3 mm. A four-state mixture predicts these sets. We [maximize the estimated probability of satisfying all pairs together](../docs/acceptable-scale-sets-results.md). Predictions use the image and the generated layout. Only the independent grader sees the reference intervals.
+
+Joint recovered 124 complete programs out of 500, compared with 122 for the training median, 124 for training frequency and 126 with direct image features removed. Joint improved over marginal decisions from the same weights by four gains and zero losses. The primary comparison with the median yielded eight gains and six losses (+0.40 percentage points, 95% contour-cluster interval −0.97 to +1.97). We did not advance this model to geometric execution.
+
+Of 217 designs with correct directed roles, the reference could satisfy 216 with continuous scales within the training range and 202 with the five-bit menu. Thus 78 of Joint's misses had a feasible menu choice. On 42 unfamiliar graphs the menu allowed only one complete program under the frozen roles. All readers recovered that one. These limits apply before projection and depend on the earlier structural predictions.
