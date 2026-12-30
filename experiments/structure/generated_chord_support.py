@@ -45,7 +45,7 @@ def viable(cost):
 
 
 def unique(a, b):
-    left, right = graph.components(a), graph.components(b)
+    left, right = search.components(a), search.components(b)
     pairs = {}
     cost = np.ones((len(left), len(right)), int)
     for i, l in enumerate(left):
