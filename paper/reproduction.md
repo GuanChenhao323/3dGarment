@@ -2291,3 +2291,5 @@ For S250 [decode and seal six decision rules](../docs/full-menu-recovery-results
 Regenerate the S250 chart with `python scripts/plot_anonymous_costs.py`. Append `--check` to compare it to the checked-in SVG. The figure uses only aggregate CSVs.
 
 For S251 [fit and decode the three matched models](../docs/design-inventory-results.md#reproduction) and [reconcile the original image manifests and the per-view scores](../docs/inventory-views-results.md#reproduction).
+
+For S252 [intersect older text interventions with image misses](../docs/description-rescue-results.md#reproduction), [train and score the two matched readers](../docs/description-programs-results.md#reproduction), then [clamp the generated addresses before issuing commands](../docs/description-commands-results.md#reproduction). Rebuild the figure using `python scripts/plot_description_interventions.py` and verify with `--check`.

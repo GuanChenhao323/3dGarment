@@ -1493,3 +1493,13 @@ A [target-assisted optimization](../docs/anonymous-score-gaps-results.md) nevert
 We [trained three matched models](../docs/design-inventory-results.md) that added different auxiliary count errors to Joint. Subdividing bundle counts by operation type reached 336 correct graphs against 347 for Joint (19 gains and 30 losses). Without that subdivision, global count training reached 339. On this latter model's own generated plans, predicted instructions passed the signed program check on 120 designs against 109 for the most frequent training refinement. None of these readers recovered a full signed program on the 42 unfamiliar graphs. The favorable correspondence check precedes coordinate generation.
 
 A [retrospective provenance check](../docs/inventory-views-results.md) confirmed one image per input, including 251 front views and 249 back views in development. The count obstacle in S250 occurred on 51 of the 57 front-view misses and 52 of the 59 back-view misses. Different designs contribute to these groups. No matched second view was supplied.
+
+## S252. Which design decisions change with an optional description?
+
+![Paired changes in structure and instructions for three controls](description_interventions.svg)
+
+An [earlier text reader](../docs/description-rescue-results.md) recovered 19 of the 116 panel graphs missed by five single-view readers. It already recovered 14 with its text removed. We therefore [trained matched regional models](../docs/description-programs-results.md) with aligned or shuffled training descriptions. The [GCD-MM caption procedure](https://igl.ethz.ch/projects/aipparel/aipparel_paper.pdf#page=14) uses design attributes and renders. We treat these descriptions as an additional input modality. All comparisons keep 163 inputs without text in the denominator of 500.
+
+At fixed weights, restoring text added 20 net correct graphs but only two net complete signed programs. Against the original image reader, the multimodal model recovered 17 fewer graphs and six fewer signed programs. On the 116 selected failures it recovered 16 graphs and zero full signed programs. We retained the image reader.
+
+We then [fixed the initial drawing and every predicted stitch](../docs/description-commands-results.md) to isolate changes in the commands. Reading matching descriptions changed 397 commands on 121 designs, with five additional net command hits. Complete instruction recovery reached 100 garments with matching descriptions, 97 with the same model receiving no text, 100 with shifted descriptions and 99 with the original image reader. Independent matching covered every stitch on only 191 designs. No additional projection was performed.
