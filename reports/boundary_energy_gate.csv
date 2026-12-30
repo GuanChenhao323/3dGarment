@@ -1,0 +1,3 @@
+arm,prefer_joint,draw,capacity_gain,signed_gain
+marginal,0,0,1,0
+joint,0,0,0,1
