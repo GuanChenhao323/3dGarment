@@ -330,7 +330,10 @@ def build(val, adr, ext, paired, refs, root, first):
                             raise ValueError("Reference drift")
                 else:
                     old = checked(ext / "headers", headers, i)
-                    g = checked(ext / "fidelity", grades, i)
+                    path = ext / "fidelity" / f"case_{i:03d}.json"
+                    g = read(path)
+                    if digest(path) != grades[path.name] or g["rank"] != i:
+                        raise ValueError("External fidelity receipt mismatch")
                     row.update(family=old["family"], sig=old["input"])
                     if (
                         old["family"] != g["family"]
