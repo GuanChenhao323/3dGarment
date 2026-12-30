@@ -1,0 +1,9 @@
+group,arm,n,size,counts,edits,calls,invalid,width,exhausted,node_limit,iterations,switched
+all,sum,500,2000,1104,3248,1500,0,500,0,0,0,67
+all,margin,500,2000,1477,14344,6531,0,500,0,0,0,70
+unseen,sum,111,444,282,920,333,0,111,0,0,0,27
+unseen,margin,111,444,325,2836,1219,0,111,0,0,0,28
+novel,sum,42,168,115,384,126,0,42,0,0,0,14
+novel,margin,42,168,125,1005,455,0,42,0,0,0,12
+missing,sum,26,104,71,221,78,0,26,0,0,0,9
+missing,margin,26,104,81,657,287,0,26,0,0,0,7

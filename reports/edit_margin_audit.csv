@@ -1,0 +1,9 @@
+group,arm,n,presence,fixed,changed,incidence_presence,incidence_fixed,incidence_changed,incidence_total_available,oriented_presence,oriented_fixed,oriented_changed,oriented_total_available
+all,sum,500,685,93,722,0,0,7,0,0,0,5,0
+all,margin,500,22,199,1279,0,1,13,3,0,1,10,2
+unseen,sum,111,88,31,214,0,0,3,0,0,0,2,0
+unseen,margin,111,4,40,289,0,0,5,1,0,0,3,0
+novel,sum,42,20,14,92,0,0,2,0,0,0,1,0
+novel,margin,42,0,12,114,0,0,3,0,0,0,3,0
+missing,sum,26,14,8,56,0,0,1,0,0,0,1,0
+missing,margin,26,0,7,71,0,0,1,0,0,0,1,0
