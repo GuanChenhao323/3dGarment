@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="612" viewBox="0 0 1340 612" role="img" aria-labelledby="title desc">
+<title id="title">Paired T2 differences on 500 development images</title>
+<desc id="desc">Emitted instructions beat raw Geometry under all three order interventions. The comparison against Geometry lookup changes sign on reversal.</desc>
+<rect width="1340" height="612" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="30" y="48" font-size="32" fill="#173444" text-anchor="start" font-weight="700">Does the advantage survive a change in panel order?</text>
+<text x="30" y="86" font-size="22" fill="#496575" text-anchor="start" font-weight="400">Program with emitted instructions minus each control, in percentage points of T2 passes</text>
+<text x="30" y="143" font-size="19" fill="#173444" text-anchor="start" font-weight="700">Control</text>
+<text x="922" y="143" font-size="18" fill="#173444" text-anchor="middle" font-weight="700">Stored</text>
+<text x="1046" y="143" font-size="18" fill="#173444" text-anchor="middle" font-weight="700">Reversed</text>
+<text x="1210" y="143" font-size="18" fill="#173444" text-anchor="middle" font-weight="700">Mean [95% CI]</text>
+<rect x="18" y="289" width="1304" height="60" fill="#fff3e6"/>
+<path d="M286.00 162 L286.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="286" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">−6</text>
+<path d="M354.00 162 L354.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="354" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">−4</text>
+<path d="M422.00 162 L422.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="422" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">−2</text>
+<path d="M490.00 162 L490.00 480" fill="none" stroke="#173444" stroke-width="2"/>
+<text x="490" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">0</text>
+<path d="M558.00 162 L558.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="558" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">2</text>
+<path d="M626.00 162 L626.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="626" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">4</text>
+<path d="M694.00 162 L694.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="694" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">6</text>
+<path d="M762.00 162 L762.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="762" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">8</text>
+<path d="M830.00 162 L830.00 480" fill="none" stroke="#d6e2e6" stroke-width="1"/>
+<text x="830" y="143" font-size="17" fill="#496575" text-anchor="middle" font-weight="400">10</text>
+<text x="30" y="198" font-size="19" fill="#173444" text-anchor="start" font-weight="400">Geometry, raw</text>
+<path d="M604.16 191 L777.25 191" fill="none" stroke="#006a67" stroke-width="4"/>
+<path d="M604.16 184 L604.16 198" fill="none" stroke="#006a67" stroke-width="2"/>
+<path d="M777.25 184 L777.25 198" fill="none" stroke="#006a67" stroke-width="2"/>
+<circle cx="689.16" cy="191" r="7" fill="#006a67"/>
+<text x="922" y="198" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+5.60</text>
+<text x="1046" y="198" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+6.00</text>
+<text x="1210" y="198" font-size="17" fill="#006a67" text-anchor="middle" font-weight="400">+5.86 [+3.36, +8.45]</text>
+<text x="30" y="262" font-size="19" fill="#173444" text-anchor="start" font-weight="400">Geometry, equality</text>
+<path d="M445.79 255 L641.56 255" fill="none" stroke="#006a67" stroke-width="4"/>
+<path d="M445.79 248 L445.79 262" fill="none" stroke="#006a67" stroke-width="2"/>
+<path d="M641.56 248 L641.56 262" fill="none" stroke="#006a67" stroke-width="2"/>
+<circle cx="542.96" cy="255" r="7" fill="#006a67"/>
+<text x="922" y="262" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+1.20</text>
+<text x="1046" y="262" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+1.80</text>
+<text x="1210" y="262" font-size="17" fill="#006a67" text-anchor="middle" font-weight="400">+1.56 [−1.30, +4.46]</text>
+<text x="30" y="326" font-size="19" fill="#173444" text-anchor="start" font-weight="700">Geometry, lookup</text>
+<path d="M415.20 319 L575.82 319" fill="none" stroke="#006a67" stroke-width="4"/>
+<path d="M415.20 312 L415.20 326" fill="none" stroke="#006a67" stroke-width="2"/>
+<path d="M575.82 312 L575.82 326" fill="none" stroke="#006a67" stroke-width="2"/>
+<circle cx="495.36" cy="319" r="7" fill="#006a67"/>
+<text x="922" y="326" font-size="20" fill="#964208" text-anchor="middle" font-weight="700">−0.20</text>
+<text x="1046" y="326" font-size="20" fill="#964208" text-anchor="middle" font-weight="700">+0.40</text>
+<text x="1210" y="326" font-size="17" fill="#006a67" text-anchor="middle" font-weight="400">+0.16 [−2.20, +2.52]</text>
+<text x="30" y="390" font-size="19" fill="#173444" text-anchor="start" font-weight="400">Program, equality</text>
+<path d="M503.60 383 L649.80 383" fill="none" stroke="#006a67" stroke-width="4"/>
+<path d="M503.60 376 L503.60 390" fill="none" stroke="#006a67" stroke-width="2"/>
+<path d="M649.80 376 L649.80 390" fill="none" stroke="#006a67" stroke-width="2"/>
+<circle cx="575.00" cy="383" r="7" fill="#006a67"/>
+<text x="922" y="390" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+2.40</text>
+<text x="1046" y="390" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+2.60</text>
+<text x="1210" y="390" font-size="17" fill="#006a67" text-anchor="middle" font-weight="400">+2.50 [+0.40, +4.70]</text>
+<text x="30" y="454" font-size="19" fill="#173444" text-anchor="start" font-weight="400">Program, lookup</text>
+<path d="M480.95 447 L559.15 447" fill="none" stroke="#006a67" stroke-width="4"/>
+<path d="M480.95 440 L480.95 454" fill="none" stroke="#006a67" stroke-width="2"/>
+<path d="M559.15 440 L559.15 454" fill="none" stroke="#006a67" stroke-width="2"/>
+<circle cx="518.35" cy="447" r="7" fill="#006a67"/>
+<text x="922" y="454" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+0.80</text>
+<text x="1046" y="454" font-size="20" fill="#173444" text-anchor="middle" font-weight="400">+0.80</text>
+<text x="1210" y="454" font-size="17" fill="#006a67" text-anchor="middle" font-weight="400">+0.83 [−0.27, +2.03]</text>
+<path d="M24.00 480 L1316.00 480" fill="none" stroke="#496575" stroke-width="1"/>
+<text x="30" y="518" font-size="19" fill="#173444" text-anchor="start" font-weight="400">The plot averages over permutations of identical sampled reference outlines within each design.</text>
+<text x="30" y="551" font-size="19" fill="#173444" text-anchor="start" font-weight="400">Intervals use 10,000 paired image resamples. Stored and reversed refer to the full list of target panels.</text>
+<text x="30" y="584" font-size="19" fill="#496575" text-anchor="start" font-weight="400">Positive values favor emitted instructions. All conditions retain rejected generations in the denominator.</text>
+</g>
+</svg>
