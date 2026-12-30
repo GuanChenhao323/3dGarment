@@ -1,0 +1,4 @@
+group,n,signed,panels,edges,fixed,free,panel_fixed,panel_free
+all,68,68,28,22,21,32,11,16
+complete,26,26,22,22,10,15,7,12
+incomplete,42,42,6,0,11,17,4,4

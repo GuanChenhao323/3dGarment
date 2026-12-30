@@ -1,0 +1,4 @@
+group,n,fixed,free,fixed_frozen,fixed_reference,fixed_candidate,fixed_current,free_frozen,free_reference,free_candidate,free_current
+all,23,6,12,6,15,0,17,4,7,0,11
+passed,5,5,5,0,0,0,0,0,0,0,0
+failed,18,1,7,6,15,0,17,4,7,0,11
