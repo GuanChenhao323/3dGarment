@@ -1,0 +1,6 @@
+group,n,identical,panels,ports,unique_ports,unique_panels,whole
+all,1024,753,11134,62014,53896,9239,781
+exact,789,753,8692,48128,45590,7851,642
+sewn,179,0,1556,8794,8306,1388,139
+miss,56,0,886,5092,0,0,0
+reject,0,0,0,0,0,0,0
