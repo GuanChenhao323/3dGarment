@@ -1,0 +1,5 @@
+group,arm,n,ties,use_height,incidence,oriented,exact,named,sewn_full,exact_full
+all,tied,500,230,230,324,287,157,72,109,73
+all,best,500,230,232,324,287,157,72,109,73
+novel,tied,42,11,11,7,3,1,0,0,0
+novel,best,42,11,11,7,3,1,0,0,0
