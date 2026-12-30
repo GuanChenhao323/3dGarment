@@ -1,0 +1,17 @@
+group,arm,view,n,failed,distinct,same_graph,actual_win,sub_win,higher,lower,tie,median_micro,mean_micro
+novel,joint,near,42,0,36,2,16,1,41,1,0,353410700,406409738
+novel,joint,rotate,42,0,42,0,16,0,42,0,0,899740586,951006068
+external_new,joint,near,14,0,13,2,6,1,13,1,0,477964957,529597324
+external_new,joint,rotate,14,0,14,0,6,0,14,0,0,1156091252,1156720902
+miss,joint,near,34,0,30,2,9,1,33,1,0,329183574,385205008
+miss,joint,rotate,34,0,34,0,9,0,34,0,0,899740586,947567998
+seen_decisive,joint,near,25,0,22,1,0,1,24,1,0,387363710,392967434
+seen_decisive,joint,rotate,25,0,25,0,0,0,25,0,0,902664132,927813972
+novel,observed,near,42,0,36,2,12,1,41,1,0,288056058,363877509
+novel,observed,rotate,42,0,42,0,12,0,42,0,0,892564020,906496458
+external_new,observed,near,14,0,13,2,4,1,13,1,0,422009368,465931115
+external_new,observed,rotate,14,0,14,0,4,0,14,0,0,1061692047,1101233654
+miss,observed,near,33,0,30,2,4,1,32,1,0,288012506,355529209
+miss,observed,rotate,33,0,33,0,4,0,33,0,0,942978797,931082032
+seen_decisive,observed,near,29,0,27,1,0,1,28,1,0,288012506,342046929
+seen_decisive,observed,rotate,29,0,29,0,0,0,29,0,0,955240600,921096851
