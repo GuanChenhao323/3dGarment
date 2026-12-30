@@ -1,0 +1,16 @@
+group,arm,n,signed,kind,donor,full
+all,emitted,500,336,222,209,117
+all,bundle,500,336,330,321,131
+all,independent,500,336,330,321,131
+unseen,emitted,111,35,7,6,4
+unseen,bundle,111,35,34,33,8
+unseen,independent,111,35,34,33,8
+novel,emitted,42,7,0,0,0
+novel,bundle,42,7,7,7,1
+novel,independent,42,7,7,7,1
+new,emitted,27,27,9,7,1
+new,bundle,27,27,26,24,3
+new,independent,27,27,26,24,3
+common,emitted,309,309,213,202,116
+common,bundle,309,309,304,297,128
+common,independent,309,309,304,297,128
