@@ -145,7 +145,7 @@ def exchange_groups(root, m, grids):
     identity = {}
     for i in range(1, 501):
         name = f"case_{i:03d}.json"
-        b, row = [store.old.checked(root / k, v[name], i) for k, v in files.items()]
+        b, row = [store.old.checked(root / k, v, i) for k, v in files.items()]
         if row["input"][pred.pred.STUDY] != files[pred.pred.STUDY][name]:
             raise ValueError("Stale plan")
         plan = b["plans"]["joint"]
