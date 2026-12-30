@@ -1,0 +1,16 @@
+control,metric,n,orig_net,diff_ppm,lo_ppm,hi_ppm
+geometry_equal,complete,500,-15,-25084,-47838,-3001
+geometry_procedure,complete,500,-15,-25084,-47838,-3001
+geometry_raw,complete,500,-15,-25084,-47838,-3001
+program_equal,complete,500,0,0,0,0
+program_procedure,complete,500,0,0,0,0
+geometry_equal,t2,500,6,15576,-13002,44577
+geometry_procedure,t2,500,-1,1576,-22000,25242
+geometry_raw,t2,500,28,58576,33576,84485
+program_equal,t2,500,12,25000,4000,47000
+program_procedure,t2,500,4,8337,-2663,20337
+geometry_equal,strict,500,10,28000,4000,51999
+geometry_procedure,strict,500,-3,83,-18920,18250
+geometry_raw,strict,500,14,31166,9999,53166
+program_equal,strict,500,17,35000,18000,53000
+program_procedure,strict,500,2,5000,-3000,14000
