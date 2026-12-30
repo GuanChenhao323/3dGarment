@@ -2231,3 +2231,5 @@ For S216–217 follow the [continuous ratio and projection protocol](../docs/phy
 For S218–220 use the [outline training, panel exchange and sensitivity replay](../docs/panel-swap-loss-results.md#reproduction). The 1 mm assignment is a diagnostic on unchanged drawings. Keep the registered 2 mm results in the comparison table.
 
 For S221 use the [degree loss fits and archived evaluation](../docs/degree-count-results.md#reproduction). Verify the training orders against Height and keep the pilot separate from the full fits.
+
+For S222 use the [seven-plan comparison](../docs/degree-selection-results.md#reproduction). The selector uses no grade archive. The separate evaluation verifies the links between each plan and its earlier grade.

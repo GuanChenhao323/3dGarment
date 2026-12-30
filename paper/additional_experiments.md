@@ -1345,3 +1345,7 @@ We [recomputed the panel assignments](../docs/panel-swap-loss-results.md#full-co
 ## S221. Learning panel degree counts
 
 We [added three losses](../docs/degree-count-results.md) to the same image planner. Each used probabilities of the existing mask options. Supervising the degree thresholds of individual panels recovered 340 of 500 graphs, compared with 340 for supervising expected counts, 337 for supervising count distributions and 331 without auxiliary supervision. On 42 unfamiliar graphs the counts were 7, 5, 6 and 8 respectively. The distribution loss gained two and lost three against individual supervision. None met the registered criterion to advance to drawing. The independent-panel approximation may be poor when the decoder must cover every sewn edge exactly once.
+
+## S222. Separating missing proposals from selection errors
+
+We [froze seven first plans per image](../docs/degree-selection-results.md) and selected one intact plan with the seven models' mean structural log likelihood. Adding a score for panel degree counts changed three choices on 42 unfamiliar graphs without changing which six graphs were recovered. The seven plans contained a correct graph for 14 images. On 26 images all seven missed the stitch total. Two more had the correct count available but lacked the correct graph. No candidate recovered all named instructions on any of the 42. These observations bound selection within this proposal set only.
