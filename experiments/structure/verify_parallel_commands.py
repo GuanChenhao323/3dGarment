@@ -84,6 +84,35 @@ def run(root, val, adr, refs):
                     raise ValueError("Different totals")
             if digest(root / m.STUDY / "all" / name) != digest(Path("reports") / name):
                 raise ValueError("Public file changed")
+    # Sparse differences can make a percentile interval look overconfident.
+    # Check the support before reporting the two-sided sign sensitivity.
+    differences = [
+        r
+        for r in rows
+        if r["scores"]["transfer"]["joint"] != r["scores"]["lookup"]["joint"]
+    ]
+    if any(
+        r["bin"] != "full" or not r["scores"]["transfer"]["joint"] for r in differences
+    ):
+        raise ValueError("Unexpected discordant pattern")
+    groups = len({r["group"] for r in differences})
+    if (len(differences), groups) != (5, 4):
+        raise ValueError("Different support")
+    for arm, expected in (
+        ("lookup", [3, 3, 3, 0, 0, 42]),
+        ("transfer", [5, 5, 5, 5, 5, 50]),
+        ("continued", [5, 5, 5, 4, 4, 46]),
+    ):
+        if [
+            sum(r["scores"][arm][k] for r in differences)
+            for k in (*grade.PASS, "correct")
+        ] != expected:
+            raise ValueError("Different source of gain")
+    print(
+        "Two-sided all-positive sign tails",
+        2 ** (1 - len(differences)),
+        2 ** (1 - groups),
+    )
     print("500 paired rows and", changed, "discordant rechecks", flush=True)
 
 
