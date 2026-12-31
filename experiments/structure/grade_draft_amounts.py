@@ -17,7 +17,7 @@ audit = previous.audit
 store = pred.store
 reader = pred.reader
 prior = previous.ceiling.prior
-STUDY = "grade_draft_amounts"
+STUDY = "grade_role_amounts"
 ARMS = ("median", *pred.ARMS)
 METRICS = ("signed", "exact", "geometric")
 ARCHIVES = {
@@ -267,7 +267,7 @@ def tables(rows):
     }
     gate["advance"] = int(all(gate.values()))
     return {
-        "draft_amounts_" + k + ".csv": v
+        "draft_role_amounts_" + k + ".csv": v
         for k, v in (
             ("scores", scores),
             ("bounds", bounds),
