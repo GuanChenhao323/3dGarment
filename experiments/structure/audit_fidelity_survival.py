@@ -113,15 +113,28 @@ def tables(rows):
     }
 
 
-def run(root, val, adr, refs, full, published):
+def run(root, val, adr, refs, paired, full, published):
     store.old.private(root)
     hashes, get, raw, cases, _, ref = load_sources(val, adr, refs)
     src = read(root / ARCHIVE / "protocol.json")
     score = digest(val / "grade/scores.csv")
+    # The 8B manifest seals its parent while changing model and training fields.
+    adapter = val.parent / "paired"
+    parent_cfg = read(paired / "paired.json")
+    adapter_cfg = read(adapter / "paired.json")
     if (
         read(val / "graded.json")["scores"] != score
         or src["refs"] != digest(refs)
-        or src["paired"] != digest(val.parent / "paired/paired.json")
+        or src["paired"] != digest(paired / "paired.json")
+        or src["paired"] != adapter_cfg["paired_source"]
+        or parent_cfg["val"] != adapter_cfg["val"]
+        or parent_cfg["splits"] != adapter_cfg["splits"]
+        or any(
+            digest(directory / (kind + ".val.jsonl"))
+            != parent_cfg["val"][kind]["sha256"]
+            for kind in ("geometry", "program")
+            for directory in (paired, adapter)
+        )
     ):
         raise ValueError("Inconsistent cohort")
     tag = {
@@ -132,6 +145,7 @@ def run(root, val, adr, refs, full, published):
         "drawing": hashes,
         "refs": src["refs"],
         "paired": src["paired"],
+        "adapter": digest(adapter / "paired.json"),
         "public": [digest(k) for k in (LOOKUP, SOURCE)],
         "modules": [digest(Path(k.__file__)) for k in (core, store)],
         "helpers": signature(
@@ -175,7 +189,7 @@ def run(root, val, adr, refs, full, published):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    for k in ("root", "val", "adr", "refs"):
+    for k in ("root", "val", "adr", "refs", "paired"):
         cli.add_argument(k, type=Path)
     for k in ("full", "published"):
         cli.add_argument("--" + k, action="store_true")
