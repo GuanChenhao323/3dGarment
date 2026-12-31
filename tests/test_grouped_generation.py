@@ -60,11 +60,12 @@ def test_article_rendering_source():
     assert r"\cite{r2610.20651}" in tex and "Alejandro Rodriguez" in tex
     assert r"\cite{r2608.30550}" in tex and "Yinwen Lu" in tex
     assert r"\cite{r2612.24894}" in tex and "Hikaru Suzuki" in tex
-    assert tex.count(r"\includegraphics") == 9 and tex.count(r"\begin{tabular*}") == 2
+    assert tex.count(r"\includegraphics") == 10 and tex.count(r"\begin{tabular*}") == 2
     assert tex.count("{sewn_order_transfer.pdf}") == 1
     for name in (
         "one_stitch",
         "free_competition",
+        "fidelity_survival",
         "height_routing",
         "gather_attrition",
         "panel_swap",

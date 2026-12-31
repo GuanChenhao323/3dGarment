@@ -25,6 +25,7 @@ PATTERN = re.compile(r"(\$[^\n$]+\$|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)
 FIGURES = (
     "one_stitch",
     "free_competition",
+    "fidelity_survival",
     "height_routing",
     "gather_attrition",
     "panel_swap",
