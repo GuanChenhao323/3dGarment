@@ -1,0 +1,13 @@
+# S445. Do unsewn edges compete with stitches during assignment?
+
+[S444](paired8-signed-residual.md) found seven of the twelve structural matches could satisfy the actual projected seam lengths under a favorable signed correspondence. Six could do so without changing the original panel assignment. This is an evaluation diagnostic on the two 8B drawings, with the original generated geometry, instructions and actual solver results. No grade or reserved evaluation will be changed.
+
+## Fixed geometry
+
+Keep each original and final panel assignment, based on centroid-aligned panel Chamfer. At the edge matching step only, compare the ordinary full edge inventory with three alternative inventories that split each unsewn edge into two equal parameter intervals on the generated drawing, on the reference, or on both. Keep all original sewn curves and all panel samples fixed. Sample each half at 16 points as in the ordinary cost. Also perform the assignment using only sewn edges. Do not use any instruction, correspondence label, target ratio or passing status to choose an assignment. A separate diagnostic restricts to oriented maps of the sewing graph under that same panel assignment, minimizing the sum of sewn edge costs. Resolve ties deterministically. It uses reference connections.
+
+For Geometry Procedure and Program Emitted test the 189 and 182 signed-compatible designs from S444. The other inputs stay in the 500 attempted designs as failures of this diagnostic. Confirm the original complete signed matches, including endpoint identities for all complete input maps, and all verified designs on rematch. Require the same signed map before and after projection for stability. On stable cases check the actual solved lengths against the initial reference operations, the cut flag, self-compliance and complete command agreement on that same map. This omits additional T2 checks and does not reproduce official verification. Check the favorable S444 bounds.
+
+## Decision
+
+Primary comparison is sewn-only versus original. On the twelve cases count new complete matches, stable matches, compliant lengths and full sets of commands. Also report gains and losses across all 500 and changes caused by subdivision on each side. If sewn-only recovers at least four of the seven length-compatible cases with stable compliant lengths and preserves all initially stable compliant designs, document unsewn-edge competition as a concrete source of evaluator sensitivity. Otherwise separate assignment changes from persistent geometric failures. Do not adjust the frozen primary contrast or use a favorable assignment to retune. First eight, replay, inclusive archive and replay.
