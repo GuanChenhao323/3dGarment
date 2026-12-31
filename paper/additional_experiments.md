@@ -1846,3 +1846,13 @@ A fixed allowance of 15 entries per ordered label [covered 204 exact programs](.
 When we [froze the actual generated addresses, types and directions](../docs/receiver-joint-choice-results.md), a reference could select values giving 121 exact programs. Without reference access, joint selection among training neighbors yielded 82, compared with 78 using medians and 83 with separate votes. On the primary signed test the joint and separate votes each recovered 122 programs, versus 119 for medians and 120 when we shifted the image used for ranking. No numerical choice at the original labels could recover a full program on any of the 42 unfamiliar graphs. These discrete results motivate testing the choice of instruction labels before further changes to the numerical selector.
 
 ![Exact command recovery at different levels of reference access](receiver_capacity.svg)
+
+## S300. Relabeling the seams of a generated drawing
+
+We [trained three readers](../docs/draft-role-graph-results.md) on raw coordinates from the frozen generator. Training used the original training structures. On development images, the generator supplied the structure, pairing and coordinates. Given only these drawings, the graph reader recovered the type and donor at every stitch on 194 of 500 images. The same architecture with labels inferred from training lengths recovered 105. Height, which also had access to image features and a learned inventory of ordered bundles, recovered 201.
+
+Adding the graph reader's mean log probability to each Height bundle score increased complete directed assignments to 217, with 21 gains and five losses. Removing cyclic neighbor messages also yielded 217. Replacing the labels with measured proxies yielded 214. The results support a benefit from reading the drawing when scoring bundles. They leave the value of neighboring edges in this setting unresolved.
+
+In the [projection comparison](../docs/draft-role-projection-results.md) the number of drawings satisfying their own commands rose from 143 to 151 with graph fusion. The same 78 passed all three checks for geometric verification, agreement with independent commands and compliance with their own requests. Among the 21 new directed successes, a reference could select acceptable amounts for 19 under the signed correspondence. The generated medians did so for one. None of the 21 passed geometric verification. The panels below report two different correspondence tests. Counts in the lower panel need not be subsets of the corresponding counts above.
+
+![How many images pass each test under the two correspondences](draft_projection.svg)
