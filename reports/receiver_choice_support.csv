@@ -1,0 +1,4 @@
+group,n,variable,multiple,fallback,shared,multi_shared,full32,gain,tie,shifted,signed,signed_donor,exact,exact_donor
+all,500,364,354,109,255,245,128,108,147,148,189,201,121,129
+unseen,111,101,99,56,45,43,17,15,30,27,10,10,3,3
+novel,42,41,40,29,12,11,3,5,7,5,0,0,0,0

@@ -1,0 +1,13 @@
+group,control,metric,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm
+all,median,signed,6,3,325,6000,-5952,17442
+all,median,exact,4,0,325,8000,1984,15445
+all,median,named,4,0,325,8000,1984,15445
+all,global,signed,5,2,325,6000,-4149,16393
+all,global,exact,3,0,325,6000,0,12904
+all,global,named,3,0,325,6000,0,12904
+all,separate,signed,2,2,325,0,-8081,8013
+all,separate,exact,0,1,325,-2000,-6550,0
+all,separate,named,0,0,325,0,0,0
+all,shift,signed,6,4,325,4000,-8421,16428
+all,shift,exact,3,2,325,2000,-6608,10225
+all,shift,named,3,1,325,4000,-4024,11583
