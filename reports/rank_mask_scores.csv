@@ -1,0 +1,13 @@
+group,arm,n,changed,commands,valid,incidence,oriented,collapsed,exact,complete,named
+all,height,500,0,0,500,331,323,320,195,155,77
+all,mask,500,80,41,500,331,323,316,189,151,77
+all,balanced,500,29,10,500,331,323,320,197,158,78
+all,peak,500,31,11,500,331,323,320,197,158,78
+unseen,height,111,0,0,111,38,32,31,9,8,4
+unseen,mask,111,34,18,111,38,32,31,6,6,2
+unseen,balanced,111,10,4,111,38,32,31,9,8,4
+unseen,peak,111,10,4,111,38,32,31,9,8,4
+novel,height,42,0,0,42,8,6,6,4,1,0
+novel,mask,42,11,8,42,8,6,6,4,1,0
+novel,balanced,42,4,2,42,8,6,6,4,1,0
+novel,peak,42,4,2,42,8,6,6,4,1,0
