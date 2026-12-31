@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="568" viewBox="0 0 1060 568" role="img" aria-labelledby="title desc">
+<title id="title">Exact contours and complete numerical programs</title>
+<desc id="desc">The first plot compares image predictions. The second asks how often the best legal training choices can supply every instruction with reference access.</desc>
+<rect width="1060" height="568" fill="#fcfcfa"/>
+<text x="36" y="43" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#143548">What can the model recover from one image?</text>
+<text x="36" y="75" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#006d60">A    Exact discrete boundaries on 500 designs</text>
+<text x="36" y="117" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#143548">Original Height</text>
+<rect x="324" y="100" width="625" height="19" fill="#e4ebed"/><rect x="324" y="100" width="243.75" height="19" fill="#006d60"/>
+<text x="969" y="117" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#006d60">195</text>
+<text x="36" y="156" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#143548">Balanced link scores</text>
+<rect x="324" y="139" width="625" height="19" fill="#e4ebed"/><rect x="324" y="139" width="246.25" height="19" fill="#006d60"/>
+<text x="969" y="156" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#006d60">197</text>
+<text x="36" y="195" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#415d6c">Two more boundaries were correct. Both occurred on familiar contours.</text>
+<path d="M36 222H1024" stroke="#b8c7cc"/>
+<text x="36" y="263" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#143548">What if a reference selects the best legal combination?</text>
+<text x="36" y="297" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#a2451b">B    Exact boundary and all commands on the same 500 designs</text>
+<text x="36" y="339" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#143548">One median per label</text>
+<rect x="324" y="322" width="625" height="19" fill="#e4ebed"/><rect x="324" y="322" width="161.25" height="19" fill="#a2451b"/>
+<text x="969" y="339" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#a2451b">129</text>
+<text x="36" y="379" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#143548">Up to 15 vectors per label</text>
+<rect x="324" y="362" width="625" height="19" fill="#e4ebed"/><rect x="324" y="362" width="226.25" height="19" fill="#a2451b"/>
+<text x="969" y="379" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#a2451b">181</text>
+<text x="36" y="419" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#143548">Median and all observations</text>
+<rect x="324" y="402" width="625" height="19" fill="#e4ebed"/><rect x="324" y="402" width="336.25" height="19" fill="#a2451b"/>
+<text x="969" y="419" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#a2451b">269</text>
+<text x="36" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#143548">Correct donor, amount ignored</text>
+<rect x="324" y="451" width="625" height="19" fill="#e4ebed"/><rect x="324" y="451" width="383.75" height="19" fill="#415d6c"/>
+<text x="969" y="468" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#415d6c">307</text>
+<text x="36" y="515" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#415d6c">Each label describes an ordered group of seams on a panel pair. All numerical tests use a 3 mm tolerance.</text>
+<text x="36" y="541" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#415d6c">The last row bounds recovery when only the numerical values are allowed to change.</text>
+</svg>
