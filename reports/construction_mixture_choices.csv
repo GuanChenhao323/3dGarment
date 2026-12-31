@@ -1,0 +1,7 @@
+group,arm,n,paired,choose_plus,different_slots,different_stitches,different_actions,different_operations,retained_rewire,panel_count,stitch_count,simultaneous,both_either,both_missed,incidence_either,incidence_missed,oriented_either,oriented_missed,exact_either,exact_missed,full_either,full_missed
+all,shared,500,500,192,118,346,347,316,110,78,133,53,370,26,358,22,348,21,223,23,131,11
+all,structure,500,500,194,123,336,337,281,108,86,130,60,378,30,368,29,355,24,230,29,118,9
+unseen,shared,111,111,49,44,85,86,88,40,26,49,17,44,7,40,6,36,6,10,3,5,2
+unseen,structure,111,111,47,48,79,80,74,38,36,48,24,50,7,48,9,42,5,13,4,4,1
+novel,shared,42,42,19,18,33,33,38,23,14,27,10,8,2,7,2,7,2,5,2,0,0
+novel,structure,42,42,21,20,30,30,31,20,17,24,12,9,4,8,4,6,2,4,1,0,0
