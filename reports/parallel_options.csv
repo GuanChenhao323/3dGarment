@@ -1,0 +1,7 @@
+method,n,complete,full,misses,both,correct
+lookup,500,141,70,357,65,6673
+transfer,500,141,71,353,69,6655
+continued,500,141,72,338,72,6630
+choice,500,141,75,321,69,6813
+aligned,500,141,77,310,71,6835
+all,500,141,78,289,72,6905
