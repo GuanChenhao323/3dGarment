@@ -1,0 +1,5 @@
+arm,group,n,wrong,excluded,unresolved,solved
+geometry_procedure,complete,141,71,2,3,65
+geometry_procedure,missing,48,36,0,0,12
+program_emitted,complete,126,59,3,0,64
+program_emitted,missing,56,37,5,0,14
