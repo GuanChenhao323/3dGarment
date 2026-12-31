@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="572" viewBox="0 0 1060 572" role="img" aria-labelledby="title desc">
+<title id="title">From matching seam types and directions to passing the independent drawing test</title>
+<desc id="desc">Each row uses the same five hundred images. The middle column of the upper panel uses reference access. The lower panel scores actual projections under geometric correspondence.</desc>
+<rect width="1060" height="572" fill="#fcfcfa"/>
+<text x="32" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#12374b">How many generated designs pass each test?</text>
+<text x="32" y="70" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#405f70">500 development images, identical raw drawings and stitch lists. All bars span 0 to 250 designs.</text>
+<text x="32" y="113" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12374b">A    Common signed sewing order</text>
+<text x="32" y="338" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12374b">B    Independent geometric correspondence after projection</text>
+<text x="244" y="145" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#006c64">Type and donor</text>
+<text x="509" y="145" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#a7431a">Amounts feasible (1)</text>
+<text x="774" y="145" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#006c64">Amounts predicted</text>
+<text x="244" y="370" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#006c64">Verified drawing</text>
+<text x="509" y="370" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#006c64">All commands correct</text>
+<text x="774" y="370" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#006c64">Joint success (2)</text>
+<text x="32" y="179" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#12374b">Height</text>
+<text x="32" y="404" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#12374b">Height</text>
+<path d="M244 173h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 173h150.3" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="179" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">201</text>
+<path d="M509 173h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 173h141.4" stroke="#a7431a" stroke-width="14"/>
+<text x="707" y="179" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#a7431a">189</text>
+<path d="M774 173h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 173h89.0" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="179" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">119</text>
+<path d="M244 398h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 398h62.1" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="404" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">83</text>
+<path d="M509 398h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 398h71.8" stroke="#006c64" stroke-width="14"/>
+<text x="707" y="404" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">96</text>
+<path d="M774 398h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 398h58.3" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="404" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">78</text>
+<text x="32" y="211" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12374b">+ Graph</text>
+<text x="32" y="436" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12374b">+ Graph</text>
+<path d="M244 205h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 205h162.3" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="211" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">217</text>
+<path d="M509 205h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 205h152.6" stroke="#a7431a" stroke-width="14"/>
+<text x="707" y="211" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#a7431a">204</text>
+<path d="M774 205h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 205h89.8" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="211" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">120</text>
+<path d="M244 430h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 430h62.1" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="436" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">83</text>
+<path d="M509 430h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 430h72.6" stroke="#006c64" stroke-width="14"/>
+<text x="707" y="436" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">97</text>
+<path d="M774 430h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 430h58.3" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="436" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">78</text>
+<text x="32" y="243" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#12374b">+ Pair</text>
+<text x="32" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#12374b">+ Pair</text>
+<path d="M244 237h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 237h162.3" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="243" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">217</text>
+<path d="M509 237h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 237h152.6" stroke="#a7431a" stroke-width="14"/>
+<text x="707" y="243" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#a7431a">204</text>
+<path d="M774 237h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 237h89.8" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="243" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">120</text>
+<path d="M244 462h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 462h62.1" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">83</text>
+<path d="M509 462h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 462h72.6" stroke="#006c64" stroke-width="14"/>
+<text x="707" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">97</text>
+<path d="M774 462h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 462h58.3" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">78</text>
+<text x="32" y="275" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#12374b">+ Proxy</text>
+<text x="32" y="500" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#12374b">+ Proxy</text>
+<path d="M244 269h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 269h160.1" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="275" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">214</text>
+<path d="M509 269h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 269h151.1" stroke="#a7431a" stroke-width="14"/>
+<text x="707" y="275" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#a7431a">202</text>
+<path d="M774 269h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 269h88.3" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="275" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">118</text>
+<path d="M244 494h187" stroke="#e2e9eb" stroke-width="14"/><path d="M244 494h62.1" stroke="#006c64" stroke-width="14"/>
+<text x="442" y="500" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">83</text>
+<path d="M509 494h187" stroke="#e2e9eb" stroke-width="14"/><path d="M509 494h71.8" stroke="#006c64" stroke-width="14"/>
+<text x="707" y="500" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">96</text>
+<path d="M774 494h187" stroke="#e2e9eb" stroke-width="14"/><path d="M774 494h58.3" stroke="#006c64" stroke-width="14"/>
+<text x="972" y="500" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#006c64">78</text>
+<path d="M32 301H1028" stroke="#c3cfd3"/>
+<text x="32" y="533" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#405f70">1   A reference selects amounts from the training menu while keeping all predicted labels fixed.</text>
+<text x="32" y="556" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#405f70">2   A drawing must pass verification, all command checks and its own declared requirements.</text>
+</svg>
