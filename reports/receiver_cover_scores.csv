@@ -1,0 +1,6 @@
+group,n,far,fixed,matched,median,minimax,minimum,observed,receiver
+all,500,181,202,265,129,262,246,269,204
+unseen,111,9,12,19,5,19,18,20,11
+novel,42,0,0,2,0,2,0,2,0
+new,124,65,76,97,45,97,91,100,77
+short,6,1,1,2,1,2,2,2,1

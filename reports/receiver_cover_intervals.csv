@@ -1,0 +1,6 @@
+group,control,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm
+all,receiver,61,3,325,116000,83857,148572
+all,far,82,1,325,162000,123105,202248
+all,minimum,18,2,325,32000,14373,50527
+all,matched,1,4,325,-6000,-14019,0
+all,observed,0,7,325,-14000,-25370,-4348
