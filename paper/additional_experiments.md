@@ -1748,3 +1748,17 @@ The adoption criterion overlooked a [previous upper bound](../docs/fixed-program
 We [withheld all predicted gathers](../docs/neighbor-gather-readout-results.md) from a temporary projection and used the resulting edge lengths to estimate their multipliers. The application of equalities and ease constraints changed one or both measured lengths on 365 of 2,288 emitted gathers. The training lookup selected different numbers on 36. Of those, 19 had no independent match, 16 had a different reference type and one had a reversed donor. None could be made correct by changing its number alone.
 
 Nineteen of the 500 original Program outputs had complete correspondence, correct roles, and numerical failures confined to gathers under the Contour estimator. Neither the new reader nor the reverse-direction control changed a multiplier on any of them. All three recovered 72 complete programs. We stopped before the final execution comparison. These results concern where the numerical predictions changed. They cannot determine whether the intended ratios are recoverable from the images.
+
+## S285. Does supervising both ends of a stitch improve the predicted operation?
+
+For each possible endpoint we summed the probabilities of local alternatives that would use it, including alternatives that chose different partners. We trained three [image planners](../docs/endpoint-supervision-results.md) to predict occupancy, operation type or the directed role at each endpoint. All kept the same image features, original typed objective, parameter count and decoder. Each model proposed its own panels, sewing order and commands.
+
+With fixed edge addresses, Directed recovered every type and physical donor on 127 of 500 images. Kind also recovered 127. Nine gains canceled nine losses. Only two Kind predictions with correct partners and types failed on direction alone. Directed recovered neither. Occupancy reached 132. Requiring numerical agreement left 82 passes for Directed, 84 for Kind and 82 for Occupancy. None reached the registered structural thresholds on the 42 unfamiliar panel graphs. These are discrete predictions from a model that uses a learned slot vocabulary.
+
+## S286. Can the direction result be explained by panel names?
+
+We compared the [same plans under a single alignment for each design](../docs/endpoint-supervision-results.md#s409-allowing-panel-renaming). We allowed panel renaming and cyclic rotation and checked the orientation of every stitch. Retaining free edge positions gave 139 complete role programs for Directed and 146 for Kind. Comparing only cyclic sewing order gave 211 and 216. Of the 317 designs where both predicted orders were compatible, Directed gained four role passes and lost nine. Gains and losses canceled on the designs where just one predicted order was compatible.
+
+![Paired differences in whole program recovery under the three correspondence rules](endpoint_supervision.svg)
+
+The same Directed plans recovered 117 complete numerical programs under the sewn-only comparison, versus 111 with modal training commands. Kind also recovered 117. The benefit over lookup does not isolate the additional supervision. No model recovered a complete numerical program on any of the 42 unfamiliar graphs under either anonymous check. We did not advance these fits to the coordinate or projection stages.
