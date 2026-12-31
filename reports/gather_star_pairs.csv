@@ -1,0 +1,10 @@
+control,metric,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm
+median,signed,0,0,325,0,0,0
+median,exact,0,0,325,0,0,0
+median,geometric,0,0,325,0,0,0
+equal,signed,0,0,325,0,0,0
+equal,exact,0,0,325,0,0,0
+equal,geometric,0,0,325,0,0,0
+shift,signed,0,0,325,0,0,0
+shift,exact,0,0,325,0,0,0
+shift,geometric,0,0,325,0,0,0
