@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" role="img" aria-labelledby="title desc">
+<title id="title">Coverage of sewing degree histograms on unfamiliar panel graphs</title>
+<desc id="desc">Of 42 targets the two height bands can express 34 histograms. Eleven are among the first four proposals and four rank first. Independent panel slots cover all 42 but only five make the top four.</desc>
+<rect width="1100" height="480" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="34" font-size="26" fill="#153446" font-weight="700" text-anchor="start">Which endpoint counts can the image model recover?</text>
+<text x="20" y="63" font-size="17" fill="#476371" font-weight="400" text-anchor="start">42 unfamiliar panel multigraphs. Each target counts the sewn endpoints per panel, ignoring panel names.</text>
+<rect x="20" y="86" width="16" height="16" fill="#cbdce5"/>
+<text x="45" y="100" font-size="16" fill="#153446" font-weight="700" text-anchor="start">Possible</text>
+<rect x="169" y="86" width="16" height="16" fill="#006b63"/>
+<text x="194" y="100" font-size="16" fill="#153446" font-weight="700" text-anchor="start">In top four</text>
+<rect x="343" y="86" width="16" height="16" fill="#a34418"/>
+<text x="368" y="100" font-size="16" fill="#153446" font-weight="700" text-anchor="start">Ranked first</text>
+<text x="825" y="102" font-size="16" fill="#476371" font-weight="700" text-anchor="middle">Possible</text>
+<text x="931" y="102" font-size="16" fill="#476371" font-weight="700" text-anchor="middle">Top four</text>
+<text x="1046" y="102" font-size="16" fill="#476371" font-weight="700" text-anchor="middle">First</text>
+<rect x="20" y="117" width="1060" height="1" fill="#d4e1e6"/>
+<text x="20" y="156" font-size="17" fill="#153446" font-weight="400" text-anchor="start">Training profiles</text>
+<rect x="218" y="140" width="78" height="20" fill="#cbdce5"/>
+<rect x="218" y="140" width="13" height="20" fill="#006b63"/>
+<text x="825" y="156" font-size="18" fill="#153446" font-weight="700" text-anchor="middle">6</text>
+<text x="931" y="156" font-size="18" fill="#006b63" font-weight="700" text-anchor="middle">1</text>
+<text x="1046" y="156" font-size="18" fill="#a34418" font-weight="700" text-anchor="middle">0</text>
+<text x="20" y="202" font-size="17" fill="#153446" font-weight="400" text-anchor="start">Two random groups</text>
+<rect x="218" y="186" width="273" height="20" fill="#cbdce5"/>
+<rect x="218" y="186" width="26" height="20" fill="#006b63"/>
+<text x="825" y="202" font-size="18" fill="#153446" font-weight="700" text-anchor="middle">21</text>
+<text x="931" y="202" font-size="18" fill="#006b63" font-weight="700" text-anchor="middle">2</text>
+<text x="1046" y="202" font-size="18" fill="#a34418" font-weight="700" text-anchor="middle">0</text>
+<text x="20" y="248" font-size="17" fill="#153446" font-weight="700" text-anchor="start">Two height bands</text>
+<rect x="218" y="232" width="442" height="20" fill="#cbdce5"/>
+<rect x="218" y="232" width="143" height="20" fill="#006b63"/>
+<rect x="218" y="232" width="52" height="20" fill="#a34418"/>
+<text x="825" y="248" font-size="18" fill="#153446" font-weight="700" text-anchor="middle">34</text>
+<text x="931" y="248" font-size="18" fill="#006b63" font-weight="700" text-anchor="middle">11</text>
+<text x="1046" y="248" font-size="18" fill="#a34418" font-weight="700" text-anchor="middle">4</text>
+<text x="20" y="294" font-size="17" fill="#153446" font-weight="400" text-anchor="start">Four random groups</text>
+<rect x="218" y="278" width="429" height="20" fill="#cbdce5"/>
+<rect x="218" y="278" width="13" height="20" fill="#006b63"/>
+<text x="825" y="294" font-size="18" fill="#153446" font-weight="700" text-anchor="middle">33</text>
+<text x="931" y="294" font-size="18" fill="#006b63" font-weight="700" text-anchor="middle">1</text>
+<text x="1046" y="294" font-size="18" fill="#a34418" font-weight="700" text-anchor="middle">0</text>
+<text x="20" y="340" font-size="17" fill="#153446" font-weight="400" text-anchor="start">Four height bands</text>
+<rect x="218" y="324" width="455" height="20" fill="#cbdce5"/>
+<rect x="218" y="324" width="143" height="20" fill="#006b63"/>
+<rect x="218" y="324" width="65" height="20" fill="#a34418"/>
+<text x="825" y="340" font-size="18" fill="#153446" font-weight="700" text-anchor="middle">35</text>
+<text x="931" y="340" font-size="18" fill="#006b63" font-weight="700" text-anchor="middle">11</text>
+<text x="1046" y="340" font-size="18" fill="#a34418" font-weight="700" text-anchor="middle">5</text>
+<text x="20" y="386" font-size="17" fill="#153446" font-weight="400" text-anchor="start">Independent slots</text>
+<rect x="218" y="370" width="546" height="20" fill="#cbdce5"/>
+<rect x="218" y="370" width="65" height="20" fill="#006b63"/>
+<rect x="218" y="370" width="52" height="20" fill="#a34418"/>
+<text x="825" y="386" font-size="18" fill="#153446" font-weight="700" text-anchor="middle">42</text>
+<text x="931" y="386" font-size="18" fill="#006b63" font-weight="700" text-anchor="middle">5</text>
+<text x="1046" y="386" font-size="18" fill="#a34418" font-weight="700" text-anchor="middle">4</text>
+<rect x="20" y="411" width="1060" height="1" fill="#d4e1e6"/>
+<text x="20" y="440" font-size="16" fill="#476371" font-weight="400" text-anchor="start">Possible counts a target if some allowed combination matches. The two ranked columns use only the image scores.</text>
+<text x="20" y="464" font-size="16" fill="#476371" font-weight="400" text-anchor="start">Each bar is cumulative. Correct endpoint counts alone do not determine which panels are sewn together.</text>
+</g>
+</svg>
