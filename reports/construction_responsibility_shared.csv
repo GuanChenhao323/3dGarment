@@ -1,0 +1,5 @@
+arm,epoch,labels,n,plus,ties,low,high,mass_milli,mask_milli,link_milli,command_milli,total_milli,one_sided,weak
+shared,0,structure,10000,0,0,10000,0,0,-34051,-59911,0,-93962,1,0
+shared,0,typed,10000,0,0,10000,0,0,-34051,-59911,0,-93962,1,0
+shared,18,structure,10000,5035,0,3433,3928,5203726,765,1004,0,1769,0,0
+shared,18,typed,10000,5050,0,3454,3946,5210631,765,1004,15,1784,0,0
