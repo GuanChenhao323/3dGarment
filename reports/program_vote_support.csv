@@ -1,0 +1,5 @@
+support,n,multiple,whole_over_sum,whole_vs_marginal,whole_vs_sum
+rejected,26,0,0,0,0
+unseen,258,0,0,0,0
+single,6,0,0,0,0
+many,210,133,22,78,22
