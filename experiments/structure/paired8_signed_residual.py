@@ -138,7 +138,8 @@ def assess(i, items, get, cases, texts, ref):
             z = possible(parts, targets, lengths, panels, edges)
             hist = old["scores"][k]
             own = int(all(base.residual(q, o) <= 3 for o in ops))
-            optimistic = z["together"] * own * (1 - hist["t1_fail"])
+            cut = grade["results"][k]["t1_fail"]
+            optimistic = z["together"] * own * (1 - cut)
             if not (
                 z["signed"]
                 and z["edges"] == hist["complete"]
@@ -152,7 +153,7 @@ def assess(i, items, get, cases, texts, ref):
                 **z,
                 "optimistic": optimistic,
                 "own": own,
-                "cut": hist["t1_fail"],
+                "cut": cut,
                 "verified": hist["verified"],
                 "joint": hist["joint"],
                 "complete": prior["complete"],
