@@ -1,0 +1,13 @@
+# S447. Can an initial drawing inform the program used to draw the final panels?
+
+The [geometry reader](draft-role-graph-results.md) changes the predicted instructions after seeing an unconstrained draft. [S438](draft-role-projection-results.md) projected that same draft. [S324](count-conditioned-drawings-results.md) supplied global operation counts to the coordinate model. Here we instead feed the draft's revised seam instructions back into the coordinate model before projection. This is a development test, using a second drawing pass. All inputs already have unconstrained drafts. We give no reference geometry, partner, program, choice or pass information to the generator.
+
+## Frozen comparisons
+
+Reuse all 500 original image predictions including failures, the Height layout and partner assignments, Free draft, S437 frozen fused Graph reader and the Coupled layer of S324. The reader adds the mean local log probability of the candidate roles to each predicted bundle score. Training medians set the numerical values. Its control Proxy uses the same architecture, training examples and budget with geometric pseudo-labels. Both get the original Height scores. The comparison tests the incremental effect of program supervision in the second reader. It cannot isolate the effect in the shared planner. No weight updates or score calibration.
+
+For each reader compare HH, HF, FH and FF. H is the original Height program. F is the corresponding fusion. First letter draws the coordinates, second letter requests the same 10 mm L1 projection. Freeze the same predicted curve controls and panel connectivity. Reuse identical HH, Mode and Equal outputs. Report the S324 global count control separately. Record actual shifts from Free and H before projection. Compare final Joint, Verified, T2, cutting, IoU and stitch F1. Track every new and lost pass with and without changes to the initial geometric map. Keep all 111 unfamiliar contours and 42 novel graphs. Use the existing grouped paired intervals. Reference access starts after sealing both prediction archives.
+
+## Decision
+
+The primary contrast is FF Graph against HF Graph. Require the S324 timing decision including a positive lower grouped 95% bound on Joint, no loss in validity, T2 or verification, no increase in cutting failures and at most 0.002 mean IoU and stitch F1 loss versus HF and HH. Also require FF Graph to beat FF Proxy and the S324 AA count control in Joint before advancing this policy. Otherwise report which gains concern the model's own requests, which reach the independently checked commands, and whether earlier construction introduces new cutting errors. No changes to the reserved test. Pilot eight, replay, then 500 and replay on one CPU thread.
