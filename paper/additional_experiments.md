@@ -1856,3 +1856,9 @@ Adding the graph reader's mean log probability to each Height bundle score incre
 In the [projection comparison](../docs/draft-role-projection-results.md) the number of drawings satisfying their own commands rose from 143 to 151 with graph fusion. The same 78 passed all three checks for geometric verification, agreement with independent commands and compliance with their own requests. Among the 21 new directed successes, a reference could select acceptable amounts for 19 under the signed correspondence. The generated medians did so for one. None of the 21 passed geometric verification. The panels below report two different correspondence tests. Counts in the lower panel need not be subsets of the corresponding counts above.
 
 ![How many images pass each test under the two correspondences](draft_projection.svg)
+
+## S301. Can another amount selector use the revised assignments?
+
+We [kept the revised labels and changed only numerical choices](../docs/draft-amounts-results.md). When a label changed, Local could update that bundle alone. Context could update any bundle in the same drawing. On the signed test a reference choosing from the training dictionary could achieve 124 complete programs under Local and 138 under Context. With the frozen graph reader both produced 120, the same count as the median. Under the geometric correspondence the three methods each recovered 97 complete instruction sets. We did not project new candidates after this screen.
+
+Among the 21 new directed successes in S300, only 10 had a complete initial geometric correspondence. Of these 10, three failed the numerical test only on relabeled bundles, two only on other bundles and four on both. The remaining design passed. All 28 numerical errors on seams in the unchanged bundles concerned gathers. This small diagnostic identifies a limitation of revising only the changed labels. It cannot establish whether the affected gathers share a common design parameter.
