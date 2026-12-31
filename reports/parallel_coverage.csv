@@ -1,0 +1,17 @@
+coverage,joint,n,count,overlap,transfer,placebo,different,shared_diff,fallback_diff,kind_diff,direction_diff,value_diff,changed,distinct,rule,verified,lookup
+rejected,both,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+rejected,gain,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+rejected,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+rejected,neither,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+missing,both,6,48,0,0,0,12,0,12,0,0,12,0,6,6,6,6
+missing,gain,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+missing,loss,2,16,0,0,0,6,0,6,2,0,4,0,2,0,2,0
+missing,neither,48,1278,0,0,0,296,0,296,153,26,117,0,44,0,0,0
+partial,both,5,146,97,0,0,2,0,2,0,0,2,0,1,5,5,5
+partial,gain,1,6,2,0,0,2,0,2,1,0,1,0,1,1,1,1
+partial,loss,1,8,2,2,0,3,2,1,2,0,1,1,1,0,1,0
+partial,neither,233,7628,4623,1067,4,2049,769,1280,962,91,996,161,223,0,1,0
+full,both,55,702,702,49,0,0,0,0,0,0,0,12,0,55,55,51
+full,gain,1,24,24,8,0,8,8,0,0,0,8,1,1,1,1,0
+full,loss,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+full,neither,122,2596,2596,635,0,275,275,0,51,4,220,98,46,3,6,0
