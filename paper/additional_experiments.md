@@ -1776,3 +1776,19 @@ With the independent answers available, a single retrieved garment could supply 
 ![Numerical passes gained and lost when choosing a single training garment](rank_selector.svg)
 
 [Common](../docs/rank-transfer-results.md) gained two numerical programs and eleven exact contours relative to selecting each panel independently. Against the original planner, it gained five numerical programs and lost two, while gaining three exact contours and losing 37. Keeping all stitch ranks and orientations fixed did not preserve free edge positions. No method in this comparison changed the four numerical passes on unfamiliar contours except the displaced-image control, which lost them all. These tests concern discrete predictions. We retained the original planner without drawing the changed proposals.
+
+## S289. Can increasing the weight of rare sewing patterns correct panel allocation?
+
+Of the 35 early failures on 42 previously unseen graphs in S288, [one](../docs/profile-balance-results.md) disappeared under panel permutation. Eighteen drawings had a different number of active panels, 15 others had a different stitch total, and one distributed the same total differently. Restoring isolated panels, Joint recovered the sorted degrees in 347 of 500 attempts. All 347 also matched the panel multigraph. This correspondence is empirical. The control below recovered 339 degree profiles and only 338 multigraphs.
+
+We fitted two additional planners on 10,000 images with the same initialization, inputs and 18 training orders as Joint. Within each pair of panel and stitch totals, Rare weighted the full objective by inverse square root of profile frequency, normalized to mean one. Permuted shuffled those weights within the same stratum. On the 42 new graphs, Rare recovered six profiles and Permuted eight. Rare gained two and lost four, all through changes to the totals (difference −4.76 percentage points, paired 95% contour bootstrap interval −16.67 to +7.14). Across 500 attempts, the numbers of complete numerical programs under signed correspondence were 115 for Rare, 120 for Permuted and 117 for Joint. None passed on a new graph. These measurements precede drawing coordinates. We retained Joint.
+
+## S290. Which panel count errors preserve the original assembly?
+
+We [compared](../docs/panel-edits-results.md) parsed drawings from the two image-conditioned 8B generators with their reference sewing graphs before projection. We retained all 500 attempts per arm, including 26 Geometry and 32 Program rejections. The first test attaches or deletes panels while preserving the signed sewing order among surviving panels. The second splits or merges connected groups while preserving self seams and all stitch multiplicities between groups. It leaves order and flip free. The reference may select the best edit in either family. We did not compose them.
+
+![Attachment and splitting opportunities for the two 8B generators](panel_edits.svg)
+
+On new graphs, neither family explained any of the 28 Geometry count errors. One of the 30 Program errors admitted deletion. Independent connected-set enumeration resolved every unfinished contraction search and verified all earlier witnesses. Even with the reference, these edits have little scope when the target sewing graph is unfamiliar.
+
+A passing T2 score can coexist with a count error. Of 80 raw Geometry passes, four had the wrong panel count and three of those admitted the signed edit. Of 108 executed Program passes, 12 had the wrong count and four admitted that edit. These intersections use the original scores. We did not apply edits or change the reserved 2,000-input comparison.

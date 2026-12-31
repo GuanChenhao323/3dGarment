@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="556" viewBox="0 0 1100 556" role="img" aria-labelledby="title desc">
+<title id="title">Can a change in panel count preserve existing seams?</title>
+<desc id="desc">A panel may be added to an assembly or split into two pieces. We test whether each operation could explain count errors in the two 8B generators.</desc>
+<rect width="1100" height="556" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="34" font-size="25" font-weight="700" text-anchor="start" fill="#17374B">Can changing the panel count preserve the existing seams?</text>
+<text x="20" y="65" font-size="17" font-weight="400" text-anchor="start" fill="#455F71">Each circle represents a panel. The colored link is the additional seam in each example.</text>
+<line x1="550" y1="84" x2="550" y2="221" stroke="#C2D0D6" stroke-width="1"/>
+<text x="20" y="104" font-size="20" font-weight="700" text-anchor="start" fill="#006F64">Attach a panel</text>
+<line x1="44" y1="164" x2="188" y2="164" stroke="#17374B" stroke-width="3"/>
+<circle cx="44" cy="164" r="18" fill="#17374B"/>
+<text x="44" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">A</text>
+<circle cx="116" cy="164" r="18" fill="#17374B"/>
+<text x="116" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">B</text>
+<circle cx="188" cy="164" r="18" fill="#17374B"/>
+<text x="188" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">C</text>
+<line x1="227" y1="164" x2="266" y2="164" stroke="#455F71" stroke-width="2"/>
+<line x1="256" y1="157" x2="266" y2="164" stroke="#455F71" stroke-width="2"/>
+<line x1="256" y1="171" x2="266" y2="164" stroke="#455F71" stroke-width="2"/>
+<line x1="311" y1="164" x2="487" y2="164" stroke="#17374B" stroke-width="3"/>
+<line x1="399" y1="164" x2="399" y2="209" stroke="#006F64" stroke-width="4"/>
+<circle cx="399" cy="209" r="18" fill="#006F64"/>
+<text x="399" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="white">D</text>
+<circle cx="399" cy="164" r="18" fill="#17374B"/>
+<text x="399" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">B</text>
+<circle cx="311" cy="164" r="18" fill="#17374B"/>
+<text x="311" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">A</text>
+<circle cx="487" cy="164" r="18" fill="#17374B"/>
+<text x="487" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">C</text>
+<text x="572" y="104" font-size="20" font-weight="700" text-anchor="start" fill="#AC471B">Split a panel</text>
+<line x1="596" y1="164" x2="740" y2="164" stroke="#17374B" stroke-width="3"/>
+<circle cx="596" cy="164" r="18" fill="#17374B"/>
+<text x="596" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">A</text>
+<circle cx="668" cy="164" r="18" fill="#17374B"/>
+<text x="668" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">B</text>
+<circle cx="740" cy="164" r="18" fill="#17374B"/>
+<text x="740" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">C</text>
+<line x1="779" y1="164" x2="818" y2="164" stroke="#455F71" stroke-width="2"/>
+<line x1="808" y1="157" x2="818" y2="164" stroke="#455F71" stroke-width="2"/>
+<line x1="808" y1="171" x2="818" y2="164" stroke="#455F71" stroke-width="2"/>
+<line x1="863" y1="164" x2="1039" y2="164" stroke="#17374B" stroke-width="3"/>
+<line x1="922" y1="164" x2="980" y2="164" stroke="#AC471B" stroke-width="4"/>
+<circle cx="922" cy="164" r="18" fill="#AC471B"/>
+<text x="922" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">B1</text>
+<circle cx="980" cy="164" r="18" fill="#AC471B"/>
+<text x="980" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">B2</text>
+<circle cx="863" cy="164" r="18" fill="#17374B"/>
+<text x="863" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">A</text>
+<circle cx="1039" cy="164" r="18" fill="#17374B"/>
+<text x="1039" y="170" font-size="17" font-weight="700" text-anchor="middle" fill="white">C</text>
+<line x1="20" y1="245" x2="1080" y2="245" stroke="#C2D0D6" stroke-width="1"/>
+<text x="20" y="278" font-size="21" font-weight="700" text-anchor="start" fill="#17374B">Drawings compatible with each edit, allowing either direction</text>
+<text x="20" y="317" font-size="17" font-weight="700" text-anchor="start" fill="#455F71">Development set</text>
+<text x="265" y="317" font-size="17" font-weight="700" text-anchor="start" fill="#455F71">Generator</text>
+<text x="491" y="317" font-size="17" font-weight="700" text-anchor="middle" fill="#455F71">Wrong count</text>
+<text x="642" y="317" font-size="17" font-weight="700" text-anchor="middle" fill="#455F71">Attach</text>
+<text x="759" y="317" font-size="17" font-weight="700" text-anchor="middle" fill="#455F71">Split</text>
+<text x="874" y="317" font-size="17" font-weight="700" text-anchor="middle" fill="#455F71">Both</text>
+<text x="1000" y="317" font-size="17" font-weight="700" text-anchor="middle" fill="#455F71">Either</text>
+<text x="20" y="368" font-size="18" font-weight="700" text-anchor="start" fill="#17374B">All 500 images</text>
+<text x="265" y="351" font-size="18" font-weight="400" text-anchor="start" fill="#17374B">Geometry</text>
+<text x="491" y="351" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">153</text>
+<text x="642" y="351" font-size="19" font-weight="400" text-anchor="middle" fill="#006F64">18</text>
+<text x="759" y="351" font-size="19" font-weight="400" text-anchor="middle" fill="#AC471B">1</text>
+<text x="874" y="351" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">0</text>
+<text x="1000" y="351" font-size="19" font-weight="700" text-anchor="middle" fill="#17374B">19</text>
+<text x="265" y="385" font-size="18" font-weight="400" text-anchor="start" fill="#17374B">Program</text>
+<text x="491" y="385" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">172</text>
+<text x="642" y="385" font-size="19" font-weight="400" text-anchor="middle" fill="#006F64">24</text>
+<text x="759" y="385" font-size="19" font-weight="400" text-anchor="middle" fill="#AC471B">5</text>
+<text x="874" y="385" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">1</text>
+<text x="1000" y="385" font-size="19" font-weight="700" text-anchor="middle" fill="#17374B">28</text>
+<line x1="20" y1="410" x2="1080" y2="410" stroke="#C2D0D6" stroke-width="1"/>
+<text x="20" y="452" font-size="18" font-weight="700" text-anchor="start" fill="#17374B">42 new graphs</text>
+<text x="265" y="435" font-size="18" font-weight="400" text-anchor="start" fill="#17374B">Geometry</text>
+<text x="491" y="435" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">28</text>
+<text x="642" y="435" font-size="19" font-weight="400" text-anchor="middle" fill="#006F64">0</text>
+<text x="759" y="435" font-size="19" font-weight="400" text-anchor="middle" fill="#AC471B">0</text>
+<text x="874" y="435" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">0</text>
+<text x="1000" y="435" font-size="19" font-weight="700" text-anchor="middle" fill="#17374B">0</text>
+<text x="265" y="469" font-size="18" font-weight="400" text-anchor="start" fill="#17374B">Program</text>
+<text x="491" y="469" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">30</text>
+<text x="642" y="469" font-size="19" font-weight="400" text-anchor="middle" fill="#006F64">1</text>
+<text x="759" y="469" font-size="19" font-weight="400" text-anchor="middle" fill="#AC471B">0</text>
+<text x="874" y="469" font-size="19" font-weight="400" text-anchor="middle" fill="#17374B">0</text>
+<text x="1000" y="469" font-size="19" font-weight="700" text-anchor="middle" fill="#17374B">1</text>
+<line x1="20" y1="492" x2="1080" y2="492" stroke="#C2D0D6" stroke-width="1"/>
+<text x="20" y="519" font-size="16" font-weight="400" text-anchor="start" fill="#455F71">Attach checks signed sewing order. Split checks panel connectivity and stitch counts only.</text>
+<text x="20" y="543" font-size="16" font-weight="400" text-anchor="start" fill="#455F71">Counts use the target to choose the edit. A compatible graph still needs a feasible drawing.</text>
+</g>
+</svg>
