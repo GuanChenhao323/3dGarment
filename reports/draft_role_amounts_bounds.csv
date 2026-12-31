@@ -1,0 +1,7 @@
+group,n,relabeled,eligible,complete,directed,verified,joint,t2,local_signed,local_exact,local_geometric,context_signed,context_exact,context_geometric
+all,500,153,121,189,152,83,78,112,124,79,100,138,87,106
+relabeled,153,153,121,25,10,0,0,3,5,1,4,19,9,10
+gain,21,21,16,10,10,0,0,0,5,1,4,19,9,10
+unseen,111,58,45,7,6,0,0,2,5,2,4,9,3,6
+novel,42,28,23,1,1,0,0,0,0,0,0,2,1,1
+novel_signed,6,5,5,1,1,0,0,0,0,0,0,2,1,1
