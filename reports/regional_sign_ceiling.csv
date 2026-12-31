@@ -1,0 +1,16 @@
+group,arm,n,both,incidence,oriented,exact,full,exact_full
+all,whole,500,370,358,348,223,131,91
+all,height_splice,500,370,358,348,223,131,91
+all,height_resolve,500,371,359,349,225,132,91
+all,random_splice,500,370,358,348,223,131,91
+all,random_resolve,500,374,363,354,230,132,91
+unseen,whole,111,44,40,36,10,5,1
+unseen,height_splice,111,44,40,36,10,5,1
+unseen,height_resolve,111,45,41,37,11,5,1
+unseen,random_splice,111,44,40,36,10,5,1
+unseen,random_resolve,111,46,43,39,12,5,1
+novel,whole,42,8,7,7,5,0,0
+novel,height_splice,42,8,7,7,5,0,0
+novel,height_resolve,42,9,8,8,6,0,0
+novel,random_splice,42,8,7,7,5,0,0
+novel,random_resolve,42,9,9,9,6,0,0

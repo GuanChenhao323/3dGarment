@@ -1,0 +1,13 @@
+group,arm,n,available,both_mixed,neither,address,outside,any_outside,mixed_choice,new_choice,changed,both_gain,both_requires,incidence_gain,incidence_requires,oriented_gain,oriented_requires,exact_gain,exact_requires,full_gain,full_requires,exact_full_gain,exact_full_requires
+all,height_splice,500,870,435,65,130,0,0,202,0,4,0,0,0,0,0,0,0,0,0,0,0,0
+all,height_resolve,500,1000,500,0,0,35,33,225,2,10,1,0,1,0,1,0,2,0,1,1,0,0
+all,random_splice,500,408,204,296,592,0,0,42,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+all,random_resolve,500,1000,500,0,0,105,76,49,1,4,4,2,5,2,6,3,7,3,1,1,0,0
+unseen,height_splice,111,170,85,26,52,0,0,42,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,height_resolve,111,222,111,0,0,9,8,53,0,4,1,0,1,0,1,0,1,0,0,0,0,0
+unseen,random_splice,111,56,28,83,166,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,random_resolve,111,222,111,0,0,39,30,9,1,2,2,0,3,0,3,0,2,0,0,0,0,0
+novel,height_splice,42,50,25,17,34,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,height_resolve,42,84,42,0,0,6,5,24,0,2,1,0,1,0,1,0,1,0,0,0,0,0
+novel,random_splice,42,18,9,33,66,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,random_resolve,42,84,42,0,0,16,13,6,0,1,1,0,2,0,2,0,1,0,0,0,0,0
