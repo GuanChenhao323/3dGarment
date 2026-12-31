@@ -101,7 +101,7 @@ class Paper:
             raise ValueError("Citations and source list disagree")
         lines = [r"\begin{thebibliography}{99}"]
         if not self.brief:
-            lines.insert(0, r"\balance")
+            lines.insert(0, r"\clearpage\balance")
             # Keep individual entries intact when the long bibliography spans pages.
             lines.append(r"\interlinepenalty=10000")
         for k in self.cited:
