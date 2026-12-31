@@ -1,0 +1,9 @@
+mode,passes,num,den
+free,104,1,32
+free,105,5,32
+free,106,5,16
+free,107,5,16
+free,108,5,32
+free,109,1,32
+adjacent,108,1,2
+adjacent,109,1,2
