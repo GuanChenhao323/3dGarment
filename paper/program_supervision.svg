@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="494" viewBox="0 0 1140 494" role="img" aria-labelledby="title desc">
+<title id="title">Effect of training labels on the same generated drawings</title>
+<desc id="desc">Left, pass counts with length and procedure supervision. Right, the paired difference in percentage points and its 95 percent contour bootstrap interval. All 500 development attempts are retained.</desc>
+<rect width="1140" height="494" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="24" y="35" fill="#153446" font-size="25" font-weight="700" text-anchor="start">What changes when the training program supplies the sewing instructions?</text>
+<text x="24" y="66" fill="#46606e" font-size="17" font-weight="400" text-anchor="start">One image decode per design   /   Identical raw Geometry drawings   /   500 development attempts</text>
+<line x1="24" y1="84" x2="1116" y2="84" stroke="#d6e2e6" stroke-width="1"/>
+<text x="24" y="116" fill="#153446" font-size="18" font-weight="700" text-anchor="start">Pass counts</text>
+<rect x="193" y="104" width="12" height="12" fill="#a34418"/>
+<text x="215" y="116" fill="#a34418" font-size="16" font-weight="400" text-anchor="start">From lengths</text>
+<circle cx="373" cy="110" r="6" fill="#006b63"/>
+<text x="389" y="116" fill="#006b63" font-size="16" font-weight="400" text-anchor="start">From declarations</text>
+<text x="601" y="116" fill="#153446" font-size="18" font-weight="700" text-anchor="start">Paired change in percentage points</text>
+<text x="1114" y="116" fill="#46606e" font-size="16" font-weight="400" text-anchor="end">95% interval</text>
+<line x1="189.0" y1="143" x2="189.0" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="189.0" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">40</text>
+<line x1="276.0" y1="143" x2="276.0" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="276.0" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">60</text>
+<line x1="363.0" y1="143" x2="363.0" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="363.0" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">80</text>
+<line x1="450.0" y1="143" x2="450.0" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="450.0" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">100</text>
+<line x1="537.0" y1="143" x2="537.0" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="537.0" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">120</text>
+<line x1="616" y1="143" x2="616" y2="385" stroke="#46606e" stroke-width="1"/>
+<text x="616" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<line x1="700" y1="143" x2="700" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="700" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">2</text>
+<line x1="784" y1="143" x2="784" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="784" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<line x1="868" y1="143" x2="868" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="868" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">6</text>
+<line x1="952" y1="143" x2="952" y2="385" stroke="#d6e2e6" stroke-width="1"/>
+<text x="952" y="408" fill="#46606e" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="24" y="169" fill="#153446" font-size="17" font-weight="400" text-anchor="start">T2</text>
+<line x1="415.2" y1="163" x2="493.5" y2="163" stroke="#94adb4" stroke-width="3"/>
+<rect x="409.2" y="157" width="12" height="12" fill="#a34418"/>
+<circle cx="493.5" cy="163" r="7" fill="#006b63"/>
+<text x="402.2" y="169" fill="#a34418" font-size="17" font-weight="700" text-anchor="end">92</text>
+<text x="506.5" y="169" fill="#006b63" font-size="17" font-weight="700" text-anchor="start">110</text>
+<line x1="668.9368" y1="163" x2="891.268" y2="163" stroke="#006b63" stroke-width="3"/>
+<line x1="668.9368" y1="157" x2="668.9368" y2="169" stroke="#006b63" stroke-width="2"/>
+<line x1="891.268" y1="157" x2="891.268" y2="169" stroke="#006b63" stroke-width="2"/>
+<circle cx="767.2" cy="163" r="7" fill="#006b63"/>
+<text x="1114" y="169" fill="#153446" font-size="16" font-weight="400" text-anchor="end">+3.6   [1.26, 6.55]</text>
+<text x="24" y="220" fill="#153446" font-size="17" font-weight="400" text-anchor="start">Strict</text>
+<line x1="319.5" y1="214" x2="367.35" y2="214" stroke="#94adb4" stroke-width="3"/>
+<rect x="313.5" y="208" width="12" height="12" fill="#a34418"/>
+<circle cx="367.35" cy="214" r="7" fill="#006b63"/>
+<text x="306.5" y="220" fill="#a34418" font-size="17" font-weight="700" text-anchor="end">70</text>
+<text x="380.35" y="220" fill="#006b63" font-size="17" font-weight="700" text-anchor="start">81</text>
+<line x1="625.5214" y1="214" x2="813.0178" y2="214" stroke="#006b63" stroke-width="3"/>
+<line x1="625.5214" y1="208" x2="625.5214" y2="220" stroke="#006b63" stroke-width="2"/>
+<line x1="813.0178" y1="208" x2="813.0178" y2="220" stroke="#006b63" stroke-width="2"/>
+<circle cx="708.4" cy="214" r="7" fill="#006b63"/>
+<text x="1114" y="220" fill="#153446" font-size="16" font-weight="400" text-anchor="end">+2.2   [0.23, 4.69]</text>
+<text x="24" y="271" fill="#153446" font-size="17" font-weight="400" text-anchor="start">Verified</text>
+<line x1="302.1" y1="265" x2="349.95" y2="265" stroke="#94adb4" stroke-width="3"/>
+<rect x="296.1" y="259" width="12" height="12" fill="#a34418"/>
+<circle cx="349.95" cy="265" r="7" fill="#006b63"/>
+<text x="289.1" y="271" fill="#a34418" font-size="17" font-weight="700" text-anchor="end">66</text>
+<text x="362.95" y="271" fill="#006b63" font-size="17" font-weight="700" text-anchor="start">77</text>
+<line x1="625.5214" y1="265" x2="813.0178" y2="265" stroke="#006b63" stroke-width="3"/>
+<line x1="625.5214" y1="259" x2="625.5214" y2="271" stroke="#006b63" stroke-width="2"/>
+<line x1="813.0178" y1="259" x2="813.0178" y2="271" stroke="#006b63" stroke-width="2"/>
+<circle cx="708.4" cy="265" r="7" fill="#006b63"/>
+<text x="1114" y="271" fill="#153446" font-size="16" font-weight="400" text-anchor="end">+2.2   [0.23, 4.69]</text>
+<text x="24" y="322" fill="#153446" font-size="17" font-weight="400" text-anchor="start">All requests</text>
+<line x1="276.0" y1="316" x2="363.0" y2="316" stroke="#94adb4" stroke-width="3"/>
+<rect x="270.0" y="310" width="12" height="12" fill="#a34418"/>
+<circle cx="363.0" cy="316" r="7" fill="#006b63"/>
+<text x="263.0" y="322" fill="#a34418" font-size="17" font-weight="700" text-anchor="end">60</text>
+<text x="376.0" y="322" fill="#006b63" font-size="17" font-weight="700" text-anchor="start">80</text>
+<line x1="687.4546" y1="316" x2="900.6214" y2="316" stroke="#006b63" stroke-width="3"/>
+<line x1="687.4546" y1="310" x2="687.4546" y2="322" stroke="#006b63" stroke-width="2"/>
+<line x1="900.6214" y1="310" x2="900.6214" y2="322" stroke="#006b63" stroke-width="2"/>
+<circle cx="784.0" cy="316" r="7" fill="#006b63"/>
+<text x="1114" y="322" fill="#153446" font-size="16" font-weight="400" text-anchor="end">+4.0   [1.70, 6.78]</text>
+<text x="24" y="373" fill="#153446" font-size="17" font-weight="700" text-anchor="start">Joint</text>
+<line x1="241.2" y1="367" x2="319.5" y2="367" stroke="#94adb4" stroke-width="3"/>
+<rect x="235.2" y="361" width="12" height="12" fill="#a34418"/>
+<circle cx="319.5" cy="367" r="7" fill="#006b63"/>
+<text x="228.2" y="373" fill="#a34418" font-size="17" font-weight="700" text-anchor="end">52</text>
+<text x="332.5" y="373" fill="#006b63" font-size="17" font-weight="700" text-anchor="start">70</text>
+<line x1="675.2956" y1="367" x2="883.1158" y2="367" stroke="#006b63" stroke-width="3"/>
+<line x1="675.2956" y1="361" x2="675.2956" y2="373" stroke="#006b63" stroke-width="2"/>
+<line x1="883.1158" y1="361" x2="883.1158" y2="373" stroke="#006b63" stroke-width="2"/>
+<circle cx="767.2" cy="367" r="7" fill="#006b63"/>
+<text x="1114" y="373" fill="#153446" font-size="16" font-weight="700" text-anchor="end">+3.6   [1.41, 6.36]</text>
+<line x1="24" y1="426" x2="1116" y2="426" stroke="#d6e2e6" stroke-width="1"/>
+<text x="24" y="453" fill="#46606e" font-size="16" font-weight="400" text-anchor="start">Joint requires independent verification, full reference instruction recovery and compliance with the proposed requests.</text>
+<text x="24" y="478" fill="#46606e" font-size="16" font-weight="400" text-anchor="start">Intervals resample 325 target contour groups. Unseen generated keys fall back to the corresponding training lookup.</text>
+</g>
+</svg>
