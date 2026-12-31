@@ -1,0 +1,17 @@
+# S428 · Predicting layout size by combining panel degrees across height bands
+
+[Header evidence](header-coverage-results.md) shows that the two large image decoders almost never predict both totals on the 42 unfamiliar panel graphs. The [privileged count experiment](count-conditioning-results.md) found that correct counts can recover some graphs. Test a deployable alternative without access to validation totals. Use the frozen Height image planner, which independently generates structure and instructions. This is a different backbone from the 8B systems. Compare only interventions on this same model.
+
+## Estimator
+
+A panel contributes one panel and its sewn degree in endpoints. An absent panel contributes neither. Each self stitch adds two endpoints. For each panel slot and possible degree, including absence as a separate state, sum the model's unnormalized probabilities of all boundary masks with that degree. Use the original logits after marginalizing commands.
+
+Use three training supports. Intact lists distinct full vectors of slot degrees from 10,000 training layouts. Split uses the upper and lower panel slots defined by the middle cut of the fixed training-height assignment. Permuted uses the same number of slots in each block after permuting assignments with NumPy seed 1428. Each block allows only degree vectors seen within that block. Sum the slot log masses for each distinct allowed vector, count a vector once, and pool equal (panel count, endpoint count) outcomes by addition of probability mass. For two blocks convolve the two distributions. Require positive panel count and positive even endpoints. Divide the endpoint count by two. Break ties by smaller panel count then smaller stitch count.
+
+Select the most probable pair under each model. Keep up to four distinct pairs to measure proposal coverage. Do not select among them with references. For the top pair add two equalities to the frozen exact-cover planner and minimize its original cost over legal masks and link bundles. Keep the original layout if its counts already agree. On a proved infeasible count or solver limit preserve the original layout and report the failed intervention separately. The unconstrained Height plan is the baseline. No transferred geometry or declaration enters the new predictions.
+
+## Decision
+
+First replay eight images then all 500 with the same weights. Check all 500 and frozen groups of 111 unfamiliar signed contours and 42 unfamiliar panel multigraphs. Primary comparison is Split versus Height for exact multigraph recovery on 42. Record both count hits before fallback, top-four coverage, failed count constraints, changes, panel multigraph, signed order, discrete boundary, named full commands, gains and losses. Compare Split to Intact and Permuted to isolate the effect of physically grouping the slots. If Split adds at least two net multigraph matches on the 42 over Height, exceeds both composition controls there, and loses no more than five net signed orders overall, advance it to continuous drawing. If it misses this screen but the four-count lists contain correct pairs for at least four of the 26 shared misses from the seven planners, check how much graph coverage those additional pairs could supply. Otherwise do not expand the count beam. All thresholds are exploratory development decisions. This experiment cannot establish continuous sewability.
+
+Use only training patterns and the cached validation image channels to predict. Seal predictions before the independent grader reads any targets.
