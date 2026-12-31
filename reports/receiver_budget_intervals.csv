@@ -1,0 +1,13 @@
+group,control,metric,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm
+all,median,capacity,75,0,325,150000,100858,200346
+all,median,signed,5,5,325,0,-10753,11407
+all,median,exact,3,1,325,4000,0,12170
+all,median,named,3,1,325,4000,0,12170
+all,far,capacity,32,9,325,46000,20676,72917
+all,far,signed,2,1,325,2000,0,6508
+all,far,exact,0,0,325,0,0,0
+all,far,named,0,0,325,0,0,0
+all,fixed,capacity,6,4,325,4000,-8351,16807
+all,fixed,signed,0,1,325,-2000,-6550,0
+all,fixed,exact,0,1,325,-2000,-6550,0
+all,fixed,named,0,0,325,0,0,0

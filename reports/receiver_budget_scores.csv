@@ -1,0 +1,17 @@
+group,arm,n,changed,signed,exact,named
+all,median,500,0,119,78,77
+all,far,500,336,118,80,79
+all,fixed,500,348,120,81,79
+all,receiver,500,347,119,80,79
+unseen,median,111,0,5,2,4
+unseen,far,111,97,5,2,4
+unseen,fixed,111,98,5,2,4
+unseen,receiver,111,97,5,2,4
+novel,median,42,0,0,0,0
+novel,far,42,39,0,0,0
+novel,fixed,42,39,0,0,0
+novel,receiver,42,39,0,0,0
+new,median,124,0,41,0,3
+new,far,124,82,38,0,3
+new,fixed,124,84,39,0,3
+new,receiver,124,84,39,0,3
