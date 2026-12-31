@@ -14,7 +14,7 @@ from experiments.structure import grade_band_degree_totals as grade
 pred = grade.pred
 store = pred.store
 base = grade.base
-STUDY = "band_count_shortlist"
+STUDY = "band_count_shortlist_v2"
 SPEC = Path("docs/band-count-shortlist.md")
 HISTORY = "6d8fa1a8f71e3a6c437f61cd241de3baa7336c873884ac7ed9474e4132c3affe"
 ARCHIVES = {**grade.SOURCES, grade.STUDY: HISTORY}
@@ -57,7 +57,7 @@ def tables(rows):
                     "n": len(sub),
                     "pair": len(sel),
                     "failed": sum(bool(r["error"]) for r in sel),
-                    "already_tried": sum(r["source"] != "new" for r in sel),
+                    "already_tried": sum(r["solver_origin"] != "new" for r in sel),
                     **{k: sum(r["scores"][k] for r in sel) for k in FIELDS},
                 }
             )
@@ -136,7 +136,7 @@ def run(
         return {
             "missing": 1,
             "position": rank + 1,
-            "source": source,
+            "solver_origin": source,
             "error": err,
             "scores": {k: result[k] for k in FIELDS},
             "plan": plan,
