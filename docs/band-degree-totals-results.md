@@ -74,3 +74,7 @@ python -B -m pytest -p no:cacheprovider -q tests/test_band_count_shortlist.py
 ```
 
 The full shortlist receipt is `84f9cea3e9e0a0267dd388ed988b0a0319c1ffd4b6e408f1e933776a24098717`. The six additional optimizations and their independent grades were repeated on replay.
+
+### Archive correction during S431
+
+In the original six reference-selected rows, the string indicating a new solve overwrote the envelope's protocol digest. The sealed file hashes were intact. The strict downstream reader rejected the first affected row at rank 68. The current script writes solver_origin separately under band_count_shortlist_v2. The new full digest is `14ce215b6449f8a4a4f7380de635b1145fa999bc421974eefeb8289d7277f7c3`. On the research server [the migration check](../experiments/structure/check_shortlist_migration.py) compares both sets of 500 rows after the explicit field migration, including every prediction and score, and checks the aggregate file byte for byte. Run it with `python -B -m experiments.structure.check_shortlist_migration "$ROOT"` where both histories are available. Fresh runs require only v2.

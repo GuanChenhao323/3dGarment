@@ -19,13 +19,13 @@ from experiments.structure import rank_mask_energy as pred
 
 base = short.base
 store = pred.store
-STUDY = "grade_rank_mask_energy"
+STUDY = "grade_rank_mask_energy_v2"
 BANK = "17d112de063bc2874e601b766769233029c65a710abb6fbc0127d2bce5b17347"
 SOURCES = {
     pred.STUDY: "f1785d913ee2fc65615719ac13d6d6683bcfde97d0240350602c13bbcc85bd46",
     pred.prior.base.STUDY: pred.prior.CONTROL,
     "degree_selection_grade": PLANS,
-    short.STUDY: "84f9cea3e9e0a0267dd388ed988b0a0319c1ffd4b6e408f1e933776a24098717",
+    short.STUDY: "14ce215b6449f8a4a4f7380de635b1145fa999bc421974eefeb8289d7277f7c3",
 }
 ARMS = ("height", *pred.ARMS)
 FIELDS = ("valid", "incidence", "oriented", "collapsed", "exact", "complete", "named")
