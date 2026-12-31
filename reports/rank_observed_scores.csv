@@ -1,0 +1,6 @@
+group,n,median,eligible,compact,observed,restored,discarded,outside
+all,500,129,178,181,269,140,88,38
+unseen,111,5,24,9,20,15,11,9
+novel,42,0,5,0,2,2,2,3
+new,124,45,74,65,100,55,35,19
+short,6,1,1,1,2,1,1,0
