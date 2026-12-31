@@ -1,0 +1,9 @@
+# S420. Does each construction mode receive training evidence?
+
+The shared sign in [S419](construction-mixture.md) has a symmetric prior. Its posterior need not be symmetric. Large differences between component log probabilities can starve one side of training signal. Before evaluating the development predictions, check this explanation using training examples only. Do not update a model or supply any training sign to the generator.
+
+For Shared and Structure at initialization and at the last saved epoch, turn off dropout. Compute the posterior probability of the plus sign given the full observed vector supervised by each objective. Use the log-likelihood difference under equal prior, including absent decisions. For Shared also marginalize operation labels on the same frozen weights. Compare log odds contributed by masks, link addresses and command vectors. Report the count with posterior above 0.5, counts at or below 0.05 and at or above 0.95, and summed responsibility in thousandths of one design. Each component gets half the mass on a tie.
+
+If the smaller responsibility is below one percent of total mass at the last epoch, treat the result as an effectively one-sided fit. If the smaller responsibility exceeds 40 percent but fewer than ten percent of designs have posterior outside (0.05, 0.95), report weak sign identification. Cases between these criteria require the actual proposal comparison. These are checks on fitted models, not a trajectory of training gradients. A one-sided fit motivates a balanced assignment intervention. A fit using both sides without useful differences in generated connections instead challenges the form of the learned contrast.
+
+Use the two-epoch 128-example pilot before the full training set. Retain each split's roster, signs and digests in the private study directory. Only publish aggregates. Do not change the S419 protocol, predictions, gates or development endpoints.
