@@ -1,0 +1,17 @@
+# S440. Can one correction move several gather amounts without breaking other seams?
+
+[S439](draft-amounts-results.md) found 28 errors on retained gathers among ten new directed assignments with complete geometric maps. Earlier studies showed that a [program call](gather-call-bound-results.md) can mix several ratios and a [shared local response](gather-sharing-results.md) need not imply equal absolute values. We test a narrower alternative. Allow one multiplicative correction to the generated training medians while preserving differences between bundles. This is a reference-assisted feasibility and attribution test. It cannot establish autonomous recovery.
+
+## Scope
+
+Keep the 500 existing Graph fusion drawings, their original geometric correspondences, partners and labels. The 152 with full type and donor agreement are the only ones where changing numbers can fix the commands. Include them all, including previous passes. Also report the 55 numerical failures and the ten complete matches among the 21 new signed gains. Preserve the denominator for any system score. Do not draw again.
+
+Read only the three archived validation shards in the personal directory. Verify hashes, replay original encoded addresses, types, factors and geometry against the frozen references. For each matched gather retain its constructor family, stitching call, design path status, coefficient count, reconstruction and flags. Check whether conflicts span distinct coefficients or named parameters. Report failures separately for relabeled and retained bundles in the ten. A repeated number, a call ID or a parameter path alone cannot certify that two edits are linked.
+
+## Controls and decision
+
+Use the existing 3 mm receiver criterion. Equality, ease and the model's fixed gather code stay at their predicted values. Let only variable gather labels move. For each group compare a common absolute ratio against a common positive multiplier of the predicted ratios, keeping each resulting value in [1.1,3]. Include every initially correct seam in feasibility. A group may keep all its medians. Compute closed interval intersections without rounding. Also test a common additive offset to control for access to the initial values. Compare independent requests, generated ordered panel pairs, connected components of the generated variable-gather graph, whole garments, and the reference sewing calls. Only the last grouping uses privileged addresses. No reference grouping or acceptable interval is available during deployment.
+
+Count additional recoveries relative to 97 geometric command passes. For a smaller representation require the single multiplier per connected component to retain at least 90% of independent recoveries, beat an absolute value at the same grouping and reduce the total number of adjustable parameters by at least 20% against ordered panel pairs. If it passes, test blind estimation with the same groupings. Otherwise inspect whether a second distinct correction is needed or errors are outside the adjustable set. Count the minimum number of arbitrary reference-selected multipliers by stabbing residual intervals on every component containing an error, including all its already correct members. This lower bound is for enforcing the correction on the entire affected component. An inactive component costs zero.
+
+Pilot eight cases and replay, then score the inclusive 500. Validate interval logic by brute force and replay the complete run. Publish aggregates only.
