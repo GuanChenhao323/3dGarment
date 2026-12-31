@@ -1,0 +1,7 @@
+arm,pool,n,complete,requests,whole,combine,wrong_kind,wrong_side,wrong_amount,closest
+geometry,first,500,141,2160,73,73,192,35,130,357
+geometry,neighbors,500,141,2160,92,95,16,18,130,168
+geometry,all,500,141,2160,96,105,6,10,113,144
+program,first,500,126,1854,68,68,194,30,79,303
+program,neighbors,500,126,1854,82,83,18,31,104,154
+program,all,500,126,1854,83,89,18,23,95,145
