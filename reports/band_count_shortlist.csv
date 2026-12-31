@@ -1,0 +1,9 @@
+mode,rank,n,pair,failed,already_tried,incidence,oriented,exact,named
+at,1,26,0,0,0,0,0,0,0
+through,1,26,0,0,0,0,0,0,0
+at,2,26,3,0,0,2,1,0,0
+through,2,26,3,0,0,2,1,0,0
+at,3,26,1,0,0,1,1,0,0
+through,3,26,4,0,0,3,2,0,0
+at,4,26,2,0,0,1,1,0,0
+through,4,26,6,0,0,4,3,0,0
