@@ -1762,3 +1762,17 @@ We compared the [same plans under a single alignment for each design](../docs/en
 ![Paired differences in whole program recovery under the three correspondence rules](endpoint_supervision.svg)
 
 The same Directed plans recovered 117 complete numerical programs under the sewn-only comparison, versus 111 with modal training commands. Kind also recovered 117. The benefit over lookup does not isolate the additional supervision. No model recovered a complete numerical program on any of the 42 unfamiliar graphs under either anonymous check. We did not advance these fits to the coordinate or projection stages.
+
+## S287. How often are the right stitches on the wrong edges?
+
+Fix the predicted pairing between ranks in each panel's sequence of sewn edges. Preserving the origin and order forces a unique map to any proposed set of occupied positions. Of the Joint planner's 342 designs with incorrect named pairs on the [500 development images](../docs/rank-transfer-results.md), 94 could recover the intended pairs by changing these positions alone. Only 38 of the 94 would then recover every instruction including the amount. On the 42 unfamiliar graphs four plans had the correct rank pairs, and none of the four recovered all types and donors.
+
+On 111 unfamiliar contours the original four numerical passes could rise to six if arbitrary positions were available. Neither additional design could be repaired with the originally predicted number of boundary edges on every panel. Choosing a mask separately for each panel from the four models in S285 also failed to cover either design. A new position predictor using the nearest 16 training panels of the same slot and degree brought both within reach in a reference-assisted test. Its image-conditioned prediction using operation labels recovered one of the 111, losing three and gaining none against the original.
+
+## S288. Choosing a single training garment for all boundary changes
+
+With the independent answers available, a single retrieved garment could supply all the required changes on 32 of 36 additional numerical successes available from the nearest lists. For blind selection, we summed the changes in the image model's local panel scores over all eligible slots supplied by each garment. The unchanged proposal scored zero.
+
+![Numerical passes gained and lost when choosing a single training garment](rank_selector.svg)
+
+[Common](../docs/rank-transfer-results.md) gained two numerical programs and eleven exact contours relative to selecting each panel independently. Against the original planner, it gained five numerical programs and lost two, while gaining three exact contours and losing 37. Keeping all stitch ranks and orientations fixed did not preserve free edge positions. No method in this comparison changed the four numerical passes on unfamiliar contours except the displaced-image control, which lost them all. These tests concern discrete predictions. We retained the original planner without drawing the changed proposals.
