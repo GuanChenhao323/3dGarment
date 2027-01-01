@@ -1,0 +1,13 @@
+reader,group,same_map,n,instructions_changed,redrawn,max_shift_um,joint_gain,joint_loss,verified_gain,verified_loss,complete_gain,complete_loss,full_rule_gain,full_rule_loss,self_pass_gain,self_pass_loss,t2_gain,t2_loss
+all,all,0,93,93,93,510929,1,0,1,0,5,4,1,0,63,0,1,1
+all,all,1,407,61,61,128886,5,0,5,0,0,0,0,0,35,0,6,0
+all,unseen,0,34,34,34,510929,0,0,0,0,0,1,0,0,23,0,0,1
+all,unseen,1,77,12,12,60745,1,0,1,0,0,0,0,0,6,0,1,0
+all,novel,0,17,17,17,308643,0,0,0,0,0,1,0,0,14,0,0,0
+all,novel,1,25,3,3,57135,0,0,0,0,0,0,0,0,1,0,0,0
+tied,all,0,65,65,65,122181,1,0,1,0,5,7,1,0,26,0,1,1
+tied,all,1,435,89,89,128886,2,0,2,0,0,0,0,0,40,0,2,0
+tied,unseen,0,21,21,21,77552,1,0,1,0,1,0,1,0,6,0,1,1
+tied,unseen,1,90,25,25,83554,1,0,1,0,0,0,0,0,8,0,1,0
+tied,novel,0,9,9,9,77552,0,0,0,0,0,0,0,0,2,0,0,0
+tied,novel,1,33,11,11,83554,0,0,0,0,0,0,0,0,4,0,0,0

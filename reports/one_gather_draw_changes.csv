@@ -1,0 +1,9 @@
+reader,arm,same_map,n,gains,losses,gains_preserving_both,new_cut_failures,cut_repairs
+all,aa,0,93,1,0,1,2,2
+all,aa,1,407,7,2,5,1,0
+all,ha,0,93,0,0,0,1,2
+all,ha,1,407,2,2,1,0,2
+tied,aa,0,65,1,0,1,1,0
+tied,aa,1,435,3,0,1,1,2
+tied,ha,0,65,0,0,0,0,1
+tied,ha,1,435,1,0,0,0,1
