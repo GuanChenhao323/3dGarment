@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="534" viewBox="0 0 1110 534" role="img" aria-labelledby="title desc">
+<title id="title">Drawing and execution on 500 images</title>
+<desc id="desc">Using feedback at both stages added 96 self passes compared with feedback at execution alone. Only 1 passed Joint.</desc>
+<rect x="0" y="0" width="1110" height="534" fill="#fafbf9"/>
+<text x="32" y="44" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#173449">What changes when the same program guides drawing and execution?</text>
+<text x="32" y="80" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#456579">500 images with the same predicted sewing plans. The feedback reader uses program supervision.</text>
+<text x="32" y="131" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#173449">Meets own requests</text>
+<text x="32" y="175" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#456579">Draw with</text>
+<text x="260" y="175" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#456579">Execute Height</text>
+<text x="32" y="225" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#173449">Height</text>
+<rect x="171" y="190" width="178" height="65" fill="#c9e8e0"/>
+<text x="260" y="232" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">477</text>
+<rect x="171" y="260" width="178" height="65" fill="#f5e1d5"/>
+<text x="260" y="302" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">376</text>
+<text x="443" y="175" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#456579">Execute Feedback</text>
+<text x="32" y="295" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#173449">Feedback</text>
+<rect x="354" y="190" width="178" height="65" fill="#f5e1d5"/>
+<text x="443" y="232" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">377</text>
+<rect x="354" y="260" width="178" height="65" fill="#c9e8e0"/>
+<text x="443" y="302" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">473</text>
+<text x="580" y="131" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#173449">Passes Joint</text>
+<text x="580" y="175" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#456579">Draw with</text>
+<text x="808" y="175" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#456579">Execute Height</text>
+<text x="580" y="225" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#173449">Height</text>
+<rect x="719" y="190" width="178" height="65" fill="#e0ebf1"/>
+<text x="808" y="232" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">96</text>
+<rect x="719" y="260" width="178" height="65" fill="#e0ebf1"/>
+<text x="808" y="302" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">96</text>
+<text x="991" y="175" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#456579">Execute Feedback</text>
+<text x="580" y="295" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#173449">Feedback</text>
+<rect x="902" y="190" width="178" height="65" fill="#e0ebf1"/>
+<text x="991" y="232" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">96</text>
+<rect x="902" y="260" width="178" height="65" fill="#e0ebf1"/>
+<text x="991" y="302" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#173449">97</text>
+<rect x="32" y="354" width="1046" height="1" fill="#b6c8cb"/>
+<text x="32" y="391" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#173449">Among the 96 new self passes when drawing also used feedback</text>
+<text x="32" y="443" font-family="Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#456579">79</text>
+<text x="87" y="440" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#173449">Incomplete match</text>
+<text x="424" y="443" font-family="Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#a13f22">16</text>
+<text x="479" y="440" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#173449">Incorrect instructions</text>
+<text x="828" y="443" font-family="Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#006c62">1</text>
+<text x="883" y="440" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#173449">Passed Joint</text>
+<text x="32" y="496" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#456579">With Height at both stages, 95 of those 96 already met their own requests. Each drawing had its own 10 mm projection budget.</text>
+</svg>
