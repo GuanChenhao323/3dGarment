@@ -1,0 +1,17 @@
+group,method,n,available,empty,changed,different,valid,stitches,incidence,oriented,exact,named,exact_named
+all,height,500,44,31,0,17,500,340,331,323,195,77,72
+all,structural,500,44,31,17,0,500,341,330,321,196,77,72
+all,commands,500,44,31,21,13,500,341,331,321,196,77,72
+all,shuffle,500,44,31,0,17,500,340,331,323,195,77,72
+unseen,height,111,13,4,0,12,111,41,38,32,9,4,2
+unseen,structural,111,13,4,12,0,111,40,36,29,8,4,2
+unseen,commands,111,13,4,11,8,111,41,38,31,8,4,2
+unseen,shuffle,111,13,4,0,12,111,41,38,32,9,4,2
+novel,height,42,6,1,0,7,42,8,8,6,4,0,0
+novel,structural,42,6,1,7,0,42,8,8,5,3,0,0
+novel,commands,42,6,1,5,2,42,8,8,5,3,0,0
+novel,shuffle,42,6,1,0,7,42,8,8,6,4,0,0
+missing,height,26,4,0,0,5,26,0,0,0,0,0,0
+missing,structural,26,4,0,5,0,26,0,0,0,0,0,0
+missing,commands,26,4,0,4,1,26,0,0,0,0,0,0
+missing,shuffle,26,4,0,0,5,26,0,0,0,0,0,0

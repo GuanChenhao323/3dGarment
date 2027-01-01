@@ -1,0 +1,3 @@
+n,valid,overlap,base,available,attempts,compiled,infeasible,limit,no_option,gain,loss,tie,group
+2000,2000,0,1267,1412,5803,4337,1466,0,162,152,2532,1653,training
+500,500,,331,375,1440,1081,359,0,31,46,655,380,development
