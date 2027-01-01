@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="title desc">
+<title id="title">Fixing counts on retained panels</title>
+<desc id="desc">The top chart shows repairs with access to target counts. The lower panel shows count probabilities computed without the target.</desc>
+<rect x="0" y="0" width="1080" height="600" fill="#fbfcfa"/>
+<text x="34" y="46" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#163649">Can the existing panels carry the intended stitch counts?</text>
+<text x="34" y="89" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">A    With reference counts, keeping every correct count fixed</text>
+<text x="34" y="122" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Each error is one unordered pair with the wrong number of stitches. Self seams count as pairs.</text>
+<text x="34" y="161" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">All 500 designs</text>
+<rect x="310" y="145" width="490" height="18" fill="#dfe9eb"/>
+<rect x="310" y="145" width="428.1981981981982" height="18" fill="#007265"/>
+<text x="825" y="161" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">388 / 444   (87.4%)</text>
+<text x="34" y="201" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">111 unfamiliar contours</text>
+<rect x="310" y="185" width="490" height="18" fill="#dfe9eb"/>
+<rect x="310" y="185" width="438.42105263157896" height="18" fill="#007265"/>
+<text x="825" y="201" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">204 / 228   (89.5%)</text>
+<text x="34" y="241" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">42 unfamiliar graphs</text>
+<rect x="310" y="225" width="490" height="18" fill="#dfe9eb"/>
+<rect x="310" y="225" width="453.55371900826447" height="18" fill="#007265"/>
+<text x="825" y="241" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">112 / 121   (92.6%)</text>
+<text x="34" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">26 common count misses</text>
+<rect x="310" y="265" width="490" height="18" fill="#dfe9eb"/>
+<rect x="310" y="265" width="447.39130434782606" height="18" fill="#007265"/>
+<text x="825" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">84 / 92   (91.3%)</text>
+<rect x="34" y="314" width="1007" height="1" fill="#c7d7dd"/>
+<text x="34" y="352" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">B    Without reference counts on the 418 completed designs</text>
+<text x="34" y="385" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">For the 279 wrong pairs, how often did the model give the true count more weight than the original?</text>
+<text x="34" y="432" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Independent pair scores</text>
+<rect x="310" y="416" width="490" height="18" fill="#dfe9eb"/>
+<rect x="310" y="416" width="101.86379928315412" height="18" fill="#163649"/>
+<text x="825" y="432" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">58 / 279</text>
+<text x="34" y="474" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">After enforcing coverage</text>
+<rect x="310" y="458" width="490" height="18" fill="#dfe9eb"/>
+<rect x="310" y="458" width="1.7562724014336917" height="18" fill="#a5461f"/>
+<text x="825" y="474" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#a5461f">1 / 279</text>
+<text x="34" y="529" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Of the 58 local preferences for the correct count, 57 reversed after enforcing coverage.</text>
+<text x="34" y="565" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">The lower panel excludes resource rejections. Only panel names shared by prediction and target enter either chart.</text>
+</svg>

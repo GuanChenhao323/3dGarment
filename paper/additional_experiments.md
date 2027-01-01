@@ -1918,3 +1918,15 @@ We took the first three suggestions from S306 and [solved the layout three times
 *The upper panel counts images. The lower panel counts individual interventions where the suggested group really was missing. Only evaluation uses the target to identify these interventions.*
 
 On the 42 unfamiliar multigraphs, only two of the 34 original graph failures had a correct alternative. Both also recovered signed sewing order. Neither recovered the named instructions. Among six insertions that recovered the exact panel inventory but left the wrong stitch count, five had every remaining count error on pairs outside the restored group. In four, those errors persisted unchanged from the original plan. A ranker restricted to these alternatives has little room to improve graph coverage on this subset.
+
+## S308. Does the model favor feasible corrections?
+
+Given the panels that Height chose, we [summed over compatible masks and stitch bundles](../docs/cover-count-marginals-results.md). Each combination has weight proportional to the exponential of its original image score. Summing the probability of every option with the same count gives a distribution over multiplicity for each named pair. We chose the feasible layout minimizing the expected number of wrong pair counts.
+
+The sum completed on 418 of 500 designs. With rejections retained as failures, correct graphs fell from 331 to 295. Both decisions recovered the same 295 graphs on the completed designs. In 338 cases the original plan alone held more than half the weight. In 78 others each count separately held a majority. Only two plans changed.
+
+![Feasibility of count corrections and support for correct counts](count_witnesses.svg)
+
+*In the upper panel, an evaluator supplies the true counts. The lower panel evaluates predictions made from the image. A pair is retained if both of its panel names appear in the predicted and target sets. A missing connection on such a pair still counts as an error.*
+
+The [reference-assisted diagnostic](../docs/retained-count-witnesses-results.md) kept every previously correct count fixed. The solver could then repair 388 of 444 retained pair errors, including 112 of 121 on unfamiliar graphs. On the 418 completed cases, independent link probabilities favored the reference at 58 errors. Weighting by all compatible completions reversed 57 of these preferences. On 26 of the 31 affected designs, all locally favored corrections could hold simultaneously without breaking a previously correct count. The legal alternatives often exist, yet the image score favors a different combination. Simply choosing by the independent link probabilities fixed 49 retained errors and introduced 70.
