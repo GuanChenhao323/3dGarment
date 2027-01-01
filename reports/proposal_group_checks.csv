@@ -1,0 +1,9 @@
+control,group,metric,up,down,groups,largest,positive,negative,max_gain,min_gain,leave_min,leave_max,equal_ppm,delta_ppm,lo_ppm,hi_ppm
+lookup,contour,verified,4,7,325,23,3,2,1,-5,-4,2,126,-6000,-29354,10020
+lookup,contour,joint,8,0,325,23,7,0,2,0,6,8,7443,16000,5524,28000
+lookup,sewn,verified,4,7,262,48,1,1,2,-5,-5,2,-964,-6000,-30838,9967
+lookup,sewn,joint,8,0,262,48,4,0,3,0,5,8,1396,16000,2247,30173
+direct,contour,verified,11,13,325,23,9,7,1,-5,-3,3,586,-4000,-30020,18256
+direct,contour,joint,10,6,325,23,8,5,2,-1,2,5,2745,8000,-6743,23548
+direct,sewn,verified,11,13,262,48,4,6,3,-5,-5,3,-10021,-4000,-34091,20662
+direct,sewn,joint,10,6,262,48,4,4,3,-1,1,5,-4886,8000,-9616,25292
