@@ -1,0 +1,15 @@
+# S481. Transfer of the anonymous seam reader to autonomous plans
+
+Use the [S480 graph-group selection](incident-reader.md) exclusively for choosing between Pair and Incident. Refit both from scratch on all 10,000 training programs, with the same seed, schedule and training-only normalization. Require deterministic retraining of the internal split and the refit. Do not expose evaluation records until the chosen arm and both refits are sealed. No more model selection on the 42 cases.
+
+## Plan and commands
+
+Use one unmodified image-only Height plan for each of the 500 developments. This is the named planner with its original local options. It supplies the graph, including all free positions. The new readers only get directed loops, stitches and flips. Evaluate both anonymous readers directly on that graph using their preferred type, donor and pass grid. Their predictions do not depend on the bundle vocabulary.
+
+Also combine each reader with the frozen Height image choice. For each available bundle code take the original conditional image probability and multiply it by the geometric mean of the reader's role probabilities for the stitches in the bundle. Map every role to the order of operands in the actual stitch. Average in log space to give each bundle one vote, independent of its length. Aggregate fixed and variable gathering into one role per donor for the structural factor, leaving both code options in the original menu. Resolve ties by the original menu order. Use that label's training median values. This gives Pair Mix and Incident Mix. A final ablation replaces the chosen median amount of each directed seam by the corresponding learned grid decision at the same predicted role. This permits new combinations of numbers within a bundle while preserving all operations and donors. Keep original Height and the frozen [S478 Both](layout-reader-results.md) as controls.
+
+## Decision
+
+The selected Mix with median values is primary. Recompute both controls. Use [S461](bundle-success-results.md) signed whole-program matching, exact matching including free positions, named recovery and paired reference-contour intervals. Report gains and losses in directions and numerical recoveries separately. Include all inputs, 111 unfamiliar contours and the nested 42 unfamiliar graphs, with their 32 and six compatible orders. Require at least five net complete numerical sewn programs above both controls, no loss in complete directions or exact numerical programs against Height, and at least one numerical success on unfamiliar graphs before expanding the primary policy to drawing. Compare both Mix versions to distinguish the effects of numerical prediction and type choice. Always report both arms. The new standalone reader can also be tested on existing 8B free drawings because its inputs do not require the Height options. No use of reserved E1 inputs.
+
+All predictions are private. Pilot eight, replay, then full and replay at each stage. A wrong type under every admissible order cannot be corrected by changing numbers alone.
