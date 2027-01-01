@@ -16,7 +16,8 @@ For a local check of the reported counts and figures, install pytest and run thi
 python -B -m pytest -q -p no:cacheprovider \
     tests/test_one_gather_tables.py tests/test_gather_answer_tables.py tests/test_query_gather_tables.py \
     tests/test_edit_address_tables.py tests/test_edit_scope_tables.py \
-    tests/test_edited_join_tables.py tests/test_edit_map_tables.py tests/test_edit_evidence.py
+    tests/test_edited_join_tables.py tests/test_edit_map_tables.py tests/test_edit_evidence.py \
+    tests/test_tied_transfer_tables.py tests/test_tied_mesh_tables.py
 ```
 
 For independent recomputation on the research server, keep the private case files in the original study directories. Follow the linked reproduction sections in order. The two response policies share the same question and answer on each design.
@@ -25,6 +26,7 @@ For independent recomputation on the research server, keep the private case file
 2. [Trace the question through native edits](../docs/query-gather-response-results.md#reproduction) on 111 unfamiliar contours. Of these, 73 supplied the 152 edits that changed a ratio of sewing lengths. Multiple edits can belong to one design.
 3. [Check the available addresses](../docs/edit-address-capacity-results.md#reproduction) and [rank proposed sets](../docs/edit-scope-proposals-results.md#reproduction). Generate proposals for every image before comparing them with the held-out edits.
 4. [Transfer the affected joins](../docs/edited-join-transfer-results.md#reproduction) to the original Coupled and 8B drawings, then [cross panel and edge assignment](../docs/edit-map-crossing-results.md#reproduction). These steps change no generated coordinates. The original geometric matcher remains the independent control.
+5. Starting from the answered drawings in step 1, [read back the DXF files and check actual rest meshes](../docs/answer-transfer-results.md#reproduction). These measurements use independent declarations on the original 500 inputs. The follow-up on lost passes counts failures separately for each policy on each design.
 
 The source-record experiments below rely on different inputs and denominators.
 
