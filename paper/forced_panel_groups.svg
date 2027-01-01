@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="538" viewBox="0 0 1040 538" role="img" aria-labelledby="title desc">
+<title id="title">Recovering a panel group rarely recovers the entire graph</title>
+<desc id="desc">Correct graph and sewing order counts per design, then the first failed check per insertion of a truly missing group.</desc>
+<rect x="0" y="0" width="1040" height="538" fill="#fafbf9"/>
+<text x="34" y="44" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#163649">What changes when a missing group is restored?</text>
+<text x="34" y="86" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">A    Correct designs among 42 unfamiliar multigraphs</text>
+<text x="366" y="122" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#476478">Graph</text>
+<text x="676" y="122" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#476478">Signed sewing order</text>
+<text x="34" y="156" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Original plan</text>
+<rect x="366" y="140" width="225" height="17" fill="#e1e9eb"/>
+<rect x="366" y="140" width="150.0" height="17" fill="#163649"/>
+<text x="603" y="156" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">8</text>
+<rect x="676" y="140" width="225" height="17" fill="#e1e9eb"/>
+<rect x="676" y="140" width="112.5" height="17" fill="#163649"/>
+<text x="913" y="156" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">6</text>
+<text x="34" y="199" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Always insert the first group</text>
+<rect x="366" y="183" width="225" height="17" fill="#e1e9eb"/>
+<rect x="366" y="183" width="37.5" height="17" fill="#a5461f"/>
+<text x="603" y="199" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#a5461f">2</text>
+<rect x="676" y="183" width="225" height="17" fill="#e1e9eb"/>
+<rect x="676" y="183" width="18.75" height="17" fill="#a5461f"/>
+<text x="913" y="199" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#a5461f">1</text>
+<text x="34" y="242" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Best available with reference</text>
+<rect x="366" y="226" width="225" height="17" fill="#e1e9eb"/>
+<rect x="366" y="226" width="187.5" height="17" fill="#007265"/>
+<text x="603" y="242" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#007265">10</text>
+<rect x="676" y="226" width="225" height="17" fill="#e1e9eb"/>
+<rect x="676" y="226" width="150.0" height="17" fill="#007265"/>
+<text x="913" y="242" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#007265">8</text>
+<text x="34" y="282" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Bars share a 0–12 scale. The last row includes the original and three independent alternatives.</text>
+<rect x="34" y="305" width="969" height="1" fill="#cbd7d8"/>
+<text x="34" y="345" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">B    First failed check when the proposed group really was missing</text>
+<rect x="35" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="91" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="147" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="203" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="259" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="315" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="371" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="427" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="483" y="373" width="49" height="43" fill="#a5461f"/>
+<rect x="539" y="373" width="49" height="43" fill="#99620c"/>
+<rect x="595" y="373" width="49" height="43" fill="#99620c"/>
+<rect x="651" y="373" width="49" height="43" fill="#99620c"/>
+<rect x="707" y="373" width="49" height="43" fill="#99620c"/>
+<rect x="763" y="373" width="49" height="43" fill="#99620c"/>
+<rect x="819" y="373" width="49" height="43" fill="#99620c"/>
+<rect x="875" y="373" width="49" height="43" fill="#007265"/>
+<rect x="931" y="373" width="49" height="43" fill="#007265"/>
+<text x="35" y="455" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#a5461f">9   Wrong panel count</text>
+<text x="403" y="455" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#99620c">6   Wrong stitch count</text>
+<text x="754" y="455" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#007265">2   Signed match</text>
+<text x="34" y="503" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Each square is one forced insertion. A design can have several missing groups.</text>
+</svg>

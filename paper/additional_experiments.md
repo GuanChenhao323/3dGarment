@@ -1908,3 +1908,13 @@ Relative to Late, Joint gained one graph and lost nine. All ten changes involved
 We [grouped panel and contact slots](../docs/repeated-presence-results.md) by identical nonconstant occurrence in 10,000 training designs. Dividing each slot's logits by the number of slots in its group left anonymous graph recovery unchanged at 331 of 500 images, with seven gains and seven losses. On the 42 training-unseen multigraphs the count fell from eight to seven. Discounting only the odds of presence gave nine. No policy recovered the complete named commands on any of the 42.
 
 Height missed 49 named panels on these 42 images. Forty belonged to 19 wholly omitted groups across 14 images. All 19 had nonpositive summed log odds over their panel and contact slots. Yet when we retrospectively ranked groups with no selected panel by mean panel log odds, 17 of the 19 were in the first three. With the same candidate sets and scores from the next image, eight were in the first three. The highest-ranked group was a true omission on ten of the 42 inputs. This gap between retrieval and automatic acceptance matters because the method must also decide when to leave a correct design alone. One of the 14 affected designs already matched the reference graph up to panel renaming.
+
+## S307. What happens when the decoder must include a suggested group?
+
+We took the first three suggestions from S306 and [solved the layout three times](../docs/forced-panel-groups-results.md) per image. Each run required all panels of one suggested group. Every other panel, seam partner and multiplicity remained free under the original coverage constraints. All 1,500 plans compiled. Replacing the original with the first choice on every input corrected 21 multigraphs and broke 305. Retaining the original and letting the evaluator choose among all four candidates raised the available correct graphs from 331 to 357 of 500.
+
+![How often a required group leads to the correct sewing structure](forced_panel_groups.svg)
+
+*The upper panel counts images. The lower panel counts individual interventions where the suggested group really was missing. Only evaluation uses the target to identify these interventions.*
+
+On the 42 unfamiliar multigraphs, only two of the 34 original graph failures had a correct alternative. Both also recovered signed sewing order. Neither recovered the named instructions. Among six insertions that recovered the exact panel inventory but left the wrong stitch count, five had every remaining count error on pairs outside the restored group. In four, those errors persisted unchanged from the original plan. A ranker restricted to these alternatives has little room to improve graph coverage on this subset.

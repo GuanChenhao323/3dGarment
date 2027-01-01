@@ -121,3 +121,27 @@ def test_prior_pool_overlap():
                         <= r["prefix3"]
                         <= r["via_hit"] + r["via_other"]
                     )
+
+
+def test_residual_counts():
+    rows = records("forced_panel_residuals")
+    assert len(rows) == 8
+    for z in records("forced_panel_causes"):
+        if z["rank"] or z["suggestion"] != "true":
+            continue
+        sub = [r for r in rows if r["group"] == z["group"]]
+        assert {r["exact_set"] for r in sub} == {0, 1}
+        assert sum(r["attempts"] for r in sub) == z["stitch_under"] + z["stitch_over"]
+        for r in sub:
+            assert r["images"] <= r["attempts"]
+            assert (
+                r["all_preexisting"]
+                <= r["only_elsewhere"]
+                <= r["attempts"] - r["only_group"]
+            )
+            assert r["unchanged"] + r["introduced"] <= r["elsewhere"]
+            assert (
+                r["crossing"] + r["inside"] + r["elsewhere"]
+                == r["loops"] + r["distinct"]
+                == r["lost"] + r["extra"]
+            )

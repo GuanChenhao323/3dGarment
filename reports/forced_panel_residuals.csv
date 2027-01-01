@@ -1,0 +1,9 @@
+group,exact_set,attempts,images,only_group,only_elsewhere,all_preexisting,crossing,inside,elsewhere,unchanged,introduced,loops,distinct,lost,extra
+all,0,1,1,0,1,1,0,0,9,9,0,0,9,4,5
+all,1,14,14,3,8,7,22,5,53,44,7,12,68,63,17
+unseen,0,1,1,0,1,1,0,0,9,9,0,0,9,4,5
+unseen,1,9,9,1,7,6,9,0,40,37,1,8,41,34,15
+novel,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,1,6,6,0,5,4,7,0,37,34,1,8,36,29,15
+missing,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+missing,1,6,6,0,5,4,7,0,37,34,1,8,36,29,15
