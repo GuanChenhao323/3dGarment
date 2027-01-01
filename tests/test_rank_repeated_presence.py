@@ -26,7 +26,7 @@ def test_table_counts_designs_separately_from_groups():
         "missing": False,
         "scores": {"height": {"incidence": 0}},
     }
-    methods = ("panels", "all_slots", "shift_slots", "shift_panels")
+    methods = ("panels", "all_slots", "shift_all_slots", "shift_panels")
     rows = table([(z, {key: [1, 3] for key in methods}, [2, 0, 1])])
     assert len(rows) == 16
     for r in rows:
