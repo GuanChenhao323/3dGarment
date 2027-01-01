@@ -12,7 +12,7 @@ def test_whole_program_upper_bound_and_exchange():
         assert r["single_loss"] >= r["conflicts"]
     for r in records("program_conflicts_exchange"):
         assert r["n"] == b[r["group"] + "_n"]
-        assert r["null_lo"] < r["hits"] < r["null_hi"]
+        assert float(r["null_lo"]) < r["hits"] < float(r["null_hi"])
         assert r["delta_ppm"] == round(
             (r["hits"] - float(r["expected"])) * 1e6 / r["n"]
         )
