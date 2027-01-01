@@ -1,0 +1,3 @@
+group,groups,n,hits,expected,delta_ppm,null_lo,null_hi,p
+repeated,957,5270,2689,2677.492632,2184,2650.0,2705.0,0.4144586
+conflict,622,2758,259,244.771936,5159,218.0,271.0,0.3007699
