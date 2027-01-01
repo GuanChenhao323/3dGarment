@@ -22,7 +22,7 @@ from experiments.structure.fit_reflection import PAIRED
 from sewable.gen.train import target_of
 
 SPEC = Path("docs/incident-reader.md")
-STUDY = "incident_fit"
+STUDY = "incident_context_fit"
 KEYS = ("role", "full", "kind", "correct", "passes", "wrong_side", "size")
 
 
