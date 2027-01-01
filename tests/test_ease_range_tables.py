@@ -54,3 +54,38 @@ def test_range_calibration_controls_and_counts():
         == 69
     )
     assert t["all", "both", "isolated"]["full"] == 117
+
+
+def test_contact_evidence_in_supplement():
+    from pathlib import Path
+
+    text = (
+        (Path(__file__).resolve().parents[1] / "paper" / "additional_experiments.md")
+        .read_text(encoding="utf8")
+        .split("## S325.")[1]
+        .split("\n## ")[0]
+    )
+    rows = {
+        (r["source"], r["arm"]): r
+        for name in ("plans", "drawings")
+        for r in records("contact_numbers_" + name)
+        if r["group"] == "all"
+    }
+    for s in ("both", "pair", "geometry", "program"):
+        k = "signed" if s in ("both", "pair") else "full_rule"
+        line = (
+            "| "
+            + " | ".join(
+                str(rows[s, a][k])
+                for a in ("original", "joint", "separate", "blind", "shift")
+            )
+            + " |"
+        )
+        assert line in text
+    assert (
+        rows["program", "joint"]["three"] - rows["program", "original"]["three"] == 27
+    )
+    assert (
+        "27 more individual instructions" in text
+        and "recovered six losses and introduced two" in text
+    )

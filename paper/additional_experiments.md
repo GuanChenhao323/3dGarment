@@ -2122,3 +2122,18 @@ We next [gave a predictor the entire correct discrete program](../docs/program-c
 In the 622 conflicting named groups, the nearest other image supplied a complete numerical answer for 259 of 2,758 designs. Uniform selection of another member had expectation 244.77 (within-group permutation p = 0.301). Even with access to the answer, 1,963 designs had no correct peer to choose. This low availability makes whole-program retrieval a weak test of visual information.
 
 Of the 2,182 conflicting designs with at least two eligible peers, [allowing an arbitrary mixture of two complete programs](../docs/program-interpolation-results.md) increased coverage from 795 to 1,376. Choosing a different pair of examples and coefficient per panel pair covered 1,524. Granting independent choices on every stitch added no passes. The 658 remaining designs each had at least one acceptable interval outside the other examples' numerical range. This calculation uses training peers at the same recorded addresses. It does not evaluate continuous prediction from an image.
+
+## S325. From continuous support to an autonomous decision
+
+The interpolation study in S324 let the reference select both the source examples and the interpolation coefficients. To test whether a predictor could recover the numbers autonomously, we [trained four-component logistic mixtures](../docs/contact-mixture-results.md) on 74,851 numerical commands at 58,283 panel contacts. Both models read an anonymous oriented stitch neighborhood and image similarities to 256 training anchors. Joint chose one component per panel pair, with a separate continuous output at each stitch. Separate used the same layers and schedule, marginalizing the component index independently for each stitch. We kept generated operands, operation type, supply side and the fixed versus variable gather decision unchanged.
+
+| Source | Original | Joint | Separate | Joint without image input at the numerical head | Joint with shifted image |
+|---|---:|---:|---:|---:|---:|
+| Height with Both Layout | 127 | 113 | 116 | 117 | 111 |
+| Height with Pair Layout | 122 | 108 | 113 | 112 | 108 |
+| Geometry with Procedure | 70 | 67 | 69 | 69 | 65 |
+| Program with emitted commands | 67 | 67 | 69 | 67 | 63 |
+
+Each row retains the 500 original inputs. Height counts complete numerical instructions on signed sewing orders. The last two rows use each generator's own drawings and fixed initial geometric assignments. On Program, Joint recovered 27 more individual instructions than the original output. Three complete programs were gained and three lost. On Both Layout the net loss was 14 (−2.80 percentage points, paired 95% interval −4.42 to −1.25).
+
+An [audit of the four center vectors](../docs/ease-range-results.md) allowed a reference to select the best component per contact. No selection could recover eight of the fifteen lost Both Layout programs. Changing only ease caps accounted for eleven losses. The 22,573 training caps ranged from zero to 0.10. Reducing the modeled ease range from 0.50 to 0.10 and substituting only the newly trained ease estimates recovered six losses and introduced two. On Program, the complete retrained model reached 69, tying Separate. No model met the criteria for geometric projection. The contact-level support in S324 did not translate into better autonomous selection in this experiment.
