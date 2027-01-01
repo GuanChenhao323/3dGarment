@@ -2006,3 +2006,30 @@ We joined the [frozen recipients](../docs/query-gather-response-results.md) to t
 *Peers count directed seam occurrences outside the query on active edits. Inactive edits contribute no successes. The test measures which ratios respond, independently of the size of the change. Repeated edits on a garment are dependent.*
 
 Of 102 affected peers, 19 were absent even from the complete proposed set of variable gathers. Filtering that set by agreement in training removed 34 additional real peers. Neither propagation rule met the advance criterion for editing.
+
+## S317. Can the model suggest which gathers to edit?
+
+The [address audit](../docs/edit-address-capacity-results.md) found every affected gather with the correct direction among the predicted variable gathers on 56 of 152 edits. Only 28 of these 56 involved the preselected seam. The training rule already recovered the entire group on 16 of the 28. Perfect filtering could add at most 12 while keeping that question fixed.
+
+We therefore [proposed sets of directed joins](../docs/edit-scope-proposals-results.md) before choosing a seam. From 10,000 training garments, we collected 1,020 distinct sets of addresses that shared a serialized gather ratio above 1.10 within a garment. An entry was eligible when all its edge pairs appeared in the generated drawing. We ranked entries by their frequency conditional on the required pairs, optionally weighting this score by predicted probabilities of the requested roles and directions.
+
+![Breakdown of missing edit candidates and disagreement between two ways of identifying their joins](edit_scope.svg)
+
+*The top panel compares three suggestions per design against complete sets of responding gathers. The lower panel asks only whether every affected pair can be found on the original drawing. A design can contribute multiple edits.*
+
+With at most three suggestions, the weighted and unweighted rankings each recovered 38 of 152 edits. Weighting gained four and lost four (paired difference 0.00 percentage points, 95% interval −3.60 to +3.73, resampling garments). Replacing image probabilities with training frequencies gave 39 hits. Enforcing the predicted roles as a filter gave 36. These counts allow a designer to choose among the suggestions. We did not execute the proposed changes.
+
+## S318. How correspondence affects the apparent availability of a join
+
+We [crossed panel assignment and edge matching](../docs/edit-map-crossing-results.md) on the same 111 drawings. For each assignment we counted edits for which every affected seam was present with its reference flip. The 68 edits on unfamiliar graphs are included in the 152.
+
+| Panel match | Edge match | Individual joins / 547 | Complete groups / 152 | Unfamiliar graphs / 68 |
+|---|---|---:|---:|---:|
+| Geometry | Geometry | 171 | 24 | 7 |
+| Predicted name | Geometry | 455 | 111 | 49 |
+| Geometry | Index | 131 | 17 | 5 |
+| Predicted name | Index | 392 | 81 | 36 |
+
+Of 64 groups recovered with names and indices but missed under geometric matching, 62 could be recovered by changing only the panel assignment. The remaining two needed both changes. Among 59 of those 62 with complete panel matches under both assignments, mean Chamfer over affected panels rose from 22.02 to 22.50 mm. Four increases exceeded 3 mm. The other three lacked a geometric counterpart for at least one panel. This sensitivity test uses reference names and does not change the independent evaluator.
+
+We also [located the affected joins on the paired 8B drawings](../docs/edited-join-transfer-results.md) with the original geometric matcher. Geometry covered 15 complete groups and Program covered 18. Rejected designs account for 16 and 13 of the 152 edits respectively and remain in the totals. After projection on Program, Emitted and Procedure each met the original length requirements with stable assignment for the same single group. Neither passed both that check and the check of issued instructions on any group. The native edits identify which joins to evaluate. These measurements concern the unedited drawing.
