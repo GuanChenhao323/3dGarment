@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="title desc">
+<title id="title">Availability of changes observed in training</title>
+<desc id="desc">For designs with correct panel sets and at least one count error, show how many exact changes survive each step.</desc>
+<rect x="0" y="0" width="1080" height="600" fill="#fbfcfa"/>
+<text x="34" y="45" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#163649">Can the generator propose the entire change in stitch counts?</text>
+<text x="34" y="83" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Each design here has the right panel names and at least one wrong count. A change must correct all counts.</text>
+<text x="34" y="128" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">All development designs     ·     70 of 500 inputs meet both conditions</text>
+<text x="205" y="165" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#163649">Available</text>
+<text x="34" y="206" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Single</text>
+<rect x="205" y="191" width="188" height="16" fill="#dfe9eb"/>
+<rect x="205" y="191" width="34.91428571428571" height="16" fill="#163649"/>
+<text x="409" y="206" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">13</text>
+<text x="34" y="244" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Connected</text>
+<rect x="205" y="229" width="188" height="16" fill="#dfe9eb"/>
+<rect x="205" y="229" width="77.88571428571429" height="16" fill="#163649"/>
+<text x="409" y="244" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">29</text>
+<text x="34" y="282" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Whole</text>
+<rect x="205" y="267" width="188" height="16" fill="#dfe9eb"/>
+<rect x="205" y="267" width="166.5142857142857" height="16" fill="#163649"/>
+<text x="409" y="282" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">62</text>
+<text x="495" y="165" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#427394">In top three</text>
+<rect x="495" y="191" width="188" height="16" fill="#dfe9eb"/>
+<rect x="495" y="191" width="29.542857142857144" height="16" fill="#427394"/>
+<text x="699" y="206" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#427394">11</text>
+<rect x="495" y="229" width="188" height="16" fill="#dfe9eb"/>
+<rect x="495" y="229" width="59.08571428571429" height="16" fill="#427394"/>
+<text x="699" y="244" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#427394">22</text>
+<rect x="495" y="267" width="188" height="16" fill="#dfe9eb"/>
+<rect x="495" y="267" width="110.11428571428571" height="16" fill="#427394"/>
+<text x="699" y="282" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#427394">41</text>
+<text x="785" y="165" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#007265">Compiled</text>
+<rect x="785" y="191" width="188" height="16" fill="#dfe9eb"/>
+<rect x="785" y="191" width="29.542857142857144" height="16" fill="#007265"/>
+<text x="989" y="206" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">11</text>
+<rect x="785" y="229" width="188" height="16" fill="#dfe9eb"/>
+<rect x="785" y="229" width="59.08571428571429" height="16" fill="#007265"/>
+<text x="989" y="244" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">22</text>
+<rect x="785" y="267" width="188" height="16" fill="#dfe9eb"/>
+<rect x="785" y="267" width="110.11428571428571" height="16" fill="#007265"/>
+<text x="989" y="282" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">41</text>
+<text x="34" y="352" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">Unfamiliar sewing graphs     ·     15 of 42 inputs meet both conditions</text>
+<text x="205" y="389" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#163649">Available</text>
+<text x="34" y="430" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Single</text>
+<rect x="205" y="415" width="188" height="16" fill="#dfe9eb"/>
+<rect x="205" y="415" width="12.533333333333333" height="16" fill="#163649"/>
+<text x="409" y="430" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">1</text>
+<text x="34" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Connected</text>
+<rect x="205" y="453" width="188" height="16" fill="#dfe9eb"/>
+<rect x="205" y="453" width="62.666666666666664" height="16" fill="#163649"/>
+<text x="409" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">5</text>
+<text x="34" y="506" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Whole</text>
+<rect x="205" y="491" width="188" height="16" fill="#dfe9eb"/>
+<rect x="205" y="491" width="150.4" height="16" fill="#163649"/>
+<text x="409" y="506" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">12</text>
+<text x="495" y="389" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#427394">In top three</text>
+<rect x="495" y="415" width="188" height="16" fill="#dfe9eb"/>
+<text x="699" y="430" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#427394">0</text>
+<rect x="495" y="453" width="188" height="16" fill="#dfe9eb"/>
+<rect x="495" y="453" width="37.6" height="16" fill="#427394"/>
+<text x="699" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#427394">3</text>
+<rect x="495" y="491" width="188" height="16" fill="#dfe9eb"/>
+<rect x="495" y="491" width="62.666666666666664" height="16" fill="#427394"/>
+<text x="699" y="506" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#427394">5</text>
+<text x="785" y="389" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#007265">Compiled</text>
+<rect x="785" y="415" width="188" height="16" fill="#dfe9eb"/>
+<text x="989" y="430" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">0</text>
+<rect x="785" y="453" width="188" height="16" fill="#dfe9eb"/>
+<rect x="785" y="453" width="37.6" height="16" fill="#007265"/>
+<text x="989" y="468" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">3</text>
+<rect x="785" y="491" width="188" height="16" fill="#dfe9eb"/>
+<rect x="785" y="491" width="62.666666666666664" height="16" fill="#007265"/>
+<text x="989" y="506" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">5</text>
+<rect x="34" y="315" width="1007" height="1" fill="#c7d7dd"/>
+<text x="34" y="554" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">A compiled change satisfies discrete boundary coverage. The test keeps panel identities fixed.</text>
+<text x="34" y="580" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">Each row counts designs, including designs with no applicable change. The two populations overlap.</text>
+</svg>
