@@ -2168,3 +2168,13 @@ The two generators passed Joint on 52 common designs. Height passed on another 2
 On fixed proposals, swapping lookup for prediction improved Joint by 1.6 percentage points [0.55, 2.80] under paired contour resampling. Switching only the executed program accounted for 1.5 points averaged over both substitution orders. Five of the eight new Joint cases had already passed geometric verification. All seven lost verifications had failed instruction agreement under lookup. Thus Joint can improve while fewer drawings meet independent geometric requirements.
 
 The gains cover only four signed sewing orders. Against the independently generated lookup pair, the Joint difference was 0.8 points [−0.67, 2.35]. Compared with Height alone, the predicted selector lost .002915 in mean IoU and .005419 in stitch F1, exceeding the .002 tolerances. We retain the [registered single-drawing comparison](../docs/reserved-e1.md).
+
+## S328. Missing panel instructions on unfamiliar contours
+
+On 111 unfamiliar designs neither Height nor Program passed independent verification. In 68 cases neither candidate even had the right panel and stitch counts together. On 32 images one or both candidates matched the signed sewing order. We considered all such assignments, retaining the original commands and coordinates. Only five images had a map with correct commands. Two also satisfied the reference lengths under the same map.
+
+![Intact and pooled coverage for unfamiliar designs](unfamiliar_proposals.svg)
+
+We allowed re-pairing and deletion of panels across both candidates. Each target panel required a distinct source panel with compatible sewn positions in cyclic order. Mixing panels covered all position counts on 53 designs. Requiring matching flips, operations, donor roles and numerical agreement reduced coverage to five, even without checking that the borrowed values agreed across the new seams.
+
+With the reference panel structure supplied and unlimited reuse from training, 94 designs had all required role sequences. Only 29 admitted compatible whole numerical vectors, rising to 45 if each position could take a value from a different occurrence of its role sequence. This test uses the reference to select commands. On actual Height drawings only four images had complete matches with correct operations and donor sides, and all four already passed the amount test. Program had no complete matches. Changing amounts alone could add no complete program in this subset. [Protocols, autonomous prediction and paired results](../docs/unfamiliar-proposals-results.md).
