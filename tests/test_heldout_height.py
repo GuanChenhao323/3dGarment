@@ -1,3 +1,6 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import numpy as np
 import pytest
 
@@ -15,9 +18,10 @@ def test_suffix_is_not_used_to_fit_normalization():
         norm(x, 12)
 
 
-def test_keep_first_artifact_and_remove_staging_file(tmp_path):
-    dst = tmp_path / "model.pt"
-    save(dst, lambda f: f.write(b"abc"))
-    with pytest.raises(ValueError):
-        save(dst, lambda f: f.write(b"xyz"))
-    assert dst.read_bytes() == b"abc" and list(tmp_path.iterdir()) == [dst]
+def test_keep_first_artifact_and_remove_staging_file():
+    with TemporaryDirectory() as folder:
+        dst = Path(folder) / "model.pt"
+        save(dst, lambda f: f.write(b"abc"))
+        with pytest.raises(ValueError):
+            save(dst, lambda f: f.write(b"xyz"))
+        assert dst.read_bytes() == b"abc" and list(dst.parent.iterdir()) == [dst]
