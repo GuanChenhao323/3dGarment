@@ -1,0 +1,7 @@
+group,arm,n,order,side,full,seams,bad,donor,amount,pairs,one_seam,one_pair,common,connected,self,single,parallel
+all,height,500,323,201,119,7369,537,77,809,384,26,32,34,42,0,309,228
+all,both,500,323,199,127,7369,638,92,678,465,28,32,37,42,0,381,257
+unseen,height,111,32,10,5,1136,127,14,157,99,2,4,4,8,0,85,42
+unseen,both,111,32,9,5,1136,163,18,109,131,3,4,4,5,0,116,47
+novel,height,42,6,0,0,295,41,6,60,31,2,2,2,2,0,26,15
+novel,both,42,6,0,0,295,59,6,38,45,1,1,1,1,0,39,20
