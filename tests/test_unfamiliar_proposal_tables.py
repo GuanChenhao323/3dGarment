@@ -84,3 +84,13 @@ def test_existing_scores():
         assert a[g, "learned", "oriented"]["spatial"] == sum(
             x["n"] for x in r if x["category"] in ("free", "exact")
         )
+
+
+def test_matches_figure():
+    import xml.etree.ElementTree as ET
+
+    from paper.plot_unfamiliar_proposals import ROOT, figure
+
+    image = figure()
+    assert image == (ROOT / "unfamiliar_proposals.svg").read_text(encoding="utf8")
+    assert len(ET.fromstring(image).findall("{*}rect")) == 21
