@@ -2033,3 +2033,21 @@ We [crossed panel assignment and edge matching](../docs/edit-map-crossing-result
 Of 64 groups recovered with names and indices but missed under geometric matching, 62 could be recovered by changing only the panel assignment. The remaining two needed both changes. Among 59 of those 62 with complete panel matches under both assignments, mean Chamfer over affected panels rose from 22.02 to 22.50 mm. Four increases exceeded 3 mm. The other three lacked a geometric counterpart for at least one panel. This sensitivity test uses reference names and does not change the independent evaluator.
 
 We also [located the affected joins on the paired 8B drawings](../docs/edited-join-transfer-results.md) with the original geometric matcher. Geometry covered 15 complete groups and Program covered 18. Rejected designs account for 16 and 13 of the 152 edits respectively and remain in the totals. After projection on Program, Emitted and Procedure each met the original length requirements with stable assignment for the same single group. Neither passed both that check and the check of issued instructions on any group. The native edits identify which joins to evaluate. These measurements concern the unedited drawing.
+
+## S319. When can one numerical answer change the drawing?
+
+We [reused the questions from S315](../docs/gather-drawings-results.md) at two stages. H denotes the original Height instructions and A the answered instructions. The first letter controls coordinate generation and the second controls projection. The Tied policy restricts an answer to the predicted recipients whose ratios always agreed in training. All uses every predicted variable gather. These are simulated answers from independent declarations. All 346 unanswered inputs retained their original scores.
+
+| Policy | Stages | Complete matches | Verified | Joint | T2 | Cut failures | IoU | Stitch F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | HH | 196 | 103 | 96 | 164 | 86 | .74357 | .76192 |
+| All | HA | 196 | 103 | 96 | 166 | 83 | .74330 | .76206 |
+| All | AH | 197 | 103 | 96 | 164 | 86 | .74149 | .76846 |
+| All | AA | 197 | 109 | 102 | 172 | 87 | .74303 | .76147 |
+| Tied | HA | 196 | 104 | 97 | 167 | 84 | .74363 | .76668 |
+| Tied | AH | 194 | 103 | 96 | 164 | 84 | .74328 | .76213 |
+| Tied | AA | 194 | 107 | 100 | 169 | 86 | .74425 | .76052 |
+
+All AA was the primary intervention. Of the 15 new complete named programs, eight passed jointly. The other seven had incomplete geometric correspondence. Using the same instructions at projection alone recovered two of the 15. Under Tied, four of six new complete named programs passed jointly with AA and one with HA. All denominators retain the 500 inputs. The 42 unfamiliar graphs yielded no Joint success.
+
+Early access to the answer increased Joint success relative to HA by six for All and three for Tied. Both increases came with more cutting failures relative to HA. Neither policy met the timing criteria. Only the secondary Tied AA comparison against HH met the criteria for downstream testing. This comparison involves four gains. Three retained the initial assignment and two preserved both fidelity scores. These subsets can overlap.

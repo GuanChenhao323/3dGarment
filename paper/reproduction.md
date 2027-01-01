@@ -14,14 +14,14 @@ For a local check of the reported counts and figures, install pytest and run thi
 
 ```sh
 python -B -m pytest -q -p no:cacheprovider \
-    tests/test_one_gather_tables.py tests/test_query_gather_tables.py \
+    tests/test_one_gather_tables.py tests/test_gather_answer_tables.py tests/test_query_gather_tables.py \
     tests/test_edit_address_tables.py tests/test_edit_scope_tables.py \
     tests/test_edited_join_tables.py tests/test_edit_map_tables.py tests/test_edit_evidence.py
 ```
 
 For independent recomputation on the research server, keep the private case files in the original study directories. Follow the linked reproduction sections in order. The two response policies share the same question and answer on each design.
 
-1. [Select a stitch and simulate a response](../docs/one-gather-results.md#reproduction) for 500 development inputs. The 154 answers use target declarations. A decline or an absent question keeps the original commands.
+1. [Select a stitch and simulate a response](../docs/one-gather-results.md#reproduction) for 500 development inputs. The 154 answers use target declarations. A decline or an absent question keeps the original commands. [Draw and project](../docs/gather-drawings-results.md#reproduction) with the answer available at each stage separately and at both stages.
 2. [Trace the question through native edits](../docs/query-gather-response-results.md#reproduction) on 111 unfamiliar contours. Of these, 73 supplied the 152 edits that changed a ratio of sewing lengths. Multiple edits can belong to one design.
 3. [Check the available addresses](../docs/edit-address-capacity-results.md#reproduction) and [rank proposed sets](../docs/edit-scope-proposals-results.md#reproduction). Generate proposals for every image before comparing them with the held-out edits.
 4. [Transfer the affected joins](../docs/edited-join-transfer-results.md#reproduction) to the original Coupled and 8B drawings, then [cross panel and edge assignment](../docs/edit-map-crossing-results.md#reproduction). These steps change no generated coordinates. The original geometric matcher remains the independent control.
