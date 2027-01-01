@@ -1,0 +1,10 @@
+group,arm,n,joint,dxf,mesh,retained,warnings,structural_fail,reference_fail,issued_fail,gain,loss,preserved_gain,new_parents,new_retained
+all,hh,500,96,96,95,95,0,0,1,1,0,0,0,0,0
+all,ha,500,97,97,96,96,0,0,1,1,1,0,0,1,1
+all,aa,500,100,100,98,98,0,0,2,2,3,0,1,4,3
+unseen,hh,111,5,5,4,4,0,0,1,1,0,0,0,0,0
+unseen,ha,111,5,5,4,4,0,0,1,1,0,0,0,0,0
+unseen,aa,111,7,7,5,5,0,0,2,2,1,0,0,2,1
+novel,hh,42,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,ha,42,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,aa,42,0,0,0,0,0,0,0,0,0,0,0,0,0
