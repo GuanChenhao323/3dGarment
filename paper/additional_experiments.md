@@ -2059,3 +2059,32 @@ We [tested reflection](../docs/reflected-vertices-results.md) at three stages on
 Second, for each reference stitch whose two operands had declared mirrors, we traced the reflected operands. After excluding stitches that mapped onto themselves, all 3,025 unordered pairs agreed on flip, operation, donor and amount. In the predicted plans, all ten missing counterparts involved occupied edges. Copying an additional stitch would require replacing an existing partner.
 
 Third, 173 predicted pairs with matching flip disagreed on a command. We tried copying either side, using the more confident bundle and averaging compatible amounts. Allowing the reference to select independently for each pair, including leaving it unchanged, raised the number of programs with correct operations and donors from 201 to 203. Even this upper bound left full numerical success unchanged at 119 when ignoring free edge positions and 78 when retaining them. The bound applies only to these choices on fixed stitch operands.
+
+## S321. Choosing seam partners before drawing a contour
+
+We added [optional mirror decisions](../docs/reflection-decoder-results.md) to the integer decoder for the image-based Height planner. Unlike the post-processing experiment in S320, a decision can replace an occupied partner and change the number of panels. The same image scores and exact endpoint coverage apply to all arms. An eligible panel can remain unpaired for a fixed cost of log(9)/2.
+
+| Requirement when active | Graph | Signed sewing order | Exact structure | Full sewn | Full exact | Orders on 42 unfamiliar graphs |
+|---|---:|---:|---:|---:|---:|---:|
+| Height | 331 | 323 | 195 | 119 | 78 | 6 |
+| Equal edge counts | 333 | 322 | 197 | 119 | 80 | 4 |
+| Also reverse the sewn mask | 333 | 322 | 197 | 119 | 80 | 4 |
+| Also reflect stitch partners | 334 | 323 | 198 | 119 | 80 | 4 |
+
+The last row restored two missing counterparts with correct addresses and flips, retaining the initiating stitches. Four designs gained a correct order and four lost one. The two losses on unfamiliar graphs occurred with the count preference alone. One removed two panels that carried a correct sewing order under renaming. The other increased the edge counts of two correctly asymmetric panels. The gains in complete programs under exact correspondence were already present with the count preference. None of the policies qualified for geometry generation.
+
+## S322. Which parts of the sewing program remain undecided?
+
+We [disclosed selected mirror declarations](../docs/reflection-information-results.md) to distinguish information about the inventory from constraints on partners. Of 1,384 reference pairs, 969 had identities and counts covered by the learned rules. All four interventions in this comparison use answers from the reference. Each disclosure includes the earlier ones.
+
+| Information available | Correct order | Complete numerical program | Correct order on unfamiliar graphs |
+|---|---:|---:|---:|
+| Image alone | 323 | 119 | 6 |
+| Required panel names | 324 | 119 | 7 |
+| Pairing of mirror panels and supported common count choices | 333 | 120 | 9 |
+| Exact counts of the paired panels | 354 | 124 | 13 |
+| Reversed masks and reflected stitch constraints | 362 | 125 | 13 |
+
+Of the 39 additional correct orders, only six passed numerical verification. We then [checked the offered commands](../docs/reflection-support-results.md) on these fixed plans. An answer-assisted selection of one available label per bundle and one intact vector per label could pass 38 of the 39. The test allows numerical vectors from other addresses with the same ordered typed code. Each garment still needs one consistent correspondence. On unfamiliar graphs this selection passed 11 of the 13 orders, compared with zero using the emitted commands. On the original autonomous layouts the same diagnostic passed five of six.
+
+We returned to image-only generation and [used the complete predicted layout](../docs/layout-reader-results.md) to retrieve training examples. A smoothed label adjustment and a vote for numerical vectors together raised full sewn success from 119 to 127 out of 500. The paired difference was +1.60 percentage points (95% interval +0.19 to +3.09). Using just the structural ranking for vector votes also recovered 127. Shuffling the training layouts relative to the command examples gave 117. The intervention reduced the number with all directions correct from 201 to 199 and gained no passes on unfamiliar contours. These are discrete program checks before curve generation. We retained the original drawing pipeline.
