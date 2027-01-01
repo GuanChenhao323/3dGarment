@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
+<title id="title">What does a second generated pattern contribute?</title>
+<desc id="desc">The blue and green segments count joint successes selected from spatial and 8B outputs. Orange counts additional successes available only with reference knowledge.</desc>
+<rect width="1080" height="440" fill="#fcfcfa"/>
+<text x="28" y="38" fill="#152f42" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start">What does a second generated pattern contribute?</text>
+<text x="28" y="68" fill="#495f6d" font-family="Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">Joint passes out of 500 images. The selector prefers the spatial drawing when both candidates pass their own checks.</text>
+<rect x="29.000" width="15.000" y="92" height="15" fill="#245782"/>
+<text x="51" y="105" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Spatial drawing passes</text>
+<rect x="293.000" width="15.000" y="92" height="15" fill="#008575"/>
+<text x="315" y="105" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Added by selecting 8B</text>
+<rect x="547.000" width="15.000" y="92" height="15" fill="#cd7228"/>
+<text x="569" y="105" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Available from 8B but missed</text>
+<text x="28" y="148" fill="#495f6d" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start">Generators</text>
+<text x="214" y="148" fill="#495f6d" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start">Rules</text>
+<text x="345" y="148" fill="#495f6d" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start">Candidates with a Joint pass</text>
+<text x="862" y="148" fill="#495f6d" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">First</text>
+<text x="946" y="148" fill="#495f6d" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">Selected</text>
+<text x="1044" y="148" fill="#495f6d" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">Union</text>
+<text x="28" y="186" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start">Height + Program</text>
+<text x="214" y="186" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Predicted</text>
+<rect x="345.000" width="416.000" y="170" height="22" fill="#245782"/>
+<rect x="761.000" width="42.667" y="170" height="22" fill="#008575"/>
+<rect x="803.667" width="21.333" y="170" height="22" fill="#cd7228"/>
+<text x="862" y="187" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">78</text>
+<text x="946" y="187" fill="#008575" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">86</text>
+<text x="1044" y="187" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">90</text>
+<text x="214" y="228" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Lookup</text>
+<rect x="345.000" width="394.667" y="212" height="22" fill="#245782"/>
+<rect x="739.667" width="21.333" y="212" height="22" fill="#008575"/>
+<rect x="761.000" width="16.000" y="212" height="22" fill="#cd7228"/>
+<text x="862" y="229" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">74</text>
+<text x="946" y="229" fill="#008575" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">78</text>
+<text x="1044" y="229" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">81</text>
+<text x="214" y="270" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Equal</text>
+<rect x="345.000" width="192.000" y="254" height="22" fill="#245782"/>
+<rect x="537.000" width="10.667" y="254" height="22" fill="#008575"/>
+<rect x="547.667" width="10.667" y="254" height="22" fill="#cd7228"/>
+<text x="862" y="271" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">36</text>
+<text x="946" y="271" fill="#008575" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">38</text>
+<text x="1044" y="271" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">40</text>
+<text x="28" y="312" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start">Direct + Geometry</text>
+<text x="214" y="312" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Lookup</text>
+<rect x="345.000" width="400.000" y="296" height="22" fill="#245782"/>
+<rect x="745.000" width="37.333" y="296" height="22" fill="#008575"/>
+<rect x="782.333" width="21.333" y="296" height="22" fill="#cd7228"/>
+<text x="862" y="313" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">75</text>
+<text x="946" y="313" fill="#008575" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">82</text>
+<text x="1044" y="313" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">86</text>
+<text x="214" y="354" fill="#152f42" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Equal</text>
+<rect x="345.000" width="202.667" y="338" height="22" fill="#245782"/>
+<rect x="547.667" width="10.667" y="338" height="22" fill="#008575"/>
+<rect x="558.333" width="16.000" y="338" height="22" fill="#cd7228"/>
+<text x="862" y="355" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">38</text>
+<text x="946" y="355" fill="#008575" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">40</text>
+<text x="1044" y="355" fill="#152f42" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end">43</text>
+<rect x="27.000" width="1018.000" y="286" height="1" fill="#bacbd1"/>
+<text x="28" y="392" fill="#495f6d" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Joint requires independent 2D verification, correct instructions and compliance with the issued program.</text>
+<text x="28" y="418" fill="#495f6d" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Union counts images where either output succeeds. It uses reference outcomes and is an upper bound.</text>
+</svg>
