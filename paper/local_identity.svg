@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 388" role="img" aria-labelledby="title desc">
+<title id="title">Fidelity and repair changes relative to Least</title>
+<desc id="desc">Points show paired means over 500 input images. Bars show percentile intervals from 10,000 resamples of target contour groups.</desc>
+<rect width="1080" height="388" fill="#fafbf9"/>
+<text x="28" y="38" font-family="Arial, sans-serif" font-size="25" fill="#142f42" font-weight="700" text-anchor="start">What changes when a panel resembles another original outline?</text>
+<text x="28" y="67" font-family="Arial, sans-serif" font-size="17" fill="#415b6c" font-weight="400" text-anchor="start">Both policies use the same trigger. Each point is a change from Least on the same generated drawings.</text>
+<text x="28" y="113" font-family="Arial, sans-serif" font-size="16" fill="#415b6c" font-weight="700" text-anchor="start">Primary</text>
+<text x="147" y="113" font-family="Arial, sans-serif" font-size="16" fill="#415b6c" font-weight="700" text-anchor="start">Restore</text>
+<text x="28" y="162" font-family="Arial, sans-serif" font-size="17" fill="#142f42" font-weight="700" text-anchor="start">Emitted</text>
+<text x="147" y="162" font-family="Arial, sans-serif" font-size="17" fill="#00695c" font-weight="700" text-anchor="start">Local</text>
+<text x="147" y="205" font-family="Arial, sans-serif" font-size="17" fill="#205d97" font-weight="700" text-anchor="start">Whole</text>
+<text x="28" y="248" font-family="Arial, sans-serif" font-size="17" fill="#142f42" font-weight="700" text-anchor="start">Procedure</text>
+<text x="147" y="248" font-family="Arial, sans-serif" font-size="17" fill="#00695c" font-weight="700" text-anchor="start">Local</text>
+<text x="147" y="291" font-family="Arial, sans-serif" font-size="17" fill="#205d97" font-weight="700" text-anchor="start">Whole</text>
+<line x1="28.00" y1="221.00" x2="1050.00" y2="221.00" stroke="#d9e0e4" stroke-width="1"/>
+<text x="254" y="113" font-family="Arial, sans-serif" font-size="17" fill="#142f42" font-weight="700" text-anchor="start">Stitch F1  (percentage points)</text>
+<line x1="258.00" y1="130.00" x2="258.00" y2="305.00" stroke="#d9e0e4" stroke-width="1.5"/>
+<text x="258.0" y="326" font-family="Arial, sans-serif" font-size="15" fill="#415b6c" font-weight="400" text-anchor="middle">-1</text>
+<line x1="398.00" y1="130.00" x2="398.00" y2="305.00" stroke="#8b9eaa" stroke-width="1.5"/>
+<text x="398.0" y="326" font-family="Arial, sans-serif" font-size="15" fill="#415b6c" font-weight="400" text-anchor="middle">0</text>
+<line x1="538.00" y1="130.00" x2="538.00" y2="305.00" stroke="#d9e0e4" stroke-width="1.5"/>
+<text x="538.0" y="326" font-family="Arial, sans-serif" font-size="15" fill="#415b6c" font-weight="400" text-anchor="middle">1</text>
+<line x1="381.09" y1="157.00" x2="434.61" y2="157.00" stroke="#00695c" stroke-width="3"/>
+<line x1="381.09" y1="152.00" x2="381.09" y2="162.00" stroke="#00695c" stroke-width="2"/>
+<line x1="434.61" y1="152.00" x2="434.61" y2="162.00" stroke="#00695c" stroke-width="2"/>
+<circle cx="408.43" cy="157" r="6" fill="#00695c" />
+<text x="624" y="162" font-family="Arial, sans-serif" font-size="17" fill="#00695c" font-weight="700" text-anchor="end">+0.07</text>
+<line x1="400.59" y1="200.00" x2="481.24" y2="200.00" stroke="#205d97" stroke-width="3"/>
+<line x1="400.59" y1="195.00" x2="400.59" y2="205.00" stroke="#205d97" stroke-width="2"/>
+<line x1="481.24" y1="195.00" x2="481.24" y2="205.00" stroke="#205d97" stroke-width="2"/>
+<circle cx="438.89" cy="200" r="6" fill="#205d97" />
+<text x="624" y="205" font-family="Arial, sans-serif" font-size="17" fill="#205d97" font-weight="700" text-anchor="end">+0.29</text>
+<line x1="384.80" y1="243.00" x2="459.47" y2="243.00" stroke="#00695c" stroke-width="3"/>
+<line x1="384.80" y1="238.00" x2="384.80" y2="248.00" stroke="#00695c" stroke-width="2"/>
+<line x1="459.47" y1="238.00" x2="459.47" y2="248.00" stroke="#00695c" stroke-width="2"/>
+<circle cx="419.77" cy="243" r="6" fill="#00695c" />
+<text x="624" y="248" font-family="Arial, sans-serif" font-size="17" fill="#00695c" font-weight="700" text-anchor="end">+0.16</text>
+<line x1="420.74" y1="286.00" x2="527.51" y2="286.00" stroke="#205d97" stroke-width="3"/>
+<line x1="420.74" y1="281.00" x2="420.74" y2="291.00" stroke="#205d97" stroke-width="2"/>
+<line x1="527.51" y1="281.00" x2="527.51" y2="291.00" stroke="#205d97" stroke-width="2"/>
+<circle cx="469.93" cy="286" r="6" fill="#205d97" />
+<text x="624" y="291" font-family="Arial, sans-serif" font-size="17" fill="#205d97" font-weight="700" text-anchor="end">+0.51</text>
+<text x="669" y="113" font-family="Arial, sans-serif" font-size="17" fill="#142f42" font-weight="700" text-anchor="start">Net repairs per 100 images</text>
+<line x1="673.00" y1="130.00" x2="673.00" y2="305.00" stroke="#d9e0e4" stroke-width="1.5"/>
+<text x="673.0" y="326" font-family="Arial, sans-serif" font-size="15" fill="#415b6c" font-weight="400" text-anchor="middle">-25</text>
+<line x1="813.00" y1="130.00" x2="813.00" y2="305.00" stroke="#8b9eaa" stroke-width="1.5"/>
+<text x="813.0" y="326" font-family="Arial, sans-serif" font-size="15" fill="#415b6c" font-weight="400" text-anchor="middle">0</text>
+<line x1="953.00" y1="130.00" x2="953.00" y2="305.00" stroke="#d9e0e4" stroke-width="1.5"/>
+<text x="953.0" y="326" font-family="Arial, sans-serif" font-size="15" fill="#415b6c" font-weight="400" text-anchor="middle">25</text>
+<line x1="804.64" y1="157.00" x2="815.36" y2="157.00" stroke="#00695c" stroke-width="3"/>
+<line x1="804.64" y1="152.00" x2="804.64" y2="162.00" stroke="#00695c" stroke-width="2"/>
+<line x1="815.36" y1="152.00" x2="815.36" y2="162.00" stroke="#00695c" stroke-width="2"/>
+<circle cx="810.76" cy="157" r="6" fill="#00695c" />
+<text x="1039" y="162" font-family="Arial, sans-serif" font-size="17" fill="#00695c" font-weight="700" text-anchor="end">-0.40</text>
+<line x1="700.21" y1="200.00" x2="767.12" y2="200.00" stroke="#205d97" stroke-width="3"/>
+<line x1="700.21" y1="195.00" x2="700.21" y2="205.00" stroke="#205d97" stroke-width="2"/>
+<line x1="767.12" y1="195.00" x2="767.12" y2="205.00" stroke="#205d97" stroke-width="2"/>
+<circle cx="735.72" cy="200" r="6" fill="#205d97" />
+<text x="1039" y="205" font-family="Arial, sans-serif" font-size="17" fill="#205d97" font-weight="700" text-anchor="end">-13.80</text>
+<line x1="801.00" y1="243.00" x2="815.32" y2="243.00" stroke="#00695c" stroke-width="3"/>
+<line x1="801.00" y1="238.00" x2="801.00" y2="248.00" stroke="#00695c" stroke-width="2"/>
+<line x1="815.32" y1="238.00" x2="815.32" y2="248.00" stroke="#00695c" stroke-width="2"/>
+<circle cx="809.64" cy="243" r="6" fill="#00695c" />
+<text x="1039" y="248" font-family="Arial, sans-serif" font-size="17" fill="#00695c" font-weight="700" text-anchor="end">-0.60</text>
+<line x1="716.21" y1="286.00" x2="776.50" y2="286.00" stroke="#205d97" stroke-width="3"/>
+<line x1="716.21" y1="281.00" x2="716.21" y2="291.00" stroke="#205d97" stroke-width="2"/>
+<line x1="776.50" y1="281.00" x2="776.50" y2="291.00" stroke="#205d97" stroke-width="2"/>
+<circle cx="748.04" cy="286" r="6" fill="#205d97" />
+<text x="1039" y="291" font-family="Arial, sans-serif" font-size="17" fill="#205d97" font-weight="700" text-anchor="end">-11.60</text>
+<text x="28" y="365" font-family="Arial, sans-serif" font-size="16" fill="#415b6c" font-weight="400" text-anchor="start">500 development images including 32 rejections. Bars show 95% intervals from 10,000 paired resamples of contour groups.</text>
+</svg>

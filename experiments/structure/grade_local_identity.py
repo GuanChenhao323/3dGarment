@@ -13,7 +13,7 @@ from experiments.structure import local_identity as src
 base = src.base
 store = src.free.store
 m = prev.m
-STUDY = "grade_local_identity"
+STUDY = "local_identity_audit"
 CONTROL = "204b5fafda711875bf4c753c5310d23b01b912932c84da7413678b051b3399e5"
 GROUPS = "6c061506d8f92ba71b789b04324871588c7ec7d2b92744f5d4072d669ee621bd"
 MODES = ("least", "whole", "local")
@@ -150,7 +150,7 @@ def tables(rows):
                         },
                     }
                 )
-    return {"identity_scores.csv": scores, "identity_pairs.csv": pairs}
+    return {"local_identity_scores.csv": scores, "local_identity_pairs.csv": pairs}
 
 
 def run(root, val, adr, refs, receipt, full, published):

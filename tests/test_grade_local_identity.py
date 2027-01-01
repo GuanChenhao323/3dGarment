@@ -36,9 +36,9 @@ def test_include_failures_in_paired_means():
     }
     rows = [{"group": i % 4, "result": result if i >= 32 else None} for i in range(500)]
     tables = g.tables(rows)
-    s = tables["identity_scores.csv"][2]
+    s = tables["local_identity_scores.csv"][2]
     assert s["f1_ppm"] == 468000
     assert s["changed"] == s["partial"] == 468
-    p = next(x for x in tables["identity_pairs.csv"] if x["metric"] == "f1")
+    p = next(x for x in tables["local_identity_pairs.csv"] if x["metric"] == "f1")
     assert p["delta_ppm"] == p["lo_ppm"] == p["hi_ppm"] == 234000
     assert p["down"] == 0 and p["up"] == 468
