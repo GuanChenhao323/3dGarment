@@ -1,0 +1,13 @@
+source,arm,lost,recovered,new_loss,explained,project
+both,isolated,15,6,2,0,0
+both,narrow,15,6,3,0,0
+both,preserve,15,10,2,0,0
+pair,isolated,15,6,1,0,0
+pair,narrow,15,6,2,0,0
+pair,preserve,15,10,1,0,0
+geometry,isolated,6,1,1,0,0
+geometry,narrow,6,1,1,0,0
+geometry,preserve,6,2,1,0,0
+program,isolated,3,2,0,0,0
+program,narrow,3,2,0,0,0
+program,preserve,3,3,0,0,0
