@@ -24,3 +24,22 @@ Among the ten missing reflected counterparts with occupied operands, Size restor
 Joint differed from Mask on five designs, all with familiar graphs. Their changes in correct named stitches were −2, +6, +1, −1 and 0. Only the +6 case gained an entire correct sewing order. None gained numerical success. Against Height, Joint gained four orders and lost four, a net 0.00 percentage points with a paired 95% interval of −1.11 to +1.11 across 325 contour groups. Retaining free positions recovered two additional numerical programs, both already recovered by Size.
 
 All three alternatives lost two orders on the 42 unfamiliar graphs (6 to 4), with no gains. The losses were already present at Size. One correct order up to relabeling became a 14-panel plan for a 16-panel reference. The named extra count improved by two. In the other design all ten panel sizes were originally correct. Two panels grew from 10 to 12 and 11 to 13 edges, eliminating genuine asymmetry. These effects motivate the [reference information test](reflection-information.md). No policy met the criteria for drawing and projection.
+
+## Reproduction
+
+Use the archive inputs, inputs array and one-thread [setup](band-degree-coverage-results.md#reproduction) and the [run_stage function](repeated-presence-results.md#reproduction). The [earlier mirror study](reflected-vertices-results.md#reproduction) provides the linked training cache, Height plans and correspondence grades. These commands run the eight-case pilot and verification, followed by the inclusive 500 and verification. All records stay in the private study root.
+
+```bash
+run_stage experiments.structure.reflection_decoder "${inputs[@]}"
+run_stage experiments.structure.grade_reflection_decoder "$ROOT" "$PAIRED" "$REFS"
+python -B -m pytest -q -p no:cacheprovider tests/test*reflection_decoder*.py tests/test_reflection_feasibility.py
+```
+
+For the five-plan check, compare the selected option vectors in the two corresponding arms of each prediction and subtract their correct named stitch counts in the grade. For the two unfamiliar losses, keep the novel cases where Height passed order and Size failed. Decode the named loop lengths for both plans and compare to reference panel edge counts before computing the differences. These checks are retrospective.
+
+Protocol 7707e2a0, decoder be7e84f4, evaluator f17a995a, aggregate verification 726f0fa7.
+
+```text
+reflection_decoder        1fa5e31d999555bbd58f0b0bb71005bef5abe34ae4eeca8cd28dc22fceca288b
+reflection_decoder_grade  ddcc65a18d77ff9518f5dcb3b48fd92193b6db7878585efb4af15e94ee231d0e
+```
