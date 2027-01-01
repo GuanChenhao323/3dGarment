@@ -1,0 +1,5 @@
+endpoint,group,designs,edits,neither,geometry,named,both,oriented
+ratio,unseen,111,164,70,7,70,17,24
+ratio,novel,42,73,33,2,33,5,7
+physical,unseen,111,152,64,7,64,17,24
+physical,novel,42,68,30,2,31,5,7
