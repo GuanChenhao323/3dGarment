@@ -2149,3 +2149,22 @@ We used [Least](../docs/protect-raw-results.md) on the 500 Program drawings and 
 Under Emitted, 82 drawings triggered. Of the original 289 net directed repairs, Local retained 287 and Whole retained 220 in aggregate. Their respective gains in mean stitch F1 were .000745 [−.001208, .002615] and .002921 [.000185, .005946]. Intervals use 10,000 paired resamples of 325 contour groups. Local missed the [decision threshold](../docs/local-identity.md). Procedure also missed it. [All changes and reproduction](../docs/local-identity-results.md).
 
 No choice of rollback changed which drawings passed Verified or Joint within either reader. Procedure added two verifications beyond Emitted and no Joint passes. A selector with access to the reference could attain at most 78 Verified and 64 Joint by choosing among these six intact outputs. A larger Joint count requires a new candidate.
+
+## S327. Two independent drawings of the same design
+
+We reused [Height](../docs/height-drawings-results.md) and [Program](../docs/paired8-results.md) on the same 500 images. Each supplied its own free contours, partners and commands. A selector checks the cut and all supplied requests at 3 mm. It takes Program when Height fails and Program passes. We froze the choices before consulting the independent scores. [S497 and S498](../docs/paired-proposals-results.md) give the exact rules, crossovers and paired intervals.
+
+![Selected and missed successes at two drawing attempts per image](paired_proposals.svg)
+
+The two generators passed Joint on 52 common designs. Height passed on another 26 and Program on another 12. Selection retained all 78 Height passes and recovered eight more. The four missed cases all passed both internal checks on both candidates. None of the 111 unfamiliar contours passed independent verification with either predicted candidate.
+
+| Commands and drawings | Verified | Joint | Mean IoU | Stitch F1 |
+|---|---:|---:|---:|---:|
+| Equality on Height and Program | 76 | 38 | .7382 | .7627 |
+| Lookup on Height and Program | 96 | 78 | .7407 | .7589 |
+| Predicted on Height and Program | 93 | 86 | .7416 | .7639 |
+| Lookup on Direct and Geometry | 95 | 82 | .7410 | .7600 |
+
+On fixed proposals, swapping lookup for prediction improved Joint by 1.6 percentage points [0.55, 2.80] under paired contour resampling. Switching only the executed program accounted for 1.5 points averaged over both substitution orders. Five of the eight new Joint cases had already passed geometric verification. All seven lost verifications had failed instruction agreement under lookup. Thus Joint can improve while fewer drawings meet independent geometric requirements.
+
+The gains cover only four signed sewing orders. Against the independently generated lookup pair, the Joint difference was 0.8 points [−0.67, 2.35]. Compared with Height alone, the predicted selector lost .002915 in mean IoU and .005419 in stitch F1, exceeding the .002 tolerances. We retain the [registered single-drawing comparison](../docs/reserved-e1.md).
