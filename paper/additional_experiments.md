@@ -1950,3 +1950,9 @@ Within each named panel set in training, we took ordered pairs of distinct stitc
 *Exact recovery in the figure requires the right count for every named pair. The graph comparison below allows panel renaming. The evaluator chooses a plan using the reference.*
 
 Among 42 unfamiliar graphs, eight initial predictions were correct. Adding the individual changes made nine available. Connected changes yielded 12 and whole changes 14. On all 500 images, whole changes raised graph availability from 331 to 375. Yet always taking the first whole change when proposed lost 328 correct graphs and gained 25, counting an infeasible first change as a failure. This gap motivates testing an explicit decision to keep the original plan.
+
+## S311. Can the training images identify when to keep a proposed change?
+
+For each applicable change we [compared the query image](../docs/transition-votes-results.md) with training images from both sides of that change. Each side of a comparison was represented by its mean normalized image descriptor, normalized again. The two sides shared the same panel inventory. The selector accepted a proposal only if the nearest three comparisons all favored the proposed side, then took the highest mean advantage. Otherwise it kept the original.
+
+On 500 development images the selector made 65 changes using the Whole dictionary. It recovered six correct graphs and lost 30, a paired difference of −4.8 percentage points (95% contour-group interval −7.40 to −2.43). Shifting the query by 250 images gained six and lost 76. All 44 potential gains had enough comparisons, but only six received unanimous support. On the 42 unfamiliar graphs, none of the six potential gains passed that step. Requiring only the nearest comparison recovered one graph and broke five. We retained the original prediction.
