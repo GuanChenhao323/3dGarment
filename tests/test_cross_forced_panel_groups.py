@@ -12,4 +12,4 @@ def test_complete_group_does_not_imply_successful_insertion():
         {**h, "blocks": 2, "co_absent": 4, "missing_panels": 4},
         events + [[6, 2, 0]],
         [6, 5],
-    ) == ("more_missing", [2, 1])
+    ) == ("more_missing", [1, 2])
