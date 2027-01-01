@@ -1,0 +1,6 @@
+arm,sewn_full,novel_full,exact_full,sewn_side,eligible
+first,0,0,0,1,0
+second,0,0,0,0,0
+midpoint,0,0,0,0,0
+confidence,0,0,0,1,0
+bound,0,0,0,2,0

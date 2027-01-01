@@ -1,0 +1,4 @@
+group,n,eligible,pairs,numeric,ties,capped,max_choices,affected,viable,first,second,midpoint,confidence
+all,500,1365,173,144,0,0,1024,102,43,102,102,89,102
+unseen,111,328,65,54,0,0,256,40,5,40,40,34,40
+novel,42,180,38,31,0,0,256,21,2,21,21,18,21
