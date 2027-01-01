@@ -64,3 +64,35 @@ def test_presence_accounting():
     assert records("repeated_presence_gate") == [
         {**check, "advance": int(all(check.values()))}
     ]
+
+
+def test_rank_denominators():
+    base = {
+        r["group"]: r
+        for r in records("repeated_presence_scores")
+        if r["method"] == "height"
+    }
+    rows = records("repeated_presence_ranks")
+    assert len(rows) == 16
+    for g, s in base.items():
+        sub = [r for r in rows if r["group"] == g]
+        assert {r["method"] for r in sub} == {
+            "all_slots",
+            "panels",
+            "shift_all_slots",
+            "shift_panels",
+        }
+        for k in ("n", "cases", "events", "graph_ok", "candidates"):
+            assert len({r[k] for r in sub}) == 1
+        for r in sub:
+            assert r["n"] == s["n"]
+            assert (
+                s["blocks"]
+                == r["events"]
+                >= r["top3"]
+                >= r["top1"]
+                >= r["graph_miss_top1"]
+            )
+            assert r["n"] >= r["cases"] >= r["all_in_three"]
+            assert r["cases"] >= r["graph_ok"] + r["graph_miss_top1"]
+            assert r["top1"] <= r["cases"] <= r["events"] <= r["rank_sum"]
