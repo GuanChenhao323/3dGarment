@@ -8,6 +8,24 @@ Start with the [CPU replay](../docs/stitch-program-replay.md) for an executable 
 - [Paired image generation](../docs/paired-validation.md) and [8B development comparison](../docs/paired8-results.md) cover the two adapters and fixed-drawing interventions. [Reserved E1](../docs/reserved-e1.md) is separate.
 - [Rematching after projection](../docs/timing-rematch-results.md) and [panel assignment](../docs/timing-assignment-results.md) use privileged information for diagnosis. [Blind displacement limits](../docs/blind-radius.md) and [panel support training](../docs/panel-extent.md) specify the image-only follow-ups.
 
+### Asking about one gather and locating an edit
+
+For a local check of the reported counts and figures, install pytest and run this from the repository root. All inputs for these tests are aggregate tables and paper sources. No server, weights or private patterns are required.
+
+```sh
+python -B -m pytest -q -p no:cacheprovider \
+    tests/test_one_gather_tables.py tests/test_query_gather_tables.py \
+    tests/test_edit_address_tables.py tests/test_edit_scope_tables.py \
+    tests/test_edited_join_tables.py tests/test_edit_map_tables.py tests/test_edit_evidence.py
+```
+
+For independent recomputation on the research server, keep the private case files in the original study directories. Follow the linked reproduction sections in order. The two response policies share the same question and answer on each design.
+
+1. [Select a stitch and simulate a response](../docs/one-gather-results.md#reproduction) for 500 development inputs. The 154 answers use target declarations. A decline or an absent question keeps the original commands.
+2. [Trace the question through native edits](../docs/query-gather-response-results.md#reproduction) on 111 unfamiliar contours. Of these, 73 supplied the 152 edits that changed a ratio of sewing lengths. Multiple edits can belong to one design.
+3. [Check the available addresses](../docs/edit-address-capacity-results.md#reproduction) and [rank proposed sets](../docs/edit-scope-proposals-results.md#reproduction). Generate proposals for every image before comparing them with the held-out edits.
+4. [Transfer the affected joins](../docs/edited-join-transfer-results.md#reproduction) to the original Coupled and 8B drawings, then [cross panel and edge assignment](../docs/edit-map-crossing-results.md#reproduction). These steps change no generated coordinates. The original geometric matcher remains the independent control.
+
 The source-record experiments below rely on different inputs and denominators.
 
 ## Checking the source-record results

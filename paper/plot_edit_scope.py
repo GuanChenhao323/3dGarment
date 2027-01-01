@@ -29,13 +29,15 @@ def figure():
         if (r["group"], r["endpoint"]) == ("unseen", "physical")
     }
     top = rows["soft", 3]
+    if rows["pairs", 3] != top:
+        raise ValueError("Rankings no longer give an equal number of hits")
     available = rows["dictionary", 0]
     shared = int(data["both"])
     named = int(data["named"]) + shared
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="595" viewBox="0 0 1050 595" role="img" aria-labelledby="title desc">',
         '<title id="title">Which generated seams belong to an edit?</title>',
-        '<desc id="desc">Membership of the 152 affected groups in generated assignments, before evaluating any edit operation. Counts depend strongly on the correspondence rule.</desc>',
+        f'<desc id="desc">Membership of the {n} affected groups in generated assignments, before evaluating any edit operation. Counts depend strongly on the correspondence rule.</desc>',
     ]
 
     def rect(x, y, w, h, c):
@@ -75,7 +77,7 @@ def figure():
     text(
         34,
         291,
-        "Training frequency and image probabilities each placed 38 exact sets in their first three suggestions.",
+        f"Training frequency and image probabilities each placed {top} exact sets in their first three suggestions.",
         17,
         MUTED,
     )

@@ -24,7 +24,7 @@ The second and third claims place stronger demands on the method. A system can s
 
 ## 2. Relation to prior work
 
-**Panel identity.** [NeuralTailor](https://arxiv.org/pdf/2201.13063#page=6) studies class-specific panel slots and assignment between sets of panels. [SewFusion](https://arxiv.org/html/2609.23548v1) includes panel identity in the topology sequence alongside edge types and stitch tags. An identity can tell a generator which panel to draw. A separate question is whether an evaluator can recognize the intended panel from its outline. We vary these two sources of correspondence on fixed drawings in the editing study.
+**Panel identity.** [NeuralTailor](https://arxiv.org/abs/2201.13063) studies class-specific panel slots and assignment between sets of panels. [SewFusion](https://arxiv.org/html/2609.23548v1) includes panel identity in the topology sequence alongside edge types and stitch tags. An identity can tell a generator which panel to draw. A separate question is whether an evaluator can recognize the intended panel from its outline. We vary these two sources of correspondence on fixed drawings in the editing study.
 
 **Predicting structure before parameters.** [GarmentWeaver](https://arxiv.org/html/2608.30550v1) selects relevant branches of a garment specification and fills their parameters before conversion to GarmentCode. Our [pair experiment](../docs/typed-pair-results.md) separates the number of joins between generated panels from the operations on those joins. For example, a pair joined twice could require one equality and one gather. The decoder must still decide which particular edges carry each request.
 
