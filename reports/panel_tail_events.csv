@@ -1,0 +1,10 @@
+group,arm,control,shared_signed,tie,gain_oriented,gain_kind,gain_directed,gain_full,loss_oriented,loss_kind,loss_directed,loss_full
+all,incident,height,303,493,2,2,0,0,1,1,0,1
+all,incident,permuted,300,487,4,3,0,0,4,1,0,1
+all,permuted,height,298,490,4,1,0,0,3,2,0,0
+unseen,incident,height,27,108,1,0,0,0,1,1,0,0
+unseen,incident,permuted,27,107,2,0,0,0,1,1,0,0
+unseen,permuted,height,26,110,0,0,0,0,1,0,0,0
+novel,incident,height,4,42,0,0,0,0,0,0,0,0
+novel,incident,permuted,4,42,0,0,0,0,0,0,0,0
+novel,permuted,height,4,42,0,0,0,0,0,0,0,0
