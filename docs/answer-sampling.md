@@ -1,0 +1,9 @@
+# S470. Locating the lost mesh passes
+
+The [transfer counts](../reports/tied_answer_transfer.csv) show that a new Tied AA Joint success failed meshing after its DXF readback passed. Diagnose every lost mesh pass from the three S469 arms. An observation is a design in an arm. The same design can occur in several arms. Keep the 25 mm result as the original result. This retrospective test cannot establish population gains.
+
+First reconstruct each failed parent and locate every independent violation on the actual rest mesh. Compare residuals on analytic curves, the standard mesh, and a uniform 10 mm rest mesh. Check actual edge lengths against the sampled chords before triangulation. If they differ by more than 0.000001 mm, stop and investigate mesh creation. Record whether one side loses more length than the other, including operation type, without releasing individual patterns.
+
+Then apply the existing [Program and Curvature schedules](seam-sampling.md) unchanged. Both begin at 25 mm and use the same number of additional boundary vertices. Only Program sees the issued instruction and neither receives independent declarations. Require both checks on all seams and a valid mesh, counting any new error. Compare the 10 mm result separately since it has a different budget. Use all failed parents, report the newly gained subset separately and replay the first failure before the rest. No new drawing, solving or editing. Use a private directory for records and report only aggregate counts and errors.
+
+If the issued rule recovers every lost AA pass without creating a new error, check the four AA gains and HH controls in assembly using the standard mesh and include the corrected version for the affected pair. If the geometric schedule also works, make no claim of a benefit over that control. If the discrepancy survives refinement, prioritize the affected curve or instruction before simulating it. This does not change the main image comparison.
