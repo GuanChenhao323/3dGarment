@@ -1,0 +1,21 @@
+# S475. Choosing reflected panels and seam partners in one decoder
+
+The post-generation [reflection tests](reflected-vertices-results.md) found ten missing counterparts at occupied positions and no available positions. Freeing an edge requires reconsidering its current partner. We will let an image decoder change the two boundary masks and the partners at the same time. [Reflection Symmetry in Textured Sewing Patterns](https://igl.ethz.ch/projects/reflection-symmetry-sewing/) uses interactive symmetry specification for coordinated deformation and texture alignment. [Learning-based Seam Correspondence Reconstruction](https://arxiv.org/abs/2607.21213) infers connections and sewing correspondences given panel geometry. Here masks, panel presence and operands are decisions, before generating curves. The development planner uses named slots and training-derived local vocabularies, limiting what this test can demonstrate about free-form generation.
+
+## Intervention
+
+Freeze the original Height logits, 10,000 training examples, 500 development images, legal mask and stitch options, endpoint coverage, action limit and conditional operation readout. No evaluation targets enter generation. Use the S472 training declarations. Its 29 (A,B,n) rules have 17 disjoint panel pairs across sizes. Of 50,523 eligible training incidences, 4,571 have no equal-size partner. Among the 22,976 equal-size occurrences, 21,944 declare vertical reflection. Keep asymmetry possible even with both panels present.
+
+Introduce a binary link for each rule, which can only be active if both panels have n edges. Charge half log(9) per eligible panel incidence without an active link in addition to the original summed logit regret. Thus failing to link two eligible panels costs log(9), based on the 90% threshold used for the rules. This weight is a fixed preference, with no claim of calibrated probability. Missing both panels incurs no cost, so check omissions and extras. Use three nested feasibility sets.
+
+* Size only requires the two counts to agree when linked.
+* Mask also requires the binary sewn masks to be reversals of each other.
+* Joint also requires that any stitch with both edges in active links has its reflected stitch with identical flip. Use the original edge index n−1−j under reflection. Cover self seams and stitches between partners as well. A link can turn off to resolve a conflict.
+
+Retain Height when its legal optimum already incurs no extra charge. Otherwise solve the extended binary program with the existing 2,000 node limit, one thread, zero relative gap and strictly nonnegative regret and slack costs. A feasible incumbent permits safe pruning of options costlier than its full objective. Keep failures in the denominator. Independently rebuild and check active links, objective and coverage. Record private plans and link decisions. Pilot eight, verify them, run all and verify. Seal before grading.
+
+## Independent evaluation
+
+Use the [S473 evaluator](reflected-stitches.md) for the original signed sewing order and full instruction checks with and without free positions. Also report multigraph, panel omissions and extras, link precision against the declared names, changes in panel count and stitch partners, original occupied conflicts, reference-supported recoveries and collateral damage. Keep the full 500, 111 unfamiliar contours and nested 42 unfamiliar graphs. For the ten original missing counterparts, distinguish correct reflected partner and flip, disappearance of the initiating seam, persistence of the conflict and deletion of the endpoint. A match at a predicted address can be wrong. Track originally correct named stitches lost and newly correct ones. Compare policies using paired changes and the frozen reference-contour bootstrap. Report rejection and coverage for all arms.
+
+Advance a policy to Coupled geometry if it improves signed sewing order by five net designs overall or two net on the 42, with no net loss of exact structures or sewn full programs overall. Only attribute a gain to explicit stitch coupling if Joint beats Mask by these same margins. If several qualify, compare all qualifiers to unchanged Height. Otherwise use the first stage where coverage falls to decide whether the bottleneck is the learned link, the boundary mask or the partner constraint. No E1 use.
