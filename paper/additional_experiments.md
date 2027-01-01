@@ -1930,3 +1930,13 @@ The sum completed on 418 of 500 designs. With rejections retained as failures, c
 *In the upper panel, an evaluator supplies the true counts. The lower panel evaluates predictions made from the image. A pair is retained if both of its panel names appear in the predicted and target sets. A missing connection on such a pair still counts as an error.*
 
 The [reference-assisted diagnostic](../docs/retained-count-witnesses-results.md) kept every previously correct count fixed. The solver could then repair 388 of 444 retained pair errors, including 112 of 121 on unfamiliar graphs. On the 418 completed cases, independent link probabilities favored the reference at 58 errors. Weighting by all compatible completions reversed 57 of these preferences. On 26 of the 31 affected designs, all locally favored corrections could hold simultaneously without breaking a previously correct count. The legal alternatives often exist, yet the image score favors a different combination. Simply choosing by the independent link probabilities fixed 49 retained errors and introduced 70.
+
+## S309. Can the image identify which counts to change?
+
+For every alternative count with higher independent probability than the current choice, we [forced that count](../docs/count-challenge-results.md) and solved again for all other decisions on the generated panel set. Of 411 proposals, 271 were feasible. Among these, 84 corrected the count on the proposed pair and 140 damaged a correct count. The mean score gain on that pair was almost identical for the two groups. Even a successful local correction often required a different mask or a new assignment of edges elsewhere.
+
+![Local count gains and paired changes in complete graphs](count_challenge.svg)
+
+*Panel A averages over proposals. The last row sums the five preceding terms before rounding. Panel B counts designs. Focal uses only the proposed count gain. Net sums gains over all counts. Agree requires both global and local image features to increase this sum. Shift uses another image for the local contribution test.*
+
+Agree changed 27 of 500 predictions. It repaired 21 pair counts and broke 21, gaining four complete graphs and losing six. The paired difference was −0.4 percentage points (95% contour-group interval −1.70 to +0.85). Even with a reference to choose among the original and all alternatives, graph recovery on the 42 unfamiliar multigraphs rose only from eight to nine. Further selection on this list cannot meet the registered target.

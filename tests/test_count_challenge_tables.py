@@ -89,3 +89,25 @@ def test_count_challenge_decomposition():
         )
         if r["type"] == "fix":
             assert r["prior_solved"] == old[r["group"]]
+
+
+def test_figure_compares_each_method_to_height():
+    from xml.etree import ElementTree
+
+    from paper.plot_count_challenge import HERE, figure
+
+    svg = figure()
+    assert (HERE / "count_challenge.svg").read_bytes() == svg.encode()
+    labels = [
+        e.text
+        for e in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")
+    ]
+    for r in records("count_challenge_pairs"):
+        if (r["group"], r["control"], r["metric"]) != (
+            "all",
+            "height",
+            "incidence",
+        ) or r["method"] == "available":
+            continue
+        pos = labels.index(r["method"].capitalize())
+        assert labels[pos + 1 : pos + 3] == [f"{r['loss']} lost", f"{r['gain']} gained"]

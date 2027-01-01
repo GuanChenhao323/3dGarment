@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="706" viewBox="0 0 1080 706" role="img" aria-labelledby="title desc">
+<title id="title">Which stitch counts should change?</title>
+<desc id="desc">Mean score changes for feasible proposals by outcome at the focal pair, followed by graph gains and losses per selection policy.</desc>
+<rect x="0" y="0" width="1080" height="706" fill="#fbfcfa"/>
+<text x="34" y="45" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#163649">Local scores rise by similar amounts for helpful and harmful edits</text>
+<text x="34" y="85" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">A    Mean score change per feasible proposal</text>
+<text x="34" y="117" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Each proposal forces a new stitch count on one panel pair and lets the rest of the plan adjust.</text>
+<text x="34" y="193" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Focal count</text>
+<text x="404" y="154" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#007265">Corrects count   (n = 84)</text>
+<rect x="506" y="168" width="1" height="216" fill="#96adb9"/>
+<rect x="506" y="179" width="22.36092857142857" height="16" fill="#007265"/>
+<text x="610" y="193" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">+1.24</text>
+<text x="835" y="154" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#a5461f">Breaks count   (n = 140)</text>
+<rect x="937" y="168" width="1" height="216" fill="#96adb9"/>
+<rect x="937" y="179" width="23.08577142857143" height="16" fill="#a5461f"/>
+<text x="1041" y="193" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">+1.28</text>
+<text x="34" y="230" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Other counts</text>
+<rect x="484.87635714285716" y="216" width="21.12364285714286" height="16" fill="#007265"/>
+<text x="610" y="230" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-1.17</text>
+<rect x="895.7505571428571" y="216" width="41.24944285714286" height="16" fill="#a5461f"/>
+<text x="1041" y="230" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-2.29</text>
+<text x="34" y="267" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Focal addresses</text>
+<rect x="497.8712857142857" y="253" width="8.128714285714285" height="16" fill="#007265"/>
+<text x="610" y="267" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-0.45</text>
+<rect x="937" y="253" width="8.218285714285715" height="16" fill="#a5461f"/>
+<text x="1041" y="267" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">+0.46</text>
+<text x="34" y="304" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Other addresses</text>
+<rect x="429.4622857142857" y="290" width="76.53771428571429" height="16" fill="#007265"/>
+<text x="610" y="304" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-4.25</text>
+<rect x="870.0934857142857" y="290" width="66.9065142857143" height="16" fill="#a5461f"/>
+<text x="1041" y="304" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-3.72</text>
+<text x="34" y="341" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Panel masks</text>
+<rect x="410.3582857142857" y="327" width="95.64171428571429" height="16" fill="#007265"/>
+<text x="610" y="341" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-5.31</text>
+<rect x="771.742" y="327" width="165.25799999999998" height="16" fill="#a5461f"/>
+<text x="1041" y="341" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-9.18</text>
+<text x="34" y="378" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">Full plan</text>
+<rect x="326.92914285714284" y="364" width="179.07085714285716" height="16" fill="#007265"/>
+<text x="610" y="378" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-9.95</text>
+<rect x="694.8901000000001" y="364" width="242.10989999999998" height="16" fill="#a5461f"/>
+<text x="1041" y="378" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#163649">-13.45</text>
+<rect x="34" y="402" width="1007" height="1" fill="#c7d7dd"/>
+<text x="34" y="440" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">B    Whole graphs gained and lost relative to the original prediction</text>
+<text x="34" y="474" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Each policy can replace at most one plan per design. All 500 designs enter the comparison.</text>
+<text x="34" y="516" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Focal</text>
+<rect x="202" y="501" width="408" height="17" fill="#a5461f"/>
+<rect x="611" y="501" width="120" height="17" fill="#007265"/>
+<text x="790" y="516" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#a5461f">34 lost</text>
+<text x="904" y="516" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#007265">10 gained</text>
+<text x="34" y="554" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Net</text>
+<rect x="382" y="539" width="228" height="17" fill="#a5461f"/>
+<rect x="611" y="539" width="84" height="17" fill="#007265"/>
+<text x="790" y="554" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#a5461f">19 lost</text>
+<text x="904" y="554" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#007265">7 gained</text>
+<text x="34" y="592" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">Agree</text>
+<rect x="538" y="577" width="72" height="17" fill="#a5461f"/>
+<rect x="611" y="577" width="48" height="17" fill="#007265"/>
+<text x="790" y="592" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#a5461f">6 lost</text>
+<text x="904" y="592" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#007265">4 gained</text>
+<text x="34" y="630" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Shift</text>
+<rect x="538" y="615" width="72" height="17" fill="#a5461f"/>
+<rect x="611" y="615" width="24" height="17" fill="#007265"/>
+<text x="790" y="630" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#a5461f">6 lost</text>
+<text x="904" y="630" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#007265">2 gained</text>
+<text x="34" y="676" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">Panel A groups proposals by the focal pair. Panel B requires every connection and its multiplicity to match.</text>
+</svg>
