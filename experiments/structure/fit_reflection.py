@@ -83,6 +83,7 @@ def extract(paired, source, full):
     if len(order) != 10000:
         raise ValueError("Duplicated training ID")
     rows = {}
+    excluded = Counter()
     h = hashlib.sha256()
     with source.open("rb") as f:
         for i, line in enumerate(f if full else islice(f, 128), 1):
@@ -92,15 +93,20 @@ def extract(paired, source, full):
                 raise ValueError("Unexpected source split")
             if key(r) in order:
                 j, target = order[key(r)]
-                if targets(r)["geometry"] != target or j in rows:
+                if targets(r, excluded=excluded)["geometry"] != target or j in rows:
                     raise ValueError("Mismatched geometry or duplicate")
                 rows[j] = row(r, j)
-    if full and (h.hexdigest() != config["source_sha256"] or len(rows) != 10000):
+    if full and (
+        h.hexdigest() != config["source_sha256"]
+        or len(rows) != 10000
+        or excluded != config["unstitched_relations"]
+    ):
         raise ValueError(f"Training source mismatch ({len(rows)})")
     return {
         "paired": PAIRED,
         "input": h.hexdigest(),
         "lines": i,
+        "unstitched_relations": dict(excluded),
         "code": digest(Path(__file__)),
         "spec": digest(SPEC),
         "rows": [rows[j] for j in sorted(rows)],
