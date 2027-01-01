@@ -2186,3 +2186,13 @@ The two drawings in S328 often had the wrong number of panels and stitches. We t
 Before drawing coordinates, we tested whether any correspondence preserved the cyclic order of sewn positions, partners, flips, operations, donors and amounts within 3 mm. The first proposal passed on 117 of 500 images with operation counts and 118 without them. Allowing a reference to choose among four recovered the same 122 designs in both arms, including five of the 111 unfamiliar contours.
 
 Only 51 of those 111 target count combinations appeared in training. We gave the frozen network all five correct counts for one attempt. It realized them on 14 designs. Of 34 designs with the correct signed sewing order, nine also matched every operation and donor, and four met the amount tolerance. Giving only the correct three structural counts recovered the same four complete programs. [Matched comparisons and privileged diagnostic](../docs/predicted-count-prefix-results.md).
+
+## S330. Enforcing operation sequences on each panel
+
+A single predicted bundle already supplies both sides of an instruction. We also required all operations incident on a panel to form a sequence observed on a training panel with the same indexed mask, local flips and self-stitches. This restriction leaves the opposite panels and numerical values free to vary within the generator's vocabulary. Shape omits the local operation labels. Counts includes them while retaining Shape's predicted panel and stitch counts.
+
+![Effect of operation constraints and retrieval of whole numerical vectors](panel_cycles.svg)
+
+On the same 500 development images, Counts kept all 323 signed sewing order matches. Requiring correct operations and donors increased matches from 201 to 207. Requiring all amounts within tolerance increased them from 119 to 121. Releasing the count constraint lost two signed orders and one complete program relative to Counts. On the 111 unfamiliar contours Counts gained two directed matches but remained at five complete programs.
+
+Four of the six newly directed programs still missed amounts on at least two panel pairs. When the reference could choose a different training example for each such pair, three could be corrected. We tested a blind alternative using the most representative intact vector among the 32 nearest images at each predicted connection. This vote lost six complete programs and gained none against the median. Even though the candidate lists contained compatible assignments for 171 designs, the image vote recovered only 115. These are signed tests before drawing coordinates. [Formulation, matched controls and numerical diagnostics](../docs/panel-role-cycles-results.md).
