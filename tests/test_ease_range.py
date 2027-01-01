@@ -18,3 +18,20 @@ def test_only_ease_support_changes_at_initialization():
     assert torch.equal(m[2:], n[2:]) and torch.equal(s[2:], t[2:])
     assert torch.allclose(n[:2], m[:2] / 5) and (n[:2] < 0.1).all()
     assert torch.allclose(t[:2] - 0.0002, (s[:2] - 0.0002) / 5)
+
+
+def test_directed_substitutions():
+    import pytest
+
+    from experiments.structure.ease_range_draw import variants
+
+    a = [0, ["ease", 0, 0.03], ["gather", 1, 1.3]]
+    b = [0, ["ease", 0, 0.08], ["gather", 1, 1.5]]
+    c = [0, ["ease", 0, 0.05], ["gather", 1, 1.7]]
+    data = {"original": a, "joint": b}
+    z = variants(data, c)
+    assert z["isolated"] == [0, c[1], b[2]]
+    assert z["preserve"] == [0, c[1], a[2]]
+    assert z["old_ease"] == [0, b[1], a[2]]
+    with pytest.raises(ValueError):
+        variants(data, [0, ["ease", 1, 0.05], c[2]])
