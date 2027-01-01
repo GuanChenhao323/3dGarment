@@ -167,7 +167,7 @@ def tables(cases):
     return rows
 
 
-def run(root, paired, refs, source, full, published):
+def inputs(root, paired, refs, source, full):
     store = ask.pred.store.old
     store.private(root)
     if digest(source / "all/done.json") != SOURCE or digest(
@@ -190,7 +190,6 @@ def run(root, paired, refs, source, full, published):
     ranks = [i for i in range(1, 501) if f"case_{i:03d}.json" in si]
     if len(ranks) != 111:
         raise ValueError("Wrong edit population")
-    cases = []
     for i in ranks if full else ranks[:8]:
         name = f"case_{i:03d}.json"
         a = store.checked(source, si, i)
@@ -202,7 +201,11 @@ def run(root, paired, refs, source, full, published):
             or g["input"][ask.STUDY] != ids[0][name]
         ):
             raise ValueError("Different archive ranks")
-        cases.append(evaluate(a, q, h["plans"]["height"], cohort[i - 1], g))
+        yield i, a, q, h["plans"]["height"], cohort[i - 1], g
+
+
+def run(root, paired, refs, source, full, published):
+    cases = [evaluate(*data) for _, *data in inputs(root, paired, refs, source, full)]
     block = tables(cases)
     if full:
         for r in block:
