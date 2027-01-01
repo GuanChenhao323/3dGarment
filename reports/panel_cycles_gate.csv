@@ -1,0 +1,7 @@
+version,arm,full,unseen_full,unseen_signed,advance
+physical,joint,1,0,-1,0
+physical,late,2,0,0,0
+physical,counts,2,0,0,0
+ordered,joint,1,0,-1,0
+ordered,late,2,0,0,0
+ordered,counts,2,0,0,0
