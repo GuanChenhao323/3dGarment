@@ -1,0 +1,13 @@
+arm,source,budget,gain,loss,groups,delta_ppm,lo_ppm,hi_ppm,screen
+pair,image,1,6,3,325,6000,-2033,15656,0
+pair,image,8,15,6,325,18000,0,35716,0
+pair,image,32,21,10,325,22000,3914,42339,0
+pair,layout,1,4,0,325,8000,1923,15968,0
+pair,layout,8,17,8,325,18000,0,35534,0
+pair,layout,32,19,17,325,4000,-22178,31185,0
+incident,image,1,7,3,325,8000,1828,16698,0
+incident,image,8,17,6,325,22000,3976,40336,1
+incident,image,32,21,11,325,20000,1919,40569,0
+incident,layout,1,4,0,325,8000,1923,15968,0
+incident,layout,8,17,8,325,18000,0,35534,0
+incident,layout,32,18,18,325,0,-25897,26906,0
