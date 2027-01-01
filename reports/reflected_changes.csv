@@ -1,0 +1,13 @@
+group,arm,disagree,n,complete_up,complete_down,full_rule_up,full_rule_down,t1_fail_up,t1_fail_down
+all,learned,0,322,0,1,0,1,0,1
+all,learned,1,178,2,0,1,0,0,3
+all,near,0,322,0,1,0,1,0,1
+all,near,1,178,3,0,1,0,0,4
+unseen,learned,0,44,0,0,0,0,0,0
+unseen,learned,1,67,0,0,0,0,0,1
+unseen,near,0,44,0,0,0,0,0,0
+unseen,near,1,67,0,0,0,0,0,2
+novel,learned,0,9,0,0,0,0,0,0
+novel,learned,1,33,0,0,0,0,0,1
+novel,near,0,9,0,0,0,0,0,0
+novel,near,1,33,0,0,0,0,0,2
