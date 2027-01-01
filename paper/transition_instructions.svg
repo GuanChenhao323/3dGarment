@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="635" viewBox="0 0 1080 635" role="img" aria-labelledby="title desc">
+<title id="title">Can a recovered graph carry its instructions?</title>
+<desc id="desc">Counts among extra graph matches that remain after testing sewing order, operation types, direction and amounts on a common mapping.</desc>
+<rect x="0" y="0" width="1080" height="635" fill="#fbfcfa"/>
+<text x="34" y="45" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#163649">What survives after recovering the right connections?</text>
+<text x="34" y="82" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#476478">Each step requires a single candidate and one mapping that meets every condition so far.</text>
+<text x="315" y="139" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">All additional matches</text>
+<text x="34" y="188" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Correct sewing graph</text>
+<rect x="315" y="171" width="260" height="19" fill="#dfe9eb"/>
+<rect x="315" y="171" width="260.0" height="19" fill="#163649"/>
+<text x="593" y="188" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">44 / 44</text>
+<text x="34" y="233" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Also signed sewing order</text>
+<rect x="315" y="216" width="260" height="19" fill="#dfe9eb"/>
+<rect x="315" y="216" width="212.72727272727272" height="19" fill="#163649"/>
+<text x="593" y="233" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">36 / 44</text>
+<text x="34" y="278" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Also operation types</text>
+<rect x="315" y="261" width="260" height="19" fill="#dfe9eb"/>
+<rect x="315" y="261" width="88.63636363636364" height="19" fill="#163649"/>
+<text x="593" y="278" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">15 / 44</text>
+<text x="34" y="323" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Also directed sides</text>
+<rect x="315" y="306" width="260" height="19" fill="#dfe9eb"/>
+<rect x="315" y="306" width="82.72727272727273" height="19" fill="#163649"/>
+<text x="593" y="323" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">14 / 44</text>
+<text x="34" y="368" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Also amounts within 3 mm</text>
+<rect x="315" y="351" width="260" height="19" fill="#dfe9eb"/>
+<rect x="315" y="351" width="35.45454545454545" height="19" fill="#163649"/>
+<text x="593" y="368" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">6 / 44</text>
+<text x="705" y="139" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#007265">Unfamiliar graphs only</text>
+<rect x="705" y="171" width="260" height="19" fill="#dfe9eb"/>
+<rect x="705" y="171" width="260.0" height="19" fill="#007265"/>
+<text x="983" y="188" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">6 / 6</text>
+<rect x="705" y="216" width="260" height="19" fill="#dfe9eb"/>
+<rect x="705" y="216" width="130.0" height="19" fill="#007265"/>
+<text x="983" y="233" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">3 / 6</text>
+<rect x="705" y="261" width="260" height="19" fill="#dfe9eb"/>
+<text x="983" y="278" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">0 / 6</text>
+<rect x="705" y="306" width="260" height="19" fill="#dfe9eb"/>
+<text x="983" y="323" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">0 / 6</text>
+<rect x="705" y="351" width="260" height="19" fill="#dfe9eb"/>
+<text x="983" y="368" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">0 / 6</text>
+<rect x="34" y="408" width="1008" height="1" fill="#c7d7dd"/>
+<text x="34" y="449" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#163649">Complete instructions among the additional matches</text>
+<text x="502" y="490" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Equality</text>
+<text x="34" y="530" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Sewn positions only</text>
+<text x="502" y="530" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">3 / 44</text>
+<text x="34" y="566" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Including all free edges</text>
+<text x="502" y="566" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">2 / 44</text>
+<text x="714" y="490" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Training mode</text>
+<text x="714" y="530" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">4 / 44</text>
+<text x="714" y="566" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">3 / 44</text>
+<text x="926" y="490" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Predicted</text>
+<text x="926" y="530" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">6 / 44</text>
+<text x="926" y="566" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">5 / 44</text>
+<text x="34" y="606" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">The reference chooses from the list. Unfamiliar graphs are a subset of the left column. No coordinates are evaluated.</text>
+</svg>
