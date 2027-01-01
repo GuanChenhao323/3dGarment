@@ -1940,3 +1940,13 @@ For every alternative count with higher independent probability than the current
 *Panel A averages over proposals. The last row sums the five preceding terms before rounding. Panel B counts designs. Focal uses only the proposed count gain. Net sums gains over all counts. Agree requires both global and local image features to increase this sum. Shift uses another image for the local contribution test.*
 
 Agree changed 27 of 500 predictions. It repaired 21 pair counts and broke 21, gaining four complete graphs and losing six. The paired difference was −0.4 percentage points (95% contour-group interval −1.70 to +0.85). Even with a reference to choose among the original and all alternatives, graph recovery on the 42 unfamiliar multigraphs rose only from eight to nine. Further selection on this list cannot meet the registered target.
+
+## S310. Transferring simultaneous changes between designs
+
+Within each named panel set in training, we took ordered pairs of distinct stitch-count vectors. Each pair specifies a [change in multiplicities](../docs/count-transitions-results.md). At inference a change can apply when all affected panels exist and all affected counts match the starting values. Unaffected panels can differ. We compared transferring the whole change, splitting it into groups connected by shared panels and splitting it into individual pairs. Each dictionary supplied up to three attempts at a new layout under the same image score and coverage conditions.
+
+![Training support and retention of exact changes on correct panel sets](count_transitions.svg)
+
+*Exact recovery in the figure requires the right count for every named pair. The graph comparison below allows panel renaming. The evaluator chooses a plan using the reference.*
+
+Among 42 unfamiliar graphs, eight initial predictions were correct. Adding the individual changes made nine available. Connected changes yielded 12 and whole changes 14. On all 500 images, whole changes raised graph availability from 331 to 375. Yet always taking the first whole change when proposed lost 328 correct graphs and gained 25, counting an infeasible first change as a failure. This gap motivates testing an explicit decision to keep the original plan.
