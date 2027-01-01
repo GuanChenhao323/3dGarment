@@ -35,7 +35,7 @@ def table(rows):
     for g in ("all", "unseen", "novel", "missing"):
         sub = [r for r in rows if g == "all" or r[0][g]]
         for method in ("all_slots", "panels", "shift_slots", "shift_panels"):
-            a = [(z, orders[method]) for z, orders in sub]
+            a = [(z, orders[method]) for z, orders, _ in sub]
             hits = [(z, v) for z, v in a if v]
             ranks = [v for _, ls in hits for v in ls]
             out.append(
