@@ -1880,3 +1880,13 @@ We [revisited the 30 images](../docs/paired8-exclusive-results.md) verified by j
 *Across all 500 development inputs, the two bars isolate 48 and 56 outputs. Colors separate the most favorable result possible under fixed panel identities, the extra passes possible with reference-guided reassignment, and the drawings that cannot meet both tests. [Matching only sewn edges](../docs/paired8-free-edge-competition-results.md) reaches the first limit for each arm. These checks omit additional T2 requirements. An image can contribute a drawing to both bars.*
 
 **Could another solver raise these counts?** We [joined the same drawings to the endpoint relaxation](../docs/paired8-joint-reach-results.md). No signed map recovered every predicted instruction on 36 of the 48 Geometry drawings and 37 of the 56 Program drawings. In five additional Program cases, every map recovering the instructions violated at least one relaxed length bound. The remaining 12 and 14 already met both requirements on a common map. With the same commands and 10 mm vertex budget, a different solve alone cannot increase either simultaneous count on these subsets. Verification under the original geometric matcher could still change.
+
+## S304. What does the second drawing recover?
+
+We [used an unconstrained draft to revise the predicted seam commands](../docs/draft-feedback-results.md). Height chose the initial sewing plan. A reader reranked sets of instructions using predicted edge geometry. The coordinate generator and final solver could each use either the original or the revised list. This gave four outcomes on each image without changing a single stitch address.
+
+![Matched and mismatched command lists at drawing and execution](draft_feedback.svg)
+
+*The left matrix counts drawings that obey their own commands. The right requires verification against reference seams, recovery of the commands and self-compliance. The bottom row follows the additional self passes in the right column of the left matrix.*
+
+The primary comparison used identical revised commands in the solver. Introducing these requests at drawing time improved self-compliance by 19.2 percentage points, with a paired 95% interval of 15.27 to 23.64. Joint improved by 0.2 points (0 to 0.66). The one Joint gain failed to preserve both panel IoU and stitch F1. Relative to the original policy at both stages, the revised pipeline gained one self pass and lost five. Its 97 Joint successes were all among the 99 achieved with the earlier global count prediction. The reader trained with geometric labels instead of procedural labels reached 96. Neither reader passed Joint on any of the 42 unfamiliar graphs.
