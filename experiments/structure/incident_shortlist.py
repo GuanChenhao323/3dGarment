@@ -212,7 +212,8 @@ def run(root, paired, refs, data, features, tower, cells, full, published):
         and cfg["refs"] == digest(refs)
         and inputs["data"] == digest(data / "protocol.json")
         and inputs["code"] == digest(Path(layout.prev.__file__))
-        and inputs["fit"] == digest(path)
+        and inputs["fit"] == layout.prev.vocabulary.pred.pred.FIT
+        and digest(path) == w.measure.base.pred.pred.base.fit.FIT
         and all(
             digest(data / x) == read(data / "protocol.json")["files"][x]
             for x in ("shapes.npz", "program.npy")
