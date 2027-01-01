@@ -1972,3 +1972,13 @@ We [tested a single consistent correspondence](../docs/transition-instructions-r
 *Each design requires one consistent assignment for all stitches. The upper comparison uses predicted commands at sewn positions. The lower comparison also evaluates the original training mode for each bundle and a universal equality command. All results permit reference selection of a candidate.*
 
 On the 42 unfamiliar graphs the original and proposed plans together contained nine compatible signed orders. None carried the correct predicted type at every stitch. We then allowed the evaluator to choose any [complete trained command vector](../docs/transition-vocabulary-results.md) for each selected bundle. Seven designs admitted all types and directions, but only one admitted all numerical parameters within 3 mm. Keeping every intervening free edge reduced that count to zero. The instruction classifier has room to improve, while the fixed numerical representatives limit how far that improvement could extend.
+
+## S314. When a valid instruction exists, can the image identify it?
+
+We held one predicted layout per image fixed. With the original operation labels, a reference could [select complete numerical instructions](../docs/transition-amounts-results.md) for 119 of 500 designs using one median per label, 191 using all local observations and medians, and 201 using vectors shared across locations with the same ordered label. Allowing the reference to select a different legal label increased the last count to 309. On the 42 unfamiliar graphs the same relaxation increased the count from zero to five.
+
+![Available sewing programs and automatic selections on the same layouts](bundle_success.svg)
+
+*Panel A allows the reference to select intact vectors within each bundle. Panel B uses only the input image at prediction time. Locked preserves the original label, Local restricts examples to the current location, Shared pools them across locations and Shift changes only the image used to vote on amounts. All methods use the same 500 layouts.*
+
+The [image-based reader](../docs/bundle-success-results.md) weighted the predicted label probability by how often a numerical choice satisfied all seams of a bundle in similar training designs. Shared recovered seven complete programs and lost seven relative to Height (0.0 percentage points, paired 95% interval −1.30 to +1.43). All seven lost designs retained a match for operation and direction. Only two of seven newly correct directed designs also passed the amount test. No policy recovered all types on any of the 42 unfamiliar graphs. We retained Height for subsequent comparisons.

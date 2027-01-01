@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="683" viewBox="0 0 1080 683" role="img" aria-labelledby="title desc">
+<title id="title">Numerical coverage and automatic program recovery</title>
+<desc id="desc">Reference-assisted coverage on the fixed original Height plans, then separate image-only predictions for a common comparison.</desc>
+<rect x="0" y="0" width="1080" height="683" fill="#fbfcfa"/>
+<text x="34" y="45" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#163649">More choices for seam amounts leave a selection problem</text>
+<text x="34" y="91" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">A    With reference access, how many complete programs are available?</text>
+<text x="34" y="174" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Median</text>
+<text x="265" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">Predicted labels</text>
+<rect x="265" y="159" width="275" height="17" fill="#dfe9eb"/>
+<rect x="265" y="159" width="105.90614886731392" height="17" fill="#163649"/>
+<text x="555" y="174" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">119</text>
+<text x="664" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">Any available label</text>
+<rect x="664" y="159" width="275" height="17" fill="#dfe9eb"/>
+<rect x="664" y="159" width="116.58576051779936" height="17" fill="#007265"/>
+<text x="954" y="174" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">131</text>
+<text x="34" y="212" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Up to 15 vectors</text>
+<rect x="265" y="197" width="275" height="17" fill="#dfe9eb"/>
+<rect x="265" y="197" width="132.60517799352752" height="17" fill="#163649"/>
+<text x="555" y="212" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">149</text>
+<rect x="664" y="197" width="275" height="17" fill="#dfe9eb"/>
+<rect x="664" y="197" width="169.98381877022655" height="17" fill="#007265"/>
+<text x="954" y="212" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">191</text>
+<text x="34" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">All local vectors</text>
+<rect x="265" y="235" width="275" height="17" fill="#dfe9eb"/>
+<rect x="265" y="235" width="169.98381877022655" height="17" fill="#163649"/>
+<text x="555" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">191</text>
+<rect x="664" y="235" width="275" height="17" fill="#dfe9eb"/>
+<rect x="664" y="235" width="248.3009708737864" height="17" fill="#007265"/>
+<text x="954" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">279</text>
+<text x="34" y="288" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Local interpolation</text>
+<rect x="265" y="273" width="275" height="17" fill="#dfe9eb"/>
+<rect x="265" y="273" width="177.10355987055016" height="17" fill="#163649"/>
+<text x="555" y="288" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">199</text>
+<rect x="664" y="273" width="275" height="17" fill="#dfe9eb"/>
+<rect x="664" y="273" width="266.99029126213594" height="17" fill="#007265"/>
+<text x="954" y="288" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">300</text>
+<text x="34" y="326" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Across addresses</text>
+<rect x="265" y="311" width="275" height="17" fill="#dfe9eb"/>
+<rect x="265" y="311" width="178.88349514563106" height="17" fill="#163649"/>
+<text x="555" y="326" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">201</text>
+<rect x="664" y="311" width="275" height="17" fill="#dfe9eb"/>
+<rect x="664" y="311" width="275.0" height="17" fill="#007265"/>
+<text x="954" y="326" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">309</text>
+<text x="34" y="377" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">The scale ends at the number of designs admitting all operation types and directions (309).</text>
+<rect x="34" y="405" width="1008" height="1" fill="#c7d7dd"/>
+<text x="34" y="445" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#163649">B    From the image alone, how many programs are correct?</text>
+<text x="35" y="494" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Height</text>
+<text x="35" y="535" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#163649">119 / 500</text>
+<text x="35" y="568" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">201 directed</text>
+<text x="237" y="494" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Locked</text>
+<text x="237" y="535" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#163649">118 / 500</text>
+<text x="237" y="568" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">201 directed</text>
+<text x="439" y="494" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Local</text>
+<text x="439" y="535" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#163649">120 / 500</text>
+<text x="439" y="568" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">199 directed</text>
+<text x="641" y="494" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007265">Shared</text>
+<text x="641" y="535" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#007265">119 / 500</text>
+<text x="641" y="568" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">198 directed</text>
+<text x="843" y="494" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Shift</text>
+<text x="843" y="535" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#163649">113 / 500</text>
+<text x="843" y="568" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">197 directed</text>
+<text x="34" y="617" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Both panels keep one original layout per design. A complete program must match every operation, direction</text>
+<text x="34" y="644" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">and amount within 3 mm under one signed sewing order. Directed counts omit the amount check.</text>
+</svg>
