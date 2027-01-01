@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="598" viewBox="0 0 1100 598" role="img" aria-labelledby="title desc">
+<title id="title">How does predicting the role change the layout?</title>
+<desc id="desc">Changes between Late and Joint are grouped by the number of stitches in the resulting pattern. The table below checks a decoder constrained to preserve the original predicted stitch count.</desc>
+<rect x="0" y="0" width="1100" height="598" fill="#fbfcfa"/>
+<text x="32" y="43" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#163649">When the role of a seam affects which edges are joined</text>
+<text x="32" y="78" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#476478">Joint and Late used the same predictions. Of 500 layouts, 450 stayed unchanged and 50 changed.</text>
+<text x="390" y="126" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Designs</text>
+<text x="610" y="126" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Predicted gain</text>
+<text x="810" y="126" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Actual gain</text>
+<text x="982" y="126" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Graph wins / losses</text>
+<text x="32" y="166" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Fewer stitches</text>
+<rect x="210" y="151" width="145.0" height="17" fill="#7899b4"/>
+<text x="390" y="166" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">29</text>
+<text x="610" y="166" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">+11.8</text>
+<text x="810" y="166" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#007265">+70</text>
+<text x="982" y="166" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">1 / 7</text>
+<text x="32" y="208" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Same total</text>
+<rect x="210" y="193" width="80.0" height="17" fill="#7899b4"/>
+<text x="390" y="208" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">16</text>
+<text x="610" y="208" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">+9.3</text>
+<text x="810" y="208" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#007265">+16</text>
+<text x="982" y="208" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">0 / 0</text>
+<text x="32" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">More stitches</text>
+<rect x="210" y="235" width="25.0" height="17" fill="#7899b4"/>
+<text x="390" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">5</text>
+<text x="610" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">+1.0</text>
+<text x="810" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#a5461f">-2</text>
+<text x="982" y="250" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">0 / 2</text>
+<text x="32" y="292" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Gain is the total reduction in boundary and directed seam edits. Negative values mean more errors.</text>
+<rect x="32" y="316" width="1036" height="1" fill="#bccad2"/>
+<text x="32" y="354" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#163649">Does preserving the original predicted stitch count help?</text>
+<text x="404" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Total edits</text>
+<text x="594" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Graphs / 500</text>
+<text x="794" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">New graphs / 42</text>
+<text x="990" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#476478">Orders / 500</text>
+<rect x="24" y="409" width="1052" height="39" fill="#edf3f4"/>
+<text x="32" y="435" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Late</text>
+<text x="404" y="435" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">12,226</text>
+<text x="594" y="435" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">283</text>
+<text x="794" y="435" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">2</text>
+<text x="990" y="435" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">273</text>
+<text x="32" y="477" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Joint</text>
+<text x="404" y="477" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">12,142</text>
+<text x="594" y="477" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">275</text>
+<text x="794" y="477" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">2</text>
+<text x="990" y="477" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">267</text>
+<rect x="24" y="493" width="1052" height="39" fill="#edf3f4"/>
+<text x="32" y="519" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#163649">Joint with count fixed</text>
+<text x="404" y="519" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">12,188</text>
+<text x="594" y="519" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">283</text>
+<text x="794" y="519" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">2</text>
+<text x="990" y="519" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#163649">273</text>
+<text x="32" y="567" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">New graphs are absent from training. Orders preserve both cyclic sewing order and stitch orientation.</text>
+</svg>

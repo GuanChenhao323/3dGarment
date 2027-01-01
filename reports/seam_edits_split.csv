@@ -1,0 +1,9 @@
+group,changed,n,late_changes,both_higher,both_lower,incidence_higher,incidence_lower,oriented_higher,oriented_lower,exact_higher,exact_lower,named_higher,named_lower,item_loss_higher,item_loss_lower
+all,0,450,2,0,0,0,0,0,0,0,0,0,0,0,0
+all,1,50,0,1,10,1,9,1,7,2,3,1,0,12,32
+unseen,0,92,0,0,0,0,0,0,0,0,0,0,0,0,0
+unseen,1,19,0,0,1,0,1,0,1,0,0,0,0,4,12
+novel,0,34,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,1,8,0,0,0,0,0,0,0,0,0,0,0,2,6
+missing,0,21,0,0,0,0,0,0,0,0,0,0,0,0,0
+missing,1,5,0,0,0,0,0,0,0,0,0,0,0,1,4

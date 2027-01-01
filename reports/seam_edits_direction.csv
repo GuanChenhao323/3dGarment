@@ -1,0 +1,11 @@
+group,change,n,expected_pair_cost_millionths,expected_item_gain_millionths,penalty_saved_millionths,pred_delta,match_delta,side_delta,hits_delta,pair_loss_delta,item_loss_delta,item_loss_higher,item_loss_lower,both_delta,both_higher,both_lower,incidence_delta,incidence_higher,incidence_lower,oriented_delta,oriented_higher,oriented_lower,named_delta,named_higher,named_lower
+all,shorter,29,9878638,11812606,21691244,-61,-4,9,1,-44,-70,5,24,-7,1,8,-6,1,7,-4,1,5,0,0,0
+all,longer,5,1597499,1029001,2626500,13,5,4,4,0,2,2,2,-2,0,2,-2,0,2,-2,0,2,0,0,0
+all,same_count,16,11880503,9332787,21213290,0,1,3,4,-12,-16,5,6,0,0,0,0,0,0,0,0,0,1,1,0
+all,invalid,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+all,unchanged,450,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,shorter,5,1497349,1668749,3166098,-9,-3,-2,-2,-10,-12,1,4,0,0,0,0,0,0,0,0,0,0,0,0
+novel,longer,1,127954,247803,375757,2,2,2,2,-3,-3,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+novel,same_count,2,2184433,2896639,5081073,0,-6,-8,-7,12,16,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+novel,invalid,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+novel,unchanged,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
