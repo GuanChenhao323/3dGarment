@@ -1,0 +1,7 @@
+group,source,n,links,stitches,eligible,fixed,distinct,missing,vacant,conflict,partner,flip,kind,side,amount,unequal,with_links,with_vacancy,with_conflict
+all,source,500,1384,14266,6936,886,6050,0,0,0,6050,6050,6050,6050,6050,0,311,0,0
+all,height,500,947,14004,3341,599,2742,10,0,10,2732,2730,2674,2672,2384,0,335,0,8
+unseen,source,111,403,4716,1925,209,1716,0,0,0,1716,1716,1716,1716,1716,0,71,0,0
+unseen,height,111,286,4531,793,131,662,4,0,4,658,656,634,634,526,0,94,0,3
+novel,source,42,211,2194,965,105,860,0,0,0,860,860,860,860,860,0,33,0,0
+novel,height,42,154,2107,426,65,361,1,0,1,360,360,346,346,284,0,40,0,1

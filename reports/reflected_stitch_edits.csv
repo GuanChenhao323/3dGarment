@@ -1,0 +1,7 @@
+group,arm,designs,n,pair,flip,kind,side,full
+all,add,500,0,0,0,0,0,0
+all,drop,500,0,0,0,0,0,0
+unseen,add,111,0,0,0,0,0,0
+unseen,drop,111,0,0,0,0,0,0
+novel,add,42,0,0,0,0,0,0
+novel,drop,42,0,0,0,0,0,0
