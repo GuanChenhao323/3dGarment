@@ -1,0 +1,13 @@
+group,prior,n,errors,cases,supported,fixed,all_fixed,local,local_cases,joint_local,joint_cases,unresolved,forced_limit,positive,local_positive,reversed
+all,all,500,444,132,444,388,98,58,31,44,26,0,0,247,52,57
+all,solved,418,279,96,279,242,78,58,31,44,26,0,0,247,52,57
+all,rejected,82,165,36,165,146,20,0,0,0,0,0,0,0,0,0
+unseen,all,111,228,62,228,204,46,26,11,18,9,0,0,106,23,25
+unseen,solved,71,116,38,116,104,32,26,11,18,9,0,0,106,23,25
+unseen,rejected,40,112,24,112,100,14,0,0,0,0,0,0,0,0,0
+novel,all,42,121,31,121,112,24,6,4,4,3,0,0,53,4,5
+novel,solved,24,57,18,57,52,15,6,4,4,3,0,0,53,4,5
+novel,rejected,18,64,13,64,60,9,0,0,0,0,0,0,0,0,0
+missing,all,26,92,24,92,84,18,5,3,3,2,0,0,45,3,4
+missing,solved,16,49,15,49,44,12,5,3,3,2,0,0,45,3,4
+missing,rejected,10,43,9,43,40,6,0,0,0,0,0,0,0,0,0
