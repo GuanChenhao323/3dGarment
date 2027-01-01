@@ -1,0 +1,17 @@
+# S473. Can a reflected panel link recover a missing stitch?
+
+A mirror relation on two vertices does not itself imply a symmetry of sewing. Test whether corresponding edge pairs support the same connections and directed operations. This protocol follows the S472 blind draws while their geometric scoring is still running. Use the unchanged Height image plan as the parent. No vertex motion, re-solving or inspection of S472 scores enters this experiment.
+
+## Discrete intervention
+
+Carry over the S472 training frequencies, support threshold and disjoint selection. Since this test reads no coordinates, use all generated panels with the appropriate counts, including panels with arcs. Vertex j reflects to −j modulo n on its linked panel. Edge j therefore maps to n−1−j on the opposite panel. With both incident panels linked, reverse both boundary traversals and preserve the stitch flip. Carry the donor along with its operand, even if canonical endpoint sorting exchanges the endpoints.
+
+Use four predictions per design. Original retains Height. Add inserts a reflected copy of each missing stitch when both reflected endpoints are free. Preserve every existing stitch and copy its operation and amount to the new operands. Drop deletes stitches with a missing counterpart under this same eligibility test. Neither policy touches an occupied conflict or changes a stitch that reflects onto itself. Exchange reflects the entire matching restricted to endpoints whose mates also lie in the linked set. If a mirrored endpoint has a partner outside that set, abstain from Exchange for the whole design. Unlinked stitches are unchanged. Require valid disjoint endpoints. No access to target geometry or to its names in any decision.
+
+## Checks
+
+First evaluate on the original **reference** programs how often a stitch between two linked panels has a distinct reflected partner, and how often flip, operation, donor and amount agree. Use their own vertical declarations, requiring equal vertex counts. Report self-maps separately. Repeat this internal test on the predicted programs with the predicted links. Count stitch occurrences prospectively in each direction. Agreement is not proof of correct identification.
+
+Score all predictions after sealing. Check structural coverage, type, donor and amount at the original 3 mm threshold under one consistent correspondence as in [S458](transition-instructions-results.md), both with and without free positions. Record gains and losses per method against Height. Verify its counts against S458. In addition, report the named inserted and removed pairs that agree with the reference pair, flip and directed instruction. This diagnostic cannot replace the independent assignment. Include every one of the 500 inputs, the 111 unfamiliar contours and the nested 42 unfamiliar graphs. Check eight and replay before full generation and again before full grading.
+
+If an image-only alternative adds at least five net signed sewing orders overall or two on unfamiliar graphs, without a net loss of exact structures or complete numerical programs overall, test that action in the geometry pipeline. Otherwise do not expand this edit. If the learned link almost never exposes an unpaired site, the next method would have to change the generation of panels or links before stitching. Keep this result separate from the S472 drawing screen and from the primary 8B comparison.
