@@ -1,6 +1,6 @@
 # Learning executable seam relations for free-form sewing patterns
 
-*Development manuscript · 31 December 2026 · The reserved paired evaluation has no reported result.*
+*Development manuscript · 1 January 2027 · The reserved paired evaluation has no reported result.*
 
 ## Abstract
 
@@ -331,6 +331,10 @@ To separate ratio and size, write the requested lengths as $m(1,r)/\sqrt{1+r^2}$
 *Left, changing the number of free edges can preserve the order of sewn edges. Of 179 such plans generated on 1,024 training images, 139 admitted a unique target for every sewn edge on every panel. Right, the development images with the correct sewing order, split by whether the prediction also preserves the free edges. Bar labels count designs. We use the initial geometric assignment before projection.*
 
 ### 5.4 Editing, export and assembly
+
+**Which gathers should change together?** A [simulated designer response](../docs/one-gather-results.md) supplied a single ratio when the image model identified the named gather and donor correctly. Of 500 inputs, 154 received an answer. Updating only the selected seam left 77 complete named programs. Propagating the same answer to gathers that consistently shared a value in training yielded 83, and updating every predicted variable gather yielded 91. These counts measure instruction accuracy with extra information.
+
+The ordering changed under [edits to the source program](../docs/query-gather-response-results.md). Among 111 unfamiliar contours, 152 parameter edits changed at least one gather's actual ratio of sewing lengths. Only 39 changed the seam selected in advance. The training-based rule identified exactly which other gathers changed on 16 of those 39 edits. Updating every variable gather was correct on nine and proposed 175 extra changes across the 39. A shared value at one design setting provides insufficient evidence to tie two parameters during editing.
 
 **Does a higher gathering ratio add material?** On 341 of 500 generated drawings we could [increase a predicted ratio](../docs/bounded-gather-direction-results.md) by 25 mm divided by the original receiving length. The other 159 had no predicted gather. Using the redrawn chord directions, 218 passed all edited commands and cutting. Their donor edges grew by 1.79 mm on average while the receiving edges shortened by 12.66 mm. A separate geometric bound showed that none of the 341 donor edges could grow by even 22 mm under our 10 mm endpoint budget and curve similarity model. A ratio alone leaves open which length to preserve.
 

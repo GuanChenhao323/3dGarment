@@ -1992,3 +1992,17 @@ We let the image model [ask for one gather ratio](../docs/one-gather-results.md)
 *The model asks about the variable gather with the most training-supported recipients. Each such recipient must have occurred with the selected position in at least eight training designs and always shared its ratio. The fixed 1.50 control uses the same recipients and responds on the same designs.*
 
 Changing just the selected seam repaired 136 commands and gained no complete named program. Propagation to the training-supported recipients gained six complete designs and lost none (+1.2 percentage points, paired 95% interval +0.38 to +2.26). Propagation to all variable gathers gained 15 and lost one (+2.8 points, +1.29 to +4.49). That broader rule also broke 31 previously correct unqueried instructions. Neither policy recovered a complete program on any of the 42 unfamiliar graphs.
+
+## S316. Sharing a current value and sharing an edit
+
+We joined the [frozen recipients](../docs/query-gather-response-results.md) to the [earlier one-parameter interventions](../docs/gather-groups.md). Each of 111 unfamiliar contours retained one query across all edits, chosen before any answer. The recorded parameters allowed 165 interventions on 74 designs. The remaining 37 had no candidate. Across 164 edits that changed a declared ratio, 43 changed the selected seam. Across 152 edits that changed the actual donor to receiver arc-length ratio, 39 changed the selected seam on 34 designs. Every one of those 39 also affected other gathers.
+
+| Predicted recipients | Correct peers | Extra peers | Missed peers | Exact edits among 39 | Exact edits among 152 |
+|---|---:|---:|---:|---:|---:|
+| Selected seam only | 0 | 0 | 102 | 0 | 0 |
+| Shared value in training | 49 | 7 | 53 | 16 | 16 |
+| All variable gathers | 83 | 175 | 19 | 9 | 9 |
+
+*Peers count directed seam occurrences outside the query on active edits. Inactive edits contribute no successes. The test measures which ratios respond, independently of the size of the change. Repeated edits on a garment are dependent.*
+
+Of 102 affected peers, 19 were absent even from the complete proposed set of variable gathers. Filtering that set by agreement in training removed 34 additional real peers. Neither propagation rule met the advance criterion for editing.

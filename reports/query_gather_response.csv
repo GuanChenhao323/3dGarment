@@ -1,0 +1,13 @@
+endpoint,scope,method,designs,gathers,edits,responses,responding,responding_designs,active,active_designs,exact,exact_designs,true_peers,covered_by_all,recovered,extra,omitted,missed,missed_designs,spurious,spurious_designs,edit_gate
+ratio,all,single,111,975,165,588,164,74,43,37,0,0,119,96,0,0,119,43,37,0,0,0
+ratio,all,tied,111,975,165,588,164,74,43,37,16,15,119,96,53,7,66,27,22,4,4,0
+ratio,all,all,111,975,165,588,164,74,43,37,9,6,119,96,96,191,23,12,11,34,31,0
+ratio,multi,single,111,975,161,585,161,74,43,37,0,0,119,96,0,0,119,43,37,0,0,0
+ratio,multi,tied,111,975,161,585,161,74,43,37,16,15,119,96,53,7,66,27,22,4,4,0
+ratio,multi,all,111,975,161,585,161,74,43,37,9,6,119,96,96,191,23,12,11,34,31,0
+physical,all,single,111,975,165,547,152,73,39,34,0,0,102,83,0,0,102,39,34,0,0,0
+physical,all,tied,111,975,165,547,152,73,39,34,16,15,102,83,49,7,53,23,19,4,4,0
+physical,all,all,111,975,165,547,152,73,39,34,9,6,102,83,83,175,19,11,10,30,28,0
+physical,multi,single,111,975,149,544,149,73,39,34,0,0,102,83,0,0,102,39,34,0,0,0
+physical,multi,tied,111,975,149,544,149,73,39,34,16,15,102,83,49,7,53,23,19,4,4,0
+physical,multi,all,111,975,149,544,149,73,39,34,9,6,102,83,83,175,19,11,10,30,28,0
