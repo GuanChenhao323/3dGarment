@@ -66,3 +66,31 @@ def test_tradeoff():
                 assert sum(r[z["metric"] + "_delta"] for r in sub) == z["sum"]
         if g == "all":
             assert [r["n"] for r in sub] == [29, 5, 16, 0, 450]
+
+
+def test_summary_and_figure():
+    from pathlib import Path
+
+    from paper.plot_seam_edits import figure
+
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "paper/seam_edits.svg").read_text(encoding="utf8") == figure()
+    rows = {r["method"]: r for r in records("seam_edits_scores") if r["group"] == "all"}
+
+    def errors(r):
+        hits, rem = divmod(r["pred"] + r["target"] - r["typed_edits"], 2)
+        assert not rem
+        return r["pred"] - hits, r["target"] - hits
+
+    fp, fn = errors(rows["height"])
+    a, b = errors(rows["joint"])
+    assert (fp - a, b - fn) == (249, 78)
+    md = (root / "paper/manuscript.md").read_text(encoding="utf8")
+    assert (
+        f"{fp - a} fewer false positive stitches than Height while missing {b - fn} more"
+        in md
+    )
+    assert (
+        f"{rows['joint']['incidence']} complete multigraphs instead of {rows['height']['incidence']}"
+        in md
+    )

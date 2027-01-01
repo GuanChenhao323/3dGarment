@@ -1890,3 +1890,15 @@ We [used an unconstrained draft to revise the predicted seam commands](../docs/d
 *The left matrix counts drawings that obey their own commands. The right requires verification against reference seams, recovery of the commands and self-compliance. The bottom row follows the additional self passes in the right column of the left matrix.*
 
 The primary comparison used identical revised commands in the solver. Introducing these requests at drawing time improved self-compliance by 19.2 percentage points, with a paired 95% interval of 15.27 to 23.64. Joint improved by 0.2 points (0 to 0.66). The one Joint gain failed to preserve both panel IoU and stitch F1. Relative to the original policy at both stages, the revised pipeline gained one self pass and lost five. Its 97 Joint successes were all among the 99 achieved with the earlier global count prediction. The reader trained with geometric labels instead of procedural labels reached 96. Neither reader passed Joint on any of the 42 unfamiliar graphs.
+
+## S305. Does reducing individual seam errors recover the graph?
+
+We [scored each legal plan](../docs/expected-seam-edits-results.md) by the expected number of boundary indices and directed stitches to insert or delete. A stitch requires two named addresses, flip, operation and donor when relevant. Summing model probabilities over all local alternatives containing an item gives its marginal probability $p$. Selecting it contributes $2p-1$ to the utility. For a fixed bundle of connections, different instruction lists obey the same coverage constraints. We can therefore choose the best list locally and then solve the same integer program for the layout.
+
+On 500 images the new decoder made 249 fewer false positive seam predictions and missed 78 more true seams than Height. Including boundary edits reduced the total error count from 12,346 to 12,142. The mean change of −0.408 edits per design had a paired 95% interval of −1.171 to +0.314. Correct multigraphs fell from 331 to 275, with four gains and 60 losses. On 42 unfamiliar multigraphs the count fell from eight to two.
+
+![Local and structural outcomes when the model can change how many stitches to draw](seam_edits.svg)
+
+*Late chooses the layout by address and flip before choosing roles. Joint scores the roles while selecting the layout. Both use the same frozen model. The upper panel shows summed differences on the 50 images where the layouts differ. The lower panel reports all 500 inputs and the 42 unfamiliar graphs.*
+
+Relative to Late, Joint gained one graph and lost nine. All ten changes involved a different stitch total. We then [fixed the stitch count at Late's prediction](../docs/expected-seam-count-results.md) and solved again, leaving the partners and panel identities free. The resulting 20 layout differences from Late produced no changes in graph or signed order success. Only two of the 42 unfamiliar graphs passed in either case. Maintaining a predicted count can prevent losses while leaving the original errors unresolved.
