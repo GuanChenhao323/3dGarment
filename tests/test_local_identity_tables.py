@@ -37,3 +37,31 @@ def test_identity_outcomes_and_unchanged_least():
             assert abs(2 * (a["saved_um"] - b["saved_um"]) - p["delta_ppm"]) <= 2
         else:
             assert (a[k] - b[k]) * 2000 == p["delta_ppm"]
+
+
+def test_union_across_six_intact_candidates():
+    inside = records("local_identity_pairs")
+    cross = records("protect_pairs")
+    totals = {(r["reader"], r["mode"]): r for r in records("local_identity_scores")}
+    for metric, bound in (("verified", 78), ("joint", 64)):
+        rows = [r for r in inside if r["metric"] == metric]
+        assert len(rows) == 6 and all(r["up"] == r["down"] == 0 for r in rows)
+        (pair,) = [
+            r
+            for r in cross
+            if r["a"] == "least_emitted"
+            and r["b"] == "least_procedure"
+            and r["metric"] == metric
+        ]
+        assert totals["emitted", "least"][metric] + pair["down"] == bound
+        assert totals["procedure", "least"][metric] + pair["up"] == bound
+
+
+def test_figure_matches_aggregate_intervals():
+    import xml.etree.ElementTree as ET
+
+    from paper.plot_local_identity import HERE, figure
+
+    body = figure()
+    assert body == (HERE / "local_identity.svg").read_text(encoding="utf8")
+    assert len(ET.fromstring(body).findall("{*}circle")) == 8

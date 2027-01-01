@@ -2137,3 +2137,15 @@ The interpolation study in S324 let the reference select both the source example
 Each row retains the 500 original inputs. Height counts complete numerical instructions on signed sewing orders. The last two rows use each generator's own drawings and fixed initial geometric assignments. On Program, Joint recovered 27 more individual instructions than the original output. Three complete programs were gained and three lost. On Both Layout the net loss was 14 (−2.80 percentage points, paired 95% interval −4.42 to −1.25).
 
 An [audit of the four center vectors](../docs/ease-range-results.md) allowed a reference to select the best component per contact. No selection could recover eight of the fifteen lost Both Layout programs. Changing only ease caps accounted for eleven losses. The 22,573 training caps ranged from zero to 0.10. Reducing the modeled ease range from 0.50 to 0.10 and substituting only the newly trained ease estimates recovered six losses and introduced two. On Program, the complete retrained model reached 69, tying Separate. No model met the criteria for geometric projection. The contact-level support in S324 did not translate into better autonomous selection in this experiment.
+
+## S326. Keeping a panel close to its original outline
+
+The vertex solver leaves the stitch graph intact. The evaluator matches the resulting panels to reference outlines again. In the [original Program comparison](../docs/paired8-panel-switch-results.md) a change of panel assignment accounted for 67 of the 68 images losing stitch F1 after projection. We therefore checked whether each projected panel still had its own starting outline as a nearest neighbor.
+
+We used [Least](../docs/protect-raw-results.md) on the 500 Program drawings and left every fully satisfied primary program alone. When a panel became closer to another original outline, Whole restored the original drawing. Local chose a minimum total distance of vertex reversals while preserving every request initially satisfied under either reader. We excluded failed panel configurations one at a time. A trial could return to the original coordinates after 32 unsuccessful solves or a geometric veto. Neither occurred.
+
+![Changes in F1 and repairs relative to Least](local_identity.svg)
+
+Under Emitted, 82 drawings triggered. Of the original 289 net directed repairs, Local retained 287 and Whole retained 220 in aggregate. Their respective gains in mean stitch F1 were .000745 [−.001208, .002615] and .002921 [.000185, .005946]. Intervals use 10,000 paired resamples of 325 contour groups. Local missed the [decision threshold](../docs/local-identity.md). Procedure also missed it. [All changes and reproduction](../docs/local-identity-results.md).
+
+No choice of rollback changed which drawings passed Verified or Joint within either reader. Procedure added two verifications beyond Emitted and no Joint passes. A selector with access to the reference could attain at most 78 Verified and 64 Joint by choosing among these six intact outputs. A larger Joint count requires a new candidate.
