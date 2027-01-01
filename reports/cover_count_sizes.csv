@@ -1,0 +1,5 @@
+group,n,solved,local,contraction,length,median_log10_milli,max_joined,mode_gt_half
+all,500,418,17,65,0,4731,435300,338
+unseen,111,71,12,28,0,8933,435300,54
+novel,42,24,8,10,0,10011,435300,20
+missing,26,16,4,6,0,10108,86099,14
