@@ -1,0 +1,17 @@
+group,category,n,incidence,signed,changed,right_set,wrong_right_set,wrong_retained,wrong_retained_right_set
+all,reject,82,36,35,0,49,13,0,0
+all,plan,338,242,239,0,267,39,206,107
+all,pairs,78,53,49,0,69,17,69,45
+all,diffuse,2,0,0,2,1,1,4,1
+unseen,reject,40,12,11,0,20,8,0,0
+unseen,plan,54,19,16,0,30,13,91,39
+unseen,pairs,16,7,5,0,12,5,22,8
+unseen,diffuse,1,0,0,1,0,0,3,0
+novel,reject,18,3,2,0,9,6,0,0
+novel,plan,20,4,4,0,11,8,48,23
+novel,pairs,3,1,0,0,2,1,6,1
+novel,diffuse,1,0,0,1,0,0,3,0
+missing,reject,10,0,0,0,3,3,0,0
+missing,plan,14,0,0,0,6,6,41,16
+missing,pairs,1,0,0,0,0,0,5,0
+missing,diffuse,1,0,0,1,0,0,3,0
