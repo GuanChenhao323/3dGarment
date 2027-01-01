@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="585" viewBox="0 0 1050 585" role="img" aria-labelledby="title desc">
+<title id="title">One simulated gather ratio per design</title>
+<desc id="desc">Out of 500 development designs, 154 received a ratio. Sharing with trained recipients preserves all correct unqueried stitches. Sending the ratio to every variable gather helps more designs but introduces errors.</desc>
+<rect x="0" y="0" width="1050" height="585" fill="#fbfcfa"/>
+<text x="34" y="46" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#163649">Where can a single gather ratio be reused?</text>
+<text x="34" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#476478">A simulated respondent knows the design. The model must choose the seam before asking.</text>
+<rect x="34" y="112" width="369.196" height="53" fill="#e4ebee"/>
+<text x="219.598" y="145" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#163649">189   No variable gather</text>
+<rect x="405.196" y="112" width="306.348" height="53" fill="#cbdde3"/>
+<text x="559.37" y="145" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#163649">157   Declined</text>
+<rect x="713.5440000000001" y="112" width="300.456" height="53" fill="#007265"/>
+<text x="864.7720000000002" y="145" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff">154   Answered</text>
+<text x="34" y="220" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">Where the ratio goes</text>
+<text x="378" y="220" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">Other seams</text>
+<text x="779" y="220" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">Complete designs</text>
+<text x="34" y="248" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">Fixed layout and pairing</text>
+<text x="378" y="248" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#007265">Corrected</text>
+<text x="655" y="248" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#a5461f">New errors</text>
+<text x="779" y="248" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476478">Named instructions</text>
+<rect x="34" y="263" width="982" height="1" fill="#ccd9de"/>
+<text x="34" y="299" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Original prediction</text>
+<rect x="378" y="286" width="0.0" height="13" fill="#007265"/>
+<text x="595" y="299" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">0</text>
+<text x="682" y="299" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#476478">0</text>
+<text x="779" y="299" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">77 / 500</text>
+<text x="34" y="344" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Requested seam only</text>
+<rect x="378" y="331" width="0.0" height="13" fill="#007265"/>
+<text x="595" y="344" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">0</text>
+<text x="682" y="344" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#476478">0</text>
+<text x="779" y="344" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">77 / 500</text>
+<rect x="28" y="362" width="987" height="39" fill="#ecf4f2"/>
+<text x="34" y="389" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Training-linked gathers</text>
+<rect x="378" y="376" width="134.5" height="13" fill="#007265"/>
+<text x="595" y="389" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">269</text>
+<text x="682" y="389" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#476478">0</text>
+<text x="779" y="389" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">83 / 500</text>
+<text x="914" y="389" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">(+6)</text>
+<rect x="28" y="407" width="987" height="39" fill="#ecf4f2"/>
+<text x="34" y="434" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Every variable gather</text>
+<rect x="378" y="421" width="198.0" height="13" fill="#007265"/>
+<text x="595" y="434" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">396</text>
+<text x="682" y="434" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#a5461f">31</text>
+<text x="779" y="434" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">91 / 500</text>
+<text x="914" y="434" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">(+14)</text>
+<text x="34" y="479" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#163649">Fixed 1.50 on linked gathers</text>
+<rect x="378" y="466" width="7.0" height="13" fill="#007265"/>
+<text x="595" y="479" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007265">14</text>
+<text x="682" y="479" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#a5461f">26</text>
+<text x="779" y="479" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#163649">76 / 500</text>
+<text x="914" y="479" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#a5461f">(-1)</text>
+<rect x="34" y="501" width="982" height="1" fill="#ccd9de"/>
+<text x="34" y="535" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Other seams exclude the requested stitch. All changes are relative to the original prediction.</text>
+<text x="34" y="562" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">A complete design requires every named instruction to match within 3 mm. Geometry is evaluated separately.</text>
+</svg>

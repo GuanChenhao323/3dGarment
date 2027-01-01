@@ -1982,3 +1982,13 @@ We held one predicted layout per image fixed. With the original operation labels
 *Panel A allows the reference to select intact vectors within each bundle. Panel B uses only the input image at prediction time. Locked preserves the original label, Local restricts examples to the current location, Shared pools them across locations and Shift changes only the image used to vote on amounts. All methods use the same 500 layouts.*
 
 The [image-based reader](../docs/bundle-success-results.md) weighted the predicted label probability by how often a numerical choice satisfied all seams of a bundle in similar training designs. Shared recovered seven complete programs and lost seven relative to Height (0.0 percentage points, paired 95% interval −1.30 to +1.43). All seven lost designs retained a match for operation and direction. Only two of seven newly correct directed designs also passed the amount test. No policy recovered all types on any of the 42 unfamiliar graphs. We retained Height for subsequent comparisons.
+
+## S315. How many seams can share a single supplied ratio?
+
+We let the image model [ask for one gather ratio](../docs/one-gather-results.md). The question, its donor and every proposed destination were frozen before looking up a response. A simulated respondent returned the reference ratio to two decimal places only if both named edges and the donor matched a reference gather. This gives the model extra information, including whether its request was accepted. Of 500 inputs, 189 had no predicted variable gather and 157 requests were declined. The remaining 154 received a ratio.
+
+![Direct and collateral effects of one supplied ratio](one_gather.svg)
+
+*The model asks about the variable gather with the most training-supported recipients. Each such recipient must have occurred with the selected position in at least eight training designs and always shared its ratio. The fixed 1.50 control uses the same recipients and responds on the same designs.*
+
+Changing just the selected seam repaired 136 commands and gained no complete named program. Propagation to the training-supported recipients gained six complete designs and lost none (+1.2 percentage points, paired 95% interval +0.38 to +2.26). Propagation to all variable gathers gained 15 and lost one (+2.8 points, +1.29 to +4.49). That broader rule also broke 31 previously correct unqueried instructions. Neither policy recovered a complete program on any of the 42 unfamiliar graphs.
