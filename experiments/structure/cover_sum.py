@@ -89,6 +89,47 @@ def join(tape, a, b):
     return Table(axes, list(rows), node)
 
 
+def prune(tape, factors):
+    # Remove only rows that lack even a single supporting opposite endpoint.
+    owners = defaultdict(list)
+    for i, f in enumerate(factors):
+        for j, k in enumerate(f.axes):
+            owners[k].append((i, j))
+    if any(len(pair) != 2 for pair in owners.values()):
+        raise ValueError("Dangling endpoint")
+    while True:
+        labels = [[{r[j] for r in f.rows} for j in range(len(f.axes))] for f in factors]
+        needed = defaultdict(list)
+        for (i, j), (u, v) in owners.values():
+            a, b = labels[i][j], labels[u][v]
+            if not a <= b:
+                needed[i].append((j, b))
+            if not b <= a:
+                needed[u].append((v, a))
+        if not needed:
+            return
+        for i, cols in needed.items():
+            f = factors[i]
+            keep = [j for j, r in enumerate(f.rows) if all(r[c] in s for c, s in cols)]
+            if not keep:
+                raise ValueError("Empty domain")
+            f.rows = [f.rows[j] for j in keep]
+            f.node = tape.add(np.arange(len(keep)), [(f.node, keep)])
+
+
+def priority(a, b):
+    n, _, _ = join_data(a, b)
+    if n == inf:
+        return (inf, inf)
+    # Estimate the maximum number of distinct projected rows left at the cut.
+    size = 1
+    for f, h in ((a, b), (b, a)):
+        for axis in f.axes:
+            if axis not in h.axes:
+                size *= len(f.buckets((axis,)))
+    return (min(n, size) + n / 20, n)
+
+
 class Tape:
     """Node zero holds the slot logits. A row selects one arc, each arc visits its children."""
 
@@ -107,8 +148,8 @@ class Tape:
     def finish(self, factors):
         active = list(factors)
         while any(f.axes for f in active):
-            n, i, j = min(
-                (join_data(a, b)[0], i, j)
+            (_, n), i, j = min(
+                (priority(a, b), i, j)
                 for (i, a), (j, b) in combinations(enumerate(active), 2)
             )
             self.cost += n
@@ -229,6 +270,7 @@ def compile_cover(search, roster):
         factors.append(
             Table([(keys[i], p) for i in cols], list(rows), tape.add(groups, children))
         )
+    prune(tape, factors)
     tape.finish(factors)
     return tape
 
