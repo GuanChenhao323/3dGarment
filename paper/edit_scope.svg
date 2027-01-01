@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="595" viewBox="0 0 1050 595" role="img" aria-labelledby="title desc">
+<title id="title">Which generated seams belong to an edit?</title>
+<desc id="desc">Membership of the 152 affected groups in generated assignments, before evaluating any edit operation. Counts depend strongly on the correspondence rule.</desc>
+<rect x="0" y="0" width="1050" height="595" fill="#fbfcfa"/>
+<text x="34" y="45" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#163649">Which generated seams belong to an edit?</text>
+<text x="34" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#476478">152 parameter changes affected the arc-length ratio of at least one gather in the source pattern.</text>
+<text x="34" y="136" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#163649">A   Finding the full set by panel name and edge index</text>
+<rect x="34" y="161" width="243.5" height="50" fill="#007265"/>
+<text x="156.75" y="194" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">38</text>
+<rect x="34" y="237" width="13" height="13" fill="#007265"/>
+<text x="56" y="250" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#163649">In first three (38)</text>
+<rect x="279.5" y="161" width="249.96052631578948" height="50" fill="#46738c"/>
+<text x="405.48026315789474" y="194" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">39</text>
+<rect x="251" y="237" width="13" height="13" fill="#46738c"/>
+<text x="273" y="250" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#163649">Ranked lower (39)</text>
+<rect x="531.4605263157895" y="161" width="23.842105263157894" height="50" fill="#dda548"/>
+<rect x="482" y="237" width="13" height="13" fill="#dda548"/>
+<text x="504" y="250" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#163649">Absent from dictionary (4)</text>
+<rect x="557.3026315789474" y="161" width="456.69736842105266" height="50" fill="#934a31"/>
+<text x="786.6513157894738" y="194" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">71</text>
+<rect x="787" y="237" width="13" height="13" fill="#934a31"/>
+<text x="809" y="250" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#163649">Missing pair (71)</text>
+<text x="34" y="291" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">Training frequency and image probabilities each placed 38 exact sets in their first three suggestions.</text>
+<rect x="34" y="320" width="982" height="1" fill="#d3dfe2"/>
+<text x="34" y="364" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#163649">B   The same groups under independent geometric matching</text>
+<text x="34" y="410" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">Both mappings</text>
+<text x="34" y="456" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#007265">17</text>
+<rect x="34" y="476" width="208" height="10" fill="#dfe8ea"/>
+<rect x="34" y="476" width="23.263157894736842" height="10" fill="#007265"/>
+<text x="283" y="410" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">Named only</text>
+<text x="283" y="456" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#163649">64</text>
+<rect x="283" y="476" width="208" height="10" fill="#dfe8ea"/>
+<rect x="283" y="476" width="87.57894736842105" height="10" fill="#163649"/>
+<text x="532" y="410" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">Geometric only</text>
+<text x="532" y="456" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#163649">7</text>
+<rect x="532" y="476" width="208" height="10" fill="#dfe8ea"/>
+<rect x="532" y="476" width="9.578947368421053" height="10" fill="#163649"/>
+<text x="781" y="410" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#163649">Neither mapping</text>
+<text x="781" y="456" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#476478">64</text>
+<rect x="781" y="476" width="208" height="10" fill="#dfe8ea"/>
+<rect x="781" y="476" width="87.57894736842105" height="10" fill="#476478"/>
+<text x="34" y="533" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#163649">All affected pairs were available in 81 cases by name and 24 by geometry. The two tests agreed on 17 successes.</text>
+<text x="34" y="565" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#476478">These counts measure whether the joins can be located. They do not certify the resulting edit.</text>
+</svg>

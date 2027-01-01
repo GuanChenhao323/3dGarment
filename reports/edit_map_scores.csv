@@ -1,0 +1,17 @@
+endpoint,group,map,edits,targets,hits,flip_hits,full,oriented,gain,loss
+ratio,unseen,gg,164,588,177,177,24,24,0,0
+ratio,unseen,ng,164,588,486,485,120,120,100,4
+ratio,unseen,gn,164,588,136,136,17,17,0,7
+ratio,unseen,nn,164,588,421,420,87,87,70,7
+ratio,novel,gg,73,289,74,74,7,7,0,0
+ratio,novel,ng,73,289,243,242,53,53,47,1
+ratio,novel,gn,73,289,55,55,5,5,0,2
+ratio,novel,nn,73,289,204,203,38,38,33,2
+physical,unseen,gg,152,547,171,171,24,24,0,0
+physical,unseen,ng,152,547,455,455,111,111,91,4
+physical,unseen,gn,152,547,131,131,17,17,0,7
+physical,unseen,nn,152,547,392,392,81,81,64,7
+physical,novel,gg,68,266,71,71,7,7,0,0
+physical,novel,ng,68,266,226,226,49,49,43,1
+physical,novel,gn,68,266,53,53,5,5,0,2
+physical,novel,nn,68,266,188,188,36,36,31,2
