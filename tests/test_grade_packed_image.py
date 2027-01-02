@@ -19,7 +19,16 @@ def test_wrong_donor_does_not_pass():
         [4], [((0, 0), (0, 1), 1, ["ease", 1, 0.2]), ((0, 2), (0, 3), 0, 0)]
     )
     target = g.grade.named(plan)
-    truth = g.grade.rings(g.grade.annotated(target, ops=[["ease", 0, 0.2], 0]), True)
+    truth = g.grade.rings(
+        g.grade.annotated(
+            target,
+            truth={
+                ((0, 0), (0, 1)): ("ease", (0, 0), 0.2, 10.0),
+                ((0, 2), (0, 3)): ("seam_equal", (0, 2), None, 10.0),
+            },
+        ),
+        True,
+    )
     raw = {
         "panels": [
             {
