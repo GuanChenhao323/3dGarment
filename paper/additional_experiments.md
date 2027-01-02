@@ -2204,3 +2204,9 @@ We kept the generator, labels, initialization and decoding fixed and gave greate
 ## S332. How many programs fit before prediction?
 
 We supplied the correct discrete edge states and pair scores to a decoder with one position per edge. It preserved every free subdivision, ordered stitch, flip and instruction on 10,000 training and 500 development designs. In the subset of 42 unfamiliar panel multigraphs, a limit of 56 sewn endpoints excludes all 42. Without this limit a grid of 23 panels by 14 edges admits 22 of them. Allocating the same 322 edge positions across the whole garment admits all 42. This [capacity check](../docs/packed-seam-queries-results.md) uses supplied inputs. It gives no estimate of reconstruction from images.
+
+## S333. Whole-image prediction with a pooled list of edges
+
+We trained paired image generators to predict the count and partition of a shared edge list, then match first and second operands by linear assignment. Both output curve geometry, vertices, placements and ordered seams. Only Program receives operation and amount supervision. Plain defaults to equality on the predicted stitches. We score discrete agreement before solving.
+
+On 500 development images Program recovered all numerical instructions on 28 designs compared with 15 for Plain, gaining 13 and losing none. Signed order fell from 51 to 35, with five gains and 21 losses. Neither arm recovered the signed structure of any of the 111 unfamiliar contours. Providing the correct total edge count changed signed matches from 51 to 45 for Plain and from 35 to 33 for Program. The [paired estimates and replay](../docs/packed-image-results.md) concern the two generated outputs for each image. The command gain cannot establish improved physical compliance.
